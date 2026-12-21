@@ -14,3 +14,4 @@ These notes explore when many local parity checks can be replaced by a short, de
 | 6 | [Local-to-global bounds for one-sided proofs](Local-to-global-compatibility.pdf) | Compatibility of witnesses across cuts | [Checks ZIP](Local-to-global-checks.zip) |
 | 7 | [Intrinsic symmetry and algebraic closure](Intrinsic-symmetry-and-closure.pdf) | Joint errors, fixed error spaces and closure | [Checks ZIP](Intrinsic-symmetry-checks.zip) |
 | 8 | [When parity identities recur](When-parity-identities-recur.pdf) | Exchange symmetry, finite return rules and two-layout repairs | [Checks ZIP](Parity-recurrence-checks.zip) |
+| 9 | [Opposite contractions and two cuts](Opposite-contractions.pdf) | Testing split cost without separate symmetry | [Checks ZIP](Opposite-contractions-checks.zip) |
