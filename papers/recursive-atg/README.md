@@ -16,3 +16,4 @@ These notes explore when many local parity checks can be replaced by a short, de
 | 8 | [When parity identities recur](When-parity-identities-recur.pdf) | Exchange symmetry, finite return rules and two-layout repairs | [Checks ZIP](Parity-recurrence-checks.zip) |
 | 9 | [Opposite contractions and two cuts](Opposite-contractions.pdf) | Testing split cost without separate symmetry | [Checks ZIP](Opposite-contractions-checks.zip) |
 | 10 | [Recovering symmetry in tensor splits](Recovering-symmetry.pdf) | From opposite contractions to separately invariant decompositions | [Checks ZIP](Symmetry-transfer-checks.zip) |
+| 11 | [Four values and two cuts](Four-values-and-two-cuts.pdf) | Local parity tests and a polynomial or exponential cost dichotomy for fixed linear representations | [Checks ZIP](Four-values-checks.zip) |
