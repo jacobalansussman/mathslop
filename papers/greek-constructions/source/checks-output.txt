@@ -1,0 +1,10 @@
+k=-1, c=6/5, x=0.346219422562, sign=-, residual approximately -3.06564e-14, bound width 1.05e-22
+k=-1, c=6/5, x=0.346219422563, sign=+, residual approximately +1.01063e-12, bound width 1.05e-22
+k=+1, c=13/10, x=0.284729763416, sign=+, residual approximately +1.25033e-13, bound width 1.80e-31
+k=+1, c=13/10, x=0.284729763417, sign=-, residual approximately -5.16491e-14, bound width 1.80e-31
+All four signs certified by exact fractions.
+k=-1, x=0.3462194225620294410231691964052, y=0.4154633070744353292278030356862
+Independent 3D integration, derivative and sampled monotonicities agree.
+k=+1, x=0.2847297634167076722282028112898, y=0.3701486924417199738966636546767
+Independent 3D integration, derivative and sampled monotonicities agree.
+All checks passed. The general proofs are in the paper.

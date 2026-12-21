@@ -1,0 +1,370 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=0.91]{helvet}
+\usepackage[letterpaper,left=0.87in,right=0.87in,top=0.87in,bottom=0.88in]{geometry}
+\usepackage{xcolor,booktabs,tabularx,microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172D41}
+\definecolor{teal}{HTML}{006E6A}
+\definecolor{rust}{HTML}{A44323}
+\definecolor{mist}{HTML}{E8F4F1}
+\definecolor{dim}{HTML}{40596B}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Three Greek constructions across geometries and topoi},pdfauthor={mathslop}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.21}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[0]{#2}{sec\thepage}{\sffamily\bfseries\color{rust}\small #1}\par\vspace{0pt}{\fontsize{22}{25}\selectfont\bfseries\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{teal}\sffamily\bfseries\large #1}\par\nobreak}
+\newcommand{\take}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\vspace{2pt}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\cl}[1]{\mathsf{C}(#1)}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sh}{\operatorname{Sh}}
+\newcommand{\Eff}{\mathbf{Eff}}
+\newcommand{\kf}{\kappa}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\refx}[3]{\par\hangindent=26pt\hangafter=1\noindent\makebox[26pt][l]{\textbf{\color{rust}[#1]}}\href{#2}{#3}\par}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Results at a glance}{start}
+{\sffamily\small\bfseries\color{rust}RESEARCH NOTE\hfill 21 DECEMBER 2026}\par
+\vspace{5pt}
+{\fontsize{27}{31}\selectfont\bfseries Three Greek constructions across\\geometries and topoi\par}
+\vspace{4pt}
+{\large\color{dim}Squaring a disk, doubling a cube and trisecting an angle}\par
+\sub{The classification in one sentence}
+In the framed model below, each of the three problems in either sign of nonzero constant curvature has a countable dense set of solvable inputs in the feasible interval. Yet any one finite straightedge-and-compass recipe succeeds at only finitely many normalized inputs.
+\take{\textbf{The strongest conclusion concerns volume.} For regular geodesic cubes in spherical or hyperbolic three-space, the graph of any fixed volume multiplication factor $\lambda>1$ meets \emph{every} real algebraic plane curve in finitely many points. Pages 5--7 give a proof using only a volume integral, differentiation and one-variable arguments.}
+\sub{Which inputs admit a finite construction?}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}XXX@{}}
+\toprule
+\textbf{Setting} &\textbf{Square a disk}&\textbf{Double a cube}&\textbf{Trisect}\\
+\midrule
+Euclidean, given length is the unit & None & None & Dense, countable\\
+Euclidean, independent unit & Dense, countable & Dense, countable & Dense, countable\\
+Hyperbolic, feasible sizes & Dense, countable & Dense, countable & Dense, countable\\
+Spherical, feasible sizes & Dense, countable & Dense, countable & Dense, countable\\
+Elliptic, chosen convex lifts & As spherical & As spherical & As spherical\\
+Taxicab or maximum norm, conventions on p.\ 12 & All & No general rule & All\\
+\bottomrule
+\end{tabularx}}\par\vspace{5pt}
+A success uses the given object. A more demanding question asks whether both input and output can be built independently from rational reference data. In particular, the cube result does \emph{not} establish the existence of such a pair.
+\sub{Where the topos enters}
+For standard Dedekind reals in every Grothendieck topos, the successful inputs form a copy of the \emph{discrete} set of classical successes. In a sheaf topos a varying parameter must therefore be locally constant. For the smooth line, a successful trisection lifts to every finite infinitesimal order. The curved disk fails by order two and the curved cube by order three. These are different real-number objects.
+\sub{Status}
+Pages 2--4 separate the classical results from their relative versions. Pages 5--11 contain the main deductions developed here. Page 12 changes the geometric rules. Page 13 gives reproducible checks and limitations. Pages 14--15 bound the number of successes by degree and operation count. Page 16 lists sources. This is a proof draft without a priority claim or formal proof-assistant verification.
+\pg{01 \quad RULES OF CONSTRUCTION}{What the input makes available}
+Write $\cl{F}$ for the union of finite towers of real quadratic extensions of a real field $F$. We use finite expressions in rational numbers and the supplied scalar, with $+,-,\times,\div$ and nonnegative square roots. Denominators must be apart from zero. A branch chosen from finitely many possibilities can be written into the recipe. Free real constants and the numerical values of arc lengths, areas or volumes are excluded.
+\take{\textbf{Pointwise rule.} A target scalar $g(x)$ can be constructed from $x$ exactly when $g(x)\in\cl{\Q(x)}$. The substantive work is to understand that set of $x$ and how a single recipe behaves across it.}
+This is the usual field model of Euclidean construction [1]. In curved spaces we use a centered, oriented projective chart with rational reference points. Geometrically, any finite list of rational scaffold points in the chart is allowed. The inputs below specify size alone. Location and orientation carry no extra information.
+\sub{Why the chart realizes the field model}
+For curvature $\kappa=+1$ use the gnomonic chart of a unit hemisphere. For $\kappa=-1$ use the Klein unit ball. The point $u$ lifts to $(1,u)/\sqrt{1+\kappa |u|^2}$ on the sphere or hyperboloid [6]. Geodesics are straight in the chart. On the quadric, a fixed-distance constraint is a linear section once the distance is supplied by a pair of points. Hence isolated intersections of geodesic flats and metric spheres reduce to linear equations and a quadratic. In three dimensions use isolated intersections, or work in a plane.
+ 
+For the converse, store numbers as directions in a pencil of lines through a rational point $C$. Projection to a transversal gives the usual projective number line. Field arithmetic uses just joins and meets, by the von Staudt constructions [7]. A finite diagram can be made to fit inside the chart. In coordinates centered at $C$, apply the projectivity
+\[
+                 u\longmapsto \frac{\delta u}{1+b\cdot u}.
+\]
+Choose rational $b$ so no diagram point maps to infinity, then take rational $\delta>0$ small. This fixes every ray as a projective line through $C$ and moves all auxiliary points near $C$. The same argument applies to ideal points using homogeneous coordinates. Rational reference points stay rational. Reading a pencil value on any rational transversal uses a rational fractional-linear change of parameter.
+ 
+For a square root of $z>0$, take $C=(0,a)$ and small rational $0<h<a$. Set $u=h(1-z)/(1+z)$. Construct $(u,0)$ and $(u,h)$ by reading the pencil on two lines. Their join cuts the centered metric circle of chart radius $h$ at height $v=\sqrt{h^2-u^2}$. The direction from $C$ records $u/(a-v)$, so recover $v$ by field operations and return $(1+z)v/(2h)$. If $u=0$ return 1. Zero has its own trivial recipe. Repeat in a plane through an input axis and any desired rational output ray. This proves the claimed equivalence for individual inputs with the stated frame.
+
+
+If an angle at the chart center is supplied as a ray, intersect it with a rational transversal and transfer the resulting coordinate to a pencil. Conversely use a rational transversal and join back to the center. A right angle is immediate. This also explains how to handle directions without assigning a numerical radian measure.
+\pg{02 \quad FLAT SPACE AND ANGLES}{Two scaling problems and a cubic}
+\sub{Flat quadrature and duplication}
+With only a radius or edge as scale, the required length ratios are $\sqrt{\pi}$ and $\sqrt[3]{2}$. The first is transcendental. The second has degree three by Eisenstein at 2. Neither belongs to a quadratic tower over $\Q$ [1]. This rules out even a single success in the scale-free problem.
+ 
+With a separate ruler unit and positive input $x$ the situation changes. The exact tests for the square side and the doubled edge are respectively
+\[
+        \pi\in\cl{\Q(x)},\qquad \sqrt[3]{2}\in\Q(x).
+\]
+The second test follows since $Z^3-2$ either has its unique real root in the base field or is irreducible over it. For the first, a successful $x$ must be transcendental over $\Q$ but algebraic over $\Q(\pi)$. Indeed clear denominators in a polynomial dependence between $x$ and $\pi$, then use transcendence of $\pi$. For the second, $x$ must be algebraic over $\Q$, since the rational function field in one variable has no new algebraic constants. Thus the two sets are countable and disjoint. Positive rational multiples of $\sqrt\pi$ or of $\sqrt[3]{2}$ give dense successes for the respective tasks.
+\take{\textbf{A shared length cannot unlock both problems.} Even if a special extra length is supplied, it cannot simultaneously allow Euclidean quadrature and duplication from unit data. Two independently chosen extra lengths suffice.}
+\sub{Trisection in every constant curvature}
+Use ordinary tangent angles $0<\theta<\pi$ at the chart center, where angles are Euclidean. Put $a=\cos\theta$ and $z=\cos(\theta/3)$. Reading a direction or constructing it from its cosine entails at most quadratic operations. The triple-angle identity gives Wantzel's test [2]
+\[
+          \theta\text{ is trisectable}\quad\Longleftrightarrow\quad
+          4Z^3-3Z-a\text{ has a root in }\Q(a).
+\]
+If irreducible, the cubic cannot have a root in a quadratic tower. If one root is available, the other two require at most a square root. Select the unique root in $(1/2,1)$. For transcendental $a$ a rational-function root would give a rational right inverse to a degree-three map, contrary to multiplicativity of degrees. Thus all successes have algebraic cosine. Taking $z$ rational in $(1/2,1)$ gives a dense set of successes.
+ 
+For $\theta/\pi=p/q$ in lowest terms, the answer is yes exactly when $3\nmid q$. Let $N$ be the order of $e^{i\theta}$. If $3\nmid N$ invert 3 modulo $N$ and adjust by a cube root of unity. Otherwise $e^{i\theta/3}$ has order $3N$ and the extension of cyclotomic fields has degree $\varphi(3N)/\varphi(N)=3$. Adjoining $i$ and the sines costs at most quadratic steps, so this is impossible. Here $3\mid N$ iff $3\mid q$. Thus $90^\circ$ works and $60^\circ$ fails.
+
+\sub{Any countable field of fixed extra data}
+Replace $\Q$ by any countable real subfield $K$ of available constants. Scale-free quadrature is universal exactly when $\pi\in\cl{K}$ and duplication exactly when $\sqrt[3]2\in K$. Otherwise marked successes are dense and countable. For countability each recipe has a semialgebraic success set without intervals, since an interval would include a rational input and solve the unit problem. All trisectable cosines are algebraic over $K$, so no countable stock of lengths solves arbitrary trisection.
+\pg{03 \quad CURVED DISKS}{Equal areas and the given-circle distinction}
+Let $C_+(r)=\cos r$ and $C_-(r)=\cosh r$. Use $t=\kappa(1-C_\kappa(r))$. On the spherical side use caps smaller than a hemisphere. A hyperbolic disk requires $t<1$ for any finite matching regular quadrilateral. In both cases the feasible range is $0<t<1$. The chart radius $\rho$ satisfies $1+\kappa\rho^2=(1-\kappa t)^{-2}$, so supplying $\rho$ or $t$ gives the same quadratic closure.
+ 
+The polar area integral and the angle excess or defect formula give [3--5]
+\[
+ A_{\rm disk}=2\pi t,\qquad A_{\rm quad}=\kappa(4\alpha-2\pi),\qquad
+ \alpha=\tfrac{\pi}{2}(1+\kappa t).
+\]
+A square means the regular geodesic quadrilateral with equal sides and equal angles. In the centered chart choose vertices $(\pm u,\pm u)$. The metric there gives $\cos\alpha=-\kappa u^2/(1+\kappa u^2)$, so the two-way conversion between $u$ and $\cos\alpha$ is quadratic.
+\take{\textbf{Exact relative criterion.} For either curvature the disk can be squared from its supplied radius if and only if $\sin(\pi t/2)\in\cl{\Q(t)}$.}
+\sub{All algebraic parameters}
+For algebraic $t$, this criterion forces $t$ rational. Otherwise $(-1)^{t/2}$ on the principal logarithm branch is transcendental by Gelfond--Schneider [3,14], although its imaginary part and hence also its real part would be algebraic. Write $t=m/n$ in lowest terms. The remaining test is
+\[
+ n=2^j\prod_{p\in P}p,\qquad P\text{ a finite set of distinct Fermat primes}.
+\]
+Indeed the required root of unity has order $4n/\gcd(m,4n)$ with the same odd part as $n$. Apply Gauss--Wantzel. This recovers the simultaneous construction test [3--5]. Dyadic $t$ alone give a dense set. At $t=1/2$ both areas are $\pi$, with angles $45^\circ$ and $135^\circ$ in negative and positive curvature respectively.
+\sub{Transcendental inputs and finiteness}
+Take $t=(2/\pi)\arcsin(1/3)$. It is transcendental. If algebraic, the previous argument forces rationality, making $2\sin(\pi t/2)=2/3$ a rational algebraic integer by the root-of-unity formula. Yet the matching square is constructible from rational data. This is a relative success outside the simultaneous classification.
+ 
+Each finite algebraic recipe has output satisfying a nonzero polynomial $P(t,Y)$, allowing finitely many exceptional parameters. The entire function $P(t,\sin(\pi t/2))$ cannot vanish identically. On translating any fixed real $t$ by multiples of 4, the polynomial in the first variable would have infinitely many roots, for infinitely many second-variable values. Compactness of $[0,1]$ now gives only finitely many zeros. Thus the full relative success set is countable and dense.
+
+\sub{Why this distinction matters}
+For each rational $1<c<\pi/2$, $\sin(\pi t/2)=ct$ has one solution since $\sin u/u$ strictly decreases on $(0,\pi/2)$. These solutions are dense. An algebraic $t$ must be rational, making $2ct$ an integer in $(0,2)$ as above. Thus $t=1/3$ and $c=3/2$. For all other $c$ both $t$ and $ct$ are transcendental, yet multiplication by $c$ solves the problem.
+\pg{04 \quad VOLUME}{A regular geodesic cube}
+Fix $\kappa=\pm1$ and use the projective chart of page 2. The cube is the inverse image of $[-x,x]^3$, with $0<x<b_\kappa$, where $b_+=\infty$ and $b_-=1/\sqrt3$. Signed permutations act by isometries transitively on flags, and plane faces are geodesic. We take these as the centered regular cubes. In particular $x$ is a chart half-width, \emph{not} a geodesic edge. For elliptic space we use a specified convex lift to the hemisphere, retaining its edge arcs. We impose no shortest-arc condition in the quotient.
+ 
+With $d=1+\kappa|u|^2$, differentiation of the lift gives the metric $g=d^{-1}I-\kappa d^{-2}uu^{\mathsf T}$. Its eigenvalues in three dimensions are $d^{-1},d^{-1},d^{-2}$. Consequently [6, eq.\ (3.20)]
+\[
+ V(x)=\int_{[-x,x]^3}\frac{\mathrm d^3u}{(1+\kappa|u|^2)^2}.
+\]
+Define $A_+(v)=\arctan v$ and $A_-(v)=\operatorname{artanh}v$, and put
+\[
+ L(x)=A_\kappa\!\left(\frac{x}{\sqrt{1+2\kappa x^2}}\right),
+ \qquad B(x)=\frac{x}{(1+\kappa x^2)\sqrt{1+2\kappa x^2}} .
+\]
+\take{\textbf{Derivative identities.}\quad
+$\displaystyle V'(x)=24B(x)L(x),\qquad L'(x)=\frac{1}{(1+3\kappa x^2)\sqrt{1+2\kappa x^2}}.$}
+To see the first identity, differentiate the six faces. On a face set $a=1+\kappa x^2$ and let $w$ run over $[-x,x]^2$. The divergence of $w/(a+\kappa |w|^2)$ is $2a/(a+\kappa |w|^2)^2$. Its four boundary integrals are identical. Therefore
+\[
+ V'(x)=6\,\frac{4x}{2a}\int_{-x}^x\frac{\mathrm ds}{1+2\kappa x^2+\kappa s^2}=24B(x)L(x).
+\]
+The second identity follows by differentiation. Integrating the metric along the edge $(s,x,x)$ shows its length is $2L(x)$. Thus supplied edge data in geometric form and supplied chart data are quadratically interconvertible, using tangent or hyperbolic tangent coordinates of the half-edge. Numerical radian or log lengths are never given for free.
+\sub{The feasible interval}
+$V$ increases from zero to a finite limit $M$. On the sphere $M=\pi^2$, the volume of a hemisphere. In hyperbolic space $V'$ has only a logarithmic divergence at $b_-$. For $\lambda>1$ put $a_\lambda=V^{-1}(M/\lambda)$. On $I_\lambda=(0,a_\lambda)$ the target $F(x)=V^{-1}(\lambda V(x))$ exists uniquely and is real analytic. Larger inputs, including $a_\lambda$, have no finite target in this model.
+
+\pg{05 \quad TWO MONOTONICITY LEMMAS}{How the volume ratio changes with size}
+For a positive function $f$ define its logarithmic slope $E_f(x)=xf'(x)/f(x)$. If $G(x)=\int_0^x f(s)\dd s$ is finite and $E_f$ is strictly increasing or decreasing, then $E_G$ has the same strict monotonicity. Indeed
+\[
+                     \frac{1}{E_G(x)}=\int_0^1\frac{f(tx)}{f(x)}\dd t .
+\]
+For $0<t<1$ the logarithmic derivative of the integrand with respect to $\log x$ is $E_f(tx)-E_f(x)$. Its sign proves the claim. Logarithmic slopes add under multiplication.
+\sub{Lemma 1. Projective half-width}
+$E_V$ is strictly decreasing on the sphere and strictly increasing in hyperbolic space. In fact the two slopes
+\[
+ E_B=1-\frac{2\kappa x^2}{1+\kappa x^2}-\frac{2\kappa x^2}{1+2\kappa x^2},
+ \qquad
+ E_{L'}=-\frac{6\kappa x^2}{1+3\kappa x^2}-\frac{2\kappa x^2}{1+2\kappa x^2}
+\]
+have the indicated monotonicity. Apply the integral observation to $L'$ and then to $V'=24BL$. For $F(x)=V^{-1}(\lambda V(x))$ we obtain
+\[
+                 \frac{\mathrm d\log F}{\mathrm d\log x}=\frac{E_V(x)}{E_V(F(x))}.
+\]
+Since $F(x)>x$, the ratio $F(x)/x$ strictly increases on the sphere and strictly decreases in hyperbolic space. It starts at $\lambda^{1/3}$ because $V(x)\sim 8x^3$. Its other limit is $b_\kappa/a_\lambda$.
+\take{\textbf{Constructible examples.} For each rational $c$ strictly between the two limits, exactly one input solves $V(cx)=\lambda V(x)$. These inputs are dense by strict monotonicity and continuity. At any of them, multiplying the supplied chart coordinate by $c$ constructs the answer.}
+\sub{Lemma 2. Intrinsic half-edge}
+For $l=L(x)$ put $W(l)=V(x)$. Now $E_W$ is strictly \emph{increasing} on the sphere and strictly \emph{decreasing} in hyperbolic space. Let $T_+=\tan$, $T_-=\tanh$, $S_+=\sin$, $S_-=\sinh$. Then
+\[
+ W'(l)=24l\,\frac{x}{C_\kappa(2l)},\quad
+ x=\frac{T_\kappa(l)}{\sqrt{1-2\kappa T_\kappa(l)^2}},\quad
+ E_{W'}=1+\frac{2l/S_\kappa(2l)}{1-2\kappa T_\kappa(l)^2}+2\kappa lT_\kappa(2l).
+\]
+The positive factors of the middle term and the last term all vary strictly in the claimed direction. In the spherical case $l<\arctan(1/\sqrt{2})<\pi/4$. Apply the integral observation once more. In particular $W(cl)/W(l)$ is strictly monotone for every fixed $c>1$ on its domain. \done
+\pg{06 \quad INTERSECTION THEOREM}{Finiteness for each algebraic recipe}
+\take{\textbf{Theorem.} For either sign of curvature and any fixed $\lambda>1$, if $P\in\R[X,Y]$ is nonzero, then $P(x,F(x))=0$ at only finitely many $x\in I_\lambda$.}
+\textbf{Step 1. The half-edge is transcendental as a function.} Its derivative on page 5 has a simple pole at a complex root of $1+3\kappa X^2=0$, where $1+2\kappa X^2\ne0$. Analytically continue from an ordinary point along a path avoiding the finitely many singularities. A small loop about the pole preserves the square-root branch and adds a nonzero period to $L$, by the residue theorem. Repeated loops give infinitely many values. An algebraic germ has only finitely many branches. This also rules out an algebraic primitive of $L'$ on any real subinterval.
+ 
+\textbf{Step 2. No algebraic branch can agree on an interval.} If $y=F(x)$ were algebraic on such an interval, then
+\[
+   L(y)=A L(x),\qquad A=\frac{\lambda B(x)}{B(y)y'},\qquad
+   A'L(x)=L'(y)y'-A L'(x).
+\]
+All terms except $L(x)$ in the last equality are algebraic functions. If $A'$ is nonzero on a subinterval this contradicts Step 1. Otherwise $A=c$ is constant and $c>1$ because $y>x$. We get $W(cl)/W(l)=\lambda$ throughout an interval, contrary to Lemma 2.
+ 
+\textbf{Step 3. Exclude infinitely many isolated coincidences.} Discard vertical components and take square-free factors of $P$. Cutting at the zeros of the leading coefficients and discriminants gives finitely many real analytic algebraic branches $y(x)$. Keep only $0<y<b_\kappa$. Constant branches give at most one match each. Cut the others also at zeros of $y'$. These cuts are finite since any nonzero algebraic function has finitely many zeros on a branch, by the constant coefficient of its minimal polynomial. On one such interval write
+\[
+ D=V(y)-\lambda V(x),\qquad U=\frac{D'}{24B(y)y'}=L(y)-A L(x).
+\]
+If $A'$ vanishes identically, $U'$ is algebraic. Either it has finitely many zeros or $U$ is constant. In the latter case $D$ is constant or strictly monotone. Step 2 excludes $D\equiv0$. In the other case, cut at the finitely many zeros of $A'$ and write
+\[
+ \frac{U'}{A'}=H-L(x),\qquad H=\frac{L'(y)y'-A L'(x)}{A'} .
+\]
+The derivative $H'-L'$ is algebraic and cannot be identically zero by Step 1. Repeated Rolle's theorem now gives finitely many zeros of $D$, even at the ends of the open intervals where accumulation might otherwise occur. \done
+
+\textbf{Consequences.} For any countable menu of finite algebraic recipes, only countably many sizes can work. Rational scaling gives density. The proof extends to arbitrary fixed real coefficients for any one algebraic recipe. Pages 14--15 quantify the result in terms of degree.
+\pg{07 \quad GROTHENDIECK TOPOI}{The successful inputs form a discrete object}
+Fix any one of the scalar problems on pages 3--7, with its whole feasible interval $I$. Use the independent unit for the two flat size problems. Write $S\subset I$ for its successful classical parameters. For a Grothendieck topos $\mathcal E$, write $\Delta S=\coprod_{s\in S}1$ and use the Dedekind real line $\R_D$, with ordinary continuous target functions interpreted via their real locales [8--10].
+\take{\textbf{Theorem.} The internal subobject of $I_D$ where a finite recipe exists is precisely $\Delta S\hookrightarrow I_D$. Equivalently, any generalized input $x:U\to I_D$ admits a construction internally over $U$ exactly when it factors through $\Delta S$.}
+\textbf{Finite sets of successes.} For curves the needed finiteness is on pages 4 and 7. The flat and trisection tests for any one recipe are semialgebraic, with real coefficients allowed in the test. Such subsets of a line are finite unions of intervals and points by real quantifier elimination [16]. They contain no interval because all successes together are countable. In every case one can take a finite expression with specified signs and no branches. If a radicand is zero, simply use the constant zero for that operation at this success. Thus positive square roots suffice for the ordinary pointwise result.
+ 
+\textbf{Transfer without assuming enough points.} Internally the natural numbers are a coproduct of copies of 1 [8]. Hence a finite code is locally a fixed ordinary code. Its evaluation can be written with finitely many real wires, open guards such as nonvanishing of denominators and closed conditions such as multiplication equations, nonnegative square-root choices, and equality to the target on $I$. Include guards in the ambient open domain. In that open, the successful tuples form a relatively closed set with finitely many possible input values $s_1,\ldots,s_m$.
+ 
+Here is the finite-dimensional reasoning that transfers. Cover this open domain by the open failure of a closed condition and by neighborhoods of the hyperplanes $x=s_i$ chosen so their input intervals are disjoint. Such open covers hold for internal Dedekind tuples. Indeed one works locally in rational boxes with compact closure in the domain and refines by smaller rational boxes subordinate to the cover. A finite subdivision suffices on each compact box, and overlapping rational intervals cover by locatedness. Equivalently use the real locale's open-cover relations [9]. Within the $i$th neighborhood the additional open condition $x\ne s_i$ in the sense of positive distance is covered by failures. Thus a successful tuple satisfies $x=s_i$ there by tightness of real apartness. Empty finite sets give contradiction.
+ 
+Conversely, on a component $x=s$ a fixed successful recipe works with constant wires. Different constants are apart. This proves both directions and the monomorphism assertion. \done
+
+
+\sub{A consequence for universal statements}
+In a nondegenerate Grothendieck topos every ordinary failure supplies a constant counterexample. Thus no such topos makes any of the three universal assertions true under the rational-frame rules. Every constant classical success remains valid. The role of the topos lies in which \emph{families} can have internal witnesses. On the interval $I$ itself, the generic coordinate in $\sh(I)$ has no nonempty open on which any finite recipe succeeds. A dense collection of successful specializations coexists with internal negation for the generic coordinate.
+\pg{08 \quad SHEAVES AND REALIZABILITY}{When each instance has its own recipe}
+\sub{Two topologies on the same inputs}
+In $\sh(X)$, a Dedekind real over $U$ is a continuous function $x:U\to\R$ [8--10]. The truth open of solvability is exactly
+\[
+              \bigcup_{s\in S}\operatorname{int}_U x^{-1}(\{s\}).
+\]
+It need not be the interior of $x^{-1}(S)$. For the identity on the dense success set $S$ with its real subspace topology, the first open is empty and the second is all of $S$. No point of $S$ is isolated. Give the very same $S$ the discrete topology and the identity family is internally solvable. This works for each of the curved problems and the marked flat ones.
+ 
+A local recipe here can be selected as a global, locally constant \emph{code-valued} map by assigning each successful number the least successful code. That map need not be one constant code. A finite menu works on precisely the families with finite successful image, provided the parameter is locally constant. For ordinary numerical inputs a finite menu can also separate any finite set by rational thresholds.
+\sub{The effective topos and the information in a name}
+Use the assembly of computable reals, with realizers indices of programs giving rational approximations to error $2^{-n}$ [11]. For a fixed computable input, a successful ordinary finite expression still works. Consider instead the assembly of computable members of $S$ with the \emph{same} name convention, with no construction certificate. It differs from the subobject defined by internal existence, whose membership carries evidence.
+\take{\textbf{No tracker.} There is no partial computable procedure which, on every such index, returns a successful finite expression. This holds for each of the three curved problems at $\lambda=2$ and for the marked Euclidean counterparts.}
+\textbf{Proof.} There is a uniformly computable dense sequence of successes. Use the rational multiples on page 3, rational trisector cosines, dyadic disk parameters, or cube inputs $V^{-1}(V(q)/2)$ for rational admissible $q$. Increasing computable functions here are inverted by searching for arbitrarily close rational brackets with strict inequalities. On compact interior boxes the volume integral has effective error bounds.
+ 
+Require the output to include positive rational lower bounds on absolute denominators. A successful tracker could compute these after returning its expression. Totalize each expression by replacing $\sqrt u$ with $\sqrt{\max(u,0)}$ and $1/u$ with $u/\max(u^2,b^2)$ for its bound $b$. The resulting function is computable and continuous. It agrees at any certified success. It still has only finitely many hits, by the same algebraic-branch arguments.
+ 
+By Kleene's recursion theorem [11] build an index $e$ that watches the proposed tracker on $e$. Until it returns, approximate a fixed success $s_0$ with two bits of slack. If it never returns, this is a valid name. If it returns at step $m$, search the dense sequence for $|s-s_0|<2^{-m-2}$ where the totalized expression differs strictly from the target. Such a search terminates by finiteness and semidecidability of strict inequality. Use $s$ for all later approximations. The earlier answers remain valid, but the returned code fails on its own input. \done
+\pg{09 \quad THE SMOOTH REAL LINE}{Infinitesimal inputs and finite accuracy}
+Use the smooth line in the Cahiers topos [12] at the formal stage $D_k$ with algebra $\R[\eps]/(\eps^{k+1})$. Give only $X=t+\eps$ and rational constants. A regular expression uses divisions by units and square roots with strictly positive ordinary part. We require equality to the target modulo $\eps^{k+1}$, including all derivatives through order $k$. Here $\eps$ is a formal variable, never a separately supplied operand.
+\sub{A general test for analytic scalar targets}
+Let $K_t=\cl{\Q(t)}$. A successful expression must first have $g(t)\in K_t$.
+\take{\textbf{Algebraic $t$.} A regular expression realizes the order-$k$ target exactly when all $g^{(j)}(t)$ for $0\le j\le k$ belong to $K_t$.\\[4pt]
+\textbf{Transcendental $t$.} Let $\partial$ be the unique extension to $K_t$ of the rational-function derivation with $\partial t=1$. In addition to $g(t)\in K_t$, the necessary and sufficient conditions are $\partial^j(g(t))=g^{(j)}(t)$ for $1\le j\le k$.}
+\textbf{Proof.} For algebraic $t$, the coefficients of every evaluated recipe belong to $K_t$ by the square-root recursion. Conversely use the minimal polynomial of $t$ and Newton iteration starting at $X$. Its derivative is a unit by separability. Each step squares the nilpotent error, recovering $t$ as a pure scalar after finitely many steps. Form $X-t$ and evaluate the Taylor polynomial with constructible coefficients.
+ 
+For transcendental $t$, differentiation on the field $\Q(t)$ extends uniquely through algebraic extensions in characteristic zero, by differentiating a minimal polynomial. Evaluation of any regular expression commutes with that derivation at $t$, by the rules for products, inverses and positive square roots. Any expression for the required value therefore supplies exactly the displayed formal derivatives. Zero radicals in a pointwise expression can first be replaced by literal zero. \done
+\sub{Trisection and flat size changes}
+Every successful angle lifts through every finite order. Its cosine is algebraic and its target $z\in(1/2,1)$ satisfies $4z^3-3z=a$ with nonzero derivative $12z^2-3$. Implicit differentiation keeps all derivatives in $\Q(a,z)$. The marked flat cube also lifts at every success because the input is algebraic and the multiplier is in $\Q(t)$.
+ 
+Marked flat quadrature fails at first order even at a pointwise success. Such $t$ is transcendental. Equality of derivatives for $g(t)=t\sqrt\pi$ would require $\partial\sqrt\pi=0$. The constants of $K_t$ under $\partial$ are algebraic over $\Q$. Indeed, differentiating the monic minimal polynomial of a constant over $\Q(t)$ leaves a polynomial of lower degree annihilating it, so all coefficients are rational constants.
+
+\sub{General formal stages}
+At a stage $M\times\ell W$ with a finite Weil algebra, write the input as a smooth real part $t$ plus a nilpotent part $h$. Local solvability requires $t$ locally constant, by restricting to the ordinary manifold and using finiteness. At each point let $k$ be the largest $j$ with $h^j\ne0$, taking $k=0$ when $h=0$. The tests above through order $k$ are necessary and sufficient on each constant patch. Indeed $1,h,\ldots,h^k$ are linearly independent at that point, since the minimal polynomial of a nilpotent is a power of the variable. Conversely take the maximum realized $k$ on a patch, bounded by nilpotence of the maximal ideal. A single expression working to that order works throughout the patch by finite Taylor expansion.
+\pg{10 \quad THE SMOOTH REAL LINE}{Why the curved problems stop lifting}
+\sub{A curved disk never lifts through order two}
+For $g(t)=\sin(\pi t/2)$ the derivative at any successful algebraic $t$ is a nonzero algebraic multiple of $\pi$. Thus even order one fails. For transcendental $t$, agreement through order two would give in $K_t$
+\[
+ \frac{\pi^2}{4}=\frac{(\partial g)^2}{1-g^2},\qquad
+ \partial^2g=-\frac{\pi^2}{4}g .
+\]
+Applying $\partial$ to the fraction shows its derivative is zero, contradicting the constants calculation on page 10. Here $\partial$ acts on field elements. Assuming it fixes $\pi$ in advance would invalidate the argument.
+\sub{A curved cube never lifts through order three}
+Write $y(x)$ for a regular recipe and suppose it agrees with $F$ through order $k$ at $t$. Set $A,U$ as on page 7. Since $y'(t)=F'(t)>0$ for $k\ge1$, $U$ vanishes through order $k-1$. Write
+\[
+                U'=J-A'L(x),\qquad J=L'(y)y'-A L'(x).
+\]
+\textbf{Algebraic $t$ and $k=2$.} The values $A'(t),J(t)$ are algebraic. But $L(t)$ is transcendental. For hyperbolic geometry $e^{2L(t)}$ is algebraic, and for spherical geometry $e^{2iL(t)}$ is algebraic, so Hermite--Lindemann applies [14]. Consequently $A'(t)=J(t)=0$. With $u=L(t)$ and $v=L(y(t))$, $U=J=0$ gives
+\[
+             \left.\frac{\mathrm d L(y)}{\mathrm d L(x)}\right|_{t}=v/u .
+\]
+Differentiating the matched volume through first order then gives $E_W(v)=E_W(u)$. Since $v>u$, Lemma 2 rules this out. In addition an order-one match would require $v/u$ rational. Indeed $v/u=A(t)$ is algebraic and Gelfond--Schneider applies to the two exponentials above.
+ 
+\textbf{Transcendental $t$ and $k=3$.} An algebraic germ over $\Q(x)$ vanishing at $t$ vanishes identically, by clearing denominators in its minimal polynomial. If $A'(t)=0$, both $A'$ and $J$ vanish identically as germs. Thus $U$ is constant and zero. The volume difference is also constant and zero, contradicting page 7.
+ 
+Otherwise put $H=J/A'$. Since $U'=U''=0$ at $t$, the relation $U'/A'=H-L$ implies $H'(t)=L'(t)$. Now $H'-L'$ is an algebraic germ over $\Q(x)$ and so vanishes identically. This contradicts the nonexistence of an algebraic primitive of $L'$.
+\take{These are upper bounds on possible contact order. They do not assert that every lower order can occur. Page 10 gives necessary and sufficient conditions at a specified base point.}
+
+
+In particular, on any such formal stage, a solvable curved disk parameter must have $h^2=0$, and a solvable curved cube must have $h^3=0$. For the cube at an algebraic ordinary input even $h^2=0$ is necessary. Trisection has no restriction on $h$ once the ordinary part is locally constant and successful. These conclusions use regular expressions, excluding nonunique extraction of roots of nilpotents.
+\pg{11 \quad OTHER GEOMETRIES AND TOOLS}{Polygonal unit balls and stronger operations}
+\sub{A classification for rational polygonal norms}
+Take a centrally symmetric convex polygon $P$ with rational vertices, the origin in its interior, and quarter-turn symmetry. It is the unit ball of a norm. Use ordinary area and volume, a rational frame, straight lines, parallels, translated homothetic norm circles and isolated intersections. Allow the ordinary selection of cases over the classical reals. A square is a coordinate Euclidean square of any orientation. Its sides have equal norm by quarter-turn symmetry. Measure a directed angle by norm arc length along the unit polygon, as in taxicab trigonometry [13].
+\take{Writing $A=\operatorname{area}(P)$, every disk is squarable from its radius exactly when $A=p^2+q^2$ for some $p,q\in\Q$. Every directed angle can be trisected. The Euclidean volume of a coordinate cube cannot in general be doubled by these tools.}
+\textbf{Quadrature.} Starting from rational points, norms of differences are rational since the norm is a maximum of finitely many rational linear forms. Every isolated intersection has rational coordinates. A square on a side vector $(p,q)$ has area $p^2+q^2$, proving necessity on the unit input. Conversely use $r(p,q)$ and its quarter-turn at radius $r$. Rational affine operations are available by parallels and similar triangles.
+ 
+For the taxicab diamond $A=2=1^2+1^2$. For the maximum-norm square $A=4=2^2+0^2$. In both cases the disk is itself a square. By contrast, cut four triangles of legs $1/2$ off the corners of $[-1,1]^2$. The resulting octagon has area $7/2$, which cannot be a sum of two rational squares. In a sum of two integral squares the exponent of 7 is even, since $-1$ is a nonsquare modulo 7. Clearing denominators proves the claim.
+ 
+\textbf{Trisection.} Intersect the rays with the unit polygon. The signed perimeter coordinate on each side is affine in its side fraction, with rational side length. Unwrap the specified forward arc, divide its perimeter difference by three, then interpolate on the resulting side. All these steps are piecewise rational. This changes if angle means ordinary tangent angle.
+ 
+\textbf{Duplication.} In three dimensions take the analogous rational polyhedral norm and Euclidean cubes. Rational vertices give rational squared edge lengths. The required squared edge for the unit cube is $2^{2/3}$, which is irrational. If the input edge sets the only scale, the same obstruction holds at every size.
+\textbf{Local trisection without sign decisions.} In any Grothendieck topos with Dedekind reals and the norm operation, distinct rays with a specified forward arc can be handled on open charts. Near a vertex the two consecutive unit-speed edge directions are independent rational vectors. A rational linear form taking value 1 on each gives the local perimeter coordinate up to translation. Invert it on the two sides by splitting a signed increment into $(s+|s|)/2$ and $(s-|s|)/2$. The norm of an axial vector gives $|s|$ up to a rational factor. Use an open arc chart avoiding the wrap point locally and divide the arc difference by three. This supplies internal witnesses even across vertices.
+\sub{Changing the operations}
+Allowing real roots of cubic equations, with choice of the correct real branch, solves Euclidean duplication and all the ordinary trisections. Full single-fold origami supplies such power [15]. No tower of algebraic operations over rational data constructs $\sqrt\pi$. Even allowing arbitrary finite algebraic operations leaves the curved disk and cube intersection results intact. Free transcendental functions would be a different model.
+\pg{12 \quad VERIFICATION AND LIMITS}{Two exact examples and a common failure}
+The following brackets locate the unique root of $V(cx)-2V(x)=0$. The multiplier acts on projective half-width. In each case it gives an exact construction \emph{at the root}. No rounded endpoint is claimed to solve the equation.
+\begin{center}
+\begin{tabular}{@{}lcll@{}}
+\toprule
+\textbf{Geometry} & $c$ & \textbf{Strict bracket for $x$} & \textbf{Endpoint signs}\\
+\midrule
+Hyperbolic & $6/5$ & $(0.346219422562,\ 0.346219422563)$ & $-,+$\\
+Spherical & $13/10$ & $(0.284729763416,\ 0.284729763417)$ & $+,-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Rational certificates}
+For independent uniform $U_i$ on $[-1,1]$ let $R=U_1^2+U_2^2+U_3^2$. If $q=3x^2<1$, expand the integrand on page 5 to get
+\[
+ \left|\frac{V(x)}{8x^3}-\sum_{n=0}^{N}(n+1)(-\kappa x^2)^n\mathbb E[R^n]\right|
+ \le \frac{q^{N+1}((N+2)-(N+1)q)}{(1-q)^2}.
+\]
+This is the absolute tail bound for $(1-q)^{-2}$. All the moments are rational by the multinomial theorem and $\mathbb E[U_i^{2j}]=1/(2j+1)$. The accompanying Python uses $N=84$ and exact fractions at all four endpoints and scaled endpoints. Signs differ, and Lemma 1 gives uniqueness. Three-dimensional numerical quadrature independently checks the volume formula. Numerical checks play no role in the general proofs.
+\sub{A single computable input can defeat all the tests}
+Choose a small common interval of positive parameters feasible for both curved cubes at $\lambda=2$, both disk parameters, the angle cosine and the marked flat lengths. One can choose a computable $t$ in it such that $t$ is transcendental over $\Q(\pi)$ and all three curved output functions $\sin(\pi t/2),F_+(t),F_-(t)$ are individually transcendental over $\Q(t)$.
+ 
+Enumerate nonzero rational bivariate polynomials $P$. Avoid in turn zeros of $P(t,\pi)$ and $P(t,g(t))$ for the three functions $g$. Each zero set has empty interior by transcendence of $\pi$ or pages 4 and 7. In the current rational interval, search for a closed rational subinterval of length below $2^{-n}$ on which the next function is bounded away from zero. This is effective by interval bounds, or by a strict sign at a rational point and a computable local modulus. For $F$ use monotonicity and enclose endpoint values by volume inversion. Nested intervals give the desired computable limit. Pages 3--4 finish the remaining impossibilities.
+\take{\textbf{Remaining arithmetic question.} Are there any positive $x,y\in\cl{\Q}$ with $V(y)=2V(x)$ in either curvature? The finiteness theorem restricts each algebraic curve separately. It does not decide this question or give a membership algorithm for arbitrary real input descriptions.}
+\pg{13 \quad QUANTITATIVE REFINEMENT}{Counting intersections by polynomial degree}
+For a target $g$ define $N_g(d)$ as the largest number of distinct intersections of its graph with $P(X,Y)=0$ for any nonzero real polynomial of total degree at most $d$. Constant curvature is normalized as before. For every $d\ge 1$ we have
+\take{\centering$\displaystyle \binom{d+2}{2}-1\ \le\ N_g(d)\ \le\
+\begin{cases}
+24d^2 &g(t)=\sin(\pi t/2),\\
+1300d^2 &g(x)=V^{-1}(\lambda V(x)),\quad \lambda>1.
+\end{cases}$\par}
+The growth order $d^2$ is sharp for implicit polynomial relations. Pick any $\binom{d+2}{2}-1$ distinct target points. Requiring vanishing gives fewer homogeneous linear equations than polynomial coefficients, proving the lower bound. This argument allows arbitrary real coefficients and makes no claim that the relation selects a constructible branch.
+\sub{A common counting argument}
+Fix a nonconstant $P$. Around each hit choose disjoint input intervals with a nonzero value of $P(x,g(x))$ somewhere in each. This is possible by pages 4 and 7. For small enough $\delta>0$, the two levels $P=\pm\delta$ together have at least as many hits, by the intermediate value theorem. Take both levels regular by Sard's theorem [16]. Use a compact rectangle interior to the relevant domain containing these nearby hits in its interior. The horizontal range is in the input interval, and the vertical range is in $(0,1)$ for the disk or $(0,b_\kappa)$ for the cube.
+ 
+Work on one level, one real irreducible factor $Q$ of degree $e$ at a time. A vertical or horizontal line contributes at most one hit. For other factors, cut the smooth curve at rectangle boundaries and at zeros of $Q_X$ and $Q_Y$. By B\'ezout [16] this costs at most $4e+2e(e-1)\le 4e^2$ points. Any subsequent nonidentically zero rational test of numerator degree $m$ costs at most $em$ more cuts, provided its denominator is nonzero on the retained arcs. Regular levels ensure no singular points or crossing factors at real points.
+ 
+After cutting, each arc is a graph $y(x)$ with $v=y'=-Q_X/Q_Y\ne0$. Every arc has two ends at cut points, counted with incidence. Indeed $x$ is strictly monotone, $y$ is monotone, and at an interior limit point that is not cut the implicit function theorem continues the arc. A cut has at most two incident ends. Thus the number of arcs is at most the number of cuts.
+\sub{The disk}
+Cut also at zeros of $4Q_X^2-\pi^2(1-y^2)Q_Y^2$, costing at most $2e^2$ if it is nonzero on the curve as a rational function. Then $\arcsin y-\pi x/2$ has at most one zero per arc by differentiation. In the identity case its derivative is either everywhere zero or nowhere zero. A constant zero is excluded by page 4. Counting arcs and cut points gives $12e^2$, hence $24d^2$ on summing both levels, since $\sum e^2\le d^2$ per level.
+\pg{14 \quad QUANTITATIVE REFINEMENT}{Counting cube hits and arithmetic steps}
+Use page 7 on the regular arcs of page 14. Put $G_s=1+\kappa s^2$, $Z_s=1+2\kappa s^2$, $D_s=1+3\kappa s^2$. A dot denotes differentiation along $y(x)$. Direct substitution gives
+\[
+ a=\frac{\lambda x G_y}{yG_x v},\quad A=a\sqrt{Z_y/Z_x},\quad
+ h=\frac{\dot A}{A}=\frac{\dot a}{a}+\frac{\dot Z_y}{2Z_y}-\frac{\dot Z_x}{2Z_x},
+ \qquad b=\frac{vZ_x}{D_y aZ_y}-\frac{1}{D_x}.
+\]
+Thus $\dot U/A=b/\sqrt{Z_x}-hL(x)$. When $h\ne0$, put $c=b/h$. Then
+\[
+ \frac{\mathrm d}{\mathrm dx}\left(\frac{\dot U}{\dot A}\right)
+   =\frac{r}{\sqrt{Z_x}},\qquad
+ r=\dot c-\frac{\dot Z_x}{2Z_x}c-\frac1{D_x}.
+\]
+All of $a,h,b,c,r$ are rational functions on the curve. Define the size of a displayed rational function as the larger degree of its numerator and denominator before optional cancellation. Under addition, multiplication or division the size is at most the sum of the two sizes. A derivative takes size $m$ to at most $2m+e$, using $\partial_x+v\partial_y$. Since $v$ has size at most $e-1$, the formulas bound the sizes of $a,h,b,c,r$ respectively by
+\[
+                3e,\quad 25e,\quad 12e,\quad 37e,\quad 130e .
+\]
+Cut at zeros of $h$ and then $r$ when $h$ is not identically zero. Page 7 excludes the identity $r=0$ on an arc. If $h$ is identically zero, cut instead at zeros of $b$ unless that too is identically zero. The denominators used are nonzero after the indicated cuts. In total there are at most $(4+25+130)e^2=159e^2$ cuts. On each remaining arc, $\dot U/\dot A$ has at most one zero in the first case, so $U$ has at most two and the volume difference at most three. In the second case $U$ is strictly monotone or constant, giving the same bound. Counting all cuts and arcs on both levels gives $2\cdot4\cdot159d^2=1272d^2<1300d^2$. \done
+\sub{Corollary for straight-line expressions}
+With $s$ scalar arithmetic or square-root gates and rational constants, an expression has $s$ wire equations of degree at most two. On the open set of nonzero divisors there are finitely many wire tuples per input. By affine B\'ezout the sum of component degrees meeting this open set is at most $2^s$. Linear projection to input and output cannot increase curve degree, by pulling back generic lines. Thus the curved disk and cube have at most $24\cdot4^s$ and $1300\cdot4^s$ hits respectively.
+ 
+For trisection the extra equation $4y^3-3y=x$ gives at most $3\cdot2^s$ hits. Indeed no dominant wire component can satisfy it identically. Over $\mathbb C(x)$ each wire raises the field degree by at most two in a quadratic tower, while the cubic is irreducible by the rational-function argument on page 3. All intersections in the valid open are therefore isolated and affine B\'ezout applies. The counts concern normalized scalar outputs with any conversions included in $s$.
+
+For either marked Euclidean task the extra equation is linear over $\mathbb C$, giving at most $2^s$ hits. No component meeting the valid open lies in the target line. On each dominant component the wire field generated over $\Q(x)$ is a tower of extensions of degrees at most two. It contains neither a transcendental constant $\sqrt\pi$ independent of $x$ nor a root of the irreducible $Z^3-2$. The gate counts thus cover all three tasks.
+\pg{15 \quad READING AND ATTRIBUTION}{Sources and scope of the deductions}
+{\small The titles below link to references. Established ingredients include classical constructibility, angular and disk formulas, projective metrics, sheaf semantics, realizability and formal smooth stages. The intersection, transfer and jet arguments are developed in this note. The Curtis reference was checked at the abstract and review level. No claim of novelty relative to its full text is made.\par}
+\sub{Constructions and curvature}
+\begingroup\fontsize{10.15}{12.15}\selectfont\setlength{\parskip}{4pt}
+\refx{1}{https://math.ucla.edu/~sharifi/notes/algebra-ch06.html}{R. Sharifi, \emph{Abstract Algebra}, Chapter 6. Field theory, constructibility and the classical problems.}
+\refx{2}{https://arxiv.org/abs/1503.01080}{P. J. Kahn, \emph{A Generalization of Wantzel's Theorem, $m$-sectable Angles, and the Density of Certain Chebyshev-Polynomial Images} (2015). See the opening statement of Wantzel's criterion.}
+\refx{3}{https://www.academia.edu/6138674/Squaring_circles_in_the_hyperbolic_plane}{W. C. Jagy, \emph{Squaring Circles in the Hyperbolic Plane}, Mathematical Intelligencer 17(2), 31--36 (1995). Constructible pairs, the role of Nestorovich, and counterexamples to universal constructions.}
+\refx{4}{https://scholar.rose-hulman.edu/rhumj/vol18/iss2/1/}{N. Davis and K. Jansens, \emph{Squaring the Circle in Elliptic Geometry}, Rose-Hulman Undergraduate Mathematics Journal 18(2), article 1 (2017).}
+\refx{5}{https://doi.org/10.1007/BF01222139}{R. R. Curtis, \emph{Duplicating the Cube and Other Notes on Constructions in the Hyperbolic Plane}, Journal of Geometry 39, 38--59 (1990).}
+\refx{6}{https://arxiv.org/abs/1606.07690}{F. Besau and E. M. Werner, \emph{The Floating Body in Real Space Forms} (2016), especially equations (3.19)--(3.20) on the projective model.}
+\refx{7}{https://tboege.de/talks/oberwolfach22.pdf}{T. Boege, Oberwolfach slides on projective constructions (2022). See the von Staudt diagrams.}
+\sub{Topoi, computation and infinitesimals}
+\refx{8}{https://webspace.science.uu.nl/~ooste110/syllabi/topostheory23.pdf}{J. van Oosten, \emph{Topos Theory} (2024), section on sheaves, natural numbers and Dedekind reals. See also S. Mac Lane and I. Moerdijk, \emph{Sheaves in Geometry and Logic}, VI.7--8.}
+\refx{9}{https://sjvickers.github.io/GeoAspects.pdf}{S. Vickers, \emph{Continuity and Geometric Logic}. Real locales, geometric interpretations and continuity.}
+\refx{10}{https://opus.bibliothek.uni-augsburg.de/opus4/frontdoor/deliver/index/docId/42513/file/notes.pdf}{I. Blechschmidt, \emph{Using the Internal Language of Toposes in Algebraic Geometry}, chapter 2. Local witnesses in sheaf semantics.}
+\refx{11}{https://arxiv.org/abs/2404.01256}{A. Bauer and J. E. Hanson, \emph{The Countable Reals}, section 1. See also J. M. E. Hyland, \emph{The Effective Topos} (1982), and \href{https://mathematics.hamburg/home/khomskii/recursion/Recursion.pdf}{the Kleene recursion theorem, section 5}.}
+\refx{12}{https://arxiv.org/abs/1602.00708}{M. Benini and A. Schenkel, \emph{Poisson Algebras for Non-linear Field Theories in the Cahiers Topos}, section 2. Weil algebras and generalized points.}
+\sub{Other tools}
+\refx{13}{https://sites.science.oregonstate.edu/~tevian/physics/taxicab/taxicab.pdf}{K. Thompson and T. Dray, \emph{Taxicab Angles and Trigonometry}. Arc-length convention.}
+\refx{14}{https://isa-afp.org/entries/Hermite_Lindemann.html}{M. Eberl, \emph{The Hermite--Lindemann--Weierstrass Transcendence Theorem}, Archive of Formal Proofs. See also \href{https://people.math.harvard.edu/~siu/math113/20_gelfond_scheider_theorem_on_transcendental_numbers.pdf}{Y.-T. Siu's notes on Gelfond--Schneider}.}
+\refx{15}{https://nyjm.albany.edu/j/2000/6-8.pdf}{R. C. Alperin, \emph{A Mathematical Theory of Origami Constructions and Numbers}, New York Journal of Mathematics 6, 119--133 (2000).}
+\refx{16}{https://www.impan.pl/shop/publication/transaction/download/product/83581?download.pdf=}{G. Matera et al., affine B\'ezout inequality (2.1). See also \href{https://www.math.ucla.edu/~honda/math535a/notes.pdf}{Sard's theorem on regular values} and \href{https://www.its.caltech.edu/~matilde/SemialgebraicSets.pdf}{the Tarski--Seidenberg theorem on projections}.}
+\endgroup
+\end{document}
