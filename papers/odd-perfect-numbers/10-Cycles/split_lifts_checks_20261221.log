@@ -1,0 +1,16 @@
+p 13 k 1 c 1 raw 11 max fiber 2 bound 2 actual B residue 3 fiber 2 B=1 fiber 0
+p 13 k 2 c 1 raw 143 max fiber 13 bound 13 actual B residue 3 fiber 2 B=1 fiber 0
+p 13 k 3 c 1 raw 1859 max fiber 26 bound 26 actual B residue 341 fiber 2 B=1 fiber 0
+p 13 k 4 c 1 raw 24167 max fiber 169 bound 169 actual B residue 9129 fiber 2 B=1 fiber 0
+p 109 k 1 c 571 raw 107 max fiber 2 bound 2 actual B residue 27 fiber 2 B=1 fiber 0
+p 109 k 2 c 571 raw 11663 max fiber 109 bound 109 actual B residue 7548 fiber 2 B=1 fiber 0
+p 281 k 1 c 1 raw 279 max fiber 2 bound 2 actual B residue 174 fiber 2 B=1 fiber 0
+p 281 k 2 c 1 raw 78399 max fiber 281 bound 281 actual B residue 50192 fiber 2 B=1 fiber 0
+p 419 k 1 c 1 raw 417 max fiber 2 bound 2 actual B residue 284 fiber 2 B=1 fiber 0
+p 653 k 1 c 169 raw 651 max fiber 2 bound 2 actual B residue 575 fiber 2 B=1 fiber 2
+p 1667 k 1 c 1 raw 1665 max fiber 2 bound 2 actual B residue 763 fiber 2 B=1 fiber 0
+total raw pairs checked 119361
+triple product sets p from 5 through 1000 166
+fourth factor lifts tested 15803
+exterior witness 10133 10223 N 209802616217642643151728686841363429373583296258609 sigma(N) 212835979676441196341344053761026892220080837285239 v281(sigma(N)-2N)=3
+PASS

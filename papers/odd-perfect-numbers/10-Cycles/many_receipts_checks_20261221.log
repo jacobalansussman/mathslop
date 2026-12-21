@@ -1,0 +1,9 @@
+odd prime inputs below 50000 prime incidences 14844
+inert 2575 assigned 2047 unassigned 528
+selected inert inputs 100 range 5009 12119 v7(Y) 114 I(X)<2 True
+spacing groups q>3 4560 max group size 1714
+max singleton (ratio,p,q,k,n) (Fraction(1, 5), 7, 19, 1, 6)
+singleton hits q>3 with 3k>=n 0
+nonempty (q,n) groups n <= 20000 tested 10196 skipped for I>2 0 multi 191 largest tested 2
+max multi (ratio,q,n,[(p,k)]) (Fraction(2, 329), 19, 330, [(7, 1), (11, 1)])
+PASS

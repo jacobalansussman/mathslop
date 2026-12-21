@@ -1,0 +1,368 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,top=1.04in,bottom=1.04in,left=1.07in,right=1.07in,headheight=15pt,headsep=22pt,footskip=32pt]{geometry}
+\usepackage{xcolor,microtype,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{142D46}
+\definecolor{teal}{HTML}{126861}
+\definecolor{slate}{HTML}{4C6073}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Prior art for the odd harmonic numbers manuscript}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}Odd harmonic numbers}
+\fancyhead[R]{\sffamily\small\color{slate}Originality and prior art}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Draft for review\quad\textbullet\quad 20 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheoremstyle{paper}{7pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\midmid}{\mathrel{\Vert}}
+\newcommand{\abc}{\ensuremath{abc}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlist{nosep,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.7em}
+\renewcommand{\baselinestretch}{1.035}
+\raggedbottom
+\newcommand{\Aone}{\mathcal A_{1/101}}
+\newcommand{\Atwo}{\mathcal A_{1/1001}}
+\allowdisplaybreaks[2]
+\widowpenalty=8500
+\clubpenalty=8500
+\begin{document}
+\newcommand{\entry}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\head}[2]{\newpage\noindent{\sffamily\bfseries\small\color{teal}#1}\par
+{\color{ink}\Large\bfseries #2\par}\medskip}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+{\sffamily\small\bfseries\color{teal}RESEARCH REVIEW\quad / \quad 20 DECEMBER 2026}\par
+{\fontsize{22}{26}\selectfont\bfseries\color{ink}Originality and prior art\par}
+{\large\color{slate}\emph{Largest prime factors of odd harmonic numbers and a square criterion}}\par
+\medskip
+\textbf{Assessment.} The strongest candidate contribution is the conditional
+upper bound for a single prime in a rational product. The highest priority
+for review is the proof for a prime multiplier, especially the fourth-power
+case and the congruence modulo $r^3$. I found no matching theorem in the
+sources examined. That finding does not establish priority, correctness
+or publication readiness.
+
+\entry{Claim-by-claim assessment}
+\begingroup\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{.295\linewidth}@{\hspace{.024\linewidth}}p{.67\linewidth}@{}}
+\toprule
+\textbf{Manuscript claim} & \textbf{How to present it}\\
+\midrule
+Theorem 1, $P^3<\frac32mxU$ &
+At $U=2$ this recovers the known cube-root bound with its constant. The general
+rational product permits a composite multiplier. The $U$ dependence
+deserves separate comparison.\\
+Theorem 1, three conditional rows &
+Candidate main result. No exact match located for the three exponents with
+their stated assumptions. The general and prime cases have different proofs.\\
+Corollary 2, $5/16$ &
+A consequence of the last row. State the $1.001$ hypothesis and the
+unknown constant in every summary.\\
+Theorem 3, square test &
+Elementary reduction with close precedents. The prime-power matching
+condition is essential. The parity implication alone carries little
+originality weight.\\
+Proposition 4, repeated factors &
+The gcd is established in the perfect case. The broader harmonic statement
+and the internal-prime estimate are worth separating. Taylor's bound
+already gives more than $1/22$ in the external perfect case.\\
+Proposition 5, fixed support &
+Qualitative finiteness follows from Nielsen-type bounds. Give the weighted
+inequality for its use in the computation.\\
+Section 11 and Appendix A &
+Reproducible calculations for a broader variable-$K$ test. The known
+Descartes example is one of the two survivors. Avoid priority language.\\
+Appendix B, $3/8$ &
+A conditional necessary condition on a hypothetical counterexample to a
+proposed inequality. Neither the inequality nor a failure is proved.\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\entry{Recommended emphasis}
+Lead with the quantitative theorem and the role of the reduced numerator.
+Use the parity restriction to explain why the theorem applies to two
+familiar problems. The two computational results support the larger
+class of pairs. Neither resolves the underlying existence question.
+
+\head{01\quad / \quad PRIME FACTORS}{Which upper bounds are actually comparable?}
+Let $N$ be odd perfect, $n$ odd harmonic with $v_2(\tau(n))=1$ and $P^+(j)$
+the largest prime of $j$. The manuscript assumes
+$w\ll_\eta\rad(uvw)^{1+\eta}$ for all coprime positive $u+v=w$.
+A lower bound for $P^+(N)$, an upper bound for the least prime or a
+bound on a product of primes answers a different question.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source & Upper bound for $P^+(N)$ & Input\\
+\midrule
+\doi{10.1142/S1793042112500935}{Acquaah--Konyagin (2012)} & $<(3N)^{1/3}$ & unconditional\\
+Manuscript, Corollary 2 & $\ll N^{16/51}$ & $\eta=1/100$\\
+Manuscript, Corollary 2 & $\ll N^{5/16}$ & $\eta=1/1000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For harmonic $n$ the manuscript adds an arbitrarily small exponent loss.
+The two changes from $1/3$ are $1/51$ and $1/48$. The smaller exponent
+does not yield an explicit numerical improvement without control of the
+implicit constant. The general odd-multiplier result is
+$P^{19/6}\ll mxU^2$ for $P\mid m\gcd(x,\sigma(m))$. This includes
+all $P\mid mx$ with $P>U$. One cannot use the prime-multiplier rows merely
+because $P$ is prime.
+
+Any replacement for $3/2$ in $P^3<\frac32 mxU$ must be at least
+$1194649/797526$ on the full stated
+domain. The example $m=729$, $x=1093$ has $P<U$. It gives no such
+restriction on a constant for $P>U$ alone.
+
+\entry{Related bounds and techniques}
+In \href{https://ugspace.ug.edu.gh/items/95fb343f-bef6-4d58-963c-c7be5277a445}{Acquaah's thesis (2015)}, Theorem 70, pp.~67--69,
+the proof selects $q\mid\sigma(p^{2a})$, writes $u=\sigma(p^{2a})/q$
+and uses $(p-1)u\equiv1\pmod{p^b}$ for $p^b\parallel q+1$ with $b>0$.
+This is the $z=1$ precursor of the first congruence in Section~3.
+The initial choice of component and this congruence both have prior art.
+\href{https://arxiv.org/abs/1810.11734}{Zelinsky, arXiv:1810.11734v3},
+bounds the second largest prime and the product of the two largest.
+\href{https://math.colgate.edu/~integers/v115/v115.pdf}{Bibby, Vyncke and
+Zelinsky, \emph{Integers} 21 (2021), A115}, study the third largest,
+products of primes and pairs with mutual divisor-sum divisibilities.
+These are direct precedents for tracking which component can supply a prime.
+An upper bound on the second largest prime alone cannot upper-bound
+the largest.
+
+\href{https://mathoverflow.net/questions/463397/}{MathOverflow question
+463397}, including Daniel Weber's comment of 3 February 2024, discusses
+$abc$ and the prime divisors of expressions $p^a+1$. This is a precedent for using $abc$ on components. I did not find
+the manuscript's primitive triple, exponents or resultant argument there.
+
+\entry{What the originality search should test}
+The distinctive combination is reduction of $x=zP$, division by the
+common factor of the triple, use of $\sqrt A/\rad(A)$, then a resultant
+$\Res_X(TX^k-1,z(1+\cdots+X^4)+d)$ at $T=(1-r)h$. Its positivity at
+$h$, the operator $4-T\,d/dT$, and the congruence modulo $r^3$ when
+$k=1$ supply the gains. Resultants, Taylor expansion and positivity are
+standard tools. No claim of inventing any of them is justified.
+
+\href{https://arxiv.org/abs/2505.13991}{Lichtman's statement of $abc$}
+explains the normalization. His almost-all assertion alone does not imply
+the required uniform input. The review treats both numerical instances
+as explicit assumptions throughout.
+
+\head{02\quad / \quad HARMONIC NUMBERS}{How much of the square test was already known?}
+\entry{The restriction of Ore's conjecture}
+\doi{10.1080/00029890.1948.11999315}{Ore (1948)} is the source of the
+harmonic-divisor problem. The observation that a perfect number is harmonic
+and Euler's parity argument put every odd perfect number in the class
+$v_2(\tau)=1$. The two logical arrows in Section 2 are elementary.
+Excluding this subclass is a sufficient condition. Neither a strict
+logical separation from Ore's conjecture nor a reverse implication has
+been demonstrated.
+
+\doi{10.1090/S0025-5718-10-02337-9}{Cohen and Sorli (2010)}, Lemmas 2
+and 3, give the component argument using $p^a\sigma(p^a)\mid n\tau(n)$
+and the condition $p^a\equiv1\bmod4$ on exact prime powers of an odd
+harmonic number. Their lower bound concerns the integer $n$. Our
+computation concerns the square $m$ in a relaxed problem. Only matching
+makes $n=mx$ a harmonic number by the geometric-sum identity.
+
+\entry{Denominators and extension algorithms}
+\href{https://www.fq.math.ca/Scanned/36-5/cohen.pdf}{Cohen and Sorli,
+\emph{Harmonic seeds} (1998)}, use denominator factors to constrain
+possible extensions. Their
+\href{https://www.fq.math.ca/Scanned/39-1/errata.pdf}{2001 errata}
+correct program output about squarefree multiples. The manuscript uses
+none of those counts.
+\doi{10.1090/S0025-5718-03-01554-0}{Goto and Shibata (2004)} provide
+a related computational reference. In
+\href{https://www.ma.noda.tus.ac.jp/u/tg/files/uts.pdf}{Goto's slides,
+pp.~17 and 22}, primes in the denominator of $H(n)$ guide the search and
+the numerator restricts possible extensions by $p^a$ when $p\nmid n$.
+These slides were checked visually. Numerator and denominator filtering
+have clear prior art.
+
+\entry{The exact comparison}
+For $H(m)=A/B$ reduced, set $d=(x+1)/2$. Integrality of $xA/(dB)$ is
+equivalent to $d\mid A$ and $B\mid x$. When $x=q$ and $q\nmid m$,
+multiplicativity already gives $H(mq)=2qH(m)/(q+1)$. In this case
+$B$ can only be $1$ or $q$ for a solution. The matched condition also
+permits $q\mid m$, with $x=q^{v_q(m)+1}$, by doubling the geometric sum.
+The unified parametrization and its computational use merit attention.
+The identity by itself is elementary.
+
+\doi{10.1080/00029890.2019.1584515}{Holdener and Rachfal (2019)}
+connect odd perfection to a deficient-perfect divisor. A
+\href{https://math.stackexchange.com/questions/3865278/}{public discussion}
+also gives the specific divisor construction. The manuscript proves the
+reduction directly. The extension $K\ne\tau(m)$ is the relevant
+distinction. In particular, a formal solution with composite $x$ need
+not have $H(mx)=K$.
+
+\head{03\quad / \quad EXISTING RADICAL BOUNDS}{Repeated prime factors and the Taylor comparison}
+\entry{Which gcd is being bounded?}
+Suppose $N=mq$ is odd perfect, $q$ prime and $q\nmid m$. Here
+$g=\gcd(m,\sigma(m))=\sigma(m)/q$.
+\href{https://math.colgate.edu/~integers/n39/n39.pdf}{Broughan,
+Delbourgo and Zhou (2013)} bound the Euler index from below by $315$.
+\href{https://arxiv.org/abs/2202.08116}{Dris (2022)} studies the gcd
+of the non-Euler part with its divisor sum, among other quantities.
+These are antecedents for $g$ itself. A bound on $g$ alone need not
+force repeated prime copies, since $g$ could be squarefree.
+
+\entry{What follows by substitution}
+For $R=\rad(m)$, one has $g/\rad(g)\ge m/\rad(N)$ and $N\ll m^{3/2}$
+by Acquaah--Konyagin. Thus $\rad(N)\ll N^\beta$ yields exponent
+$1-3\beta/2$ on $m$.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source for the radical & $\beta$ & Exponent for $g/\rad(g)$\\
+\midrule
+\href{https://math.dartmouth.edu/~carlp/LucaPomeranceNYJM.pdf}{Luca--Pomerance (2010)} & $17/26$ & $1/52$\\
+\doi{10.1142/S1793042116500378}{Klurman (2016)} & $9/14$ & $1/28$\\
+\href{https://hexagonmath.org/pdf/2612.01892v1}{Taylor (2026), preprint, eq.~(1)} & $73/122$ & $25/244$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\href{https://www.fq.math.ca/Papers1/50-3/PhEllia.pdf}{Ellia (2012)}
+also gives a $\sqrt N$ bound subject to restrictions on the Euler prime.
+Klurman's and Taylor's applications of $abc$ concern perfect values of
+polynomials or forms. Their use of $abc$ is an important precedent even
+though their stated outputs differ.
+
+\entry{A stronger comparison inside the preprint}
+Taylor's equation (2) gives $q^{49}R^{120}\ll m^{72}$. Solve directly
+for $R$ to get
+\[
+ \frac{g}{\rad(g)}\ge\frac{m}{qR}\gg m^{2/5}q^{-71/120}.
+\]
+This gives $5/48$ using $q\ll m^{1/2}$. With the manuscript's conditional
+$q\ll m^{5/11}$, the exponent is $173/1320$. Both are deductions from
+an additional preprint input. I inspected Taylor's displayed statement
+and method, without independently certifying the preprint.
+
+\entry{Implication for positioning}
+Avoid presenting $1/22$ as a record for odd perfect numbers. The harmonic
+result allows a variable numerator. For the internal prime one separately
+has $g/\rad(g)\ge m^{1/8}/K$ by elementary divisibility. Combining the
+two different cases for perfect numbers gives $1/8$ with both inputs.
+The manuscript's main theorem uses neither Taylor inequality.
+
+\head{04\quad / \quad FINITENESS AND COMPUTATION}{What did the searches add?}
+\entry{Fixed numbers of distinct primes}
+For ordinary odd harmonic integers, apply
+\href{https://mathdept.byu.edu/~pace/upper_bound_web.pdf}{Nielsen (2003),
+Theorem 1}, with reduced denominator $D(n)$. At fixed $k=\omega(n)$
+the inequalities $D(n)\le\tau(n)\le(1+\log_2 n)^k$ and
+$n<(D(n)+1)^{4^k}$ imply finiteness. No restriction on $v_2(\tau(n))$
+is needed.
+
+\href{https://mathdept.byu.edu/~pace/BestBound_web.pdf}{Nielsen (2015),
+equation (1) and Theorem 1.6}, is closer still. Take the odd bases
+$p_1,\ldots,p_k,x$ with exponents $a_1,\ldots,a_k,1$ and coefficients
+$K,2\tau(m)$ in his geometric-sum equation. The product of the powered
+bases is $mx$. Dropping denominator factors from his bound gives at most
+$(K+1)^{2^{2k+2}}$. Since $K<2\tau(m)$, a power of a logarithm again
+suffices at fixed $k$. The manuscript uses the exponent $2^{2k+1}-1$
+on a different base $8(2k+1)K$, retaining a factor $\rad(m)^2$ on the
+left. The direct proof also covers $x=p_i$ without any convention about
+duplicated bases. Neither estimate uniformly improves all factors of
+the other.
+
+\entry{Perfect and spoof perfect subcases}
+The \href{https://mathdept.byu.edu/~pace/Spoof_web.pdf}{BYU Computational
+Number Theory Group (2022)}, Theorem 6.2, proves a fixed-base finiteness
+theorem for nontrivial primitive odd spoof perfect factorizations,
+including signed bases. Its classification for fewer than seven bases
+is relevant when $K=\tau(m)$. A formal harmonic solution permits a
+rational value $2\tau(m)/K$ different from two.
+
+\doi{10.12921/cmst.2021.0000005}{T\'oth (2021), Theorem 1}, gives a
+$10^{12}$ cutoff on the ordinary part in his spoof perfect setting apart
+from Descartes' example. His
+\href{https://math.colgate.edu/~integers/z19/z19.pdf}{2025 article}
+also treats spoof multiperfect numbers. For deficient-perfect integers,
+\doi{10.4064/cm133-2-8}{Tang, Ren and Li (2013)} treat at most two
+distinct primes, \href{https://www.cambridge.org/core/journals/bulletin-of-the-australian-mathematical-society/article/on-deficientperfect-numbers/146C6AF556E1D0D593F8FBDC786B9F00}{Tang and Feng (2014)}
+exclude the odd three-prime case, and
+\href{https://math.colgate.edu/~integers/x5/x5.pdf}{Yang and Togb\'e (2023)}
+identify $3003^2$ in the odd four-prime case.
+
+\entry{The broader calculation}
+The search fixes $m\le10^{18}$ and allows all $K$. It recovers $3003^2$
+and $1001^2$ with the same $x=22021$. The latter has $2\tau(m)/K=18/13$.
+Its construction follows from Descartes by removing $9$, so the
+exhaustiveness of the variable-$K$ enumeration is more informative than
+the example itself. The separate two-prime calculation also allows every
+$K$. Neither counts all odd harmonic numbers up to a new size threshold.
+
+\head{05\quad / \quad SEARCH RECORD}{Coverage, limitations and remaining checks}
+\entry{Search performed on 20 December 2026}
+The original search log records 146 query strings in
+69 groups, comprising 137 web queries and nine arXiv literature queries.
+It retains 395 distinct URL strings parsed from the discovery results.
+Multiple URLs can represent the same paper. These are leads, not a count
+of reviewed publications. Results were screened by title, abstract,
+theorem or relevant passage according to proximity to the claim.
+The linked comparisons on the preceding pages are the selected evidence.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}p{.265\linewidth}@{\hspace{.022\linewidth}}p{.69\linewidth}@{}}
+\toprule
+Query groups & Topics and alternate formulations\\
+\midrule
+a, d, r, h6--h8, u & largest prime, Euler factor, prime powers, rational $abc$,
+resultants, $5/16$, $16/51$, decimal variants, radical estimates\\
+b, p, t, h2, h5 & Ore, harmonic seeds, odd exponents, prime support,
+denominator of abundancy, rational multiperfect numbers\\
+c, s, h1, h3--h4, h9 & spoof perfect factorizations, deficient-perfect divisors, gcds,
+Descartes, $22021$, $1001$, searches and recent preprints\\
+a2, l2--l4, g & arXiv searches across related topics and targeted
+bibliographic or definition checks\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\entry{Evidence quality}
+Text or selected pages were inspected for the two Nielsen papers, the BYU
+paper, Cohen--Sorli and their errata, Goto's slides, Bibby--Vyncke--Zelinsky,
+Luca--Pomerance, Taylor, Dris, Broughan and coauthors, T\'oth and
+Yang--Togb\'e. Abstracts, publication records, previews or secondary
+corroboration were used for some other comparisons, including
+the journal version of Acquaah--Konyagin, Klurman, Holdener--Rachfal and the two Tang papers.
+The $abc$ source supplies a definition only.
+\doi{10.1017/S0004972726101324}{Hasanalizade's infinitary version}
+changes the divisor set. The
+\href{https://hexagonmath.org/pdf/2611.00332v2}{bounds on shifted abundancy
+indices} concern other quantities. These nearby hits were not used to
+establish a prime-factor exponent.
+
+\entry{Limits and next review}
+The search was predominantly in English. Index-directed queries for
+MathSciNet and zbMATH did not produce reliable direct coverage. No
+exhaustive subscription-index, thesis, non-English, private manuscript
+or newly unindexed preprint search is implied. Public discussion threads
+establish that an idea circulated, not that a theorem was proved.
+A fresh specialist review should trace citations to Acquaah--Konyagin
+and Klurman, check recent versions of the preprints, and seek equivalent
+bounds on $q$ in terms of $N/q$. In particular,
+$q\ll(N/q)^{5/11}$ is equivalent to $q\ll N^{5/16}$.
+The draft contains no assertion of priority.
+\end{document}

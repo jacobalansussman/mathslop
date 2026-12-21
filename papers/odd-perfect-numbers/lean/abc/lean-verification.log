@@ -1,0 +1,36 @@
+abc-lean-verified/OddPerfectABC.lean:33:22: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+abc-lean-verified/OddPerfectABC.lean:62:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+abc-lean-verified/OddPerfectABC.lean:115:59: warning: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+abc-lean-verified/OddPerfectABC.lean:354:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+abc-lean-verified/OddPerfectABC.lean:354:25: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+abc-lean-verified/OddPerfectABC.lean:1037:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+abc-lean-verified/OddPerfectABC.lean:1037:22: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OddPerfectABC.largest_prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

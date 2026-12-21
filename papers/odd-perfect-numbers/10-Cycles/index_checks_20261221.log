@@ -1,0 +1,22 @@
+Large output · 2026-12-21 · research checks
+g++ (Debian 14.2.0-19) 14.2.0
+SymPy 1.14.0
+44e2b0bcedbd642b71afdc9eeaee35a54ece6dbb20a3bcac59574273bc647a26  allcost
+0e1144b7bc144fa207a563a010fe7a906c24f6b1d24c6f770aa68356bea38bc7  m100
+c1633cc9961ec1e8d9578e39ce20132eaf00cdd1f9bbaa4fd84dca9a6ca510a0  finalreport
+439e790258e34d4aaf2a08dbedeb297cfe7bcf34e39d2764750ebd6cc9692aa9  factors
+cube 30323 60647 6392117
+cube 63310 63311 5949049
+square hits 102427
+K 100 work 464396882140 rows 4498 selected 242280 primes 98061 absent 5885670 misses 0 max 100 at 89183 trivial through 90
+direct hits 2130065578 squares 642993
+selected 242280 pairs 2173144 orbit steps 464394708996 cubes 2
+lengths 7499999 last requiring trivial bound 90 first above 101 needing >99 89183 total 1919
+simultaneous via split base [(1321, 14)]
+nonspecial split sinks 871
+total candidate arrows 108052
+joint lower bound 2 1267851222439074596701736722524538316471526974554112/610720399963277545870034327477198946244865085140625
+min powers 2 retained 324 incoming upper bounds [(0, 171), (1, 50), (2, 19), (3, 8), (4, 76)] multi 103 total cap 416
+joint lower bound 6 98982956151850609585357016979951455707384213084831744/49468352397025481215472780525653114645834071896390625
+min powers 6 retained 460 incoming upper bounds [(0, 242), (1, 77), (2, 28), (3, 15), (4, 98)] multi 141 total cap 570
+Reversed generator sample matched byte for byte, 38 direct and 483 lift rows. Both cube cases rechecked with n_order, isprime and modular powers at r^3 and r^4.

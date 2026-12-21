@@ -1,0 +1,44 @@
+'MultiplierTransfer.tau_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.tau_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.tau_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.geometric_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../src/MultiplierTransferCanonicalV8.lean:135:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferCanonicalV8.lean:135:1: warning: Unused tactic linter: `congr 1` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+../src/MultiplierTransferCanonicalV8.lean:135:9: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransfer.matched_harmonic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.normalized_formal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.harmonic_rational_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.perfect_sigma_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.rational_matched_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferCanonicalV8.lean:233:73: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransfer.odd_pow_mod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.odd_geom_mod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.odd_perfect_euler_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.odd_perfect_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.odd_perfect_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.weakened_ore_no_odd_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_tau_mod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.global_matched_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.direct_matched_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.canonical_formal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.canonical_matched_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.no_unit_square_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0

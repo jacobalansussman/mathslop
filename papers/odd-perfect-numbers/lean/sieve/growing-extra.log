@@ -1,0 +1,73 @@
+GrowingCutoffCore.lean:21:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+GrowingCutoffCore.lean:22:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+GrowingCutoffCore.lean:38:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'OPN.prime_receiver_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.no_first_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.overlap_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GrowingCutoffCore.lean:105:30: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+GrowingCutoffCore.lean:125:5: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OPN.overlap_scale_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.bad_labels_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GrowingCutoffCore.lean:224:26: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+GrowingCutoffCore.lean:229:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+GrowingCutoffCore.lean:247:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+GrowingCutoffCore.lean:247:51: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OPN.exceptional_labels_from_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+GrowingCutoffCore.lean:261:37: warning: Variable name `hm0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+GrowingCutoffCore.lean:352:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+GrowingCutoffCore.lean:352:22: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OPN.integrate_many_overlap_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.harmonic_coprime_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.product_split_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.finite_crossing_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.growth_from_mass_at_large_prime' depends on axioms: [propext, Classical.choice, Quot.sound]

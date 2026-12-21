@@ -1,0 +1,5 @@
+'MultiplierTransfer.geometric_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0

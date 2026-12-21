@@ -1,0 +1,4 @@
+'MultiplierTransferCubic.deficient_prime_three_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.conditional_cubic_counterexample_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

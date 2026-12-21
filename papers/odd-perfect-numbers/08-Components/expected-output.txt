@@ -1,0 +1,26 @@
+Two fully cancelled non-3 primes in explicit example, root 5579301
+Denominator regression through 20000, by number of fully cancelled non-3 primes {0: 7880, 1: 97}
+I.3   X = 61 D = [31, 33, 35, 37] all excluded
+I.3   X = 97 D = [49, 51, 53, 55, 57] all excluded
+I.3   chains for 7 and 13 checked
+II    j= 2 s= 7 D= 13 q=[13, 97] bases=44 ratio=0.976178234
+II    j= 2 s=13 D=  - q=[0] bases=34 ratio=0.895397279
+II    j= 4 s= 7 D= 91 q=[13, 97] bases=55 ratio=0.773910577
+II    j= 4 s= 7 D= 97 q=[97] bases=50 ratio=0.823269896
+II    j= 4 s= 7 D=119 q=[17] bases=32 ratio=0.938761492
+II    j= 4 s=13 D=  - q=[0] bases=36 ratio=0.898304385
+II    j= 6 s= 7 D=833 q=[17] bases=34 ratio=0.741827122
+II    j= 6 s= 7 D=839 q=[0] bases=57 ratio=0.776336352
+II    j= 6 s= 7 D=881 q=[881] bases=34 ratio=0.739261198
+II    j= 6 s= 7 D=917 q=[13] bases=50 ratio=0.844196327
+II    j= 6 s= 7 D=923 q=[13] bases=49 ratio=0.849464258
+II    j= 6 s=13 D=  - q=[0] bases=36 ratio=0.899400368
+II    j= 8 s= 7 D=  - q=[0] bases=56 ratio=0.998798408
+II    j= 8 s=13 D=  - q=[0] bases=36 ratio=0.900499028
+II    j=10 s= 7 D=  - q=[0] bases=55 ratio=0.992386682
+II    j=10 s=13 D=  - q=[0] bases=35 ratio=0.894718329
+II    j=12 s= 7 D=  - q=[0] bases=52 ratio=0.986809915
+II    j=12 s=13 D=  - q=[0] bases=33 ratio=0.891988379
+II    147 initial tests, 18 remaining rows, 11557 seed tests
+II    worst ratio 0.998798408, j >= 14 ratio at most 0.993557218
+Transfer identities and rational comparisons checked. Conditional exponent 19019/61011

@@ -1,0 +1,59 @@
+def OverlapElementary.F : ℕ → ℚ :=
+fun m => ↑m / (↑(OddPerfectDenominators.R m) * ↑(OddPerfectDenominators.D m) ^ 3)
+OverlapElementary.at_most_two_primes {n : ℕ} (hn : 1 < n) (ho : Odd n) (hc : n.primeFactors.card ≤ 2) :
+  n < OddPerfectDenominators.R n * OddPerfectDenominators.D n ^ 3
+OverlapElementary.F_lt_one {n : ℕ} (hn : 1 < n) (ho : Odd n) (hc : n.primeFactors.card ≤ 2) : OverlapElementary.F n < 1
+OverlapElementary.F_le_one {n : ℕ} (hn : 0 < n) (ho : Odd n) (hc : n.primeFactors.card ≤ 2) : OverlapElementary.F n ≤ 1
+OverlapElementary.block_factor_is_natural.{u_1} {ι : Type u_1} (s : Finset ι) (b : ι → ℕ) (hpos : ∀ i ∈ s, 0 < b i)
+  (hcop : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → (b i).Coprime (b j)) :
+  ∃ E, (∏ i ∈ s, ↑(OddPerfectDenominators.D (b i))) / ↑(OddPerfectDenominators.D (∏ i ∈ s, b i)) = ↑E
+OverlapElementary.pairs_block_bound.{u_1} {ι : Type u_1} (s : Finset ι) (b : ι → ℕ) (hpos : ∀ i ∈ s, 0 < b i)
+  (hodd : ∀ i ∈ s, Odd (b i)) (htwo : ∀ i ∈ s, (b i).primeFactors.card ≤ 2)
+  (hcop : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → (b i).Coprime (b j))
+  (hE : (∏ i ∈ s, ↑(OddPerfectDenominators.D (b i))) / ↑(OddPerfectDenominators.D (∏ i ∈ s, b i)) ≤ 215443) :
+  OverlapElementary.F (∏ i ∈ s, b i) ≤ 10 ^ 16
+OverlapElementary.pairs_no_shared_prime_bound.{u_1} {ι : Type u_1} (s : Finset ι) (b : ι → ℕ) (hpos : ∀ i ∈ s, 0 < b i)
+  (hodd : ∀ i ∈ s, Odd (b i)) (htwo : ∀ i ∈ s, (b i).primeFactors.card ≤ 2)
+  (hcop : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → (b i).Coprime (b j))
+  (hcross : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → ∀ (p : ℕ), Nat.Prime p → p ∣ b i → ¬p ∣ OddPerfectDenominators.S (b j)) :
+  OverlapElementary.F (∏ i ∈ s, b i) ≤ 1
+OverlapElementary.ten_deletions_log {n : ℕ} (h : OddPerfectDenominators.OPN n) (J : Finset ℕ) (hJ : J ⊆ n.primeFactors)
+  (hcard : J.card = 10)
+  (success :
+    ∀ p ∈ J,
+      have m := n / p ^ n.factorization p;
+      m ≤ 10 ^ 16 * OddPerfectDenominators.R m * OddPerfectDenominators.D m ^ 3) :
+  6 * Real.log ↑n ≤ 160 * Real.log 10 + 9 * Real.log ↑(OddPerfectDenominators.R n)
+OverlapElementary.ten_deletions_sharp {n : ℕ} (h : OddPerfectDenominators.OPN n) (J : Finset ℕ)
+  (hJ : J ⊆ n.primeFactors) (hcard : J.card = 10)
+  (success :
+    ∀ p ∈ J,
+      have m := n / p ^ n.factorization p;
+      m ≤ 10 ^ 16 * OddPerfectDenominators.R m * OddPerfectDenominators.D m ^ 3)
+  (luca : ↑(OddPerfectDenominators.R n) < 2 * ↑n ^ (17 / 26)) : ↑n ^ 3 < 2 ^ 234 * (10 ^ 16) ^ 260
+OverlapElementary.ten_deletions_impossible {n : ℕ} (h : OddPerfectDenominators.OPN n) (J : Finset ℕ)
+  (hJ : J ⊆ n.primeFactors) (hcard : J.card = 10)
+  (success :
+    ∀ p ∈ J,
+      have m := n / p ^ n.factorization p;
+      m ≤ 10 ^ 16 * OddPerfectDenominators.R m * OddPerfectDenominators.D m ^ 3)
+  (luca : ↑(OddPerfectDenominators.R n) < 2 * ↑n ^ (17 / 26)) (ochem : 10 ^ 1500 < n) : False
+OverlapElementary.original_weights_impossible (w : ℕ → ℝ)
+  (hw : ∀ (p : ℕ), Nat.Prime p → ¬2 ∣ p → 1 ≤ w p ∧ w p ≤ ↑p ^ 3)
+  (localTest :
+    ∀ (p : ℕ),
+      Nat.Prime p →
+        ¬2 ∣ p →
+          ↑p ^ 159 * ∏ q ∈ (OddPerfectABC.g p 160).primeFactors, w q ^ (OddPerfectABC.g p 160).factorization q ≤
+            10 ^ 16 * w p ^ 160) :
+  False
+'OverlapElementary.at_most_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.F_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.F_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.block_factor_is_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.pairs_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.pairs_no_shared_prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.ten_deletions_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.ten_deletions_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.ten_deletions_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.original_weights_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]

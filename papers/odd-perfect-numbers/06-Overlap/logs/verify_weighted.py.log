@@ -1,0 +1,7 @@
+kernel cases, bridges, bridges with t>0 126 150 13
+deletion checks 20736
+small supplier 4 (200, 25, 0, 97)
+small supplier 6 (296, 37, 0, 145)
+small supplier 8 (392, 49, 0, 193)
+large supplier (128, 16, 30, 61)
+coefficient checks passed

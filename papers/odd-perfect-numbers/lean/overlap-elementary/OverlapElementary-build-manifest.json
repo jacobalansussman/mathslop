@@ -1,0 +1,59 @@
+{
+  "created_utc": "2026-12-20T04:22:57.361068+00:00",
+  "lean_version": "4.37.1",
+  "lean_commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib_commit": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "clean_build_exit_code": 0,
+  "modules": [
+    "OddPerfectConditional",
+    "OverlapElementary",
+    "OverlapPairEstimates",
+    "OverlapBlocks",
+    "OverlapReduction",
+    "OverlapPairData",
+    "OverlapDeltaOne",
+    "OverlapFromPrimePowers",
+    "OverlapTwoPrime",
+    "OverlapBlockCorollary",
+    "OverlapWeights",
+    "OverlapTenDeletionBounds",
+    "OverlapAudit"
+  ],
+  "source_sha256": {
+    "OddPerfectConditional.lean": "2902639fc38d2883ee00214b9c7d1d3c69f04d6c59cc379724b3c88ee73ac5bb",
+    "OverlapElementary.lean": "b87762d09438b50171562239e8cfabf2d69fcd0fce4b4a2e5bd8602ca1b3a380",
+    "OverlapPairEstimates.lean": "7914d31d76016ca52ff78b21df5828701b717d59dbfbaaf436d740f1b2b542fc",
+    "OverlapBlocks.lean": "5eb2dca59aae047e891cd28010932ec253c12fcb4b9f70c647d31c5ace253b05",
+    "OverlapReduction.lean": "da91b9ea84a1999e29b91edae3b677c1fbf3b1ad9f3fad1f4a07379cc501db2e",
+    "OverlapPairData.lean": "904f8332e2e4e095217295ab6d8b1a8e02de1a2864b1f43e277ed042d77e2bfc",
+    "OverlapDeltaOne.lean": "0e7d9e945b56c5ee39c1508d64907804be227ea8af6932bf795d6888ee8602b4",
+    "OverlapFromPrimePowers.lean": "f9f69db7378a8511f9ce9666312a28c1598dd54e486d49de0b57536fd1ed9311",
+    "OverlapTwoPrime.lean": "e27752e23529d4a52d47e670442a082227f23d1be2a35166905025320730171d",
+    "OverlapBlockCorollary.lean": "178dacb3bce858166f1a06f8075247b32252bb44cb95373681e94364e3b82e72",
+    "OverlapWeights.lean": "8334933ee8490b6cadc928adef1d5ce8f21bc2eb1abafdcbbb37964d52bb25be",
+    "OverlapTenDeletionBounds.lean": "3e41c088cf5f7f67bfd4e34572709a3d29a87b2f0f0ec06c1a08412ea3b84921",
+    "OverlapAudit.lean": "b9191f4ceba38c969f505c3d62438c52d4320b85841ff55770c3c93b1de635f1"
+  },
+  "native_log_sha256": {
+    "OddPerfectConditional.log": "31d8ea9551f029279f9543184d0cd37536e3e072c8c1b46f3ad44fa1299428d3",
+    "OverlapElementary.log": "0d61a363aa1f26155ab665ca2f26dfd0a2820c59bb237c54343b328b2b9da601",
+    "OverlapPairEstimates.log": "ec36493edbae493df102f562777a0c66f1bd5b308391fba3e456fd658e7df389",
+    "OverlapBlocks.log": "78cf36fe9447a1343df32a30861605cdfd461fdf5898bada8132ce81c4111bf8",
+    "OverlapReduction.log": "39e9a66ffe0a0fd2aa807bc75b3919095e4c451ea7c8feffa929d5e236d8a51b",
+    "OverlapPairData.log": "8fded0ebef5df3a3d8f345ab687983f47b91190285ab620bb359e8bd89a31c7b",
+    "OverlapDeltaOne.log": "6be805f43f81739e7a51f20c25f13766b7da08381de86f506bb29667083d704d",
+    "OverlapFromPrimePowers.log": "3b0a5d136b3b2bef85405a004b0ff1405c349eb4d46bd09755bbbab2170fd5c4",
+    "OverlapTwoPrime.log": "f436d6d9771d31dd0fd9c32377a2bc121a2f2ff89c4f123ba4c6b80785d8aba1",
+    "OverlapBlockCorollary.log": "9a0b2401219224f8eecf31185f1e774c1588033602910ecb34c30b51de466da4",
+    "OverlapWeights.log": "12b60011a007b2010fd2a80b738dbee77c4209ab72cc75bcd44d2388b3f06637",
+    "OverlapTenDeletionBounds.log": "022aa774769c6d3d0a1c954cfc875faf24ccc602cedc9a2bc7d7c9723ec269fa",
+    "OverlapAudit.log": "37f65ac5b2d1136d892a217f9f6b3583588d3301942bbf3c15074dfabe220fa4"
+  },
+  "pdf_sha256": "fe796ac1b2ca365493ac227543d040540b5d9f4c902b21a032a3e41ea789828a",
+  "unsafe_source_tokens": [],
+  "verified_scope": "two-prime theorem; block corollaries; conditional ten deletions; universal one-weight obstruction",
+  "not_formalized": [
+    "finite four-level weight closure",
+    "pages 4-5 certificates"
+  ]
+}

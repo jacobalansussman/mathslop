@@ -1,0 +1,2 @@
+'DenCert.global_actual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenCert.restricted_from_actual_product' depends on axioms: [propext, Classical.choice, Quot.sound]

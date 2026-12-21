@@ -1,0 +1,12 @@
+m 5659641 sigma factors {3: 13, 13: 183, 61: 3783} abundancy 97/61
+block slope 5917/69741 quadratic gap 9779428256/4187737896741
+depth 1 distinct quadratic coefficients 2
+depth 2 distinct quadratic coefficients 4
+depth 4 distinct quadratic coefficients 16
+depth 8 distinct quadratic coefficients 256
+depth 12 distinct quadratic coefficients 4096
+root 3 repeat mass 5/8 pair mass 7/64
+root 13 repeat mass 5/8 pair mass 9/64
+root 61 repeat mass 1/2 pair mass 3/32
+central-case checks 13000
+All assertions passed.

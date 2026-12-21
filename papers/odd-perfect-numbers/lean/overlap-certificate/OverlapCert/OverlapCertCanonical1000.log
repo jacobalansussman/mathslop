@@ -1,0 +1,4 @@
+'OverlapCert.canonicalOK1000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK1000._native.native_decide.ax_1_1]

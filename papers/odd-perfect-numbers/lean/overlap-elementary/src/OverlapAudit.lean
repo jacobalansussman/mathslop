@@ -1,0 +1,24 @@
+import OverlapBlockCorollary
+import OverlapTenDeletionBounds
+import OverlapWeights
+#print OverlapElementary.F
+#check OverlapElementary.at_most_two_primes
+#check OverlapElementary.F_lt_one
+#check OverlapElementary.F_le_one
+#check OverlapElementary.block_factor_is_natural
+#check OverlapElementary.pairs_block_bound
+#check OverlapElementary.pairs_no_shared_prime_bound
+#check OverlapElementary.ten_deletions_log
+#check OverlapElementary.ten_deletions_sharp
+#check OverlapElementary.ten_deletions_impossible
+#check OverlapElementary.original_weights_impossible
+#print axioms OverlapElementary.at_most_two_primes
+#print axioms OverlapElementary.F_lt_one
+#print axioms OverlapElementary.F_le_one
+#print axioms OverlapElementary.block_factor_is_natural
+#print axioms OverlapElementary.pairs_block_bound
+#print axioms OverlapElementary.pairs_no_shared_prime_bound
+#print axioms OverlapElementary.ten_deletions_log
+#print axioms OverlapElementary.ten_deletions_sharp
+#print axioms OverlapElementary.ten_deletions_impossible
+#print axioms OverlapElementary.original_weights_impossible

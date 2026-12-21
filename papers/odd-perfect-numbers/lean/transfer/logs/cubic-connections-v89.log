@@ -1,0 +1,6 @@
+'MultiplierTransferCubic.abc_weight_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.original_cubic_abc_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.radical_coprime_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.supplier_radical_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.failure_supplier_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.failure_supplier_linear' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,29 @@
+Joint weight checks · 21 December 2026
+g++ (Debian 14.2.0-19) 14.2.0
+44e2b0bcedbd642b71afdc9eeaee35a54ece6dbb20a3bcac59574273bc647a26  allcost
+307aeec48222b40fa57df94dbe8cfd7859a0a2ebbc6ebb69c412ccf8ec044ac6  shortlist
+c7138694c45788adf8c190e947e604968da4d1641273554a5978df28a493c3e2  exceptions
+439e790258e34d4aaf2a08dbedeb297cfe7bcf34e39d2764750ebd6cc9692aa9  factors
+cube 6262 6263 2619223
+cube 6286 6287 827423
+cube 30323 60647 6392117
+cube 63310 63311 5949049
+B 10000000 groups 661158 steps 1067931092566 squares 226706 cubes 4
+small-base maximum 124
+max loss 2496 at 9390 short cases 98 last 810
+orders 107 checked 47843948 exact trials 677493 smooth 263068 exceptional 291561
+special exponent-one rows 332180
+exceptional 291561 even above 7 6 odd above 8 12
+subtract 1 c 7 h 180 odd 30 checked 886809 passes 205 diagnostic max log ratio 6.70869 at 8934923
+subtract 0 c 10 h 360 odd 60 checked 886809 passes 138 diagnostic max log ratio 9.91222 at 237373
+record 5 H 1 D 5
+record 5659641 H 2379 D 61
+record 26900273673 H 16653 D 61
+T 5000000 visited 2499999 row visits 1750537924 surviving denominators 827323 branches 411568 max rows 18 high 170456522370097452209721 at 3138989 max ratio 1342630576287/573^3 unresolved 0
+leaves 500 improvements 3 maximum 16653/61^3 at 26900273673
+listed cube orders and valuations passed
+sharp example 5813309 9 10445411
+sharp example 7873849 8 39296953
+hashes and regenerated smooth catalogue passed
+witness 26900273673 H 16653 D 61 U 114
+Reversed-generator pass on short lengths gave identical exception file and diagnostics. Recovered smooth rows match the earlier factors table after sorting.

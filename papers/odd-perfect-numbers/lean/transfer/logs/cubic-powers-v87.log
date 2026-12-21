@@ -1,0 +1,3 @@
+'MultiplierTransferCubic.exponent_transfer_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.cubic_denominator_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.large_exponent_cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

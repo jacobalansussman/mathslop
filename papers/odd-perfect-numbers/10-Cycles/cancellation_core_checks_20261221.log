@@ -1,0 +1,9 @@
+menu 27 core 63 max core prime 25646167
+rows 90 even 84 pair inequalities 1531
+activation [(5, 24), (13, 20), (17, 80)] minimum scaled even slack 52
+M 232 K 434312 rate 7/8
+half-price example 9 rows, excess factors 97 and 127, all paired outputs 1
+reachability examples 20
+disposal samples 1228 max rows 3
+Gemini arithmetic 31 2000037 < 10^6 I < 2000038
+Gemini arithmetic 37 2000064 < 10^6 I < 2000065

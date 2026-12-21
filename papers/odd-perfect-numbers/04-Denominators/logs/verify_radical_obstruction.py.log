@@ -1,0 +1,3 @@
+X 10000 k 1175 log(Q)/log(R) 2.072505 gap 7151.216 gap_positive True log(D)/log(R) 1.678247
+X 100000 k 9424 log(Q)/log(R) 2.043037 gap 75968.431 gap_positive True log(D)/log(R) 1.702412
+X 1000000 k 77949 log(Q)/log(R) 2.031311 gap 776956.292 gap_positive True log(D)/log(R) 1.74061

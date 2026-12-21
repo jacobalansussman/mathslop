@@ -1,0 +1,8 @@
+'MultiplierTransferResultants.certificate_k1' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferResultants.weighted_resultant_k1' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferResultants.third_carry_identity' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferResultants.third_carry_divisibility' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferResultants.numerator_gt_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferResultants.multiplier_prime_divides_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferResultants.supplier_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferResultants.supplier_data' depends on axioms: [propext, Classical.choice, Quot.sound]

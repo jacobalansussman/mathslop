@@ -1,0 +1,15 @@
+'OverlapCert.tableOK1000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ tableOK1000._native.native_decide.ax_1_1]
+'OverlapCert.finiteOK1000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ finiteOK1000._native.native_decide.ax_1_1]
+'OverlapCert.actual_all1000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ actual_all1000._native.native_decide.ax_1_1,
+ finite1000._native.native_decide.ax_1_1,
+ finiteOK1000._native.native_decide.ax_1_1,
+ tableOK1000._native.native_decide.ax_1_1]

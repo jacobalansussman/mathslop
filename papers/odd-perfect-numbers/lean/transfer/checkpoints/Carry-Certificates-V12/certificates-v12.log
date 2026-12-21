@@ -1,0 +1,100 @@
+../src/MultiplierTransferCertificatesV12.lean:4:16: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferCertificatesV12.lean:5:10: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferCertificatesV12.lean:5:14: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferCertificatesV12.lean:5:16: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferCertificates.certificate21' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.certificate22' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferCertificatesV12.lean:22:16: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferCertificatesV12.lean:23:10: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferCertificatesV12.lean:23:14: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferCertificatesV12.lean:23:16: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferCertificates.certificate41' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.certificate42' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.certificate43' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.certificate44' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferCertificatesV12.lean:69:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferCertificatesV12.lean:69:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted21' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferCertificatesV12.lean:74:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferCertificatesV12.lean:74:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted22' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferCertificatesV12.lean:79:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferCertificatesV12.lean:79:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted41' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferCertificatesV12.lean:84:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferCertificatesV12.lean:84:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted42' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferCertificatesV12.lean:89:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferCertificatesV12.lean:89:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted43' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferCertificatesV12.lean:94:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferCertificatesV12.lean:94:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted44' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.table41' depends on axioms: [propext]
+'MultiplierTransferCertificates.table42' depends on axioms: [propext]
+'MultiplierTransferCertificates.table43' depends on axioms: [propext]
+'MultiplierTransferCertificates.table44' depends on axioms: [propext]

@@ -1,0 +1,78 @@
+'OverlapCert.criterion100' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK100._native.native_decide.ax_1_1,
+ finite100._native.native_decide.ax_1_1,
+ finiteOK100._native.native_decide.ax_1_1,
+ supportOK100._native.native_decide.ax_1_1,
+ tableOK100._native.native_decide.ax_1_1]
+'OverlapCert.criterion450' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK450._native.native_decide.ax_1_1,
+ finite450._native.native_decide.ax_1_1,
+ finiteOK450._native.native_decide.ax_1_1,
+ supportOK450._native.native_decide.ax_1_1,
+ tableOK450._native.native_decide.ax_1_1]
+'OverlapCert.criterion1000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK1000._native.native_decide.ax_1_1,
+ finite1000._native.native_decide.ax_1_1,
+ finiteOK1000._native.native_decide.ax_1_1,
+ supportOK1000._native.native_decide.ax_1_1,
+ tableOK1000._native.native_decide.ax_1_1]
+'OverlapCert.criterion1600' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK1600._native.native_decide.ax_1_1,
+ finite1600._native.native_decide.ax_1_1,
+ finiteOK1600._native.native_decide.ax_1_1,
+ supportOK1600._native.native_decide.ax_1_1,
+ tableOK1600._native.native_decide.ax_1_1]
+'OverlapCert.four_sufficient_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK100._native.native_decide.ax_1_1,
+ canonicalOK1000._native.native_decide.ax_1_1,
+ canonicalOK1600._native.native_decide.ax_1_1,
+ canonicalOK450._native.native_decide.ax_1_1,
+ finite100._native.native_decide.ax_1_1,
+ finite1000._native.native_decide.ax_1_1,
+ finite1600._native.native_decide.ax_1_1,
+ finite450._native.native_decide.ax_1_1,
+ finiteOK100._native.native_decide.ax_1_1,
+ finiteOK1000._native.native_decide.ax_1_1,
+ finiteOK1600._native.native_decide.ax_1_1,
+ finiteOK450._native.native_decide.ax_1_1,
+ supportOK100._native.native_decide.ax_1_1,
+ supportOK1000._native.native_decide.ax_1_1,
+ supportOK1600._native.native_decide.ax_1_1,
+ supportOK450._native.native_decide.ax_1_1,
+ tableOK100._native.native_decide.ax_1_1,
+ tableOK1000._native.native_decide.ax_1_1,
+ tableOK1600._native.native_decide.ax_1_1,
+ tableOK450._native.native_decide.ax_1_1]
+'OverlapCert.shared_prime_cutoff450' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK450._native.native_decide.ax_1_1,
+ finite450._native.native_decide.ax_1_1,
+ finiteOK450._native.native_decide.ax_1_1,
+ supportOK450._native.native_decide.ax_1_1,
+ tableOK450._native.native_decide.ax_1_1]
+'OverlapCert.prime_factor_cutoff1600' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK1600._native.native_decide.ax_1_1,
+ finite1600._native.native_decide.ax_1_1,
+ finiteOK1600._native.native_decide.ax_1_1,
+ supportOK1600._native.native_decide.ax_1_1,
+ tableOK1600._native.native_decide.ax_1_1]
+OverlapCert.four_sufficient_tests (m : ℕ) (hm : 0 < m) (ho : Odd m) (hfour : ¬4 ∣ (ArithmeticFunction.sigma 1) m)
+  (hI : I m < 2) (ht : Test100 m ∨ Test450 m ∨ Test1000 m ∨ Test1600 m) : m ≤ 10 ^ 16 * R m * D m ^ 3
+OverlapCert.shared_prime_cutoff450 (m : ℕ) (hm : 0 < m) (ho : Odd m) (hfour : ¬4 ∣ (ArithmeticFunction.sigma 1) m)
+  (hI : I m < 2) (hcommon : ∀ p ∈ (m.gcd ((ArithmeticFunction.sigma 1) m)).primeFactors, p ≤ 450) :
+  m ≤ 10 ^ 16 * R m * D m ^ 3
+OverlapCert.prime_factor_cutoff1600 (m : ℕ) (hm : 0 < m) (ho : Odd m) (hfour : ¬4 ∣ (ArithmeticFunction.sigma 1) m)
+  (hI : I m < 2) (hprimes : ∀ p ∈ m.primeFactors, p ≤ 1600) : m ≤ 10 ^ 16 * R m * D m ^ 3

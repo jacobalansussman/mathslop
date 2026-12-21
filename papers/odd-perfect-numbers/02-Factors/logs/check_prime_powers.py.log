@@ -1,0 +1,6 @@
+Prime pairs (j,r) tested: 132
+Nontrivial roots at prime sources: 49709
+Contributions from levels >= 3: 12
+Largest valuation, (p,j,r): (4, (2819, 3, 19))
+Shared level, j, r, sample sources: (3, 23, 47, [18301, 40847])
+PASS for finite multiplicity checks only.

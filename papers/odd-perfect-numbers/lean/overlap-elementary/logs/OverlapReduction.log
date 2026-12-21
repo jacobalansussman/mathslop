@@ -1,0 +1,21 @@
+./OverlapReduction.lean:37:43: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+./OverlapReduction.lean:37:58: warning: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OverlapElementary.cross_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.two_prime_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.reduced_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.reduction_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.determinant_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.determinant_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.divisibility_max_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.divisibility_half_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.power_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

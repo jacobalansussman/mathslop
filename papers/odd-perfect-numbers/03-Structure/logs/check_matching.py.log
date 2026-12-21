@@ -1,0 +1,4 @@
+Packing bound through 11999 checked on all odd inputs.
+3000 balanced matrices passed. Largest sample split / (low + 1): 3.986381
+Abstract binary-tree illustration passed. No number-theoretic realization assumed.
+79328 exact integer cut examples, including clipped internal valuations.

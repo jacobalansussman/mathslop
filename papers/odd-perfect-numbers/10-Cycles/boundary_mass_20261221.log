@@ -1,0 +1,25 @@
+Boundary mass computation, 2026-12-21
+g++ (Debian 14.2.0-19) 14.2.0
+Python 3.12.16
+SymPy 1.14.0
+17932c85d0a513130bf999e61ce79b0c1fdbac35b9ff392e54f9ae79348d629f  pairs10
+d6980e474f6986bfe6ec971e4540fbd282ec3d199d5789b55e90c6aeb28caec0  lens
+439e790258e34d4aaf2a08dbedeb297cfe7bcf34e39d2764750ebd6cc9692aa9  factors
+336791 candidates 340834
+37661 candidates 38417
+13 candidates 46
+3:219303 5:5948 6:37433 7:130 9:90 10:114 11:6 13:3 14:3 15:11 17:1 18:7 19:2 21:4 25:2 26:1 27:3 30:1 31:1 38:1 39:1 42:1 45:1 49:1 
+special exponent-one rows 332180
+cut 5000 c 2 h 0 odd 15 checked 593556 passes 19 diagnostic max log ratio 1.98446 at 13259
+cut 97 c 3 h 0 odd 15 checked 595105 passes 32 diagnostic max log ratio 2.87691 at 2963
+cut 7 c 6 h 10 odd 15 checked 595208 passes 100 diagnostic max log ratio 5.92823 at 163
+cut 0 c 7 h 180 odd 30 checked 595248 passes 199 diagnostic max log ratio 6.69329 at 8934923
+restricted catalogue 3168 pure,one-special (5, 7)
+restricted catalogue 5002 pure,one-special (6, 8)
+restricted catalogue 10006 pure,one-special (8, 11)
+restricted catalogue 1000000 pure,one-special (9, 12)
+small trial-division rows 77
+example G,D 857888337103493407 212995634745236778004504312927
+totient sum sanity checks 3851
+nonprimitive part sanity checks 310
+Repeated lengths, length diagnostics, factors and charge output matched byte for byte. The audit includes additional small tests of the separate large-index lemma.

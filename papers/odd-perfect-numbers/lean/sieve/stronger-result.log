@@ -1,0 +1,42 @@
+StrongerResult.lean:28:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+StrongerResult.lean:28:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OPNTable.exceptional_count_30quintillion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ strong_broad_saving_rounded._native.native_decide.ax_1_1,
+ strong_broad_saving_rounded._native.native_decide.ax_1_2,
+ strong_broad_saving_rounded._native.native_decide.ax_1_3,
+ strong_broad_saving_rounded._native.native_decide.ax_1_4,
+ strong_broad_saving_rounded._native.native_decide.ax_1_5,
+ strong_broad_tail_rounded._native.native_decide.ax_1_1,
+ strong_budget_small_enough._native.native_decide.ax_1_1,
+ strong_checked_all_losses._native.native_decide.ax_1_1,
+ strong_checked_trace._native.native_decide.ax_1_1,
+ strong_error_and_exception_budget._native.native_decide.ax_1_1,
+ strong_exp_tail_lt_seventeen._native.native_decide.ax_1_1,
+ strong_grid_root_inv_bound._native.native_decide.ax_1_1,
+ strong_log_min_prime_large._native.native_decide.ax_1_1,
+ strong_log_mode_le._native.native_decide.ax_1_2,
+ strong_log_mode_le._native.native_decide.ax_1_3,
+ strong_loss_row_zero._native.native_decide.ax_1_1,
+ strong_loss_row_zero._native.native_decide.ax_1_2,
+ strong_terminal_grid_value._native.native_decide.ax_1_1,
+ strong_trace_close_nat._native.native_decide.ax_1_1,
+ strong_xGrid_start._native.native_decide.ax_1_1,
+ checkedPrefixes._native.native_decide.ax_1_1,
+ checkedWeightSteps._native.native_decide.ax_1_1,
+ checked_factors._native.native_decide.ax_1_1,
+ checked_integral_definition._native.native_decide.ax_1_1,
+ checked_logs_match._native.native_decide.ax_1_1,
+ checked_prime_scans._native.native_decide.ax_1_1,
+ exceptional_count_30quintillion._native.native_decide.ax_1_1,
+ exp_eight_lt._native.native_decide.ax_1_1,
+ integral_starts_both._native.native_decide.ax_1_1,
+ log_cutoffs._native.native_decide.ax_1_1,
+ short_certificate_checked._native.native_decide.ax_1_1,
+ theta_from_RR._native.native_decide.ax_1_1,
+ upper_table_checked._native.native_decide.ax_1_1]

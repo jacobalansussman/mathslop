@@ -1,0 +1,6 @@
+local parity patterns 4080
+eligible 3134 with pairs 262 arrows 0 max depth 0 max children 0
+second grid eligible 407 with pairs 170 arrows 242 max depth 2 max children 2
+example {7: 2, 67: 2, 45589: 2, 3720275077: 2} U,D,P,Z 16344356667211654533 13840446648547355929 1 4504111315453800106892886966 pure arrows {7: 67, 67: 45589, 45589: 3720275077}
+example {7: 2, 67: 2, 13: 2, 686117: 2} U,D,P,Z 601962693741 470756537689 1 2960694175924686 pure arrows {7: 67, 67: 686117, 13: 686117}
+all checks passed

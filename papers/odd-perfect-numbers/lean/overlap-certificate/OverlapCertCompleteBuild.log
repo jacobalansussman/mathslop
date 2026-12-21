@@ -1,0 +1,359 @@
+Collected successful build and axiom logs; each section is an original successful log.
+
+===== OverlapCert/RecoveryBuild.log =====
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+CHECK DenCertEngine
+CHECK DenCertParity
+'DenCert.admissible_of_not_four_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertSigma
+'DenCert.sigmaPower_eq_sigma_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenCert.at_most_one_even_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertProduct
+'DenCert.product_one_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertGlobal
+'DenCert.global_diagonal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertComposition
+'DenCert.global_actual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenCert.restricted_from_actual_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertValuation
+'DenCert.val_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertOrder
+'DenCert.checked_order_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertLTE
+'DenCert.checked_geom_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK OverlapCertEngine
+CHECK OverlapCertBridges
+OverlapCert/OverlapCertBridges.lean:18:45: warning: This simp argument is unused:
+  toOld
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [orderCheck, DenCert.orderCheck, val_eq_old]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OverlapCert.modelVal_eq_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapCert.cutoff_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK OverlapCertSplit
+OverlapCert/OverlapCertSplit.lean:7:54: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OverlapCert.denominator_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapCert.sigma_denominator_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapCert.denominator_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK OverlapCertTransfer
+OverlapCert/OverlapCertTransfer.lean:34:18: warning: Variable name `hG` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hG
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OverlapCert/OverlapCertTransfer.lean:34:31: warning: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OverlapCert/OverlapCertTransfer.lean:57:31: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OverlapCert/OverlapCertTransfer.lean:79:18: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OverlapCert.local_to_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapCert.sufficient_test4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapCert.sufficient_test5' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK OverlapCertSemantic
+'OverlapCert.modelT_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== OverlapCert/OverlapCertLocalAll.log =====
+'OverlapCert.actual_local_all_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== OverlapCert/OverlapCertCharging.log =====
+OverlapCert/OverlapCertCharging.lean:32:17: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+'OverlapCert.charging_one_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== OverlapCert/OverlapCertGlobalCharging.log =====
+'OverlapCert.global_charging' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== OverlapCert/OverlapCertCanonical.log =====
+OverlapCert/OverlapCertCanonical.lean:78:10: warning: This simp argument is unused:
+  F
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [self_sigma_factorization (hc r hr).1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OverlapCert.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== OverlapCert/OverlapCertProduct.log =====
+'OverlapCert.actual_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== OverlapCert/OverlapCertComposition.log =====
+'OverlapCert.small_prime_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== OverlapCert/OverlapCertEnd.log =====
+OverlapCert/OverlapCertEnd.lean:45:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OverlapCert/OverlapCertEnd.lean:45:111: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OverlapCert/OverlapCertEnd.lean:45:25: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OverlapCert/OverlapCertEnd.lean:45:111: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OverlapCert/OverlapCertEnd.lean:69:42: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OverlapCert/OverlapCertEnd.lean:69:38: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OverlapCert/OverlapCertEnd.lean:69:42: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OverlapCert.split_test4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapCert.split_test5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== OverlapCert/OverlapCertPartition.log =====
+'OverlapCert.test4_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapCert.test5_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapCert.part_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapCert.part_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapCert.shared_cutoff_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== OverlapCert/OverlapCert100.log =====
+'OverlapCert.coverage100' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ coverage100._native.native_decide.ax_1_1]
+'OverlapCert.finite100' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ finite100._native.native_decide.ax_1_1]
+'OverlapCert.bound100' depends on axioms: [propext, Classical.choice, Quot.sound, bound100._native.native_decide.ax_1_1]
+
+===== OverlapCert/OverlapCertSemantic100.log =====
+'OverlapCert.tableOK100' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ tableOK100._native.native_decide.ax_1_1]
+'OverlapCert.finiteOK100' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ finiteOK100._native.native_decide.ax_1_1]
+'OverlapCert.actual_all100' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ actual_all100._native.native_decide.ax_1_1,
+ finite100._native.native_decide.ax_1_1,
+ finiteOK100._native.native_decide.ax_1_1,
+ tableOK100._native.native_decide.ax_1_1]
+
+===== OverlapCert/OverlapCertCanonical100.log =====
+'OverlapCert.canonicalOK100' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK100._native.native_decide.ax_1_1]
+
+===== OverlapCert/OverlapCert450.log =====
+'OverlapCert.coverage450' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ coverage450._native.native_decide.ax_1_1]
+'OverlapCert.finite450' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ finite450._native.native_decide.ax_1_1]
+'OverlapCert.bound450' depends on axioms: [propext, Classical.choice, Quot.sound, bound450._native.native_decide.ax_1_1]
+
+===== OverlapCert/OverlapCertSemantic450.log =====
+'OverlapCert.tableOK450' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ tableOK450._native.native_decide.ax_1_1]
+'OverlapCert.finiteOK450' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ finiteOK450._native.native_decide.ax_1_1]
+'OverlapCert.actual_all450' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ actual_all450._native.native_decide.ax_1_1,
+ finite450._native.native_decide.ax_1_1,
+ finiteOK450._native.native_decide.ax_1_1,
+ tableOK450._native.native_decide.ax_1_1]
+
+===== OverlapCert/OverlapCertCanonical450.log =====
+'OverlapCert.canonicalOK450' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK450._native.native_decide.ax_1_1]
+
+===== OverlapCert/OverlapCert1000.log =====
+'OverlapCert.coverage1000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ coverage1000._native.native_decide.ax_1_1]
+'OverlapCert.finite1000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ finite1000._native.native_decide.ax_1_1]
+'OverlapCert.bound1000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ bound1000._native.native_decide.ax_1_1]
+
+===== OverlapCert/OverlapCertSemantic1000.log =====
+'OverlapCert.tableOK1000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ tableOK1000._native.native_decide.ax_1_1]
+'OverlapCert.finiteOK1000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ finiteOK1000._native.native_decide.ax_1_1]
+'OverlapCert.actual_all1000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ actual_all1000._native.native_decide.ax_1_1,
+ finite1000._native.native_decide.ax_1_1,
+ finiteOK1000._native.native_decide.ax_1_1,
+ tableOK1000._native.native_decide.ax_1_1]
+
+===== OverlapCert/OverlapCertCanonical1000.log =====
+'OverlapCert.canonicalOK1000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK1000._native.native_decide.ax_1_1]
+
+===== OverlapCert/OverlapCert1600.log =====
+'OverlapCert.coverage1600' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ coverage1600._native.native_decide.ax_1_1]
+'OverlapCert.finite1600' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ finite1600._native.native_decide.ax_1_1]
+'OverlapCert.bound1600' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ bound1600._native.native_decide.ax_1_1]
+
+===== OverlapCert/OverlapCertSemantic1600.log =====
+'OverlapCert.tableOK1600' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ tableOK1600._native.native_decide.ax_1_1]
+'OverlapCert.finiteOK1600' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ finiteOK1600._native.native_decide.ax_1_1]
+'OverlapCert.actual_all1600' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ actual_all1600._native.native_decide.ax_1_1,
+ finite1600._native.native_decide.ax_1_1,
+ finiteOK1600._native.native_decide.ax_1_1,
+ tableOK1600._native.native_decide.ax_1_1]
+
+===== OverlapCert/OverlapCertCanonical1600.log =====
+'OverlapCert.canonicalOK1600' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK1600._native.native_decide.ax_1_1]
+
+===== OverlapCert/OverlapCertFinal.log =====
+'OverlapCert.criterion100' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK100._native.native_decide.ax_1_1,
+ finite100._native.native_decide.ax_1_1,
+ finiteOK100._native.native_decide.ax_1_1,
+ supportOK100._native.native_decide.ax_1_1,
+ tableOK100._native.native_decide.ax_1_1]
+'OverlapCert.criterion450' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK450._native.native_decide.ax_1_1,
+ finite450._native.native_decide.ax_1_1,
+ finiteOK450._native.native_decide.ax_1_1,
+ supportOK450._native.native_decide.ax_1_1,
+ tableOK450._native.native_decide.ax_1_1]
+'OverlapCert.criterion1000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK1000._native.native_decide.ax_1_1,
+ finite1000._native.native_decide.ax_1_1,
+ finiteOK1000._native.native_decide.ax_1_1,
+ supportOK1000._native.native_decide.ax_1_1,
+ tableOK1000._native.native_decide.ax_1_1]
+'OverlapCert.criterion1600' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK1600._native.native_decide.ax_1_1,
+ finite1600._native.native_decide.ax_1_1,
+ finiteOK1600._native.native_decide.ax_1_1,
+ supportOK1600._native.native_decide.ax_1_1,
+ tableOK1600._native.native_decide.ax_1_1]
+'OverlapCert.four_sufficient_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK100._native.native_decide.ax_1_1,
+ canonicalOK1000._native.native_decide.ax_1_1,
+ canonicalOK1600._native.native_decide.ax_1_1,
+ canonicalOK450._native.native_decide.ax_1_1,
+ finite100._native.native_decide.ax_1_1,
+ finite1000._native.native_decide.ax_1_1,
+ finite1600._native.native_decide.ax_1_1,
+ finite450._native.native_decide.ax_1_1,
+ finiteOK100._native.native_decide.ax_1_1,
+ finiteOK1000._native.native_decide.ax_1_1,
+ finiteOK1600._native.native_decide.ax_1_1,
+ finiteOK450._native.native_decide.ax_1_1,
+ supportOK100._native.native_decide.ax_1_1,
+ supportOK1000._native.native_decide.ax_1_1,
+ supportOK1600._native.native_decide.ax_1_1,
+ supportOK450._native.native_decide.ax_1_1,
+ tableOK100._native.native_decide.ax_1_1,
+ tableOK1000._native.native_decide.ax_1_1,
+ tableOK1600._native.native_decide.ax_1_1,
+ tableOK450._native.native_decide.ax_1_1]
+'OverlapCert.shared_prime_cutoff450' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK450._native.native_decide.ax_1_1,
+ finite450._native.native_decide.ax_1_1,
+ finiteOK450._native.native_decide.ax_1_1,
+ supportOK450._native.native_decide.ax_1_1,
+ tableOK450._native.native_decide.ax_1_1]
+'OverlapCert.prime_factor_cutoff1600' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ canonicalOK1600._native.native_decide.ax_1_1,
+ finite1600._native.native_decide.ax_1_1,
+ finiteOK1600._native.native_decide.ax_1_1,
+ supportOK1600._native.native_decide.ax_1_1,
+ tableOK1600._native.native_decide.ax_1_1]
+OverlapCert.four_sufficient_tests (m : ℕ) (hm : 0 < m) (ho : Odd m) (hfour : ¬4 ∣ (ArithmeticFunction.sigma 1) m)
+  (hI : I m < 2) (ht : Test100 m ∨ Test450 m ∨ Test1000 m ∨ Test1600 m) : m ≤ 10 ^ 16 * R m * D m ^ 3
+OverlapCert.shared_prime_cutoff450 (m : ℕ) (hm : 0 < m) (ho : Odd m) (hfour : ¬4 ∣ (ArithmeticFunction.sigma 1) m)
+  (hI : I m < 2) (hcommon : ∀ p ∈ (m.gcd ((ArithmeticFunction.sigma 1) m)).primeFactors, p ≤ 450) :
+  m ≤ 10 ^ 16 * R m * D m ^ 3
+OverlapCert.prime_factor_cutoff1600 (m : ℕ) (hm : 0 < m) (ho : Odd m) (hfour : ¬4 ∣ (ArithmeticFunction.sigma 1) m)
+  (hI : I m < 2) (hprimes : ∀ p ∈ m.primeFactors, p ≤ 1600) : m ≤ 10 ^ 16 * R m * D m ^ 3
+
+VERIFIED: all 35 required module outputs present; final theorem log contains no error or sorryAx.

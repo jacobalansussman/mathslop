@@ -1,0 +1,8 @@
+../src/MultiplierTransferRadicalV9.lean:83:3: warning: exponent 1000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'MultiplierTransferRadical.multiplier_radical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferRadical.multiplier_abc_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferRadical.radical_from_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferRadical.square_radical_saving' depends on axioms: [propext]
+'MultiplierTransferRadical.second_carry_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferRadical.second_carry_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0

@@ -1,0 +1,12 @@
+cycle (5, 3, 11) exponents {5: 1, 3: 4, 11: 4} deficits {5: 0, 3: 3, 11: 2}
+  sigma(N)/N = 1.9718396082032446
+cycle (5, 3, 431) exponents {5: 1, 3: 42, 431: 4} deficits {5: 0, 3: 41, 431: 3}
+  sigma(N)/N = 1.8041860465115065
+  pending primes = [71, 191, 510101, 380808546861411923]
+cycle (13, 7, 1223) exponents {13: 1, 7: 610, 1223: 12} deficits {13: 0, 7: 609, 1223: 11}
+  sigma(N)/N = 1.2574384153762221
+cycle (37, 19, 149) exponents {37: 1, 19: 36, 149: 36} deficits {37: 0, 19: 35, 149: 35}
+  sigma(N)/N = 1.0914089765441117
+cycle (61, 31, 14519) exponents {61: 1, 31: 60, 14519: 60} deficits {61: 0, 31: 59, 14519: 59}
+  sigma(N)/N = 1.0503455668749628
+PASS: finite examples only.

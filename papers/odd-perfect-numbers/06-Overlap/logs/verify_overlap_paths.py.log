@@ -1,0 +1,23 @@
+mod 4 basis checks 96 mod 7 directions 8
+exact oriented lifts 64800 distinct representatives 36516
+direct crosscheck to 15000 sieve through 2000000
+3 removed? False
+sources 31372 unary 8461 vertices 36154 components 4782 max order 11303 diameter 6 sample [34941877, 60589, 13, 1, 31, 323647, 8059531]
+3 removed? True
+sources 32400 unary 8894 vertices 36516 components 4116 max order 10807 diameter 8 sample [1955281, 5749, 2143, 19, 1, 127, 18397, 50023, 6051403]
+mixed cycle [142453, 13907, 16381, 55931]
+mixed cycle [701179, 3659, 3697, 236153]
+cycle rank 2 excluding 3? True
+mixed example
+S [3, 7, 11, 29, 37] sqrt product G 115843 deficient? True m 61436066769 D 139310809 U 273869401
+exact quartet [13907, 16381, 55931, 142453] [1237, 72313, 43261, 156361] x = D 3294549960666975553592148940369992961 y = gcd 3295070066962535400492495469631712009 U 4763602865500570592571380747610817917
+exact quartet [3659, 3697, 236153, 701179] [19, 239851, 232513, 704839] x = D 5017281353891940698569781415290652001 y = gcd 5020039222705974790607437814410395801 U 7652970191049427891798723744808366367
+polynomial (quadratic, linear, constant) 0 7422 13907
+polynomial (quadratic, linear, constant) 0 7422 16381
+polynomial (quadratic, linear, constant) 14844 58104 55931
+polynomial (quadratic, linear, constant) 44532 159468 142453
+polynomial (quadratic, linear, constant) 14844 65526 72313
+polynomial (quadratic, linear, constant) 14844 50682 43261
+polynomial (quadratic, linear, constant) 44532 166890 156361
+progressions (13, 19) [1128949, 1739039] D 3854493252873787899480121
+progressions (31, 37, 43) [363667910401, 37704730907] D 188018963229179774355062849522270578098181849

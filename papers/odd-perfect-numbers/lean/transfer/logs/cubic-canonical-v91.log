@@ -1,0 +1,12 @@
+'MultiplierTransferCubic.odd_sigma_euler_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.odd_sigma_simple_prime_complement_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultiplierTransferCubic.reduced_sigma_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.reduced_deficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.simple_prime_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.simple_prime_sigma_two_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.denominator_in_simple_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.prime_failure_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.small_prime_cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.repeated_prime_cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

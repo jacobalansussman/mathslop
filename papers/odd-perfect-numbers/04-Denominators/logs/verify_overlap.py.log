@@ -1,0 +1,14 @@
+Checking 100 B 4 h 0
+N primes 24 largest cutoff 286 local cases 3719 explicit 259 ceil C 3809963119
+Integer threshold 2624697
+Checking 450 B 4 h 27
+N primes 86 largest cutoff 1282 local cases 66363 explicit 1680 ceil C 214638251297560
+Integer threshold 46
+Checking 1000 B 5 h 26
+N primes 167 largest cutoff 3529 local cases 359259 explicit 5332 ceil C 1765895128194
+Integer threshold 32067875
+Checking 1600 B 5 h 29
+N primes 250 largest cutoff 5684 local cases 868718 explicit 8868 ceil C 1037967656820381
+Integer threshold 92
+Two-prime spot checks 1603800 and small boundary cases passed.
+All exact certificates passed.

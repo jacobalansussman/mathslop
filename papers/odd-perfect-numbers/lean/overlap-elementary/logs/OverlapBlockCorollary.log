@@ -1,0 +1,5 @@
+'OverlapElementary.pairs_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.denominator_product_no_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.pairs_no_cross_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.pairs_no_shared_prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.block_factor_is_natural' depends on axioms: [propext, Classical.choice, Quot.sound]

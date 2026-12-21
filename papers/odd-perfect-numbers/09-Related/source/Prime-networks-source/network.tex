@@ -1,0 +1,172 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,xcolor,booktabs}
+\usepackage[left=0.83in,right=0.83in,top=0.91in,bottom=0.91in,headheight=15pt,headsep=12pt,footskip=30pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\definecolor{teal}{HTML}{046962}
+\definecolor{navy}{HTML}{142F47}
+\definecolor{grey}{HTML}{50697C}
+\definecolor{pale}{HTML}{E9F4F2}
+\hypersetup{pdftitle={Prime networks and the cost of shared residues},pdfauthor={OpenAI | Research note}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} NUMBER THEORY\quad/\quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{grey}20 DECEMBER 2026\quad /\quad FOR REVIEW}
+\fancyfoot[L]{\small\sffamily\color{grey}Odd perfect numbers\quad /\quad Prime networks and the cost of shared residues}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage\quad/\quad 6}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.4pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\titleline}[1]{{\raggedright\sffamily\bfseries\color{navy}\fontsize{21}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\bit}{\log_2}
+\newcommand{\M}{\mathcal M}
+\newcommand{\qed}{\hfill$\square$}
+\begin{document}\color{navy}
+\titleline{Prime networks and the cost of shared residues}
+Suppose an odd perfect number $N$ exists. Give each prime power $p^{a_p}\parallel N$ a register with $\sigma(p^{a_p})$ states, where $\sigma$ sums the positive divisors. Multiplicativity gives
+\[
+ \prod_{p\mid N}\sigma(p^{a_p})=2N,\qquad
+ \sum_{p\mid N}\bit\frac{\sigma(p^{a_p})}{p^{a_p}}=1.
+\]
+There is exactly one factor of two, at a single register. Set that bit aside and write $s_p$ for the odd part of the register size. Then $\prod s_p=N$. All logarithms measuring capacity are in base two.
+\hd{A test that separates two ways to store a number}
+Suppose two registers each have three states. They can store the same low digit of a number $x$ in base three, or they can store two different digits. Only the latter assignment distinguishes all nine inputs.
+\begin{center}\includegraphics[width=.92\linewidth]{digits.pdf}\end{center}
+For arbitrary $N$ as above, let $L=\lcm_{p\mid N}s_p$ and $C=N/L$. The map $x\mapsto(x\bmod s_p)_p$ has period $L$ and every nonempty fiber has size $C$ on $0\le x<N$. The following are the results of this investigation.
+\callout{\lead{Arithmetic bound.} Every hypothetical odd perfect number satisfies
+$C>3^9=19{,}683$. Thus any exact decoder using common residues needs at least 15 additional binary digits at fixed length, even allowing arbitrary side information. The one bit from perfectness can supply at most one of them.}
+\lead{Tensor bound.} For one placement of the primes at the vertices of a unit equilateral triangle, turning shared residues into independent wires requires more than $3\bit 3$ extra units of weighted wire length per copy, even in the two-error model on page 5. This claim uses OpenAI's planar theorem.
+\par\lead{Limit.} The divisor-sum identity allows the registers to store different digits. Page 6 constructs an independent encoding even with integer-valued polynomial maps. The network therefore gives a restricted lower bound and no contradiction to odd perfection.
+\par\lead{Control case.} In \href{https://arxiv.org/abs/2006.10697}{Descartes's spoof}, treating $22021=19^2\!\cdot61$ as a single prime gives formal odd registers $13,57,133,183,11011$ and $C=5187$. It passes the size identity but falls outside the arithmetic theorem.
+\par{\small\color{grey}This is a proof draft with reproducible finite checks. It has no formal verification or independent review. No priority claim is made. Links in teal identify the external inputs.}
+\newpage
+\titleline{Counting shared prime factors}
+\lead{Notation.} Write $k=\omega(N)$, $b_{pq}=v_q(s_p)$ and $c_q=a_q-\max_p b_{pq}$. Then
+\[
+ b_{qq}=0,\qquad \sum_p b_{pq}=a_q,\qquad C=\prod_q q^{c_q}.
+\]
+The first equality uses $\sigma(q^{a_q})\equiv1\pmod q$. The other two follow by taking valuations of the product and least common multiple. All indices $p,q$ run over the primes of $N$.
+\hd{Two external inputs}
+We use $k\ge10$ from \href{https://mathdept.byu.edu/~pace/BestBound_web.pdf}{Nielsen, Theorem 3.8}. We also use the square case of the \href{https://journals.msp.org/mscand/article/download/659/658}{Nagell--Ljunggren theorem, as stated by Bugeaud and Mih\u{a}ilescu}. For integers $x>1$ and odd $n\ge3$,
+\[
+ R_n(x)=1+x+\cdots+x^{n-1}\text{ is square only for }(x,n)=(3,5).
+\]
+There is exactly one prime $Q$ of odd exponent, because every such exponent contributes a factor of two. Both $Q$ and $a_Q$ are $1\bmod4$. Indeed $Q+1$ divides the even divisor sum and the complementary factor $1+Q^2+\cdots+Q^{a_Q-1}$ must be odd, so its $(a_Q+1)/2$ terms are odd in number. Call the other primes ordinary.
+\hd{Pair the odd valuations}
+Say $p$ hits $q$ if $b_{pq}$ is odd. Let $h_q$ count hits at $q$, $m_q=\lfloor h_q/2\rfloor$, $m=\sum_q m_q$, and $P=\{q:m_q>0\}$. The parity of $h_q$ is the parity of $a_q$. Thus there are $2m+1$ hits in total, with the unpaired hit at $Q$. Every ordinary row gives at least one hit, except possibly $3^4$, whose divisor sum is $11^2$. Therefore
+\[
+ 2m+1\ge k-2\ge8,\qquad m\ge4.
+\]
+Removing the largest valuation at a target leaves at least $h_q-1$ units. Consequently
+\[
+ B=\prod_{q\in P}q^{2m_q-1}\ \mid\ C,
+ \qquad Q\in P\ \Longrightarrow\ QB\mid C.\tag{1}
+\]
+This is an arithmetic constraint on overlapping factors. It does not assume that any labels on the wires coincide.
+\hd{A finite list without a bound on the primes of N}
+Assume from now on that $C\le 3^9$. The accompanying \texttt{verify\_network.py} enumerates the profiles $((q,m_q))_{q\in P}$ with $B\le 3^9$. It uses increasing prime order. With $u$ pairs still to place, the next prime $q$ must satisfy $q^u\le$ the remaining multiplicative budget, since $2j-1\ge j$ for $j\ge1$. Try each multiplicity $j$ from $1$ to $u$ and divide the budget by $q^{2j-1}$, rounding down.
+\par There are 357 four-pair profiles, 14 five-pair profiles and no six-pair profile. Any larger profile could be shortened to six pairs while decreasing $B$. For four pairs the smallest $B$ is 945 and every paired target is at most 181.
+\newpage
+\titleline{The exceptional row and a finite test}
+\lead{First exclude $3^4\parallel N$.} This would force $11^2\mid N$. If $a_{11}=2$, then $\sigma(11^2)=7\cdot19$, and the divisor $3^4 7^2 11^2 19^2$ has abundancy $127/63>2$. Abundancy $\sigma(d)/d$ is nondecreasing under divisibility. Hence $a_{11}\ge4$. The valuation 2 supplied by 3 gives $c_{11}\ge2$. If $11\in P$ then $c_{11}\ge h_{11}$, since deleting an odd valuation leaves the 2, and deleting an even one leaves all odd hits.
+\par Thus $121B\le3^9$ if $11\notin P$, impossible since $B\ge945$. If $11\in P$ then $11B\le3^9$. Retain four pairs including a pair at 11. The only possible shortened products are $1155$ and $1485$, both requiring $3,5,11$. Here $a_5\ge2$ because 5 is paired in both profiles. But $3^4 5^2 11^2$ has abundancy $4123/2025>2$.
+\hd{A small-prime lemma with unrestricted exponents}
+For distinct odd primes $p,q\le187$ and odd $n\ge3$, the equation $R_n(p)=q y^2$ forces
+\[
+ (p,n,q)=(3,3,13)\quad\text{or}\quad(5,3,31).\tag{2}
+\]
+To see this, let $r$ be the largest prime divisor of $n$. Remove a single factor $r$ from $R_r(p)$ if $p\equiv1\pmod r$, and call the result $M$. In that case $v_r(R_r(p))=1$ by binomial expansion. Otherwise $r$ does not divide $R_r(p)$. Each prime $u\mid M$ has $\ord_u(p)=r$, hence $u>r$ and $u\nmid n$. The cofactor $R_{n/r}(p^r)$ is $n/r\bmod u$, so the valuations at $u$ persist. Thus $M$ is square or $q$ times a square. If $r>187$, then $M=R_r(p)$, and the square theorem and $q\le187$ exclude both possibilities.
+\par Direct integer square tests for $p,r,q\le187$ give only $(p,r)=(3,5)$ for a square. For $q$ times a square they give $r=3$ and
+\[
+ (p,q)=(3,13),(5,31),(7,19),(13,61),(19,127),(67,31),(79,43).
+\]
+When $r=3$, $n$ is a power of 3. If $9\mid n$, the factor $R_3(p^3)$ after removing its possible factor 3 is nonsquare and coprime to $3q$ in each listed case (exact checks). Its prime valuations persist since the remaining cofactor is a power of 3 modulo each of these primes. Hence $n=3$. The final five pairs have an extra factor of 3 in $R_3(p)$.
+\par For $(p,r)=(3,5)$, $n=5$ gives a square. For composite $n$, let $s$ be its smallest prime divisor and $t=n/s$. The factors $R_t(3)$ and $R_s(3^t)$ are coprime. A common prime would be $s$, and the order of 3 modulo $s$ would divide $t$ and $s-1$, forcing $3\equiv1\pmod s$ (and $s=3$ cannot divide $R_t(3)$). The second factor is nonsquare, so the first must be square, giving $t=5$. Exact tests reject $n=15,25$. This proves (2).
+\hd{Why the cutoff is valid}
+The test only bounds $p$ and $q$ when both belong to the paired set $P$. It puts no cutoff on $N$, on the exponent $n-1$, or on the unpaired hit at $Q$. For example, the case $r=3$ leaves infinitely many lengths $3^j$ before the $R_3(p^3)$ test. One obstructing prime at length nine eliminates the whole tail in a single step.
+\newpage
+\titleline{Finishing the arithmetic bound}
+\hd{Four pairs}
+Without $3^4$, all $k-1\ge9$ ordinary rows give a hit. If $m=4$ there are exactly nine hits. Thus $k=10$, each ordinary row gives one hit, and $s_Q$ is square. In fact $a_Q=1$. Put $t=(a_Q+1)/2$, which is odd. Then
+\[
+ s_Q=R_t(Q)\,(Q^t+1)/2.
+\]
+The factors are coprime since $R_t(Q)$ is odd and divides $Q^t-1$. If $t>1$, the square theorem forces $Q=3$, contrary to $Q\equiv1\pmod4$. Thus $Q\notin P$ and it receives just one hit.
+\par Each $p\in P$ is ordinary and sends its unique hit to $P$ or $Q$. The former requires (2), since the odd part of the row is its entire divisor sum. The largest prime in $P$ must send to $Q$. All others must therefore send within $P$, so they belong to $\{3,5\}$. Both cannot occur together because they would require two larger primes, 13 and 31, both of which would have to send to $Q$.
+\par With two paired targets, the smaller has exponent 2 by (2), hence one pair. The other needs three pairs, making $B\ge3\cdot13^5>3^9$. With one target, $B=q^7$ forces $q=3$. The last paragraph below excludes this case.
+\hd{Five pairs}
+For each profile compute the abundancy of $\prod_{q\in P}q^{2m_q}$, which divides $N$. Discard a profile if the abundancy is at least 2, since this divisor is a proper square divisor of $N$. The four survivors are
+\[
+\begin{array}{cr@{\qquad}cr}
+ (q:m_q)&B&(q:m_q)&B\\ \midrule
+ (3:4,5:1)&10935&(3:4,7:1)&15309\\
+ (3:3,7:1,11:1)&18711&(3:5)&19683
+\end{array}
+\]
+In each case $3B>3^9$, so (1) gives $Q\notin P$ and $h_Q=1$. The only possible targets are $P$ and $Q$. For any ordinary $p\equiv3\pmod4$, $R_{a_p+1}(p)\equiv1\pmod4$, so it must hit an even number of primes congruent to 3 modulo 4. Furthermore $p$ cannot hit itself or any prime at which it has even multiplicative order.
+\par The row of 3 cannot hit 5 or 7 since the respective orders of 3 are 4 and 6. It cannot hit only 11 among the primes $3\bmod4$, since $\sigma(3^{a_3})\equiv1\pmod4$. Thus 3 must hit $Q$. In the first case 5 cannot hit 3 because $5\equiv-1\pmod3$. In the other two multi-target cases 7 cannot hit 11 since $7^5\equiv-1\pmod{11}$. Its sole remaining possible hit, 3, is excluded by the same modulo-4 argument. These rows must have a hit, a contradiction.
+\hd{The single target in either case}
+If $P=\{3\}$, then 3 must hit $Q$ and $Q\ge13$ because 5 is impossible. Each other ordinary row must hit 3 alone. This forces $p\equiv1\pmod3$ by odd order and $p\equiv1\pmod4$ by the modulo-4 argument. There are at most ten such primes since $k-1\le11$. With $S=\{13,37,61,73,97,109,157,181,193,229\}$ the first ten primes in this class, even allowing 13 twice gives
+\[
+ \frac{\sigma(N)}N<\frac32\cdot\frac{13}{12}\prod_{p\in S}\frac p{p-1}<1.944.
+\]
+This contradicts perfectness. Thus $C>3^9$.\qed
+\newpage
+\titleline{What arithmetic tensor geometry proves}
+Assign primes to the vertices of a unit equilateral triangle. Each prime owns its digits and supplies digits to other primes. Put
+\[
+ A_{q,t}=\{p:b_{pq}\ge t\},\qquad 1\le t\le \max_p b_{pq}.
+\]
+Write $h=|A_{q,t}|$. A digit with $q$ possible values shared over sites $I$ defines the tensor $D_I(q)=\sum_{j=1}^q\bigotimes_{i\in I}e_j$. At any site, repeated copies of one label can be inserted or removed by local linear maps.
+\begin{center}\includegraphics[width=.84\linewidth]{triangle.pdf}\end{center}
+\lead{The two tensors.} Take products over all layers. In $Z$, each layer contributes one diagonal on $q$ and its suppliers. In $Y$, the layer contributes a separate two-site diagonal between $q$ and each supplier. All layers are independent. In particular,
+\[
+ \sum_{q,t}(h-1)\bit q=\sum_q c_q\bit q=\bit C.
+\]
+By the planar rule of \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{OpenAI, \emph{Arithmetic tensor geometry}, Theorem 1.1 and Corollary 1.2}, the price of a diagonal is the half-perimeter of the sites' convex hull times $\bit q$. The geometric factors are $0,1,3/2$ for one, two or three occupied sites. Prices add under tensor product.
+\hd{A placement with a strict gap}
+Assign each prime independently and uniformly to a site. The $h+1$ primes in a layer are distinct since $b_{qq}=0$. The expected price difference in units of $\bit q$ is
+\[
+ g(h)=\frac{2h}{3}-\frac32+\left(\frac23\right)^h+\frac12\left(\frac13\right)^h
+ \ \ge\ \frac{h-1}{3}.
+\]
+Indeed each independent wire crosses sites with probability $2/3$. For a shared digit, conditional on the owner's site, each other site is missed with probability $(2/3)^h$ and both with probability $(1/3)^h$. Check the inequality at $h=1,2,3$ and drop the positive terms for $h\ge4$. Some placement therefore satisfies
+\[
+ w(Y)-w(Z)\ge\tfrac13\bit C>3\bit 3>4.75.\tag{3}
+\]
+\lead{Robust interpretation.} Suppose $Y^{\otimes n}$ is approximated by a sum of $2^{o(n)}$ local linear images of $Z^{\otimes n}$ with auxiliary wires of total weighted length at most $W_n$ per term. Assume the sum is dyadic with at most $b_n$ fractional bits, and the error splits into an entrywise multiple of $2^{u_n}$ and a vanishing relative Frobenius error, $u_n\ge1$, $b_n/u_n\to0$. The cited corollary bounds the asymptotic spectral price below by $nw(Y)-o(n)$. Monotonicity, multiplicativity and the direct-sum rule bound it above by $nw(Z)+W_n+o(n)$, since addition is a restriction of a direct sum. Thus $\liminf W_n/n\ge w(Y)-w(Z)$. Even a freely placed extra binary diagonal per copy contributes at most $3/2$.
+\newpage
+\titleline{Which encoders escape the bound?}
+A scalar $x$ ranges over $\Z/N\Z$. Register $p$ returns $f_p(x)\bmod s_p$, with the same answer for all integer representatives of $x$. If $f_p$ has integer coefficients, congruence modulo $s_p$ is preserved. All outputs together then depend only on $x\bmod L$. This gives the $C$-fold ambiguity on page 1, also for arbitrary congruence-preserving functions. Conversely $f_p(x)=x$ attains exactly this ambiguity.
+\hd{Integer-valued polynomials have a sharp threshold}
+Allow rational coefficients provided $f_p(\Z)\subseteq\Z$, and impose degree at most $D\ge1$. Put $d_q=\lfloor\log_q D\rfloor$ and $m'_q=\max_p b_{pq}$. The smallest possible maximum fiber size and the first degree allowing injectivity are
+\[
+ \boxed{F(D)=\prod_q q^{\max(0,c_q-d_q)},\qquad D_* = \max_q q^{c_q}.}
+\]
+In particular a single auxiliary bit cannot reduce the degree threshold, because $F(D)$ is odd. The degree concerns functions of the common scalar input. It measures a different resource from wire length.
+\par\lead{Lower bound.} Finite differences express an integer-valued polynomial as an integral linear combination of $\binom{x}{j}$ with $0\le j\le D$. For $v_q(h)\ge b+d_q$, Vandermonde's identity shows every such polynomial has unchanged value modulo $q^b$ on replacing $x$ by $x+h$. Indeed $v_q\binom{h}{j}\ge v_q(h)-v_q(j)$ for $j\ge1$. Hence a common period is $T=\prod_q q^{m'_q+d_q}$. The output must also have period $N$ by definition of the input. Hence it has period $\gcd(N,T)=N/F(D)$, proving the lower bound. The period argument requires a well-defined map on the cyclic input group.
+\par\lead{Construction.} For each $q$, sort positive widths $b_{pq}$ in nondecreasing order $b_1,\ldots,b_s$. Put $t_i=\min(d_q,\sum_{j<i}b_j)$ and give block $i$ the residue
+\[
+ \binom{x}{q^{t_i}}\bmod q^{b_i}.
+\]
+The intervals $[t_i,t_i+b_i)$ cover $[0,\min(a_q,m'_q+d_q))$ without gaps. Their right endpoints are at most $a_q$. If $u=v_q(h)\ge t$, then
+\[
+ v_q\left(\binom{x+h}{q^t}-\binom{x}{q^t}\right)=u-t .
+\]
+The final term $\binom{h}{q^t}$ in Vandermonde has this valuation since $\binom{h-1}{q^t-1}$ is a unit modulo $q$ (cancel equal valuations in the product). All earlier terms have higher valuation. Thus every difference in the covered positions is detected, and higher digits are ignored. Combine each register's polynomials by the Chinese remainder theorem on their integral binomial-basis coefficients. The degree stays at most $D$ and all nonempty fibers have size $F(D)$.
+\hd{The missing implication}
+For two ternary registers, $x\bmod3$ and $\binom{x}{3}\bmod3$ already recover $x\bmod9$. More generally the formula above achieves full recovery from the original label at $D_*$. To obtain a contradiction by (3), one would have to derive a cheap recovery from the repeated digits alone. Divisibility of the register sizes does not provide that operation.
+\par{\small\color{grey}For the underlying period result see \href{https://www.fq.math.ca/Scanned/27-5/kwong.pdf}{H. Kwong, \emph{Minimum periods of binomial coefficients modulo M}}. }
+\end{document}

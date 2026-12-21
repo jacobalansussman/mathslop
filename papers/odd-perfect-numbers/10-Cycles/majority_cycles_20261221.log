@@ -1,0 +1,20 @@
+Prime limit, odd primes, ordered distinct pairs: 1000000 78497 6161700512
+Independent two-digit enumeration agrees byte for byte.
+Lift file SHA-256: 9f712e9035fe8be4475bb8ca4b9a8b46026484c58a50c60955379d8d49a0262c
+Lifts, distribution of Fermat valuations: 187263 [(2, 171430), (3, 11941), (4, 2763), (5, 790), (6, 236), (7, 66), (8, 25), (9, 9), (10, 3)]
+Maximum shifted exponent allowed by the global bound: 26
+Shifted exponents of receiving nodes n>=3: [(3, 265), (5, 30), (6, 10), (7, 9), (9, 5), (11, 3), (13, 3), (15, 1), (17, 1), (19, 1), (21, 1), (23, 1)]
+Initial nodes with n>=3 and supplier edges: 330 361496
+Potential n=2 suppliers: 9886
+Induced graph, then repeated deletion of nodes without a supplier:
+10216 14794
+117 36
+17 9
+5 1
+1 0
+0 0
+All-length cycle test passed.
+Triangle polynomial controls: 9900
+Path controls: 3000
+Two consecutive real supplies r^2 -> q -> p^2: 61 97 7
+PASS

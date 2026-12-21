@@ -1,0 +1,16 @@
+X 500000 C 1 100000 beta 3 reduced False denominators 272 states 1895 includes 1153 terminal_tests 559 hits 23
+X 500000 C 1 100000 beta 3 reduced True denominators 272 states 1143 includes 647 terminal_tests 372 hits 10
+Independent positive-control comparisons passed.
+progress 10001 5000 1288043 6.8
+progress 20001 10000 2462335 12.2
+progress 30001 15000 3628847 19.0
+progress 40001 20000 4779661 25.4
+progress 50001 25000 5930725 32.0
+progress 60001 30000 7083464 38.5
+progress 70001 35000 8267449 45.4
+progress 80001 40000 9454450 53.7
+progress 90001 45000 10653075 61.2
+progress 100009 50000 11852948 70.1
+progress 169911 55000 14214224 79.5
+X 1000000000000000000000000000000000000 C 10000000000000000 1 beta 3 reduced True denominators 57799 states 15556434 includes 14149355 terminal_tests 156176 hits 0
+certified factorizations 118350 certified primes 40326

@@ -1,0 +1,2 @@
+'DenCert.sigmaPower_eq_sigma_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenCert.at_most_one_even_factor' depends on axioms: [propext, Classical.choice, Quot.sound]

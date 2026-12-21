@@ -1,0 +1,16 @@
+target type 3 budgets {1: 8, 3: 6, 5: 8, 6: 4}
+source residue 1 output 3 minimum certified 9
+source residue 3 output 6 minimum certified 7
+source residue 5 output 3 minimum certified 9
+source residue 6 output 1 minimum certified 5
+target type 5 budgets {1: 7, 2: 5, 3: 11, 4: 5, 5: 9, 6: 7}
+source residue 1 output 5 minimum certified 8
+source residue 2 output 3 minimum certified 6
+source residue 3 output 2 minimum certified 12
+source residue 4 output 5 minimum certified 8
+source residue 5 output 4 minimum certified 10
+source residue 6 output 1 minimum certified 8
+288 potential inequalities passed
+source type 3 lost budget plus vertices 69
+source type 5 lost budget plus vertices 75
+disjoint triples 154920549836606399999984 all three above T 154920549836246399999984

@@ -1,0 +1,49 @@
+./OverlapPairEstimates.lean:39:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+./OverlapPairEstimates.lean:39:4: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+./OverlapPairEstimates.lean:39:8: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+./OverlapPairEstimates.lean:66:61: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+./OverlapPairEstimates.lean:67:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+./OverlapPairEstimates.lean:66:57: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+./OverlapPairEstimates.lean:66:61: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+./OverlapPairEstimates.lean:67:60: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+./OverlapPairEstimates.lean:67:64: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+./OverlapPairEstimates.lean:82:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+./OverlapPairEstimates.lean:82:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OverlapElementary.determinant_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.large_delta_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.delta_one_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.boundary_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.boundary_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.exceptional_3_3' depends on axioms: [propext]
+'OverlapElementary.exceptional_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.exceptional_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+./OverlapPairEstimates.lean:147:49: warning: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OverlapElementary.large_delta_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.special_delta_finish' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,100 @@
+./OddPerfectConditional.lean:39:22: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+./OddPerfectConditional.lean:68:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+./OddPerfectConditional.lean:122:59: warning: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+./OddPerfectConditional.lean:237:77: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+./OddPerfectConditional.lean:237:34: warning: This simp argument is unused:
+  ne_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.natCast_eq_zero, (g_pos p a).ne', not_false_eq_true, if_false, Int.natAbs_natCast,
+    Int.gcd_natCast_natCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+./OddPerfectConditional.lean:237:58: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.natCast_eq_zero, ne_eq, (g_pos p a).ne', if_false, Int.natAbs_natCast, Int.gcd_natCast_natCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+./OddPerfectConditional.lean:242:18: warning: Variable name `hpm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hpm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+./OddPerfectConditional.lean:271:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+./OddPerfectConditional.lean:271:2: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+./OddPerfectConditional.lean:271:6: warning: Unused tactic linter: `positivity` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+./OddPerfectConditional.lean:277:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+./OddPerfectConditional.lean:277:2: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+./OddPerfectConditional.lean:277:6: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+./OddPerfectConditional.lean:307:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+./OddPerfectConditional.lean:307:4: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OddPerfectDenominators.component_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.component_deficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.component_not_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.harmonic_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.tau_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.ore_implies_no_opn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.exact_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.missing_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.denominator_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.log_proposal_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.deficient_implies_no_opn' depends on axioms: [propext, Classical.choice, Quot.sound]
+./OddPerfectConditional.lean:618:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+./OddPerfectConditional.lean:618:6: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+./OddPerfectConditional.lean:618:10: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OddPerfectDenominators.multiple_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.multiple_implies_no_opn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.strict_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.sharp_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.deficient_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.multiple_size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.deficient_sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfectDenominators.multiple_sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

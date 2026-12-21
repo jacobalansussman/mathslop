@@ -1,0 +1,8 @@
+Subset counterexample 712742877 excess 1364580 omitted [19, 54131, 393129, 917301]
+Unrestricted cubic example 371826460329281767253562102936922641549931541855806620402525977590977619315859375 rad 165112946158896397632917110255 denominator 15275450028031385 v2 27
+Square-exponent example 26900273673 rad 1615341 denominator 61
+All arithmetic checks passed.
+Primes 167 max A 4216 admissible cases 428813 fraction tests 4310
+Ceiling of product bound 8733132667968069
+Direct recurrence and gcd checks passed.
+Verified m <= 10^16 rad(m) D(m)^3 if m is odd, P(m)<=1000, 4 does not divide sigma(m).

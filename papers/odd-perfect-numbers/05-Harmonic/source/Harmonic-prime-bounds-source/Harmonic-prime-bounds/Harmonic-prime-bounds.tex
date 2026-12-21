@@ -1,0 +1,389 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,top=1.04in,bottom=1.04in,left=1.07in,right=1.07in,headheight=15pt,headsep=22pt,footskip=32pt]{geometry}
+\usepackage{xcolor,microtype,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{142D46}
+\definecolor{teal}{HTML}{126861}
+\definecolor{slate}{HTML}{4C6073}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Largest prime factors of odd harmonic numbers with twice an odd number of divisors}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}Odd harmonic numbers}
+\fancyhead[R]{\sffamily\small\color{slate}Largest prime factors and a square criterion}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Draft for review\quad\textbullet\quad 20 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheoremstyle{paper}{7pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\midmid}{\mathrel{\Vert}}
+\newcommand{\abc}{\ensuremath{abc}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlist{nosep,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.7em}
+\renewcommand{\baselinestretch}{1.055}
+\raggedbottom
+\begin{document}
+\noindent{\sffamily\small\bfseries\color{teal} NUMBER THEORY\quad / \quad RESEARCH DRAFT}\par
+\vspace{9pt}
+\noindent{\fontsize{22}{25.5}\selectfont\bfseries\color{ink}Largest prime factors of odd\\
+harmonic numbers with twice\\
+an odd number of divisors\par}
+\vspace{9pt}
+\begingroup\small
+\noindent\textbf{Abstract.}
+We study odd integers $n$ with integral harmonic mean of their divisors and $\tau(n)\equiv2\pmod4$. This class contains every odd perfect number. We give an exact criterion in terms of divisors of the numerator of the harmonic mean of an odd square. A relaxation admitting composite multipliers has finitely many solutions for each fixed number of distinct primes in the square. Through $10^{18}$ the only two squares passing the relaxed test yield the same composite multiplier. For actual members of the class, the rational \abc\ inequality gives $P^+(n)\ll_\varepsilon n^{6/19+\varepsilon}$. The proof counts the prime powers contributing to a specified divisor sum and uses a resultant in two different moduli.
+\par\endgroup
+
+\sect{The parity question}
+Write $\sigma(n)$ and $\tau(n)$ for the sum and number of positive divisors, respectively. Put
+\[
+ I(n)=\frac{\sigma(n)}n=\frac{U(n)}{D(n)},\qquad
+ (U(n),D(n))=1,\qquad H(n)=\frac{n\tau(n)}{\sigma(n)} .
+\]
+An integer is \emph{harmonic} if $H(n)$ is an integer, or equivalently $U(n)\mid\tau(n)$. Ore's conjecture \cite{ore} would exclude every odd harmonic integer greater than one. Consider the restricted assertion
+\[
+ \mathcal P\qquad
+ \text{There is no odd harmonic $n$ with $\tau(n)\equiv2\pmod4$.}
+\]
+For an odd perfect number $N$, we have $v_2(\sigma(N))=1$. A prime raised to an odd exponent contributes an even geometric sum, while an even exponent contributes an odd sum. Thus exactly one exponent $e$ is odd. At its prime $q$, the factorization
+\[
+ \sigma(q^e)=(q+1)(1+q^2+\cdots+q^{e-1})
+\]
+forces $q\equiv e\equiv1\pmod4$. It follows that $v_2(\tau(N))=1$ and $H(N)=\tau(N)/2$ is integral. Hence
+\[
+  \text{Ore's conjecture}\ \Longrightarrow\ \mathcal P\
+        \Longrightarrow\ \text{nonexistence of odd perfect numbers}.
+\]
+The restriction leaves out squares and integers with $4\mid\tau(n)$. We establish neither converse, nor a strict separation in logical strength. Our results give an equivalent arithmetic test for $\mathcal P$ and bounds on a potential counterexample.
+
+\newpage
+\sect{Reduction to a divisor of an odd integer}
+For an odd square $m$, write $H(m)=A/B$ in lowest terms. Both $A$ and $B$ are odd. Given any odd $x>1$, put $d=(x+1)/2$ and consider
+\begin{equation}\label{formal}
+ K=\frac{2x}{x+1} H(m)=\frac{xA}{dB}.
+\end{equation}
+Call $(m,x)$ a \emph{formal solution} if $K$ is integral. This definition imposes no restriction on common factors of $x$ and $m$.
+
+\begin{theorem}[Square criterion]\label{square}
+The formal solutions are precisely
+\begin{equation}\label{res}
+ d>1,\qquad d\mid A,\qquad 2d\equiv1\pmod B,\qquad x=2d-1 .
+\end{equation}
+The odd harmonic integers with $v_2(\tau(n))=1$ correspond bijectively to those solutions for which
+\begin{equation}\label{match}
+ x=q^{v_q(m)+1}\quad\text{for some odd prime }q.
+\end{equation}
+The corresponding integer is $n=mx$, with $H(n)=K$.
+\end{theorem}
+\begin{proof}
+Since $(x,d)=(A,B)=1$, the divisibility $dB\mid xA$ implies $d\mid A$ and $B\mid x$. These suffice in turn. In particular $d$ is odd, $x\equiv1\pmod4$ and $K$ is odd.
+
+Under \eqref{match}, let $h=v_q(m)$. The exponent at $q$ changes from $h$ to $2h+1$. Splitting the geometric sum after $h+1$ terms gives
+\[
+ \sigma(mx)=(1+x)\sigma(m),\qquad \tau(mx)=2\tau(m).
+\]
+These identities include the case $q\mid m$. Conversely, $v_2(\tau(n))=1$ means there is exactly one odd exponent $e$, with $e\equiv1\pmod4$. Replace $e$ by the even number $h=(e-1)/2$. This recovers the unique square $m$ and the unique marked prime $q$, and \eqref{formal} now equals $H(n)$.
+\end{proof}
+
+\lead{Perfect numbers}
+Among solutions satisfying \eqref{match}, perfection is exactly $K=\tau(m)$. Equivalently,
+\[
+ \frac{\sigma(m)}{m}=\frac{2x}{x+1},\qquad
+ 2m-\sigma(m)=\frac{m}{d}\mid m .
+\]
+The deficient-perfect connection is known \cite{hr,yt}. The formal equation with $K=\tau(m)$ also occurs in the literature on spoof perfect numbers \cite{toth}. Allowing $K$ to vary broadens this equation. For $m=1001^2$ the solution in Section~\ref{sec:search} has $K=39$ and $\tau(m)=27$.
+
+\lead{The role of the exponent}
+A proof that every $2d-1$ in \eqref{res} has at least two distinct prime divisors would imply $\mathcal P$. That statement also excludes prime powers with the wrong exponent. We have no implication from Ore's conjecture to this stronger test. For $m=1$ there is no $d>1$ to consider.
+
+\newpage
+\sect{A bound for the largest prime}
+Write $P=P^+(n)$ for the largest prime dividing $n>1$, and $\rad(j)$ for the product of the distinct primes dividing $j$. The rational \abc\ input at a fixed $0<\delta\le1/100$ is
+\begin{equation*}\label{abc}
+ w^{1-\delta}\ll_\delta\rad(uvw)
+ \quad\text{for coprime positive integers } u+v=w .
+ \tag{$\mathrm{ABC}_\delta$}
+\end{equation*}
+This is the usual exponent $1/(1-\delta)$ form, as in the statement recorded in \cite{abc}. We state each dependence explicitly. All implied constants are independent of $n$ and its exponents.
+
+\begin{theorem}[Prime bound]\label{main}
+Assume \eqref{abc}. Let $n>1$ be odd with at most one odd exponent in its prime factorization. Write $U=U(n)$. If $P>U$, then
+\begin{equation}\label{big}
+ P^{19/6-5\delta/2}\ll_\delta nU^2 .
+\end{equation}
+In particular, the input at exponent $1.01$ gives $P\ll N^{303/952}$ for every odd perfect number $N$.
+\end{theorem}
+\begin{corollary}\label{harm}
+Assume \eqref{abc} for all sufficiently small positive $\delta$. For every $\varepsilon>0$ and every odd harmonic $n$ with $v_2(\tau(n))=1$,
+\[
+ P^+(n)\ll_\varepsilon n^{6/19+\varepsilon}.
+\]
+For every pair satisfying \eqref{res} and \eqref{match}, we have $x\ll_\varepsilon m^{6/13+\varepsilon}$. When $q\mid m$, the stronger estimate $x\ll_\varepsilon m^{3/7+\varepsilon}$ holds without \abc.
+\end{corollary}
+\begin{proof}[Proof of the corollary]
+By Theorem~\ref{square} there is one odd exponent. Here $U\mid\tau(n)$, so $U\ll_\eta n^\eta$ for every $\eta>0$. Indeed $a+1\le2^a\le p^{a\eta}$ for $p\ge2^{1/\eta}$, and the finitely many other primes have bounded $\sup_{a\ge0}(a+1)p^{-a\eta}$. The case $P\le U$ follows immediately. Otherwise use \eqref{big} and take $\eta,\delta$ sufficiently small. For $q\nmid m$ we have $x=q\le P^+(mx)$. Rearrangement with an arbitrarily small loss gives the exponent $(6/19)/(1-6/19)=6/13$.
+
+If $h=v_q(m)\ge2$, then $q^{2h+1}\midmid n$. For any component $s^j\midmid n$, the identity $D\sigma(n)=Un$ implies $s^j\mid D\sigma(n/s^j)$ because $s\nmid\sigma(s^j)$. Thus $Un>s^{2j}$. Applying this at $q$ with $n=m q^{h+1}$ gives
+\[
+ q^{3h+1}<mU,\qquad
+ x<(mU)^{(h+1)/(3h+1)}\le (mU)^{3/7}.
+\]
+Now $U\le\tau(n)=2\tau(m)\ll_\eta m^\eta$, proving the claim.
+\end{proof}
+
+Acquaah and Konyagin \cite{ak} obtained the unconditional bound $P^+(N)<(3N)^{1/3}$ for odd perfect $N$. Cohen and Sorli \cite{cs} give explicit component and size restrictions for odd harmonic numbers. Our estimate uses the special shape of $n$ and the additional input \eqref{abc}. It gives no numerical threshold for comparison.
+
+\lead{Plan of proof}
+When $P>U$ and $P$ occurs only once, it divides exactly one other component's divisor sum. We remove those two components. The square that remains gives a radical saving. For the two smallest possible exponents we also use congruences from the components that supply the second prime.
+
+\newpage
+\sect{Removing two prime powers}
+We prove Theorem~\ref{main}. Write $D=D(n)$, so that $D\sigma(n)=Un$ and $D<U<P$. A \emph{component} of $n$ means a full prime power $r^v\midmid n$. If $P^c\midmid n$ with $c\ge2$, then $P^c\mid\sigma(n/P^c)$, since $P\nmid D\sigma(P^c)$. Consequently $Un\ge P^{2c}$, which suffices.
+
+Suppose $P\midmid n$. Exactly one component $p^a$ has $P\mid\sigma(p^a)$, because $P\nmid UD$ and $v_P(\sigma(n))=1$. Every exponent apart from that of $P$ is even. Throughout Sections~4--6 use local notation
+\[
+ n=Pp^a A,\qquad dP=\sigma(p^a),\qquad t=v_p(P+1),\qquad b=a-t .
+\]
+Here $A$ is a square, $p\nmid d$ and $t\le a$ since $P+1\le\sigma(p^a)+1<p^{a+1}$. Cancelling $P$ gives $Up^aA=Dd(P+1)\sigma(A)$. Thus
+\begin{equation}\label{cost}
+ e=\frac{D\sigma(A)}{p^b}\in\mathbb Z_{>0},\qquad
+ UA=\frac{ed(P+1)}{p^t},\qquad
+ Y:=\frac{Ued^2}{p^t}\asymp\frac{nU^2}{P^3}.
+\end{equation}
+For integrality, $p^b\mid Dd\sigma(A)$ after removing the $p$-part of $P+1$, and $p\nmid d$. The comparison follows from $p^a<dP<3p^a/2$. Our goal is $Y\gg_\delta P^\theta$, with $\theta=1/6-5\delta/2$.
+
+\lead{The radical saving}
+Put $Q=\sqrt A/\rad(A)$, an integer. Consider the positive triple
+\[
+ u=p^{b+1},\quad v=\frac{(p-1)d-1}{p^t},\quad
+ w=\frac{(p-1)d(P+1)}{p^t}.
+\]
+Indeed $(p-1)dP=p^{a+1}-1$ gives $u+v=w$, so $v$ is integral. Since $p\nmid w$, the triple is coprime. From $ew=(p-1)UA$, and $v\le pd/p^t$, we obtain
+\[
+ p^{(b+1)(1-\delta)}
+ \ll_\delta p\,v\,(p-1)U\rad(A)
+ \le p^{3-t} d U\sqrt A/Q .
+\]
+Squaring and using $A\asymp ep^b/U$ gives
+$p^{2(b+1)(1-\delta)}\ll_\delta p^{6-2t+b} d^2 Ue/Q^2$.
+Substitute $b+t=a$ to obtain
+\begin{equation}\label{saving}
+ \boxed{Y\gg_\delta p^{\,a-4-2\delta(b+1)}Q^2.}
+\end{equation}
+If $a\ge6$, then $a-4-2\delta(b+1)\ge a\theta$. As $P<3p^a/2$, this proves the required bound in that range.
+
+\lead{A first simplification for $a=2,4$}
+If $t\ge1$, then $d\equiv-(1+p+\cdots+p^{t-1})\pmod{p^t}$, whence $d\ge p^t/2$. This gives $Y\ge p^t/4$. If $t=0$ and $p\mid UD$, then $Y\ge U\ge p$. Both suffice. In what follows $t=0$ and $p\nmid UD$.
+
+\newpage
+\sect{Congruences at the contributing primes}
+For $a=2,4$ assume the reductions at the end of Section~4. Put
+\[
+ F(X)=1+X+\cdots+X^a+d .
+\]
+Then $UA=eF(p)$, since $t=0$ and $d(P+1)=\sigma(p^a)+d$. Also $v_p(\sigma(A))=a$ by $p\nmid UD$. Call a component $r_i^{v_i}\midmid A$ a \emph{supplier} if $p$ divides its divisor sum, and write
+\[
+ \sigma(r_i^{v_i})=m_i p^{k_i},\qquad p\nmid m_i,\quad k_i\ge1 .
+\]
+Let $B$ be the product of the remaining components of $A$, with $B=1$ allowed. Then
+\begin{equation}\label{sup}
+ \sum_i k_i=a,\qquad e=D\sigma(B)\prod_i m_i,\qquad
+ r_i^{v_i}>\tfrac23 m_i p^{k_i}.
+\end{equation}
+
+\lead{A small base}
+The fraction $I(B)$ is strictly smaller than $I(n)$ because the removed components have abundancy greater than one. Subtracting the two rational numbers and using $1-1/I(s^j)<1/s$ for primes $s$ yields
+\[
+ \frac{1}{DB}\le I(n)-I(B)
+ \le\frac{U}{D}\left(\frac1P+\frac1p+\sum_i\frac1{r_i}\right).
+\]
+There are at most four suppliers. Thus $\min(p,\min_i r_i)\le 6UB$. If $p\le6UB$ then $Y=Ued^2\ge UB\ge p/6$, which suffices. In the remaining cases
+\begin{equation}\label{small}
+ r_{\min}:=\min_i r_i\le6UB .
+\end{equation}
+
+\begin{lemma}[Two moduli]\label{eliminate}
+Fix a supplier and abbreviate its data by $r,v,m,k$. If $r\nmid e$, then $r\ll m^a d^k$. In all cases $r^v\ll e(rm)^a d^k$.
+\end{lemma}
+\begin{proof}
+For a nonzero integer $z$ with $|z|\ge1$, let $R(z)=\Res_X(zX^k-1,F(X))$. All roots of the first polynomial have modulus at most one. The polynomial $F$ has no root there. Indeed a root satisfies $X^{a+1}=1+d(1-X)$, whose right side has real part greater than one in the closed unit disk except at $X=1$, where $F(1)>0$. The product formula gives
+\[
+ 0<|R(z)|\le |z|^a(a+1+d)^k\ll |z|^a d^k.
+\]
+The Sylvester determinant expresses $R(z)$ as an integral polynomial combination of its two input polynomials, by the adjugate identity. We have $r^v\mid eF(p)$ and
+\[
+ mp^k\equiv1\pmod r,\qquad (1-r)mp^k=1-r^{v+1}.
+\]
+Evaluating at $p$ gives $r\mid R(m)$ if $r\nmid e$, and $r^v\mid eR((1-r)m)$ without that assumption. The size bounds follow.
+\end{proof}
+
+\newpage
+\sect{The square and fourth-power cases}
+
+\lead{The case $a=2$}
+Use the supplier of smallest base $r$ and abbreviate its data as in Lemma~\ref{eliminate}. By \eqref{small} and \eqref{sup}, $rm\le6UBm\le6Ue$. Hence
+\[
+ p^k\ll r^v\ll e(Ue)^2d^k,\qquad
+ p\ll (Ue)^3d\le Y^3 .
+\]
+Thus $Y\gg p^{1/3}\gg P^{1/6}$. This case uses no \abc\ estimate.
+
+\lead{The case $a=4$}
+Here \eqref{saving} gives $Y\gg_\delta p^{-10\delta}Q^2$. It suffices to prove either $Q^2\gg p^{2/3}$ or $Y\gg p^{2/3}$, since $4\theta=2/3-10\delta$. The first option uses the fact that a high power in $A$ lowers its radical beyond the saving from being a square.
+
+For each supplier with $v_i\ge4$, its contribution to $Q^2$ is
+\[
+ r_i^{v_i-2}\gg p^{k_i(1-2/v_i)} .
+\]
+If some $v_i\ge6$ or if $\sum_{v_i\ge4} k_i\ge2$, the first option holds. All $v_i$ are even. We are therefore left with square suppliers and at most one fourth-power supplier, the latter with $k_i=1$. Put
+\[
+ S=\{i:v_i=2\},\quad J=\sum_{i\in S}k_i\ge3,\quad
+ C=UD\sigma(B),\quad M=\prod_i m_i,\quad Y=CMd^2.
+\]
+Every supplier base is $\gg p^{1/4}$ by \eqref{sup}, so \eqref{small} gives $C\gg p^{1/4}$. If some $r_i$ with $i\in S$ divides $M$, then $M\ge r_i\gg p^{1/2}$, which suffices. Hence assume no such divisibility.
+
+Split $S$ into $S_0=\{i\in S:r_i\mid C\}$ and $S_1=S\setminus S_0$. Let $J_0=\sum_{i\in S_0} k_i$. The $r_i$ are distinct, so
+\[
+ C\ge\prod_{i\in S_0}r_i\gg p^{J_0/2}.
+\]
+For $i\in S_1$ we have $r_i\nmid e$ because $Ue=CM$. By \eqref{sup} and Lemma~\ref{eliminate},
+\[
+ m_i^{1/2}p^{k_i/2}\ll r_i\ll m_i^4d^{k_i},
+ \qquad m_i d^{2k_i/7}\gg p^{k_i/7}.
+\]
+Multiplication gives $M d^2\gg p^{(J-J_0)/7}$ since $2(J-J_0)/7\le8/7$. Consequently
+\[
+ Y\gg p^{\,\max(1/4,J_0/2)+(J-J_0)/7}.
+\]
+For $J_0=0$ the exponent is at least $1/4+3/7=19/28>2/3$. For $J_0\ge1$ it is at least $1/2+2/7=11/14$. This proves the second option and completes \eqref{big}. For odd perfect $N$, $U=2<P$. Taking $\delta=1/101$ gives $19/6-5\delta/2=952/303$, as asserted.\hfill$\square$
+
+\newpage
+\sect{Finiteness for a fixed number of primes}
+We return to the notation in Section~2. No \abc\ input is used below. The square criterion also allows a finiteness argument for formal solutions, even when $x$ fails \eqref{match}.
+
+\begin{proposition}\label{finite}
+Let $(m,x)$ be a formal solution with $k=\omega(m)$ distinct prime divisors of $m$. Put $t=\tau(m)$ and $L=2k+1$. Then
+\begin{equation}\label{finitebound}
+ xm\rad(m)^2\le (8LK)^{2^L-1} < (16Lt)^{2^L-1}.
+\end{equation}
+In particular, for each fixed $k$ there are only finitely many formal solutions.
+\end{proposition}
+\begin{proof}
+Write $m=\prod_{i=1}^k p_i^{a_i}$ with the $a_i$ positive and even. By \eqref{formal},
+\[
+ \frac{2t}{K}=\left(1+\frac1x\right)
+ \prod_{i=1}^k\left(1-\frac1{p_i}\right)^{-1}
+                 \left(1-\frac1{p_i^{a_i+1}}\right).
+\]
+Order these $L$ individual factors by their associated integers $x,p_i,p_i^{a_i+1}$, in increasing order with arbitrary tie breaking. Call the resulting integers $s_1,\ldots,s_L$. Write $V_j$ for the product of the first $j$ factors and $T_j=\prod_{\ell\le j}s_\ell$. Set $V_0=T_0=1$.
+
+No proper prefix $V_j$ equals $2t/K$. Indeed $v_2(2t/K)=1$ by the oddness of $t,K$. A prime represented by both factors gives an odd numerator and denominator. A prime represented only by $p_i/(p_i-1)$ contributes a strictly negative valuation. Also $v_2(1+1/x)=1$ by $x\equiv1\pmod4$. Thus equality requires the $x$ factor and no partially represented primes. In that event each omitted pair has product $I(p_i^{a_i})>1$, ruling out equality.
+
+The numerator of $V_j$ in lowest terms is at most $2T_j$, so for $j<L$,
+\[
+ \left|\frac{2t}{KV_j}-1\right|\ge\frac1{2KT_j}.
+\]
+Set $s=s_{j+1}$. Each remaining factor lies between $1-1/s$ and $1+2/s$. If $s\ge2L$, the left side is at most $4L/s$ by Bernoulli's inequality and $\exp(y)-1\le2y$ for $0\le y\le1$. Hence $s\le8LKT_j$, also true for $s<2L$. Iterating $T_{j+1}\le8LKT_j^2$ gives the first inequality in \eqref{finitebound} because $T_L=xm\rad(m)^2$. The second follows from $K<2t$.
+
+Finally $t\le(1+\log_2 m)^k$. For fixed $k$ the right side of \eqref{finitebound} grows at most as a fixed power of $1+\log_2 m$. This bounds $m$ effectively, and then bounds $x$.
+\end{proof}
+
+The dependence on $k$ matters. This argument does not bound the number of distinct prime factors of a potential counterexample to $\mathcal P$.
+
+\newpage
+\sect{An exhaustive test on squares}\label{sec:search}
+We tested every odd square $1<m\le10^{18}$, allowing every odd multiplier $x>1$. With $H(m)=A/B$ as in Section~2, put $c=A/d$. The criterion \eqref{res} becomes
+\[
+  c\mid A,\qquad c<A,\qquad c\equiv2A\pmod B .
+\]
+Indeed $(c,B)=1$ for $c\mid A$, and $2A=c(x+1)$. As $B\mid x$, necessarily
+\[
+ 0<c<2A/B=2H(m)<2\tau(m).
+\]
+We enumerate the odd positive representatives of $2A\bmod B$ below $2A/B$, stepping by $2B$. This handles $B=1$ as well. The table lists every representative encountered, including those rejected by the divisor test.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\sqrt m$ & $A$ & $B$ & $c$ & $x$ if accepted & $K$\\
+\midrule
+7 & 49 & 19 & 3 & --- & ---\\
+693 & 8\,505 & 361 & 43 & --- & ---\\
+1\,001 & 429\,429 & 22\,021 & 39 & 22\,021 & 39\\
+1\,817 & 125\,373 & 14\,749 & 13 & --- & ---\\
+3\,003 & 891\,891 & 22\,021 & 81 & 22\,021 & 81\\
+13\,167 & 8\,505 & 127 & 119 & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Out of $499\,999\,999$ squares, precisely two passed \eqref{res}. Both have $d=11011$ and $x=22021=19^2\cdot61$, so neither passes \eqref{match}. The actual values of $H(mx)$ are $429429/3937$ and $891891/3937$. The larger square gives Descartes' example \cite{toth}. The relation $3003^2=9\cdot1001^2$ and $H(9)=27/13$ explains why $39$ becomes $81$.
+
+\lead{Implementation and ranges}
+For each odd root $r$ from $3$ through $10^9$, the segmented sieve factors $r$ and accumulates $s=\sigma(r^2)$ and $t=\tau(r^2)$. It removes primes through the square root of the block maximum. Each remaining cofactor greater than one is prime. With $g=\gcd(r^2t,s)$ we use $A=r^2t/g$ and $B=s/g$.
+
+The product of the first ten odd primes exceeds $10^9$, so there are at most nine distinct primes in $r$. Thus $s/r^2<\prod_{j=1}^{9}(1+1/(2j))<10$ and $t<2r$. The 64-bit unsigned arithmetic suffices for $s,t,r^2$. The numerator and comparisons use unsigned 128-bit integers. Even after the last step, $c\le 2t+2B$, so $cs<(4\cdot10^9+2\cdot10^{19})10^{19}<2^{128}$.
+
+The bound here is on $m$, with no separate cutoff on $x$. It is not a new lower bound on the size of odd harmonic numbers. The companion code records all six tests and independently enumerates divisors of $A$ for odd roots through $30000$.
+
+\newpage
+\sect{What the bounds leave open}
+The square criterion permits two distinct kinds of failure. A square may produce no divisor in the required residue class, or it may produce a divisor for which $2d-1$ has the wrong factorization. The two numerical examples both fail in the second way. A proof for all squares needs to explain why the prime power in \eqref{match} cannot occur.
+
+For an external prime, meaning $q\nmid m$, the criterion requires $B=1$ or $B=q$. When $B=q$ the divisor test reduces to $(q+1)/2\mid A$. When $B=1$ the square $m$ itself is harmonic and one still needs to test divisors of $A$. For $q\mid m$ the correct test has $B\mid q^{v_q(m)+1}$, and a primality test alone would discard eligible powers.
+
+There is also a denominator consequence. Writing $t=\tau(m)$, \eqref{formal} gives $I(m)=tx/(Kd)$, so $D(m)\mid Kd$. Since $K<2t$ and $d\le x$, Corollary~\ref{harm} bounds $D(m)$ by $O_\varepsilon(m^{6/13+\varepsilon})$ for matched solutions under its \abc\ assumption. The exponent is $3/7+\varepsilon$ unconditionally for $q\mid m$. In the perfect case one has $D(m)=d$ exactly.
+
+The estimate in Theorem~\ref{main} restricts the size of every prime in a potential solution. It allows an unbounded number of moderate primes. Proposition~\ref{finite} handles any fixed number of primes, but its bound deteriorates with that number. Neither argument establishes $\mathcal P$.
+
+\lead{Checks and status}
+The accompanying programs reproduce the finite search, test the square transformation in $2800$ cases, and check transfer identities on $1916$ distinct configurations of prime powers, including $6562$ resultant congruences. The constructed examples need not be harmonic or have $P>U$. They test algebraic steps and do not verify the asymptotic inequalities. The argument is a draft for independent review. No claim of priority or formal verification is made.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{ak} P. Acquaah and S. Konyagin,
+\href{https://doi.org/10.1142/S1793042112500935}{On prime factors of odd perfect numbers},
+\emph{Int. J. Number Theory} \textbf{8} (2012), 1537--1540.
+
+\bibitem{cs} G. L. Cohen and R. M. Sorli,
+\href{https://doi.org/10.1090/S0025-5718-10-02337-9}{Odd harmonic numbers exceed $10^{24}$},
+\emph{Math. Comp.} \textbf{79} (2010), 2451--2460.
+
+\bibitem{hr} J. Holdener and E. Rachfal,
+\href{https://doi.org/10.1080/00029890.2019.1584515}{Perfect and deficient perfect numbers},
+\emph{Amer. Math. Monthly} \textbf{126} (2019), 541--546.
+
+\bibitem{ore} \O. Ore,
+\href{https://doi.org/10.1080/00029890.1948.11999315}{On the averages of the divisors of a number},
+\emph{Amer. Math. Monthly} \textbf{55} (1948), 615--619.
+
+\bibitem{abc} A. Sutherland,
+\href{https://math.mit.edu/~drew/abc/index.html}{The \abc\ conjecture, verification status},
+MIT, 15 December 2026. See the \texttt{ClassicalABC} statement
+\texttt{abc.variants.lt\_constant\_mul}. We use the displayed inequality \eqref{abc} as an explicit input.
+
+\bibitem{toth} L. T\'oth,
+\href{https://math.colgate.edu/~integers/z19/z19.pdf}{Odd spoof multiperfect numbers},
+\emph{Integers} \textbf{25} (2025), \#A19.
+
+\bibitem{yt} S. Yang and A. Togb\'e,
+\href{https://math.colgate.edu/~integers/x5/x5.pdf}{Odd deficient-perfect numbers with four distinct prime factors},
+\emph{Integers} \textbf{23} (2023), \#A5.
+\end{thebibliography}
+\endgroup
+\end{document}

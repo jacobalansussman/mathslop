@@ -1,0 +1,11 @@
+./OverlapFromPrimePowers.lean:64:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+./OverlapFromPrimePowers.lean:64:2: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+./OverlapFromPrimePowers.lean:64:6: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OverlapElementary.pairOfPrimePowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.prime_power_value' depends on axioms: [propext, Classical.choice, Quot.sound]

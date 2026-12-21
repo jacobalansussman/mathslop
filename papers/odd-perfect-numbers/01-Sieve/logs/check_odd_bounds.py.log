@@ -1,0 +1,13 @@
+j = 3  old gap <= 3.234599517804002  gap <= 3.281903203905306  excess <= 0.850613998941166  I >= 646.383016588890983
+j = 5  old gap <= 3.470734366672968  gap <= 3.518352452118422  excess <= 0.000000000000000  I >= 396.375012821982111
+Original finite inputs rechecked.
+Bounded case: g = 241/5  exception budget = 0  main <= 0.705864587439292  correction >= 0.012994375414234  upper bound = 0.692870222025058
+Bounded case: g = 967/20  exception budget = 1/1000  main <= 0.704948635667649  correction >= 0.012920003996933  upper bound = 0.693028641670716
+Mixed case: g = 101/2  intervals = 311  endpoint = 2504368421/250
+Maximum losses <= 0.449504812202098 0.279320659634394
+Integrated main <= 0.702618567669288  tail <= 0.000065010276340  correction >= 0.011920637752329
+Upper bound on ln 2 under contradiction assumptions: 0.691762950193299
+Decimal cross-check, g = 48.2  result = 0.692870222025044076248674018883465325351044421
+Decimal cross-check, g = 48.35  result = 0.693028641670698770807050956828297837460905422
+Decimal cross-check, g = 50.5  result = 0.691762950177257824786945139830916622456307355
+PASS. Finite numerical inequalities only; see the accompanying proof.

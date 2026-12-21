@@ -1,0 +1,18 @@
+../src/MultiplierTransferCubicSupplierV90.lean:43:12: warning: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+'MultiplierTransferCubic.supplier_denominator_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferCubicSupplierV90.lean:50:2: warning: Variable name `hmpos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hmpos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferCubic.original_small_cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.original_large_cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+rational log bounds and all four discounted squares passed
+nonlifting layers 86 period bounds 3165
+two coprime-period double returns, one length exception
+tower checks 287 including direct primitive witnesses 14
+valuation and capped capacity checks 159999 plus one explicit nonempty case
+log checks 11263 nonpositive deficit 4103 with special 2056 with high powers 3800

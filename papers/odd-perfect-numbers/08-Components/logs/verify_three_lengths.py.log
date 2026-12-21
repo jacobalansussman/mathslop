@@ -1,0 +1,6 @@
+Certified primes used for division: 192
+Distinct primes in the local conditions: 98
+square 53 roots 198 leaves {'square capacity': 36, 'numerator': 112, 'abundancy': 49, '3 capacity': 1}
+mixed 53 roots 1361 leaves {'numerator': 1071, 'square capacity': 84, 'abundancy': 196, '3 capacity': 10}
+perfect 35 roots 126 leaves {'abundancy': 102, 'square capacity': 24}
+Blocked divisors for both deficient cases: [9, 11, 15, 17, 19, 21, 23, 25, 29, 31, 35, 37, 39, 41, 43, 47, 49, 53, 59, 61, 65, 67, 73, 79, 83, 89, 91, 97, 101, 107, 109, 113, 127, 131, 137, 139, 149, 151, 169, 213, 309, 355, 497, 515, 721, 923, 1339, 7313]

@@ -1,0 +1,7 @@
+easy >=4 249/1001 > 2/11
+high >=8 2985/16016 > 2/11
+double 4 2983/16016 > 2/11
+double 6 237/1144 > 2/11
+modular transfer tests 12146
+actual supplier tests 2821
+excluded valuation patterns 7800

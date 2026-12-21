@@ -1,0 +1,7 @@
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 5 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 3 file(s) [attempted 3/5 = 60%, 317 KB/s]Downloaded: 5 file(s) [attempted 5/5 = 100%, 317 KB/s]
+Still decompressing downloaded files...
+Decompressed 5 file(s)
+Already decompressed 775 file(s)

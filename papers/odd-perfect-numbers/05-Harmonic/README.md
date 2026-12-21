@@ -1,0 +1,35 @@
+# Odd harmonic numbers and multiplier transfer
+
+[Odd perfect numbers](../README.md) · [Lean projects](../lean/README.md)
+
+Odd perfect numbers satisfy the harmonic condition with divisor count congruent to 2 modulo 4. The square reformulation explains the additional equation needed for perfection. See [the formal transfer results](../lean/transfer/SCOPE-V79.md).
+
+## Papers
+
+- [Forced primes in harmonic squares](Odd-perfect-harmonic-squares.pdf) · PDF
+- [Largest prime factors of odd harmonic numbers and a square criterion](Odd-harmonic-prime-factors.pdf) · PDF
+- [Prior art for the odd harmonic numbers manuscript](Odd-harmonic-prior-art.pdf) · PDF
+- [Largest prime factors of odd harmonic numbers with twice an odd number of divisors](Harmonic-prime-bounds.pdf) · PDF
+
+## Research notes
+
+- [A gap around 2 for prime sets closed under the third cyclotomic polynomial](Odd-perfect-closure-gap.md)
+- [A deficient harmonic divisor in every odd harmonic square with squarefree base](Odd-perfect-deficient-divisor.md)
+- [Forced components and the cost of cancellation at small primes](Odd-perfect-forced-components.md)
+- [Every odd harmonic square with squarefree base would be deficient](Odd-perfect-joint-sieve.md)
+- [Largest primes in the square criterion and repeated cancellation](Odd-perfect-multiplier-transfer.md)
+- [A divisor congruence on odd squares and the parity question for Ore numbers](Odd-perfect-square-residues.md)
+
+## Source and check packages
+
+Each ZIP keeps the original working layout, including the data and logs used by its scripts. The source links open browsable copies of the programs and manuscript sources.
+
+- [Harmonic-prime-bounds-source.zip](Harmonic-prime-bounds-source.zip) · [Browse source](source/Harmonic-prime-bounds-source/)
+- [Odd-harmonic-source.zip](Odd-harmonic-source.zip) · [Browse source](source/Odd-harmonic-source/)
+- [Odd-perfect-component-checks.zip](Odd-perfect-component-checks.zip) · [Browse source](source/Odd-perfect-component-checks/)
+- [Odd-perfect-deficiency-checks.zip](Odd-perfect-deficiency-checks.zip) · [Browse source](source/Odd-perfect-deficiency-checks/)
+- [Odd-perfect-gap-checks.zip](Odd-perfect-gap-checks.zip) · [Browse source](source/Odd-perfect-gap-checks/)
+- [Odd-perfect-joint-checks.zip](Odd-perfect-joint-checks.zip) · [Browse source](source/Odd-perfect-joint-checks/)
+- [Odd-perfect-square-checks-residues.zip](Odd-perfect-square-checks-residues.zip) · [Browse source](source/Odd-perfect-square-checks-residues/)
+- [Odd-perfect-square-checks.zip](Odd-perfect-square-checks.zip) · [Browse source](source/Odd-perfect-square-checks/)
+- [Odd-perfect-transfer-checks.zip](Odd-perfect-transfer-checks.zip) · [Browse source](source/Odd-perfect-transfer-checks/)

@@ -1,0 +1,15 @@
+small B row 7 margin exceeds 59539818681 / 10^12
+small B row 13 margin exceeds 862704248352 / 10^12
+small B row 19 margin exceeds 1540123459402 / 10^12
+small B row 25 margin exceeds 1005990718481 / 10^12
+small B row 31 margin exceeds 2661365701652 / 10^12
+small B row 37 margin exceeds 1869716991925 / 10^12
+small B row 43 margin exceeds 3593863893115 / 10^12
+constant and small row checks passed
+split rows tested including composites 3333 least margin at 7
+nonempty subsets 16383 max upper ratio below 391507 / 10^6 at (5, 7, 67)
+mixed and composite inputs 499 pairs 405 distinct outputs 76 upper ratio below 12900 / 10^6
+split inputs 333 pairs 379 distinct outputs 61 upper ratio below 163959 / 10^6
+repeated target inputs 11 pairs 10 distinct outputs 4 upper ratio below 236417 / 10^6
+two excluded extensions and 40 Pell steps checked
+mixed exponent grid 8191 residual inequalities checked

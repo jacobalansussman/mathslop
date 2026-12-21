@@ -1,0 +1,175 @@
+'OPNTable.window_small_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ window_log_inputs._native.native_decide.ax_1_1,
+ window_log_inputs._native.native_decide.ax_1_10,
+ window_log_inputs._native.native_decide.ax_1_11,
+ window_log_inputs._native.native_decide.ax_1_12,
+ window_log_inputs._native.native_decide.ax_1_2,
+ window_log_inputs._native.native_decide.ax_1_3,
+ window_log_inputs._native.native_decide.ax_1_4,
+ window_log_inputs._native.native_decide.ax_1_5,
+ window_log_inputs._native.native_decide.ax_1_6,
+ window_log_inputs._native.native_decide.ax_1_7,
+ window_log_inputs._native.native_decide.ax_1_8,
+ window_log_inputs._native.native_decide.ax_1_9]
+'OPNTable.window_denominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checkedPrefixes._native.native_decide.ax_1_1,
+ checkedWeightSteps._native.native_decide.ax_1_1,
+ checked_factors._native.native_decide.ax_1_1,
+ checked_integral_definition._native.native_decide.ax_1_1,
+ checked_logs_match._native.native_decide.ax_1_1,
+ checked_prime_scans._native.native_decide.ax_1_1,
+ integral_starts_both._native.native_decide.ax_1_1,
+ log_cutoffs._native.native_decide.ax_1_1,
+ theta_from_RR._native.native_decide.ax_1_1,
+ window_log_inputs._native.native_decide.ax_1_1,
+ window_log_inputs._native.native_decide.ax_1_10,
+ window_log_inputs._native.native_decide.ax_1_11,
+ window_log_inputs._native.native_decide.ax_1_12,
+ window_log_inputs._native.native_decide.ax_1_2,
+ window_log_inputs._native.native_decide.ax_1_3,
+ window_log_inputs._native.native_decide.ax_1_4,
+ window_log_inputs._native.native_decide.ax_1_5,
+ window_log_inputs._native.native_decide.ax_1_6,
+ window_log_inputs._native.native_decide.ax_1_7,
+ window_log_inputs._native.native_decide.ax_1_8,
+ window_log_inputs._native.native_decide.ax_1_9]
+FixedWindow.lean:162:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FixedWindow.lean:168:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FixedWindow.lean:209:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FixedWindow.lean:209:8: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FixedWindow.lean:209:12: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OPNTable.window_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checkedPrefixes._native.native_decide.ax_1_1,
+ checkedWeightSteps._native.native_decide.ax_1_1,
+ checked_factors._native.native_decide.ax_1_1,
+ checked_integral_definition._native.native_decide.ax_1_1,
+ checked_logs_match._native.native_decide.ax_1_1,
+ checked_prime_scans._native.native_decide.ax_1_1,
+ integral_starts_both._native.native_decide.ax_1_1,
+ log_cutoffs._native.native_decide.ax_1_1,
+ theta_from_RR._native.native_decide.ax_1_1,
+ window_log_inputs._native.native_decide.ax_1_1,
+ window_log_inputs._native.native_decide.ax_1_10,
+ window_log_inputs._native.native_decide.ax_1_11,
+ window_log_inputs._native.native_decide.ax_1_12,
+ window_log_inputs._native.native_decide.ax_1_2,
+ window_log_inputs._native.native_decide.ax_1_3,
+ window_log_inputs._native.native_decide.ax_1_4,
+ window_log_inputs._native.native_decide.ax_1_5,
+ window_log_inputs._native.native_decide.ax_1_6,
+ window_log_inputs._native.native_decide.ax_1_7,
+ window_log_inputs._native.native_decide.ax_1_8,
+ window_log_inputs._native.native_decide.ax_1_9]
+'OPNTable.window_integral_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ window_log_inputs._native.native_decide.ax_1_1,
+ window_log_inputs._native.native_decide.ax_1_10,
+ window_log_inputs._native.native_decide.ax_1_11,
+ window_log_inputs._native.native_decide.ax_1_12,
+ window_log_inputs._native.native_decide.ax_1_2,
+ window_log_inputs._native.native_decide.ax_1_3,
+ window_log_inputs._native.native_decide.ax_1_4,
+ window_log_inputs._native.native_decide.ax_1_5,
+ window_log_inputs._native.native_decide.ax_1_6,
+ window_log_inputs._native.native_decide.ax_1_7,
+ window_log_inputs._native.native_decide.ax_1_8,
+ window_log_inputs._native.native_decide.ax_1_9]
+FixedWindow.lean:278:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FixedWindow.lean:280:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FixedWindow.lean:326:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FixedWindow.lean:326:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'OPNTable.window_remainder_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checkedPrefixes._native.native_decide.ax_1_1,
+ checkedWeightSteps._native.native_decide.ax_1_1,
+ checked_factors._native.native_decide.ax_1_1,
+ checked_integral_definition._native.native_decide.ax_1_1,
+ checked_logs_match._native.native_decide.ax_1_1,
+ checked_prime_scans._native.native_decide.ax_1_1,
+ integral_starts_both._native.native_decide.ax_1_1,
+ log_cutoffs._native.native_decide.ax_1_1,
+ theta_from_RR._native.native_decide.ax_1_1,
+ window_log_inputs._native.native_decide.ax_1_1,
+ window_log_inputs._native.native_decide.ax_1_10,
+ window_log_inputs._native.native_decide.ax_1_11,
+ window_log_inputs._native.native_decide.ax_1_12,
+ window_log_inputs._native.native_decide.ax_1_2,
+ window_log_inputs._native.native_decide.ax_1_3,
+ window_log_inputs._native.native_decide.ax_1_4,
+ window_log_inputs._native.native_decide.ax_1_5,
+ window_log_inputs._native.native_decide.ax_1_6,
+ window_log_inputs._native.native_decide.ax_1_7,
+ window_log_inputs._native.native_decide.ax_1_8,
+ window_log_inputs._native.native_decide.ax_1_9]
+FixedWindow.lean:424:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FixedWindow.lean:428:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FixedWindow.lean:431:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FixedWindow.lean:440:16: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'OPNTable.fixed_window_alternative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checkedPrefixes._native.native_decide.ax_1_1,
+ checkedWeightSteps._native.native_decide.ax_1_1,
+ checked_factors._native.native_decide.ax_1_1,
+ checked_integral_definition._native.native_decide.ax_1_1,
+ checked_logs_match._native.native_decide.ax_1_1,
+ checked_prime_scans._native.native_decide.ax_1_1,
+ integral_starts_both._native.native_decide.ax_1_1,
+ log_cutoffs._native.native_decide.ax_1_1,
+ theta_from_RR._native.native_decide.ax_1_1,
+ window_log_inputs._native.native_decide.ax_1_1,
+ window_log_inputs._native.native_decide.ax_1_10,
+ window_log_inputs._native.native_decide.ax_1_11,
+ window_log_inputs._native.native_decide.ax_1_12,
+ window_log_inputs._native.native_decide.ax_1_2,
+ window_log_inputs._native.native_decide.ax_1_3,
+ window_log_inputs._native.native_decide.ax_1_4,
+ window_log_inputs._native.native_decide.ax_1_5,
+ window_log_inputs._native.native_decide.ax_1_6,
+ window_log_inputs._native.native_decide.ax_1_7,
+ window_log_inputs._native.native_decide.ax_1_8,
+ window_log_inputs._native.native_decide.ax_1_9]

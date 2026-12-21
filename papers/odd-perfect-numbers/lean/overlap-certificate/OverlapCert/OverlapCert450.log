@@ -1,0 +1,9 @@
+'OverlapCert.coverage450' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ coverage450._native.native_decide.ax_1_1]
+'OverlapCert.finite450' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ finite450._native.native_decide.ax_1_1]
+'OverlapCert.bound450' depends on axioms: [propext, Classical.choice, Quot.sound, bound450._native.native_decide.ax_1_1]

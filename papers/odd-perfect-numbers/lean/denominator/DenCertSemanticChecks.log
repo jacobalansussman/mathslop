@@ -1,0 +1,4 @@
+'DenCert.semantic_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ semantic_finite._native.native_decide.ax_1_1]

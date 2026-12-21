@@ -10,6 +10,7 @@ These are AI-assisted working drafts. A passing computation checks the example i
 | --- | --- | --- |
 | [Three Greek constructions across geometries and topoi](papers/greek-constructions/) | [PDF](papers/greek-constructions/Greek-constructions.pdf) · [Source ZIP](papers/greek-constructions/Greek-constructions-source.zip) · [Browse source](papers/greek-constructions/source/) | Proof draft · 21 Dec 2026 |
 | [Recursive arithmetic tensor geometry](papers/recursive-atg/) | [Research notes and checks](papers/recursive-atg/README.md) | Research series · 21 Dec 2026 |
+| [Odd perfect numbers](papers/odd-perfect-numbers/) | [Papers and checks](papers/odd-perfect-numbers/README.md) · [Lean proofs and audits](papers/odd-perfect-numbers/lean/) | Research series · 21 Dec 2026 |
 | [Masked rectangles for recursive integer multiplication](papers/masked-rectangles/) | [PDF](papers/masked-rectangles/Masked-rectangles.pdf) · [Checks ZIP](papers/masked-rectangles/Masked-rectangles-checks.zip) · [Browse source](papers/masked-rectangles/source/) | Conditional research draft · 21 Dec 2026 |
 
 ## Corrections and related work

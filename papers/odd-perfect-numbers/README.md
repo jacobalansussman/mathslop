@@ -1,0 +1,52 @@
+# Odd perfect numbers
+
+[mathslop](../../README.md) · [Results and open questions](SCOPE.md) · [Lean proofs and audits](lean/README.md) · [Independent research notes](11-Results/README.md)
+
+Could an odd integer $N$ satisfy $\sigma(N)=2N$? If $q$ is an odd prime dividing $N$, each exact prime power $p^a$ in $N$ supplies some number of copies of $q$ through $\sigma(p^a)$. Perfection requires an exact balance at **every** odd prime at once.
+
+$$
+\sum_{p^a\parallel N} v_q\!\left(\sigma(p^a)\right)=v_q(N).
+$$
+
+These AI-assisted drafts explore how much freedom remains under those simultaneous equations. **The existence question remains open in this collection.** Proof drafts, finite experiments and formal statements have different scopes. See the assumptions in each paper and the linked audits.
+
+## Where to start
+
+- [Could a perfect number be odd?](01-Sieve/Odd-perfect-numbers.pdf) introduces the sieve approach. The [verification notes](lean/sieve/REVIEW-SCOPE.md) identify the analytic inputs and the finite computations.
+- [Deleting one component](04-Denominators/Odd-perfect-minimum-deletion.md) leads to a [conjecture about deficient numbers](04-Denominators/Odd-perfect-denominators.pdf). The [conditional Lean argument](lean/conditional/OddPerfectConditional-Audit.md) spells out what would suffice.
+- [Reciprocal reflections](10-Cycles/Reciprocal-reflections-2026-12-21.md) rule out mutual strict majorities in the draft argument. [Directed cycles of strict majorities](10-Cycles/Majority-cycles.pdf) treats higher dimensions. The [full note](10-Cycles/Majority-cycles-2026-12-21.md) separates the unrestricted triangle argument from the computer-assisted exclusion.
+- **Corrections.** Two [explicit counterexamples](07-Cancellation/Odd-perfect-core-counterexamples.md) invalidate auxiliary bounds in the core-product draft. The [06:55 correction](11-Results/0655.md) retracts two numerical projections from 06:05.
+
+## Conditional abc results
+
+Let $P$ be the largest prime factor of an odd perfect number $N$. Each row assumes its own fixed abc inequality. The constant is uniform in $N$ and may depend on that input.
+
+| Draft | abc exponent | Consequence | Formal record |
+| --- | --- | --- | --- |
+| [Using abc to bound the largest prime](03-Structure/Odd-perfect-abc.pdf) | $101/100$ | $P\le C N^{20/61}$ | [Lean](lean/abc/OddPerfectABC.lean) · [Build log](lean/abc/lean-verification.log) |
+| [Prime-multiplier transfer](05-Harmonic/Odd-perfect-multiplier-transfer.md) | $1001/1000$ | $P^{16}\le K N^5$, hence $P\le K^{1/16} N^{5/16}$ | [Lean](lean/transfer/src/MultiplierTransferOddPerfectV79.lean) · [Scope](lean/transfer/SCOPE-V79.md) · [Build log](lean/transfer/logs/odd-perfect-v79.log) |
+
+The second statement applies to every prime divisor. It gives a smaller exponent on $N$ and requires the stronger abc input. Both proofs take abc as an explicit hypothesis. The [V93 corollaries](lean/transfer/SCOPE-V93.md) concern repeated factors and restrictions on a hypothetical cubic counterexample.
+
+## Papers, notes and code
+
+Each section links its papers to the available Python and C++ programs, TeX sources, data and reproduction instructions.
+
+| Section | Contents |
+| --- | --- |
+| [Least prime and sieve bounds](01-Sieve/) | 4 PDFs |
+| [Factor counts and forced powers](02-Factors/) | 10 PDFs · 5 ZIPs |
+| [The abc bound, largest factors and radicals](03-Structure/) | 7 PDFs |
+| [Reduced denominators and deletion](04-Denominators/) | 2 PDFs · 4 notes · 2 ZIPs |
+| [Odd harmonic numbers and multiplier transfer](05-Harmonic/) | 4 PDFs · 6 notes · 9 ZIPs |
+| [Shared primes and simultaneous divisibility](06-Overlap/) | 9 notes |
+| [Cancellation networks and counterexamples](07-Cancellation/) | 7 notes · 6 ZIPs |
+| [Deleting a prime-power component](08-Components/) | 4 notes |
+| [Prime networks, parity and exceptional sets](09-Related/) | 4 PDFs · 2 ZIPs |
+| [Prime supply, returns and higher-dimensional cycles](10-Cycles/) | 1 PDF · 30 notes |
+
+## Checking the archive
+
+The [Lean guide](lean/README.md) separates the source projects from the [reports on separate formalizations](11-Results/README.md). Computation logs are historical records. A finite search applies only to the stated range. Some early drafts have been superseded.
+
+From this directory in a checkout, run `sha256sum -c SHA256SUMS` to verify the distributed files. Use a fresh copy for rebuilds that write output into their working directories.

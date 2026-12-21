@@ -1,0 +1,71 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+CHECK DenCertEngine
+CHECK DenCertParity
+'DenCert.admissible_of_not_four_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertSigma
+'DenCert.sigmaPower_eq_sigma_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenCert.at_most_one_even_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertProduct
+'DenCert.product_one_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertGlobal
+'DenCert.global_diagonal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertComposition
+'DenCert.global_actual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenCert.restricted_from_actual_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertValuation
+'DenCert.val_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertOrder
+'DenCert.checked_order_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertLTE
+'DenCert.checked_geom_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK OverlapCertEngine
+CHECK OverlapCertBridges
+OverlapCert/OverlapCertBridges.lean:18:45: warning: This simp argument is unused:
+  toOld
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [orderCheck, DenCert.orderCheck, val_eq_old]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OverlapCert.modelVal_eq_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapCert.cutoff_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK OverlapCertSplit
+OverlapCert/OverlapCertSplit.lean:7:54: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OverlapCert.denominator_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapCert.sigma_denominator_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapCert.denominator_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK OverlapCertTransfer
+OverlapCert/OverlapCertTransfer.lean:34:18: warning: Variable name `hG` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hG
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OverlapCert/OverlapCertTransfer.lean:34:31: warning: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OverlapCert/OverlapCertTransfer.lean:57:31: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OverlapCert/OverlapCertTransfer.lean:79:18: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OverlapCert.local_to_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapCert.sufficient_test4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapCert.sufficient_test5' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK OverlapCertSemantic
+'OverlapCert.modelT_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]

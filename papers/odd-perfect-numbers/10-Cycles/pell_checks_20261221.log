@@ -1,0 +1,20 @@
+Fermat-base exclusions tested 250
+local ramification and contact cases 155
+finite-field boundary contacts 4092
+pair-cap cases 9225
+Pell lift k 1 index 10
+Pell lift k 2 index 362
+Pell lift k 4 index 322762
+Pell lift k 8 index 300909918970
+Pell lift k 16 index 56673265781609425158730
+Pell lift k 32 index 258834988348479846134380815584436846146517250970
+Pell lift k 64 index 48361619537334086177115840288584465622738287332930738567342176582923411648698334604199713955402
+Pell levels checked exactly 101
+square transfers through x=50000 3423 prime pairs 381
+largest finite ratio (waste / (K(c)^2 c^2)), x,y,c,waste (Fraction(1, 81), 313, 181, 3, 1)
+grid totals, possible overlap {'eligible': 4600, 'P>Q': 748, 'Q>1': 910, 'arrow': 932, 'branch': 202}
+example {7: 4, 11: 2, 23: 2, 37: 2, 53: 2} P,Q 49 1 U,D 345631380909 246147953689 arrows {} side product 1
+example {686117: 2, 67: 2, 13: 2, 7: 2} P,Q 1 1 U,D 601962693741 470756537689 arrows {67: 686117, 13: 686117, 7: 67} side product 13
+example {7: 2, 67: 2, 45589: 2, 3720275077: 2} P,Q 1 1 U,D 16344356667211654533 13840446648547355929 arrows {7: 67, 67: 45589, 45589: 3720275077} side product 1
+example {313: 2, 181: 2} P,Q 1 1 U,D 98829 97969 arrows {181: 313} side product 1
+all finite tests passed

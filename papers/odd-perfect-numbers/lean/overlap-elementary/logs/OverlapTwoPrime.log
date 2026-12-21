@@ -1,0 +1,5 @@
+'OverlapElementary.two_prime_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.one_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.at_most_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.F_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.F_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]

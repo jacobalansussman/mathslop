@@ -1,0 +1,203 @@
+../src/MultiplierTransferBalancedCarryV21.lean:7:16: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferBalancedCarryV21.lean:8:10: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferBalancedCarryV21.lean:8:14: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferBalancedCarryV21.lean:8:16: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferCertificates.certificate21' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.certificate22' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferBalancedCarryV21.lean:25:16: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferBalancedCarryV21.lean:26:10: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferBalancedCarryV21.lean:26:14: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferBalancedCarryV21.lean:26:16: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferCertificates.certificate41' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.certificate42' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.certificate43' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.certificate44' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferBalancedCarryV21.lean:72:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferBalancedCarryV21.lean:72:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted21' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferBalancedCarryV21.lean:77:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferBalancedCarryV21.lean:77:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted22' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferBalancedCarryV21.lean:82:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferBalancedCarryV21.lean:82:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted41' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferBalancedCarryV21.lean:87:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferBalancedCarryV21.lean:87:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted42' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferBalancedCarryV21.lean:92:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferBalancedCarryV21.lean:92:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted43' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferBalancedCarryV21.lean:97:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferBalancedCarryV21.lean:97:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted44' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.table41' depends on axioms: [propext]
+'MultiplierTransferCertificates.table42' depends on axioms: [propext]
+'MultiplierTransferCertificates.table43' depends on axioms: [propext]
+'MultiplierTransferCertificates.table44' depends on axioms: [propext]
+'MultiplierTransferCertificates.supplier_resultant21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.supplier_resultant22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.supplier_resultant41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.supplier_resultant42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.supplier_resultant43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.supplier_resultant44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.cancel_exact_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferBalancedCarryV21.lean:218:14: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferCertificates.positive_bounds41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.positive_bounds42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.positive_bounds43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.positive_bounds44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.second_carry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.carry_identity41' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.second_carry41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.carry_identity42' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.second_carry42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.carry_identity43' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.second_carry43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.carry_identity44' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.second_carry44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.square_supplier_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.square_supplier_geometric_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+../src/MultiplierTransferBalancedCarryV21.lean:448:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferBalancedCarryV21.lean:448:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.square_supplier41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.weighted_square_supplier41' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferBalancedCarryV21.lean:464:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferBalancedCarryV21.lean:464:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.square_supplier42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.weighted_square_supplier42' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferBalancedCarryV21.lean:480:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferBalancedCarryV21.lean:480:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.square_supplier43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.weighted_square_supplier43' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferBalancedCarryV21.lean:496:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferBalancedCarryV21.lean:496:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.square_supplier44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.weighted_square_supplier44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferResultants.certificate_k1' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferResultants.weighted_resultant_k1' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferResultants.third_carry_identity' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferResultants.third_carry_divisibility' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferResultants.numerator_gt_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferResultants.multiplier_prime_divides_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferResultants.supplier_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferResultants.supplier_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferResultants.third_carry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferBalancedCarryV21.lean:700:37: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferCertificates.valuation_first_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.valuation_third_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.factorization_first_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.factorization_third_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_carry_upper41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_square_alternatives41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_carry_upper42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_square_alternatives42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_carry_upper43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_square_alternatives43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_square_power41' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferBalancedCarryV21.lean:893:77: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferCertificates.prime_square_power42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_square_power43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.balanced_supplier41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.balanced_supplier_third_carry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultiplierTransferCertificates.balanced_supplier_first_carry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

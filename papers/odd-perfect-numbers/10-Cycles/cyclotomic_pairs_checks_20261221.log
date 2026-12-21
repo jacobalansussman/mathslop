@@ -1,0 +1,25 @@
+SymPy 1.14.0
+Coefficient checks through d=2001 and rational constant checks passed.
+Mixed d=3,5 at 31, overlap=2/8, norm(H-Hbar)=30158556460434674281, norm(H)=345298031668787867485321.
+d=3 bases=(7, 11, 23) twists=(1, 1, 1) paired={7: 1, 19: 1}
+  W=4192293 C=133 W/C^2=237 norm(D)=283024 real=False
+d=5 bases=(53, 71, 89) twists=(1, 1, 1) paired={11: 1, 131: 1}
+  W=13153370933413840451905 C=1441 W/C^2=6334452823509505 norm(D)=49342443720191281 real=False
+d=7 bases=(11, 47, 97) twists=(1, 1, 1) paired={43: 1}
+  W=18063705930722577246412388203 C=43 W/C^2=9769446149660669143543747 norm(D)=56377658482050999689401 real=False
+d=9 bases=(5, 23, 43, 137) twists=(1, 1, 1, 1) paired={19: 2}
+  W=97465431809870412009253038633363537 C=361 W/C^2=747887384303914273288672114497 norm(D)=40350170889371644187307558253561 real=False
+d=15 bases=(7, 71) twists=(1, 1) paired={31: 1}
+  W=3155288539603028498881 C=31 W/C^2=3283338750887646721 norm(D)=1333453384623361 real=False
+d=21 bases=(13, 53) twists=(1, 1) paired={43: 1}
+  W=10370427886893088146569467502702881 C=43 W/C^2=5608668408271004946765531369769 norm(D)=6607987414650661079041 real=False
+d=3 bases=(125, 343, 1331) twists=(1, 1, 1) paired={}
+  W=3294935368010499 C=1 W/C^2=3294935368010499 norm(D)=445665726724 real=False
+d=3 bases=(19, 29, 37, 107) twists=(1, 2, 2, 1) paired={7: 1, 13: 1, 67: 1, 127: 1}
+  W=5396129223849 C=774319 W/C^2=9 norm(D)=0 real=True
+  real product = 2322957
+d=3 bases=(19, 29, 37, 107) twists=(1, 1, 1, 1) paired={67: 1, 127: 1}
+  W=5396129223849 C=8509 W/C^2=74529 norm(D)=78846955209 real=False
+Normalized two-source cases=2028, C>1 in 30, real in 0.
+Odd primes below 50021 and 200002: 5132 17983
+All assertions passed. These are finite tests, not a proof of nonexistence.

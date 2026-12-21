@@ -1,0 +1,55 @@
+SHA-256 for inputs and projection
+439e790258e34d4aaf2a08dbedeb297cfe7bcf34e39d2764750ebd6cc9692aa9  factors
+e0d360bd17278f234d7d7e27fdaf6f90e0173d95619d31db4b36e9ab0d804918  triples
+a4619955d8dae15b9565679f358d8218bf8bf9d6203485357f4ea1298746eb57  pairs
+Fixed point
+1 total 664578 max 1 changed 441865
+2 total 791577 max 4 changed 126046
+3 total 1004253 max 28 changed 98104
+4 total 1580746 max 126 changed 104384
+5 total 2656005 max 379 changed 115771
+6 total 3305247 max 694 changed 127910
+7 total 3166402 max 982 changed 137572
+8 total 2357599 max 793 changed 125740
+9 total 1891777 max 1275 changed 107747
+10 total 1520500 max 974 changed 85632
+11 total 1323703 max 617 changed 25620
+12 total 1213939 max 429 changed 27228
+13 total 1112258 max 435 changed 25889
+14 total 1064977 max 349 changed 10002
+15 total 1063475 max 303 changed 256
+16 total 1063367 max 284 changed 6
+17 total 1063355 max 284 changed 2
+18 total 1063351 max 284 changed 1
+19 total 1063351 max 284 changed 0
+even rows 225507
+Projection and singleton audit
+keys by size [(1, 70), (2, 9795), (3, 382082)] pairs match
+incidences 398773
+singleton q = 1 mod 4 checked 36 survivors 0
+cores by size [(0, 1), (1, 70), (2, 12169), (3, 1728191)]
+Abundancy runs
+aux 3999/2000 samples 1841 calls 13162 leaves 15 finals 0 open endpoints 0 unresolved 0
+T1 1331/810 samples 8 calls 35 leaves 1 finals 1 open endpoints 1 unresolved 0
+E1 10374841/5259870 samples 24 calls 826 leaves 73 finals 260 open endpoints 1 unresolved 0
+T2 1419412514881/714065625000 samples 1841 calls 13473 leaves 140 finals 2379 open endpoints 2 unresolved 0
+E2 2562362835925369/1281253225330260 samples 14417 calls 601429 leaves 53933 finals 1098 open endpoints 2 unresolved 0
+T3 606523/303264 samples 717950 calls 5697403 leaves 58018 finals 2125 open endpoints 3 unresolved 0
+Exponent interval starts past 10^20, free limit 50000, alternating core order
+aux 3999/2000 samples 1841 calls 13162 leaves 15 finals 0 open endpoints 0 unresolved 0
+T1 1331/810 samples 8 calls 35 leaves 1 finals 1 open endpoints 1 unresolved 0
+E1 10374841/5259870 samples 24 calls 826 leaves 73 finals 320 open endpoints 1 unresolved 0
+T2 1419412514881/714065625000 samples 1841 calls 13473 leaves 140 finals 3393 open endpoints 2 unresolved 0
+E2 2562362835925369/1281253225330260 samples 14417 calls 601429 leaves 89498 finals 1702 open endpoints 2 unresolved 0
+T3 606523/303264 samples 717950 calls 5697403 leaves 93583 finals 3670 open endpoints 3 unresolved 0
+Rational checks and scaled logarithms
+T1 fixed m 81 fixed sigma 121 ratio limit 1331/810 log floor 1964956098313181268303
+E1 fixed m 5929605 fixed sigma 11692230 ratio limit 10374841/5259870 log floor 138697514771264999169
+T2 fixed m 23765625 fixed sigma 46464249 ratio limit 1419412514881/714065625000 log floor 61237073666141810142
+E2 fixed m 200269349167797 fixed sigma 397361582085762 ratio limit 2562362835925369/1281253225330260 log floor 560462041693427292
+T3 fixed m 1521 fixed sigma 2379 ratio limit 606523/303264 log floor 82436764819093606
+T3 minimum count 83 last prime 10001399 previous upper 81993998852555053 new lower 82993859022109845
+E2 minimum count 561 last prime 10009159 previous upper 559746047468549096 new lower 560745132456559460
+T2 minimum count 64364 last prime 11039641 previous upper 61236858952426127098 new lower 61237764779024031514
+E1 minimum count 155491 last prime 12522131 previous upper 138696815325618042295 new lower 138697613911768418162
+T1 minimum count 17177327 last prime 331111331 previous upper 1964956076014712936479 new lower 1964956106215983236327

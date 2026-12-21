@@ -1,0 +1,173 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,xcolor,booktabs}
+\usepackage[left=0.83in,right=0.83in,top=0.91in,bottom=0.91in,headheight=15pt,headsep=12pt,footskip=30pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\definecolor{teal}{HTML}{046962}
+\definecolor{navy}{HTML}{142F47}
+\definecolor{grey}{HTML}{50697C}
+\definecolor{pale}{HTML}{E9F4F2}
+\hypersetup{pdftitle={Degree of the exceptional set},pdfauthor={OpenAI | Research note}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} NUMBER THEORY\quad/\quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{grey}20 DECEMBER 2026\quad /\quad FOR REVIEW}
+\fancyfoot[L]{\small\sffamily\color{grey}Odd perfect numbers\quad /\quad Degree of the exceptional set}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage\quad/\quad 5}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.4pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\titleline}[1]{{\raggedright\sffamily\bfseries\color{navy}\fontsize{21}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\bit}{\log_2}
+\newcommand{\M}{\mathcal M}
+\newcommand{\qed}{\hfill$\square$}
+\begin{document}\color{navy}
+\titleline{Can the exceptional set fit all the points?}
+\lead{Yes, for the construction examined here.} One hypothetical odd perfect number would give trillions of points even at the lower bound of ten distinct prime factors. They share a simple equation. In fact, unrelated points already require more degree from any polynomial that vanishes on the whole exceptional set. This blocks the proposed comparison of degrees.
+\hd{The height inequality under consideration}
+On $X_r=(\mathbf P^1)^r$ mark $0,1,\infty$ on each factor. For rational coordinates $t_i=u_i/v_i$ off those marks, use coprime integer representatives and natural logarithms. Put
+\[
+ H=\sum_i\log\max(|u_i|,|v_i|),\qquad
+ T=\log\operatorname{rad}\left|\prod_i u_iv_i(u_i-v_i)\right|.
+\]
+Here $\operatorname{rad}$ keeps each prime just once. Call $T<24H/25$ a \emph{violation}. By an exceptional set we mean a proper closed subset $Z_r$ outside which $T\ge24H/25$ holds. We work with affine equations and write $D(S)$ for the least total degree of a nonzero polynomial over $\mathbb Q$ vanishing on $S$ in the affine chart.
+\par This is the rational-point case of the proposed inequality in \href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{OpenAI's December 2026 Vojta preprint, Theorem A}. Take the product model, the marked boundary, $S$ consisting of the infinite place, both heights of multidegree $(1,\ldots,1)$ with the usual presentations, $\epsilon=1/25$ and prescribed constant zero. The comparisons below are unconditional statements about violations, independent of the status of that preprint.
+\begin{center}\includegraphics[width=.98\linewidth]{degree.pdf}\end{center}
+{\small\color{grey}The first row uses $k=10$ prime factors before one deletion, giving 7,313,988,648,960 points. The middle row uses the finite certificate on page 4. The last row follows by interpolation alone.}
+\hd{Why even a fixed exceptional set can suffice}
+A proper closed set in irreducible $X_r$ stays proper after adjoining finitely many rational points. Enlarging it preserves the outside inequality. In the construction on page 2, $r=k-\lfloor k/7\rfloor$, hence $k\le7r/6$. \href{https://mathdept.byu.edu/~pace/BestBound_web.pdf}{Nielsen's bound} $N<2^{4^k}$ leaves only finitely many possible odd perfect numbers in each dimension. One may therefore cover all their families simultaneously, even when the choice of set must be independent of $N$.
+\callout{The degree bounds concern a single equation containing a set. They give no classification of its components. The actual containment of the candidate points follows from their height inequality if a valid $Z_r$ exists.}
+\newpage
+\titleline{An equation for the entire family}
+\hd{From perfection to a strict height gap}
+Let $N=\prod p^{a_p}$ be odd with $\sigma(N)=2N$, $R=\prod p$, $k=\omega(N)\ge10$ and labels $x_p=p^{a_p+1}$. Write $H_0,T_0$ for the original tuple. Since $x_p-1=(p-1)\sigma(p^{a_p})$,
+\[
+ H_0=\log(NR),\qquad \prod_p(x_p-1)=2N\varphi(R),\qquad
+ T_0=\log\operatorname{rad}(R\varphi(R)).
+\]
+Each $p-1$ contributes a factor 2. Hence $T_0<2\log R-(k-1)\log2$. Using \href{https://math.dartmouth.edu/~carlp/LucaPomeranceNYJM.pdf}{Luca and Pomerance's} $R<2N^{17/26}$ gives
+$T_0-4H_0/5<-(\log N)/65-(k-11/5)\log2<0$.
+\par Put $d=\lfloor k/7\rfloor$, $r=k-d$, $h=k-2d$. Keep the $h$ largest labels and any $d$ of the remaining $2d$. The loss $W$ in height satisfies $H_0\ge W+hW/d$, since each mandatory label has weight at least $W/d$. Thus $W\le H_0/6$ and $T\le T_0<24H/25$.
+\par Permute the retained labels and independently apply any member of
+\[
+ G=\{t,\ 1-t,\ 1/t,\ 1/(1-t),\ t/(t-1),\ (t-1)/t\}.
+\]
+On these labels all six preserve height and the prime support counted by $T$. Each orbit has size six with just one element above 2. The resulting family $\mathcal F_N$ has $\binom{2d}{d}r!6^r$ points.
+\hd{The common labels save degree}
+Choose one mandatory label $a$. At least one coordinate of every point is in $G(a)$, so
+\[
+ \prod_{i=1}^r\prod_{g\in G}(X_i-g(a))
+\]
+vanishes on the entire family. Its degree is $6r$. We can improve this using all $h$ mandatory labels. Put $A(t)=(t^2-t+1)^3$, $B(t)=t^2(t-1)^2$. The ratio $A/B$ is invariant under $t\mapsto 1-t$ and $t\mapsto 1/t$, which generate $G$. Each $A-\lambda B$ for $\lambda=A(a)/B(a)$ has exactly those six roots. Thus the $h$ mandatory labels give $h$ different values in a set $L$.
+\[
+ P=\sum_{\lambda\in L}
+ \frac{\prod_{i=1}^r\big(A(X_i)-\lambda B(X_i)\big)}
+ {\prod_{\mu\in L\setminus\{\lambda\}}(\lambda-\mu)}.
+\]
+Every summand vanishes. By Lagrange interpolation the weighted sum kills the powers $\lambda^j$ for $j<h-1$ and sends $\lambda^{h-1}$ to 1. Each use of $B$ lowers degree by two. At $j=h-1$ different choices of the $B$ positions have different leading monomials, so $P\ne0$. Consequently
+\[
+ \boxed{D(\mathcal F_N)\le 6r-2(h-1)=4r+2d+2.}
+\]
+\par For $k=10$ we have $r=9$, $d=1$ and $h=8$. The first product has total degree 54. Interpolation cancels the highest seven levels in the expansion and gives degree 40.
+\callout{The first product also uses degree at most six in each variable. This individual bound is sharp. One fixed ordering alone gives a full grid of six values per coordinate, so an equation of degree below six in every variable would be identically zero.}
+\newpage
+\titleline{What unrelated points already force}
+\hd{Interpolation on disjoint orbits}
+Take $M\ge r$ disjoint orbits of size six, and form every ordered $r$-tuple using different orbits. Call this set $E$. Then
+\[
+ D(E)\ge 6(M-r+1).
+\]
+Indeed, take a top-degree monomial $\prod_i X_i^{\alpha_i}$ with nonzero coefficient in a polynomial of smaller degree. Give coordinate $i$ a private pool of $1+\lfloor\alpha_i/6\rfloor$ orbits. The sum of the pool sizes is at most $M$. This provides a Cartesian grid inside $E$ with at least $\alpha_i+1$ choices for each $i$.
+\par Restrict each coordinate to exactly $\alpha_i+1$ values. Apply univariate Lagrange interpolation in each variable to extract the coefficient of $\prod_i X_i^{\alpha_i}$. Every other monomial has some exponent below $\alpha_i$, so its contribution is zero. Vanishing on the grid would contradict the chosen coefficient. This is the grid argument in \href{https://www.tjhsst.edu/~rlatimer/papers/null2CombinatorialNullstellensatz.pdf}{Alon's Combinatorial Nullstellensatz}.
+\hd{A uniform obstruction in every dimension $r\ge9$}
+Use the $3r$ labels $m^2$ for $2r\le m<5r$. All prime contacts divide some $m(m-1)(m+1)$. If $\vartheta(y)=\sum_{p\le y}\log p$, then
+\[
+ T\le\vartheta(5r)<\tfrac{24}{25}\,2r\log(2r)\le\tfrac{24}{25}H.
+\]
+For $r\ge19$ use $\vartheta(5r)\le5r\log4$ and $4^{125}<38^{48}$. To see $\exp(\vartheta(n))\le4^n$, induct on $n$ from 1 and 2. Even $n>2$ adds no prime. At $n=2s+1$ the primes above $s+1$ and at most $n$ divide $\binom{2s+1}{s}\le4^s$, by the two equal central terms. Apply induction at $s+1$.
+\par For $9\le r\le12$ use $\exp(\vartheta(60))<2^{71}<18^{48\cdot9/25}$. For $13\le r\le18$ use $\exp(\vartheta(90))<2^{115}<26^{48\cdot13/25}$. Both follow by multiplying the indicated primes. The labels are distinct even up to $G$. No transformed coordinate is an integer power of another of exponent at least two, since this would force $(2r)^4\le(5r)^2$ by heights.
+\callout{Every admissible $Z_r$ satisfies $D(Z_r)\ge6(2r+1)$. Even the full grid of all $6k$ transformed labels of $N$ in each position, with repetitions, has a covering equation of degree $6k<6(2r+1)$. Just multiply $X_1-b$ over all these labels $b$.}
+\par The largest individual degree of any covering polynomial is also at least $6(2r+1)$. Fix $r-1$ positions in distinct orbits. The last variable has $6(2r+1)$ possible values. If all individual degrees are smaller, every coefficient in that variable vanishes for all such choices. Repeat with the other variables to get the zero polynomial.
+\hd{A stronger bound by pigeonholing rational points}
+Let $Y=(r/100)^2$ and $m=\lfloor\sqrt Y/(16\log Y)\rfloor$. For large $r$ take two disjoint pools of $s=\lceil Y/(8\log Y)\rceil$ primes in $[Y/2,Y]$, possible by the \href{https://pub.math.leidenuniv.nl/~evertsejh/ant20-6.pdf}{prime number theorem}. Form $a,b$ as products of $m$ distinct primes, one pool each. The fractions $a/b$ are reduced and distinct. Some fixed difference $a-b$ occurs at least
+$\binom{s}{m}^2/(2Y^m)\ge4^m/2$ times, since $s/m\ge2\sqrt Y$ and $\binom{s}{m}\ge(s/m)^m$.
+\par Both entries exceed 2, so each orbit has size six. Keep one label per orbit. Every transform retains $a$ or $b$ up to sign and the same prime support. The shared difference counts once. Thus
+\[
+ \frac T H\le\frac{\vartheta(Y)+m\log Y}{rm\log(Y/2)}=0.16+o(1).
+\]
+Interpolation gives $D(Z_r)\ge\exp(\Omega(r/\log r))$ as $r\to\infty$.
+\newpage
+\titleline{What if the labels must be prime powers?}
+\lead{Finite result.} For every $9\le r\le1000$, there is a family $E_r$ of prime-power tuples, including their permutations and $G$-transforms, with
+\[
+ T<\tfrac45 H\qquad\hbox{and}\qquad D(E_r)=6r.
+\]
+These arise from integers of Euler's form, with a distinguished prime congruent to 1 modulo 4 and all ordinary exponents even. Euler's form alone imposes much less than perfection.
+\hd{Construction and exact inequality}
+For each $r$, use a pool $\mathcal P_r$ of $2r-2$ distinct primes above 13. Choose any subset $J$ of $r-1$ of them. The integer $13\prod_{p\in J}p^2$ gives the one square $13^2$ and $r-1$ cubes $p^3$. Define
+\[
+ U=\operatorname{rad}\left(13(13^2-1)\prod_{p\in\mathcal P_r}(p^3-1)\right),\qquad
+ w_p=\begin{cases}p^{12}&p\mid U,\\p^7&p\nmid U.\end{cases}
+\]
+Write $W$ for the product of the $r-1$ smallest $w_p$ in the pool. The single integer check
+\[
+ \boxed{U^5<13^8 W}
+\]
+certifies the desired inequality for \emph{all} subsets. Indeed, $T\le\log U+\sum_{p\in J,\,p\nmid U}\log p$ and $H=2\log13+3\sum_{p\in J}\log p$. Substitution gives
+$4H-5T\ge\log(13^8W/U^5)>0$. The extra factor $p^5$ in $w_p$ avoids counting a prime already paid for in $U$.
+\hd{Why the degree is exact}
+The mandatory square gives an equation of degree $6r$ by page 2. Conversely, a top monomial of degree below $6r$ has some $\alpha_i<6$. Assign the square's orbit to that position. The remaining coordinates require at most
+$(r-1)+\sum_{j\ne i}\lfloor\alpha_j/6\rfloor\le2r-2$
+ordinary orbits. The grid proof on page 3 now gives the lower bound.
+\hd{How to reproduce the check}
+The first pool, in dimension nine, is
+\[
+ \{23,29,37,47,61,67,79,137,163,191,211,373,439,811,1451,39209\}.
+\]
+For general $r$ take the first $2r-2$ entries of \texttt{primes.txt}, with three explicit replacement pools at $r=11,12,13$ in \texttt{verify\_exception.py}. The script verifies primality and factors $(p-1)(p^2+p+1)$ by trial division, then uses exact integer products. It needs only Python 3.9 or later. No logarithmic rounding enters the result.
+\callout{All 992 pool inequalities passed. The smallest $\lfloor13^8W/U^5\rfloor$ was 88, at $r=14$.}
+\hd{A prime that exposes every example}
+For every $M=13\prod_{p\in J}p^2$ above, $7\mid\sigma(13)=14$ forces $7\mid\sigma(M)$. Yet $7\nmid2M$. So none of these integers is perfect. The same local obstruction defeats every example, regardless of its degree or the size of its height gap.
+\newpage
+\titleline{Prime powers in large dimensions}
+\lead{Asymptotic result.} For any fixed $0<\delta<1/2$ and all sufficiently large $r$, there are families of violations from Euler-form integers that require degree $\gg_\delta r^{5/2-\delta}$. This argument uses the threshold $24/25$. It gives no effective starting dimension here and makes no assertion that the finite check on page 4 reaches that dimension.
+\hd{Find primes with many small divisors of $p^{15}-1$}
+Choose real constants satisfying
+\[
+ 5/2-\delta<\rho<5/2,\qquad 2/5<\theta<1/\rho,\qquad 8/5<c<4\theta.
+\]
+Put $X=r^\rho$, $Y=X^\theta$. For primes $p\in[X/2,X]$ set
+$S(p)=\sum_{\ell\le Y,\ \ell\mid p^{15}-1}\log\ell$,
+with $\ell$ prime. The mean over those $p$ satisfies
+\[
+ \mathbb E_p S(p)=\sum_{\ell\le Y}\frac{\gcd(15,\ell-1)\log\ell}{\ell-1}+o(\log X)
+ =(4\theta+o(1))\log X.
+\]
+For the first equality, the cyclic group modulo $\ell$ has $\gcd(15,\ell-1)$ roots of $z^{15}=1$. The \href{https://personal.science.psu.edu/rcv4/Bombieri.pdf}{Bombieri--Vinogradov theorem} for prime counts applies at both interval endpoints since $\theta<1/2$. The total error before division by the number of primes is $O_A(15\log X\cdot X/(\log X)^A)$ for arbitrarily large fixed $A$. Use the usual prime number theorem for the normalizing count.
+\par For the second equality expand $\gcd(15,\ell-1)=\sum_{e\mid15,\ e\mid\ell-1}\varphi(e)$. For each $e=1,3,5,15$, the \href{https://pub.math.leidenuniv.nl/~evertsejh/ant20-6.pdf}{prime number theorem in arithmetic progressions} and partial summation give
+$\sum_{\ell\le Y,\ \ell\equiv1\ (e)}(\log\ell)/(\ell-1)\sim(\log Y)/\varphi(e)$.
+\par Since $S(p)\le15\log X$, a positive proportion of primes have $S(p)\ge c\log X$. Choose disjoint pools of equal size $m\gg_\delta X/\log X$, one from these good primes and one from primes $Q\equiv1\pmod {12}$ in the interval. Taking at most half of each available count ensures disjoint choices are possible.
+\hd{Use the same small primes repeatedly}
+Take $Q^2$ from the second pool and $r-1$ distinct $p^{15}$ from the first. These are the labels of $Q\prod p^{14}$. The primes through $Y$ cost at most $\vartheta(Y)$ in total. Each $p^{15}-1$ has already contributed at least $c\log X$ in that range, leaving at most $(15-c)\log X$ for its larger prime divisors. Counting the bases and the square gives
+\[
+ \frac T H\le\frac{\vartheta(Y)+[(16-c)(r-1)+3]\log X}
+ {[15(r-1)+2]\log(X/2)}\longrightarrow\frac{16-c}{15}<\frac{24}{25},
+\]
+since $Y=o(r)$. Allow all six transformations. Even with the square position fixed, the grid argument gives $D\ge6(m-r+1)$, since that many degrees minus one require at most $m$ orbits total, allocable from the two pools. This proves the claimed growth. These integers have $\sigma(M)/M\le(1+1/(X/2-1))^r\to1$, so are deficient for large $r$.\qed
+\hd{A narrower arithmetic question}
+Remove one ordinary component $p^{2b}$ from a hypothetical solution $N=p^{2b}M$. Then
+$\sigma(M)/M=2p^{2b}/\sigma(p^{2b})$ is reduced, since the denominator is odd and coprime to $p$. The reduced numerator has exactly one odd prime, external to $M$. Forcing two such primes after a suitable deletion would suffice for a contradiction. This step remains open.
+\par{\small\color{grey}Research note for review. No proof of nonexistence, priority claim or formal verification is asserted.}
+\end{document}

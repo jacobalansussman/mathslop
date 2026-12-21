@@ -1,0 +1,4 @@
+'OverlapElementary.ten_deletions_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.ten_deletions_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.block_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapElementary.obstruction_constant' depends on axioms: [propext, Classical.choice, Quot.sound]

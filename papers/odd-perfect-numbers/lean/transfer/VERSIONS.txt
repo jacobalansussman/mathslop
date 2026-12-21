@@ -1,0 +1,2 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Mathlib commit: 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf

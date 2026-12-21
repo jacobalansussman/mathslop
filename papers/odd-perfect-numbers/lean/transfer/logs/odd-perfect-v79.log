@@ -1,0 +1,573 @@
+'MultiplierTransfer.tau_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.tau_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.tau_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.geometric_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../src/MultiplierTransferOddPerfectV79.lean:140:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:140:1: warning: Unused tactic linter: `congr 1` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+../src/MultiplierTransferOddPerfectV79.lean:140:9: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransfer.matched_harmonic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.normalized_formal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.harmonic_rational_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.perfect_sigma_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.rational_matched_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:238:73: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransfer.odd_pow_mod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.odd_geom_mod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.odd_perfect_euler_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.odd_perfect_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.odd_perfect_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.weakened_ore_no_odd_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_tau_mod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.global_matched_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.direct_matched_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.canonical_formal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.canonical_matched_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.no_unit_square_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:429:16: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferOddPerfectV79.lean:430:10: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferOddPerfectV79.lean:430:14: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferOddPerfectV79.lean:430:16: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferCertificates.certificate21' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.certificate22' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:447:16: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferOddPerfectV79.lean:448:10: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferOddPerfectV79.lean:448:14: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../src/MultiplierTransferOddPerfectV79.lean:448:16: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferCertificates.certificate41' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.certificate42' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.certificate43' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.certificate44' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:494:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:494:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted21' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:499:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:499:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted22' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:504:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:504:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted41' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:509:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:509:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted42' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:514:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:514:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted43' depends on axioms: [propext, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:519:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:519:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.weighted44' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.table41' depends on axioms: [propext]
+'MultiplierTransferCertificates.table42' depends on axioms: [propext]
+'MultiplierTransferCertificates.table43' depends on axioms: [propext]
+'MultiplierTransferCertificates.table44' depends on axioms: [propext]
+'MultiplierTransferCertificates.supplier_resultant21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.supplier_resultant22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.supplier_resultant41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.supplier_resultant42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.supplier_resultant43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.supplier_resultant44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.cancel_exact_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:640:14: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferCertificates.positive_bounds41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.positive_bounds42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.positive_bounds43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.positive_bounds44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.second_carry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.carry_identity41' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.second_carry41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.carry_identity42' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.second_carry42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.carry_identity43' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.second_carry43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.carry_identity44' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferCertificates.second_carry44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.square_supplier_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.square_supplier_geometric_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:870:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:870:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.square_supplier41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.weighted_square_supplier41' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:886:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:886:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.square_supplier42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.weighted_square_supplier42' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:902:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:902:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.square_supplier43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.weighted_square_supplier43' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:918:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:918:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.square_supplier44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.weighted_square_supplier44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferResultants.certificate_k1' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferResultants.weighted_resultant_k1' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferResultants.third_carry_identity' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferResultants.third_carry_divisibility' depends on axioms: [propext, Quot.sound]
+'MultiplierTransferResultants.numerator_gt_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferResultants.multiplier_prime_divides_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferResultants.supplier_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferResultants.supplier_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferResultants.third_carry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:1122:37: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferCertificates.valuation_first_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.valuation_third_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.factorization_first_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.factorization_third_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_carry_upper41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_square_alternatives41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_carry_upper42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_square_alternatives42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_carry_upper43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_square_alternatives43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_square_power41' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:1315:77: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferCertificates.prime_square_power42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.prime_square_power43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.balanced_supplier41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.balanced_supplier_third_carry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultiplierTransferCertificates.balanced_supplier_first_carry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultiplierTransferGlobal.product_prime_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.sigma_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.sigma_supplier_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.sigma_supplier_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.reduced_supplier_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.supplier_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.split_cofactor_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.exact_supplier_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.product_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:1529:2: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferGlobal.gap_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:1576:12: warning: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+'MultiplierTransferGlobal.valuation_from_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.sigma_subproduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.exact_supplier_product_with_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.t_zero_supplier_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:1619:54: warning: This simp argument is unused:
+  ← Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pow_zero, pow_add, pow_one, ← Finset.sum_mul]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'MultiplierTransferGlobal.sigma_prime_power_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.supplier_cofactor_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_to_supplier_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.canonical_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.canonical_reduction_from_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:1707:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+../src/MultiplierTransferOddPerfectV79.lean:1707:21: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+../src/MultiplierTransferOddPerfectV79.lean:1707:25: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferGlobal.multiplier_divides_cofactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.t_zero_valuation_from_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.t_zero_exact_product_from_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.integer_product_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.geometric_reciprocal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.multiplier_reciprocal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.component_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.sigma_component_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.residual_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.sigma_reciprocal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:1923:1: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferGlobal.original_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_supplier_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.residual_le_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.t_zero_gap_from_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:2075:3: warning: exponent 1000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'MultiplierTransferRadical.multiplier_radical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferRadical.multiplier_abc_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferRadical.radical_from_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferRadical.square_radical_saving' depends on axioms: [propext]
+'MultiplierTransferRadical.second_carry_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferRadical.second_carry_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferRadical.square_radical_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferRadical.constructed_square_radical_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.primitive_prime_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.prime_reduction_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:2265:7: warning: exponent 1000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'MultiplierTransferGlobal.original_prime_abc_with_square_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultiplierTransferGlobal.prime_multiplier_valuation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_prime_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_third_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_first_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.prime_power_sigma_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.reduction_size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:2469:68: warning: exponent 1001 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'MultiplierTransferGlobal.eliminate_square_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:2513:17: warning: exponent 999 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'MultiplierTransferGlobal.original_prime_abc_eliminated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.local_square_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.local_square_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.supplier_power_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.refined_supplier_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.refined_global_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.coarse_supplier_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.coarse_global_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.natural_square_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.natural_square_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.family_estimate_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.family_estimate_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.supVal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.square_supplier_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.higher_supplier_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.odd_component_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.square_component_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.higher_supplier_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.t_zero_quotient_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_canonical_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.higher_large_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_large_supplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.power_le_cancel_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.all_square_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.all_square_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.all_square_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_all_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:3184:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'MultiplierTransferRadical.radical_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:3203:12: warning: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+../src/MultiplierTransferOddPerfectV79.lean:3203:30: warning: `Finsupp.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {M : Type u_1} {F : Type u_2} {α : outParam (Type u_3)} {β : outParam (α → Type u_4)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → SMul M (β a)} {inst_2 : SMul M F} [self : IsSMulApply M F] (f : F) (n : M) (x : α),
+    (n • f) x = n • f x
+instead of
+  ∀ {α : Type u_1} {M : Type u_2} {R : Type u_4} [inst : Zero M] [inst_1 : SMulZeroClass R M] (b : R) (v : α →₀ M)
+    (a : α), (b • v) a = b • v a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+../src/MultiplierTransferOddPerfectV79.lean:3207:12: warning: `Finsupp.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {M : Type u_1} {F : Type u_2} {α : outParam (Type u_3)} {β : outParam (α → Type u_4)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → SMul M (β a)} {inst_2 : SMul M F} [self : IsSMulApply M F] (f : F) (n : M) (x : α),
+    (n • f) x = n • f x
+instead of
+  ∀ {α : Type u_1} {M : Type u_2} {R : Type u_4} [inst : Zero M] [inst_1 : SMulZeroClass R M] (b : R) (v : α →₀ M)
+    (a : α), (b • v) a = b • v a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+../src/MultiplierTransferOddPerfectV79.lean:3196:46: warning: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferRadical.excess_component_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferRadical.excess_component_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.quartic_abc_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.exponent_transfer_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.high_supplier_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:3280:30: warning: exponent 1001 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'MultiplierTransferGlobal.high_supplier_abc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:3309:1: warning: exponent 3996 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'MultiplierTransferGlobal.original_high_supplier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.supplier_valuation_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.refined_to_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.supplier_size_for_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.quartic_higher_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.sixth_higher_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.eighth_higher_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_quartic_higher_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_sixth_higher_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.eighth_middle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_eighth_higher_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.tenth_small_cofactor_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.tenth_large_cofactor_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:3673:32: warning: exponent 8008 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'MultiplierTransferGlobal.tenth_large_cofactor_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.tenth_high_valuation' depends on axioms: [propext]
+../src/MultiplierTransferOddPerfectV79.lean:3715:1: warning: exponent 3996 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'MultiplierTransferGlobal.original_quartic_abc_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:3790:52: warning: exponent 1001 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'MultiplierTransferGlobal.original_tenth_higher_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:3809:12: warning: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+'MultiplierTransferGlobal.even_square_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_unique_higher_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.radical_excess_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.excess_subproduct_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.higher_supplier_radical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:3955:30: warning: exponent 1001 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'MultiplierTransferGlobal.multiple_higher_abc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_multiple_higher_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:4001:1: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'MultiplierTransferGlobal.supplier_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_no_square_divisor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.square_dividing_product_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.square_dividing_product_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.product_case_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.residual_case_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.canonical_e_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.square_supplier_power_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.square_divisor_easy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.two_square_divisors_easy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.unique_square_divisor_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.square_higher_valuation_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.remaining_square_valuations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.remaining_coarse_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_product_square_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_residual_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:4476:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'MultiplierTransferGlobal.original_quartic_supplier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.canonical_prime_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.reduced_cofactor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.positive_valuation_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_positive_valuation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.large_exponent_abc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:4699:1: warning: exponent 999 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'MultiplierTransferGlobal.original_large_exponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.positive_quadratic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:4739:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:4739:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.quadratic21_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:4752:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:4752:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferCertificates.quadratic22_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCertificates.quadratic_weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.natural_quadratic_supplier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.quadratic_gap_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.exponent_transfer_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:4922:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:4922:40: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferGlobal.original_quadratic_supplier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_numerator_gt_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:5003:17: warning: Variable name `ha2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MultiplierTransferGlobal.small_exception_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.original_small_exception_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.reduced_weight_comparison' depends on axioms: [propext]
+'MultiplierTransferGlobal.transfer_power_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:5110:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:5110:22: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferGlobal.original_transfer_from_supplier_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultiplierTransferGlobal.complete_supplier_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.complete_supplier_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.odd_divisor_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.prime_multiplier_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:5230:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:5230:22: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferGlobal.internal_component_fourth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.internal_square_prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.prime_transfer_constant_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.global_prime_multiplier_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferGlobal.odd_perfect_simple_prime_complement_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:5368:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:5368:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferOddPerfectV79.lean:5368:25: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+../src/MultiplierTransferOddPerfectV79.lean:5368:39: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransferGlobal.odd_perfect_prime_sixteenth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:5377:8: warning: exponent 1001 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'MultiplierTransferGlobal.abc1001_prime_multiplier_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+../src/MultiplierTransferOddPerfectV79.lean:5390:8: warning: exponent 1001 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'MultiplierTransferGlobal.conditional_odd_perfect_five_sixteenths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

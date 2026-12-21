@@ -1,0 +1,13 @@
+Maximum p^W(p) over small p: 1481154154199
+Verified the height comparison starting at 100000
+Possible small recipients, excluding n=2: 33701
+Largest sigma there: 9994601166873846822152370
+Possible large recipients by shifted exponent: [(2, 10844)]
+Largest possible outgoing large base: 98122367347446464881
+Step, node count, largest base, shifted exponent counts: 1 64 719 [(3, 41), (5, 12), (7, 4), (9, 1), (11, 1), (13, 1), (15, 1), (17, 1), (19, 1), (21, 1)]
+Step, node count, largest base, shifted exponent counts: 2 2 11 [(3, 2)]
+Remaining: [(7, 3), (11, 3)]
+Step, node count, largest base, shifted exponent counts: 3 0 0 []
+Remaining: []
+Factorizations and distinct primes checked, including recursive calls: 80582 55766
+PASS

@@ -1,0 +1,26 @@
+'MultiplierTransfer.tau_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.tau_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.tau_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.geometric_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../src/MultiplierTransferCoverageV5.lean:134:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../src/MultiplierTransferCoverageV5.lean:134:1: warning: Unused tactic linter: `congr 1` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+../src/MultiplierTransferCoverageV5.lean:134:9: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MultiplierTransfer.matched_harmonic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.normalized_formal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransfer.matched_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0

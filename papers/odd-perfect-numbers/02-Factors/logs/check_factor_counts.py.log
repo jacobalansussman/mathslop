@@ -1,0 +1,7 @@
+Exact polynomial checks passed.
+Prime sources from 5 through 100000 : 9590
+Types {'t': 864, 'u': 1771, 'v': 1494, 'w': 2267, 'x': 704, 'y': 746, 'z': 1744}
+Links {'u': 1729, 'uu': 2, 'uz': 38, 'x': 704, 'y': 746, 'z': 1706} redirected 3
+Examples indexed by type and score {('uz', 9): (67, 29, 37, 13, 7), ('uz', 8): (367, 83, 283, 19, 73), ('uu', 12): (181, 229, 313, 97, 181), ('uz', 7): (1699, 1301, 397, 997, 31), ('uz', 10): (2161, 593, 1567, 163, 379)}
+Finite tests passed for the full sample and 8 subsets.
+Refinement arithmetic passed.

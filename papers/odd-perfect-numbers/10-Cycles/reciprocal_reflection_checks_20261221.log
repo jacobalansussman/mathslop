@@ -1,0 +1,9 @@
+descent pairs (including evens) 66
+odd mutual examples, smaller below 5000 [(45, 121), (175, 841), (441, 3025), (841, 2205), (891, 7921), (1573, 17161), (2535, 32761), (3825, 57121)]
+strict precision: rows 137 odd nonunit divisors of squared outputs 7754
+signed divisor pairs 26478
+nonsquare directed triangle (1587, 139, 48373)
+eligible component pairs 585561 mutual 422 with strict majority 12
+parameter boundary checks through 200 passed
+Eisenstein coefficient valuation checks 2500
+Euler exceptional-power controls passed

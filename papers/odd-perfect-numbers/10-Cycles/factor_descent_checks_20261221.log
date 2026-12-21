@@ -1,0 +1,7 @@
+prime/exponent pairs 186 nontrivial odd divisors 4954
+minus incidences 391 plus incidences 637 exceptional cubic 55
+4t=n incidences (including even n) 10 subgroup tests 1860
+controls: plus 3,3,13; minus 3,5,11 and 19,5,151; sole exit 37,9,73
+recurrence index checks 5022
+abstract first-hit controls 6
+small sole-exit exclusions ok

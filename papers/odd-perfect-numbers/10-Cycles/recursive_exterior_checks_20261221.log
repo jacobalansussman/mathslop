@@ -1,0 +1,23 @@
+SymPy 1.14.0
+p,k,c 13 1 1 hist [(1, 1), (2, 5)] outputs 6 cost~4.739687
+p,k,c 13 2 1 hist [(2, 65), (13, 1)] outputs 66 cost~10.146508
+p,k,c 13 3 1 hist [(2, 845), (13, 1), (26, 6)] outputs 852 cost~15.676107
+p,k,c 13 4 1 hist [(2, 10985), (26, 78), (169, 1)] outputs 11064 cost~21.221848
+p,k,c 109 1 571 hist [(1, 1), (2, 53)] outputs 54 cost~9.617451
+p,k,c 109 2 571 hist [(2, 5777), (109, 1)] outputs 5778 cost~19.749535
+p,k,c 281 1 1 hist [(1, 1), (2, 139)] outputs 140 cost~11.688197
+p,k,c 281 2 1 hist [(2, 39059), (281, 1)] outputs 39060 cost~23.881548
+p,k,c 419 1 1 hist [(1, 1), (2, 208)] outputs 209 cost~12.557204
+p,k,c 653 1 169 hist [(1, 1), (2, 325)] outputs 326 cost~13.520634
+p,k,c 1667 1 1 hist [(1, 1), (2, 832)] outputs 833 cost~15.552297
+raw pairs 119361
+synthetic histograms 32
+open graph M 5659641 U,D 97 61 tau [6, 6, 4] t [3, 3, 2] integer candidates [[3], [0, 13], [61]]
+closed control lambda**4 - lambda**3 - lambda**2 - lambda - 2 round states 7
+shape (2, 2, 1) strong networks 10
+shape (4, 2, 1) strong networks 20
+shape (2, 2, 5) strong networks 42
+shape (2, 2, 2, 1) strong networks 255
+closed networks excluding control 327 total round states 5124
+square walk ceilings 11/2 4 [7, 7, 5] last emitting node 5
+PASS

@@ -1,0 +1,8 @@
+'MultiplierTransferRadical.multiplier_radical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.multiplier_abc_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.radical_from_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.square_radical_saving' depends on axioms: [propext]
+'MultiplierTransferCubic.constructed_square_radical_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.prime_reduction_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.eliminate_square_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplierTransferCubic.original_prime_abc_eliminated' depends on axioms: [propext, Classical.choice, Quot.sound]
