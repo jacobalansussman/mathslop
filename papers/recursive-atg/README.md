@@ -23,3 +23,4 @@ These notes explore when many local parity checks can be replaced by a short, de
 | 15 | [Changing proof trees](Changing-proof-trees.pdf) | Sharp bounds on local tree changes and the tradeoff between proof width and weakening | [Checks ZIP](Changing-proof-trees-checks.zip) |
 | 16 | [What a proof can forget](What-a-proof-can-forget.pdf) | Weakening operators, proof search and parity conditions for discarding information | [Checks ZIP](What-a-proof-can-forget-checks.zip) |
 | 17 | [Ordering weakening operators](Ordering-weakening-operators.pdf) | Optimal affine ordering, recursive rank bounds for whole proofs and exponential limits of sparse messages | [Checks ZIP](Ordering-weakening-operators-checks.zip) |
+| 18 | [Choosing a proof space](Choosing-a-proof-space.pdf) | Selecting equations by round count, bounding intermediate tensor widths and using symmetry | [Source and checks](Choosing-a-proof-space-checks.zip) |
