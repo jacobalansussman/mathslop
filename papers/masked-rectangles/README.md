@@ -2,6 +2,10 @@
 
 [Read the paper](Masked-rectangles.pdf) · [Download the checks and source](Masked-rectangles-checks.zip) · [Browse the source](source/)
 
+**Follow-up** · [Carrying mixed labels through a swap circuit](carried/Carrying-mixed-labels.pdf) · [Source and checks ZIP](carried/Carrying-mixed-labels-checks.zip) · [Browse the follow-up](carried/)
+
+The follow-up carries a coded correction through several stages and tests what still forces full-size transfers. [CrocSwap PR #8141](https://github.com/CrocSwap/integer-mult-bounds/pull/8141) contains the research submission.
+
 Can a multitape machine multiply two $n$-bit integers in $O(n\sqrt{\log n})$ time? This draft asks how much of the overhead comes from choosing a separate first differing bit in every position. Joint binary tests can cover many positions at once. The groups overlap, so only the first successful test is allowed to deliver each pair.
 
 **Status** — AI-assisted research draft, 21 December 2026. The proposed asymptotic improvement depends on the tape, Walsh and rounding assumptions on page 2. The lower bound concerns a restricted model of address preparation. The square-root endpoint remains open. No independent review, formal verification of these arguments or priority claim is implied.
