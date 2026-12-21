@@ -18,3 +18,4 @@ These notes explore when many local parity checks can be replaced by a short, de
 | 10 | [Recovering symmetry in tensor splits](Recovering-symmetry.pdf) | From opposite contractions to separately invariant decompositions | [Checks ZIP](Symmetry-transfer-checks.zip) |
 | 11 | [Four values and two cuts](Four-values-and-two-cuts.pdf) | Local parity tests and a polynomial or exponential cost dichotomy for fixed linear representations | [Checks ZIP](Four-values-checks.zip) |
 | 12 | [Exchange operators under composition](Exchange-operators.pdf) | A path criterion for preserving nilpotence at arbitrary recursion depth | [Checks ZIP](Exchange-composition-checks.zip) |
+| 13 | [When tensor crossings cancel](Crossing-cancellation.pdf) | Shared gates, hidden symmetries and a constructive test for surviving crossings | [Checker and tests](Crossing-cancellation-checks.zip) |
