@@ -13,3 +13,4 @@ These notes explore when many local parity checks can be replaced by a short, de
 | 5 | [Recursive rank and one-sided proofs](Recursive-rank-and-safety.pdf) | Rank growth with depth and safety predicates | [Checks ZIP](Recursive-rank-checks.zip) |
 | 6 | [Local-to-global bounds for one-sided proofs](Local-to-global-compatibility.pdf) | Compatibility of witnesses across cuts | [Checks ZIP](Local-to-global-checks.zip) |
 | 7 | [Intrinsic symmetry and algebraic closure](Intrinsic-symmetry-and-closure.pdf) | Joint errors, fixed error spaces and closure | [Checks ZIP](Intrinsic-symmetry-checks.zip) |
+| 8 | [When parity identities recur](When-parity-identities-recur.pdf) | Exchange symmetry, finite return rules and two-layout repairs | [Checks ZIP](Parity-recurrence-checks.zip) |
