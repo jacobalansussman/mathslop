@@ -1,0 +1,3 @@
+info: AllScales.lean:120:0: 'OPN.weighted_all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Build completed successfully (5833 jobs).

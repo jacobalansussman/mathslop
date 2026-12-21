@@ -30,4 +30,8 @@ Write $D(m)=m/\gcd(m,\sigma(m))$ and $R(m)=\operatorname{rad}(m)$.
 
 Some finite certificates use `native_decide`. Their trust assumptions include Lean’s native compiler and runtime. Inspect each scope file and the printed dependencies for the theorem you need.
 
-Use the project toolchains and manifests where provided. The [DenCert build](denominator/DenCertBuildComplete.sh), [OverlapCert build](overlap-certificate/OverlapCertBuild.sh) and [elementary rebuild](overlap-elementary/REPRODUCE.sh) preserve their dependency orders. The [earlier sources](earlier-sources.zip) retain previous snapshots for comparison. Historical checkpoints may be incomplete.
+Use the project toolchains and manifests where provided. The [DenCert build](denominator/DenCertBuildComplete.sh), [OverlapCert build](overlap-certificate/OverlapCertBuild.sh) and [elementary rebuild](overlap-elementary/REPRODUCE.sh) preserve their dependency orders. The [earlier sources](earlier-sources.zip) retain previous snapshots for comparison.
+
+## Historical build records
+
+The [checkpoint index](checkpoints/README.md) pairs ten earlier sieve builds with exact source versions, saved compiler output and printed axiom dependencies. It also links the earlier DenCert and elementary overlap checks. The [independent research reports](../11-Results/README.md) describe a separate Lean project.

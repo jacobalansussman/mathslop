@@ -1,0 +1,15 @@
+info: AllScales.lean:120:0: 'OPN.weighted_all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Multiplicity.lean:34:0: 'OPN.divisor_sum_support_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Closing.lean:40:0: 'OPN.close_from_reciprocal_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Closing.lean:41:0: 'OPN.tail_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Closing.lean:62:0: 'OPN.count_from_reciprocals' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Closing.lean:79:0: 'OPN.least_prime_lt_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correction.lean:58:0: 'OPN.reciprocal_correction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correction.lean:78:0: 'OPN.log_abundancy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NewCertificate.lean:25:0: 'recurrence_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ recurrence_values._native.native_decide.ax_1_1]
+info: NewCertificate.lean:26:0: 'conditional_closures' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Build completed successfully (5862 jobs).

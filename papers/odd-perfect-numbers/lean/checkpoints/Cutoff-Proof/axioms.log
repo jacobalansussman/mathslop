@@ -1,0 +1,9 @@
+info: IntegralCheck.lean:65:0: 'OPNTable.proven_start_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checkedPrefixes._native.native_decide.ax_1_1,
+ checkedWeightSteps._native.native_decide.ax_1_1,
+ checked_factors._native.native_decide.ax_1_1,
+ checked_integral_definition._native.native_decide.ax_1_1,
+
+Build completed successfully (5938 jobs).

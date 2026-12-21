@@ -1,0 +1,58 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+CHECK DenCertEngine
+CHECK DenCertData
+CHECK DenCertTail
+'DenCert.cutoff_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertParity
+'DenCert.admissible_of_not_four_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertFinite
+'DenCert.coverage_verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ coverage_verified._native.native_decide.ax_1_1]
+'DenCert.finite_verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ finite_verified._native.native_decide.ax_1_1]
+'DenCert.numerical_bound_verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ numerical_bound_verified._native.native_decide.ax_1_1]
+'DenCert.cutoff_max_verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ cutoff_max_verified._native.native_decide.ax_1_1]
+CHECK DenCertDirect
+'DenCert.direct_recurrence_verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ direct_recurrence_verified._native.native_decide.ax_1_1]
+'DenCert.case_counts_verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ case_counts_verified._native.native_decide.ax_1_1]
+CHECK DenCertPrimes
+'DenCert.prime_support_verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ prime_support_verified._native.native_decide.ax_1_1]
+'DenCert.natural_weight_bounds_verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ natural_weight_bounds_verified._native.native_decide.ax_1_1]
+CHECK DenCertBounds
+'DenCert.local_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenCert.envelope_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertCombined
+'DenCert.checked_cutoffs_all_exponents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ finite_verified._native.native_decide.ax_1_1]
+CHECK DenCertSigma
+'DenCert.sigmaPower_eq_sigma_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenCert.at_most_one_even_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertProduct
+'DenCert.product_one_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK DenCertTarget
+'DenCert.finite_and_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL DENCERT MODULES PASSED
