@@ -21,3 +21,4 @@ These notes explore when many local parity checks can be replaced by a short, de
 | 13 | [When tensor crossings cancel](Crossing-cancellation.pdf) | Shared gates, hidden symmetries and a constructive test for surviving crossings | [Checker and tests](Crossing-cancellation-checks.zip) |
 | 14 | [Tensor obstructions and proof systems](Proof-obstructions.pdf) | Matching certificates, proof simulation and the cost of intermediate tensors | [Checks ZIP](Proof-obstructions-checks.zip) |
 | 15 | [Changing proof trees](Changing-proof-trees.pdf) | Sharp bounds on local tree changes and the tradeoff between proof width and weakening | [Checks ZIP](Changing-proof-trees-checks.zip) |
+| 16 | [What a proof can forget](What-a-proof-can-forget.pdf) | Weakening operators, proof search and parity conditions for discarding information | [Checks ZIP](What-a-proof-can-forget-checks.zip) |
