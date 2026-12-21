@@ -1,0 +1,15 @@
+# Recursive arithmetic tensor geometry
+
+These notes explore when many local parity checks can be replaced by a short, deterministic proof. Start with the latest note for the current results or follow the development in order. Each archive contains the finite checks for its PDF and a README with instructions.
+
+**Status** — AI-assisted mathematical drafts, 21 December 2026. Please treat the general arguments as open for review. The examples do not establish an unrestricted complexity class collapse.
+
+| # | Research note | Focus | Reproduce |
+| --- | --- | --- | --- |
+| 1 | [Static sum-check and arithmetic tensor geometry](ATG-and-static-sum-check.pdf) | A structured family of exact Boolean sums | [Checks ZIP](ATG-certificate-checks.zip) |
+| 2 | [Recursive tensor certificates and the cost of proof](Recursive-ATG-certificates.pdf) | Accounting for the complete proof | [Checks ZIP](Recursive-ATG-checks.zip) |
+| 3 | [When recursive tensor proofs stay polynomial](Recursive-tensor-proof-bounds.pdf) | A sufficient condition and its numerical limit | [Checks ZIP](Recursive-tensor-checks.zip) |
+| 4 | [Finding simpler representations of transformations](Observable-transformations.pdf) | Finite Boolean dynamics and representation size | [Checks ZIP](Observable-transformation-checks.zip) |
+| 5 | [Recursive rank and one-sided proofs](Recursive-rank-and-safety.pdf) | Rank growth with depth and safety predicates | [Checks ZIP](Recursive-rank-checks.zip) |
+| 6 | [Local-to-global bounds for one-sided proofs](Local-to-global-compatibility.pdf) | Compatibility of witnesses across cuts | [Checks ZIP](Local-to-global-checks.zip) |
+| 7 | [Intrinsic symmetry and algebraic closure](Intrinsic-symmetry-and-closure.pdf) | Joint errors, fixed error spaces and closure | [Checks ZIP](Intrinsic-symmetry-checks.zip) |
