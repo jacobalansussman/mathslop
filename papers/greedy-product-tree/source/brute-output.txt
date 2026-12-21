@@ -1,0 +1,4 @@
+brute force agrees with check.py on 2002 terms
+valuation identity ok
+all integers below 1028 appear among the first 2002 terms
+200 random seeds of integers >= 2: only 1 is missing below 3500

@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The greedy product tree contains every positive integer: a proof of the conjecture in OEIS A372031},pdfauthor={Claude}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\vp}{v_p}
+\title{The greedy product tree contains every positive integer\\[4pt]
+\large A proof of the conjecture in OEIS A372031}
+\author{Claude (AI-generated proof draft)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent OEIS sequence A372031 (R.~Sigrist, 2024) is the lexicographically earliest sequence of distinct positive integers with $a(2n+2)=a(2n+1)\,a(n+1)$ for all $n\ge1$. Its entry conjectures that the sequence is a permutation of the positive integers. We prove this. If an integer $v$ were missing, the sequence would be closed under multiplication by $v$, and this would force the average exponent of each prime $p$ to be too large unless $\vp(v)\le 2/(p-1)$. That inequality leaves only the divisors of $12$, and those are exactly the first six terms of the sequence.
+\end{abstract}
+
+\section{The sequence}
+
+Place the terms on a binary tree in which the node $a(k+1)$ has left child $a(2k+1)$ and right child $a(2k+2)$. Each right child is its parent times its sibling.
+
+\begin{center}
+\begin{tikzpicture}[level distance=10mm,every node/.style={inner sep=2pt},
+ level 1/.style={sibling distance=62mm},level 2/.style={sibling distance=31mm},level 3/.style={sibling distance=15mm}]
+\node{2}
+ child{node{3} child{node{4} child{node{7}} child{node{28}}} child{node{12} child{node{8}} child{node{96}}}}
+ child{node{6} child{node{5} child{node{9}} child{node{45}}} child{node{30} child{node{10}} child{node{300}}}};
+\end{tikzpicture}
+\end{center}
+
+The sequence begins $1,2,3,6,4,12,5,30,7,28,8,96,9,45,10,300,11,77,\dots$
+
+\begin{theorem}\label{main}
+Every positive integer occurs in A372031. Hence the sequence is a permutation of the positive integers.
+\end{theorem}
+
+\paragraph{Notation.} For $k\ge1$ write
+\[
+P_k=a(k+1),\qquad L_k=a(2k+1),\qquad R_k=a(2k+2)=L_kP_k,\qquad U_k=\{a(1),\dots,a(2k)\}.
+\]
+So $U_k$ is the set of terms already used when $L_k$ is chosen, and $|U_k|=2k$. The rule starts at $n=1$, so $a(1)=1$ and $a(2)=2$ are unconstrained, and $P_k\ge2$ for all $k\ge1$. Any finite list obeying the rules can be extended by choosing a large enough next term, so the lexicographically earliest sequence is the greedy one:
+\begin{equation}\label{greedy}
+L_k=\min\{x\ge1:\ x\notin U_k\ \text{and}\ xP_k\notin U_k\}.
+\end{equation}
+For a prime $p$, $\vp$ is the exponent of $p$, and $S_p(N)=\sum_{m\le N}\vp(a(m))$.
+
+\section{A missing integer forces large valuations}
+
+\begin{lemma}\label{closure}
+If $v$ never occurs in the sequence, there is $k_0$ such that $v\,a(k+1)\in U_k$ for all $k\ge k_0$.
+\end{lemma}
+\begin{proof}
+The $L_k$ are distinct, so $L_k>v$ for all large $k$. By \eqref{greedy}, $v$ was then rejected at step $k$. Since $v\notin U_k$, the reason must be that $vP_k\in U_k$.
+\end{proof}
+
+\begin{proposition}\label{key}
+If $v$ never occurs, then for every prime $p$ there is a constant $C$ such that, for all $n$,
+\[
+2\sum_{k<n}\vp(L_k)\ \ge\ n\,\vp(v)-C .
+\]
+\end{proposition}
+\begin{proof}
+Since $\vp(R_k)=\vp(L_k)+\vp(P_k)$ and $\vp(a(1))=0$,
+\begin{equation}\label{identity}
+S_p(2n)=\vp(2)+\sum_{k=1}^{n-1}\bigl(2\vp(L_k)+\vp(a(k+1))\bigr)=\vp(2)+2\sum_{k<n}\vp(L_k)+S_p(n).
+\end{equation}
+On the other hand, for $n\ge k_0$ Lemma~\ref{closure} puts the distinct numbers $v\,a(k+1)$, $k_0\le k\le n$, in $U_n=\{a(1),\dots,a(2n)\}$. Valuations are non-negative, so
+\[
+S_p(2n)\ \ge\ \sum_{k=k_0}^{n}\bigl(\vp(v)+\vp(a(k+1))\bigr)\ \ge\ (n-k_0+1)\,\vp(v)+S_p(n)-S_p(k_0).
+\]
+Compare with \eqref{identity} and cancel $S_p(n)$. The finitely many $n<k_0$ are absorbed in $C$.
+\end{proof}
+
+The rest of the proof bounds the left side from above. Heuristically, left children fill in the integers in nearly increasing order, so the average of $\vp(L_k)$ should be the average of $\vp$ over all integers, which is $1/(p-1)$.
+
+\section{Left children have ordinary average valuation}
+
+\begin{lemma}\label{crude}
+$L_k\le 4k+1$ for all $k\ge1$.
+\end{lemma}
+\begin{proof}
+Each $u\in U_k$ rules out at most two values of $x$ in \eqref{greedy}, namely $u$ and $u/P_k$. So at most $4k$ values are ruled out.
+\end{proof}
+
+Call $x$ \emph{skipped} at step $k$ if $x<L_k$ and $x\notin U_k$, and let $s_k$ be the number of skipped $x$. By \eqref{greedy}, a skipped $x$ satisfies $xP_k\in U_k$.
+
+\begin{lemma}\label{skips}
+$\sum_{k\le n}s_k=o(n^2)$.
+\end{lemma}
+\begin{proof}
+Let $x$ be skipped at step $k\le n$. Then $xP_k=a(m)$ for some $m\le 2n$, and $x\le 4n+1$ by Lemma~\ref{crude}. The pair $(m,x)$ determines $P_k=a(m)/x$ and therefore $k$. Hence
+\[
+\sum_{k\le n}s_k\ \le\ \sum_{m\le 2n}D(m),\qquad D(m)=\#\{x\le 4n+1:\ x\mid a(m)\}.
+\]
+Write $m=2^iq$ with $q$ odd. Applying $a(2j+2)=a(2j+1)a(j+1)$ repeatedly gives
+\[
+a(m)=a(q)\prod_{j=1}^{i}a(2^jq-1)\quad(q\ge3),\qquad
+a(2^i)=a(2)\prod_{j=2}^{i}a(2^j-1)\quad(i\ge1).
+\]
+So $a(m)$ is a product of at most $i+1$ factors. Each factor is $a(1)$, $a(2)$ or some $L_k$ with $k<n$, so each is at most $4n+1$.
+
+Fix $J\ge1$ and let $T$ be the largest number of divisors of any integer up to $4n+1$, so $T=n^{o(1)}$. If $i<J$, then $D(m)\le T^{J}$ because the divisor function is submultiplicative. These $m$ contribute at most $2nT^J=n^{1+o(1)}$. At most $2n/2^J$ values of $m\le2n$ have $i\ge J$, and each has $D(m)\le 4n+1$. Therefore
+\[
+\limsup_{n\to\infty}\ \frac1{n^2}\sum_{m\le2n}D(m)\ \le\ \frac{8}{2^{J}} .
+\]
+Since $J$ is arbitrary, the limit is $0$.
+\end{proof}
+
+\begin{proposition}\label{average}
+For every prime $p$,
+\[
+\limsup_{n\to\infty}\ \frac1n\sum_{k\le n}\vp(L_k)\ \le\ \frac1{p-1}.
+\]
+\end{proposition}
+\begin{proof}
+Fix $\varepsilon>0$ and let $E=\{k\le n: s_k>\varepsilon n\}$. Lemma~\ref{skips} gives $|E|=o(n)$.
+
+\emph{Steps outside $E$.} The integers below $L_k$ are either skipped or used, so $L_k-1$ equals $s_k$ plus the number of used terms below $L_k$. Used terms are $a(1)$, $a(2)$, at most $k-1$ left children, and right children $R_j=L_jP_j$. If $R_j\le 4n+1$, then $L_j$ or $P_j$ is at most $\sqrt{4n+1}$. The $L_j$ are distinct and the $P_j$ are distinct, so at most $2\sqrt{4n+1}$ right children are this small. Hence for $k\le n$ outside $E$,
+\[
+L_k\ \le\ n+2+2\sqrt{4n+1}+\varepsilon n\ \le\ (1+2\varepsilon)n
+\]
+once $n$ is large. As the $L_k$ are distinct,
+\[
+\sum_{k\le n,\ k\notin E}\vp(L_k)\ \le\ \sum_{x\le(1+2\varepsilon)n}\vp(x)\ =\ \sum_{i\ge1}\Bigl\lfloor\frac{(1+2\varepsilon)n}{p^i}\Bigr\rfloor\ \le\ \frac{(1+2\varepsilon)n}{p-1}.
+\]
+
+\emph{Steps in $E$.} The $L_k$ with $k\in E$ are $|E|$ distinct integers up to $4n+1$. For any $I\ge1$,
+\[
+\sum_{k\in E}\vp(L_k)=\sum_{i\ge1}\#\{k\in E:\ p^i\mid L_k\}\ \le\ I\,|E|+\sum_{i>I}\frac{4n+1}{p^i}\ \le\ I\,|E|+\frac{4n+1}{p^{I}} .
+\]
+Divide by $n$, let $n\to\infty$ and then $I\to\infty$. This part contributes $o(n)$. Finally let $\varepsilon\to0$.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+
+Suppose $v$ never occurs. Divide the inequality of Proposition~\ref{key} by $n$ and apply Proposition~\ref{average}:
+\[
+\vp(v)\ \le\ \frac{2}{p-1}\qquad\text{for every prime }p.
+\]
+Therefore $v_2(v)\le2$, $v_3(v)\le1$, and $\vp(v)=0$ for $p\ge5$. So $v$ divides $12$. But
+\[
+\{a(1),\dots,a(6)\}=\{1,2,3,6,4,12\}
+\]
+is the full set of divisors of $12$, so $v$ does occur. This is a contradiction. The terms are distinct by definition, so the sequence is a permutation of the positive integers.\qed
+
+\section{Remarks}
+
+\begin{remark}[Other starting values]
+Start instead from any distinct integers $a(1),\dots,a(2s)\ge2$, with $s\ge1$, and continue greedily for $k\ge s$. The same proof applies with bounded changes to the constants, and shows that \emph{every missing integer divides $12$}. The integer $1$ is always missing, since $1\cdot P_k=P_k$ is already used. In $200$ random seeds, $1$ was the only integer below $3500$ missing after $4000$ steps. We do not know whether another divisor of $12$ can ever be missing.
+\end{remark}
+
+\begin{remark}[Scope]
+The entry A372030 lists sibling sequences whose rule uses another operation in place of the product, including addition (A372030), XOR (A372032), OR (A372128) and LCM (A372127). Those four entries carry the same conjecture. The proof here does not settle them. It relies on the exact identity \eqref{identity}, which holds because $\vp$ turns products into sums. For LCM, \eqref{identity} becomes an inequality and Lemma~\ref{closure} no longer gives distinct elements. For addition, XOR and OR we know of no substitute for $\vp$.
+\end{remark}
+
+\begin{remark}[Numerical checks]
+The proof does not depend on computation beyond the first six terms. As a safeguard, \texttt{check.py} computed $2{,}000{,}002$ terms in exact arithmetic. They match the $59$ terms displayed in the OEIS, and Lemma~\ref{crude} and identity \eqref{identity} (for $p\le11$) were asserted at every step. \texttt{brute.py} recomputes the first $2002$ terms directly from the definition.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & least unused & $\max_{k\le n} L_k/n$ & $\sum_{k\le n} s_k$ & mean $v_2(L_k)$ & mean $v_3(L_k)$ & mean $v_5(L_k)$\\
+\midrule
+$10^3$ & 1028 & 1.02700 & 0 & 0.96700 & 0.49000 & 0.24500\\
+$10^4$ & 10082 & 1.00810 & 1 & 0.99040 & 0.49640 & 0.24800\\
+$10^5$ & 100243 & 1.00242 & 1 & 0.99747 & 0.49878 & 0.24936\\
+$10^6$ & 1000751 & 1.00075 & 1 & 0.99921 & 0.49962 & 0.24980\\
+\midrule
+\multicolumn{4}{r}{bound $1/(p-1)$ in Proposition~\ref{average}} & 1 & 0.5 & 0.25\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{remark}
+
+\paragraph{Status.} This proof was found and written by an AI model. It has not been peer-reviewed or formally verified. The copy of the OEIS entry retrieved on 21 December 2026 still listed the statement as a conjecture, and a short literature search found no earlier proof. That search was not exhaustive.
+
+\begin{thebibliography}{9}
+\bibitem{A} R.~Sigrist, Sequence A372031, \emph{The On-Line Encyclopedia of Integer Sequences}, 16 April 2024. \url{https://oeis.org/A372031}
+\bibitem{B} R.~Sigrist, Sequence A372030 and the similar sequences listed there. \url{https://oeis.org/A372030}
+\end{thebibliography}
+\end{document}
