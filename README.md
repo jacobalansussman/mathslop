@@ -1,0 +1,15 @@
+# mathslop
+
+Small mathematical research notes, half-finished arguments and reproducible experiments. Maybe a lemma here saves someone an afternoon.
+
+These are AI-assisted working drafts. A passing computation checks the example it ran. The general arguments are open for review, and some results may already be known.
+
+## Papers
+
+| Note | Files | Status |
+| --- | --- | --- |
+| [Three Greek constructions across geometries and topoi](papers/greek-constructions/) | [PDF](papers/greek-constructions/Greek-constructions.pdf) · [Source ZIP](papers/greek-constructions/Greek-constructions-source.zip) · [Browse source](papers/greek-constructions/source/) | Proof draft · 21 Dec 2026 |
+
+## Corrections and related work
+
+If you spot a gap, know an earlier reference or find a counterexample, please open an issue with the paper title and page number. A short explanation or a reproducible example is especially helpful.
