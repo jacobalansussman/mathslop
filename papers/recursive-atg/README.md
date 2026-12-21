@@ -15,3 +15,4 @@ These notes explore when many local parity checks can be replaced by a short, de
 | 7 | [Intrinsic symmetry and algebraic closure](Intrinsic-symmetry-and-closure.pdf) | Joint errors, fixed error spaces and closure | [Checks ZIP](Intrinsic-symmetry-checks.zip) |
 | 8 | [When parity identities recur](When-parity-identities-recur.pdf) | Exchange symmetry, finite return rules and two-layout repairs | [Checks ZIP](Parity-recurrence-checks.zip) |
 | 9 | [Opposite contractions and two cuts](Opposite-contractions.pdf) | Testing split cost without separate symmetry | [Checks ZIP](Opposite-contractions-checks.zip) |
+| 10 | [Recovering symmetry in tensor splits](Recovering-symmetry.pdf) | From opposite contractions to separately invariant decompositions | [Checks ZIP](Symmetry-transfer-checks.zip) |
