@@ -1,5 +1,15 @@
 # The Geometry of Learning
 
+## Which interactions should a learner measure?
+
+MathSlop, Learning Note 4, 22 December 2026. AI-assisted draft for review.
+
+A controller probes the smooth loss of Note 3 without the hidden row list, row size or support counts. It identifies the row size, fits a linear readout to single-row responses, and uses recursive tests to identify every support and its multiplicity. A second algorithm works with exact sign scores alone. Pages 7–8 bound the precision needed after normalization. Pages 12–15 build the smallest layered machine preserving every future score in a fixed order and test the result. Page 16 gives a transfer certificate for noisy examples of an unknown additive response.
+
+The experiments include 128 noisy discovery tasks and an exhaustive sign test on 32,768 small systems. The measurement template, learning rule and recursive procedures are supplied. Finding the relevant interactions can still leave an expensive search.
+
+[Paper](Interactions.pdf) · [Archive with figures](Interactions-checks.zip) · [Source and reproduction instructions](interactions/) · [Research agenda](../../RESEARCH-GOAL.md)
+
 ## Can a learner escape?
 
 MathSlop, Learning Note 3, 22 December 2026. AI-assisted draft for review.

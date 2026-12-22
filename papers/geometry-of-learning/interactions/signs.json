@@ -1,0 +1,54 @@
+{
+  "exhaustive": 32768,
+  "additional": 180,
+  "triples": [
+    {
+      "n": 32,
+      "terms": 49,
+      "queries": 658,
+      "dense": 496
+    },
+    {
+      "n": 64,
+      "terms": 49,
+      "queries": 994,
+      "dense": 2016
+    },
+    {
+      "n": 128,
+      "terms": 49,
+      "queries": 1398,
+      "dense": 8128
+    },
+    {
+      "n": 256,
+      "terms": 49,
+      "queries": 1999,
+      "dense": 32640
+    },
+    {
+      "n": 512,
+      "terms": 49,
+      "queries": 2684,
+      "dense": 130816
+    },
+    {
+      "n": 1024,
+      "terms": 49,
+      "queries": 3569,
+      "dense": 523776
+    },
+    {
+      "n": 2048,
+      "terms": 49,
+      "queries": 4038,
+      "dense": 2096128
+    },
+    {
+      "n": 4096,
+      "terms": 49,
+      "queries": 5491,
+      "dense": 8386560
+    }
+  ]
+}

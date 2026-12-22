@@ -1,0 +1,427 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{graphicx}
+\usepackage[letterpaper,left=0.93in,right=0.93in,top=0.99in,bottom=0.94in,headheight=16pt,headsep=21pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,mathpazo,fancyhdr,xcolor}
+\usepackage[scaled=0.91]{helvet}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which interactions should a learner measure?},pdfauthor={Research draft for Jacob A. Sussman}}
+\definecolor{ink}{HTML}{142B45}
+\definecolor{teal}{HTML}{106863}
+\definecolor{tint}{HTML}{E5F4F1}
+\definecolor{muted}{HTML}{486174}
+\definecolor{amber}{HTML}{A34B20}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\footnotesize\color{teal} GEOMETRY OF OPTIMAL REPRESENTATIONS}
+\rhead{\sffamily\footnotesize\color{muted}LEARNING\quad /\quad 22 DEC 2026}
+\lfoot{\sffamily\footnotesize\color{muted}Research draft for independent review}
+\rfoot{\sffamily\bfseries\footnotesize\color{teal}LEARNING 04\qquad \thepage\ /\ 17}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{teal}\small #1}\par\vspace{-2pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\addvspace{5pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength\parskip{4pt}#1\end{minipage}}\par\endgroup\addvspace{4pt}}
+\newcommand{\cclass}[1]{\mathsf{#1}}
+\newcommand{\EQP}{\cclass{EQP}}\newcommand{\BQP}{\cclass{BQP}}\newcommand{\UP}{\cclass{UP}}
+\newcommand{\coUP}{\cclass{coUP}}\newcommand{\NP}{\cclass{NP}}\newcommand{\Pc}{\cclass{P}}
+\newcommand{\F}{\mathbb F}\newcommand{\B}{\{0,1\}}
+\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\diag}{diag}
+\newcommand{\qed}{\hfill\ensuremath{\square}}
+\newcommand{\avg}{\mathbb E}
+\raggedbottom
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Cor}{\operatorname{Cor}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\xf}{\mathcal X}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Rad}{\operatorname{rad}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\bit}{\mathsf{EndBit}}
+\newcommand{\wt}{\operatorname{wt}}
+\linespread{1.12}\begin{document}\color{ink}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\fig}[1]{\begin{center}\includegraphics[width=\linewidth]{#1.pdf}\end{center}}
+\newcommand{\taut}{\mathsf{TAUT}}
+\newcommand{\RP}{\mathsf{RP}}
+\newcommand{\ZPP}{\mathsf{ZPP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\Esc}{\mathsf{Escape}}
+\newcommand{\Trap}{\mathsf{Trap}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Pp}{\mathsf{P/poly}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert_\infty}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Mark}{\mathcal M}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\sg}{\{-1,1\}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\pos}{\mathbb R_{\ge0}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+{\sffamily\bfseries\color{teal}\small THE GEOMETRY OF LEARNING\quad /\quad RESEARCH NOTE 4}\par
+\vspace{8pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont Which interactions should a learner measure?\par}
+\vspace{7pt}
+{\large\color{muted}Active discovery, symmetry and the precision of feedback}\par
+
+Give a controller access to a training loss. Withhold the examples, the number of constraints, their size and the rule for merging partial solutions. Can the controller work out which coordinates belong together and which histories can share a state?
+
+\panel{\lead{Answer for the family in Note 3.} Three readings identify the row size. A linear rule fitted on synthetic examples selects amplitudes for measuring a hidden group. Recursive tests recover every distinct set of participating coordinates with its row count. A second recursion computes the smallest number of states needed to preserve every future score in a fixed order.}
+
+\fig{compare}
+{\small\color{muted}Two experiments. Left, discovery from exact sign scores used 5,491 queries at 4,096 coordinates. Right, after recovering 16 hidden triples from amplitude probes, the learner represented $2^{48}$ assignments with at most 48 live states per layer. These are deliberately structured tasks.}\par
+
+\subh{What the learner is given}
+It knows the functional family and can set inputs. We supply the probing template, optimization criterion and recursive algorithms. It fits the readout, selects measurements within that template and infers the hidden structure. No gradient training of an unrestricted transformer is assumed.
+
+{\small\color{muted}AI-assisted MathSlop research draft for Jacob A. Sussman. The arguments and exact checks are for independent review. No formal verification, priority claim or complexity-class resolution.}
+\newpage
+\sect{02\quad /\quad MODEL}{What has to be recovered?}
+A task has $n\ge1$ coordinates and a hidden list $\calH$ of $m$ rows. Every row has the same unknown number $k\ge3$ of positions. Indices in a row may repeat. Its \emph{support} $E$ is the set of distinct indices used. Let $w_E$ count rows with that support. The order of the positions and repetitions inside a row do not affect whether its signs are mixed.
+
+A valid sign assignment mixes both signs on every row. For the training loss in Learning Note 3 [1] this is exactly the condition for the corresponding ray to improve the loss near the origin. Every sufficiently small improvement also yields a valid assignment by signs.
+
+\subh{The observed slice}
+Put $d=2\lfloor k/2\rfloor$, $p=2d$, $C_3=64$ and $C_k=4(4k)^d$ for $k\ge4$. With the bypass coordinate set to zero, the loss is
+\[
+ \loss(z,t)=(1-t^p)^2+C_k\left[
+ \sum_i(z_i^2-t^2)^d+\sum_{R\in\calH}P_k\Big(\sum_{i\in R}z_i,t\Big)^2\right],
+\]
+\[
+ P_k(u,t)=u^{d-k+1}\prod_{j=1}^{k-1}(u-(k-2j)t).
+\]
+The inner sum counts repetitions. We use $\norm z,|t|\le1/2$. At $t=0$,
+\[
+ \loss(z,0)-1-C_k\sum_i z_i^p=C_k\sum_{R\in\calH}
+                                  \Big(\sum_{i\in R} z_i\Big)^p.
+\]
+The right side is a scaled contraction of the sum of symmetric tensor powers of the row count vectors. Its ambient array has $n^p$ entries. We will only evaluate it in selected directions.
+
+\panel{\lead{Three different targets.} The supports and weights determine the count of failed rows on every sign assignment. Those scores in turn determine all successful signs. Recovering the supports can be strictly more demanding than recovering the scores. None of these targets requires reconstructing the ordering of a row.}
+\newpage
+\sect{03\quad /\quad SELF-CALIBRATION}{Learning the order before looking for the rows}
+Assume scalar readings have adversarial absolute error at most $1/4096$ in the displayed raw units. The controller receives $n$ and access to this scalar function. Exact rational probes with polynomial bit length suffice.
+
+\panel{\lead{Theorem 1.} Three readings identify $k$, including when $m=0$. A controller with clean synthetic calibration examples then recovers all $w_E$ using at most
+\[
+   3+(k+1)\left[1+\sum_{E:w_E>0}|E|
+                        \left(3+2\log_2\frac n{|E|}\right)\right]
+\]
+raw readings. No upper bound on the number of supports is needed for stopping.}
+
+\subh{The first two readings}
+Set $z=r\one$, $t=0$. Subtract one. The noiseless result is $C_k r^p(n+mk^p)$. At $r=1/2$ and $1/4$ the ratio is $2^p$. The smaller signal is at least $1/4$ since $64/4^4=1/4$ and $C_k/4^p=4(k/4)^d$ for $k\ge4$. The relative perturbation of either signal is at most $1/1024$. The nearest power of two on the logarithmic scale gives $p$ exactly.
+
+\subh{The third reading}
+Now $d=p/2$. If $d=2$ the only possibility is three. Otherwise $k$ is $d$ or $d+1$. At $z=0$, $t=1/2$ subtract $(1-2^{-p})^2$. An even row size gives exactly $C_d n/2^p$ since $P_d(0,t)=0$. An odd size gives at least $C_{d+1} n/2^p$. The gap exceeds one by the displayed formula for $C_k$. Use the midpoint.
+
+\subh{What is being inferred}
+The scale convention is part of the model. An unknown constant multiplier would invalidate the third test as stated. The remaining proof of Theorem 1 constructs a count measurement on pages 4--5 and finds the supports on page 6.
+\newpage
+\sect{04\quad /\quad FITTING A MEASUREMENT}{One readout works for every group}
+For a proposed set $A$ let $c_h$ count rows with exactly $h$ positions in $A$, counting repetitions. We want $c_k$, the number wholly inside $A$. Set
+\[
+ z=-\tfrac12\one+(j/p)\one_A,\qquad j=0,\ldots,p,\quad t=0.
+\]
+After subtracting the known baseline on page 2 the readings form a vector $y=Vc+e$ with
+\[
+       V_{jh}=C_k(-k/2+jh/p)^p,\qquad \norm e\le\delta.
+\]
+Each column is the response of one synthetic row. Its label is one for $h=k$ and zero otherwise. Fit a linear unit by minimizing its sensitivity to errors subject to fitting these $k+1$ examples exactly.
+
+\panel{\lead{Theorem 2.} With $e_k$ the last coordinate vector, let
+\[
+ \kappa=\min_{V^\top b=e_k}\|b\|_1
+       =\max_{\norm{Vu}\le1}u_k .
+\]
+There is an optimal $b$ with at most $k+1$ nonzero entries. Among all estimators from this menu, the optimal worst-case absolute error in estimating $c_k$ is $\delta\kappa$ for unrestricted nonnegative \emph{real} histograms with no separate total count.}
+
+\lead{Proof.} Full column rank follows on page 5. Split each coefficient into positive and negative parts. Linear programming duality gives the displayed identity. A basic optimum has at most $k+1$ nonzero parts. The estimator $b^\top y$ attains the upper bound by the triangle inequality.
+
+For the converse take a dual optimum $u$. Write $u=u_+-u_-$. Histograms $2\delta u_+$ and $2\delta u_-$ can both yield their common midpoint reading with permitted errors. Their target values differ by $2\delta\kappa$. Even an adaptive sequence of menu queries can receive that midpoint one entry at a time.\qed
+
+The upper bound holds for integer counts as well. Then error strictly below $1/2$ permits exact rounding. The lower bound here concerns real histograms. Page 8 gives an obstruction using actual integer tasks.
+\newpage
+\sect{05\quad /\quad STABILITY}{Why the learned measurement works}
+In the noiseless case the readings sample the polynomial
+\[
+    g(x)=C_k\sum_{h=0}^k c_h(-k/2+xh)^p
+\]
+at $x=j/p$. Interpolate. Its coefficient of $x^a$ divided by $C_k\binom pa(-k/2)^{p-a}$ is $\sum_h c_h h^a$ for $0\le a\le k$. The Vandermonde matrix on $0,\ldots,k$ is invertible. Thus the synthetic examples on page 4 are independent.
+
+Only one combination of moments is needed. Put $q(h)=\binom hk=\sum_{a=0}^k q_a h^a$ as a polynomial in $h$. Then
+\[
+ c_k=\sum_h c_h q(h),\qquad \sum_a|q_a|=1,
+\]
+where the second identity follows from the product $h(h-1)\cdots(h-k+1)/k!$ evaluated in absolute coefficients at one.
+
+\subh{An explicit bound for the linear program}
+For a Lagrange basis polynomial at $j/p$, the sum of absolute numerator coefficients is at most $2^p$ and the absolute denominator is $j!(p-j)!/p^p$. Summing over $j$ gives a bound $4^pp^p/p!\le (4e)^p<12^p$ on the error gain of any interpolated coefficient. The moment combination therefore gives
+\[
+         \kappa\le \frac{12^p}{C_k(k/2)^{p-k}}\le216.
+\]
+For $k=3$ the last bound is 216. For $k\ge4$ the expression is at most $(k/8)(72/k^2)^d$. Direct substitution for $4\le k\le8$ gives less than 206, and for $k\ge9$ use $d\ge2$ and $72/k^2<1$.
+
+\panel{\lead{Consequence.} Every count is exact after rounding under the raw error budget on page 3. The fitted unit uses only its nonzero amplitudes. It works across all $n$, all group sizes and arbitrary overlaps because row responses add.}
+
+The fit here uses clean synthetic columns. Page 16 treats imperfect examples.
+
+\subh{Cost of fitting}
+The calibration matrix is rational with $O(k\log k)$ bits per entry. Rational linear programming permits polynomial-time fitting. Our small experiments use an exact simplex implementation and verify matching dual values. The probe bound does not rely on a worst-case pivot bound for that implementation.
+\newpage
+\sect{06\quad /\quad RECURSIVE DISCOVERY}{Find the next support and remove its contribution}
+The fitted unit gives $F(A)=\sum_{E\subseteq A}w_E$. One call on the full set gives $m$. Cache the original counts. Subtract the known contributions of previously reported supports to obtain a residual count $G(A)$. Positive multiplicity makes the test $G(A)>0$ monotone.
+
+\subh{One recursive step}
+Start with a forced set $B=\varnothing$ and all vertices in a fixed ordered list $L$. Maintain that at least one remaining support lies inside $B\cup L$ and every such support contains $B$. If $G(B)>0$, this counts exactly copies of $B$. Report them, subtract them globally and restart if any mass remains.
+
+Otherwise find the shortest prefix of $L$ making $G(B\cup\mathrm{prefix})>0$. Its last vertex $v$ belongs to every support inside this smaller universe, since deleting it gives zero. Move $v$ to $B$ and retain only the preceding prefix as $L$. This preserves both invariants. The process ends on an actual support even for nested or overlapping rows.
+
+\subh{Why the logarithm involves the support size}
+Let $g$ count positions discarded after $v$. Search from the long end by dropping $1,2,4,\ldots$ positions until the count is zero, then bisect the last interval. When $g=0$ one test suffices. Otherwise for $\ell=\ceil{\log_2(g+1)}$ there are at most $\ell+1$ initial tests and $\ell-1$ bisection tests. Include the new test of $B$ for at most $3+2\log_2(g+1)$ calls per step.
+
+For a recovered support of size $r$ there are $r$ steps and $\sum(g+1)\le n$. Concavity gives at most $r(3+2\log_2(n/r))$ calls. Each costs at most $k+1$ readings. This proves Theorem 1.\qed
+
+\panel{\lead{Stopping certificate.} The residual count on the full set is zero exactly when every row is accounted for. No confidence threshold or guessed maximum degree enters the stopping test.}
+
+This recursive search adapts the known hidden-edge method [2]. The learned conversion of loss to an additive count lets us remove all copies of an edge without masking larger ones.
+\newpage
+\sect{07\quad /\quad UNITS OF PRECISION}{The price of rescaling the signal}
+A constant error in raw loss is a strong requirement when a row contributes a large number. Divide the baseline-subtracted signal by the largest possible contribution of one row at $t=0$,
+\[
+       D_k=C_k(k/2)^p,\qquad \kappa_{\rm norm}=D_k\kappa .
+\]
+Throughout this page and the next, $k$ is known. We count fractional precision for the normalized signal, independently of the bits needed for its integer part.
+
+\panel{\lead{Theorem 3, sufficiency.} Normalized error below $1/(2\cdot648^k)$ suffices to recover all supports. Thus $O(k)$ fractional bits suffice with a fixed guard bit, plus $O(\log(m+1))$ bits of range.}
+
+\lead{Proof.} Keep the separate denominators of the moment coefficients in the argument on page 5. This gives
+\[
+ \kappa_{\rm norm}
+ \le 12^p\sum_a |q_a|(k/2)^a
+ =12^p\prod_{j=0}^{k-1}\frac{k/2+j}{j+1}
+ \le 12^{2k}(3e/2)^k <648^k .
+\]
+The middle bound uses $k!\ge(k/e)^k$. Apply rounding, then page 6.\qed
+
+\fig{head}
+{\small\color{muted}Teal marks the nonzero inputs chosen by exact optimization from the gray menu. The right plot uses primal and dual certificates and one-row normalization. The exponential bound is conservative. The optimal gain for $k=10$ in this menu is about 99.74.}
+\newpage
+\sect{08\quad /\quad MATCHING OBSTRUCTION}{Even adaptive amplitudes can need linear precision}
+\panel{\lead{Theorem 3, necessity.} For even $k\ge4$, two integer tasks with disjoint valid sign sets differ by at most
+\[
+       \Delta_k=(4p+2)(1-e^{-4})^k
+\]
+at \emph{every} normalized probe with $t=0$, $\norm z\le1/2$. Under adversarial absolute error $\Delta_k/2$ a learner cannot guarantee a valid direction. Thus $\Omega(k)$ fractional bits are necessary in the worst case along even sizes.}
+
+\lead{Construction.} Use the parity pair of [1]. Anchors $a,b$ have opposite colors. There are $k$ opposing pairs $u_i^0,u_i^1$. Force $u_i^0$ to have color $a$ for $i<k$. Each opposition is imposed by repeating one index $k-1$ times and appending the other. Add all rows $(u_1^{h_1},\ldots,u_k^{h_k})$ of one parity of $h$. Only the all-zero and all-one prefixes can fail. Since $k$ is even, parity $b'$ requires $u_k^{b'}$ to have color $b$. The two choices are feasible and incompatible.
+
+\lead{Bound.} Write $x_i,y_i\in[-1,1]$ for twice the two amplitudes of pair $i$. After cancellation of common rows, expand the alternating sum of normalized powers. If $(N_i)$ are counts of $p$ independent uniform draws among $k$ slots, its magnitude is at most
+\[
+                 \mathbb E\prod_i |x_i^{N_i}-y_i^{N_i}|.
+\]
+These counts are independent Poisson variables of mean $\lambda=p/k$ conditioned on total $p$, by the factorial formula. For a single unconditioned count $N$, put $u=\max(|x|,|y|)$, $v=\min(|x|,|y|)$. Then $|x^N-y^N|\le u^N-(-v)^N$, including $N=0$. Its expectation is at most $1-e^{-2\lambda}\le1-e^{-4}$.
+
+The total has mean and mode $p$. At least half its mass lies in $0,\ldots,2p$ by Markov's inequality, so its mass at $p$ is at least $1/(4p+2)$. Conditioning gives the claim. A midpoint reply works for either task at every query.\qed
+
+{\small\color{muted}The obstruction uses $2^{k-1}$ parity rows per task. It is asymptotic and limited to the stated slice. It gives no linear lower bound for lists of size polynomial in $k$ or for unrestricted choices of $t$.}
+\newpage
+\sect{09\quad /\quad SIGN-ONLY ACCESS}{Discover the interactions that affect the score}
+Now the only query flips a chosen set $S$ of signs from a common positive starting vector. The exact oracle has the form
+\[
+ f(S)=a+\sum_E b_E\big(\one[E\subseteq S]+\one[E\cap S=\varnothing]\big),
+             \qquad b_E>0 .
+\]
+This includes the fixed-radius sign loss of Note 3. No shift, scale, row size or sparse support bound is needed by the algorithm. Distinct lists with identical scores may be impossible to distinguish. We recover the unique multilinear expansion in the flip bits instead.
+
+Write $f(S)=\sum_{T\subseteq S}a_T$ and let $\mathcal D$ consist of the empty set and all nonempty $T$ with $a_T\ne0$. Put $s=|\mathcal D|$. The number $s$ can grow exponentially with the largest row. For $T\ne\varnothing$, expansion of the two indicators gives
+\[
+ a_T=(-1)^{|T|}\sum_{E\supseteq T} b_E+b_T
+\]
+with missing weights zero. Even sets occur precisely when contained in a support. Odd sets occur precisely when \emph{strictly} contained. Thus $\mathcal D$ is closed under subsets.
+
+\panel{\lead{Theorem 4.} Put $L=\ceil{\log_2 n}$. There is a deterministic adaptive algorithm that recovers every nonzero interaction and coefficient using at most
+\[
+                    1+s(1+4L)(1+L)
+\]
+exact sign probes. The learner is not told $s$ or the largest interaction order. Its computation time is polynomial in $n,s$ and the bit cost of exact readings.}
+
+\subh{Why a test of one coordinate at a time is wasteful}
+At each discovered $T$, the question is which $i>\max T$ extend it to another member. If there are few such $i$, testing all larger indices separately can dominate the number of measurements. The next page uses symmetry to decide if a whole interval contains an extension. The calculation also explains when a single group test can give a false negative.
+\newpage
+\sect{10\quad /\quad RECURSION ON THE INTERACTIONS}{How to test a whole interval at once}
+For a nonempty block $B$ disjoint from $T$, use
+\[
+ D(T,B)=\sum_{U\subseteq T}(-1)^{|T|-|U|}
+                         \big(f(U\cup B)-f(U)\big).
+\]
+Treat $B$ as one flip variable. Each contributing row must contain $T$ and meet $B$. Its contribution is
+\[
+             b_E\left((-1)^{|T|+1}+\one[E\setminus T\subseteq B]\right).
+\]
+This follows by expanding the two indicators on page 9. Inside this sum all contributions share a weak sign.
+
+\subh{Odd prefix}
+If $|T|$ is odd, $D(T,B)>0$ exactly when some $i\in B$ extends $T$. The child has even size, so containment is enough.
+
+\subh{Even prefix}
+Here $D(T,B)<0$ detects a row with one additional index inside $B$ and another outside $T\cup B$. The child must have a strict superset. If both extra indices lie inside $B$, the whole block can look inactive.
+
+Give the coordinates distinct binary labels of length $L$. In addition to the full block, evaluate $D$ on its intersections with each of the $L$ sets where a given label bit is one. Two distinct indices differ on some label bit. Thus a nonzero result in this family is necessary and sufficient for an extension. The empty mask gives zero.
+
+\panel{\lead{Example.} With one row on indices 1 and 2, flipping both together leaves their equality unchanged. The full-block difference at $T=\varnothing$ is zero. A bit separating the indices gives a nonzero difference.}
+
+\subh{Finding the coefficients}
+Use a balanced binary tree over the index interval padded to length $2^L$. Split blocks containing an extension until reaching singleton leaves. For a singleton $B=\{i\}$ the difference equals $a_{T\cup\{i\}}$. Generate extensions only to the right of the largest index already in $T$. Every nonempty member then has exactly one parent.
+\newpage
+\sect{11\quad /\quad SHARING THE PROBES}{Why finite differences do not exhaust the budget}
+Run the algorithm in increasing order of $|T|$. Skip intervals left of or ending at $\max T$ and automatically split any interval straddling this cutoff. Use all masks on every fully eligible tested interval, even on odd prefixes. Only the full mask is needed for singleton leaves. Cache every measurement, including $f(\varnothing)$.
+
+\subh{The reuse argument}
+Suppose an eligible interval $B$ is tested at $T$ and $U\subsetneq T$. Then $B$ was tested at $U$ as well. To see this, follow its ancestors from the root.
+\begin{itemize}
+\item An ancestor split because of a rightward extension at $T$ still has that extension at $U$ by closure under subsets.
+\item An ancestor split because it straddled $\max T$ either still straddles the cutoff, or contains $\max T$ as a permitted extension of $U$. In the latter case $U\cup\{\max T\}\subseteq T$.
+\end{itemize}
+Consequently all terms $f(U\cup B')$ with $U\subsetneq T$ for every requested mask $B'$ are already cached. The values $f(U)$ were recorded on discovering their sets. Each mask costs at most one new reading, $f(T\cup B')$.
+
+\subh{Counting}
+Let $c_T$ be the number of rightward children of $T$. There are at most $L$ boundary splits and $Lc_T$ positive splits, by charging each positive split to a descendant child. Hence at most $1+2L+2Lc_T$ interval visits per prefix. Sum using $\sum_T c_T=s-1$ and multiply by $1+L$ masks. This proves Theorem 4. Even direct evaluation of the differences uses at most $s$ subset terms each.\qed
+
+\panel{\lead{A comparison bound.} Fix $r$ left endpoints and match them to distinct other coordinates, $n\ge3r$. Their scores determine the matching by the pair differences of [1]. There are at least $(n-2r+1)^r$ matchings and only $r+1$ possible failure counts per probe. Exact recovery needs at least $r\log(n-2r+1)/\log(r+1)$ queries. Here $s=1+3r$.}
+
+This lower bound concerns recovery of every score. Finding one successful coloring can require much less information.
+\newpage
+\sect{12\quad /\quad LEARNING WHICH HISTORIES TO MERGE}{Equality of future scores by a tensor contraction}
+Return to the supports obtained on page 6. Fix any coordinate order. A partial assignment $u$ induces a residual function $R_u(v)$, the number of failed rows after appending suffix $v$. Merge two histories at the same level exactly when their functions agree on every suffix. This is the fixed-order equivalence behind decision diagrams [4].
+
+\subh{Compute equality without listing the suffixes}
+For each support make two terms, demanding all its bits zero or all one, each with weight $w_E$. Restrict a term to the prefix by dropping it if contradicted and erasing all assigned positions otherwise. This leaves a sum of weighted indicators of partial suffix assignments. An empty demand is the constant one.
+
+For two demands $a,b$, the inner product under uniform suffixes is
+\[
+       K(a,b)=
+        \begin{cases}
+         0 &\text{if the demands conflict},\\
+         2^{-|\operatorname{dom}a\cup\operatorname{dom}b|}
+                  &\text{otherwise}.
+        \end{cases}
+\]
+It is a product of single-coordinate compatibility factors. Collect the signed coefficients $c_a$ of the difference between two residual sums. Then
+\[
+          \mathbb E_v (R_u(v)-R_{u'}(v))^2
+                         =\sum_{a,b} c_a c_b K(a,b).
+\]
+The right side vanishes precisely at equality. With $r$ distinct supports there are at most $4r$ terms before collection. Multiplying by the number of suffixes clears all denominators.
+
+\panel{\lead{A second route.} For the sign-only representation of Theorem 4, each monomial is itself a demand that certain bits equal one. Use the same test with signed coefficients. This learns the same equality of future scores without reconstructing a single original row.}
+
+The second route also works for fixed positive affine rescaling of the score. To identify success one additionally needs the acceptance criterion, for example loss below one for the original sign probes.
+\newpage
+\sect{13\quad /\quad GLOBAL COMPATIBILITY}{An exact criterion for the remaining search}
+Start with one representative and count one. Extend each representative both ways. Use page 12 to merge equal residuals and sum their counts, retaining one actual history per class. At the last layer the residual is a scalar, giving the complete score histogram and a witness for every realized score.
+
+\panel{\lead{Theorem 5.} Write $W_i$ for the number of distinct residual functions after $i$ bits. The procedure constructs exactly $W_i$ states at each layer. Every deterministic layered machine reading that order and reproducing every score needs at least $W_i$ states there. Total work is polynomial in the representation size, $n$, bit lengths and $\max_i W_i$.}
+
+\lead{Proof.} Equality on all suffixes remains equality upon fixing the next bit. The two children of one representative therefore cover every transition from its class. Induction preserves all counts. If two different residuals reached the same deterministic state, a suffix distinguishing them would require different outputs from that state. Pairwise comparison of the children using the polynomial test on page 12 proves the work bound.\qed
+
+\subh{A sufficient structural condition}
+At a cut crossed by $b$ supports the past contributes a completed failure count in $0,\ldots,m$. Each crossing support is already mixed, uniform zero or uniform one on its assigned part. The future-only terms are fixed. Thus
+\[
+                         W_i\le(m+1)3^b.
+\]
+A supplied or efficiently found order with logarithmically many crossing supports suffices for polynomial work in the explicit task size after discovery. Large counts encoded in binary require separate attention to the factor $m+1$.
+
+\subh{A limitation of this equivalence}
+Take $r$ disjoint pairs. Reading one endpoint from each pair first gives $2^r$ residuals, since setting the second endpoints equal to a particular first half uniquely maximizes failures for that half. Reading each pair together needs at most $2r$ states at any layer for $r\ge1$. Finding one valid assignment is easy in either case. The lower bound is specific to preserving all scores in the specified order.
+\newpage
+\sect{14\quad /\quad EXPERIMENTS}{What the controller actually learned}
+\subh{Clean calibration, noisy tasks}
+For each $k=3,\ldots,10$ fit the linear readout to $k+1$ synthetic row responses. The exact solver returns rational weights and a separate dual witness whose objective matches the primal. At deployment the controller receives $n$ and the loss callback. Every live reading has an added deterministic error of magnitude $1/4096$ with varying sign. Training columns have no such error.
+
+For each $k$ cross $n=9,23,71,257$ with $m=0,1,6,13$. The generator includes repeated positions, repeated rows, singleton supports and overlaps. A fixed seed determines the draws. The table aggregates 16 tasks per line.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Row size & Selected / offered & Distinct supports & Group counts & Loss probes\\ \midrule
+3&4 / 5&71&800&2,464\\
+4&5 / 9&71&1,026&4,168\\
+5&6 / 9&72&1,135&5,739\\
+6&7 / 13&72&1,572&9,496\\
+7&8 / 13&71&1,405&9,899\\
+8&9 / 17&71&1,673&13,448\\
+9&10 / 17&72&1,758&15,886\\
+10&11 / 21&70&2,094&21,004\\ \midrule
+All & &570&11,463&82,104\\ \bottomrule
+\end{tabular}
+\end{center}
+
+All 128 inferred sizes and all support multiplicities agreed with the hidden data, totaling 640 rows. A measurement with zero shift is shared across groups. Probe totals include the three initial readings. The guarantee is proved for every permitted noise pattern. The test used one pattern per task.
+
+\subh{The sign-only control}
+Theorem 4 recovered the exact expansion on every simple system of nonempty supports on four coordinates, including the empty system, for $2^{15}=32{,}768$ tests. It also passed 180 generated weighted tests. The eight-triple curve on page 1 uses different placements at each size. At $n=4{,}096$ there were 49 terms. The dense comparison uses $\binom n2=8{,}386{,}560$ probes from [1]. It solves a larger worst-case class and knows the row size.
+\newpage
+\sect{15\quad /\quad TESTING THE MERGES}{A separate test of what the learner can forget}
+For 36 additional hidden tasks with eight variables, recover the supports from noisy loss. Construct the layered machine, then independently enumerate all assignments directly from the original lists. Compare the entire histogram and every layer width, including the root and terminal.
+
+\panel{\lead{Results.} All 324 layer widths and all 36 histograms matched the exhaustive calculation over 9,216 assignments. Of the 36 tasks, 27 admitted a valid sign assignment. The tensor comparison merged 140 pairs of descriptions that differed as formal sums but agreed on every completion.}
+
+\fig{states}
+{\small\color{muted}Left, no loss information has changed between the two runs. The peak drops from 128 states to 14 by reading each pair consecutively. Right, after discovery the controller groups each disjoint triple together. Each third coordinate closes one more constraint.}
+
+\subh{Forty-eight coordinates}
+Hide 16 disjoint triples by scrambling the indices. From 859 noisy readings the controller recovers the supports, visits the groups consecutively and returns $2{,}821{,}109{,}907{,}456$ valid assignments \emph{as a count}, with one witness. The number equals $6^{16}$, as each triple has six mixed assignments. There are $2^{48}$ total assignments. Peak width is 48.
+
+This example is easy once the grouping is known. The experiment tests whether the loss can reveal the groups and whether the induced computation gives the right answer. There is no learned general ordering heuristic or performance claim on unstructured proof search.
+\newpage
+\sect{16\quad /\quad LEARNING AN UNKNOWN RESPONSE}{Can the calibration itself be noisy?}
+The count method extends beyond the polynomial loss if a source of labeled calibration examples is available. Suppose $k$ is known. Each query returns $Vc+e$ where the column for $h$ can now be any unknown response to a row with $h$ selected positions. Entries of the calibration table $\widetilde V$ are within $\eta$ of their true values. Live readings have error at most $\delta$ per entry. The linear addition across rows is essential.
+
+\panel{\lead{Proposition 6.} For any fitted readout $b$, set
+\[
+    \alpha=\norm{\widetilde V^\top b-e_k}+\eta\|b\|_1,
+    \qquad \beta=\delta\|b\|_1 .
+\]
+If $\alpha<1$, take one reading $y_{\rm all}$ on the full set and put $M=(b^\top y_{\rm all}+\beta)/(1-\alpha)$. Whenever $\alpha M+\beta<1/2$, every subsequent containment count is correct after rounding.}
+
+\lead{Proof.} Each individual row contributes an error of at most $\alpha$ to the linear prediction, regardless of its hit count. With $m$ rows the total error is at most $m\alpha+\beta$. At the full set the true count is $m$, hence $(1-\alpha)m\le b^\top y_{\rm all}+\beta$. Substitute this upper bound for $m$.\qed
+
+The test uses a bound on measurement errors and an observed table. It need not know $m$ or the response formula. If it fails, the certificate is inconclusive.
+
+\subh{A separate experiment}
+For $k=3,\ldots,8$, draw hidden sensors with random offsets and heights and triangular responses centered at shuffled hit counts. Give the fitter only one noisy calibration vector per count and a containment label. Use $\eta=2^{-14}$ and $\delta=2^{-12}$. There are 19 hidden rows per list and nine coordinates. The fitted units passed the certificate in each of six tests. The largest certified error bound was below 0.002. All $6\cdot512=3{,}072$ group counts agreed with direct enumeration.
+
+This experiment varies the response model and supplies the calibration labels. The three-reading identification of $k$ remains a statement specifically about the original loss.
+\newpage
+\sect{17\quad /\quad SCOPE AND REFERENCES}{What the recursion settles}
+\subh{A conditional statement about learning}
+For this family, sufficient information can be acquired with polynomially many active probes even when $k$ grows. The readout transports from single rows to unseen tasks because responses add. The recursive procedure finds participating sets and stops on a count certificate. The final procedure discovers exactly which prefix differences can affect future scores.
+
+This last computation is polynomial when the discovered width is polynomial. If all that is needed is one successful direction, the full score can retain unnecessary distinctions. The general task remains the one in [1]. An unrestricted uniform polynomial-time solver for all escapable lists would imply $\Pc=\NP$.
+
+\subh{What remains open}
+We designed the family, the amplitude grid, the synthetic supervision, the recursion and the equality test. The trained component is a linear unit. Page 16 relaxes knowledge of the response but still uses labels and assumes contributions add. A next test is to allow interactions between rows and ask whether a small number of paired calibration examples can reveal that failure of additivity before it corrupts a count.
+
+\subh{Reading guide}
+{\small
+[1] MathSlop. \href{https://github.com/jacobalansussman/mathslop/blob/geometry-of-learning/papers/geometry-of-learning/Basin.pdf}{\emph{Can a learner escape?}} Learning Note 3. See also \href{https://github.com/jacobalansussman/mathslop/blob/geometry-of-learning/papers/geometry-of-learning/Proof-access.pdf}{Learning Note 2} on merging and \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/geometry-of-representations/Third-pillar.pdf}{Representation Note 12} on discovering summaries for bilinear proof rules.\par
+[2] D. Angluin and J. Chen. \href{https://www.jmlr.org/papers/v7/angluin06a.html}{\emph{Learning a Hidden Hypergraph}}. JMLR 7, 2006. See the recursive search for one hidden edge. Our feedback is converted to a count before subtraction.\par
+[3] Y. E. Erginbas, J. S. Kang, E. Polito and K. Ramchandran. \href{https://arxiv.org/abs/2602.06246}{\emph{Adaptive Sparse M\"obius Transforms for Learning Polynomials}}, 2026. Related group tests in the multilinear basis. Our sign argument uses positive row weights and simultaneous sign reversal.\par
+[4] R. E. Bryant. \emph{Graph-Based Algorithms for Boolean Function Manipulation}. IEEE Transactions on Computers, 1986. Background on reduced ordered representations.\par
+[5] S. Foucart and G. Paouris. \href{https://foucart.github.io/publi/Hindsight_SE_OR_v4.pdf}{\emph{Near-Optimal Estimation of Linear Functionals with Log-Concave Observation Errors}}. Background on optimal recovery. Page 4 proves the particular dual statement used here.\par}
+\end{document}
