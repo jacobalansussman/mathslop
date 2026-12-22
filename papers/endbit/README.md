@@ -16,6 +16,9 @@ This series asks whether an ordinary decision problem with a quantum algorithm a
 | 10 | [Coordinating corrections across spectral layers](EndBit-groups.pdf) | Grouped sampling beats the wordwise floor inside the original pairing span. Includes a stronger lower bound and a convex dual for all three trees | [Source and checks](EndBit-groups-checks.zip) |
 | 11 | [The geometry of compatible corrections](EndBit-membership.pdf) | Exact reachability and zero-height thresholds for three trees, a recursive word bound and the five-round pairing diamond | [Source and checks](EndBit-membership-checks.zip) |
 | 12 | [How close to free can a correction get?](EndBit-near.pdf) | Matching rates on sublinear central bands, a dimension bound, a five-round lower certificate and an unrestricted cancellation exponent floor of 0.09942 | [Source and checks](EndBit-near-checks.zip) |
+| 13 | [Coordinating the layers outside the central band](EndBit-escape.pdf) | Exact minimum energy on one layout, a formula for the cost of assembling fixed row spaces, and a new upper bound of 0.12270 at the reference rank rate | [Source and checks](EndBit-escape-checks.zip) |
+
+**Correction to Note 10.** [Note 13, p. 15](EndBit-escape.pdf) restores the missing factor $49^i$ in the second variance sum on p. 8 of Note 10. Use its corrected finite estimates and the included `corrected10.py`. The final asymptotic estimate on p. 14 of Note 10 already allowed the larger term. The current interval for the unrestricted cancellation exponent is $[0.09942,0.12270]$. The lower bound above 0.14564 in Note 13 concerns a restricted family of prescribed averages.
 
 Start with pages 6–8 of note 3 for the precise input checks and quantum upper bound. Each archive includes its own instructions. The [recursive arithmetic tensor geometry series](../recursive-atg/) gives related work on proof representation and tensor rank.
 

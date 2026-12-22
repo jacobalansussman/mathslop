@@ -16,6 +16,7 @@ This track studies three related problems. Which distinctions can we discard? Wh
 | 4 | [The Geometry of Optimal Representations](Optimal-representations.pdf) | Representation, compatibility and storage duality for finite networks, with sharp block sizes for pair and triple recovery | [Source and checks](unified/) · [ZIP](Optimal-representations-checks.zip) · [Results](unified/results.json) |
 | 5 | [When Interval Counts Suffice](When-intervals-suffice.pdf) | Exact criterion for all interval weights, an endpoint reduction and two computer-assisted rate bounds | [Source and checks](cuts/) · [ZIP](When-intervals-suffice-checks.zip) · [Results](cuts/results.json) |
 | 6 | [Two Switches and a Storage Gap](Two-switches.pdf) | Counterexample to the correlated one-copy bound being exact, a symmetry test for every even color count, and the budget region for three-stage unequal colors | [Source and checks](budgets/) · [ZIP](Two-switches-checks.zip) · [Results](budgets/results.json) |
+| 7 | [When neighboring states can be chosen separately](Adjacent-states.pdf) | A separator rule for any chain length, a sharp bound on the effect of distant dependence, and a stronger lower bound for the single exchange in Note 6 | [Source and checks](Adjacent-states-checks.zip) |
 
 **Status** · AI-assisted research drafts for review, begun 22 December 2026. We use established ideas from automata, information theory and tensor methods. We make no priority claim.
 
@@ -106,3 +107,13 @@ The [verifier](cuts/certify.py) recursively covers the entire sorted probability
 - **Pages 17–18** give the polynomial-time decision procedure, computational scope and implications. The [finite checks](budgets/) cover all 331,776 four-color binary-switch tables and 451,776 exhaustive block decodings in the passing normalized cases.
 
 The exact block formula in Note 3 still applies. Whether some other finite description can always compute that limit remains open. The [research goal](../../RESEARCH-GOAL.md) gives the next test.
+
+## When local choices suffice
+
+[Note 7](Adjacent-states.pdf) gives two ways to measure the compatibility of neighboring states.
+
+- **Pages 2–7** show that independent choices on consecutive triples suffice for a second-order Markov law. Every longer-range conditional dependence is charged at the cheapest internal transition separating its endpoints. For a support determined by its triples, consistent triple marginals suffice for the exact fixed-schedule optimization.
+- **Pages 8–10** interleave two independent unequal ternary pairs. With one bit per transition, the saved rate lies strictly between 0.9198136642 and 0.9198136647 bits per trace. The interval count gives only 0.5849625… bits. With packet alphabet sizes 2, 3 and 3 that count becomes sharp.
+- **Pages 11–15** improve the single-exchange row of the Note 6 table above. The lower bound rises to $\log_2 3+1.5\times10^{-6}$. The earlier upper bound still applies. The proof uses a separate estimate on the cycles of the switch graph because the support is not determined by its triples.
+
+The [source archive](Adjacent-states-checks.zip) includes all three checks and expected results. [EndBit Note 13](../endbit/EndBit-escape.pdf) studies how the same question about compatibility plays out for matrix layouts.
