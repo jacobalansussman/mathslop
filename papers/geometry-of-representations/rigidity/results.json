@@ -1,0 +1,107 @@
+{
+  "hierarchy": [
+    {
+      "depth": 1,
+      "tuples": 5,
+      "maximal_boxes": 2,
+      "removed": [
+        1
+      ]
+    },
+    {
+      "depth": 2,
+      "tuples": 15,
+      "maximal_boxes": 4,
+      "removed": [
+        1,
+        2
+      ]
+    },
+    {
+      "depth": 3,
+      "tuples": 40,
+      "maximal_boxes": 6,
+      "removed": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "depth": 4,
+      "tuples": 100,
+      "maximal_boxes": 8,
+      "removed": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "depth": 5,
+      "tuples": 240,
+      "maximal_boxes": 10,
+      "removed": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "depth": 6,
+      "tuples": 560,
+      "maximal_boxes": 12,
+      "removed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "depth": 7,
+      "tuples": 1280,
+      "maximal_boxes": 14,
+      "removed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "parity_subsets": 164,
+  "block": [
+    {
+      "alphabet": 3,
+      "coordinates": 2,
+      "legal": 36,
+      "boxes": 1296,
+      "best": 4
+    },
+    {
+      "alphabet": 2,
+      "coordinates": 3,
+      "legal": 16,
+      "boxes": 216,
+      "best": 4
+    }
+  ],
+  "example": {
+    "s": [
+      "1E-30",
+      "0.026",
+      "0.156"
+    ],
+    "target": "6.939161716615160E-30",
+    "feasible_cost": "6.272308344036597E-30"
+  }
+}

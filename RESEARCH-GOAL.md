@@ -74,6 +74,16 @@ $$
 \log_2 3+0.0000115 < R < 1.629394693.
 $$
 
+## Structural rigidity and phase transitions
+
+[Note 10](papers/geometry-of-representations/Rigidity.pdf) separates the location of a transition from the rate at which its cost vanishes. For products of lists on finite relations the zero set is a polyhedron. A recursion on its supporting inequalities gives every straight crossing a positive linear slope or a leading term proportional to the displacement divided by an iterated logarithm. Every depth through the number of coordinates minus one occurs. Page 19 proves a bound even along curved approaches when the parameter is actual distance to the zero set.
+
+The next transfer test concerns a common label and private packets. If simultaneous relabelings can carry each legal tuple to every other one, list loss equals the excess common rate over the full-tuple count, and at most one logarithm occurs. Without symmetry, Proposition 8 shows why the deep list examples cannot be imported at a zero of that excess. Determine whether every such broadcast still has a linear or single-logarithm onset, or find a different mechanism. The [source and checks](papers/geometry-of-representations/rigidity/) separate example computations from the proof.
+
+For general packet networks, the shape of the accepted region has finitely many possible changes as tolerance increases against a fixed finite maximum of affine bounds on a compact budget polytope. A useful algorithm would certify the transition values with effective error bounds. The threshold witnesses on page 18 still quantify over arbitrary block lengths.
+
+## The four-color test
+
 **Next target.** Find the exact single-swap rate. The entropy inequality for an arbitrary distribution on the eight-cycle is sharp. Determine which distributions a working code can actually induce, and bound the cost of correcting mismatches using those restrictions. In parallel, test whether a joint choice over several coordinates can beat the eight-label construction. A useful result would either reduce the interval above or show that one of these proposed improvements is impossible.
 
 Potential transfers include [proof representations](papers/recursive-atg/), [prime cancellation](papers/odd-perfect-numbers/) and [recursive multiplication](papers/masked-rectangles/). For each transfer, first specify its objects, allowable transformations, shared constraints and cost. Prove that a reduction preserves those costs before importing a conclusion. A storage bound alone does not settle a question about proof length or running time.

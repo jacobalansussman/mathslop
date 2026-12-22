@@ -19,6 +19,7 @@ This track studies three related problems. Which distinctions can we discard? Wh
 | 7 | [When neighboring states can be chosen separately](Adjacent-states.pdf) | A separator rule for any chain length, a sharp bound on the effect of distant dependence, and a stronger lower bound for the single exchange in Note 6 | [Source and checks](Adjacent-states-checks.zip) |
 | 8 | [The Cost of Carrying a Choice](Transport.pdf) | A quantitative test for compatibility, the sharp eight-cycle entropy constant and tighter single-swap storage bounds | [Source and checks](transport/) · [ZIP](Transport-checks.zip) · [Results](transport/results.json) |
 | 9 | [How a Compatibility Cost Vanishes](Contact.pdf) | Zero slope along the three open sides of a storage region, a one-third slope at its origin, and a test for finite incidence tables | [Source and checks](contact/) · [ZIP](Contact-checks.zip) · [Results](contact/results.json) |
+| 10 | [Structural Rigidity and Phase Transitions](Rigidity.pdf) | Sharp laws for crossing a compatibility boundary in finite list problems, a symmetry bound and thresholds for packet networks | [Source and checks](rigidity/) · [ZIP](Rigidity-checks.zip) · [Results](rigidity/results.json) |
 
 **Status** · AI-assisted research drafts for review, begun 22 December 2026. We use established ideas from automata, information theory and tensor methods. We make no priority claim.
 
@@ -148,3 +149,14 @@ The [verifier](transport/verify.py) uses integer and rational arithmetic. It che
 - **Pages 9–10** extend the rectangle calculation to every fixed number of colors at least three. Additional constraints at corners change the leading cost even when the previously known inequalities locate its zero set exactly.
 
 The [checks](contact/) include all 511 nonempty three-by-three tables and an integer expansion for the one-third slope. The exact four-stage single-swap rate is still open.
+
+## How many kinds of threshold can occur?
+
+[Note 10](Rigidity.pdf) studies a finite table of allowed tuples. Each coordinate has a list of possible words. How many legal blocks fit all the lists together? The loss $\Gamma$ compares the sum of the list rates with the limiting log number of surviving blocks per position.
+
+- **Pages 2–10** locate the zero set by the sizes of Cartesian products in the table. Along a fixed straight direction leaving that set, the loss is asymptotic to a positive constant times $t$ or $t/L_k(t)$, where $L_1(t)=\log_2(1/t)$ and $L_{j+1}(t)=\log_2 L_j(t)$. A finite recursion on the supporting inequalities determines the case. A linear program gives the leading coefficient for every logarithmic case.
+- **Pages 11–15** realize every depth through $m-1$ for $m$ coordinates. Constant fiber sizes in each coordinate limit the recursion to one step. If relabelings act transitively on legal tuples, the loss also measures the excess common rate over the full-tuple count for zero-error broadcast. Covering all inputs limits how far this transfer extends. Two parity examples show why bounded-order projections can miss the transition.
+- **Pages 16–18** prove that varying a single packet in a chain gives at most one interval of excess above any tolerance. For the three-color model of Note 6 the accepted budgets have the homotopy type of a circle up to, but excluding, the peak penalty. At and above the peak the full square is accepted.
+- **Pages 19–21** give a uniform lower bound in terms of distance to compatibility, identify a limitation for real-valued representations and map the open problems. The [finite checks](rigidity/) include exact enumeration of the first seven depths.
+
+The deeper logarithms are proved for list intersections. Their appearance in a general zero-error network remains an open question.
