@@ -9,6 +9,7 @@ This track studies three related problems. Which distinctions can we discard? Wh
 | # | Note | Result | Reproduce |
 | --- | --- | --- | --- |
 | 1 | [What must survive the next operation?](What-must-survive.pdf) | Exact supplementary storage for a change of task, two composition laws and a worked example with power sums | [Source and checks](source/) · [ZIP](What-must-survive-checks.zip) · [Results](source/results.json) |
+| 2 | [When do local compressions compose?](When-compressions-compose.pdf) | Exact criterion and optimal communication schedule for linear observations, a counterexample with a persistent gap, and an exact limiting rate for three stages | [Source and checks](composition/) · [ZIP](When-compressions-compose-checks.zip) · [Results](composition/results.json) |
 
 **Status** · AI-assisted research drafts for review, begun 22 December 2026. We use established ideas from automata, information theory and tensor methods. We make no priority claim.
 
@@ -31,4 +32,12 @@ A duality gives both sides of a bound under specified rules. This track also stu
 | [Recursive arithmetic tensor geometry](../recursive-atg/) | [Note 38](../recursive-atg/Bridge.pdf) | Two separately useful reductions can place conflicting demands on a shared tensor factor. |
 | [Distribution examples](../universal-one-way-functions/) | [Pages 5–6](../universal-one-way-functions/Symmetry-and-universality.pdf) | Moment summaries that agree can leave many different sorted probability lists possible. |
 
-The next question is whether nearly minimal summaries at adjacent stages admit efficient conversion under a shared time and memory budget. A complete result would count any access to the original data and specify which future questions remain legal.
+## When do local choices work together?
+
+Note 2 lets the sender see the complete sequence. The decoder keeps only its current visible value and a label, then receives a packet at each transition. The question is whether independently optimal budgets can be attained by one compatible choice of labels.
+
+- **Linear observations, pages 4–5.** Test every interval. Its starting label and packets must cover the dimension added by the observations in that interval. A backward choice of bases reaches all the bounds simultaneously. A collection of disjoint intervals certifies the minimum total communication.
+- **Arbitrary triples, pages 7–11.** A binary middle observation between two ternary observations gives a persistent gap. One saved bit per copy passes every interval count, yet a lower bound of $1 + \log_2(4/3)/8$ bits per copy holds. The note gives an entropy formula for the limiting rate of any finite triple.
+- **Longer chains, pages 12–13.** Under the regular branching and packet assumptions there, count the distinct sets of permitted futures at each visible value. With transitive symmetry, sublinear extra initial storage cannot improve these rates.
+
+A remaining question is how to characterize the limiting cost for four or more arbitrary stages. Even if each triple has an optimal code, two overlapping triples may assign incompatible meanings to the same middle label.

@@ -1,0 +1,36 @@
+{
+  "linear": {
+    "linear_schedules": 16875,
+    "decoded_transitions": 202500,
+    "min_cost_cases": 16875,
+    "nonlinear_partition_optima": 1125,
+    "larger_cases": 500
+  },
+  "paths": {
+    "graph_schedules": 5832,
+    "decoded_paths": 27648
+  },
+  "triangle": {
+    "K1": 3,
+    "K2": 6,
+    "two_copy_loads": [
+      6,
+      5,
+      5,
+      5,
+      5,
+      6,
+      5,
+      6,
+      5
+    ]
+  },
+  "cosets": {
+    "subgroups": 8,
+    "schedules": 8192
+  },
+  "regular": {
+    "regular_schedules": 1206,
+    "decoded_paths": 6912
+  }
+}
