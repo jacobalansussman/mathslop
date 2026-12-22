@@ -30,6 +30,7 @@ for f in \
   PQCATG/DualCutWidthDuality.lean \
   PQCATG/LinearScheduleCompression.lean \
   PQCATG/MomentLeakageAmbiguity.lean \
+  PQCATG/EllipticCurveStorageBarrier.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -109,6 +110,12 @@ import PQCATG
 #print axioms PQCATG.MomentLeakageAmbiguity.fiber_card_prod_eq
 #print axioms PQCATG.MomentLeakageAmbiguity.moment3_blindness_top2_separation
 #print axioms PQCATG.MomentLeakageAmbiguity.moment3_blindness_min_entropy_separation
+#print axioms PQCATG.EllipticCurveStorageBarrier.ec_translate_elim_identity
+#print axioms PQCATG.EllipticCurveStorageBarrier.ec_translate_quartic_poly_root
+#print axioms PQCATG.EllipticCurveStorageBarrier.ec_translate_overlap_le_four_v_ne_zero
+#print axioms PQCATG.EllipticCurveStorageBarrier.ec_translate_overlap_le_four_v_eq_zero
+#print axioms PQCATG.EllipticCurveStorageBarrier.threshold_pair_direction_bound
+#print axioms PQCATG.EllipticCurveStorageBarrier.threshold_t_team_direction_bound
 EOF
 lake env lean "$TMP_AX"
 

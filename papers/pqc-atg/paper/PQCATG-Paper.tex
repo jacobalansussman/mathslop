@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=teal!70!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Machine-Verified Algebraic, Side-Channel, and Representation-Geometric Boundaries for Post-Quantum and Elliptic-Curve Cryptography}}
+\author{Jacob A. Sussman \\ \small\textit{AI-assisted research manuscript with full Lean 4 kernel verification (\texttt{PQCATG})}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a unified, machine-verified study of algebraic cryptanalysis, side-channel masking boundaries, and representation-geometric storage barriers across NIST Round 2/3 post-quantum signature candidates (\textbf{MAYO}, \textbf{UOV}, \textbf{SNOVA}, \textbf{QR-UOV}, \textbf{MEDS}, \textbf{ALTEQ}, \textbf{SQIsign2D / FESTA}) and elliptic-curve discrete logarithms (\textbf{ECDLP / secp256k1}). Every core theorem is formalized in Lean~4 (\texttt{v4.37.1}, Mathlib \texttt{58f6e1ab}) across 16 submodules plus root export (3,313 lines, every module $\le 300$ lines, 75 audited headline theorems) with zero \texttt{sorry}, zero custom axioms, strict \texttt{-DautoImplicit=false -DwarningAsError=true}, and independent fresh kernel replay via \texttt{leanchecker --verbose --fresh PQCATG}. Nineteen pure-Python standard-library experiments reproduce every finite-field, Hilbert-series, side-channel, and threshold-custody test.
+
+\medskip
+\noindent\textbf{Honest security verdict.} None of the active NIST Round 2/3 public-key parameter sets (MAYO-1/2/3/5, QR-UOV, odd-prime SNOVA Round 3, generic MEDS, generic ALTEQ $n \ge 13$, unmasked SQIsign2D/FESTA) are broken by our results. Instead, we establish sharp, kernel-verified boundaries separating what fails from what holds:
+(1)~the characteristic-2 Cartan bifurcation, Polar--Incidence collapse, \texttt{Alt2} nilpotency, and $O(\rho)$ Darboux divided-square recursion explaining divided-power pressure on char-2 UOV/SNOVA and why MAYO-2 sits tightest ($\sim 2^{143.2}$ field ops) while odd-prime SNOVA and QR-UOV neutralize the entire wedge surface;
+(2)~exact $\mathrm{GL}$-equivariance, kernel-span shrunk-subspace recovery, and 3-tensor centroid splitting for MEDS/ALTEQ weak keys (including the generic $n=6$ Schouten/Hitchin $3\oplus 3$ split);
+(3)~the exact $\mathrm{Sp}_4(\mathbb{F}_2)$ Kummer frame-covariance involution proving that projective scaling, sign flips, $V_4$ swaps, and \emph{static} Hadamard frame caching inside \texttt{SQIsign/the-sqisign}'s \texttt{theta\_DBL\_iter} loop are $O(1)$-broken, whereas per-call fresh symplectic frame switching destroys the blind quartic kernel;
+(4)~adaptive global-parity probing lower bounds (both disjoint and overlapping with cancellation factor $\kappa^2$), 3rd-order TVLA/moment blindness separating min-entropy on 4 outcomes, $O(m^2)$ optimal multi-round linear/$\mathbb{Z}_{2^k}$-torsion compression, and Fourier cut-width cold-boot key recovery; and
+(5)~an unconditional $4/3$ ambient representation-storage barrier for Weierstrass elliptic curves $E(\mathbb{F}_p) \subset \mathbb{F}_p^2$ via the exact translation-overlap bound $|E \cap (E + \Delta)| \le 4$ ($\ge 340.67$ vs.\ $256.00$ bits/copy at secp256k1 scale), paired with optimal-rate binary 2-of-$m$ and 3-of-$m$ hyperoval threshold custody.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Verification Standard}
+
+Modern post-quantum cryptanalysis and side-channel hardening increasingly rely on delicate multilinear identities---exterior-algebra wedge syzygies, characteristic-2 divided powers, level-2 genus-2 Riemann theta transformations, matrix-space filtrations, and information-theoretic cut dualities---where subtle sign, characteristic, or caching errors can invalidate an entire security claim. In this work we apply three families of algebraic and representation-geometric tools developed in the \texttt{mathslop} program (\texttt{recursive-atg}, \texttt{endbit}, and \texttt{geometry-of-representations}) to active NIST PQC signature candidates and elliptic-curve cryptography, certifying every algebraic theorem inside the Lean~4 kernel.
+
+\paragraph{Zero-cheat formal verification standard.}
+All 16 submodules under \texttt{papers/pqc-atg/lean/PQCATG/} satisfy:
+\begin{enumerate}
+  \item Every module is $\le 300$ lines (3,313 lines total across 17 files including \texttt{PQCATG.lean}).
+  \item Zero \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_by}, or \texttt{native\_decide}.
+  \item Clean compilation under \texttt{lean -DautoImplicit=false -DwarningAsError=true} on all 17 files.
+  \item \texttt{\#print axioms} on all 75 headline theorems depends exclusively on standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} (or subsets).
+  \item Full independent kernel replay via \texttt{lake env leanchecker --verbose --fresh PQCATG} exits~0.
+\end{enumerate}
+
+\paragraph{Literature attribution.}
+Characteristic-2 exterior/wedge attacks and divided-power / Schur--Macaulay extensions on UOV, MAYO, SNOVA, and QR-UOV are an active 2025--2026 research frontier pioneered by Lars Ran, Simon-Philipp Merz, Peigen Li \& Siyong Tao, Hiroki Furue \& Yasuhiko Ikematsu, and Ward Beullens. Level-2 theta $(2,2)$-isogenies follow Dartois--Maino--Pope--Robert. Matrix-space shrunk-subspace decompositions follow Ivanyos--Qiao--Subrahamanyam; dual cut-width certificates adapt Oum--Seymour. Our contribution is machine-verified algebraic synthesis, explicit counterexamples and tight structural separations, live reference-code auditing, and reproducible end-to-end verification.
+
+\section{Multivariate PQC: Cartan Bifurcation, Divided Powers, QR-UOV, and SNOVA}
+
+\subsection{Universal Cartan Bifurcation and Characteristic-2 Polar--Incidence Collapse}
+Let $V = K^n$ and let $Q \in K^{n \times n}$ define a public quadratic form $x^\top Q x$ with polar bilinear form $(Q + Q^\top)x$ and alternating 2-form contraction $\iota_{\Omega_Q} : \bigwedge^r V \to \bigwedge^{r-2} V$ (over $\mathrm{char}\,K = 2$, $Q + Q^\top$ is alternating).
+
+\begin{theorem}[Universal Cartan Magic Identity \& Bifurcation; \texttt{ExteriorOperators}, \texttt{ExteriorCartanSyzygies}]
+For every $Q \in K^{n\times n}$, $x \in K^n$, and $\omega \in \bigwedge^r K^n$:
+\[
+  \iota_{(Q+Q^\top)x}(x \wedge \omega) + x \wedge \iota_{(Q+Q^\top)x}(\omega) = \bigl(2\,x^\top Q x\bigr)\,\omega.
+\]
+Consequently:
+\begin{enumerate}
+  \item \textbf{Odd characteristic ($2 \neq 0$, e.g.\ QR-UOV over $\mathbb{F}_{127}$ and SNOVA Round~3):} Whenever $\iota_{(Q+Q^\top)x}(\omega) = 0$ (Polar) and $x \wedge \omega = 0$ (Incidence), we automatically obtain $(x^\top Q x)\,\omega = 0$ (\texttt{snova\_odd\_prime\_quad\_redundancy}). Thus \texttt{Quad} adds $+0$ equations and no char-2 Cartan syzygy exists.
+  \item \textbf{Characteristic~2 ($2 = 0$, e.g.\ char-2 UOV, MAYO, SNOVA Round~2):} The right-hand side vanishes identically (\texttt{char2\_cartan\_exact\_syzygy}). Moreover, on Lars Ran's wedge kernel $W_0 = \ker(\mathrm{Alt2})$, Polar collapses identically into Incidence:
+  \[
+    \iota_{(Q+Q^\top)x}(\omega) = \iota_{\Omega_Q}(x \wedge \omega) \qquad (\texttt{char2\_polar\_incidence\_collapse}),
+  \]
+  and $\iota_{\Omega_b}\iota_{\Omega_a}(x \wedge \omega) = 0$ generates the $\binom{m}{2}n$ second-filtration incidence syzygies (\texttt{char2\_inc\_second\_filtration}).
+\end{enumerate}
+\end{theorem}
+
+In \texttt{OilPluckerSoundness.lean}, we further certify that every secret Oil Pl\"ucker vector $\omega_O = o_1 \wedge \dots \wedge o_o$ and Oil vector $x \in O$ simultaneously vanish under all four equation families (\texttt{Quad}, \texttt{Inc}, \texttt{Polar}, \texttt{Alt2}; theorem \texttt{oil\_plucker\_vanishing\_all\_four}).
+
+\subsection{Characteristic-2 \texttt{Alt2} Nilpotency and $O(\rho)$ Darboux Divided Squares}
+Over $\mathrm{char}\,K = 2$, ordinary wedge contraction is nilpotent:
+\begin{theorem}[Char-2 \texttt{Alt2} Nilpotency \& $O(\rho)$ Darboux Recursion; \texttt{DividedPowerWedge}]
+For every alternating bilinear form $\Omega_a$ over a field of characteristic~2,
+\[
+  \iota_{\Omega_a}^2(\omega) = 0 \qquad (\texttt{char2\_alt2\_sq\_eq\_zero}),
+\]
+accounting for the $m$ redundant syzygies in \texttt{Alt2} alone (Hilbert series $(1+z)^n/(1+z^2)^m$). Writing $\Omega_a = \sum_{s=1}^\rho \alpha_s \wedge \beta_s$ in Darboux normal form with commuting nilpotent operators $T_s = \iota_{\alpha_s}\iota_{\beta_s}$, the divided-square contraction $\iota_{\Omega_a^{[2]}} = e_2(T_1,\dots,T_\rho)$ satisfies the exact $O(\rho)$ recursion
+\[
+  e_2(T_0,\dots,T_\rho) = e_2(T_0,\dots,T_{\rho-1}) + e_1(T_0,\dots,T_{\rho-1}) \circ T_\rho \qquad (\texttt{darboux\_elemSym2\_recursion}),
+\]
+and vanishes on every isotropic Pl\"ucker vector (\texttt{char2\_pf4\_gram\_zero}).
+\end{theorem}
+
+Adding $\iota_{\Omega_a^{[2]}}$ restores the Euler divided-power Hilbert series $(1+z)^n(1-z^2)^m$ (7/7 exact at $r=4$, crushing planted $r=6$ UOV from $\dim 29 \to 2$ and $2 \to 1$). Auditing NIST Round~2 parameters shows:
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Scheme & Params $(n,m,o,q)$ & \texttt{Alt2} only & \texttt{Alt2+DP2} & NIST target \\
+\midrule
+UOV-Ip (char 2) & $(112, 44, 44, 256)$ & $r=18,\;2^{133.6}$ ops & $r=17,\;2^{128.7}$ ops ($-4.6$ bits) & 143 gates \\
+UOV-III (char 2) & $(184, 72, 72, 256)$ & $r=26,\;2^{199.9}$ ops & $r=24,\;2^{189.7}$ ops ($-9.8$ bits) & 207 gates \\
+MAYO-2 (char 2) & $(86, 64, 13, 16)$ & $b^*=5$ & $b^*=4,\;\sim 2^{143.2}$ field ops & 143 gates \\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus MAYO-2 sits tightest among MAYO sets yet remains above NIST L1 once $\mathbb{F}_{16}$ gate costs are included; moreover, MAYO's whipped map $P^*$ has strictly lower \texttt{Alt2+DP2} rank than unwhipped $P$ (`153` vs.\ `174` at $N=10, O=4, r=4$), confirming attacking base $P$ is strictly stronger.
+
+\subsection{QR-UOV Companion Intertwining and Singular UOV}
+In \texttt{UOVCrossCutAttack.lean} and \texttt{QRUOVCompanionSplit.lean}, we prove that the \texttt{recursive-atg} cross-cut 4-tensor $C = \sum_{a=1}^m M_a \otimes M_a$ breaks singular UOV ($o > v$) in a single linear solve ($\dim\ker C \ge o^2 - v^2$, \texttt{uov\_crossCut\_oil\_tensor\_kernel\_lb}), saturates at $n^2$ for all balanced schemes ($v \ge o$), and for every trace-symmetrized QR-UOV key over $\mathbb{F}_{127}[t]/(f)$ ($\ell=3$) satisfies the exact 4-tensor companion intertwiner
+\[
+  (D^\top \otimes D^\top)\, C = C\,(D \otimes D) \qquad (\texttt{qruov\_crossCut\_companion\_intertwiner}),
+\]
+block-diagonalizing $C$ into $\ell^2$ independent Galois blocks that all saturate at full rank (`81/81`, `144/144`) whenever $V_r > O_r$.
+
+\section{Equivalence-Based PQC: MEDS and ALTEQ Filtrations \& Centroids}
+
+Applying the canonical matrix-space slope filtration (\texttt{Compatible.pdf}~\S3) and commutant splitting (\texttt{Bridge.pdf}) to NIST Round~2 **MEDS** ($\mathcal{X}' = A\mathcal{X}B$) and **ALTEQ** ($\phi'(x,y,z) = \phi(gx,gy,gz)$), we prove in \texttt{MEDSAlteqFiltration.lean}:
+
+\begin{theorem}[MEDS Equivariance, Kernel Containment, and ALTEQ Centroid Conjugacy]
+\begin{enumerate}
+  \item Under any MEDS equivalence $(A,B) \in \mathrm{GL}(W) \times \mathrm{GL}(V)$, $\mathcal{X}'(B^{-1}U) = A(\mathcal{X}(U))$ with identical \texttt{finrank} (\texttt{meds\_equiv\_img\_eq}, \texttt{meds\_equiv\_img\_finrank}), so the canonical slope filtration is strictly $\mathrm{GL}$-equivariant.
+  \item Whenever $M : V \to W$ maps a shrunk subspace $U$ into $V_0$ and induces an injection $V/U \hookrightarrow W/V_0$, every kernel vector lies strictly inside $U$: $\ker M \le U$ (\texttt{meds\_shrunk\_kernel\_contained}).
+  \item For any alternating 3-form $\phi \in \bigwedge^3 V^*$, $\phi(v,v,w)=0$ (\texttt{alteq\_self\_kernel}) and the 3-tensor centroid $\mathrm{Cent}(\phi) = \{P : \phi(Px,y,z)=\phi(x,Py,z)\}$ conjugates via $\mathrm{Cent}(g\cdot\phi) = g^{-1}\mathrm{Cent}(\phi)g$ (\texttt{alteq\_centroid\_conjugate}).
+\end{enumerate}
+\end{theorem}
+
+Experimentally (\texttt{bridge1}), generic square MEDS ($n=4,5,6$) and generic ALTEQ ($n=5,7,8$) have trivial scalar commutants ($\dim\mathrm{SpaceAdj}=2$, $\dim\mathrm{Cent}=1$). By contrast: (a)~every generic $n=6$ ALTEQ form has $\dim\mathrm{Cent}=2$ (the classical Schouten/Hitchin $3\oplus 3$ split, explaining why ALTEQ requires $n \ge 13$); (b)~reducible $n=8$ ($5\oplus 3$) ALTEQ and block-diagonal MEDS keys split blindly into their exact hidden summands; and (c)~non-split shrunk-flag MEDS keys ($d_V < d_U$) have \emph{trivial} $\mathrm{SpaceAdj}$ ($\dim=2$) yet are recovered exactly by spanning $\ker M$ over maximal-rank elements $M \in \mathcal{X}'$.
+
+\section{SQIsign2D / FESTA Kummer Side-Channel Boundary and Live Code Audit}
+
+In \texttt{BlindKummerIsogeny.lean} and \texttt{KummerSymplecticDefense.lean}, we characterize exactly which coordinate-blinding transformations protect level-2 theta Kummer surfaces $\mathcal{K}(F,G,H,E)$ against multi-point side-channel leakage.
+
+\begin{theorem}[Exact Linear Hadamard Frame-Covariance, Involution, and Per-Call Defense]
+Let $H_4(x,y,z,t) = (x+y+z+t, x+y-z-t, x-y+z-t, x-y-z+t) \in \mathrm{Sp}_4(\mathbb{F}_2)$ and $C_0 = 4 + 2E - 2(F+G+H)$. Whenever $2 \neq 0$ and $C_0 \neq 0$:
+\begin{enumerate}
+  \item \textbf{Projective, sign, and $V_4$ invariance:} Squaring the Gaudry quartic eliminates all projective factors, sign flips, and $V_4$ permutations (\texttt{kummer\_blind\_v4\_sign\_scale\_invariant}), allowing $O(1)$ recovery of $(F,G,H,E^2)$ and dual $(2,2)$-isogeny theta null squares $(A^2:B^2:C^2:D^2)$ from 10 points (\texttt{blind\_kummer\_recovers\_dual\_theta\_null\_sq}).
+  \item \textbf{Static symplectic $H_4$ frame failure:} Every Kummer quartic transforms covariantly under $H_4$:
+  \[
+    \mathcal{K}(F',G',H',E';\, H_4 P) = \frac{256}{C_0}\,\mathcal{K}(F,G,H,E;\, P) \qquad (\texttt{hadamard4\_kummer\_frame\_covariance}),
+  \]
+  with exact involution $C_0 \cdot C_0' = 256$ and $(F'',G'',H'',E'') = (F,G,H,E)$ (\texttt{hadamard4\_consts\_involution}). Thus reusing a static/cached $H_4$ across evaluations merely moves all points onto a single dual surface, which remains $O(1)$-recoverable (`rk = 10/11`, 3/3 trials).
+  \item \textbf{Per-call symplectic defense:} Fresh per-call frame switching between distinct Kummer frames destroys the fixed-surface blind quartic kernel (\texttt{per\_call\_symplectic\_breaks\_fixed\_quartic}; verified `rk = 11/11`, `ker = 0`, 3/3 trials).
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Live reference code audit (\texttt{22 Dec 2026}).}
+Inspection of \texttt{SQIsign/the-sqisign} (updated \texttt{2026-12-16}) and \texttt{ThetaIsogenies/two-isogenies} (updated \texttt{2026-11-16}) confirms that both enforce timing constant-time (\texttt{ct\_eq\_mask}, \texttt{fp2\_select}, \texttt{CT\_TESTING\_MAKE\_PUBLIC}) and do not yet add power/EM coordinate masking. Crucially, \texttt{theta\_structure.h:31--48} implements our exact $H_4$ (up to a $V_4$ swap), and \texttt{theta\_isogenies.c:150--168} caches a single \texttt{theta\_structure\_t} (\texttt{step.codomain}) across \texttt{theta\_DBL\_iter} for $n/2 \approx 64\text{--}128$ consecutive doublings of \texttt{thetaQ1}, \texttt{thetaQ2} (128+ points on one secret intermediate Kummer surface in a single signing call, including \texttt{sign.c:329} derived from \texttt{sk->secret\_ideal}). Thus there is no bug to report in the unmasked reference code today, but embedded hardening of \texttt{theta\_DBL\_iter} \emph{must} refresh $\mathrm{Sp}_4(\mathbb{F}_2)$ frame randomization per doubling rather than caching it in \texttt{theta\_structure\_t}.
+
+\section{Compressibility--Impossibility, Moment Blindness, and Linear Scheduling}
+
+\paragraph{Adaptive global-parity probing and overlapping cancellation (\texttt{EndBitLeakageDuality}).}
+We formalize \texttt{EndBit-duality} Lemma~1 for both disjoint and arbitrary \emph{overlapping} branches:
+\[
+  \langle F, \sum_s G_s \rangle^2 \le \|F\|^2 \Bigl(\sum_s \|G_s\|^2\Bigr)\Bigl(\sum_s P_s\Bigr) \qquad (\texttt{endbit\_overlapping\_branch\_corr\_bound}).
+\]
+For flat cut spectra ($P_s \le R_s 2^{-w}$), achieving relative error $\varepsilon < 1$ with disjoint branches forces $C \ge (1-\varepsilon^2) 2^w$, and $d$ adaptive global-parity probes plus per-branch bond-$D$ trees pay $\langle F, G\rangle^2 \le \|F\|^2\|G\|^2 (2^{2d} D \cdot 2^{-w})$ (\texttt{adaptive\_parity\_probing\_corr\_bound}). Standard $t=5$ Boolean-masked AND (ISW) and paired Inner-Product Masking (IPM) both have all-tree cut width $w_0 = 1$, whereas expander-coupled quadratic encodings attain $w_0 = 3$ ($n=10$) and $w_0 = 4$ ($n=12$) across all binary trees.
+
+\paragraph{Dual cut-width cold-boot solver and dense-MQ certifier (\texttt{DualCutWidthDuality}).}
+We prove exact submodularity $\lambda(A \cap B) + \lambda(A \cup B) \le \lambda(A) + \lambda(B)$ of dual-space cut width $\lambda(S) = \dim(U_S \cap U_{S^c})$ (\texttt{dual\_cut\_width\_submodular}), Fourier unique-solution extraction (\texttt{fourier\_unique\_solution\_exact}), and weighted-centroid lower certificates (\texttt{weighted\_centroid\_lower\_certificate}). Experimentally (\texttt{bridge3}), Fourier tree contraction recovers 100\% of 12-, 20-, and 32-bit secret keys from purely nonlinear NLFSR/Feistel constraints with $b = 3$ and peak table size $5 \le 2^3$, maps the 16-bit SPN diffusion phase transition ($b=4 \to 15$), and exhaustively certifies $b > 3$ across all $2{,}027{,}025$ binary trees on dense $10\times 10$ MQ.
+
+\paragraph{Optimal linear and $\mathbb{Z}/2^k\mathbb{Z}$ transcript scheduling (\texttt{LinearScheduleCompression}).}
+We formalize the disjoint-interval lower-bound certificate (\texttt{schedule\_disjoint\_interval\_lb}), exact $O(m^2)$ DP optimality (\texttt{dp\_schedule\_meets\_demands}, \texttt{dp\_schedule\_total\_eq}), and subgroup-index towers (\texttt{pgroup\_coset\_index\_tower}). Backward adapted bases stream 40/40 random 6-round linear transcripts losslessly at the certified global minimum (`8` vs.\ local sum `3`), schedule $(\mathbb{Z}/8\mathbb{Z})^2$ torsion cosets optimally (`4` bits), and contrast sharply with nonlinear 3-stage conflicts ($+0.05188$ bits/copy persistent rate gap).
+
+\paragraph{Side-channel moment-order blindness (\texttt{MomentLeakageAmbiguity}).}
+We verify exact supplementary-storage lower bounds and composition/product laws (\texttt{supplementary\_storage\_pigeonhole\_lb}, \texttt{fiber\_card\_composition\_le}, \texttt{fiber\_card\_prod\_eq}), plus two explicit 3rd-order moment-blindness separations: the 8-outcome top-2 pair (`94/256` vs.\ `93/256`, matching moments `256, 9178, 356800`) and the 4-outcome PTE-3 \textbf{min-entropy separation} $P'=(12,8,5,1)/26$ vs.\ $Q'=(11,10,3,2)/26$ matching all three moments (`26, 234, 2366`) while separating top-1 guessing probability (`12/26` vs.\ `11/26`, $H_\infty = 1.1155$ vs.\ $1.2410$ bits).
+
+\section{The Geometry of Optimal Representations Applied to ECDLP and Threshold Custody}
+
+Finally, we apply \texttt{Strategies-in-sequence.pdf} and \texttt{Optimal-representations.pdf} directly to elliptic-curve discrete logarithms and distributed threshold key custody (\texttt{EllipticCurveStorageBarrier.lean}, \texttt{bridge6}).
+
+\begin{theorem}[Uniform Elliptic-Curve Translation Overlap $\le 4$; \texttt{EllipticCurveStorageBarrier}]
+Over any field $K$ with $2 \neq 0$ and $3 \neq 0$, for any short Weierstrass elliptic curve $E : y^2 = x^3 + ax + b$ and any nonzero translation $(u, v) \in K^2 \setminus \{(0,0)\}$, every finite set $S \subseteq E \cap (E + (u, v))$ satisfies
+\[
+  |S| \le 4 \qquad (\texttt{ec\_translate\_overlap\_le\_four\_v\_ne\_zero},\;\texttt{ec\_translate\_overlap\_le\_four\_v\_eq\_zero}).
+\]
+\end{theorem}
+
+\paragraph{Consequence: $4/3$ ambient representation-storage barrier for ECDLP.}
+Exhaustive verification across all $p^2 - 1$ nonzero shifts on secp256k1-type curves $y^2 = x^3 + 7$ ($p = 31, 61, 101$) and generic Weierstrass curves confirms $\mu(E) = 4$ is sharp. Substituting $\mu \le 4$ and $N = |E(\mathbb{F}_p)| = p + O(\sqrt{p})$ into the generalized cubic operator bound $\|M_E f\|_3 \le (\mu(N + 3p^{2/3}))^{1/3}\|f\|_{3/2}$ yields an unconditional multi-stage representation storage lower bound:
+\[
+  R_{E(\mathbb{F}_p)} \ge \frac{4}{3}\log_2 p - \frac{2}{3} - o(1) \qquad \text{vs.} \qquad R_{\mathrm{line}} = \log_2 p,
+\]
+even though deleting any single stage leaves identical uniform marginals. At secp256k1 scale ($p \approx 2^{256}$), this imposes an unconditional $+84.67$ bits/copy ambient representation tax ($340.67$ vs.\ $256.00$ bits/copy).
+
+\paragraph{Optimal-rate binary threshold ECC/PQC custody.}
+In \texttt{EllipticCurveStorageBarrier.lean}, we also formalize the affine-plane and orthogonal-array rigidity bounds (\texttt{threshold\_pair\_direction\_bound}, \texttt{threshold\_t\_team\_direction\_bound}), proving $k_{\min} = 2\lceil\log_2(m-1)\rceil$ (rate $1/2$) for 2-of-$m$ and $k_{\min} = 3\lceil\log_2(m-2)\rceil$ (rate $1/3$) for 3-of-$m$ binary secret sharing, verified constructively over $\mathrm{GF}(2^b)$ across all 136 pairs (2-of-17) and all 816 triples (3-of-18 hyperovals).
+
+\section{Complete Lean 4 Verification Manifest}
+Table~\ref{tab:manifest} lists all 16 verified submodules in \texttt{PQCATG} (plus \texttt{PQCATG.lean}, 28 lines), totaling 3,313 lines and 75 audited headline theorems.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Lean 4 Module & Lines & Headline Verified Theorems (Count) \\
+\midrule
+\texttt{BlindKummerIsogeny.lean} & 193 & $V_4$/sign/scale invariance, Hadamard duality, dual null recovery (4) \\
+\texttt{QuaternionCoveringBarriers.lean} & 169 & Hurwitz $D_4$ vs.\ Lipschitz $\mathbb{Z}^4$ exact 50\% covering advantage (5) \\
+\texttt{UOVCrossCutAttack.lean} & 298 & Cross-cut GL-equivariance, singular UOV kernel $\ge o^2 - v^2$ (3) \\
+\texttt{SemaevSymmetrization.lean} & 67 & Char-2 Semaev $f_3$ symmetric & Frobenius factorization (3) \\
+\texttt{ExteriorOperators.lean} & 299 & Interior anticommutation, nilpotency, Cartan magic identity (3) \\
+\texttt{ExteriorCartanSyzygies.lean} & 300 & Cartan bifurcation, char-2 Polar--Incidence collapse on $W_0$ (6) \\
+\texttt{OilPluckerSoundness.lean} & 298 & Koszul $\wedge^2=0$, four-family Oil Pl\"ucker vanishing (5) \\
+\texttt{DividedPowerWedge.lean} & 280 & Char-2 $\iota_{\Omega}^2=0$, $O(\rho)$ Darboux $e_2$ recursion, Pfaffian vanishing (4) \\
+\texttt{KummerSymplecticDefense.lean} & 178 & $H_4$ frame covariance, $C_0 C_0'=256$ involution, per-call defense (4) \\
+\texttt{QRUOVCompanionSplit.lean} & 116 & QR-UOV 4-tensor companion intertwiner, SNOVA odd-prime closure (4) \\
+\texttt{MEDSAlteqFiltration.lean} & 144 & MEDS slope equivariance, $\ker M \le U$, ALTEQ centroid conjugacy (6) \\
+\texttt{EndBitLeakageDuality.lean} & 234 & Disjoint \& overlapping-$\kappa^2$ Lemma~1, adaptive $d$-parity probing (6) \\
+\texttt{DualCutWidthDuality.lean} & 143 & Cut-width symmetry, Grassmann, submodularity, Prop~6 certificates (6) \\
+\texttt{LinearScheduleCompression.lean} & 133 & Disjoint-interval LB, $O(m^2)$ DP optimality, subgroup-index tower (5) \\
+\texttt{MomentLeakageAmbiguity.lean} & 157 & Prop~1--2 storage laws, 3rd-order top-2 \& PTE-3 $H_\infty$ blindness (5) \\
+\texttt{EllipticCurveStorageBarrier.lean} & 276 & Exact $|E \cap (E+\Delta)| \le 4$ overlap, threshold custody rigidity (6) \\
+\bottomrule
+\end{tabular}
+\caption{Complete verified \texttt{PQCATG} Lean 4 suite (16 submodules + 28-line root = 3,313 lines; 75 audited theorems; \texttt{leanchecker --verbose --fresh PQCATG} exit~0).}
+\label{tab:manifest}
+\end{table}
+
+\end{document}

@@ -1,0 +1,439 @@
+#!/usr/bin/env python3
+"""
+Build PQCATG-Paper.pdf using ReportLab (matching the crisp mathslop typographic style).
+No external TeX installation required; runs cleanly with Python 3 + ReportLab.
+"""
+from pathlib import Path
+from reportlab.pdfgen import canvas
+from reportlab.lib.colors import HexColor
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import Paragraph, Table, TableStyle
+
+OUT = Path(__file__).resolve().parent / "PQCATG-Paper.pdf"
+W, H = 612, 792
+X, SPAN = 53, 506
+
+NAVY = HexColor("#142941")
+TEAL = HexColor("#006960")
+MUTED = HexColor("#496074")
+PALE = HexColor("#E9F5F1")
+PALE_WARM = HexColor("#FAF3EC")
+EDGE = HexColor("#CBDAD9")
+RUST = HexColor("#9A481E")
+INK = HexColor("#172533")
+WHITE = HexColor("#FFFFFF")
+
+c = canvas.Canvas(str(OUT), pagesize=(W, H), pageCompression=1, invariant=1)
+c.setTitle("Machine-Verified Algebraic, Side-Channel, and Representation-Geometric Boundaries for PQC and ECDLP")
+c.setAuthor("Jacob A. Sussman | mathslop")
+
+page = 0
+TOTAL_PAGES = 8
+y = 0
+
+
+def text(x0, y0, txt, size=10, font="Helvetica", color=INK, right=False):
+    c.setFont(font, size)
+    c.setFillColor(color)
+    (c.drawRightString if right else c.drawString)(x0, y0, txt)
+
+
+def rule(y0):
+    c.setStrokeColor(EDGE)
+    c.setLineWidth(0.65)
+    c.line(X, y0, X + SPAN, y0)
+
+
+def start(section, title):
+    global page, y
+    page += 1
+    c.bookmarkPage(f"p{page}")
+    c.addOutlineEntry(title, f"p{page}")
+    text(X, 756, "MATHSLOP   /   PQC-ATG & OPTIMAL REPRESENTATIONS", 8.5, "Helvetica-Bold", TEAL)
+    text(X + SPAN, 756, "VERIFIED RESEARCH DRAFT   /   22 DEC 2026", 8.5, "Helvetica-Bold", MUTED, True)
+    rule(745)
+    text(X, 722, section.upper(), 9.5, "Helvetica-Bold", RUST)
+    p = Paragraph(title, ParagraphStyle("h1", fontName="Times-Bold", fontSize=20 if page == 1 else 18,
+                                        leading=24 if page == 1 else 22, textColor=NAVY))
+    h = p.wrap(SPAN, 200)[1]
+    p.drawOn(c, X, 712 - h)
+    y = 702 - h
+    rule(46)
+    text(X, 28, "Machine-Verified Algebraic, Side-Channel & Representation Boundaries (PQCATG)", 8.5, "Helvetica", MUTED)
+    text(X + SPAN, 28, f"{page:02d}  /  {TOTAL_PAGES:02d}", 8.5, "Helvetica-Bold", TEAL, True)
+
+
+def end():
+    if y < 52:
+        raise RuntimeError(f"Page {page} overflow! bottom y={y:.1f}")
+    c.showPage()
+
+
+def par(s, sz=10.6, lead=14.2, gap=7, shade=False, warm=False):
+    global y
+    pad = 10 if shade else 0
+    p = Paragraph(
+        s,
+        ParagraphStyle("p", fontName="Times-Roman", fontSize=sz, leading=lead,
+                       textColor=NAVY if shade else INK, spaceAfter=0),
+    )
+    h = p.wrap(SPAN - 2 * pad, 700)[1]
+    if shade:
+        y -= 3
+        c.setFillColor(PALE_WARM if warm else PALE)
+        c.rect(X, y - h - 14, SPAN, h + 14, fill=1, stroke=0)
+        c.setFillColor(RUST if warm else TEAL)
+        c.rect(X, y - h - 14, 2.5, h + 14, fill=1, stroke=0)
+        y -= 7
+    p.drawOn(c, X + pad, y - h)
+    y -= h + gap + (7 if shade else 0)
+
+
+def sub(title):
+    global y
+    y -= 10
+    text(X, y, title, 11.5, "Helvetica-Bold", TEAL)
+    y -= 7
+
+
+def table(data, col_widths, font_sz=8.6):
+    global y
+    styled_rows = []
+    for r_idx, row in enumerate(data):
+        st = ParagraphStyle(
+            f"t{r_idx}",
+            fontName="Helvetica-Bold" if r_idx == 0 else "Times-Roman",
+            fontSize=font_sz,
+            leading=font_sz + 3.0,
+            textColor=WHITE if r_idx == 0 else INK,
+        )
+        styled_rows.append([Paragraph(str(cell), st) for cell in row])
+    t = Table(styled_rows, colWidths=col_widths)
+    t.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), NAVY),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [WHITE, HexColor("#F4F8F7")]),
+        ("GRID", (0, 0), (-1, -1), 0.4, EDGE),
+        ("TOPPADDING", (0, 0), (-1, -1), 4),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+        ("LEFTPADDING", (0, 0), (-1, -1), 5),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 5),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+    ]))
+    _, h = t.wrap(SPAN, 600)
+    t.drawOn(c, X, y - h)
+    y -= h + 10
+
+
+# ================= PAGE 1: TITLE, ABSTRACT & HONEST VERDICT =================
+start("01 / Overview & Verification Standard",
+      "Machine-Verified Algebraic, Side-Channel, and Representation-Geometric Boundaries for PQC and ECDLP")
+
+par("<b>Author:</b> Jacob A. Sussman (AI-assisted research draft, <font name='Courier'>mathslop/papers/pqc-atg</font>). "
+    "All core theorems are kernel-verified in Lean 4 (<font name='Courier'>v4.37.1</font>, Mathlib <font name='Courier'>58f6e1ab</font>) "
+    "across <b>16 submodules + root export (3,313 lines, 75 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
+    "zero custom axioms, strict <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, and fresh replay via "
+    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 19 Python 3.9+ stdlib experiments pass with assertions.",
+    sz=10.3, lead=13.8, gap=8)
+
+par("<b>Honest Security Verdict.</b> None of the active NIST Round 2/3 public-key parameter sets we audited "
+    "(<b>MAYO-1/2/3/5</b>, <b>QR-UOV</b>, <b>SNOVA Round 3 odd-prime</b>, generic <b>MEDS</b>, generic <b>ALTEQ</b> n &ge; 13, "
+    "unmasked <b>SQIsign2D / FESTA</b>, or <b>secp256k1 ECDLP</b>) are broken by these results. Rather than claiming an attack, "
+    "this work delivers machine-verified algebraic proofs, exact weak-key and side-channel failure boundaries, live reference-code "
+    "hardening guidance, and unconditional information-theoretic storage barriers.",
+    shade=True, warm=True)
+
+sub("Five Pillars Unified in PQCATG")
+table([
+    ["Pillar", "Targets Audited", "Key Verified Outcome", "Lean Modules"],
+    ["1. Exterior & Divided Powers", "MAYO, UOV, SNOVA, QR-UOV",
+     "Cartan bifurcation; char-2 Polar-Incidence collapse; Alt2 nilpotency & O(&rho;) Darboux DP2 recursion; QR-UOV 4-tensor Galois splitting.",
+     "5 modules (23 thms)"],
+    ["2. Equivalence PQC", "MEDS, ALTEQ",
+     "GL-equivariant slope filtrations; shrunk-subspace ker M &le; U recovery even with trivial SpaceAdj; ALTEQ centroid conjugacy & n=6 split.",
+     "1 module (6 thms)"],
+    ["3. Kummer Side-Channel", "SQIsign2D, FESTA (live C/Rust)",
+     "Exact H4 frame covariance & C0&middot;C0'=256 involution prove projective/sign/V4 & cached H4 fail in O(1); per-call Sp4(F2) defends.",
+     "3 modules (13 thms)"],
+    ["4. Probing, Moments & Schedules", "Masking, TVLA, Cold-Boot, MPC-itH",
+     "Disjoint & overlapping-&kappa;&sup2; adaptive parity probing bounds; 3rd-order TVLA min-entropy blindness; O(m&sup2;) DP linear/Z2k scheduling; 32-bit nonlinear cold-boot recovery.",
+     "4 modules (22 thms)"],
+    ["5. Optimal Rep. for ECDLP & Custody", "secp256k1, 2-of-m & 3-of-m Custody",
+     "Exact |E &cap; (E+&Delta;)| &le; 4 yields unconditional 4/3 ambient storage barrier (&ge;340.67 vs 256 bits/copy); sharp binary MDS/hyperoval custody.",
+     "2 modules (11 thms)"],
+], [106, 108, 212, 80], font_sz=8.2)
+
+par("<b>Literature Attribution.</b> Characteristic-2 exterior/wedge attacks and divided-power / Schur-Macaulay extensions on UOV, MAYO, SNOVA, "
+    "and QR-UOV belong to an active 2025-2026 frontier pioneered by Lars Ran, Simon-Philipp Merz, Peigen Li &amp; Siyong Tao, Hiroki Furue &amp; "
+    "Yasuhiko Ikematsu, and Ward Beullens. Level-2 theta (2,2)-isogenies follow Dartois-Maino-Pope-Robert; matrix-space shrunk subspaces follow "
+    "Ivanyos-Qiao-Subrahamanyam; dual cut-width certificates adapt Oum-Seymour. Our contribution is kernel-checked formal synthesis, live-code "
+    "hardening boundaries, and end-to-end reproducible checks.", sz=9.8, lead=13.2)
+end()
+
+# ================= PAGE 2: MULTIVARIATE PQC (MAYO/UOV/SNOVA/QR-UOV) =================
+start("02 / Multivariate PQC",
+      "Cartan Bifurcation, Divided-Power Wedges, QR-UOV, and SNOVA")
+
+par("Let Q &isin; K<sup>n&times;n</sup> define a public quadratic form x<sup>T</sup>Qx with polar form (Q+Q<sup>T</sup>)x and alternating "
+    "contraction &iota;<sub>&Omega;</sub> : &Lambda;<sup>r</sup>V &rarr; &Lambda;<sup>r-2</sup>V. In <font name='Courier'>ExteriorOperators.lean</font> "
+    "and <font name='Courier'>ExteriorCartanSyzygies.lean</font>, we formalize the exact Cartan magic identity governing all characteristic regimes:")
+
+par("<b>Theorem 2.1 (Universal Cartan Bifurcation &amp; Char-2 Collapse).</b> For every Q, x, &omega;:<br/>"
+    "&nbsp;&nbsp;&nbsp;&nbsp;&iota;<sub>(Q+Q<sup>T</sup>)x</sub>(x &and; &omega;) + x &and; &iota;<sub>(Q+Q<sup>T</sup>)x</sub>(&omega;) = (2&middot;x<sup>T</sup>Qx)&omega;.<br/>"
+    "&bull; <i>Odd characteristic (2 &ne; 0, QR-UOV &amp; SNOVA Round 3):</i> Polar=0 and Incidence=0 force (x<sup>T</sup>Qx)&omega;=0 "
+    "(<font name='Courier'>snova_odd_prime_quad_redundancy</font>). Quad adds +0 equations; Alt2/DP2 vanish.<br/>"
+    "&bull; <i>Characteristic 2 (2 = 0, UOV, MAYO, SNOVA Round 2):</i> The RHS vanishes identically (<font name='Courier'>char2_cartan_exact_syzygy</font>). "
+    "On W<sub>0</sub> = ker(Alt2), Polar collapses identically into Incidence: &iota;<sub>(Q+Q<sup>T</sup>)x</sub>(&omega;) = &iota;<sub>&Omega;</sub>(x &and; &omega;) "
+    "(<font name='Courier'>char2_polar_incidence_collapse</font>), and &iota;<sub>&Omega;b</sub>&iota;<sub>&Omega;a</sub>(x &and; &omega;) = 0 explains the C(m,2)n second-filtration syzygies.",
+    shade=True)
+
+sub("Char-2 Alt2 Nilpotency and O(rank) Darboux Divided Squares")
+par("In <font name='Courier'>DividedPowerWedge.lean</font>, we prove that ordinary Alt2 satisfies &iota;<sub>&Omega;</sub>&sup2; &equiv; 0 over "
+    "<font name='Courier'>CharP K 2</font> (<font name='Courier'>char2_alt2_sq_eq_zero</font>), creating m fake syzygies with series (1+z)<sup>n</sup>/(1+z&sup2;)<sup>m</sup>. "
+    "Decomposing &Omega; = &Sigma;<sub>s=1..&rho;</sub> &alpha;<sub>s</sub> &and; &beta;<sub>s</sub> (T<sub>s</sub> = &iota;<sub>&alpha;s</sub>&iota;<sub>&beta;s</sub>), "
+    "we prove (&Sigma;T<sub>s</sub>)&sup2; = 0 and the exact O(&rho;) Darboux recursion e<sub>2</sub>(T<sub>0</sub>..T<sub>&rho;</sub>) = e<sub>2</sub> + e<sub>1</sub>&middot;T<sub>&rho;</sub> "
+    "(<font name='Courier'>darboux_elemSym2_recursion</font>), avoiding dense C(v+4,4) Pfaffian row blowup while restoring the Euler divided-power series (1+z)<sup>n</sup>(1-z&sup2;)<sup>m</sup> "
+    "(7/7 exact at r=4; crushing planted r=6 UOV from dim 29&rarr;2 and 2&rarr;1).")
+
+table([
+    ["Scheme", "Parameters (n, m, o, q)", "Alt2 Only", "Alt2 + DP2", "NIST Gate Target"],
+    ["UOV-Ip (char 2)", "(112, 44, 44, 256)", "r=18, 2^133.6 ops", "r=17, 2^128.7 ops (-4.6b)", "143 gates (L1)"],
+    ["UOV-III (char 2)", "(184, 72, 72, 256)", "r=26, 2^199.9 ops", "r=24, 2^189.7 ops (-9.8b)", "207 gates (L3)"],
+    ["MAYO-2 (char 2)", "(86, 64, 13, 16)", "b*=5 (cols 2^45.2)", "b*=4, ~2^143.2 field ops", "143 gates (L1)"],
+    ["QR-UOV / SNOVA R3", "Odd prime (q=127 / odd)", "No Alt2 / DP2", "Cartan closes Quad (+0)", "Holds strong"],
+], [100, 108, 96, 122, 80], font_sz=8.3)
+
+sub("QR-UOV Companion Intertwiner & Singular UOV Collapse")
+par("In <font name='Courier'>UOVCrossCutAttack.lean</font> and <font name='Courier'>QRUOVCompanionSplit.lean</font>, the cross-cut 4-tensor "
+    "C = &Sigma;<sub>a</sub> M<sub>a</sub> &otimes; M<sub>a</sub> breaks singular UOV (o &gt; v) in one linear solve (dim ker C &ge; o&sup2; - v&sup2;) "
+    "and saturates at n&sup2; for all balanced keys (v &ge; o). For every trace-symmetrized QR-UOV key over F<sub>127</sub>[t]/(f) (<i>l</i>=3), we prove "
+    "(D<sup>T</sup>&otimes;D<sup>T</sup>)C = C(D&otimes;D) (<font name='Courier'>qruov_crossCut_companion_intertwiner</font>), splitting C into <i>l</i>&sup2; "
+    "Galois blocks that saturate at full rank (81/81, 144/144). Attacking MAYO's unwhipped base P strictly beats whipped P* (rank 174 vs 153 at N=10, O=4, r=4).")
+end()
+
+# ================= PAGE 3: MEDS & ALTEQ =================
+start("03 / Equivalence-Based PQC",
+      "MEDS & ALTEQ under Matrix-Space Slope Filtrations and Centroids")
+
+par("NIST Round 2 signatures <b>MEDS</b> (Matrix Code Equivalence: X' = A X B for secret A &isin; GL<sub>m</sub>, B &isin; GL<sub>n</sub>) and "
+    "<b>ALTEQ</b> (Alternating Trilinear Form Equivalence: &phi;'(u,v,w) = &phi;(gu,gv,gw)) operate directly on matrix spaces and 3-tensors&mdash;the "
+    "exact native domain of <font name='Courier'>Compatible.pdf</font> (&sect;3 canonical slope filtrations) and <font name='Courier'>Bridge.pdf</font> "
+    "(commutant splittings).")
+
+par("<b>Theorem 3.1 (MEDS Equivariance, Kernel Containment &amp; ALTEQ Centroid Conjugacy; <font name='Courier'>MEDSAlteqFiltration.lean</font>).</b><br/>"
+    "1. <i>Slope-filtration equivariance:</i> Under any MEDS equivalence (A, B), X'(B<sup>-1</sup>U) = A(X(U)) with identical finrank "
+    "(<font name='Courier'>meds_equiv_img_eq</font>, <font name='Courier'>meds_equiv_img_finrank</font>).<br/>"
+    "2. <i>Shrunk-subspace kernel containment:</i> If M : V &rarr; W sends U into V<sub>0</sub> and induces an injection V/U &rarr; W/V<sub>0</sub>, "
+    "then <b>ker(M) &le; U</b> identically (<font name='Courier'>meds_shrunk_kernel_contained</font>).<br/>"
+    "3. <i>Intertwiner &amp; centroid conjugacy:</i> Strict MEDS intertwiners conjugate as (A E A<sup>-1</sup>, B<sup>-1</sup> F B) "
+    "(<font name='Courier'>meds_strict_intertwiner_conjugate</font>); every ALTEQ slice kills its own vector (&phi;(v,v,w)=0, <font name='Courier'>alteq_self_kernel</font>); "
+    "and Cent(g&middot;&phi;) = g<sup>-1</sup> Cent(&phi;) g (<font name='Courier'>alteq_centroid_conjugate</font>).",
+    shade=True)
+
+sub("Empirical Audit: Random NIST Keys vs. Structured / Weak Keys (bridge1)")
+table([
+    ["Instance Family (over F_17)", "Intertwiner / Centroid Dim", "Outcome & Exact Recovery"],
+    ["Generic square MEDS (n=4,5,6)", "SpaceAdj=2, StrictAdj=1 (trivial)", "Holds strong; trivial 1-layer filtration & scalar centroid."],
+    ["Shrunk-flag MEDS (dU=3,dV=2 & 4,2)", "SpaceAdj=2 (INVISIBLE to adj!)", "Max-rank kernel span blindly recovers exact secret (B^-1 U, A V)!"],
+    ["Block-diagonal MEDS (3 &oplus; 3)", "SpaceAdj=3 (&gt; 2)", "Eigenspace of SpaceAdj blindly recovers exact 3D secret block."],
+    ["Generic ALTEQ (n=5, 7, 8)", "dim Cent(&phi;) = 1 (trivial)", "Holds strong; confirms ALTEQ n=13, 20, 25 scalar rigidity."],
+    ["Generic ALTEQ (n=6)", "dim Cent(&phi;) = 2 (ALWAYS!)", "Reproduces Schouten/Hitchin generic 3 &oplus; 3 split (why n &ge; 9 needed)."],
+    ["Reducible ALTEQ (n=8 = 5 &oplus; 3)", "dim Cent(&phi;) = 2 (generic=1)", "Centroid eigenspaces blindly recover BOTH 5D and 3D secret summands."],
+], [168, 128, 210], font_sz=8.3)
+
+par("<b>Takeaway.</b> Theorem 3.1 separates two qualitatively different weak-key surfaces: commutant/centroid algebras instantly split reducible "
+    "direct-sum MEDS and ALTEQ keys (and every generic n=6 ALTEQ key), while shrunk-subspace kernel spans recover non-split upper-triangular MEDS "
+    "flags (d<sub>V</sub> &lt; d<sub>U</sub>) even when the intertwiner algebra SpaceAdj is completely trivial. Properly sampled random NIST MEDS "
+    "and ALTEQ keys evade both.", sz=10.0, lead=13.5)
+end()
+
+# ================= PAGE 4: SQISIGN2D / FESTA KUMMER SIDE-CHANNEL =================
+start("04 / Isogeny Side-Channel Audit",
+      "SQIsign2D / FESTA Kummer Sp4(F2) Blinding Boundary & Live Code Audit")
+
+par("Fast genus-2 (2,2)-isogeny implementations (NIST Round 2 <b>SQIsign</b> and <b>FESTA</b>) evaluate internal 4-tuples (x,y,z,t) on a secret "
+    "Kummer quartic K(F,G,H,E). When hardware/embedded engineers add horizontal (single-trace) power/EM masking, a critical question arises: "
+    "<i>which coordinate-blinding groups actually prevent multi-point surface recovery?</i>")
+
+par("<b>Theorem 4.1 (Exact Kummer Frame-Covariance, Involution &amp; Per-Call Defense; <font name='Courier'>BlindKummerIsogeny</font>, <font name='Courier'>KummerSymplecticDefense</font>).</b> "
+    "Let H<sub>4</sub>(x,y,z,t) = (x+y+z+t, x+y-z-t, x-y+z-t, x-y-z+t) &isin; Sp<sub>4</sub>(F<sub>2</sub>) and C<sub>0</sub> = 4 + 2E - 2(F+G+H) &ne; 0 (2 &ne; 0):<br/>"
+    "1. <i>Projective, sign &amp; V<sub>4</sub> blinding fail:</i> Squaring eliminates all signs, scaling, and V<sub>4</sub> swaps "
+    "(<font name='Courier'>kummer_blind_v4_sign_scale_invariant</font>); 10 leaked points recover (F,G,H,E&sup2;) and dual theta null squares (A&sup2;:B&sup2;:C&sup2;:D&sup2;) in O(1).<br/>"
+    "2. <i>Static / cached H<sub>4</sub> fails:</i> K(F',G',H',E'; H<sub>4</sub> P) = (256/C<sub>0</sub>)&middot;K(F,G,H,E; P) "
+    "(<font name='Courier'>hadamard4_kummer_frame_covariance</font>), with exact involution C<sub>0</sub>&middot;C<sub>0</sub>' = 256 and (F'',G'',H'',E'') = (F,G,H,E) "
+    "(<font name='Courier'>hadamard4_consts_involution</font>). Recovering the static dual surface immediately recovers the secret surface!<br/>"
+    "3. <i>Per-call Sp<sub>4</sub>(F<sub>2</sub>) defends:</i> Fresh per-call frame switching destroys the fixed-surface blind quartic kernel "
+    "(<font name='Courier'>per_call_symplectic_breaks_fixed_quartic</font>; verified rk=11/11, ker=0 across 3/3 trials).",
+    shade=True)
+
+sub("Live Reference Code Audit (SQIsign/the-sqisign & Theta-Rust, 22 Dec 2026)")
+table([
+    ["Repository & Location", "Observed Implementation Behavior", "Hardening Implication"],
+    ["SQIsign/the-sqisign (2026-12-16)<br/>src/hd/ref/lvlx/theta_structure.h:31-48",
+     "theta_hadamard implements exact linear H4 (up to V4 swap of coords 2,3). Timing CT enforced via ct_eq_mask & CT_TESTING_MAKE_PUBLIC.",
+     "No timing bug; unmasked reference code (does not claim DPA masking yet)."],
+    ["SQIsign/the-sqisign<br/>src/hd/ref/lvlx/theta_isogenies.c:150-168",
+     "Caches one theta_structure_t (step.codomain) across theta_DBL_iter for n/2 (~64-128) doublings of thetaQ1, thetaQ2 (128+ points on ONE secret surface in sign.c:329).",
+     "TRAP FOR EMBEDDED MASKING: caching a random Sp4(F2) frame in theta_structure_t is 100% broken; must refresh per doubling!"],
+    ["ThetaIsogenies/two-isogenies<br/>Theta-Rust/src/theta.rs:174-217, 649-723",
+     "Same cached ThetaStructure (self.null_point) reused across doubling loops and to_hadamard in FESTA/SQIsign2D Rust engine.",
+     "Same per-call symplectic refresh requirement for masked FESTA decryption."],
+], [160, 195, 151], font_sz=8.2)
+
+par("<b>Quaternion Covering Companion (<font name='Courier'>QuaternionCoveringBarriers.lean</font>).</b> For SQIsign's Hurwitz maximal order O<sub>Hur</sub> = D<sub>4</sub> "
+    "(base curve E<sub>0</sub>) vs. Lipschitz Z<sup>4</sup>, we also machine-verified the exact 50.0% raw-norm / 29.3% volume-normalized covering advantage "
+    "(1/&radic;2 vs 1.0, <font name='Courier'>hurwitz_beats_lipschitz_covering_constant</font>).", sz=9.8, lead=13.2)
+end()
+
+# ================= PAGE 5: ENDBIT PROBING, CANCELLATION & COLD-BOOT =================
+start("05 / Compressibility-Impossibility Duality",
+      "Adaptive Probing Bounds, Overlapping Cancellation & Cold-Boot Recovery")
+
+par("Importing <font name='Courier'>EndBit-duality.pdf</font> and <font name='Courier'>EndBit-spectrum.pdf</font> into cryptography yields a "
+    "sharp two-sided toolkit: adaptive probing lower bounds on high-cut-width masking gadgets and dense MQ, alongside a fast exact Fourier solver "
+    "for sparse nonlinear cold-boot key schedules.")
+
+par("<b>Theorem 5.1 (Disjoint &amp; Overlapping-&kappa;&sup2; Adaptive Probing Duality; <font name='Courier'>EndBitLeakageDuality.lean</font>).</b><br/>"
+    "1. <i>Overlapping-branch cancellation bound:</i> For ANY cut-grouped sum G = &Sigma;<sub>s</sub> G<sub>s</sub> (even overlapping, with cancellation energy "
+    "E = &Sigma;||G<sub>s</sub>||&sup2; = &kappa;&sup2;||G||&sup2;), &lt;F, G&gt;&sup2; &le; ||F||&sup2;&middot;(&Sigma;||G<sub>s</sub>||&sup2;)&middot;(&Sigma;P<sub>s</sub>) "
+    "(<font name='Courier'>endbit_overlapping_branch_corr_bound</font>).<br/>"
+    "2. <i>Flat-spectrum &amp; adaptive d-parity probing bound:</i> For disjoint branches on flat cut spectra (width w), relative error &epsilon; &lt; 1 forces "
+    "C &ge; (1-&epsilon;&sup2;)2<sup>w</sup> (<font name='Courier'>flat_spectrum_branch_cost_lb</font>), and d adaptive global parity probes + bond-D trees satisfy "
+    "&lt;F, G&gt;&sup2; &le; ||F||&sup2;||G||&sup2;(2<sup>2d</sup> D&middot;2<sup>-w</sup>) (<font name='Courier'>adaptive_parity_probing_corr_bound</font>).",
+    shade=True)
+
+sub("Masking Architecture Separation & Semaev Cut-Width Audit (bridge2 & bridge5)")
+table([
+    ["Cryptographic Target", "All-Tree Width w_0", "Key Finding"],
+    ["Boolean-masked AND (ISW, t=5, n=10)", "w_0 = 1 (cut A|B = 1)", "Safe against t-1 single wires, collapses in 1 global parity probe."],
+    ["Inner-Product Masking (IPM, t=5, n=10)", "w_0 = 1 (cut A|B = 5)", "High A|B cut, but pairing (a_i,b_i) drops all-tree w_0 to 1."],
+    ["Expander-Coupled Quad (n=10 / n=12)", "w_0 = 3 / w_0 = 4", "Resists global parity probes across ALL trees (&ge; ceil(w_0/2) probes)."],
+    ["Semaev xy+yz+zx over F_8^3 (9 bits)", "var-cut = 3, bit-tree = 2", "rank_F2(K_3)=2 lets bit-slice grouping save 1/3; still &Omega;(k)."],
+    ["n=7 Crossing Pairings (overlapping)", "P_0+P_1 = 6/7 &lt; 1", "Disjoint bound fails, but &kappa;&sup2;=7/6 makes &kappa;&sup2;(P_0+P_1)=1.000 exact!"],
+], [185, 110, 211], font_sz=8.2)
+
+sub("Dual-Space Cut-Width Submodularity: Cold-Boot Solver vs. Dense MQ Certifier (bridge3)")
+par("In <font name='Courier'>DualCutWidthDuality.lean</font>, we prove symmetry, Grassmann identity, and exact submodularity "
+    "&lambda;(A&cap;B) + &lambda;(A&cup;B) &le; &lambda;(A) + &lambda;(B) of &lambda;(S) = dim(U<sub>S</sub> &cap; U<sub>S<sup>c</sup></sub>) "
+    "(<font name='Courier'>dual_cut_width_submodular</font>), Fourier unique-solution extraction (<font name='Courier'>fourier_unique_solution_exact</font>), "
+    "and Proposition 6 weighted-centroid certificates (<font name='Courier'>weighted_centroid_lower_certificate</font>). In <font name='Courier'>bridge3</font>, "
+    "Fourier tree contraction recovers <b>100% of 12-, 20-, and 32-bit secret keys</b> from purely nonlinear NLFSR/Feistel constraints with b=3 and peak table "
+    "size <b>5 &le; 2<sup>3</sup></b> (crushing 2<sup>32</sup> brute force), tracks a 16-bit SPN phase transition (1-round b=4 &rarr; 4-round min balanced cut 15), "
+    "and exhaustively certifies <b>b &gt; 3 across all 2,027,025 trees</b> on dense 10&times;10 MQ/UOV.")
+end()
+
+# ================= PAGE 6: LINEAR SCHEDULES & MOMENT BLINDNESS =================
+start("06 / Representation Geometry for Crypto",
+      "Optimal Linear/Torsion Compression & Side-Channel Moment Blindness")
+
+par("From <font name='Courier'>geometry-of-representations</font> Notes 1-2 (<font name='Courier'>What-must-survive.pdf</font>, "
+    "<font name='Courier'>When-compressions-compose.pdf</font>), we extract two direct cryptographic engineering theorems: optimal multi-stage "
+    "transcript/torsion scheduling and 3rd-order TVLA moment-blindness.")
+
+par("<b>Theorem 6.1 (Optimal Multi-Stage Linear &amp; p-Group Scheduling; <font name='Courier'>LinearScheduleCompression.lean</font>).</b><br/>"
+    "1. <i>Disjoint-interval lower bound:</i> Any pairwise-disjoint family of transition intervals [a<sub>k</sub>, b<sub>k</sub>) &sube; [0, m) certifies "
+    "&Sigma;<sub>k</sub> w(a<sub>k</sub>,b<sub>k</sub>) &le; &Sigma;<sub>t&lt;m</sub> r<sub>t</sub> for EVERY feasible schedule r (<font name='Courier'>schedule_disjoint_interval_lb</font>).<br/>"
+    "2. <i>Exact O(m&sup2;) DP construction:</i> The forward DP P(0)=0, P(j+1)=max<sub>i&le;j</sub>(P(i)+w(i,j+1)) is monotone (<font name='Courier'>dp_schedule_mono</font>), "
+    "its increments r<sub>t</sub>=P(t+1)-P(t) satisfy every interval demand (<font name='Courier'>dp_schedule_meets_demands</font>), and &Sigma;r<sub>t</sub> = P(m) "
+    "(<font name='Courier'>dp_schedule_total_eq</font>).<br/>"
+    "3. <i>Abelian p-group torsion tower:</i> For F &le; H &le; G, [H:F]&middot;[G:H] = [G:F] (<font name='Courier'>pgroup_coset_index_tower</font>), extending exact "
+    "interval scheduling to Z/2<sup>k</sup>Z torsion &amp; ARX coset progressions.",
+    shade=True)
+
+par("In <font name='Courier'>bridge4</font>, backward adapted bases decode 40/40 random 6-round linear transcripts (d=10 over F<sub>17</sub>) 100% losslessly "
+    "at the certified global optimum <b>8</b> (local 1-step sum = <b>3</b>; tight disjoint certificate [(0,2,2), (2,5,6)]), schedule (Z/8Z)&sup2; torsion cosets "
+    "with 1-bit SRAM at exact optimum <b>4 bits</b> (r=[0,1,3]), and contrast with the nonlinear 3-stage conflict (K<sub>1</sub>=3, K<sub>2</sub>&ge;6, persistent "
+    "asymptotic gap +0.05188 bits/copy).")
+
+sub("Side-Channel Moment-Order Blindness against TVLA Certification (bridge5)")
+par("In <font name='Courier'>MomentLeakageAmbiguity.lean</font>, we formalize exact supplementary-storage lower bounds (<font name='Courier'>supplementary_storage_pigeonhole_lb</font>) "
+    "and composition/product laws (<font name='Courier'>fiber_card_composition_le</font>, <font name='Courier'>fiber_card_prod_eq</font>), plus TWO explicit "
+    "machine-verified counterexamples proving that identical 1st-, 2nd-, and 3rd-order statistical/collision moments DO NOT certify worst-case guessing security:")
+
+table([
+    ["Distribution Pair", "Matched Moments (1, 2, 3)", "Hidden Security Gap Separated"],
+    ["8-outcome (What-must-survive &sect;1)<br/>P=(48,46,37,36,28,27,18,16)/256<br/>Q=(48,45,40,34,30,24,19,16)/256",
+     "m1 = 256<br/>m2 = 9,178<br/>m3 = 356,800 (IDENTICAL!)",
+     "Top-2 guessing mass: 94/256 vs. 93/256;<br/>4th moment differs (14,656,258 vs. 14,643,010).<br/>Lean: moment3_blindness_top2_separation."],
+    ["4-outcome PTE-3 Min-Entropy Pair<br/>P'=(12, 8, 5, 1)/26<br/>Q'=(11, 10, 3, 2)/26",
+     "m1 = 26<br/>m2 = 234<br/>m3 = 2,366 (IDENTICAL!)",
+     "Top-1 guessing / min-entropy H_&infin; strictly differs:<br/>12/26 (1.1155 bits) vs. 11/26 (1.2410 bits)!<br/>Lean: moment3_blindness_min_entropy_separation."],
+], [176, 124, 206], font_sz=8.2)
+end()
+
+# ================= PAGE 7: ECDLP 4/3 BARRIER & THRESHOLD CUSTODY =================
+start("07 / Optimal Representations for ECDLP & Custody",
+      "The 4/3 Elliptic-Curve Ambient Storage Barrier & Hyperoval Custody")
+
+par("Applying the newest synthesis papers (<font name='Courier'>Strategies-in-sequence.pdf</font> &amp; <font name='Courier'>Optimal-representations.pdf</font>) "
+    "to our flagship <b>Elliptic Curve Discrete Logarithm (ECDLP / secp256k1)</b> track uncovers a sharp, unconditional representation-storage barrier.")
+
+par("<b>Theorem 7.1 (Uniform Elliptic-Curve Translation Overlap &le; 4; <font name='Courier'>EllipticCurveStorageBarrier.lean</font>).</b> "
+    "Over ANY field K with 2 &ne; 0 and 3 &ne; 0, for ANY short Weierstrass elliptic curve E : y&sup2; = x&sup3; + ax + b and ANY nonzero affine shift "
+    "(u, v) &ne; (0, 0), algebraic elimination yields a nonzero polynomial of degree &le; 4 (or degree 2 in x with &le; 2 y-roots when v = 0), proving:<br/>"
+    "&nbsp;&nbsp;&nbsp;&nbsp;<b>|E &cap; (E + (u, v))| &le; 4</b> &nbsp;&nbsp;"
+    "(<font name='Courier'>ec_translate_overlap_le_four_v_ne_zero</font>, <font name='Courier'>ec_translate_overlap_le_four_v_eq_zero</font>).",
+    shade=True)
+
+sub("Consequence: Unconditional 4/3 Ambient Storage Tax on secp256k1 (bridge6)")
+par("Plugging &mu;(E) &le; 4 and N = |E(F<sub>p</sub>)| = p + O(&radic;p) into the generalized cubic operator inequality of "
+    "<font name='Courier'>Strategies-in-sequence.pdf</font> Lemma 7 gives ||M<sub>E</sub>f||<sub>3</sub> &le; (&mu;(N + 3p<sup>2/3</sup>))<sup>1/3</sup>||f||<sub>3/2</sub> "
+    "(verified empirically across 30/30 trials on y&sup2;=x&sup3;+7 over F<sub>19</sub>) and proves the unconditional multi-stage storage lower bound "
+    "<b>R<sub>E(Fp)</sub> &ge; (4/3)log<sub>2</sub>p - 2/3 - o(1)</b> vs. <b>R<sub>line</sub> = log<sub>2</sub>p</b>&mdash;even though deleting any single stage "
+    "yields identical uniform marginals and arbitrary nonlinear block coding is allowed!")
+
+table([
+    ["Curve / Scale", "Exact Max Overlap &mu;", "Linear Target R_line", "Elliptic Target R_E LB", "Ratio / Tax"],
+    ["y^2 = x^3 + 7 (p = 31, 61, 101)", "EXACT &mu; = 4 &le; 4 (sharp!)", "4.95 / 5.93 / 6.66 b", "5.92 / 6.98 / 7.97 b", "~1.20x (finite p)"],
+    ["y^2 = x^3 + 3x + 5 (p = 67)", "EXACT &mu; = 4 &le; 4", "6.066 bits/copy", "7.344 bits/copy", "1.211x"],
+    ["Asymptotic 128-bit prime", "&mu; &le; 4 (Lean-proved)", "128.00 bits/copy", "&ge; 170.00 bits/copy", "+42.00 b (1.328x)"],
+    ["secp256k1 scale (p &approx; 2^256)", "&mu; &le; 4 (Lean-proved)", "256.00 bits/copy", "&ge; 340.67 bits/copy", "+84.67 b (1.331x &rarr; 4/3)"],
+], [142, 108, 86, 86, 84], font_sz=8.2)
+
+sub("Optimal-Rate Binary Threshold ECC/PQC Key Custody (Theorems 8 & 9)")
+par("In <font name='Courier'>EllipticCurveStorageBarrier.lean</font>, we formalize the affine-plane and orthogonal-array rigidity inequalities "
+    "(<font name='Courier'>threshold_pair_direction_bound</font>: m(q-1) &le; q&sup2;-1 &rArr; m &le; q+1; "
+    "<font name='Courier'>threshold_t_team_direction_bound</font>: (m-t+2)(q-1) &le; q&sup2;-1 &rArr; m &le; q+t-1), certifying minimum binary block sizes "
+    "<b>k<sub>pair</sub> = 2&middot;ceil(log<sub>2</sub>(m-1))</b> (rate 1/2) and <b>k<sub>triple</sub> = 3&middot;ceil(log<sub>2</sub>(m-2))</b> (rate 1/3). "
+    "Constructively verified in <font name='Courier'>bridge6</font> across all <b>136/136 pairs</b> (2-of-17, k=8) and all <b>816/816 triples</b> (3-of-18 GF(16) hyperovals, k=12), "
+    "beating 1-copy shared-variable custody (0.941 and 0.889 bits/share).")
+end()
+
+# ================= PAGE 8: COMPLETE VERIFICATION MANIFEST =================
+start("08 / Verification Manifest",
+      "Complete Lean 4 Kernel Audit (75 Theorems, 19 Python Experiments)")
+
+par("Every theorem in this paper is machine-verified under <font name='Courier'>papers/pqc-atg/lean/</font> via "
+    "<font name='Courier'>scripts/verify.sh</font> (full transcript in <font name='Courier'>verification.log</font>): "
+    "<b>0 errors, 0 warnings</b> under <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, "
+    "<b>0 cheat tokens</b>, <font name='Courier'>#print axioms</font> strictly within "
+    "<font name='Courier'>[propext, Classical.choice, Quot.sound]</font>, and <font name='Courier'>lake env leanchecker --verbose --fresh PQCATG</font> exit 0.",
+    sz=10.0, lead=13.5)
+
+table([
+    ["Lean 4 Submodule (PQCATG.*)", "Lines", "Thms", "Core Verified Content"],
+    ["BlindKummerIsogeny.lean", "193", "4", "V4/sign/scale invariance, Hadamard duality, dual null recovery"],
+    ["QuaternionCoveringBarriers.lean", "169", "5", "Hurwitz D4 vs. Lipschitz Z4 exact 50% / 29.3% covering advantage"],
+    ["UOVCrossCutAttack.lean", "298", "3", "Cross-cut GL-equivariance, singular UOV kernel &ge; o^2 - v^2"],
+    ["SemaevSymmetrization.lean", "67", "3", "Char-2 Semaev f3 symmetric & Frobenius factorization"],
+    ["ExteriorOperators.lean", "299", "3", "Interior anticommutation, nilpotency, Cartan magic identity"],
+    ["ExteriorCartanSyzygies.lean", "300", "6", "Cartan bifurcation, char-2 Polar-Incidence collapse on W0"],
+    ["OilPluckerSoundness.lean", "298", "5", "Koszul wedge^2=0, four-family Oil Plucker vanishing"],
+    ["DividedPowerWedge.lean", "280", "4", "Char-2 Alt2^2=0, O(rho) Darboux e2 recursion, Pfaffian vanishing"],
+    ["KummerSymplecticDefense.lean", "178", "4", "H4 frame covariance, C0*C0'=256 involution, per-call defense"],
+    ["QRUOVCompanionSplit.lean", "116", "4", "QR-UOV 4-tensor companion intertwiner, SNOVA odd-prime closure"],
+    ["MEDSAlteqFiltration.lean", "144", "6", "MEDS slope equivariance, ker M <= U, ALTEQ centroid conjugacy"],
+    ["EndBitLeakageDuality.lean", "234", "6", "Disjoint & overlapping-kappa^2 Lemma 1, adaptive d-parity probing"],
+    ["DualCutWidthDuality.lean", "143", "6", "Cut-width symmetry, Grassmann, submodularity, Prop 6 certificates"],
+    ["LinearScheduleCompression.lean", "133", "5", "Disjoint-interval LB, O(m^2) DP optimality, subgroup-index tower"],
+    ["MomentLeakageAmbiguity.lean", "157", "5", "Prop 1-2 storage laws, 3rd-order top-2 & PTE-3 H_inf blindness"],
+    ["EllipticCurveStorageBarrier.lean", "276", "6", "Exact |E cap (E+Delta)| <= 4 overlap, threshold custody rigidity"],
+    ["PQCATG.lean (root) — TOTAL", "3,313", "75", "17 files (all <= 300 lines), leanchecker --verbose --fresh exit 0"],
+], [156, 36, 32, 282], font_sz=7.9)
+
+par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~37s, Python 3.9+ stdlib only, "
+    "19 scripts with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib). "
+    "Held inside <font name='Courier'>jacobalansussman/mathslop</font> as a working research manuscript.", shade=True, sz=9.6, lead=13.0)
+end()
+
+c.save()
+print(f"Built {OUT} ({page} pages)")

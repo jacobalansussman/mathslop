@@ -18,6 +18,7 @@ import bridge2_endbit_probing_leakage_duality
 import bridge3_dual_cutwidth_coldboot_cipher
 import bridge4_linear_schedule_and_torsion_compression
 import bridge5_moment_leakage_ambiguity
+import bridge6_ecdlp_optimal_representation_barrier
 
 
 def main():
@@ -39,7 +40,8 @@ def main():
     bridge3_dual_cutwidth_coldboot_cipher.main()
     bridge4_linear_schedule_and_torsion_compression.main()
     bridge5_moment_leakage_ambiguity.main()
-    print("\nALL 18 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-5) PASSED.")
+    bridge6_ecdlp_optimal_representation_barrier.main()
+    print("\nALL 19 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-6) PASSED.")
 
 
 if __name__ == "__main__":

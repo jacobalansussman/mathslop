@@ -1,7 +1,7 @@
 === 1. Lake build ===
-✔ [4117/4121] Built PQCATG.LinearScheduleCompression (1.7s)
-✔ [4119/4121] Built PQCATG (1.4s)
-Build completed successfully (4121 jobs).
+✔ [4169/4173] Built PQCATG.EllipticCurveStorageBarrier (2.6s)
+✔ [4171/4173] Built PQCATG (1.2s)
+Build completed successfully (4173 jobs).
 === 2. Zero-cheat token scan ===
 ZERO cheat tokens found.
 === 3. Strict -DautoImplicit=false -DwarningAsError=true ===
@@ -20,6 +20,7 @@ ZERO cheat tokens found.
   Checking PQCATG/DualCutWidthDuality.lean ...
   Checking PQCATG/LinearScheduleCompression.lean ...
   Checking PQCATG/MomentLeakageAmbiguity.lean ...
+  Checking PQCATG/EllipticCurveStorageBarrier.lean ...
   Checking PQCATG.lean ...
 === 4. #print axioms audit ===
 'PQCATG.BlindKummerIsogeny.kummer_blind_v4_sign_scale_invariant' depends on axioms: [propext,
@@ -133,6 +134,24 @@ ZERO cheat tokens found.
  Classical.choice,
  Quot.sound]
 'PQCATG.MomentLeakageAmbiguity.moment3_blindness_min_entropy_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.EllipticCurveStorageBarrier.ec_translate_elim_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.EllipticCurveStorageBarrier.ec_translate_quartic_poly_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.EllipticCurveStorageBarrier.ec_translate_overlap_le_four_v_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.EllipticCurveStorageBarrier.ec_translate_overlap_le_four_v_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.EllipticCurveStorageBarrier.threshold_pair_direction_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.EllipticCurveStorageBarrier.threshold_t_team_direction_bound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 === 5. Fresh independent kernel replay (leanchecker) ===

@@ -15,6 +15,7 @@ public import PQCATG.EndBitLeakageDuality
 public import PQCATG.DualCutWidthDuality
 public import PQCATG.LinearScheduleCompression
 public import PQCATG.MomentLeakageAmbiguity
+public import PQCATG.EllipticCurveStorageBarrier
 
 @[expose] public section
 
