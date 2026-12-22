@@ -1,0 +1,27 @@
+[
+  {
+    "n": 1,
+    "subspaces": 2,
+    "admissible_patterns": 7
+  },
+  {
+    "n": 2,
+    "subspaces": 5,
+    "admissible_patterns": 58
+  },
+  {
+    "n": 3,
+    "subspaces": 16,
+    "admissible_patterns": 586
+  },
+  {
+    "n": 4,
+    "subspaces": 67,
+    "admissible_patterns": 7450
+  },
+  {
+    "n": 5,
+    "subspaces": 374,
+    "admissible_patterns": 122818
+  }
+]

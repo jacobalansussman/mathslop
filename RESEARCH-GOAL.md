@@ -1,11 +1,23 @@
 # The Geometry of Optimal Representations
 
-### A bidirectional theory of compression, compatibility and impossibility
+### Representation, compatibility and learning
 
 **Research goal · 22 December 2026**  
 Find the least mathematical structure that must survive a sequence of operations so that every required answer can still be recovered. Determine when locally optimal representations fit together, measure the extra cost when they conflict, and give a way to find the best compatible construction.
 
 The working hypothesis is that a large part of the difficulty of some problems lies in the incompatibility of individually efficient solutions. A useful theory must also say when that explanation fails.
+
+## Three foundational pillars
+
+| Pillar | Question | Evidence to seek |
+| --- | --- | --- |
+| **Representation** | Which distinctions must survive? | A sufficient state and a continuation that separates any two states that must stay distinct |
+| **Compatibility** | Can locally sufficient choices work together? | A joint construction, or a certificate identifying choices that conflict |
+| **Learning** | What does it cost to discover, select and revise those choices? | An explicit information budget, a search or training procedure, and an independent test of its output |
+
+These pillars guide all five research questions below. A short description can be difficult to find. A fast learner can also discard a distinction that matters later. Specify what the learner may observe, what it must generalize to and who checks the resulting construction. Account separately for training, search, retained state and verification.
+
+[Note 12, Learning as a Third Pillar](papers/geometry-of-representations/Third-pillar.pdf) develops the three questions together. In its proof experiment the forward calculation finds which partial proofs can occur. A backward calculation finds which differences a later rule can detect. Once those two calculations agree on a summary, it can be used recursively to count proof trees and minimize a graph of shared lemmas.
 
 ## One experiment to keep us honest
 
@@ -90,11 +102,15 @@ The [learning research branch](https://github.com/jacobalansussman/mathslop/tree
 
 For nonlinear training, record which directions the current parameters can supply. Two starts of one three-weight network have identical outputs and initial Jacobians, yet take exponentially different times to halve the error. The task is to bound access to useful directions from data and initialization. For prediction on unseen inputs, track how the same coefficients act on the observed and unobserved outputs.
 
-[Learning Note 2](https://github.com/jacobalansussman/mathslop/blob/geometry-of-learning/papers/geometry-of-learning/Proof-access.pdf) gives a training-time test for parallel scalar networks and a criterion for deterministic proof search by merging histories. The criterion measures how much probability reaches acceptance while staying inside the same small family of states across all steps. A trained attention head tests the idea on a finite proof language with a supplied state. The next test is to learn which histories can share a state without losing the continuations needed for a checked proof. Count the training, representation, search and verification costs together. [Code and checks](https://github.com/jacobalansussman/mathslop/tree/geometry-of-learning/papers/geometry-of-learning/access)
+[Learning Note 2](https://github.com/jacobalansussman/mathslop/blob/geometry-of-learning/papers/geometry-of-learning/Proof-access.pdf) gives a training-time test for parallel scalar networks and a criterion for deterministic proof search by merging histories. The criterion measures how much probability reaches acceptance while staying inside the same small family of states across all steps. A trained attention head tests the idea on a finite proof language with a supplied state. It asks whether the learner can also discover which histories can share a state. [Code and checks](https://github.com/jacobalansussman/mathslop/tree/geometry-of-learning/papers/geometry-of-learning/access)
+
+[Note 12, pages 13–16](papers/geometry-of-representations/Third-pillar.pdf) answers that question for freely composable bilinear rules with basis probes. In the [two-rule experiment](papers/geometry-of-representations/learning/proof_lab.py), the learner reduces the peak number of states from 512 to eight and preserves all four goal counts. Merging by current output instead gives a valid proof for every goal but changes the counts. Next allow joins that require a common typed witness and test the learned summaries on held-out proof families.
 
 [Learning Note 3](https://github.com/jacobalansussman/mathslop/blob/geometry-of-learning/papers/geometry-of-learning/Basin.pdf) translates Cook–Reckhow into a question about certifying strict local minima of a smooth training loss. The global fit is supplied. In this family, finding a nearby improvement whenever one exists with a uniform deterministic polynomial-time controller is equivalent to P = NP. A separate theorem determines which joint observations keep all useful sign choices. For rows of three, pair counts suffice. For rows of four, even all three-position counts can fail. The next experiment is to test whether a learner can recover the sufficient observations on unseen sizes. [Source and checks](https://github.com/jacobalansussman/mathslop/tree/geometry-of-learning/papers/geometry-of-learning/basin)
 
 [Note 11, pages 15–17](papers/geometry-of-representations/Routing.pdf) answers the switching question for planar systems confined to directions swept by a fixed update. Even when two updates do not commute, a quadratic sign test decides optimality in that sector. In one family the gain is zero through $q=3/4$ and asymptotic to $(2/21)(q-3/4)^2$ from above. A sharp threshold can have a smooth onset. The finite list classification does not extend automatically to learning schedules.
+
+[Note 12, pages 8–12](papers/geometry-of-representations/Third-pillar.pdf) shows that in higher dimensions an improvement can require every member of an arbitrarily large set of extra updates. Choosing at most a given number that can help is NP-hard in this linear model. For unrestricted scheduling the note gives a way to certify a proposed finite family of schedules to a prescribed relative error. How many schedules are necessary is open.
 
 [A mathematical research swarm](papers/mathematical-research-swarm/) asks which relationships a scheduler must retain to choose the next proof attempt. On a six-piece task with known success rates, a neural scheduler that retained complementary pairs averaged 63.33% completion across 55 held-out configurations. Erasing the pairing gave 46.86%. The [paper, pages 7–8](papers/mathematical-research-swarm/MathSlop-Swarm.pdf) also gives a test for when changing a linear update mixture cannot improve integrated squared error for any target in a finite dictionary model. The proposed [research protocol](papers/mathematical-research-swarm/source/Protocol.md) still needs a trial on real proof search.
 
@@ -107,7 +123,18 @@ $$
 \qquad B_{\rm orb} > 1.61383975.
 $$
 
-**Next target.** Find the exact single-swap rate. Adding labels alone to this entropy budget can save less than 0.00000025 bits per trace. Test a joint update on two traces that allows one orientation to resolve the other, and check that both switches can recover the required states. In parallel, bound which distributions a working code induces on the eight-cycle and whether tighter accounting of the actual interval costs improves the upper bound. The narrow enclosure above applies only to the specified budget.
+[Note 12, pages 2–7](papers/geometry-of-representations/Third-pillar.pdf) settles the proposed joint test for every block length under those orbit rules. The budget stays the same. A different construction uses the two switch values when choosing and updating a label. The [integer certificate](papers/geometry-of-representations/learning/) gives
+
+$$
+\log_2 3+0.0000115 < R < 1.606832 < 1.61383975 < B_n = B_{\rm orb}
+\qquad(n\ge 1).
+$$
+
+The exact rate is still open. Seek a converse that accounts for the choices made with both switches visible. Test joint encodings in that larger class and bound the distributions a working code induces on the eight-cycle.
+
+## A test for the shape of a transition
+
+In a separate two-receiver broadcast model, [Note 12, pages 17–22](papers/geometry-of-representations/Third-pillar.pdf) shows how the leading cost changes when two types of compression tie. On a [23-by-23 relation](papers/geometry-of-representations/learning/broadcast.py), the coefficient of $t/\log_2(1/t)$ doubles from an interior point to the endpoint. If the first rate starts at $t^a$ and increases by $t$, the coefficient reaches its endpoint value at $a=1/2$. The excess still tends to zero. A change of strategy can be sharp even when the cost is continuous. Extending the interior proof to irregular relations or tight boxes without a suitable partition remains open.
 
 Potential transfers include [proof representations](papers/recursive-atg/), [prime cancellation](papers/odd-perfect-numbers/) and [recursive multiplication](papers/masked-rectangles/). For each transfer, first specify its objects, allowable transformations, shared constraints and cost. Prove that a reduction preserves those costs before importing a conclusion. A storage bound alone does not settle a question about proof length or running time.
 

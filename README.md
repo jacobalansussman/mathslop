@@ -8,6 +8,8 @@ These are AI-assisted working drafts. A passing computation checks the example i
 
 [The Geometry of Optimal Representations](RESEARCH-GOAL.md) asks when locally efficient solutions can work together and how much it costs when they conflict. Follow the [papers and reproducible experiments](papers/geometry-of-representations/) for the first concrete tests.
 
+The program has three foundational pillars. **Representation** asks what information must survive. **Compatibility** asks which choices can work together. **Learning** asks what it costs to find and revise those choices. [Learning as a Third Pillar](papers/geometry-of-representations/Third-pillar.pdf) develops all three through storage, linear updates and proof search. [Experiments and checks](papers/geometry-of-representations/learning/)
+
 ## Papers
 
 | Note | Files | Status |

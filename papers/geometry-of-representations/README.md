@@ -2,7 +2,7 @@
 
 What information must survive a change of representation so that the next operation can still give the right answer?
 
-This track studies three related problems. Which distinctions can we discard? Which summaries can coexist when two tasks draw on the same object? How much work does it take to change from one useful representation to another?
+The three foundational pillars are **representation**, **compatibility** and **learning**. Which distinctions can we discard? Which summaries can coexist? How can we discover and update them, and what does that cost?
 
 [Research goal and five open directions](../../RESEARCH-GOAL.md) · [Project index](../../README.md)
 
@@ -21,6 +21,7 @@ This track studies three related problems. Which distinctions can we discard? Wh
 | 9 | [How a Compatibility Cost Vanishes](Contact.pdf) | Zero slope along the three open sides of a storage region, a one-third slope at its origin, and a test for finite incidence tables | [Source and checks](contact/) · [ZIP](Contact-checks.zip) · [Results](contact/results.json) |
 | 10 | [Structural Rigidity and Phase Transitions](Rigidity.pdf) | Sharp laws for crossing a compatibility boundary in finite list problems, a symmetry bound and thresholds for packet networks | [Source and checks](rigidity/) · [ZIP](Rigidity-checks.zip) · [Results](rigidity/results.json) |
 | 11 | [Learning to Choose a Representation](Routing.pdf) | Adaptive single-swap storage, a broadcast law beyond tuple symmetry and an exact threshold for changing learning updates | [Source and checks](routing/) · [ZIP](Routing-checks.zip) · [Results](routing/results.json) |
+| 12 | [Learning as a Third Pillar](Third-pillar.pdf) | An improved single-swap bound, groups of updates that help only together, learned proof summaries and a broadcast crossover law | [Source and checks](learning/) · [ZIP](Third-pillar-checks.zip) · [Results](learning/results.json) |
 
 **Status** · AI-assisted research drafts for review, begun 22 December 2026. We use established ideas from automata, information theory and tensor methods. We make no priority claim.
 
@@ -170,4 +171,15 @@ The deeper logarithms are proved for list intersections. Their appearance in a g
 - **Pages 9–14** give an explicit finite-block error bound for a common label with private packets on any finite relation. At interior points of the fiber face, regular fibers and a strict inequality on other boxes give an exact leading term proportional to $t/\log_2(1/t)$. The vertex-edge incidence table of the triangular prism illustrates why this goes beyond tuple transitivity.
 - **Pages 15–18** take up the update-order question in [Learning Note 1](https://github.com/jacobalansussman/mathslop/blob/d574f697648650ee9cafe43f8c3ae01073aa0097/papers/geometry-of-learning/Learning-geometry.pdf). A quadratic sign test is necessary and sufficient in an invariant planar sector swept by the fixed trajectory. For one family of noncommuting updates the first improvement comes at $q>3/4$ and grows quadratically above that threshold.
 
-The [verification guide](routing/) separates exact arithmetic from the [small search experiment](routing/learn.py). The [selector](routing/select_channel.py) takes twelve counts and checks a mixture for those frequencies. The global proof covers all frequencies independently of the numerical search. The next test is whether a joint update across two traces can beat the single-letter budget.
+The [verification guide](routing/) separates exact arithmetic from the [small search experiment](routing/learn.py). The [selector](routing/select_channel.py) takes twelve counts and checks a mixture for those frequencies. The global proof covers all frequencies independently of the numerical search. [Note 12](Third-pillar.pdf) takes up the proposed test on two traces and extends it to arbitrary block length.
+
+## Learning as a third pillar
+
+[Note 12](Third-pillar.pdf) asks what has to be discovered before a good representation can be used. Its results concern separate models with explicit restrictions.
+
+- **Pages 2–7.** A subgroup fixing the joint label identifies exactly which orientations are free. Under the orbit rules of Note 11 grouping any number of traces leaves the optimized entropy budget unchanged. Using both switches to choose a label gives $\log_2 3+0.0000115 < R < 1.606832$ in the original storage problem. This closes about 24.3% of the preceding interval. [Rank checks](learning/pivots.py) · [Certificate](learning/check.py) · [Mixture selector](learning/select_channel.py)
+- **Pages 8–12.** In dimension $m+2$ a short mixture of all $m$ extra updates can improve the best fixed strategy, even when every proper subset fails for every schedule. The decision problem with a limit on the number of distinct updates is NP-hard. A separate bound tests a library of schedules against unrestricted switching. [Exact matrix checks](learning/switching.py)
+- **Pages 13–16.** Under bilinearity and free pairing, basis probes learn the coarsest partition preserving all future outputs. A second recursion prices sets of obligations when a lemma can be used twice. A synthetic two-rule example retains eight states at peak, matches all four exact counts and finds minimum shared proofs of sizes 9, 10, 9 and 10. [Experiment](learning/proof_lab.py) · [Counts and costs](learning/proof_results.json)
+- **Pages 17–22.** For regular two-sided tables under a partition condition, the leading cost of leaving a compatibility boundary depends on how rapidly the starting rate approaches zero. In one example it changes formula at the square-root scale. [Finite example](learning/broadcast.py)
+
+The [reproduction guide](learning/) distinguishes exact numerical certificates, finite examples and the general proofs. Priority and independent verification remain open.
