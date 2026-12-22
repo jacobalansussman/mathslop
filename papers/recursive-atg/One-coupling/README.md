@@ -48,6 +48,6 @@ The helper checks transitive dependency revisions and the toolchain against the 
 
 The proof library has 892 lines across eight modules. Three additional Lean files are for the statement comparison and diagnostics. [REVIEW.md](REVIEW.md) gives a suggested review procedure. [The captured log](records/verification.log) shows the theorem types, six axiom reports and replayed modules. Logs are evidence of a past run. Recompute them from source.
 
-To typeset the paper use pdfLaTeX twice in the paper directory on One-coupling.tex. The source includes its bibliography and uses the standard TeX Live mathpazo, Helvetica, Latin Modern, AMS, microtype, xcolor, titlesec, fancyhdr, geometry and hyperref packages.
+To typeset the paper use pdfLaTeX twice in the paper directory on One-coupling.tex. The source includes its bibliography. It uses the AMS article class (amsart) with fontenc, Latin Modern, amssymb, microtype, booktabs, geometry and hyperref.
 
 This is an AI-assisted research draft. Formal checking establishes the Lean proposition relative to the definitions and dependencies. It does not certify historical priority, the correct identification of the source question, or every sentence of the exposition.
