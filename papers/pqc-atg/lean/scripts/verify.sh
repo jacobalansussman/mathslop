@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+echo "=== 1. Lake build ==="
+lake build PQCATG
+
+echo "=== 2. Zero-cheat token scan ==="
+if grep -rnE '(^|[[:space:]])(sorry|admit|axiom|unsafe|implemented_by|native_decide|sorryAx|ofReduceBool)\b' PQCATG.lean PQCATG/; then
+  echo "ERROR: Forbidden cheat token found!"
+  exit 1
+fi
+echo "ZERO cheat tokens found."
+
+echo "=== 3. Strict -DautoImplicit=false -DwarningAsError=true ==="
+for f in \
+  PQCATG/BlindKummerIsogeny.lean \
+  PQCATG/QuaternionCoveringBarriers.lean \
+  PQCATG/UOVCrossCutAttack.lean \
+  PQCATG/SemaevSymmetrization.lean \
+  PQCATG.lean; do
+  echo "  Checking $f ..."
+  lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
+done
+
+echo "=== 4. #print axioms audit ==="
+TMP_AX="$(mktemp /tmp/check_axioms_pqcatg_XXXXXX.lean)"
+trap 'rm -f "$TMP_AX"' EXIT
+cat << 'EOF' > "$TMP_AX"
+import PQCATG
+#print axioms PQCATG.BlindKummerIsogeny.kummer_blind_v4_sign_scale_invariant
+#print axioms PQCATG.BlindKummerIsogeny.kummer_hadamard_duality_exact
+#print axioms PQCATG.BlindKummerIsogeny.blind_kummer_recovers_dual_theta_null_sq
+#print axioms PQCATG.BlindKummerIsogeny.gaudry_kummer_E_dual_identity
+#print axioms PQCATG.QuaternionCoveringBarriers.lipschitz_deep_hole_lb
+#print axioms PQCATG.QuaternionCoveringBarriers.lipschitz_arbitrary_weight_covering_lb
+#print axioms PQCATG.QuaternionCoveringBarriers.hurwitz_deep_hole_lb
+#print axioms PQCATG.QuaternionCoveringBarriers.hurwitz_arbitrary_weight_covering_lb
+#print axioms PQCATG.QuaternionCoveringBarriers.hurwitz_beats_lipschitz_covering_constant
+#print axioms PQCATG.UOVCrossCutAttack.uov_crossCut_gl_equivariant
+#print axioms PQCATG.UOVCrossCutAttack.uov_every_form_singular_when_o_gt_v
+#print axioms PQCATG.UOVCrossCutAttack.uov_crossCut_oil_tensor_kernel_lb
+#print axioms PQCATG.SemaevSymmetrization.semaev_f3_char2_sym_factor
+#print axioms PQCATG.SemaevSymmetrization.semaev_f3_char2_frob_comm
+#print axioms PQCATG.SemaevSymmetrization.semaev_f3_char2_zero_iff_frob
+EOF
+lake env lean "$TMP_AX"
+
+echo "=== 5. Fresh independent kernel replay (leanchecker) ==="
+lake env leanchecker --verbose --fresh PQCATG
+
+echo "=== ALL VERIFICATION CHECKS PASSED ==="
