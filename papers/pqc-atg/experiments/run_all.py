@@ -27,6 +27,9 @@ import bridge11_ecc_glv_jacobian_molien
 import bridge12_ecc_kummer_line_and_grouplaw
 import bridge13_ecc_semaev_transformer_barrier
 import bridge14_ecc_highdim_theta_molien
+import bridge15_dl_sca_noisy_molien_and_mlp
+import bridge16_dl_sca_tvla_bypass_and_neural_distinguisher
+import bridge17_ecdsa_neural_hnp_and_attention_attack
 
 
 def main():
@@ -57,7 +60,10 @@ def main():
     bridge12_ecc_kummer_line_and_grouplaw.main()
     bridge13_ecc_semaev_transformer_barrier.main()
     bridge14_ecc_highdim_theta_molien.main()
-    print("\nALL 27 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-14) PASSED.")
+    bridge15_dl_sca_noisy_molien_and_mlp.main()
+    bridge16_dl_sca_tvla_bypass_and_neural_distinguisher.main()
+    bridge17_ecdsa_neural_hnp_and_attention_attack.main()
+    print("\nALL 30 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-17) PASSED.")
 
 
 if __name__ == "__main__":

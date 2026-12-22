@@ -39,6 +39,9 @@ for f in \
   PQCATG/ECCKummerAndGroupLaw.lean \
   PQCATG/SemaevCompatibilityBarrier.lean \
   PQCATG/HigherDimThetaMasking.lean \
+  PQCATG/NoisyDLSCACollapse.lean \
+  PQCATG/MomentAttackBypass.lean \
+  PQCATG/ECDSALatticeNeuralSCA.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -164,6 +167,21 @@ import PQCATG
 #print axioms PQCATG.HigherDimThetaMasking.diag_sp2g_collapse_table_g1_to_g4
 #print axioms PQCATG.HigherDimThetaMasking.partial_hadamard_dim_g_involution
 #print axioms PQCATG.HigherDimThetaMasking.partial_hadamard_dim_g_linear
+#print axioms PQCATG.NoisyDLSCACollapse.boolean_3share_1st_2nd_order_tvla_zero
+#print axioms PQCATG.NoisyDLSCACollapse.boolean_3share_single_rail_factorial_leakage
+#print axioms PQCATG.NoisyDLSCACollapse.d_share_noisy_product_variance_exact
+#print axioms PQCATG.NoisyDLSCACollapse.noisy_product_snr_strict_antitone
+#print axioms PQCATG.NoisyDLSCACollapse.d_share_single_rail_multinomial_coeff
+#print axioms PQCATG.MomentAttackBypass.tvla5_bypass_exact_moments_match
+#print axioms PQCATG.MomentAttackBypass.tvla5_bypass_disjoint_supports_tv_one
+#print axioms PQCATG.MomentAttackBypass.tvla5_bypass_relu_piecewise_perfect
+#print axioms PQCATG.MomentAttackBypass.additive_noise_preserves_matched_moments
+#print axioms PQCATG.MomentAttackBypass.tvla5_bypass_survives_arbitrary_noise
+#print axioms PQCATG.ECDSALatticeNeuralSCA.ecdsa_hnp_linear_relation
+#print axioms PQCATG.ECDSALatticeNeuralSCA.hnp_target_short_vector_in_lattice
+#print axioms PQCATG.ECDSALatticeNeuralSCA.hnp_short_vector_norm_bound
+#print axioms PQCATG.ECDSALatticeNeuralSCA.attention_filtering_clean_batch_bound
+#print axioms PQCATG.ECDSALatticeNeuralSCA.hnp_secp256k1_leakage_thresholds
 EOF
 lake env lean "$TMP_AX"
 

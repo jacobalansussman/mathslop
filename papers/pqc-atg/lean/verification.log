@@ -1,7 +1,8 @@
 === 1. Lake build ===
-✔ [4191/4195] Built PQCATG.SemaevCompatibilityBarrier (1.3s)
-✔ [4193/4195] Built PQCATG (1.3s)
-Build completed successfully (4195 jobs).
+✔ [4195/4201] Built PQCATG.NoisyDLSCACollapse (1.4s)
+✔ [4197/4201] Built PQCATG.ECDSALatticeNeuralSCA (1.6s)
+✔ [4199/4201] Built PQCATG (1.5s)
+Build completed successfully (4201 jobs).
 === 2. Zero-cheat token scan ===
 ZERO cheat tokens found.
 === 3. Strict -DautoImplicit=false -DwarningAsError=true ===
@@ -29,6 +30,9 @@ ZERO cheat tokens found.
   Checking PQCATG/ECCKummerAndGroupLaw.lean ...
   Checking PQCATG/SemaevCompatibilityBarrier.lean ...
   Checking PQCATG/HigherDimThetaMasking.lean ...
+  Checking PQCATG/NoisyDLSCACollapse.lean ...
+  Checking PQCATG/MomentAttackBypass.lean ...
+  Checking PQCATG/ECDSALatticeNeuralSCA.lean ...
   Checking PQCATG.lean ...
 === 4. #print axioms audit ===
 'PQCATG.BlindKummerIsogeny.kummer_blind_v4_sign_scale_invariant' depends on axioms: [propext,
@@ -232,6 +236,33 @@ ZERO cheat tokens found.
 'PQCATG.HigherDimThetaMasking.diag_sp2g_collapse_table_g1_to_g4' depends on axioms: [propext]
 'PQCATG.HigherDimThetaMasking.partial_hadamard_dim_g_involution' depends on axioms: [propext, Quot.sound]
 'PQCATG.HigherDimThetaMasking.partial_hadamard_dim_g_linear' depends on axioms: [propext, Quot.sound]
+'PQCATG.NoisyDLSCACollapse.boolean_3share_1st_2nd_order_tvla_zero' depends on axioms: [propext, Quot.sound]
+'PQCATG.NoisyDLSCACollapse.boolean_3share_single_rail_factorial_leakage' depends on axioms: [propext, Quot.sound]
+'PQCATG.NoisyDLSCACollapse.d_share_noisy_product_variance_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.NoisyDLSCACollapse.noisy_product_snr_strict_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.NoisyDLSCACollapse.d_share_single_rail_multinomial_coeff' does not depend on any axioms
+'PQCATG.MomentAttackBypass.tvla5_bypass_exact_moments_match' depends on axioms: [propext]
+'PQCATG.MomentAttackBypass.tvla5_bypass_disjoint_supports_tv_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.MomentAttackBypass.tvla5_bypass_relu_piecewise_perfect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.MomentAttackBypass.additive_noise_preserves_matched_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.MomentAttackBypass.tvla5_bypass_survives_arbitrary_noise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.ECDSALatticeNeuralSCA.ecdsa_hnp_linear_relation' depends on axioms: [propext]
+'PQCATG.ECDSALatticeNeuralSCA.hnp_target_short_vector_in_lattice' depends on axioms: [propext, Quot.sound]
+'PQCATG.ECDSALatticeNeuralSCA.hnp_short_vector_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.ECDSALatticeNeuralSCA.attention_filtering_clean_batch_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.ECDSALatticeNeuralSCA.hnp_secp256k1_leakage_thresholds' does not depend on any axioms
 === 5. Fresh independent kernel replay (leanchecker) ===
 replaying PQCATG with --fresh
 === ALL VERIFICATION CHECKS PASSED ===

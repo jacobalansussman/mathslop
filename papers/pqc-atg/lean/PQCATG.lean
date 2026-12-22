@@ -24,6 +24,9 @@ public import PQCATG.Secp256k1GLVMask
 public import PQCATG.ECCKummerAndGroupLaw
 public import PQCATG.SemaevCompatibilityBarrier
 public import PQCATG.HigherDimThetaMasking
+public import PQCATG.NoisyDLSCACollapse
+public import PQCATG.MomentAttackBypass
+public import PQCATG.ECDSALatticeNeuralSCA
 
 @[expose] public section
 
