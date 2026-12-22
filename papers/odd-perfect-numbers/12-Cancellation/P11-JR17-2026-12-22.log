@@ -1,0 +1,13 @@
+p 5 connected cuts 2
+p 7 connected cuts 6
+p 11 connected cuts 30
+p 13 connected cuts 62
+p 17 connected cuts 254
+p 19 connected cuts 510
+p 23 connected cuts 2046
+epsilon 1 masks [(0, 0, 0, 0)]
+epsilon -1 masks [(0, 0, 0, 0), (0, 2, 2, 2), (2, 0, 0, 2), (2, 0, 2, 0), (2, 2, 0, 0)]
+quartic candidate density 3/5120
+sine independence witness at 5281 [(0, 0, 0, 0, 1), (0, 0, 0, 1, 0), (0, 0, 1, 0, 0), (0, 1, 0, 0, 0), (1, 0, 0, 0, 0)]
+local witness 419189 87104 [0, 119199, 102839, 143526, 70042] 253147 all 15 pair tests pass
+PASS. No global solution or nonexistence result inferred.
