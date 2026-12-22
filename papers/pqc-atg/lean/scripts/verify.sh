@@ -42,6 +42,7 @@ for f in \
   PQCATG/NoisyDLSCACollapse.lean \
   PQCATG/MomentAttackBypass.lean \
   PQCATG/ECDSALatticeNeuralSCA.lean \
+  PQCATG/NoSyntheticSideChannel.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -182,6 +183,12 @@ import PQCATG
 #print axioms PQCATG.ECDSALatticeNeuralSCA.hnp_short_vector_norm_bound
 #print axioms PQCATG.ECDSALatticeNeuralSCA.attention_filtering_clean_batch_bound
 #print axioms PQCATG.ECDSALatticeNeuralSCA.hnp_secp256k1_leakage_thresholds
+#print axioms PQCATG.NoSyntheticSideChannel.poly_bit_synthetic_sidechannel_degree_lb
+#print axioms PQCATG.NoSyntheticSideChannel.bivariate_ec_bit_sidechannel_degree_lb
+#print axioms PQCATG.NoSyntheticSideChannel.poly_ell_bit_sidechannel_degree_lb
+#print axioms PQCATG.NoSyntheticSideChannel.mov_pairing_embedding_degree_lb
+#print axioms PQCATG.NoSyntheticSideChannel.spectral_flatness_sparse_energy_lb
+#print axioms PQCATG.NoSyntheticSideChannel.no_synthetic_sidechannel_secp256k1_summary
 EOF
 lake env lean "$TMP_AX"
 

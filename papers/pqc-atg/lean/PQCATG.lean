@@ -27,6 +27,7 @@ public import PQCATG.HigherDimThetaMasking
 public import PQCATG.NoisyDLSCACollapse
 public import PQCATG.MomentAttackBypass
 public import PQCATG.ECDSALatticeNeuralSCA
+public import PQCATG.NoSyntheticSideChannel
 
 @[expose] public section
 

@@ -130,9 +130,9 @@ start("01 / Overview & Verification Standard",
 
 par("<b>Author:</b> Jacob A. Sussman (AI-assisted research draft, <font name='Courier'>mathslop/papers/pqc-atg</font>). "
     "All core theorems are kernel-verified in Lean 4 (<font name='Courier'>v4.37.1</font>, Mathlib <font name='Courier'>58f6e1ab</font>) "
-    "across <b>27 submodules + root export (5,068 lines, 130 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
+    "across <b>28 submodules + root export (5,294 lines, 136 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
     "zero custom axioms, strict <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, and fresh replay via "
-    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 30 Python 3.9+ stdlib experiments (+ compiled C99 NIST-I bench) pass.",
+    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 31 Python 3.9+ stdlib experiments (+ compiled C99 NIST-I bench) pass.",
     sz=10.3, lead=13.8, gap=8)
 
 par("<b>Honest Security Verdict.</b> None of the active NIST Round 2/3 public-key parameter sets we audited "
@@ -154,9 +154,9 @@ table([
     ["3. Kummer Side-Channel", "SQIsign2D, FESTA (live C/Rust)",
      "H4 covariance, deg-8/16 break (K=2), &amp; Molien+S4 collapse (495&rarr;85&rarr;69, breaking K=8 diag in 68 pts!); mult-free K=6/15 C bench.",
      "5 modules (24 thms)"],
-    ["4. DL-SCA, Probing &amp; TVLA Bypass", "Masking, 5th-Order TVLA, Neural HNP",
-     "5th-order TVLA bypass (TV=1.0, 8-ReLU), noisy d-share SNR &amp; single-rail d!, end-to-end Neural+Attention+LLL ECDSA key recovery, probing &amp; cold-boot.",
-     "7 modules (37 thms)"],
+    ["4. DL-SCA, TVLA Bypass &amp; Functor Walls", "Masking, 5th-Order TVLA, Neural HNP",
+     "5th-order TVLA bypass (TV=1.0), noisy d-share SNR, Neural+Attention+LLL ECDSA break, &amp; No-Synthetic-Side-Channel functor impossibility.",
+     "8 modules (43 thms)"],
     ["5. Optimal Rep., ECC &amp; High-Dim Theta", "secp256k1, P-256, Semaev, Dim-g",
      "EC phase diagram (&alpha;*=3/2), K-curve &amp; 1-pt C_d collapse, Kummer ladder, Semaev/Welch grokking audit, dim-g 2^C(g,2) theta erasure.",
      "8 modules (40 thms)"],
@@ -454,7 +454,7 @@ start("09 / Deep-Learning Side-Channel Analysis",
 
 par("Connecting <font name='Courier'>mathslop</font>'s neural-net / transformer parallels directly to physical side-channel analysis "
     "(noisy power/EM traces, Boolean d-share masking, TVLA certification, and ECDSA partial-nonce lattice attacks) yields three "
-    "machine-verified DL-SCA breakthroughs (<b>Bridges 15&ndash;17</b>, 15 Lean 4 theorems, 3 end-to-end pure-Python neural/LLL demos):")
+    "machine-verified DL-SCA &amp; functor-barrier breakthroughs (<b>Bridges 15&ndash;18</b>, 21 Lean 4 theorems, 4 end-to-end pure-Python audits):")
 
 par("<b>1. Boolean d-Share Noise Amplification, Single-Rail d! Leakage &amp; MLP Grokking (<font name='Courier'>NoisyDLSCACollapse.lean</font>, <font name='Courier'>bridge15</font>).</b> "
     "Averaging over uniform 3-share maskings (x<sub>1</sub>x<sub>2</sub>x<sub>3</sub>=s) annihilates all 1st- and 2nd-order marginals "
@@ -485,12 +485,19 @@ table([
     ["Trial 1 (sigma=0.22, 1st..5th TVLA = 0)", "209/240 (87.1%)", "20/22 (FAILS)", "27/28 (96.4%)", "EXACT d (2 draws)"],
     ["Trial 2 (sigma=0.22, 1st..5th TVLA = 0)", "217/240 (90.4%)", "19/22 (FAILS)", "28/28 (100.0%)", "EXACT d (1 draw)"],
     ["Trial 3 (sigma=0.22, 1st..5th TVLA = 0)", "209/240 (87.1%)", "21/22 (FAILS)", "28/28 (100.0%)", "EXACT d (1 draw)"],
-], [202, 74, 72, 76, 82], font_sz=7.6)
+], [202, 74, 72, 76, 82], font_sz=7.5, pad=3)
+
+par("<b>4. Why No Metamathematical Analog Breaks secp256k1 (<font name='Courier'>NoSyntheticSideChannel.lean</font>, <font name='Courier'>bridge18</font>).</b> "
+    "Physical leakage hands the attacker World-B integer bits for free; synthesizing them algebraically hits four proved functor walls: "
+    "1-bit univariate poly |S| &le; 2&middot;deg(f), bivariate K[E] |S<sub>c</sub>| &le; deg(N<sub>c</sub>), <i>l</i>-bit poly |S| &le; 2<sup><i>l</i></sup>&middot;deg(f) "
+    "(<b>deg &ge; 2<sup>251</sup></b> for 4-bit leakage on secp256k1 vs. 65 physical traces!), MOV ord<sub>n</sub>(p) | k, and s-sparse Parseval energy &le; s&middot;B&sup2;. "
+    "On E(F<sub>967</sub>) (|E|=907), 1-bit/4-bit/dlog ALL hit maximal deg <b>452/452</b>, ord=453, and 50% energy needs <b>92/453 heads</b>!",
+    sz=8.8, lead=11.8)
 end()
 
 # ================= PAGE 10: COMPLETE VERIFICATION MANIFEST =================
 start("10 / Verification Manifest",
-      "Complete Lean 4 Kernel Audit (130 Theorems, 30 Python Experiments)")
+      "Complete Lean 4 Kernel Audit (136 Theorems, 31 Python Experiments)")
 
 par("Every theorem in this paper is machine-verified under <font name='Courier'>papers/pqc-atg/lean/</font> via "
     "<font name='Courier'>scripts/verify.sh</font> (full transcript in <font name='Courier'>verification.log</font>): "
@@ -528,12 +535,13 @@ table([
     ["NoisyDLSCACollapse.lean", "129", "5", "3-share TVLA-0, single-rail d! leak, (1+v)^d-1 SNR decay"],
     ["MomentAttackBypass.lean", "121", "5", "5th-order TVLA bypass (TV=1), 8-ReLU comb, noise invariance"],
     ["ECDSALatticeNeuralSCA.lean", "132", "5", "ECDSA-HNP lattice containment, norm bound, Bernoulli filter"],
-    ["PQCATG.lean (root) — TOTAL", "5,068", "130", "28 files (all <= 300 lines), leanchecker --verbose --fresh exit 0"],
-], [156, 36, 32, 282], font_sz=6.4, pad=2.2)
+    ["NoSyntheticSideChannel.lean", "225", "6", "1/l-bit & K[E] deg walls (>= 2^251), MOV ord_n(p), Parseval LB"],
+    ["PQCATG.lean (root) — TOTAL", "5,294", "136", "29 files (all <= 300 lines), leanchecker --verbose --fresh exit 0"],
+], [156, 36, 32, 282], font_sz=6.2, pad=2.0)
 
-par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~50s, Python 3.9+ stdlib + clang -O3, "
-    "30 scripts with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib). "
-    "Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.", shade=True, sz=8.2, lead=10.6)
+par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~52s, Python 3.9+ stdlib + clang -O3, "
+    "31 scripts with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib). "
+    "Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.", shade=True, sz=8.0, lead=10.4)
 end()
 
 c.save()
