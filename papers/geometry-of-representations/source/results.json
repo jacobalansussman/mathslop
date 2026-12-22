@@ -1,0 +1,109 @@
+{
+  "ordered_triples": 3375,
+  "ordered_quadruples": 50625,
+  "witness": {
+    "grid": 256,
+    "p": [
+      48,
+      46,
+      37,
+      36,
+      28,
+      27,
+      18,
+      16
+    ],
+    "q": [
+      48,
+      45,
+      40,
+      34,
+      30,
+      24,
+      19,
+      16
+    ],
+    "top_two": [
+      94,
+      93
+    ]
+  },
+  "cases": {
+    "2": [
+      {
+        "order": 1,
+        "classes": 1,
+        "largest": 4,
+        "extra_bits": 2
+      },
+      {
+        "order": 2,
+        "classes": 4,
+        "largest": 1,
+        "extra_bits": 0
+      },
+      {
+        "order": 3,
+        "classes": 4,
+        "largest": 1,
+        "extra_bits": 0
+      },
+      {
+        "order": 4,
+        "classes": 4,
+        "largest": 1,
+        "extra_bits": 0
+      }
+    ],
+    "4": [
+      {
+        "order": 1,
+        "classes": 1,
+        "largest": 256,
+        "extra_bits": 8
+      },
+      {
+        "order": 2,
+        "classes": 190,
+        "largest": 5,
+        "extra_bits": 3
+      },
+      {
+        "order": 3,
+        "classes": 190,
+        "largest": 5,
+        "extra_bits": 3
+      },
+      {
+        "order": 4,
+        "classes": 256,
+        "largest": 1,
+        "extra_bits": 0
+      },
+      {
+        "order": 5,
+        "classes": 256,
+        "largest": 1,
+        "extra_bits": 0
+      },
+      {
+        "order": 6,
+        "classes": 256,
+        "largest": 1,
+        "extra_bits": 0
+      },
+      {
+        "order": 7,
+        "classes": 256,
+        "largest": 1,
+        "extra_bits": 0
+      },
+      {
+        "order": 8,
+        "classes": 256,
+        "largest": 1,
+        "extra_bits": 0
+      }
+    ]
+  }
+}

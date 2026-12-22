@@ -12,3 +12,5 @@ This series asks whether an ordinary decision problem with a quantum algorithm a
 | 6 | [Compression and lower bounds from the same cuts](EndBit-duality.pdf) | Matching rates for repeated tables with adaptive branches, a parity tradeoff and a width test for EndBit | [Source and checks](EndBit-duality-checks.zip) |
 
 Start with pages 6–8 of note 3 for the precise input checks and quantum upper bound. Each archive includes its own instructions. The [recursive arithmetic tensor geometry series](../recursive-atg/) gives related work on proof representation and tensor rank.
+
+[The Geometry of Mathematical Representations](../geometry-of-representations/) takes up the distinction in note 6 between representing a table and computing one answer. Its first note measures how much information to save when the later query is unknown.
