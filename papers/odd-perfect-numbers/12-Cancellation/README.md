@@ -1,14 +1,16 @@
 # Simultaneous prime cancellation and square numerators
 
-[Odd perfect numbers](../README.md) · [Download the 21–22 December 2026 notes and checks](Odd-perfect-cancellation-2026-12-22-DR15.zip)
+[Odd perfect numbers](../README.md) · [Through DR15](Odd-perfect-cancellation-2026-12-22-DR15.zip) · [PS16 ZIP](P11-public-2026-12-22-PS16.zip)
 
 These AI-assisted research drafts study the simultaneous exponent equations of a hypothetical odd perfect number. **The existence problem and the square-numerator conjecture remain open.** No priority claim or formal verification is implied. The public edition omits correspondence and internal review records.
 
 ## Reading guide
 
-Start with [shared suppliers](Shared-supply-2026-12-21-SF5.md) for the graph and [square numerators](Square-numerators-and-Euler-returns-2026-12-21-SN3.md) for the conjectural step. The singleton-root arguments treat restricted configurations. In the composite case, CK7 leads to normalized cyclotomic equations. The last four drafts study one of them, $\Phi_{11}(t)=11y^2$.
+Start with [shared suppliers](Shared-supply-2026-12-21-SF5.md) for the graph and [square numerators](Square-numerators-and-Euler-returns-2026-12-21-SN3.md) for the conjectural step. The singleton-root arguments treat restricted configurations. In the composite case, CK7 leads to normalized cyclotomic equations. The last five drafts study one of them, $\Phi_{11}(t)=11y^2$.
 
 For this equation, put $a=(t-1)/2$. DR15 splits a fixed valuation between the index and the product of pair sums. The split distinguishes three absolute values of the trace multiplier. Its sign remains undetermined. This controls primes in $a$ within the auxiliary problem. It supplies no general bound on simultaneous cancellation in $N$.
+
+[PS16](P11-positive-conjugates-2026-12-22-PS16.md) separates two cyclic products and forces a continued-fraction approximation. The proof and exact finite check exclude odd $1<t\le 10^{20000}$ in this auxiliary equation. The infinite tail remains open.
 
 The conductance estimate assumes a cut inequality. LP2 uses an external height assumption, and JR40 distinguishes a preprint-dependent conclusion from its classical argument. EQ8, ES10 and EQ11 use external elliptic-curve data. See each draft for precise dependencies and ranges. Later drafts may narrow open cases in earlier ones.
 
@@ -37,6 +39,7 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 | [Cyclic quintic descent (CQ13)](P11-cyclic-quintic-square-descent-2026-12-22-CQ13.md) | [Python](verify_P11_cyclic_quintic_CQ13.py) | [Output](P11_cyclic_quintic_CQ13_checks.log) |
 | [Six possible trace multipliers (TR14)](P11-six-channel-trace-compression-2026-12-22-TR14.md) | [Python](verify_P11_trace_channels_TR14.py) | [Output](P11_trace_channels_TR14_checks.log) |
 | [Discriminant and reflected resultant (DR15)](P11-discriminant-resultant-pressure-conservation-2026-12-22-DR15.md) | [Python](verify_P11_discriminant_resultant_DR15.py) | [Output](P11_discriminant_resultant_DR15_checks.log) |
+| [Positive conjugates and two cyclic products (PS16)](P11-positive-conjugates-2026-12-22-PS16.md) | [Python](verify_P11_PS16_20261222.py) | [Output](P11-PS16-2026-12-22.log) |
 
 ## Reproduction
 
@@ -45,8 +48,9 @@ Run the linked Python scripts from this directory with assertions enabled. Use P
 ```sh
 python3 -B verify_euler_free_cut_20261221.py --limit 1000000
 python3 -B verify_P11_discriminant_resultant_DR15.py
+python3 -B verify_P11_PS16_20261222.py
 ```
 
-All 20 Python programs completed successfully for this edition. The checks cover algebra, examples and bounded computations. The mathematical proofs and external classifications require separate review.
+The DR15 edition recorded successful runs of its 20 Python programs. The separate PS16 checker also passed. The checks cover algebra, examples and bounded computations. The mathematical proofs and external classifications require separate review.
 
-For SN3 see [Section 5](Square-numerators-and-Euler-returns-2026-12-21-SN3.md#5-finite-check-up-to-a-billion) for build commands and dependencies. The [scanner](scan_square_20261221_SN3.cpp) and [GMP audit](audit_square_20261221_SN3.cpp) agreed at the rerun limit of 250,000. The larger runs in the [scan log](scan_sn3.log) and [audit log](audit_sn3.log) are historical. The ZIP contains the drafts, code and archived output. The parent archive's SHA256SUMS covers the distributed files.
+For SN3 see [Section 5](Square-numerators-and-Euler-returns-2026-12-21-SN3.md#5-finite-check-up-to-a-billion) for build commands and dependencies. The [scanner](scan_square_20261221_SN3.cpp) and [GMP audit](audit_square_20261221_SN3.cpp) agreed at the rerun limit of 250,000. The larger runs in the [scan log](scan_sn3.log) and [audit log](audit_sn3.log) are historical. The DR15 ZIP contains the drafts, code and archived output. The parent archive's SHA256SUMS covers the distributed files.

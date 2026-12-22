@@ -1,0 +1,5 @@
+Unit map rows [[1, 1, 0, 1, 1], [0, 1, 1, 0, 1], [0, 1, 1, 1, 1], [1, 1, 1, 0, 0], [1, 0, 1, 0, 1]] determinant -3
+Sign allocations (minority, cuts 1, cuts 2) {(0, 0, 0): 2, (1, 2, 2): 10, (2, 2, 4): 10, (2, 4, 2): 10}
+Cyclotomic identity and unique root in (0.98,0.99) confirmed
+Convergents excluded: 19375 through denominator 10^ 10000
+PS16 checks passed. The unbounded case remains open.
