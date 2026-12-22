@@ -1,0 +1,21 @@
+Additional verification record, 22 December 2026
+One coupling for fractional Plünnecke inequalities
+Source commit ae7b9b26d7453a06a3c41c67aa076f131c713653
+One-coupling-verification.zip SHA256 38eb5f929cee561a51c8b2cfa60d716e627790ecdd0b3dd4e9a405a84527f925
+
+Lean 4.28.0, Mathlib 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+Command with the compiled project and pinned dependencies on LEAN_PATH
+LEAN_NUM_THREADS=2 leanchecker -v --fresh Compare
+
+replaying Compare with --fresh
+Exit code 0
+
+This additional run completed after the original release bundle was prepared.
+Lean's own kernel replayed the Compare module and its imported declarations
+starting from an empty environment, subject to leanchecker's standard
+exclusion of unsafe and partial declarations. All project Lean source files
+matched the release. The checker does not determine whether the reference
+statement matches the intended conjecture. That requires a separate review.
+
+To reproduce from the released sources with the dependencies installed,
+run CHECK_FRESH=1 bash verify.sh --cached as described in README.md.
