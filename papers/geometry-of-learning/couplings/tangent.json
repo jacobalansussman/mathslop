@@ -1,0 +1,202 @@
+[
+  {
+    "k": 3,
+    "scale_exponents": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "uncertified_errors_at_half": 5
+  },
+  {
+    "k": 3,
+    "scale_exponents": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "uncertified_errors_at_half": 7
+  },
+  {
+    "k": 3,
+    "scale_exponents": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "uncertified_errors_at_half": 6
+  },
+  {
+    "k": 3,
+    "scale_exponents": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "uncertified_errors_at_half": 7
+  },
+  {
+    "k": 4,
+    "scale_exponents": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "uncertified_errors_at_half": 6
+  },
+  {
+    "k": 4,
+    "scale_exponents": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "uncertified_errors_at_half": 6
+  },
+  {
+    "k": 4,
+    "scale_exponents": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "uncertified_errors_at_half": 6
+  },
+  {
+    "k": 4,
+    "scale_exponents": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "uncertified_errors_at_half": 6
+  },
+  {
+    "k": 5,
+    "scale_exponents": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "uncertified_errors_at_half": 12
+  },
+  {
+    "k": 5,
+    "scale_exponents": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "uncertified_errors_at_half": 13
+  },
+  {
+    "k": 5,
+    "scale_exponents": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "uncertified_errors_at_half": 10
+  },
+  {
+    "k": 5,
+    "scale_exponents": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "uncertified_errors_at_half": 12
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "unknowns": 72,
+  "scalar": 71,
+  "scalar_rank": 71,
+  "added_mixtures": 1,
+  "joint_rank": 72,
+  "separation": -138240,
+  "exact_weights": 72,
+  "determinant_digits": 521
+}

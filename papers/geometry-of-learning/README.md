@@ -1,5 +1,15 @@
 # The Geometry of Learning
 
+## When constraints interact
+
+MathSlop, Learning Note 5, 22 December 2026. AI-assisted draft for review.
+
+The outer response in Note 4 can now contain products of hidden row responses. Pages 3–5 show what survives a nonlinear response near the origin. Pages 6–8 prove a sharp threshold for identifying pair effects in the simple row model. Pages 9–14 show how alternating symmetries can hide three-way and higher effects. Some cases require mixing multiple internal response vectors before the final operation. Separate scalar queries cannot substitute for this access.
+
+Pages 20–22 turn the local rank test into an algorithm for sparse discovery. In a high-precision synthetic example the learner finds seven signed pairs among more than 15 quadrillion candidates using 39,476 scalar readings. All first-order effects vanish. The learner knows the individual feature rule, interaction order and a sparsity bound. The note gives no guarantee for general neural network training.
+
+[Paper](Couplings.pdf) · [Archive with figures](Couplings-checks.zip) · [Source and reproduction instructions](couplings/) · [Research agenda](../../RESEARCH-GOAL.md)
+
 ## Which interactions should a learner measure?
 
 MathSlop, Learning Note 4, 22 December 2026. AI-assisted draft for review.

@@ -1,0 +1,74 @@
+[
+  {
+    "k": 3,
+    "streams": 2,
+    "bound": 2,
+    "tasks": 3,
+    "scalar": 684,
+    "mixed": 45,
+    "weights": 60,
+    "zeros": 26,
+    "negatives": 9,
+    "design_attempts": 3
+  },
+  {
+    "k": 4,
+    "streams": 1,
+    "bound": 2,
+    "tasks": 3,
+    "scalar": 1149,
+    "mixed": 0,
+    "weights": 60,
+    "zeros": 25,
+    "negatives": 8,
+    "design_attempts": 3
+  },
+  {
+    "k": 5,
+    "streams": 1,
+    "bound": 2,
+    "tasks": 3,
+    "scalar": 1485,
+    "mixed": 0,
+    "weights": 60,
+    "zeros": 26,
+    "negatives": 10,
+    "design_attempts": 3
+  },
+  {
+    "k": 3,
+    "streams": 3,
+    "bound": 3,
+    "tasks": 3,
+    "scalar": 1023,
+    "mixed": 150,
+    "weights": 165,
+    "zeros": 117,
+    "negatives": 9,
+    "design_attempts": 3
+  },
+  {
+    "k": 4,
+    "streams": 2,
+    "bound": 3,
+    "tasks": 3,
+    "scalar": 1653,
+    "mixed": 150,
+    "weights": 165,
+    "zeros": 108,
+    "negatives": 20,
+    "design_attempts": 3
+  },
+  {
+    "k": 5,
+    "streams": 2,
+    "bound": 3,
+    "tasks": 3,
+    "scalar": 2157,
+    "mixed": 150,
+    "weights": 165,
+    "zeros": 108,
+    "negatives": 12,
+    "design_attempts": 3
+  }
+]

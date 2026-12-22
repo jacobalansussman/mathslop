@@ -1,0 +1,565 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{graphicx}
+\usepackage[letterpaper,left=0.93in,right=0.93in,top=0.99in,bottom=0.94in,headheight=16pt,headsep=21pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,mathpazo,fancyhdr,xcolor}
+\usepackage[scaled=0.91]{helvet}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When constraints interact},pdfauthor={Research draft for Jacob A. Sussman}}
+\definecolor{ink}{HTML}{142B45}
+\definecolor{teal}{HTML}{106863}
+\definecolor{tint}{HTML}{E5F4F1}
+\definecolor{muted}{HTML}{486174}
+\definecolor{amber}{HTML}{A34B20}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\footnotesize\color{teal} GEOMETRY OF OPTIMAL REPRESENTATIONS}
+\rhead{\sffamily\footnotesize\color{muted}LEARNING\quad /\quad 22 DEC 2026}
+\lfoot{\sffamily\footnotesize\color{muted}Research draft for independent review}
+\rfoot{\sffamily\bfseries\footnotesize\color{teal}LEARNING 05\qquad \thepage\ /\ 23}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{teal}\small #1}\par\vspace{-2pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\addvspace{5pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength\parskip{4pt}#1\end{minipage}}\par\endgroup\addvspace{4pt}}
+\newcommand{\cclass}[1]{\mathsf{#1}}
+\newcommand{\EQP}{\cclass{EQP}}\newcommand{\BQP}{\cclass{BQP}}\newcommand{\UP}{\cclass{UP}}
+\newcommand{\coUP}{\cclass{coUP}}\newcommand{\NP}{\cclass{NP}}\newcommand{\Pc}{\cclass{P}}
+\newcommand{\F}{\mathbb F}\newcommand{\B}{\{0,1\}}
+\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\diag}{diag}
+\newcommand{\qed}{\hfill\ensuremath{\square}}
+\newcommand{\avg}{\mathbb E}
+\raggedbottom
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Cor}{\operatorname{Cor}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\xf}{\mathcal X}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Rad}{\operatorname{rad}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\bit}{\mathsf{EndBit}}
+\newcommand{\wt}{\operatorname{wt}}
+\linespread{1.12}\begin{document}\color{ink}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\fig}[1]{\begin{center}\includegraphics[width=\linewidth]{#1.pdf}\end{center}}
+\newcommand{\taut}{\mathsf{TAUT}}
+\newcommand{\RP}{\mathsf{RP}}
+\newcommand{\ZPP}{\mathsf{ZPP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\Esc}{\mathsf{Escape}}
+\newcommand{\Trap}{\mathsf{Trap}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Pp}{\mathsf{P/poly}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert_\infty}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Mark}{\mathcal M}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\sg}{\{-1,1\}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\pos}{\mathbb R_{\ge0}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\bphi}{\Phi}
+\newcommand{\act}{\varphi}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ang}[1]{\left\langle #1 \right\rangle}
+\newcommand{\coef}[1]{\left[#1\right]}
+{\sffamily\bfseries\color{teal}\small THE GEOMETRY OF LEARNING\quad /\quad RESEARCH NOTE 5}\par
+\vspace{8pt}
+{\sffamily\bfseries\fontsize{25}{27}\selectfont When constraints interact\par}
+\vspace{7pt}
+{\large\color{muted}What a learner can detect, explain and use without additivity}\par
+
+Two constraints may matter only when both are active. If we observe just the final score, can we learn which pair made the difference? The answer depends on a symmetry of the measurements. In one example two lists of 36 positive interactions each give identical answers at \emph{every} ordinary query.
+
+\panel{\lead{Sharp threshold.} Give each $k$-element set $A$ the response $(\sum_{i\in A}z_i)^p$. For $k\ge2$, every quadratic coupling of these responses is uniquely determined by its scalar output in all dimensions exactly when $2p\ge3k$. Above the threshold there is an explicit inverse. Below it no number of queries always suffices.}
+
+\fig{threshold}
+{\small\color{muted}Left, a power of four falls short for triples of coordinates. Right, a stream supplies one independently chosen response vector before the nonlinear operation. Using more than one stream requires additional access to the system.}\par
+
+\subh{Three levels of the result}
+Pages 2--5 recover the underlying task near the origin. Pages 6--14 determine when the higher interactions themselves are identifiable. Pages 15--19 give a controller and tests. Pages 20--22 find sparse interactions without listing the candidates. The results concern structured models with specified access. No general neural training theorem or complexity-class resolution is claimed.
+
+{\small\color{muted}AI-assisted MathSlop research draft for Jacob A. Sussman. No formal verification or priority claim. The code and arguments are provided for independent checking.}
+\newpage
+\sect{02\quad /\quad MODEL}{Replace a sum by an unknown function}
+In Learning Notes 3 and 4 [1], each row contributes a nonnegative local response. We retain the same individual response. For the sharp threshold we take $k$ \emph{distinct} indices per row. Identical rows are consolidated. A hidden family $\HH$ consists of subsets of $[n]$ of size $k\ge3$. Write $m=|\HH|$ and
+\[
+ d=2\lfloor k/2\rfloor,\quad p=2d,\quad
+ C_3=64,\qquad C_k=4(4k)^d\quad(k\ge4).
+\]
+Use $L_A(z)=\sum_{i\in A}z_i$ and
+\[
+ P_k(u,t)=u^{d-k+1}\prod_{j=1}^{k-1}(u-(k-2j)t),\qquad
+ \Phi_A(z,t)=P_k(L_A(z),t)^2.
+\]
+At $t=0$ we have $\Phi_A=L_A^p$. Each response is homogeneous of degree $p$ in $(z,t)$. The signal observed on the zero-bypass slice is
+\[
+\begin{split}
+ B_k(z,t)&=(1-t^p)^2+C_k\sum_i(z_i^2-t^2)^d,\\
+ \Y(z,t)&=B_k(z,t)+C_k F\big((\Phi_A(z,t))_{A\in\HH}\big).
+\end{split}
+\]
+We assume $F(0)=0$. The old model had $F(y)=\sum_A w_Ay_A$. Here $F$ may contain signed products, repeated factors or smooth nonpolynomial terms, subject to each result's hypotheses. The signal need not be globally nonnegative for arbitrary signed $F$.
+
+\panel{\lead{What counts as an ordinary measurement?} Choose a single $(z,t)$ in a neighborhood of zero and receive one scalar. One can repeat this adaptively. Choosing two inputs and receiving two separate scalar answers is still ordinary access. Mixing the two \emph{internal} responses before $F$ acts is a different experiment.}
+
+We will distinguish three questions. Is the observed map distinguishable from an additive one? Are the individual coefficients uniquely identified? Can we preserve every future score even when those coefficients are ambiguous?
+\newpage
+\sect{03\quad /\quad THE TANGENT MODEL}{The local problem survives nonlinear feedback}
+Let $s$ be the bypass coordinate of Note 3. Replace $1-t^p$ by $1-t^p+s^p(1-2s^2)$ in $B_k$ and keep the other terms fixed. The origin has value one, and $(0,0,1)$ has value zero.
+
+\panel{\lead{Theorem 1.} Suppose $F(y)\ge\frac12\max_A y_A$ near zero on the nonnegative orthant, with the maximum over no rows defined as zero. The origin admits arbitrarily small improvements exactly when some sign assignment mixes both signs on every row. In the opposite case it is a strict local minimum.}
+
+This permits the maximum itself and other nondifferentiable couplings. It uses a lower bound on the response to a violation. A numerical constant can matter here.
+
+\lead{Proof.} For a valid assignment $v$, use $z=tv$, $s=0$. The indices on any row sum to a mixed value times $t$. Hence all responses vanish and the loss is $(1-t^p)^2$.
+
+Put $M=\max(\norm z,|t|)>0$. If
+\[
+ C_k\left(\sum_i(z_i^2-t^2)^d+F(\Phi)\right)<2M^p,
+\]
+then $C_k(\sum_i(z_i^2-t^2)^d+\max_A\Phi_A)<4M^p$. Thus $|z_i^2-t^2|<\eta M^2$ with $\eta=1/4$ for $k=3$ and $1/(4k)$ otherwise. It follows that $t^2>(1-\eta)M^2$ and $z_i^2>(1-2\eta)M^2$.
+
+A monochromatic row would have absolute sum above $3M/\sqrt2$ for $k=3$, or above $(k-1/2)M$ otherwise. Every linear factor of $P_k$ then has magnitude greater than $M$. This contradicts the bound on $\Phi_A$. The signs must be valid.
+
+With no valid signs the displayed penalty is therefore at least $2M^p$. Put $a=s^p(1-2s^2)$. The loss minus one is bounded below by $2(M^p-t^p)+2a+(a-t^p)^2$, strictly positive at every sufficiently small nonzero point, including the case $M=0$ by direct evaluation.\qed
+\newpage
+\sect{04\quad /\quad LEARNING THE FIRST LAYER}{What can be seen by changing the scale?}
+If $F(y)=w\cdot y+o(\norm y)$ with every $w_A\ge1$, the hypothesis of Theorem 1 holds in a small neighborhood. Ratios of coordinates need not be known. In contrast, if $F(y)=\sum_A y_A^2$, then every sign ray gives $1-2t^p+O(t^{2p})$. Even an impossible row list admits local improvement. The order of the leading response changes the task itself.
+
+\subh{Separating a polynomial by degree}
+Suppose $F=\sum_{r=1}^R F_r$ is polynomial with homogeneous parts $F_r$. The scaling law is
+\[
+ \Y(\lambda z,\lambda t)-B_k(\lambda z,\lambda t)
+       =C_k\sum_{r=1}^R\lambda^{pr} F_r(\Phi(z,t)).
+\]
+Once $k$ is known, $R$ distinct positive scales suffice for exact interpolation since the constant term vanishes. This separates orders even when their contributions have opposite signs.
+
+\subh{Identifying the arity}
+Assume $3\le k\le K$, $w_A\ge1$, $n\ge1$, and exact data. Interpolate the two curves with $(z,t)=(\one,0),(0,1)$ at scales in $[0,1/2]$ up to degree $2K\max(2,R)$. The first nonconstant degree in the first curve is $p$ by positivity. Put $d=p/2$. If $d=2$ then $k=3$. Otherwise the coefficient of $\lambda^p$ on the second curve, plus two, is $C_d n$ for $k=d$ and at least $C_{d+1}n$ for $k=d+1$. Indeed $P_d(0,1)=0$ for even $d$.
+
+\panel{\lead{Transfer to the earlier learner.} An ordinary query of Note 4 can now be simulated by retaining the linear part $F_1$ and restoring the known baseline. For positive integer weights this permits the same recursive support discovery. Each simulated reading costs at most $R$ scalar probes after calibration.}
+
+A row occurring only in higher-order products can be invisible at this stage. For such rows we need a candidate dictionary, which can include all $\binom nk$ simple rows for known $k$. Page 17 tests this case.
+\newpage
+\sect{05\quad /\quad NOISY AND NONPOLYNOMIAL RESPONSES}{An interval of informative scales}
+Let $k$ be known and take $t=0$. Assume $|F(y)-w\cdot y|\le B\norm y^{1+\alpha}$ near zero, $\alpha>0$. The measurement of $F$ after subtracting the baseline and dividing by $C_k$ has absolute error at most $\delta$. Use indicator vectors $\one_S$ at scale $\lambda>0$ small enough to stay within this neighborhood.
+
+\panel{\lead{Proposition 2.} Set
+\[
+ D_{k,p}=\sum_{j=0}^k(-1)^{k-j}\binom kj j^p.
+\]
+For each candidate $A$ of size $k$, let $\widehat w_A$ be the alternating sum over $S\subseteq A$ of measured $F(\Phi(\lambda\one_S,0))$ with sign $(-1)^{k-|S|}$, divided by $\lambda^pD_{k,p}$. Then
+\[
+ |\widehat w_A-w_A|
+ \le\frac{2^k}{D_{k,p}}\left(Bk^{p(1+\alpha)}\lambda^{p\alpha}
+                                  +\delta\lambda^{-p}\right).
+\]}
+
+\lead{Proof.} A different $k$-set misses an index of $A$. Toggling that index cancels its leading contribution in the alternating sum. For $A$ itself the factor is $D_{k,p}$, the number of onto maps from $p$ positions to $k$ symbols by inclusion-exclusion. It is positive for $p\ge k$. Sum the $2^k$ error bounds, using $\norm{\Phi}\le(\lambda k)^p$.\qed
+
+For integer weights a bound below $1/2$ certifies rounding, including absent rows. For positive $B,\delta$ the unconstrained optimum satisfies
+\[
+       \lambda^{p(1+\alpha)}=\delta/\big(\alpha B k^{p(1+\alpha)}\big).
+\]
+The right side must be compatible with the permitted scale. This estimator is exhaustive over $k$-sets. It shows how to control a nonlinear remainder, without asserting a dimension-free cost.
+
+Small probes suppress the interactions we are trying to separate. At very small scales the division by $\lambda^p$ amplifies the measurement noise instead. Page 18 tests this tradeoff.
+\newpage
+\sect{06\quad /\quad IDENTIFYING PAIRS}{A sharp threshold in the power of a row}
+For this theorem let $p$ be any positive integer, independent of Note 4's choice. Let $k\ge2$. Consider all unordered pairs with repetition of $k$-element subsets of $[n]$. Write $L_A(z)=\sum_{i\in A}z_i$.
+
+\panel{\lead{Theorem 3.} The family
+\[
+         \{L_A(z)^p L_B(z)^p:\{A,B\}\text{ an unordered pair}\}
+\]
+is linearly independent over the reals for every $n$ if and only if
+\[
+                         2p\ \ge\ 3k .
+\]
+When $2p<3k$ two different nonnegative integer mixtures can agree identically. The obstruction holds even for distinct rows in each pair.}
+
+\subh{Reduce to a single union}
+Choose a union $U=A\cup B$. Write $I=A\cap B$, $P=A\setminus I$, $Q=B\setminus I$, with $|I|=l$, $|P|=|Q|=a=k-l$. A monomial involving every coordinate in $U$ can only come from pairs whose union contains $U$. Process unions from large to small, subtracting the contributions already found. It suffices to separate the pairs with this exact union by such monomials.
+
+The diagonal case $a=0$ has just one column, with nonzero full-support part for $2p\ge3k$. Assume $a>0$. Introduce auxiliary scalars $s,t$ and, for a candidate pair, assign
+\[
+ u_i=s\ (i\in P),\qquad u_i=t\ (i\in Q),\qquad
+ u_i=s+t\ (i\in I).
+\]
+For any homogeneous polynomial $H$ in the $u_i$ of degree $2p$, the constant-coefficient differential operator $H(\partial_z)$ satisfies
+\[
+ H(\partial_z)L_A^pL_B^p=(p!)^2[s^pt^p]\,H(u).
+\]
+Indeed apply the operator to $\exp(sL_A+tL_B)$ at $z=0$. Requiring $\prod_{i\in U}u_i$ as a factor restricts the test to full-support monomials. The task is to design $H$ that isolates one intersection and one split.
+\newpage
+\sect{07\quad /\quad THE INVERSE}{First identify the overlap, then the split}
+The following expressions in the formal coordinates evaluate to $s+t$ and $st$ for every candidate in this union.
+\[
+     S=\frac1k\sum_{i\in U}u_i,\qquad
+     T=\frac{kS^2-\sum_{i\in U}u_i^2}{2a}.
+\]
+Fix a target intersection $I_0$ of size $l$. For an even set $J\subseteq U\setminus I_0$ with $|J|\le a$, use
+\[
+ H_J=\left(\prod_{i\in U}u_i\right)
+     \left(\prod_{i\in I_0}(u_i^2-Su_i+T)\right)
+     \left(\prod_{i\in J}(2u_i-S)\right)S^{2p-|U|-2l-|J|}.
+\]
+The exponent is nonnegative since $|U|+2l+|J|\le3k$. This is where the threshold enters.
+
+\subh{The overlap filter}
+The quadratic factor vanishes at $s,t$ and equals $st$ at $s+t$. Thus only candidates with $I=I_0$ survive. On those candidates put $\epsilon_i=1$ on $P$ and $-1$ on $Q$. Substitution gives
+\[
+ H_J(u)=(st)^k(s+t)^{2b-|J|}(s-t)^{|J|}
+                                     \prod_{i\in J}\epsilon_i,\qquad b=p-k.
+\]
+After extracting the central coefficient, the scalar multiplying the sign product is nonzero. For $|J|=2h$, the coefficient of $x^b$ in $(1+x)^{2b-2h}(1-x)^{2h}$ is
+\[
+ \frac{(-1)^h 2^{2b}}{2\pi}\int_0^{2\pi}
+      \cos^{2b-2h}(\theta/2)\sin^{2h}(\theta/2)\,\dd\theta\ne0.
+\]
+This follows by averaging against $e^{-ib\theta}$ on the unit circle.
+
+\subh{The split filter}
+Divide by the known scalars. For the target half $P_0$, sum the resulting tests over all even $J\subseteq P_0$ and multiply by $2^{1-a}$. The result is the indicator that the signs on $P_0$ all agree, by expanding $\prod(1+\epsilon_i)+\prod(1-\epsilon_i)$. Since both halves have size $a$, this selects exactly the desired unordered split. This proves sufficiency.\qed
+\newpage
+\sect{08\quad /\quad THE OBSTRUCTION}{Antisymmetry consumes degree}
+If a polynomial changes sign under every transposition of a block of $b$ coordinates, it vanishes when any two are equal. Hence it is divisible by the product of their $\binom b2$ differences. These distinct linear factors also accumulate across disjoint blocks. We will build a formal sum with nonzero coefficients whose evaluated degree cannot pay for them.
+
+\subh{An even number of positions}
+Use $k$ disjoint blocks of three vertices. In each block assign the roles $A$ only, $B$ only and neither, one role per vertex. Sum the resulting products $L_A^pL_B^p$ over all assignments of roles with the product of the permutation signs. The sum alternates separately in each block. Any nonzero result would have degree at least $3k$.
+
+As a formal sum over unordered pairs it is nontrivial. The two assignments giving a pair differ by exchanging $A$ and $B$ in all blocks. Their signs agree since $k$ is even. Thus every included pair has coefficient $+2$ or $-2$ before dividing by two.
+
+\subh{An odd number of positions}
+For odd $k\ge3$, use $k-2$ of the three-vertex blocks and one four-vertex block with the additional role of belonging to both rows. Each row has $k$ vertices. The exchange sign is $(-1)^{k-1}=1$. The degree requirement is
+\[
+                         3(k-2)+6=3k.
+\]
+In either case, if $2p<3k$ the polynomial vanishes identically. Move its negative terms to the other side to obtain two positive mixtures. This proves necessity in Theorem 3.\qed
+
+\panel{\lead{Why the obstruction survives extra scalar probes.} The proof only needs each row response to be the same polynomial of degree at most $p$ in its row sum. Extra shared parameters can be kept fixed during alternation. Thus the ambiguity for $k=3,p=4$ survives arbitrary $t$ in the original $\Phi_A(z,t)$, even off the zero slice.}
+
+Failure is a worst-case statement about dimensions. This construction uses $3k$ coordinates for even $k$ and $3k-2$ for odd $k$. A smaller dictionary may be identifiable.
+\newpage
+\sect{09\quad /\quad MEASUREMENT ACCESS}{When do multiple inputs help?}
+Call one independently chosen input a \emph{stream}. With $c$ streams the stronger instrument can evaluate
+\[
+           F\left(\sum_{j=1}^c \lambda_j\Phi(z^{(j)},t_j)\right).
+\]
+The weights and inputs can vary on open sets. We assume access to the mixed response after removing any known baseline. Coefficient interpolation needs only finitely many choices. One stream is equivalent, for polynomial identifiability here, to ordinary queries by homogeneity and scaling. Separate scalar outputs cannot in general simulate the stronger instrument.
+
+\panel{\lead{Theorem 4.} For the powers of Note 4, the minimum stream count guaranteeing recovery of an arbitrary polynomial of degree at most $r$ with zero constant term, uniformly over simple row dictionaries, is as follows for $r\le3$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Coordinates per row & Linear & Through pairs & Through triples\\\midrule
+$k=3$ & 1 & 2 & 3\\
+$k\ge4$ & 1 & 1 & 2\\\bottomrule
+\end{tabular}
+\end{center}
+In all orders $r$, $r$ streams suffice for $k=3$, and $\ceil{r/2}$ suffice for $k\ge4$.}
+
+\subh{Proof of the upper bounds}
+Write $F_j(y)=T_j(y,\ldots,y)$ with $T_j$ a symmetric $j$-linear form. The coefficient of $\lambda_1^{b_1}\cdots\lambda_c^{b_c}$, where $\sum b_i=j$, is the evaluation of $T_j$ with each input repeated $b_i$ times, multiplied by $j!/\prod b_i!$.
+
+The single vectors $\Phi(z,0)$ span the row space since the degree-$p$ powers are independent by the finite difference on page 5. When $2p\ge3k$, the squares $\Phi(z,0)^{\otimes2}$ span the symmetric square by Theorem 3. For each slot group independently, take $b_i=1$ or, where permitted, $b_i=2$. Spanning in each group recovers all entries of the tensor, since $T_j$ is symmetric within every pair. This gives the upper bounds.\qed
+\newpage
+\sect{10\quad /\quad THREE-WAY EFFECTS}{Why a single stream always fails at order three}
+The pair lower bounds are on page 8. For three rows $A,B,C$, each coordinate can have one of eight membership patterns. Use alternating blocks again, this time with two types.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Patterns used once per block & Vertices & Added size per row & Degree cost\\\midrule
+All except $111$ &7&3&21\\
+All eight &8&4&28\\\bottomrule
+\end{tabular}
+\end{center}
+A transposition of two row names swaps two pairs of patterns in either block. It preserves the permutation sign. Once the roles are summed with alternating signs, each unordered triple occurs six times with the same sign. The formal relation is nonzero.
+
+Every $k\ge3$ except five is a sum of threes and fours. Take corresponding disjoint blocks. Their degree cost is $7k$, greater than the available $3p\le6k$. For $k=5$ use one eight-vertex block and add a single fixed vertex common to all rows. The cost 28 still exceeds $3p=24$. This proves single-stream failure for every $k$.
+
+\subh{Why two streams still fail for $k=3$}
+Use the seven-vertex construction. Expand the product of the three mixed responses. Pure terms vanish by the previous argument. For each mixed term one row uses one stream and the other two use the other stream. Fix the name and actual vertex set of the lone row.
+
+Among the four vertices outside it the two remaining row names have all four membership patterns. Inside it the remaining three patterns are $00,10,01$. The lone response is constant over these role permutations. The pair contribution on the other stream alternates on both blocks and would need degree at least
+\[
+                            \binom42+\binom32=9.
+\]
+It has degree at most $2p=8$. It vanishes for every choice of the lone row. This proves the last lower bound of Theorem 4.\qed
+
+{\small\color{muted}The proofs compare formal coefficient lists before evaluation. All lower bounds can be realized with nonnegative integer coefficients on each side, even with a common positive linear term added.}
+\newpage
+\sect{11\quad /\quad RECURSIVE SYMMETRY}{A matching result at arbitrarily high orders}
+The same argument can be applied to the assignment of rows to streams itself. The inner symmetry acts on vertices. The outer symmetry acts on all membership patterns left undetermined by the other streams.
+
+\panel{\lead{Theorem 5.} Fix $r\ge3$. If $k$ is a positive multiple of $2^{r-1}$, the exact worst-case stream count through order $r$ for the powers of Note 4 is $\ceil{r/2}$.}
+
+\lead{Proof.} Use $b=k/2^{r-1}$ disjoint blocks, each with all $2^r$ binary membership patterns of $r$ named rows. Alternate over the patterns in every block. Each row has size $k$. Interchanging two row names exchanges $2^{r-2}$ pairs of patterns per block, an even number. Each unordered product therefore occurs $r!$ times with the same sign.
+
+Suppose fewer than $\ceil{r/2}$ streams are available. In every term of the expansion assigning the $r$ row factors to streams, some stream has $h\ge3$ factors. Hold fixed each vertex's memberships in the other $r-h$ rows. For each block this partitions the vertices into $2^{r-h}$ groups, each of size $2^h$. Within each group the $h$ remaining membership bits can still be freely permuted.
+
+All other streams are constant under those permutations. The selected stream would have to supply alternating degree at least
+\[
+ b\,2^{r-h}\binom{2^h}{2}=k(2^h-1)>2kh\ge ph .
+\]
+Thus each term vanishes after alternation. Apply the upper bound from page 9.\qed
+
+\subh{What this proves about the hierarchy}
+An unlimited number of calls with a fixed stream count cannot identify arbitrary interaction orders uniformly over row sizes. The example grows exponentially in $r$. The argument gives no matching lower bound for every fixed $k$ as $r$ grows. For any specified finite pair of parameters the next page gives an exact test.
+\newpage
+\sect{12\quad /\quad A FINITE TEST}{How to decide identifiability in every dimension}
+Fix $k,p,r,c$ with a polynomial response depending only on its row coordinates and the common auxiliary variable. Require equivariance under coordinate relabeling. Use a separate formal weight for each stream as on page 9. For homogeneous order $r$, form the following matrix for each $u=k,\ldots,rk$.
+
+\begin{enumerate}
+\item Columns are multisets of $r$ simple rows on $[u]$ whose union is all of $[u]$.
+\item Expand the product of their mixed responses in the inputs, stream weights and any shared scalar parameters.
+\item Retain the coefficients only of monomials using every vertex at least once across the streams. Shared parameters do not count as vertices.
+\end{enumerate}
+
+\panel{\lead{Theorem 6.} All such matrices have full column rank if and only if order $r$ is identifiable for all $n$. A failed block on $u$ vertices produces an exact collision on at most $2u$ vertices.}
+
+\lead{Proof.} For sufficiency, descend by the size of the union as on page 6. Once larger unions are removed, the retained coefficients on a given union involve exactly its columns.
+
+For necessity, take a nonzero formal combination in the failed block. Its evaluated polynomial has only monomials missing at least one vertex. Replace every vertex $i$ by a choice of twins $i^0,i^1$, making the same choice in every row containing $i$. Sum the $2^u$ relabelings with signs $(-1)^{\sum_i b_i}$. Each evaluated monomial cancels against the choice at any missing vertex. Every original formal product used every vertex, so the selected twin of each vertex can be read off from its union. Different choices cannot cancel the formal coefficients. This is a genuine nonzero relation.\qed
+
+\subh{Interpretation}
+A failed test of a single block is not necessarily a collision on that very set of vertices. Lower-support coefficients might distinguish it there. The twin construction makes the loss of information global. The test is finite for fixed parameters and can be large. It is a classification criterion, not a bound uniform in the order.
+\newpage
+\sect{13\quad /\quad A SECOND WAY TO GAIN ACCESS}{One stream with a much higher power}
+Changing the sensor itself is another way to change the problem. Here take pure powers $L_A^p$. The following coarse bound uses classical Wronskian reasoning [4,5]. It is useful because it does not grow with ambient dimension.
+
+\panel{\lead{Proposition 7.} Let $H=\sum_{j=1}^k\binom{rk}{j}$ and $N=\binom{H+r-1}r$. At fixed $k,r$ a single stream suffices to identify order $r$ whenever $p>N(N-2)$.}
+
+\lead{Proof.} For a union $U$, project onto monomials using all vertices by inclusion-exclusion over restrictions setting coordinates to zero. Every nonzero resulting term is a power
+\[
+                (L_{S_1}\cdots L_{S_r})^p
+\]
+with each $S_i$ nonempty of size at most $k$. There are at most $N$ distinct bases. Nonproportionality follows from uniqueness of factorization. In particular, an original product covering $U$ cannot appear from a proper restriction. It suffices that all distinct powers in this enlarged dictionary are independent.
+
+Restrict to a generic affine line. The linear forms have nonzero slopes and pairwise distinct roots, since each excluded coincidence imposes a nonzero polynomial equation on the line parameters. Suppose a minimal relation uses $q$ powers. Divide out the common polynomial factor of the bases. The remaining bases $g_i$ have equal degree $D>0$, no common root and no proportional pair.
+
+The Wronskians of any $q-1$ powers are nonzero and proportional by minimality. Indeed independence implies a nonzero Wronskian in characteristic zero, as is also seen by eliminating to distinct leading degrees. A column for $g_i^p$ is divisible by $g_i^{p-q+2}$. At each root omit an index whose base does not vanish there. The common Wronskian is thus divisible by $\prod_i g_i^{p-q+2}$. Its degree satisfies
+\[
+             qD(p-q+2)\le\deg W\le(q-1)Dp .
+\]
+Hence $p\le q(q-2)$, a contradiction. Apply Theorem 6.\qed
+
+This bound is very loose. In particular the sharp pair result on page 6 is far smaller. A larger power also changes numerical conditioning.
+\newpage
+\sect{14\quad /\quad EXACT TESTS}{What happens right at the pair threshold?}
+For a fixed union $U$ and intersection size $l$, consider exponents $\alpha_i\ge1$ of total degree $2p$. Expansion of $L_A^pL_B^p$ gives its coefficient after multiplying by $\prod_i\alpha_i!/(p!)^2$ as
+\[
+       \binom{\sum_{i\in I}\alpha_i}{p-\sum_{i\in P}\alpha_i}.
+\]
+Indeed the $A$-only coordinates must be supplied by the first factor. Split the remaining exponents on the intersection between the two factors and use the binomial convolution. Take out-of-range entries to be zero.
+
+\fig{ranks}
+{\small\color{muted}Exact rational ranks of the full-union blocks divided by the number of columns. The last tick in each plot is the diagonal. Labels mark deficient blocks. Each teal power is the smallest one that works for every dimension.}
+
+\subh{The first ambiguous case from Note 4}
+For $k=3$, $p=4$, a union of five vertices has one shared coordinate. The full-support matrix has 35 rows and 15 columns, but rank 10. Raising $p$ to five gives rank 15. Theorem 6 guarantees an obstruction on at most ten vertices. The alternating construction uses just seven.
+
+The experiment in \texttt{blocks.py} checks every overlap for $k=2,3,4$ immediately below and at the threshold. It also checks the signs of 1,326 central coefficients from page 7 for $0\le h\le b\le50$. The universal claims use the proofs.
+\newpage
+\sect{15\quad /\quad WHAT CAN BE LEARNED?}{A controller that diagnoses its own ambiguity}
+For a chosen dictionary form the finite vector $v(x)$ of candidate monomial values at an allowed probe $x$. Include the linear terms if they have not already been removed. Write $\theta$ for the unknown coefficients. The corrected response equals $v(x)^\top\theta$. Define
+\[
+             S=\operatorname{span}\{v(x):x\text{ allowed}\}.
+\]
+Fit a basis of $S$ from synthetic evaluations before any live query. For a deterministic construction a Cartesian grid with more points per variable than the individual polynomial degrees spans $S$ by interpolation. This grid may be enormous. When a full-rank design is possible, sampled probes with an exact full-rank check are a practical alternative on small dictionaries.
+
+\panel{\lead{Theorem 8.} Exactly $\dim S$ scalar measurements are necessary and sufficient to identify the full observable map for arbitrary real coefficients and noiseless replies. A linear target $a^\top\theta$ is identifiable precisely when $a\in S$.}
+
+\lead{Proof.} Query any basis. Every functional in its span is now known by linear combination. A coefficient shift in $S^\perp$ changes no answer. For a lower bound follow a deterministic adaptive controller on the all-zero transcript. Fewer than $\dim S$ probe vectors leave a nonzero vector in $S$ orthogonal to all of them. It gives the same transcript but a different map.\qed
+
+\subh{How the learner chooses stronger probes}
+For a finite allowed design matrix $V$ with probe rows, test feasibility of $V^\top b=a$. If infeasible, a vector $u$ with $Vu=0$, $a^\top u\ne0$ certifies a blind direction for this design. A new probe with $v(x)^\top u\ne0$ removes that ambiguity. To rule out every ordinary probe requires a spanning argument or an identity, not just failure on a sample.
+
+Where feasible, minimizing $\|b\|_1$ bounds target error by $\delta\|b\|_1$ at entrywise noise $\delta$. This is the linear recovery criterion of Note 4. A nonzero determinant alone gives no useful precision guarantee.
+
+A nonzero observable component of degree above one detects nonadditivity. Yet adding the kernel polynomial on page 8 to a linear $F$ leaves all ordinary answers unchanged.
+\newpage
+\sect{16\quad /\quad A SEPARATING EXPERIMENT}{Seventy-one answers and one new measurement}
+Take the four-vertex and three-vertex blocks from page 8 for $k=3$. There are $4!3!/2=72$ distinct unordered pairs. The alternating signs divide them into two disjoint lists of 36. The ordinary outputs are exactly equal as polynomials, including at nonzero $t$.
+
+\panel{\lead{Exact rank certificate.} For this 72-column dictionary, 71 ordinary inputs and one mixed response give a matrix with nonzero integer determinant. The first 71 rows kill the alternating vector. They are independent as a subset of the full design. Thus the ordinary span has dimension exactly 71 and the mixed measurement resolves the only missing direction.}
+
+The additional input uses
+\[
+\begin{split}
+ x_1&=((1,-1,0,-3,2,-3,1),-2),\\
+ x_2&=((2,0,1,-1,0,-1,1),2),\\
+ y&=2\Phi(x_1)+4\Phi(x_2).
+\end{split}
+\]
+The outputs of the two positive quadratic mixtures on $y$ are $2{,}716{,}644$ and $2{,}854{,}884$. Their difference is $-138{,}240$. These are unscaled integer evaluations. Dividing both inputs, including their $t$ coordinates, by six puts them in the half cube and divides both results by $6^8$.
+
+\subh{What was checked}
+The script \texttt{boundary.py} computes the 521-digit determinant, checks the alternating null direction and solves the full system for 72 signed test coefficients. The script \texttt{symmetry.py} constructs the pair and triple relations independently of the design, tests their evaluations and records stronger probes separating each pair of lists.
+
+\subh{What the example establishes}
+The 71 ordinary probes are a deliberately selected basis for a particular dictionary. Adding a mixed measurement is necessary to recover those coefficients at the original power. An ordinary probe at a changed power is also informative, but requires a different sensor. Either way, the change is in what can be observed.
+\newpage
+\sect{17\quad /\quad HIDDEN TASKS}{From raw readings to the learned outer function}
+\subh{Tasks with visible first derivatives}
+The controller receives $n=8$, an arity ceiling $K=5$, a degree ceiling $R$ and the appropriate measurement interface. Five hidden simple rows have positive integer linear coefficients. Higher terms can be positive, negative or zero. Each line below covers three tasks, including an additive control. The arity and rows are inferred from scalar samples as on pages 4--5. The learner fits a linear readout on synthetic response features, checks rank and solves for the live coefficients using exact rational arithmetic.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & Degree ceiling & Streams & Ordinary & Mixed & Coefficients\\ \midrule
+3&2&2&684&45&60\\
+4&2&1&1,149&0&60\\
+5&2&1&1,485&0&60\\
+3&3&3&1,023&150&165\\
+4&3&2&1,653&150&165\\
+5&3&2&2,157&150&165\\ \midrule
+&&Total&8,151&495&675\\ \bottomrule
+\end{tabular}
+\end{center}
+
+All 18 tasks were recovered exactly, including 410 zero and 68 negative coefficients. Each mixed reading uses as many internal inputs as the streams column specifies. These are worst-case sufficient stream budgets. A particular small dictionary can need fewer. The experiment on page 16 tests genuine ambiguity.
+
+\subh{Only the combinations matter}
+In a separate test every linear coefficient vanishes. The learner is given $k=4$, $n=6$, the quadratic model and access to ordinary scalar measurements. It considers all 15 four-element rows, hence 120 unordered pairs including self-products. Five distinct-row pairs have nonzero coefficients. None of their individual rows has a linear effect.
+
+\panel{\lead{Result.} The first full design of 120 ordinary probes recovered all five planted pairs with weights $3,4,4,1,1$ and rejected all 115 zero candidates. No row list was supplied.}
+
+Pages 20--22 replace this exhaustive method with a search that exploits sparsity.
+\newpage
+\sect{18\quad /\quad BEYOND POLYNOMIAL MIXING}{The cost of choosing the wrong scale}
+For each $k=3,4,5$ test four tasks with six rows on eight coordinates, integer weights and independent signs. Use
+\[
+        F(y)=w\cdot y+\frac{(\sum_A\sigma_A y_A)^2}{1+\sum_A y_A}.
+\]
+For nonnegative inputs the residual is at most $36\norm y^2$. Use the estimator of page 5 with $\alpha=1$, $B=36$ and additive noise of magnitude $2^{-80}$ on the corrected signal. The controller knows the bound and $k$. The rows, signs and weights are hidden.
+
+\fig{noise}
+{\small\color{muted}Left, the proved worst-case error bound at $\lambda=2^{-j}$. The dashed line marks $1/2$. Right, the tested integer exponents for which rounding is certified. The bounds include amplification of the measurement error.}
+
+\subh{Results}
+All 128 task and scale combinations in the certified intervals recovered every integer weight, including zeros. The same estimator at $\lambda=1/2$ made errors on all 12 tasks. The larger probes pick up higher orders.
+
+\subh{What survives without an upper degree}
+A finite set of live probes cannot in general certify global additivity when the allowed degree is unbounded. On a finite transcript with internal vectors $y^{(i)}$, add to an additive response
+\[
+         \varepsilon y_Ay_B\prod_i\left(\sum_j(y_j-y_j^{(i)})^2\right),
+         \qquad A\ne B,\quad \varepsilon>0 .
+\]
+This changes neither the transcript nor the linear term. It is nonnegative on nonnegative features and is positive at generic points with both features active. The same construction applies to a deterministic adaptive transcript.
+\newpage
+\sect{19\quad /\quad RECURSION BACK TO SEARCH}{Can we still merge partial solutions?}
+For sign inputs $v$ at $z=tv$, a row response is a known common factor times $h_A(v)$, the indicator that all signs of $A$ agree. The baseline is independent of $v$. A learned polynomial thus gives a score of the form
+\[
+                f(v)=\sum_D c_D\prod_{A\in D}h_A(v).
+\]
+Powers of the same indicator collapse. A product enforces equality on every connected component of its row union. Overlapping rows need not be expanded into separate sign tables.
+
+\panel{\lead{Proposition 9.} For a fixed order one can still construct the smallest deterministic layered machine preserving every suffix score in time polynomial in the explicit term list, the bit lengths, $n$ and the peak number of distinct residuals. This holds for signed coefficients and arbitrary orders of the products.}
+
+\lead{Proof.} For prefixes $u,v$ of equal length with $s$ remaining bits, compute $\sum_x f(ux) f(vx)$ by expanding term pairs. Give the two prefixes distinct copies of their pinned coordinates and share only the suffix coordinates. Join all vertices required equal by each term on its own copy. If any component contains opposite pins, this pair contributes zero. Otherwise it contributes $c_D c_E 2^b$, where $b$ counts unpinned components, including isolated suffix vertices.
+
+Three such contractions give $\sum_x(f(ux)-f(vx))^2$. Merge exactly at zero. Restricting equal functions to either value of the next bit preserves equality. Inductively, two extensions of each representative generate every residual class. A suffix separating two classes proves that they require different states. The cost follows from pairwise comparisons and the component computation.\qed
+
+\subh{An experiment and a qualification}
+On 12 signed tasks with seven coordinates and up to third-order terms the contraction matched all 96 exhaustive layer widths and 12 final histograms. There were 518 merges. Peak width was 21. This was a test of the merge step in isolation.
+
+If the coefficient list is ambiguous, any representative matching the full ordinary map gives the same sign scores. Predictive compression can therefore remain exact even when individual interactions cannot be attributed. The number of residuals can still be exponential.
+\newpage
+\sect{20\quad /\quad SPARSE DISCOVERY}{Find a group before naming its members}
+The experiment on page 17 tests every pair. We can avoid that cost even when all first derivatives at zero vanish. The key is to ask for a set of vertices that must occur together in some monomial. After finding a maximal such set, we only need a small local inverse.
+
+\panel{\lead{Theorem 10.} Fix an order $r$ and an interface satisfying the full column rank condition of Theorem 6. Suppose the unknown response contains at most $s\ge1$ nonzero products at that order, with arbitrary real coefficients. Take $q=rk$, let $D>0$ bound the total probe degree, and let $M$ be the largest number of columns in one union block. From arbitrary noiseless evaluations in a product neighborhood of zero, including masks setting vertex inputs to zero, a randomized learner recovers all the products with probability at least $1-\eta$ for $0<\eta<1$. It uses at most
+\[
+  2^{q+1}QT+s\,2^q\big(q\ceil{\log_2 n}+M\big)
+\]
+scalar evaluations, where $Q=1+s(1+q)$ and $T=\ceil{\log_2(Q/\eta)}$. The same conclusion applies to single-input powers for pairs when $2p\ge3k$.}
+
+A single scalar evaluation uses the specified interface, which may require multiple streams. Assume the order is isolated and the baseline removed. For several orders of a bounded polynomial use interpolation as on pages 4 and 9 and charge for those readings separately. The budget $s$ can overestimate the true sparsity. At fixed local parameters the bound is $O(s(\log n+\log(s/\eta)+1))$ with potentially large constants. Constructing a dense input can still cost at least $n$ operations.
+
+\subh{Why a maximal support is enough}
+Write $f$ for the current residual polynomial. The support of a monomial records vertices occurring in any stream. A monomial from a product has support contained in the union of its rows. For each inclusion-maximal active union $U$, the part using every vertex of $U$ is nonzero by full column rank. No other union can contribute to it. Consequently the maximal monomial supports are \emph{exactly} the maximal active unions, even with cancellation among signed terms.
+
+This is the step that uses the higher-order geometry. A failure of local rank could hide a whole union from this search. Conversely, finding just one maximal union now suffices to make progress.
+\newpage
+\sect{21\quad /\quad PROOF OF THEOREM 10}{A search that keeps its witness}
+Let $E_V$ set the probe inputs of all vertices in $V$ to zero across all streams, leaving shared parameters unchanged. Put $\Delta_S=\prod_{i\in S}(1-E_{\{i\}})$. Computing $g=\Delta_S f$ at a point costs at most $2^{|S|}$ readings. Its surviving monomials are exactly those containing $S$.
+
+\subh{Start and extend}
+Test whether $f$ is zero. If so, finish. Otherwise start with $S=\varnothing$. While $|S|<q$, let $V=[n]\setminus S$. Test whether $(1-E_V)g$ is zero. If it is, $S$ is maximal. Otherwise keep a point $x$ witnessing $g(x)\ne g(x_{V=0})$.
+
+Bisect $V=L\sqcup R$. Compute $g(x_{L=0})$. If it differs from $g(x)$ retain $L$ and $x$. If equal, retain $R$ and replace $x$ by $x_{L=0}$. Either choice preserves the inequality for the new $V$. At a singleton $i$ this certifies $\Delta_{S\cup\{i\}}f\ne0$. Adjoin $i$ to $S$ and repeat. The bisections are deterministic once a witness is found. At size $q$ maximality is automatic.
+
+\subh{Invert, subtract and repeat}
+For maximal $S$, the values of $g$ with all other vertices zero give exactly the projected block for $S$. There is a basis of at most $M$ evaluation points. Find it offline by enumerating a local Cartesian grid of more than $D$ values per variable and retaining independent evaluation rows. Interpolation and full rank guarantee success. Solve for all coefficients on $S$, subtract their entire products, and restart. Each pass removes at least one term and can expose nested unions.
+
+\subh{Probability and cost}
+For every identity test, sample each variable independently from a grid of $2D$ distinct values. A nonzero degree-$D$ or lower polynomial vanishes with probability at most $1/2$ by Schwartz--Zippel. This follows inductively by bounding the zeros of the leading coefficient and then the roots in the last variable. Use up to $T$ fresh trials, stopping at the first witness. Condition on previous correct tests. There are at most $Q$ tests, so the first-error probability is at most $Q2^{-T}$. Abort on exceeding the budget or an inconsistent solve. Each trial costs at most $2^{q+1}$ readings. Each pass uses at most $q\ceil{\log_2 n}$ bisections and $M$ local evaluations of differences. This proves the bound.\qed
+\newpage
+\sect{22\quad /\quad LARGE DICTIONARY TEST}{Seven pairs among 15 quadrillion}
+Take $n=256$, $k=4$, $p=8$ and the pure quadratic slice
+\[
+           f(z)=\sum_{\{A,B\}}c_{AB}L_A(z)^8L_B(z)^8.
+\]
+There are $\binom{256}4=174{,}792{,}640$ rows and $15{,}276{,}233{,}586{,}481{,}120$ candidate pairs including diagonals. Only seven are active. Their coefficients are $5,-5,-2,7,-3,6,-1$. The learner is given a budget of ten. There are no linear terms, supplied rows or mixed streams.
+
+\subh{A noise guarantee for integer coefficients}
+For pure pairs of general power $p$ set $D=2p$ and take grid indices $0,\ldots,2D-1$ divided by $4D$. The points are in the half cube. All exact corrected scalar readings lie in $(4D)^{-D}\mathbb Z$. With absolute error below $\frac12(4D)^{-D}$, round each reading to that lattice before any subtraction. Theorem 10 then applies unchanged. This assumes integer coefficients and the availability of the grid. In this experiment the threshold is $2^{-97}$. The sensor adds alternating errors of magnitude $2^{-98}$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Pass & 1 & 2 & 3 & 4 & 5 \\\midrule
+Vertices in maximal union & 8 & 7 & 6 & 5 & 6\\
+Columns solved locally & 35 & 70 & 45 & 10 & 45\\
+Active pairs found & 2 & 1 & 1 & 1 & 2\\\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{\lead{Result.} All seven pairs and signed weights were recovered exactly. The run used 11,164 scalar readings in randomized tests, 4,312 in bisections and 24,000 in local solves, for 39,476 total. The largest solve had 70 columns.}
+
+The two opposite weights share the first union. Setting all its coordinates equal makes their contributions cancel. Varying the coordinates permits separation. The first four unions are nested, so one pass could not have found them all.
+
+The script \texttt{sparse.py} used 42 identity tests with a cap of 17 trials per test for $\eta=1/1024$. It sampled local designs and verified their determinants before use. All passed on the first attempt. Grid enumeration supplies the theoretical fallback. This is one fixed-seed experiment using high precision. The query count excludes offline computations.
+\newpage
+\sect{23\quad /\quad SCOPE}{Which assumptions were removed?}
+\subh{The answer depends on the goal}
+For the local escape question, a lower response to violations suffices. To recover first-order weights, a quantitative tangent estimate suffices. For higher coefficients we used a bounded-degree model and either an injective measurement map or an explicitly stronger interface. A finite transcript alone cannot exclude every nonlinear alternative.
+
+Our sharp pair threshold concerns scalar powers on simple equal-size sets. With repeated coordinates the moment calculation on page 7 changes. Already at the linear level, an arbitrary hidden mechanism can include distinct names for identical features. No scalar query can reconstruct a distinction that the model erases.
+
+\subh{The next problem}
+The sparse search uses high precision for integer weights. Can one find the active pairs for real weights separated from zero with much larger measurement errors? A useful result would control both the probability of finding a strong witness and the cost of inverting each local block.
+
+\subh{Context and references}
+{\small
+[1] MathSlop. \href{https://github.com/jacobalansussman/mathslop/blob/geometry-of-learning/papers/geometry-of-learning/Basin.pdf}{\emph{Can a learner escape?}} and \href{https://github.com/jacobalansussman/mathslop/blob/geometry-of-learning/papers/geometry-of-learning/Interactions.pdf}{\emph{Which interactions should a learner measure?}} Learning Notes 3 and 4. The model and earlier additive search originate there.\par
+[2] J. Kileel, M. Trager and J. Bruna. \href{https://arxiv.org/abs/1905.12207}{\emph{On the Expressive Power of Deep Polynomial Neural Networks}}, 2019. Polynomial maps and architecture-dependent function spaces.\par
+[3] K. Usevich, R. Borsoi, C. D\'erand and M. Clausel. \href{https://arxiv.org/abs/2506.17093}{\emph{Identifiability of Deep Polynomial Neural Networks}}, 2025. Related identifiability questions for trainable polynomial architectures. Here the row forms come from a finite dictionary.\par
+[4] A. Bostan and P. Dumas. \href{https://arxiv.org/abs/1301.6598}{\emph{Wronskians and linear independence}}. American Mathematical Monthly 117, 2010. The characteristic-zero independence test used on page 13.\par
+[5] A. Cr\u{a}ciun. \href{https://arxiv.org/abs/2507.10163}{\emph{Linear independence of powers for polynomials}}, 2025. General high-power bounds. Page 13 supplies a separate argument for the products used here.\par}
+
+{\small [6] N. H. Bshouty and H. Mazzawi. \href{https://arxiv.org/abs/1001.0405}{\emph{Optimal Query Complexity for Reconstructing Hypergraphs}}, 2010. Related recovery from sums of weights on induced subhypergraphs. Here the measured value is a polynomial, and several products can share one union.\par}
+
+{\small\color{muted}These references give mathematical context. The reductions, constants and tests in this note should be checked independently. The experiments use exact arithmetic and synthetic tasks. They do not establish that generic gradient training learns a measurement interface.}
+\end{document}
