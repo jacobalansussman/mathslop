@@ -7,5 +7,6 @@ This series asks whether an ordinary decision problem with a quantum algorithm a
 | 1 | [Recursive algebraic access and quantum decision problems](Recursive-oracles.pdf) | A separation relative to a specially chosen oracle and bounds on decoding fixed observations | [Source and checks](Recursive-oracles-checks.zip) |
 | 2 | [The geometry of decoding with explicit inputs](Decoding-geometry.pdf) | An explicit lower bound for a restricted circuit model and a polynomial-time bypass for the same function | [Source and checks](Decoding-geometry-checks.zip) |
 | 3 | [Shared information and certified quantum paths](Shared-reuse.pdf) | A tradeoff for unrestricted reuse, the definition of EndBit and examples that remain classically easy | [Source and checks](Shared-reuse-checks.zip) |
+| 4 | [Transport between tensor trees in EndBit](EndBit-transport.pdf) | Recursive Pauli symmetry reduction, changing-tree simulation and lower bounds for following the states | [Source and checks](EndBit-transport-checks.zip) |
 
 Start with pages 6–8 of note 3 for the precise input checks and quantum upper bound. Each archive includes its own instructions. The [recursive arithmetic tensor geometry series](../recursive-atg/) gives related work on proof representation and tensor rank.
