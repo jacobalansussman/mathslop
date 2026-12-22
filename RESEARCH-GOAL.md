@@ -82,6 +82,12 @@ The next transfer test concerns a common label and private packets. If simultane
 
 For general packet networks, the shape of the accepted region has finitely many possible changes as tolerance increases against a fixed finite maximum of affine bounds on a compact budget polytope. A useful algorithm would certify the transition values with effective error bounds. The threshold witnesses on page 18 still quantify over arbitrary block lengths.
 
+## The geometry of learning
+
+The [learning research branch](https://github.com/jacobalansussman/mathslop/tree/geometry-of-learning/papers/geometry-of-learning/) separates the cost of a representation from the cost of reaching it. In [Learning Note 1](https://github.com/jacobalansussman/mathslop/blob/geometry-of-learning/papers/geometry-of-learning/Learning-geometry.pdf), the best fixed mixture of linear updates has an integrated squared error equal to half the squared minimum total coefficient norm. The angle between the target and its shortest optimal dual witness gives a sharp limit on how much changing the mixture can save. A two-dimensional example reaches the limit.
+
+For nonlinear training, record which directions the current parameters can supply. Two starts of one three-weight network have identical outputs and initial Jacobians, yet take exponentially different times to halve the error. The next test is to bound access to useful directions from data and initialization. For prediction on unseen inputs, track how the same coefficients act on the observed and unobserved outputs.
+
 ## The four-color test
 
 **Next target.** Find the exact single-swap rate. The entropy inequality for an arbitrary distribution on the eight-cycle is sharp. Determine which distributions a working code can actually induce, and bound the cost of correcting mismatches using those restrictions. In parallel, test whether a joint choice over several coordinates can beat the eight-label construction. A useful result would either reduce the interval above or show that one of these proposed improvements is impossible.
