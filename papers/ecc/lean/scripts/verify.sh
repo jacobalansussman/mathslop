@@ -20,6 +20,10 @@ for f in \
   BlindRecoveryV2/SymTensor4.lean \
   BlindRecoveryV2/LinearD3Recovery.lean \
   BlindRecoveryV2/CM2DRecovery.lean \
+  BlindRecoveryV2/CMStage1Barriers.lean \
+  BlindRecoveryV2/ZeroBitQueryLB.lean \
+  BlindRecoveryV2/AnalyticProny.lean \
+  BlindRecoveryV2/Sqrt2EscapeBarrier.lean \
   BlindRecoveryV2.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -39,6 +43,20 @@ import BlindRecoveryV2
 #print axioms BlindRecoveryV2.LinearD3Recovery.d3Tensor4D_linear_recovery
 #print axioms BlindRecoveryV2.CM2DRecovery.blindCM2D_invariants_exact
 #print axioms BlindRecoveryV2.CM2DRecovery.cm2D_blind_O1_recovery
+#print axioms BlindRecoveryV2.CMStage1Barriers.secp256k1_deep_hole_lb
+#print axioms BlindRecoveryV2.CMStage1Barriers.secp256k1_arbitrary_weight_covering_lb
+#print axioms BlindRecoveryV2.CMStage1Barriers.gaussian_arbitrary_weight_covering_lb
+#print axioms BlindRecoveryV2.CMStage1Barriers.quadOrder_normBall_card_le
+#print axioms BlindRecoveryV2.CMStage1Barriers.rank_r_rate_two_invariance
+#print axioms BlindRecoveryV2.CMStage1Barriers.secp256k1_beats_gaussian_covering_constant
+#print axioms BlindRecoveryV2.ZeroBitQueryLB.adversary_2d_line_query_lb
+#print axioms BlindRecoveryV2.ZeroBitQueryLB.adversary_4d_hyperplane_query_lb
+#print axioms BlindRecoveryV2.AnalyticProny.prony_unique_annihilator_from_2d_probes
+#print axioms BlindRecoveryV2.AnalyticProny.sin_prod4_eq_exp_sum16
+#print axioms BlindRecoveryV2.Sqrt2EscapeBarrier.eisenstein_hex_peel_quad_lb
+#print axioms BlindRecoveryV2.Sqrt2EscapeBarrier.lebesgue_1d_log_lb
+#print axioms BlindRecoveryV2.Sqrt2EscapeBarrier.lebesgue_cm_2d_digits_lb
+#print axioms BlindRecoveryV2.Sqrt2EscapeBarrier.sqrt2_vs_two_branching_dichotomy
 EOF
 lake env lean "$TMP_AX"
 
