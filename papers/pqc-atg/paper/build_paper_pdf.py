@@ -28,7 +28,7 @@ c.setTitle("Machine-Verified Algebraic, Side-Channel, and Representation-Geometr
 c.setAuthor("Jacob A. Sussman | mathslop")
 
 page = 0
-TOTAL_PAGES = 8
+TOTAL_PAGES = 9
 y = 0
 
 
@@ -130,9 +130,9 @@ start("01 / Overview & Verification Standard",
 
 par("<b>Author:</b> Jacob A. Sussman (AI-assisted research draft, <font name='Courier'>mathslop/papers/pqc-atg</font>). "
     "All core theorems are kernel-verified in Lean 4 (<font name='Courier'>v4.37.1</font>, Mathlib <font name='Courier'>58f6e1ab</font>) "
-    "across <b>20 submodules + root export (4,097 lines, 97 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
+    "across <b>24 submodules + root export (4,683 lines, 115 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
     "zero custom axioms, strict <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, and fresh replay via "
-    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 23 Python 3.9+ stdlib experiments (+ compiled C99 NIST-I bench) pass.",
+    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 27 Python 3.9+ stdlib experiments (+ compiled C99 NIST-I bench) pass.",
     sz=10.3, lead=13.8, gap=8)
 
 par("<b>Honest Security Verdict.</b> None of the active NIST Round 2/3 public-key parameter sets we audited "
@@ -157,9 +157,9 @@ table([
     ["4. Probing, Moments & Schedules", "Masking, TVLA, Cold-Boot, MPC-itH",
      "Disjoint & overlapping-&kappa;&sup2; adaptive parity probing bounds; 3rd-order TVLA min-entropy blindness; O(m&sup2;) DP linear/Z2k scheduling; 32-bit nonlinear cold-boot recovery.",
      "4 modules (22 thms)"],
-    ["5. Optimal Rep. Metatheory &amp; ECDLP", "secp256k1, K-Curve Pools, Custody",
-     "Universal K*(N,m) &amp; &alpha;* schema; EC phase diagram U-L &le; 2/3 (&alpha;*=3/2); K=21 Weierstrass/Mont/Edwards pool break; hyperoval custody.",
-     "4 modules (22 thms)"],
+    ["5. Optimal Rep., ECC &amp; High-Dim Theta", "secp256k1, P-256, Semaev, Dim-g",
+     "EC phase diagram (&alpha;*=3/2), K-curve &amp; 1-pt C_d collapse, Kummer ladder, Semaev/Welch grokking audit, dim-g 2^C(g,2) theta erasure.",
+     "8 modules (40 thms)"],
 ], [106, 108, 212, 80], font_sz=8.2)
 
 par("<b>Literature Attribution.</b> Characteristic-2 exterior/wedge attacks and divided-power / Schur-Macaulay extensions on UOV, MAYO, SNOVA, "
@@ -409,16 +409,55 @@ par("In <font name='Courier'>EllipticCurveStorageBarrier.lean</font>, affine-pla
     sz=9.5, lead=12.8)
 end()
 
-# ================= PAGE 8: COMPLETE VERIFICATION MANIFEST =================
-start("08 / Verification Manifest",
-      "Complete Lean 4 Kernel Audit (97 Theorems, 23 Python Experiments)")
+# ================= PAGE 8: TRANSFORMER-META ECC SYNTHESIS (BRIDGES 11-14) =================
+start("08 / Transformer-Meta ECC Synthesis",
+      "Multi-Head Representation Audit Across Four ECC & Abelian Tracks")
+
+par("Viewing ECC through a transformer residual-stream lens &mdash; where parallel attention heads probe distinct symmetry quotients "
+    "(Jacobian weighted degree, C<sub>3</sub> GLV, cyclic C<sub>d</sub> Molien invariants, Kummer x-only quotient, Semaev symmetric polynomials, "
+    "and arbitrary dimension-g diagonal theta kernels) while the residual stream tracks the minimal surviving state &mdash; yields four new "
+    "kernel-verified ECC results (<b>Bridges 11&ndash;14</b>, 18 Lean 4 theorems, 4 end-to-end Python audits):")
+
+par("<b>1. Secp256k1 Jacobian/GLV C<sub>3</sub> &amp; Cyclic-C<sub>d</sub> 1-Point Collapse (<font name='Courier'>Secp256k1GLVMask.lean</font>, <font name='Courier'>bridge11</font>).</b> "
+    "Fresh per-step Jacobian Z-blinding (&lambda;&sup2;X, &lambda;&sup3;Y, &lambda;Z), negation &plusmn;Y, and C<sub>3</sub> GLV (&beta;X, Y, Z) "
+    "merely scale Y&sup2;&minus;X&sup3;&minus;bZ<sup>6</sup> by &lambda;<sup>6</sup> (<font name='Courier'>secp256k1_glv_c3_invariant</font>). "
+    "Because a=0 drops secp256k1 to m=2 generators (Y&sup2;&minus;X&sup3;, Z<sup>6</sup>), generic pools break linearly up to K=255 (50/50 curves recovered in 50 pts). "
+    "Worse, ANY cyclic-subgroup C<sub>d</sub> pool (b<sub>k</sub>=&omega;<sup>k</sup>b) collapses to <b>2 monomials</b> "
+    "(Y&sup2;&minus;X&sup3;)<sup>d</sup>&minus;b<sup>d</sup>Z<sup>6d</sup>=0 (<font name='Courier'>secp256k1_cyclic_cd_one_point_collapse</font>) &mdash; "
+    "breaking d=25, 101, 250 curves from <b>ONE SINGLE point</b>! On NIST P-256 (a&ne;0), C<sub>d</sub> Molien invariance collapses C<sub>25</sub> "
+    "(351&rarr;15, 14 pts) and C<sub>101</sub> (5,253&rarr;53, 52 pts, <b>99.1&times; collapse</b>)!", shade=True, sz=9.2, lead=12.4)
+
+par("<b>2. Kummer-Line x-Only vs. Affine Overlap &amp; Montgomery Residual Stream (<font name='Courier'>ECCKummerAndGroupLaw.lean</font>, <font name='Courier'>bridge12</font>).</b> "
+    "Quotienting {&plusmn;1} jumps translate overlap from affine &le;4 to ~p/4 (zero translate tax!). Exact y-free biquadratic sum &amp; product "
+    "identities (<font name='Courier'>kummer_biquadratic_sum_identity</font>, <font name='Courier'>kummer_biquadratic_prod_identity</font>) plus strict "
+    "2-to-1 fiber separation x<sub>+</sub>&minus;x<sub>&minus;</sub>=&minus;4y<sub>1</sub>y<sub>2</sub>/(x<sub>1</sub>&minus;x<sub>2</sub>)&sup2;&ne;0 "
+    "(<font name='Courier'>x_only_addition_fiber_ambiguity_iff</font>) derive Montgomery's 2-register ladder (x(kP), x((k+1)P)) as the minimal residual stream.", sz=9.2, lead=12.4)
+
+par("<b>3. Semaev Compatibility Barrier &amp; Grokking Spectral Dichotomy (<font name='Courier'>SemaevCompatibilityBarrier.lean</font>, <font name='Courier'>bridge13</font>).</b> "
+    "Semaev f<sub>3</sub> equals a 5-term S<sub>3</sub>-symmetric form (<font name='Courier'>semaev_f3_symmetric_form</font>, groks in 4 samples!) with exact "
+    "quadratic fiber &le;2 (<font name='Courier'>semaev_f3_fiber_card_le_two</font>), yet prime-field elimination explodes super-exponentially "
+    "(W<sub>3</sub>=35 &rarr; W<sub>6</sub>=2,760,681 &rarr; W<sub>7</sub>=1,329,890,705; <font name='Courier'>semaev_macaulay_degree_explosion</font>). "
+    "On prime-order secp256k1-type E(F<sub>967</sub>) (|E|=907 prime), modular arithmetic groks instantly (max DFT=1.000, entropy=0.000), while ECDLP "
+    "x(kG) phase &amp; LSB sit dead-flat at <b>0.97&times; and 1.06&times; the Welch noise floor</b> (entropy 0.932, 0.934)!", sz=9.2, lead=12.4)
+
+par("<b>4. Higher-Dimensional Abelian Varieties g &ge; 1 (<font name='Courier'>HigherDimThetaMasking.lean</font>, <font name='Courier'>bridge14</font>).</b> "
+    "In EVERY dimension g &ge; 1, all C(g,2) off-diagonal entries of B &isin; Sym<sub>g</sub>(F<sub>2</sub>) vanish identically on squared theta coords "
+    "&theta;<sub>a</sub>&sup2; (<font name='Courier'>diag_sp2g_offdiag_kills_on_squares</font>), collapsing |D<sub>g</sub>|=2<sup>g(g+1)/2</sup> by "
+    "<b>2<sup>C(g,2)</sup></b> down to 2<sup>g</sup> patterns (g=2: 8&rarr;4; g=3: 64&rarr;8; <b>g=4 SQIsignHD: 1,024&rarr;16, 64&times;</b>!), while "
+    "multiplication-free partial Hadamards satisfy H<sub>k</sub>&sup2;=2I in every dimension g (<font name='Courier'>partial_hadamard_dim_g_involution</font>).",
+    shade=True, sz=9.2, lead=12.4)
+end()
+
+# ================= PAGE 9: COMPLETE VERIFICATION MANIFEST =================
+start("09 / Verification Manifest",
+      "Complete Lean 4 Kernel Audit (115 Theorems, 27 Python Experiments)")
 
 par("Every theorem in this paper is machine-verified under <font name='Courier'>papers/pqc-atg/lean/</font> via "
     "<font name='Courier'>scripts/verify.sh</font> (full transcript in <font name='Courier'>verification.log</font>): "
     "<b>0 errors, 0 warnings</b> under <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, "
     "<b>0 cheat tokens</b>, <font name='Courier'>#print axioms</font> strictly within "
     "<font name='Courier'>[propext, Classical.choice, Quot.sound]</font>, and <font name='Courier'>lake env leanchecker --verbose --fresh PQCATG</font> exit 0.",
-    sz=9.2, lead=12.4, gap=6)
+    sz=8.8, lead=11.6, gap=5)
 
 table([
     ["Lean 4 Submodule (PQCATG.*)", "Lines", "Thms", "Core Verified Content"],
@@ -442,12 +481,16 @@ table([
     ["EllipticCurvePhaseDiagram.lean", "141", "5", "Exact 3-job bidirectional phase diagram, alpha*=3/2, U-L <= 2/3"],
     ["OptimalRepMetatheory.lean", "170", "6", "Universal K*(N,m) thresholds, 3-gen ECC pools, general alpha* schema"],
     ["SQIsignSp4Masking.lean", "274", "6", "Universal P^3 syzygy S4=0, 495->85->69 collapse, mult-free K=6"],
-    ["PQCATG.lean (root) — TOTAL", "4,097", "97", "21 files (all <= 300 lines), leanchecker --verbose --fresh exit 0"],
-], [156, 36, 32, 282], font_sz=7.1)
+    ["Secp256k1GLVMask.lean", "125", "5", "Jacobian/GLV C3 covariance, m=2 pool, 1-pt C_d collapse"],
+    ["ECCKummerAndGroupLaw.lean", "172", "4", "Vieta collinearity, y-free biquadratics, 2-to-1 x-only fiber"],
+    ["SemaevCompatibilityBarrier.lean", "152", "4", "Semaev f3 S3-form, quadratic fiber <= 2, W7 = 1,329,890,705"],
+    ["HigherDimThetaMasking.lean", "133", "5", "Arbitrary dim-g 2^C(g,2) diagonal erasure, universal H_k^2=2I"],
+    ["PQCATG.lean (root) — TOTAL", "4,683", "115", "25 files (all <= 300 lines), leanchecker --verbose --fresh exit 0"],
+], [156, 36, 32, 282], font_sz=6.4)
 
 par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~42s, Python 3.9+ stdlib + clang -O3, "
-    "23 scripts with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib). "
-    "Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.", shade=True, sz=9.0, lead=12.0)
+    "27 scripts with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib). "
+    "Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.", shade=True, sz=8.4, lead=11.0)
 end()
 
 c.save()

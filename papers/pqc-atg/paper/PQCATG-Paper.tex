@@ -27,7 +27,7 @@
 \maketitle
 
 \begin{abstract}
-We present a unified, machine-verified study of algebraic cryptanalysis, side-channel masking boundaries, and representation-geometric storage barriers across NIST Round 2/3 post-quantum signature candidates (\textbf{MAYO}, \textbf{UOV}, \textbf{SNOVA}, \textbf{QR-UOV}, \textbf{MEDS}, \textbf{ALTEQ}, \textbf{SQIsign2D / FESTA}) and elliptic-curve discrete logarithms (\textbf{ECDLP / secp256k1}). Every core theorem is formalized in Lean~4 (\texttt{v4.37.1}, Mathlib \texttt{58f6e1ab}) across 20 submodules plus root export (4,097 lines, every module $\le 300$ lines, 97 audited headline theorems) with zero \texttt{sorry}, zero custom axioms, strict \texttt{-DautoImplicit=false -DwarningAsError=true}, and independent fresh kernel replay via \texttt{leanchecker --verbose --fresh PQCATG}. Twenty-three Python standard-library experiments (plus a compiled C99 NIST-I \texttt{fp2} benchmark) reproduce every finite-field, Hilbert-series, side-channel, and threshold-custody test.
+We present a unified, machine-verified study of algebraic cryptanalysis, side-channel masking boundaries, and representation-geometric storage barriers across NIST Round 2/3 post-quantum signature candidates (\textbf{MAYO}, \textbf{UOV}, \textbf{SNOVA}, \textbf{QR-UOV}, \textbf{MEDS}, \textbf{ALTEQ}, \textbf{SQIsign2D / FESTA}) and elliptic-curve discrete logarithms (\textbf{ECDLP / secp256k1}). Every core theorem is formalized in Lean~4 (\texttt{v4.37.1}, Mathlib \texttt{58f6e1ab}) across 24 submodules plus root export (4,683 lines, every module $\le 300$ lines, 115 audited headline theorems) with zero \texttt{sorry}, zero custom axioms, strict \texttt{-DautoImplicit=false -DwarningAsError=true}, and independent fresh kernel replay via \texttt{leanchecker --verbose --fresh PQCATG}. Twenty-seven Python standard-library experiments (plus a compiled C99 NIST-I \texttt{fp2} benchmark) reproduce every finite-field, Hilbert-series, side-channel, spectral-grokking, and threshold-custody test.
 
 \medskip
 \noindent\textbf{Honest security verdict.} None of the active NIST Round 2/3 public-key parameter sets (MAYO-1/2/3/5, QR-UOV, odd-prime SNOVA Round 3, generic MEDS, generic ALTEQ $n \ge 13$, unmasked SQIsign2D/FESTA) are broken by our results. Instead, applying the bidirectional compression--compatibility--impossibility framework ($L \le C^* \le U$), we establish sharp, kernel-verified boundaries separating what fails from what holds:
@@ -45,12 +45,12 @@ We present a unified, machine-verified study of algebraic cryptanalysis, side-ch
 Modern post-quantum cryptanalysis and side-channel hardening increasingly rely on delicate multilinear identities---exterior-algebra wedge syzygies, characteristic-2 divided powers, level-2 genus-2 Riemann theta transformations, matrix-space filtrations, and information-theoretic cut dualities---where subtle sign, characteristic, or caching errors can invalidate an entire security claim. In this work we apply three families of algebraic and representation-geometric tools developed in the \texttt{mathslop} program (\texttt{recursive-atg}, \texttt{endbit}, and \texttt{geometry-of-representations}) to active NIST PQC signature candidates and elliptic-curve cryptography, certifying every algebraic theorem inside the Lean~4 kernel.
 
 \paragraph{Zero-cheat formal verification standard.}
-All 20 submodules under \texttt{papers/pqc-atg/lean/PQCATG/} satisfy:
+All 24 submodules under \texttt{papers/pqc-atg/lean/PQCATG/} satisfy:
 \begin{enumerate}
-  \item Every module is $\le 300$ lines (4,097 lines total across 21 files including \texttt{PQCATG.lean}).
+  \item Every module is $\le 300$ lines (4,683 lines total across 25 files including \texttt{PQCATG.lean}).
   \item Zero \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_by}, or \texttt{native\_decide}.
-  \item Clean compilation under \texttt{lean -DautoImplicit=false -DwarningAsError=true} on all 21 files.
-  \item \texttt{\#print axioms} on all 97 headline theorems depends exclusively on standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} (or subsets).
+  \item Clean compilation under \texttt{lean -DautoImplicit=false -DwarningAsError=true} on all 25 files.
+  \item \texttt{\#print axioms} on all 115 headline theorems depends exclusively on standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} (or subsets).
   \item Full independent kernel replay via \texttt{lake env leanchecker --verbose --fresh PQCATG} exits~0.
   \item \textbf{Diagonal $\mathrm{Sp}_4(\mathbb{F}_2)$ Molien+$S_4$ double collapse \& compiled C benchmark (\texttt{SQIsignSp4Masking}):} Even the 8-frame multiplication-free diagonal subgroup $\langle D_1, D_2, D_3 \rangle$ ($K=8 > 6$, naive $\binom{12}{4}=495 \gg 128$) acts as abelian $V_4 \times \mathbb{Z}_2$ sign flips on $(P_0..P_4)$ (\texttt{diag\_sp4\_kummer\_action\_sign\_flips}), collapsing to $70+15=85$ Molien monomials. Moreover, every point in $\mathbb{P}^3$ satisfies the universal 9-term degree-4 syzygy $S_4(P_0..P_4) = 16P_4^4 - 4(P_1^2+P_2^2+P_3^2)P_4^2 + (P_1^2 P_2^2 + P_1^2 P_3^2 + P_2^2 P_3^2) - P_0 P_1 P_2 P_3 + P_0^2 P_4^2 = 0$ (\texttt{universal\_p3\_kummer\_syzygy\_S4}), eliminating 16 more syzygies down to dimension $69$ (\texttt{diag\_sp4\_double\_collapse\_69\_lt\_128}) and breaking all 8 diagonal frames in \textbf{68 unlabeled points} (3/3 trials)! By contrast, the 6 non-abelian multiplication-free frames $\{I_4, H_4, H_x, H_y, D_1 H_4, D_2 H_4\}$ escape the abelian collapse with Hilbert quotient dimension $195 > 128$ ($1{,}036$ sign-blind; \texttt{hadamard\_partial\_involution\_and\_6frame\_safe}) at $+36.4\%$ overhead vs.\ unmasked (only $+5.5\%$ over broken $K=2$; full $K=15$ coset $+45.4\%$) in a constant-time 256-bit NIST-I \texttt{fp2} C99 benchmark (\texttt{sqisign\_sp4\_bench.c}).
 \end{enumerate}
@@ -195,8 +195,17 @@ In \texttt{EllipticCurveStorageBarrier.lean}, we also formalize the affine-plane
 \paragraph{Domain-independent Optimal Representations metatheory \& $K$-curve ECC pools (\texttt{OptimalRepMetatheory}, \texttt{bridge9}).}
 Extracting the common algebraic backbone of Bridges~7--8, we formalize both the universal $K$-frame union-of-representations threshold law (\texttt{union\_variety\_annihilates\_all\_frames}, \texttt{sym\_monomial\_dim\_strict\_mono}, \texttt{universal\_orbit\_repair\_thresholds}) and the general piecewise-linear bidirectional resource-repair phase transition (\texttt{bidirectional\_critical\_threshold}, \texttt{bidirectional\_sandwich\_uncertainty}). Instantiating to $m=3$ generators unifies Short Weierstrass $(y^2-x^3, x, 1)$, Montgomery $(x^3+x, x^2, y^2)$, and Twisted Edwards $(y^2-1, x^2, x^2 y^2)$ precomputed curve pools (\texttt{curve\_pool\_3gen\_union\_vanishes}): all $K \le 21$ curves collapse simultaneously in $\le 252 < 256$ unlabeled points (verified end-to-end across all three models at $K=2, 5, 10, 21$), with sharp repair threshold $K^* = 22$ ($\binom{24}{2}=276 > 256$).
 
+\section{Transformer-Inspired Multi-Head Representation Analysis of ECC (Bridges 11--14)}
+Viewing mathematical problem solving through a transformer residual-stream lens---where each attention head probes a distinct symmetry quotient while the residual stream tracks the minimal surviving coordinate state---yields four further machine-verified elliptic-curve and higher-dimensional abelian theorems:
+\begin{enumerate}
+  \item \textbf{Secp256k1 Jacobian/GLV $C_3$ \& Cyclic-$C_d$ 1-Point Collapse (\texttt{Secp256k1GLVMask}):} Weighted-degree-6 Jacobian $Z$-blinding, negation, and $C_3$ GLV $(\beta X, Y, Z)$ leave $Y^2 - X^3 - b Z^6 = 0$ invariant (\texttt{secp256k1\_glv\_c3\_invariant}), dropping secp256k1 ($a=0$) to $m=2$ linear union dimension $K+1$ ($K^* = 256$). Worse, any cyclic-subgroup $C_d$ Joye--Tymen pool collapses to 2 monomials $(Y^2-X^3)^d - b^d Z^{6d} = 0$ (\texttt{secp256k1\_cyclic\_cd\_one\_point\_collapse}, breaking $d=25, 101, 250$ in 1 single point!), while NIST P-256 $C_d$ pools collapse via Molien invariance ($C_{25}: 351 \to 15$; $C_{101}: 5{,}253 \to 53$, $99.1\times$ collapse!).
+  \item \textbf{Kummer-Line $x$-Only vs.\ Affine Overlap \& Montgomery Residual Stream (\texttt{ECCKummerAndGroupLaw}):} Quotienting $\{\pm 1\}$ destroys affine translate rigidity ($\le 4 \to \approx p/4$), while exact $y$-free biquadratic sum/product identities (\texttt{kummer\_biquadratic\_sum\_identity}, \texttt{kummer\_biquadratic\_prod\_identity}) and strict 2-to-1 fiber separation $x_+ - x_- = -4 y_1 y_2 / (x_1 - x_2)^2 \neq 0$ (\texttt{x\_only\_addition\_fiber\_ambiguity\_iff}) derive Montgomery's 2-register ladder as the minimal surviving residual stream.
+  \item \textbf{Semaev Compatibility Barrier \& Grokking Spectral Dichotomy (\texttt{SemaevCompatibilityBarrier}):} Semaev $f_3$ collapses to a 5-term $S_3$-symmetric form (\texttt{semaev\_f3\_symmetric\_form}, grokking in 4 samples!) with exact quadratic fiber $\le 2$ (\texttt{semaev\_f3\_fiber\_card\_le\_two}), yet prime-field elimination suffers super-exponential Macaulay width $W_3=35 \to W_6=2{,}760{,}681 \to W_7=1{,}329{,}890{,}705$ (\texttt{semaev\_macaulay\_degree\_explosion}). On prime-order secp256k1-type $E(\mathbb{F}_{967})$ ($|E|=907$ prime), modular arithmetic groks instantly (max DFT $1.000$, entropy $0.000$) while ECDLP $x(kG)$ phase and LSB sit dead-flat at $0.97\times$ and $1.06\times$ the Welch noise floor (entropy $0.932, 0.934$).
+  \item \textbf{Higher-Dimensional Abelian Varieties $g \ge 1$ (\texttt{HigherDimThetaMasking}):} In every dimension $g \ge 1$, all $\binom{g}{2}$ off-diagonal entries of $B \in \mathrm{Sym}_g(\mathbb{F}_2)$ erase identically on squared level-2 theta coordinates $\theta_a^2$ (\texttt{diag\_sp2g\_offdiag\_kills\_on\_squares}), collapsing $|\mathcal{D}_g| = 2^{g(g+1)/2}$ by an exponential factor $2^{\binom{g}{2}}$ down to $2^g$ patterns ($g=4$ SQIsignHD: $1{,}024 \to 16$, $64\times$!), while single-axis partial Hadamards satisfy $H_k^2 = 2I$ with zero multiplications in every dimension $g$ (\texttt{partial\_hadamard\_dim\_g\_involution}).
+\end{enumerate}
+
 \section{Complete Lean 4 Verification Manifest}
-Table~\ref{tab:manifest} lists all 20 verified submodules in \texttt{PQCATG} (plus \texttt{PQCATG.lean}, 32 lines), totaling 4,097 lines and 97 audited headline theorems.
+Table~\ref{tab:manifest} lists all 24 verified submodules in \texttt{PQCATG} (plus \texttt{PQCATG.lean}, 36 lines), totaling 4,683 lines and 115 audited headline theorems.
 
 \begin{table}[h]
 \centering
@@ -225,9 +234,13 @@ Lean 4 Module & Lines & Headline Verified Theorems (Count) \\
 \texttt{EllipticCurvePhaseDiagram.lean} & 141 & Exact 3-job bidirectional phase diagram, $\alpha^*=3/2$, $U-L \le 2/3$ (5) \\
 \texttt{OptimalRepMetatheory.lean} & 170 & Universal $K^*(N,m)$ thresholds, 3-gen ECC pools, general $\alpha^*$ schema (6) \\
 \texttt{SQIsignSp4Masking.lean} & 274 & Universal $\mathbb{P}^3$ syzygy $S_4=0$, $495\to 85\to 69$ collapse, mult-free $K=6$ (6) \\
+\texttt{Secp256k1GLVMask.lean} & 125 & Jacobian/GLV $C_3$ covariance, $m=2$ pool, 1-pt $C_d$ collapse (5) \\
+\texttt{ECCKummerAndGroupLaw.lean} & 172 & Vieta collinearity, $y$-free biquadratics, 2-to-1 $x$-only fiber (4) \\
+\texttt{SemaevCompatibilityBarrier.lean} & 152 & Semaev $f_3$ $S_3$-form, quadratic fiber $\le 2$, $W_7=1.33\times 10^9$ (4) \\
+\texttt{HigherDimThetaMasking.lean} & 133 & Arbitrary dim-$g$ $2^{\binom{g}{2}}$ diagonal erasure, universal $H_k^2=2I$ (5) \\
 \bottomrule
 \end{tabular}
-\caption{Complete verified \texttt{PQCATG} Lean 4 suite (20 submodules + 32-line root = 4,097 lines; 97 audited theorems; \texttt{leanchecker --verbose --fresh PQCATG} exit~0).}
+\caption{Complete verified \texttt{PQCATG} Lean 4 suite (24 submodules + 36-line root = 4,683 lines; 115 audited theorems; \texttt{leanchecker --verbose --fresh PQCATG} exit~0).}
 \label{tab:manifest}
 \end{table}
 

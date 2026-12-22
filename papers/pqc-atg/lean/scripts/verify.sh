@@ -35,6 +35,10 @@ for f in \
   PQCATG/EllipticCurvePhaseDiagram.lean \
   PQCATG/OptimalRepMetatheory.lean \
   PQCATG/SQIsignSp4Masking.lean \
+  PQCATG/Secp256k1GLVMask.lean \
+  PQCATG/ECCKummerAndGroupLaw.lean \
+  PQCATG/SemaevCompatibilityBarrier.lean \
+  PQCATG/HigherDimThetaMasking.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -142,6 +146,24 @@ import PQCATG
 #print axioms PQCATG.SQIsignSp4Masking.universal_p3_kummer_syzygy_S4
 #print axioms PQCATG.SQIsignSp4Masking.diag_sp4_double_collapse_69_lt_128
 #print axioms PQCATG.SQIsignSp4Masking.hadamard_partial_involution_and_6frame_safe
+#print axioms PQCATG.Secp256k1GLVMask.jacobian_weierstrass_scale_invariant
+#print axioms PQCATG.Secp256k1GLVMask.secp256k1_glv_c3_invariant
+#print axioms PQCATG.Secp256k1GLVMask.secp256k1_kcurve_m2_union_vanishes
+#print axioms PQCATG.Secp256k1GLVMask.secp256k1_cyclic_cd_one_point_collapse
+#print axioms PQCATG.Secp256k1GLVMask.p256_cyclic_molien_collapse_thresholds
+#print axioms PQCATG.ECCKummerAndGroupLaw.weierstrass_vieta_collinearity_exact
+#print axioms PQCATG.ECCKummerAndGroupLaw.kummer_biquadratic_sum_identity
+#print axioms PQCATG.ECCKummerAndGroupLaw.kummer_biquadratic_prod_identity
+#print axioms PQCATG.ECCKummerAndGroupLaw.x_only_addition_fiber_ambiguity_iff
+#print axioms PQCATG.SemaevCompatibilityBarrier.semaev_f3_symmetric_form
+#print axioms PQCATG.SemaevCompatibilityBarrier.semaev_f3_exact_weierstrass_factorization
+#print axioms PQCATG.SemaevCompatibilityBarrier.semaev_f3_fiber_card_le_two
+#print axioms PQCATG.SemaevCompatibilityBarrier.semaev_macaulay_degree_explosion
+#print axioms PQCATG.HigherDimThetaMasking.diag_sp2g_card_identity
+#print axioms PQCATG.HigherDimThetaMasking.diag_sp2g_offdiag_kills_on_squares
+#print axioms PQCATG.HigherDimThetaMasking.diag_sp2g_collapse_table_g1_to_g4
+#print axioms PQCATG.HigherDimThetaMasking.partial_hadamard_dim_g_involution
+#print axioms PQCATG.HigherDimThetaMasking.partial_hadamard_dim_g_linear
 EOF
 lake env lean "$TMP_AX"
 

@@ -23,6 +23,10 @@ import bridge7_union_kummer_sp4_break
 import bridge8_ec_exact_phase_diagram
 import bridge9_optimal_rep_metatheory
 import bridge10_sqisign_sp4_molien_and_bench
+import bridge11_ecc_glv_jacobian_molien
+import bridge12_ecc_kummer_line_and_grouplaw
+import bridge13_ecc_semaev_transformer_barrier
+import bridge14_ecc_highdim_theta_molien
 
 
 def main():
@@ -49,7 +53,11 @@ def main():
     bridge8_ec_exact_phase_diagram.main()
     bridge9_optimal_rep_metatheory.main()
     bridge10_sqisign_sp4_molien_and_bench.main()
-    print("\nALL 23 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-10) PASSED.")
+    bridge11_ecc_glv_jacobian_molien.main()
+    bridge12_ecc_kummer_line_and_grouplaw.main()
+    bridge13_ecc_semaev_transformer_barrier.main()
+    bridge14_ecc_highdim_theta_molien.main()
+    print("\nALL 27 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-14) PASSED.")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 === 1. Lake build ===
-✔ [4183/4187] Built PQCATG.OptimalRepMetatheory (1.2s)
-✔ [4185/4187] Built PQCATG (1.1s)
-Build completed successfully (4187 jobs).
+✔ [4191/4195] Built PQCATG.SemaevCompatibilityBarrier (1.3s)
+✔ [4193/4195] Built PQCATG (1.3s)
+Build completed successfully (4195 jobs).
 === 2. Zero-cheat token scan ===
 ZERO cheat tokens found.
 === 3. Strict -DautoImplicit=false -DwarningAsError=true ===
@@ -25,6 +25,10 @@ ZERO cheat tokens found.
   Checking PQCATG/EllipticCurvePhaseDiagram.lean ...
   Checking PQCATG/OptimalRepMetatheory.lean ...
   Checking PQCATG/SQIsignSp4Masking.lean ...
+  Checking PQCATG/Secp256k1GLVMask.lean ...
+  Checking PQCATG/ECCKummerAndGroupLaw.lean ...
+  Checking PQCATG/SemaevCompatibilityBarrier.lean ...
+  Checking PQCATG/HigherDimThetaMasking.lean ...
   Checking PQCATG.lean ...
 === 4. #print axioms audit ===
 'PQCATG.BlindKummerIsogeny.kummer_blind_v4_sign_scale_invariant' depends on axioms: [propext,
@@ -200,6 +204,34 @@ ZERO cheat tokens found.
 'PQCATG.SQIsignSp4Masking.universal_p3_kummer_syzygy_S4' depends on axioms: [propext]
 'PQCATG.SQIsignSp4Masking.diag_sp4_double_collapse_69_lt_128' does not depend on any axioms
 'PQCATG.SQIsignSp4Masking.hadamard_partial_involution_and_6frame_safe' depends on axioms: [propext]
+'PQCATG.Secp256k1GLVMask.jacobian_weierstrass_scale_invariant' depends on axioms: [propext, Quot.sound]
+'PQCATG.Secp256k1GLVMask.secp256k1_glv_c3_invariant' depends on axioms: [propext, Quot.sound]
+'PQCATG.Secp256k1GLVMask.secp256k1_kcurve_m2_union_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.Secp256k1GLVMask.secp256k1_cyclic_cd_one_point_collapse' depends on axioms: [propext]
+'PQCATG.Secp256k1GLVMask.p256_cyclic_molien_collapse_thresholds' depends on axioms: [propext]
+'PQCATG.ECCKummerAndGroupLaw.weierstrass_vieta_collinearity_exact' depends on axioms: [propext, Quot.sound]
+'PQCATG.ECCKummerAndGroupLaw.kummer_biquadratic_sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.ECCKummerAndGroupLaw.kummer_biquadratic_prod_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.ECCKummerAndGroupLaw.x_only_addition_fiber_ambiguity_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.SemaevCompatibilityBarrier.semaev_f3_symmetric_form' depends on axioms: [propext, Quot.sound]
+'PQCATG.SemaevCompatibilityBarrier.semaev_f3_exact_weierstrass_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.SemaevCompatibilityBarrier.semaev_f3_fiber_card_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.SemaevCompatibilityBarrier.semaev_macaulay_degree_explosion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.HigherDimThetaMasking.diag_sp2g_card_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.HigherDimThetaMasking.diag_sp2g_offdiag_kills_on_squares' depends on axioms: [propext, Quot.sound]
+'PQCATG.HigherDimThetaMasking.diag_sp2g_collapse_table_g1_to_g4' depends on axioms: [propext]
+'PQCATG.HigherDimThetaMasking.partial_hadamard_dim_g_involution' depends on axioms: [propext, Quot.sound]
+'PQCATG.HigherDimThetaMasking.partial_hadamard_dim_g_linear' depends on axioms: [propext, Quot.sound]
 === 5. Fresh independent kernel replay (leanchecker) ===
 replaying PQCATG with --fresh
 === ALL VERIFICATION CHECKS PASSED ===

@@ -20,6 +20,10 @@ public import PQCATG.UnionKummerAttack
 public import PQCATG.EllipticCurvePhaseDiagram
 public import PQCATG.OptimalRepMetatheory
 public import PQCATG.SQIsignSp4Masking
+public import PQCATG.Secp256k1GLVMask
+public import PQCATG.ECCKummerAndGroupLaw
+public import PQCATG.SemaevCompatibilityBarrier
+public import PQCATG.HigherDimThetaMasking
 
 @[expose] public section
 
