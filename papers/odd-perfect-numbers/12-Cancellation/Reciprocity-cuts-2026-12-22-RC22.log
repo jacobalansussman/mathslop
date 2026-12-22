@@ -1,0 +1,5 @@
+length tests 818 prime r substitutions 64
+normalized layer products 5
+factored rows 120 required orders 145 active incidences 217
+31: two incidences demand 3 units, lifted row checked
+PASS. Finite consistency checks only.
