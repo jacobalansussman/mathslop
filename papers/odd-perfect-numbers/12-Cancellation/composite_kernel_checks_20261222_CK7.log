@@ -1,0 +1,7 @@
+Largest-prime crossing identities checked: 456
+Exceptional h=3,5 factorizations checked: [(13, 4561), (8951, 391151)]
+Normalized-layer systems checked: 38
+Prime Pell bases with square first layer: [313, 2288805793, 86136917171761]
+Prime-kernel rows in finite scan: 50
+Composite-exponent rows in finite scan: []
+PASS. Finite checks only; Theorem NL, forest identities, and NC-PD remain external/open.

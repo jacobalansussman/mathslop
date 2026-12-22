@@ -1,0 +1,52 @@
+# Simultaneous prime cancellation and square numerators
+
+[Odd perfect numbers](../README.md) · [Download the 21–22 December 2026 notes and checks](Odd-perfect-cancellation-2026-12-22-DR15.zip)
+
+These AI-assisted research drafts study the simultaneous exponent equations of a hypothetical odd perfect number. **The existence problem and the square-numerator conjecture remain open.** No priority claim or formal verification is implied. The public edition omits correspondence and internal review records.
+
+## Reading guide
+
+Start with [shared suppliers](Shared-supply-2026-12-21-SF5.md) for the graph and [square numerators](Square-numerators-and-Euler-returns-2026-12-21-SN3.md) for the conjectural step. The singleton-root arguments treat restricted configurations. In the composite case, CK7 leads to normalized cyclotomic equations. The last four drafts study one of them, $\Phi_{11}(t)=11y^2$.
+
+For this equation, put $a=(t-1)/2$. DR15 splits a fixed valuation between the index and the product of pair sums. The split distinguishes three absolute values of the trace multiplier. Its sign remains undetermined. This controls primes in $a$ within the auxiliary problem. It supplies no general bound on simultaneous cancellation in $N$.
+
+The conductance estimate assumes a cut inequality. LP2 uses an external height assumption, and JR40 distinguishes a preprint-dependent conclusion from its classical argument. EQ8, ES10 and EQ11 use external elliptic-curve data. See each draft for precise dependencies and ranges. Later drafts may narrow open cases in earlier ones.
+
+## Notes and programs
+
+| Research draft | Check | Archived log |
+| --- | --- | --- |
+| [Euler-free cuts and a correction for split returns](Euler-free-cut-duality-2026-12-21.md) | [Python](verify_euler_free_cut_20261221.py) | [Output](euler_free_cut_checks_20261221.log) |
+| [Escape from prescribed exponents](Exponent-spectrum-escape-2026-12-21.md) | [Python](verify_exponent_spectrum_escape_20261221.py) | [Output](exponent_spectrum_escape_checks_20261221.log) |
+| [Order lifting and losses on a cycle](Order-lift-obstruction-2026-12-21.md) | [Python](verify_order_lift_obstruction_20261221.py) | [Output](order_lift_obstruction_checks_20261221.log) |
+| [Cofactors in full transfers](Full-transfer-cofactor-pressure-2026-12-21.md) | [Python](verify_full_transfer_pressure_20261221.py) | [Output](full_transfer_pressure_checks_20261221.log) |
+| [Conductance under a conjectural cut estimate](Cut-conductance-bridge-2026-12-21.md) | See hypotheses | — |
+| [Joint congruences for Euler returns (JR40)](Joint-returns-2026-12-21-JR40.md) | [Python](verify_joint_returns_20261221_JR40.py) | [Output](joint_returns_20261221_JR40.log) |
+| [Shared suppliers (SF5)](Shared-supply-2026-12-21-SF5.md) | [Python](verify_shared_supply_20261221_SF5.py) | [Output](shared_supply_20261221_SF5.log) |
+| [Linked primes and the minimum component (LP2)](Linked-primes-and-deletions-2026-12-21-LP2.md) | [Python](verify_linked_deletions_20261221_LP2.py) | [Output](linked_deletions_20261221_LP2.log) |
+| [Square numerators and Euler returns (SN3)](Square-numerators-and-Euler-returns-2026-12-21-SN3.md) | [Python](verify_square_20261221_SN3.py) | [Output](square_checks_20261221_SN3.log) |
+| [Parity of two-boundary cuts (TB4)](Two-boundary-blocks-and-parity-cuts-2026-12-21-TB4.md) | [Python](verify_two_boundary_20261221_TB4.py) | [Output](two_boundary_checks_20261221_TB4.log) |
+| [The Euler prime as sole root (ER5)](No-single-Euler-root-2026-12-21-ER5.md) | [Python](verify_single_euler_root_20261221_ER5.py) | [Output](single_euler_root_checks_20261221_ER5.log) |
+| [A single regular root (SR6)](Single-regular-root-forces-Euler-exponent-one-2026-12-22-SR6.md) | [Python](verify_single_regular_root_20261222_SR6.py) | [Output](single_regular_root_checks_20261222_SR6.log) |
+| [Composite square kernels (CK7)](Composite-square-kernel-exponent-collapse-2026-12-22-CK7.md) | [Python](verify_composite_kernel_20261222_CK7.py) | [Output](composite_kernel_checks_20261222_CK7.log) |
+| [The 3-power quotient (EQ8)](Rank-zero-quotient-collapses-3-power-exponents-2026-12-22-EQ8.md) | [Python](verify_rank_zero_layer_20261222_EQ8.py) | [Output](rank_zero_layer_checks_20261222_EQ8.log) |
+| [Residual capacity (RF9)](Residual-capacity-root-forcing-2026-12-22-RF9.md) | [Python](verify_residual_root_forcing_20261222_RF9.py) | [Output](residual_root_forcing_checks_20261222_RF9.log) |
+| [The fifth cyclotomic equation (ES10)](Square-numerator-P5-elliptic-collapse-2026-12-22-ES10.md) | [Python](verify_square_numerator_P5_ES10.py) | [Output](square_numerator_P5_ES10_checks.log) |
+| [The seventh cyclotomic equation and its twist (EQ11)](Square-numerator-P7-rank-zero-quotient-2026-12-22-EQ11.md) | [Python](verify_square_numerator_P7_EQ11.py) | [Output](square_numerator_P7_EQ11_checks.log) |
+| [Gauss descent for 11 (GD12)](Square-numerator-P11-Gauss-descent-2026-12-22-GD12.md) | [Python](verify_square_numerator_P11_GD12.py) | [Output](square_numerator_P11_GD12_checks.log) |
+| [Cyclic quintic descent (CQ13)](P11-cyclic-quintic-square-descent-2026-12-22-CQ13.md) | [Python](verify_P11_cyclic_quintic_CQ13.py) | [Output](P11_cyclic_quintic_CQ13_checks.log) |
+| [Six possible trace multipliers (TR14)](P11-six-channel-trace-compression-2026-12-22-TR14.md) | [Python](verify_P11_trace_channels_TR14.py) | [Output](P11_trace_channels_TR14_checks.log) |
+| [Discriminant and reflected resultant (DR15)](P11-discriminant-resultant-pressure-conservation-2026-12-22-DR15.md) | [Python](verify_P11_discriminant_resultant_DR15.py) | [Output](P11_discriminant_resultant_DR15_checks.log) |
+
+## Reproduction
+
+Run the linked Python scripts from this directory with assertions enabled. Use Python 3.12 and SymPy. For example,
+
+```sh
+python3 -B verify_euler_free_cut_20261221.py --limit 1000000
+python3 -B verify_P11_discriminant_resultant_DR15.py
+```
+
+All 20 Python programs completed successfully for this edition. The checks cover algebra, examples and bounded computations. The mathematical proofs and external classifications require separate review.
+
+For SN3 see [Section 5](Square-numerators-and-Euler-returns-2026-12-21-SN3.md#5-finite-check-up-to-a-billion) for build commands and dependencies. The [scanner](scan_square_20261221_SN3.cpp) and [GMP audit](audit_square_20261221_SN3.cpp) agreed at the rerun limit of 250,000. The larger runs in the [scan log](scan_sn3.log) and [audit log](audit_sn3.log) are historical. The ZIP contains the drafts, code and archived output. The parent archive's SHA256SUMS covers the distributed files.

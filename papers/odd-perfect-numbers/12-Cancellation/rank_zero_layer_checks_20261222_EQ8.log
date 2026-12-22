@@ -1,0 +1,5 @@
+EQ8 exact algebra: PASS
+Layer substitutions j=2..8: PASS
+Finite exhaustion t<=1,000,000: only (1,1)
+Pure-kernel P=3 exponent collapse: e=1 is the only survivor
+NOT CHECKED: LMFDB rank-0/trivial-torsion certificate for 1296.k1

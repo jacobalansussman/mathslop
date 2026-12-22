@@ -1,0 +1,28 @@
+Command:
+python3 -B verify_order_lift_obstruction_20261221.py
+
+Output:
+Exact lifts for v_7(p^2+p+1)=E:
+  E=1: p=11
+  E=2: p=67
+  E=3: p=1733
+  E=4: p=5849
+  E=5: p=68581
+  E=6: p=553277
+  E=7: p=5682119
+Uniform-layer ascent inequalities checked exactly: 249995
+One-loss cycle radii (c=1/2):
+  k=  3: radius=0.793700525984
+  k=  5: radius=0.870550563296
+  k= 10: radius=0.933032991537
+  k= 25: radius=0.972654947412
+  k= 50: radius=0.986232704493
+  k=100: radius=0.993092495437
+
+Exit status: 0
+
+Scope:
+- Exact finite checks only.
+- The infinite unbounded-lift theorem also invokes Hensel's lemma and
+  Dirichlet's theorem on primes in arithmetic progressions.
+- No odd-perfect-number existence or nonexistence claim is checked here.

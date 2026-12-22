@@ -1,0 +1,12 @@
+t 32279 q 30941 q^alpha 30941 A 17577 D 32279 b 28561 square 0
+t_limit 250000 regular 102825 deficient 100862 B_below_b 0
+coprime_prunes 99184 q_tests 119 square_filter_survivors 19 exponent_tests 123
+below_b 1 square_below_b 0
+t 32279 q 30941 q^alpha 30941 A 17577 D 32279 b 28561 square 0
+t_limit 100000000 regular 44237166 deficient 43440563 B_below_b 0
+coprime_prunes 43198983 q_tests 846 square_filter_survivors 63 exponent_tests 855
+below_b 1 square_below_b 0
+t 32279 q 30941 q^alpha 30941 A 17577 D 32279 b 28561 square 0
+t_limit 1000000000 regular 449148805 deficient 441195922 B_below_b 0
+coprime_prunes 439332120 q_tests 2450 square_filter_survivors 116 exponent_tests 2474
+below_b 1 square_below_b 0

@@ -1,0 +1,6 @@
+Nagell--Ljunggren square exceptions checked: [(3, 5, 11), (7, 4, 20)]
+Zhu--Le--Togbe exceptional identity checked: (23, 78, 3)
+Euler half-sigma coprime splits checked: 3675
+Finite alpha=1 square-kernel candidates checked: 27
+Terminal-system hits: []
+PASS. Finite checks only; published classifications and forest identities remain external.

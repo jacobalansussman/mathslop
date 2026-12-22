@@ -1,0 +1,7 @@
+CQ13 exact algebra and splitting checks: PASS
+Minkowski bound: 2904/625
+unit-signature rows: [[0, 0, 1, 1, 1], [0, 1, 1, 1, 0], [1, 1, 0, 1, 0], [1, 1, 0, 0, 1], [1, 0, 1, 0, 1]] rank=5
+unramified splitting regression primes: 167
+finite t scan candidates: 378
+proved reduction target: a^2 + theta*b^2 = theta*delta^2
+general P=11 nonexistence remains OPEN

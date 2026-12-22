@@ -1,0 +1,5 @@
+EQ11 exact symbolic checks: PASS
+minimal model: z^2 = x^3 - x^2 - 800*x + 8359
+invariants: discriminant=2^4*7^10, j=12544
+finite regression: 28571 values t == 1 (mod 7), 2 <= t <= 200000
+Mordell-Weil rank/torsion are external inputs and are NOT certified here

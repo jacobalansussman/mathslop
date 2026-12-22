@@ -1,0 +1,22 @@
+Command:
+python3 -B verify_exponent_spectrum_escape_20261221.py
+
+Output:
+Sharpness examples for both order and exceptional-length alternatives passed.
+Local order scan: 4455560 triples (p,r,a), 13343 divisibility hits; all hits satisfy r|(a+1) or gcd(r-1,a+1)>1.
+Spectrum (2,), K=3: 221/429 primes <=3000 are internally incompatible.
+Spectrum (4,), K=5: 325/429 primes <=3000 are internally incompatible.
+Spectrum (8,), K=9: 221/429 primes <=3000 are internally incompatible.
+Spectrum (2, 4), K=15: 167/429 primes <=3000 are internally incompatible.
+Spectrum (2, 8), K=9: 221/429 primes <=3000 are internally incompatible.
+Spectrum (4, 10), K=55: 293/429 primes <=3000 are internally incompatible.
+Spectrum (2, 4, 6, 8), K=315: 137/429 primes <=3000 are internally incompatible.
+Spectrum cross-checks: 1148433 exact nondivisibility tests.
+K=3     prime divisors=[3]            incompatible=39265/78497 (0.500210199), predicted density=1/2 (0.500000000).
+K=5     prime divisors=[5]            incompatible=58879/78497 (0.750079621), predicted density=3/4 (0.750000000).
+K=9     prime divisors=[3]            incompatible=39265/78497 (0.500210199), predicted density=1/2 (0.500000000).
+K=15    prime divisors=[3, 5]         incompatible=29454/78497 (0.375224531), predicted density=3/8 (0.375000000).
+K=105   prime divisors=[3, 5, 7]      incompatible=24548/78497 (0.312725327), predicted density=15/48 (0.312500000).
+K=1155  prime divisors=[3, 5, 7, 11]  incompatible=22068/78497 (0.281131763), predicted density=135/480 (0.281250000).
+
+Exit status: 0

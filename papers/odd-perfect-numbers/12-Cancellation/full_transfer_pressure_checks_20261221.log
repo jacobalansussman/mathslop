@@ -1,0 +1,19 @@
+Command:
+python3 -B verify_full_transfer_pressure_20261221.py
+
+Output:
+Exact square-layer full transfers checked (p <= 20000): 155
+Sharp cofactor example: p=313, q=181, C=3
+Cycle pressure cases checked exactly: 202980
+a= 2: closed-cycle loss density >= 1/3, radius <= 0.793700525984
+a= 4: closed-cycle loss density >= 1/5, radius <= 0.944087511295
+a= 6: closed-cycle loss density >= 1/7, radius <= 0.974290332913
+a=10: closed-cycle loss density >= 1/11, radius <= 0.990467496431
+a=20: closed-cycle loss density >= 1/21, radius <= 0.997560442740
+
+Exit status: 0
+
+Scope:
+- Exact finite arithmetic and combinatorial checks.
+- The full-transfer matching theorem is proved separately in the research note.
+- No odd-perfect-number nonexistence or formal-verification claim is made.

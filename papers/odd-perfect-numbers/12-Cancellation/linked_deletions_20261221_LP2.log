@@ -1,0 +1,7 @@
+Linked prime pairs through 30000, exact double links, branching sources [7081, 218, 4]
+F(653) factors {7: 1, 13: 2, 19: 2}
+Abstract branching examples 2 through 60 checked
+Square-root cutoff inclusive 250000
+{'regular_parts': 102825, 'deficient': 100862, 'q_candidates': 144985, 'euler_tests': 146107, 'below_min': 1, 'square_below_min': 0}
+All small numerators (t,q,q^alpha,b,A,D,m) [(32279, 30941, 30941, 28561, 17577, 32279, 32238474974381)]
+PASS. Exact finite checks only.

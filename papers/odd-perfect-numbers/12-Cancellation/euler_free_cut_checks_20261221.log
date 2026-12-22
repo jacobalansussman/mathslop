@@ -1,0 +1,12 @@
+Command:
+python3 -B verify_euler_free_cut_20261221.py --limit 1000000
+
+Output:
+Descartes boundary: M=9018009, gcd=819, B=22021, C=D(M)=11011, B=2C-1; formal complementary ratio gives product 2.
+Squarefree odd roots scanned: 3 <= r <= 1000000
+Deficient exponent-two blocks: 402244
+Largest exact r/D(r^2)^3: r=2379, D=61, ratio=2379/226981 (~0.0104810534802)
+Closest abundancy to 2 from below: r=998985, D=8529666925, sigma(r^2)/r^2=1995919852563/997971030225 (~1.99997774696)
+All scanned blocks satisfy r <= 10^16 D(r^2)^3 (finite evidence only).
+
+Exit status: 0

@@ -1,0 +1,4 @@
+RF9 normalized-layer mod-8 tables: PASS
+RF9 odd-e sigma(P^(2e)) mod-4 witnesses: PASS
+RF9 P=3 root-13 terminal contradiction arithmetic: PASS
+NOT FORMALIZED: SR6/CK7 forest hypotheses and EQ8 rank/descent input

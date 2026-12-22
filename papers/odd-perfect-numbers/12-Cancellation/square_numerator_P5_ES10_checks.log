@@ -1,0 +1,10 @@
+ES10 symbolic identities: PASS
+P=5 integer regression tests: PASS (999999 values, t <= 5,000,000)
+P=3 normalized-square counterexample: PASS
+Mordell--Weil rank/torsion of 200.d2: EXTERNAL INPUT (not checked here)
+
+Command:
+python3 -B verify_square_numerator_P5_ES10.py
+
+Python/SymPy execution exit code: 0
+

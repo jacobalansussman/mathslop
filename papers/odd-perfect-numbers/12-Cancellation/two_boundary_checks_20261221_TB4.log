@@ -1,0 +1,4 @@
+Three-root countermodel passed (3, 5, 7) ((1, 0, 5), (0, 1, 1), (3, 1, 0)) (343, 7, 1215)
+Mutually linked external pairs checked 67
+Parity elimination order passed [0, 1]
+PASS. Finite checks and abstract countermodel only.

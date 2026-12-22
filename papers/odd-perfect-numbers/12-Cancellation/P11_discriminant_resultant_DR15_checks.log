@@ -1,0 +1,6 @@
+DR15 exact algebra and pair-pressure checks: PASS
+channel table (j, discriminant, resultant): [(5, 40, 0), (3, 24, 16), (1, 16, 24), (-1, 16, 24), (-3, 24, 16), (-5, 40, 0)]
+generic product-discriminant samples: 39
+splitting regression primes: 94
+proved exact conservation: I*abs(H) = 2^20*a^20/11^4
+general odd-perfect-number nonexistence remains OPEN

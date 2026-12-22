@@ -44,6 +44,7 @@ Each section links its papers to the available Python and C++ programs, TeX sour
 | [Deleting a prime-power component](08-Components/) | 4 notes |
 | [Prime networks, parity and exceptional sets](09-Related/) | 4 PDFs · 2 ZIPs |
 | [Prime supply, returns and higher-dimensional cycles](10-Cycles/) | 1 PDF · 30 notes |
+| [Simultaneous cancellation and square numerators](12-Cancellation/) | 21 drafts · 20 Python checks · 2 C++ programs · [ZIP](12-Cancellation/Odd-perfect-cancellation-2026-12-22-DR15.zip) |
 
 ## Checking the archive
 

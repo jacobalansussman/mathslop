@@ -1,0 +1,24 @@
+t 32279 q 30941 q^alpha 30941 A 17577 D 32279 b 28561 square 0
+t_limit 250000 regular 102825 deficient 100862 B_below_b 0
+coprime_prunes 99184 q_tests 119 square_filter_survivors 19 exponent_tests 123
+below_b 1 square_below_b 0
+t 32279 q 30941 q^alpha 30941 A 17577 D 32279 b 28561 square 0
+t_limit 100000000 regular 44237166 deficient 43440563 B_below_b 0
+coprime_prunes 43198983 q_tests 846 square_filter_survivors 63 exponent_tests 855
+below_b 1 square_below_b 0
+t 32279 q 30941 q^alpha 30941 A 17577 D 32279 b 28561 square 0
+t_limit 1000000000 regular 449148805 deficient 441195922 B_below_b 0
+coprime_prunes 439332120 q_tests 2450 square_filter_survivors 116 exponent_tests 2474
+below_b 1 square_below_b 0
+audit small t 32279 q 30941 power 30941 A 17577 D 32279 b 28561
+audit t_limit 250000 regular 102825 deficient 100862 B_below_b 0 q_tests 119 below_b 1 square_below_b 0
+audit small t 32279 q 30941 power 30941 A 17577 D 32279 b 28561
+audit t_limit 100000000 regular 44237166 deficient 43440563 B_below_b 0 q_tests 846 below_b 1 square_below_b 0
+audit small t 32279 q 30941 power 30941 A 17577 D 32279 b 28561
+audit t_limit 1000000000 regular 449148805 deficient 441195922 B_below_b 0 q_tests 2450 below_b 1 square_below_b 0
+Mutual cases p,q<=5000 a<=100 alpha<=61, by branch [40, 0, 2, 3516]
+Max ratios and (p,a,q,alpha,k,l), empty branch marked () [(Fraction(1, 8), (37, 8, 73, 1, 1, 1)), (Fraction(0, 1), ()), (Fraction(1, 17), (3, 2, 13, 17, 2, 1)), (Fraction(1, 10), (61, 2, 13, 5, 1, 1))]
+Rational envelopes and 100 relaxed four-neighbor profiles passed
+Fractional inequality through capacity 31 and supply 300, sharp profiles, shared 7 passed
+Direct Euler reductions t<=5000 q<=101 alpha=1,5,9,13 81480 squares 47 alpha=1 with q|B 12
+PASS. Finite arithmetic checks only.

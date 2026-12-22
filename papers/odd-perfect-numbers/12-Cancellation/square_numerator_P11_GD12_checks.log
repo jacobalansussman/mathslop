@@ -1,0 +1,6 @@
+GD12 exact algebra and residue checks: PASS
+mod-5 table: [(0, 2, 0, 0), (1, 0, 1, 4), (2, 2, 4, 0), (3, 4, 2, 0), (4, 3, 0, 0)]
+necessary condition for odd solutions: t == 1 (mod 1320)
+second genus-2 quotient: v^2 = 121*u**5 + 1815*u**4 + 5082*u**3 + 3630*u**2 + 605*u + 11
+finite regression: 378 candidates through t=500000
+P=11 rational-point problem remains OPEN

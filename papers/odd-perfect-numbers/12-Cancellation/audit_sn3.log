@@ -1,0 +1,6 @@
+audit small t 32279 q 30941 power 30941 A 17577 D 32279 b 28561
+audit t_limit 250000 regular 102825 deficient 100862 B_below_b 0 q_tests 119 below_b 1 square_below_b 0
+audit small t 32279 q 30941 power 30941 A 17577 D 32279 b 28561
+audit t_limit 100000000 regular 44237166 deficient 43440563 B_below_b 0 q_tests 846 below_b 1 square_below_b 0
+audit small t 32279 q 30941 power 30941 A 17577 D 32279 b 28561
+audit t_limit 1000000000 regular 449148805 deficient 441195922 B_below_b 0 q_tests 2450 below_b 1 square_below_b 0

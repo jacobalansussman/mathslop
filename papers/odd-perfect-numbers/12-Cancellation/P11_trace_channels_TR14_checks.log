@@ -1,0 +1,6 @@
+TR14 symbolic and local channel checks: PASS
+trace channels: [5, 3, 1, -1, -3, -5]
+coefficient vectors k=0..5: [(5*b, 10*b**2, 10*b**3, 5*b**4, b**5), (3*b, 2*b**2, -2*b**3, -3*b**4, -b**5), (b, -2*b**2, -2*b**3, b**4, b**5), (-b, -2*b**2, 2*b**3, b**4, -b**5), (-3*b, 2*b**2, 2*b**3, -3*b**4, b**5), (-5*b, 10*b**2, -10*b**3, 5*b**4, -b**5)]
+splitting regression primes: 94
+proved target: (a^2/2) divides product of six trace channels
+joint global height contradiction remains OPEN
