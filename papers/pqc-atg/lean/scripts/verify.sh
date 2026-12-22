@@ -22,6 +22,9 @@ for f in \
   PQCATG/ExteriorOperators.lean \
   PQCATG/ExteriorCartanSyzygies.lean \
   PQCATG/OilPluckerSoundness.lean \
+  PQCATG/DividedPowerWedge.lean \
+  PQCATG/KummerSymplecticDefense.lean \
+  PQCATG/QRUOVCompanionSplit.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -61,6 +64,18 @@ import PQCATG
 #print axioms PQCATG.OilPluckerSoundness.plucker_interior_zero_of_ortho
 #print axioms PQCATG.OilPluckerSoundness.plucker_alt2_zero_of_isotropic
 #print axioms PQCATG.OilPluckerSoundness.oil_plucker_vanishing_all_four
+#print axioms PQCATG.DividedPowerWedge.char2_alt2_sq_eq_zero
+#print axioms PQCATG.DividedPowerWedge.darboux_sum_sq_eq_zero
+#print axioms PQCATG.DividedPowerWedge.darboux_elemSym2_recursion
+#print axioms PQCATG.DividedPowerWedge.char2_pf4_gram_zero
+#print axioms PQCATG.KummerSymplecticDefense.hadamard4_involution_scale
+#print axioms PQCATG.KummerSymplecticDefense.hadamard4_kummer_frame_covariance
+#print axioms PQCATG.KummerSymplecticDefense.hadamard4_consts_involution
+#print axioms PQCATG.KummerSymplecticDefense.per_call_symplectic_breaks_fixed_quartic
+#print axioms PQCATG.QRUOVCompanionSplit.qruov_form_companion_intertwiner
+#print axioms PQCATG.QRUOVCompanionSplit.qruov_crossCut_companion_intertwiner
+#print axioms PQCATG.QRUOVCompanionSplit.qruov_trace_symmetrizer_intertwines
+#print axioms PQCATG.QRUOVCompanionSplit.snova_odd_prime_quad_redundancy
 EOF
 lake env lean "$TMP_AX"
 

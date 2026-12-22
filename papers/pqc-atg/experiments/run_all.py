@@ -8,6 +8,11 @@ import swing2_exp2_mayo_polar_plucker_atg
 import swing2_exp4_char2_full_wedge_hybrid_and_nist
 import swing2_exp5_gf16_hilbert_and_nist_mayo
 import swing2_exp7_exact_divided_power_and_hybrid_mayo2
+import front1_mayo2_divided_power_schur_whipping
+import front1b_dp_exact_audit_uov_mayo2
+import front1c_verify_dp2_inc_collapse
+import front2_sqisign_kummer_sp4_audit
+import front3_snova_and_qruov_audit
 
 
 def main():
@@ -19,7 +24,12 @@ def main():
     swing2_exp4_char2_full_wedge_hybrid_and_nist.main()
     swing2_exp5_gf16_hilbert_and_nist_mayo.main()
     swing2_exp7_exact_divided_power_and_hybrid_mayo2.main()
-    print("\nALL PQC-ATG TARGET 1-3 + BIG SWING #2 EXPERIMENTS PASSED.")
+    front1_mayo2_divided_power_schur_whipping.main()
+    front1b_dp_exact_audit_uov_mayo2.main()
+    front1c_verify_dp2_inc_collapse.main()
+    front2_sqisign_kummer_sp4_audit.main()
+    front3_snova_and_qruov_audit.main()
+    print("\nALL PQC-ATG TARGET 1-3 + BIG SWING #2 + FRONTS 1-3 EXPERIMENTS PASSED.")
 
 
 if __name__ == "__main__":

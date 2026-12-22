@@ -7,6 +7,9 @@ public import PQCATG.SemaevSymmetrization
 public import PQCATG.ExteriorOperators
 public import PQCATG.ExteriorCartanSyzygies
 public import PQCATG.OilPluckerSoundness
+public import PQCATG.DividedPowerWedge
+public import PQCATG.KummerSymplecticDefense
+public import PQCATG.QRUOVCompanionSplit
 
 @[expose] public section
 
