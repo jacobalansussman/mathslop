@@ -1,0 +1,12 @@
+Descent class -1 mod 32: [3, 7, 11, 15, 19, 20, 23, 27, 31]
+Descent class -5 mod 32: [3, 7, 11, 15, 19, 20, 23, 27, 31]
+Curve points modulo 3 including infinity: 2
+Curve points modulo 11 including infinity: 16
+Pell sample: 1 13 181 2521 35113 489061 6811741
+Local valuation and size controls: 6432
+Abstract network: 9 lower cuts, dual readout, area identity and omitted-input test passed
+Twelve-prime density: 100329062400/333149002589
+Label 17 initial ceiling 48529764989/500000000000 combined ceiling 61537/425000
+Label 257 initial ceiling 4829680751/1000000000000 combined ceiling 117887/6425000
+Non-Fermat log upper bounds: 51/250 without 17: 29/500
+All finite checks passed. General proofs and published inputs need separate review.
