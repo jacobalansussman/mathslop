@@ -1,0 +1,57 @@
+{
+  "four": {
+    "tables": 331776,
+    "normalized": 24,
+    "good_normalized": 4,
+    "good_raw": 55296,
+    "one_copy_choices": 2304,
+    "graph_component_sizes": {
+      "[12, 12]": 8,
+      "[4, 4, 4, 4, 4, 4]": 1,
+      "[4, 4, 8, 8]": 9,
+      "[8, 16]": 6
+    }
+  },
+  "group_checks": {
+    "single_generator_types": {
+      "attains": 8,
+      "fixed point": 15,
+      "order": 132,
+      "odd orbit count": 2
+    },
+    "two_generators": {
+      "order": 189,
+      "fixed point": 4,
+      "commutation": 4,
+      "attains": 5,
+      "odd orbit count": 1
+    },
+    "six_color_rank": 3
+  },
+  "codes": {
+    "exhaustive": 451776,
+    "raw_relabelings": 120,
+    "cover_sizes": {
+      "1": 2,
+      "2": 3,
+      "3": 6,
+      "4": 9,
+      "5": 16,
+      "6": 21,
+      "7": 46
+    }
+  },
+  "constants": {
+    "epsilon": "1/10000000000000",
+    "bad_mass_cap": "1/10000000",
+    "membership_cap": "1/5000000",
+    "contradiction_lower": "2499997/135000000",
+    "contradiction_upper": "79554001153/5000000000000",
+    "strict_separation": true
+  },
+  "alphabet_counts": 69,
+  "reference_numbers": {
+    "baseline": 1.584962500721,
+    "universal_upper": 1.656288981515
+  }
+}

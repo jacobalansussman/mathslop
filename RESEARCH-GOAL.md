@@ -49,9 +49,16 @@ Here $L$ is a proved lower bound, $U$ is the cost of a verified construction and
 
 ## Where to test the goal
 
-The [representation series](papers/geometry-of-representations/) is the first testing ground. Read [Note 4](papers/geometry-of-representations/Optimal-representations.pdf) for the common model and [Note 5](papers/geometry-of-representations/When-intervals-suffice.pdf) for the classification at all interval weights. The immediate task is to decide which conflicts actually raise the optimum under a fixed communication schedule.
+The [representation series](papers/geometry-of-representations/) is the first testing ground. Read [Note 4](papers/geometry-of-representations/Optimal-representations.pdf) for the common model and [Note 5](papers/geometry-of-representations/When-intervals-suffice.pdf) for the classification at all interval weights.
 
-The next open test is a four-stage chain with two adjacent hidden states where neither endpoint can be removed by the reduction in Note 5. Can the best randomized descriptions of a single trace always be implemented at the same asymptotic cost? An example where interval counts fail does not settle this stronger question.
+## First results and next test
+
+[Note 6, Two Switches and a Storage Gap](papers/geometry-of-representations/Two-switches.pdf) addresses two questions in this program.
+
+- **Which conflicts raise the cost under a fixed budget?** For the three-stage unequal-color family, pages 14–16 classify every pair of packet rates. In the example above the extra cost disappears when the final packet reaches about 1.216 bits per sequence with joint coding. The larger two-bit allowance is a simple way to see the effect on one sequence.
+- **Can a calculation on one random input always predict the cost of a long block?** For the particular correlated random descriptions in Note 3, the draft gives a counterexample with four colors and two switches. The lower bound forces a structure on the possible divisions of the colors. The construction shows exactly when that structure suffices. The [code and checks](papers/geometry-of-representations/budgets/) include a polynomial-time test of the condition.
+
+**Next target.** Find the exact rate when turning on both switches exchanges just colors 1 and 2. The current bounds leave a gap between $\log_2 3+10^{-13}$ and $4/(4-\log_2 3)$. Seek a stronger lower bound that accounts for the cost of carrying correlated choices through a change of representation. Test it against the cases where the optimal construction is known, then try to generalize beyond this family.
 
 Potential transfers include [proof representations](papers/recursive-atg/), [prime cancellation](papers/odd-perfect-numbers/) and [recursive multiplication](papers/masked-rectangles/). For each transfer, first specify its objects, allowable transformations, shared constraints and cost. Prove that a reduction preserves those costs before importing a conclusion. A storage bound alone does not settle a question about proof length or running time.
 
