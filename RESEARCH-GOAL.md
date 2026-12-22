@@ -80,6 +80,8 @@ $$
 
 The next transfer test concerns a common label and private packets. If simultaneous relabelings can carry each legal tuple to every other one, list loss equals the excess common rate over the full-tuple count, and at most one logarithm occurs. Without symmetry, Proposition 8 shows why the deep list examples cannot be imported at a zero of that excess. Determine whether every such broadcast still has a linear or single-logarithm onset, or find a different mechanism. The [source and checks](papers/geometry-of-representations/rigidity/) separate example computations from the proof.
 
+[Note 11, pages 9–14](papers/geometry-of-representations/Routing.pdf) gives an explicit error bound of order $(\log n)/n$ at block length $n$ for any fixed finite broadcast relation. It also proves the single-logarithm law without transitivity when every nonempty fiber in a given direction has the same size, every size is at least two, all boxes varying in several coordinates satisfy a strict inequality, and the base rates are interior to the fiber face. The first remaining cases include tied boxes and unequal fiber sizes.
+
 For general packet networks, the shape of the accepted region has finitely many possible changes as tolerance increases against a fixed finite maximum of affine bounds on a compact budget polytope. A useful algorithm would certify the transition values with effective error bounds. The threshold witnesses on page 18 still quantify over arbitrary block lengths.
 
 ## The geometry of learning
@@ -88,9 +90,18 @@ The [learning research branch](https://github.com/jacobalansussman/mathslop/tree
 
 For nonlinear training, record which directions the current parameters can supply. Two starts of one three-weight network have identical outputs and initial Jacobians, yet take exponentially different times to halve the error. The next test is to bound access to useful directions from data and initialization. For prediction on unseen inputs, track how the same coefficients act on the observed and unobserved outputs.
 
+[Note 11, pages 15–17](papers/geometry-of-representations/Routing.pdf) answers the switching question for planar systems confined to directions swept by a fixed update. Even when two updates do not commute, a quadratic sign test decides optimality in that sector. In one family the gain is zero through $q=3/4$ and asymptotic to $(2/21)(q-3/4)^2$ from above. A sharp threshold can have a smooth onset. The finite list classification does not extend automatically to learning schedules.
+
 ## The four-color test
 
-**Next target.** Find the exact single-swap rate. The entropy inequality for an arbitrary distribution on the eight-cycle is sharp. Determine which distributions a working code can actually induce, and bound the cost of correcting mismatches using those restrictions. In parallel, test whether a joint choice over several coordinates can beat the eight-label construction. A useful result would either reduce the interval above or show that one of these proposed improvements is impossible.
+[Note 11, Learning to Choose a Representation](papers/geometry-of-representations/Routing.pdf) reduces the width of the Note 8 interval by about 35%. Fit to the most expensive inputs, let the encoder select a mixture by observed frequencies and verify all of the costs with [rational bounds](papers/geometry-of-representations/routing/). With $B_{\rm orb}$ the particular single-letter entropy budget on page 2, the two results are
+
+$$
+\log_2 3+0.0000115 < R \le B_{\rm orb} < 1.613840,
+\qquad B_{\rm orb} > 1.61383975.
+$$
+
+**Next target.** Find the exact single-swap rate. Adding labels alone to this entropy budget can save less than 0.00000025 bits per trace. Test a joint update on two traces that allows one orientation to resolve the other, and check that both switches can recover the required states. In parallel, bound which distributions a working code induces on the eight-cycle and whether tighter accounting of the actual interval costs improves the upper bound. The narrow enclosure above applies only to the specified budget.
 
 Potential transfers include [proof representations](papers/recursive-atg/), [prime cancellation](papers/odd-perfect-numbers/) and [recursive multiplication](papers/masked-rectangles/). For each transfer, first specify its objects, allowable transformations, shared constraints and cost. Prove that a reduction preserves those costs before importing a conclusion. A storage bound alone does not settle a question about proof length or running time.
 

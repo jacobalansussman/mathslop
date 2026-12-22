@@ -1,0 +1,21 @@
+{
+  "upper": {
+    "channels": 65,
+    "direct": 3,
+    "cells": 50,
+    "max_depth": 8,
+    "pair_checks": 6000,
+    "upper": "1.613839980946"
+  },
+  "lower": {
+    "paired": {
+      "leaves": 45,
+      "max_depth": 15
+    },
+    "fixed": {
+      "leaves": 11968,
+      "max_depth": 37
+    },
+    "restricted_lower": "1.613839756016"
+  }
+}

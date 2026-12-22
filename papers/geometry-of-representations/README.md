@@ -20,6 +20,7 @@ This track studies three related problems. Which distinctions can we discard? Wh
 | 8 | [The Cost of Carrying a Choice](Transport.pdf) | A quantitative test for compatibility, the sharp eight-cycle entropy constant and tighter single-swap storage bounds | [Source and checks](transport/) · [ZIP](Transport-checks.zip) · [Results](transport/results.json) |
 | 9 | [How a Compatibility Cost Vanishes](Contact.pdf) | Zero slope along the three open sides of a storage region, a one-third slope at its origin, and a test for finite incidence tables | [Source and checks](contact/) · [ZIP](Contact-checks.zip) · [Results](contact/results.json) |
 | 10 | [Structural Rigidity and Phase Transitions](Rigidity.pdf) | Sharp laws for crossing a compatibility boundary in finite list problems, a symmetry bound and thresholds for packet networks | [Source and checks](rigidity/) · [ZIP](Rigidity-checks.zip) · [Results](rigidity/results.json) |
+| 11 | [Learning to Choose a Representation](Routing.pdf) | Adaptive single-swap storage, a broadcast law beyond tuple symmetry and an exact threshold for changing learning updates | [Source and checks](routing/) · [ZIP](Routing-checks.zip) · [Results](routing/results.json) |
 
 **Status** · AI-assisted research drafts for review, begun 22 December 2026. We use established ideas from automata, information theory and tensor methods. We make no priority claim.
 
@@ -160,3 +161,13 @@ The [checks](contact/) include all 511 nonempty three-by-three tables and an int
 - **Pages 19–21** give a uniform lower bound in terms of distance to compatibility, identify a limitation for real-valued representations and map the open problems. The [finite checks](rigidity/) include exact enumeration of the first seven depths.
 
 The deeper logarithms are proved for list intersections. Their appearance in a general zero-error network remains an open question.
+
+## When should the representation change?
+
+[Note 11](Routing.pdf) uses the inputs where a candidate is most expensive to guide the next search. A masked softmax gives an exact local optimizer for a fixed cost and reference probabilities. Refitting those probabilities has a computable linearization. At one perfectly uniform fixed point the update is zero even though a legal perturbation lowers the cost.
+
+- **Pages 2–8** let the encoder choose a mixture using observed pair frequencies. For the single swap, the unrestricted rate satisfies $\log_2 3+0.0000115 < R < 1.613840$ bits per trace. For the specific entropy budget of page 2 we prove $1.61383975 < B_{\rm orb} < 1.613840$. The second lower bound holds for any number of finite labels under the orbit rules. It leaves open both tighter accounting and different codes.
+- **Pages 9–14** give an explicit finite-block error bound for a common label with private packets on any finite relation. At interior points of the fiber face, regular fibers and a strict inequality on other boxes give an exact leading term proportional to $t/\log_2(1/t)$. The vertex-edge incidence table of the triangular prism illustrates why this goes beyond tuple transitivity.
+- **Pages 15–18** take up the update-order question in [Learning Note 1](https://github.com/jacobalansussman/mathslop/blob/d574f697648650ee9cafe43f8c3ae01073aa0097/papers/geometry-of-learning/Learning-geometry.pdf). A quadratic sign test is necessary and sufficient in an invariant planar sector swept by the fixed trajectory. For one family of noncommuting updates the first improvement comes at $q>3/4$ and grows quadratically above that threshold.
+
+The [verification guide](routing/) separates exact arithmetic from the [small search experiment](routing/learn.py). The [selector](routing/select_channel.py) takes twelve counts and checks a mixture for those frequencies. The global proof covers all frequencies independently of the numerical search. The next test is whether a joint update across two traces can beat the single-letter budget.
