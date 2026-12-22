@@ -16,6 +16,7 @@ These are AI-assisted working drafts. A passing computation checks the example i
 | [Elliptic curve discrete logarithms & congruent numbers](papers/ecc/) | [Overview, links & proofs](papers/ecc/README.md) · [Experiments](papers/ecc/experiments/) | Published papers, Lean 4 formalizations & experiments · 22 Dec 2026 |
 | [Post-Zhang PQC & recursive-ATG cryptanalysis](papers/pqc-atg/) | [Overview & verified Lean 4 proofs](papers/pqc-atg/README.md) · [Experiments](papers/pqc-atg/experiments/) | Research notes, Lean 4 formalizations & experiments · 22 Dec 2026 |
 | [EndBit and classical decoding](papers/endbit/) | [Research notes and checks](papers/endbit/README.md) | Research series · 22 Dec 2026 |
+| [Symmetry in a universal one-way function](papers/universal-one-way-functions/) | [PDF](papers/universal-one-way-functions/Symmetry-and-universality.pdf) · [Checks ZIP](papers/universal-one-way-functions/Symmetry-and-universality-checks.zip) · [Browse source](papers/universal-one-way-functions/source/) | Conditional construction and limits · 22 Dec 2026 |
 
 ## Corrections and related work
 

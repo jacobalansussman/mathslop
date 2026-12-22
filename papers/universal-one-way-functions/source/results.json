@@ -1,0 +1,139 @@
+{
+  "catalogue": [
+    {
+      "H": 1,
+      "ordered": 5184,
+      "local": 5041,
+      "canonical": 3509,
+      "input_evaluations": 82944
+    },
+    {
+      "H": 2,
+      "ordered": 7744,
+      "local": 5776,
+      "canonical": 4054,
+      "input_evaluations": 123904
+    }
+  ],
+  "loop": {
+    "ticks": 9,
+    "permutations": 12,
+    "outputs": 8,
+    "checked_inputs": 6144,
+    "ordered_control": true,
+    "recursive_merge": true
+  },
+  "spectra": [
+    {
+      "witness": [],
+      "r": 2,
+      "programs": 4,
+      "ticks": 7,
+      "maximum_states": 15,
+      "coin_strings_per_program": 128,
+      "before_and_after_runs": 1024,
+      "with_common_factor": 4,
+      "minimum_TV": 0.03125
+    },
+    {
+      "witness": [
+        {
+          "choices": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "grid": [
+            16,
+            18,
+            27,
+            28,
+            36,
+            37,
+            46,
+            48
+          ],
+          "numerators": [
+            9178,
+            356800,
+            14656258
+          ]
+        },
+        {
+          "choices": [
+            0,
+            1,
+            0,
+            2
+          ],
+          "grid": [
+            16,
+            19,
+            24,
+            30,
+            34,
+            40,
+            45,
+            48
+          ],
+          "numerators": [
+            9178,
+            356800,
+            14643010
+          ]
+        }
+      ],
+      "r": 4,
+      "programs": 256,
+      "ticks": 11,
+      "maximum_states": 37,
+      "coin_strings_per_program": 2048,
+      "before_and_after_runs": 1048576,
+      "with_common_factor": 256,
+      "minimum_TV": 0.00390625
+    }
+  ],
+  "schedule": [
+    {
+      "input_bits": 256,
+      "slots": 15,
+      "ticks": 200,
+      "max_states": 1
+    },
+    {
+      "input_bits": 4096,
+      "slots": 19,
+      "ticks": 3232,
+      "max_states": 1
+    },
+    {
+      "input_bits": 65536,
+      "slots": 155,
+      "ticks": 57456,
+      "max_states": 2
+    },
+    {
+      "input_bits": 1048576,
+      "slots": 639,
+      "ticks": 935936,
+      "max_states": 2
+    },
+    {
+      "input_bits": 16777216,
+      "slots": 2802,
+      "ticks": 15252672,
+      "max_states": 2
+    },
+    {
+      "input_bits": 268435456,
+      "slots": 3509,
+      "ticks": 244766720,
+      "max_states": 2
+    }
+  ],
+  "row_example": {
+    "ordered": 4294967296,
+    "histograms": 969
+  }
+}
