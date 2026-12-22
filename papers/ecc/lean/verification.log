@@ -1,8 +1,7 @@
 === 1. Lake build ===
-✔ [5363/5369] Built BlindRecoveryV2.ZeroBitQueryLB (2.4s)
-✔ [5365/5369] Built BlindRecoveryV2.Sqrt2EscapeBarrier (2.8s)
-✔ [5367/5369] Built BlindRecoveryV2 (1.3s)
-Build completed successfully (5369 jobs).
+✔ [5373/5377] Built BlindRecoveryV2.HexagonFourierLB (4.4s)
+✔ [5375/5377] Built BlindRecoveryV2 (1.3s)
+Build completed successfully (5377 jobs).
 === 2. Zero-cheat token scan ===
 ZERO cheat tokens found.
 === 3. Strict -DautoImplicit=false -DwarningAsError=true ===
@@ -15,6 +14,10 @@ ZERO cheat tokens found.
   Checking BlindRecoveryV2/ZeroBitQueryLB.lean ...
   Checking BlindRecoveryV2/AnalyticProny.lean ...
   Checking BlindRecoveryV2/Sqrt2EscapeBarrier.lean ...
+  Checking BlindRecoveryV2/HexagonRing.lean ...
+  Checking BlindRecoveryV2/HexagonKernelIdentity.lean ...
+  Checking BlindRecoveryV2/HexagonFourierLB.lean ...
+  Checking BlindRecoveryV2/Genus2RMRecovery.lean ...
   Checking BlindRecoveryV2.lean ...
 === 4. #print axioms audit ===
 'BlindRecoveryV2.PigeonholeHyperplanes.line_hits_five_implies_subset_hyperplane' depends on axioms: [propext,
@@ -56,6 +59,26 @@ ZERO cheat tokens found.
 'BlindRecoveryV2.Sqrt2EscapeBarrier.lebesgue_1d_log_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BlindRecoveryV2.Sqrt2EscapeBarrier.lebesgue_cm_2d_digits_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BlindRecoveryV2.Sqrt2EscapeBarrier.sqrt2_vs_two_branching_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BlindRecoveryV2.HexagonKernelIdentity.hexKernel_mul_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BlindRecoveryV2.HexagonKernelIdentity.hexKernel_odd_offdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecoveryV2.HexagonKernelIdentity.hexKernel_odd_norm_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecoveryV2.HexagonFourierLB.lebesgue_eisenstein_hex_log_sq_lb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BlindRecoveryV2.HexagonFourierLB.lebesgue_eisenstein_hex_d_digits_lb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BlindRecoveryV2.Genus2RMRecovery.spurious_tolerant_pigeonhole_hyperplane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BlindRecoveryV2.Genus2RMRecovery.genus2_all6_odd_chars_exact_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BlindRecoveryV2.Genus2RMRecovery.genus2_rm_rank2_secret_O1_recovery' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 === 5. Fresh independent kernel replay (leanchecker) ===

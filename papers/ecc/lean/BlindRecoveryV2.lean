@@ -9,6 +9,10 @@ public import BlindRecoveryV2.CMStage1Barriers
 public import BlindRecoveryV2.ZeroBitQueryLB
 public import BlindRecoveryV2.AnalyticProny
 public import BlindRecoveryV2.Sqrt2EscapeBarrier
+public import BlindRecoveryV2.HexagonRing
+public import BlindRecoveryV2.HexagonKernelIdentity
+public import BlindRecoveryV2.HexagonFourierLB
+public import BlindRecoveryV2.Genus2RMRecovery
 
 @[expose] public section
 

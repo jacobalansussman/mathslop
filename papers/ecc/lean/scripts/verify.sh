@@ -24,6 +24,10 @@ for f in \
   BlindRecoveryV2/ZeroBitQueryLB.lean \
   BlindRecoveryV2/AnalyticProny.lean \
   BlindRecoveryV2/Sqrt2EscapeBarrier.lean \
+  BlindRecoveryV2/HexagonRing.lean \
+  BlindRecoveryV2/HexagonKernelIdentity.lean \
+  BlindRecoveryV2/HexagonFourierLB.lean \
+  BlindRecoveryV2/Genus2RMRecovery.lean \
   BlindRecoveryV2.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -57,6 +61,14 @@ import BlindRecoveryV2
 #print axioms BlindRecoveryV2.Sqrt2EscapeBarrier.lebesgue_1d_log_lb
 #print axioms BlindRecoveryV2.Sqrt2EscapeBarrier.lebesgue_cm_2d_digits_lb
 #print axioms BlindRecoveryV2.Sqrt2EscapeBarrier.sqrt2_vs_two_branching_dichotomy
+#print axioms BlindRecoveryV2.HexagonKernelIdentity.hexKernel_mul_identity
+#print axioms BlindRecoveryV2.HexagonKernelIdentity.hexKernel_odd_offdiag
+#print axioms BlindRecoveryV2.HexagonKernelIdentity.hexKernel_odd_norm_ge
+#print axioms BlindRecoveryV2.HexagonFourierLB.lebesgue_eisenstein_hex_log_sq_lb
+#print axioms BlindRecoveryV2.HexagonFourierLB.lebesgue_eisenstein_hex_d_digits_lb
+#print axioms BlindRecoveryV2.Genus2RMRecovery.spurious_tolerant_pigeonhole_hyperplane
+#print axioms BlindRecoveryV2.Genus2RMRecovery.genus2_all6_odd_chars_exact_union
+#print axioms BlindRecoveryV2.Genus2RMRecovery.genus2_rm_rank2_secret_O1_recovery
 EOF
 lake env lean "$TMP_AX"
 

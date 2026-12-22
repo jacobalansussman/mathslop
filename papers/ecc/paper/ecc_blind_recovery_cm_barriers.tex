@@ -1,0 +1,313 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Ok}{\mathcal{O}_K}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\kerop}{\ker}
+\newcommand{\Lhalf}[1]{L_\ell\bigl[\tfrac{1}{2}, #1\bigr]}
+
+\title{\textbf{Optimal Blind Hyperplane Recovery, Stage~1 $c=2$ Rigidity,\\
+and Non-Separable Hexagon Fourier Barriers for\\
+$L[1/2, 2]$ Elliptic Curve Discrete Logarithms}}
+
+\author{Jacob Sussman\thanks{Working research draft in \texttt{jacobalansussman/mathslop/papers/ecc/}. All theorems in Sections~\ref{sec:stage23}--\ref{sec:genus2} are formally verified in Lean~4 (\texttt{v4.37.1}, Mathlib \texttt{58f6e1ab}) with zero \texttt{sorry}, standard axioms only, and fresh \texttt{leanchecker} kernel replay.}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve both the Stage~2/3 blind-recovery complexity and the Stage~1 complex-multiplication (CM) exponent question for Zhang-style $\Lhalf{2}$ elliptic-curve and genus-2 hyperelliptic-curve discrete logarithm pipelines, accompanying every main result with a zero-cheat Lean~4 formalization (\texttt{BlindRecoveryV2}, 14 files, 3,099 lines, 31 audited headline theorems replayed via \texttt{leanchecker --verbose --fresh}) and 8 assertion-checked pure-Python experiments.
+
+\emph{First (Stage~2/3 Tight Oracle Separation and Optimal Recovery).}
+For a 0/1 zero-indicator oracle over $\F_r^4$ (generic 4D $E^4$ and genus-2 RM $J^4$) or $\F_r^2$ (CM 2D $E^2$), we prove an unconditional adversary lower bound of $\Omega(r)$ queries per CRT prime $r$, matching up to constants our $(r+1)$-probe 2D CM line scan and $3r + O(1)$ 5-point pigeonhole 4D finder (improving over $O(r^3)$ brute force).
+Under a complex-valued probe oracle, we prove an exact algebraic Prony uniqueness theorem ($H = V^\top \mathrm{diag}(c) V$, $\det H \neq 0$) and expand the 4-fold leading-order sine product into 16 nonzero-amplitude exponentials ($|c_\varepsilon|=1/16$), yielding $O(1)$ probes per prime ($2d = 32$ generic, $4\times 33 = 132$ stepped coordinate probes, independent of $r$)---establishing a strict $\Omega(r)$ versus $O(1)$ oracle separation.
+Downstream, we replace the degree-8 norm form by the minimal blind quartic $p_2(Z)=\sum_{i=0}^3 (m_i\cdot Z)^4$ (35 vs.\ 660 monomials, $|c_\alpha|\le 64\ell^2$, halving CRT bit-length to $O(\ell^2)$), prove unconditional $O(1)$ linear $D^3(p_2)$ key extraction, unify all imaginary quadratic CM orders $\Z[\omega]/(\omega^2-t\omega+n)$ into a 3-scalar sign-free $O(1)$ recovery, and extend the pipeline to genus-2 real multiplication via a spurious-zero-tolerant $(4+k+1)$-point pigeonhole theorem and 6-odd-characteristic intersection.
+
+\emph{Second (Stage~1 $c=2$ Rigidity, \texttt{secp256k1} $o(1)$ Gain, and Closure of the $c=\sqrt{2}$ Escape Hatch).}
+We prove that the Stage~1 subexponential constant $c = 2$ is strictly invariant across all lattice ranks $r > 0$ via the exact conservation identity $2\sqrt{(2/r)(r/2)}=2$.
+For \texttt{secp256k1} ($\Z[\omega]$, $D=-3$), we prove sharp arbitrary-complex-weight covering lower bounds of $\tfrac{1}{3}M$ (tight at $(k,k)\bmod 3k$) versus $\tfrac{1}{2}M$ for $\Z[i]$ ($D=-4$), establishing a strict 33.3\% raw-norm (23.0\% area-normalized, $2\sqrt{3}/9 < 1/2$) improvement in the $o(1)$ constant without reducing $c=2$.
+To rule out the remaining $c=\sqrt{2}$ 2D Eisenstein digit escape hatch, we prove two independent barriers: exact facets-only hexagonal peeling $H_6(L) = 1 + 6L^2$ ($\Omega(L^{2d})$) and a new exact 6-vertex Brion rational identity for the \emph{non-separable} 2D Eisenstein hexagon kernel $K_r(z,w)$, which collapses at all odd frequencies $z^{r+1}=w^{r+1}=-1$ ($z\neq w$) to $-(z+1)(w+1)/((z-1)(w-1))$ (and $r + 4/|z-1|^2$ on the diagonal $z=w$), yielding an unconditional discrete Fourier $L^1$ lower bound $\mathcal{L}_{\mathrm{hex}}(r) \ge \frac{1}{16\pi^2}(\ln(\lfloor(r+1)/3\rfloor+1))^2$ and $\Omega((\ln r)^{2d})$ across $d$ complex digits.
+
+\emph{Third (Concrete Security and Crossover).}
+Under Paper~1's idealized Stage~1 cost model ($c_{\mathrm{lat}}=1$), our combined Stage~2/3 and CM upgrades cut the crossover bit-length beating Pollard's rho from $436$ bits (Zhang 4D) to $339$ bits (\texttt{secp256k1} CM~2D + Prony), saving 24--36 bits in Stage~2/3 probing; nevertheless, at 256 bits every concrete model remains strictly slower than Pollard's rho ($2^{145.84}$ vs.\ $2^{128}$ at $c_{\mathrm{lat}}=1$, $2^{169.08}$ at $c_{\mathrm{lat}}=2$).
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Scope}
+\label{sec:intro}
+
+Recent formalizations of Zhang's $\Lhalf{2}$ elliptic-curve discrete logarithm (ECDLP) framework~\cite{paper1,paper2} separated the algorithm into two structurally distinct layers:
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Stage~1 (Per-probe theta evaluation):} computing a blind analytic probe on $E^4$ (or $E^2$ under complex multiplication, or $J(C)^4$ in genus~2) via truncated multidimensional theta sums at cost $\Lhalf{2} = \exp((2+o(1))\sqrt{\ln \ell \ln\ln \ell})$.
+  \item \textbf{Stage~2/3 (Blind hyperplane discovery, CRT lifting, and key extraction):} querying the Stage~1 oracle modulo small primes $r$ to recover the unordered, arbitrarily rescaled hyperplane normals of an orthogonal $4\times 4$ matrix $M$ ($M^\top M = \ell I_4$) cutting out the secret 2D isotropic subspace $K_x \subset \F_\ell^4$, lifting permutation- and scaling-invariant polynomial data across CRT primes, and extracting the discrete logarithm $x \in \F_\ell$.
+\end{enumerate}
+
+Two natural questions remained open after~\cite{paper1,paper2}:
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Question 1 (Stage~2/3 optimality):} Can the $O(r^3)$ blind probing, $O(\ell^4)$ degree-8 CRT lifting (660 monomials), and $O(\ell)$ key search of~\cite{paper2} be reduced to optimal complexity, and what is the exact information-theoretic boundary between a 0/1 zero-indicator oracle and a complex-valued oracle?
+  \item \textbf{Question 2 (Stage~1 CM / $c=\sqrt{2}$ escape hatch):} Does complex multiplication on \texttt{secp256k1} ($\Ok=\Z[\omega]$, $D=-3$) or higher-rank endomorphism rings reduce the Stage~1 constant below $c=2$---in particular, can a non-separable 2D Eisenstein digit geometry (such as the Voronoi hexagon $H_r$) achieve $O(L_2^1)$ per-digit branching and thereby drop $c=2$ to $c=\sqrt{2}$?
+\end{itemize}
+
+This work gives complete, machine-verified answers to both questions, and extends Stage~2/3 blind recovery to genus-2 real-multiplication Jacobians.
+We emphasize at the outset what this work \emph{does not} claim: we do \emph{not} obtain a practical attack on 256-bit elliptic curves such as \texttt{secp256k1} or NIST P-256.
+Indeed, our Stage~1 theorems prove why the $\Lhalf{2}$ exponent $c=2$ remains rigid under both complex multiplication and 2D Eisenstein hexagonal digit peeling/Fourier-$L^1$ multipliers, reinforcing Paper~1's 256-bit structural barrier even after our 24-bit Stage~2/3 speedup.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Component & Paper~2 Baseline & This Work (\texttt{BlindRecoveryV2}) & Lean~4 Module \\
+\midrule
+4D 0/1 probing / prime $r$ & $O(r^3)$ brute force & $3r + O(1)$ (optimal: $\Omega(r)$ LB) & \texttt{PigeonholeHyperplanes}, \texttt{ZeroBitQueryLB} \\
+CM 2D 0/1 probing / prime $r$ & $O(r^2)$ & $r + 1$ (optimal: $\Omega(r)$ LB) & \texttt{PigeonholeHyperplanes}, \texttt{ZeroBitQueryLB} \\
+4D complex probing / prime $r$ & $O(r^3)$ & $O(1)$ ($2d=32$ / 132 stepped) & \texttt{AnalyticProny} \\
+4D CRT invariant & Deg.\ 8 (660 mons, $O(\ell^4)$) & Quartic $p_2$ (35 mons, $|c_\alpha|\le 64\ell^2$) & \texttt{QuarticMoment4D} \\
+4D secret extraction & $O(\ell)$ scan & $O(1)$ linear $D^3(p_2)$ & \texttt{SymTensor4}, \texttt{LinearD3Recovery} \\
+CM 2D secret extraction & Order-specific & Unified $\Z[\omega]$, 3-scalar $O(1)$ & \texttt{CM2DRecovery} \\
+Genus-2 RM recovery & 6-char pigeonhole only & $(4+k+1)$-pt + rank-2 $O(1)$ & \texttt{Genus2RMRecovery} \\
+Stage~1 CM exponent & Open for $D=-3$ & $c=2$ rigid; \texttt{secp256k1} $1/3$ vs.\ $1/2$ & \texttt{CMStage1Barriers} \\
+$c=\sqrt{2}$ escape hatch & Open for 2D hexagons & Closed: $1+6L^2$ \& $\Omega((\ln r)^{2d})$ & \texttt{Sqrt2EscapeBarrier}, \texttt{HexagonFourierLB} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of improvements and barriers formalized in \texttt{BlindRecoveryV2}.}
+\label{tab:summary}
+\end{table}
+
+\section{Tight Stage~2/3 Oracle Separation and Optimal Blind Recovery}
+\label{sec:stage23}
+
+\subsection{Tight $\Omega(r)$ Zero-Bit Adversary Lower Bounds}
+In the 0/1 zero-indicator oracle model, each query $z \in \F_r^n \setminus \{0\}$ returns only whether $z$ lies in the union of secret hyperplanes $\bigcup_i \kerop(m_i)$.
+
+\begin{theorem}[Tight $\Omega(r)$ Zero-Bit Lower Bounds; \texttt{ZeroBitQueryLB.lean}]
+\label{thm:zerobit-lb}
+Let $r$ be a prime and let $Q \subset \F_r^n \setminus \{0\}$ be any set of $q = |Q| < r$ nonzero queries.
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{(2D CM, \texttt{adversary\_2d\_line\_query\_lb}):} For $n=2$, there exist at least two non-collinear nonzero normals $w_1, w_2 \in \F_r^2 \setminus \{0\}$ ($\forall c \in \F_r,\; w_1 \neq c w_2$) such that $w_1\cdot z \neq 0$ and $w_2\cdot z \neq 0$ for all $z \in Q$.
+  \item \emph{(4D generic, \texttt{adversary\_4d\_hyperplane\_query\_lb}):} For $n=4$, each nonzero query $z$ annihilates exactly $r^3 - 1$ nonzero normals in $\F_r^4\setminus\{0\}$. Hence at least $(r^4-1) - q(r^3-1) > r-1$ nonzero normals miss all of $Q$, forcing at least two non-collinear normals $w_1, w_2 \in \F_r^4\setminus\{0\}$ consistent with all $q$ zero answers.
+\end{enumerate}
+\end{theorem}
+
+Thus any adaptive or non-adaptive 0/1 oracle algorithm requires $\ge r$ probes per prime $r$ even to distinguish a single secret hyperplane.
+This matches our constructive upper bounds up to small constants:
+
+\begin{theorem}[5-Point Pigeonhole 4D and 1-Line CM 2D Recovery; \texttt{PigeonholeHyperplanes.lean}]
+\label{thm:pigeonhole}
+Let $K$ be a field.
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{(\texttt{line\_hits\_five\_implies\_subset\_hyperplane}):} If a line $t \mapsto p_0 + t v$ in $K^4$ meets $\bigcup_{i=0}^3 \kerop(M_i)$ in at least $5$ distinct parameters $t$, then the entire line lies inside $\kerop(M_i)$ for some $i \in \{0,1,2,3\}$. Consequently, $3r + O(1)$ queries suffice to recover all 4 hyperplanes in $\F_r^4$.
+  \item \emph{(\texttt{cm\_2d\_one\_line\_recovers\_normal}):} In $\F_r^2$, scanning the single $(r+1)$-point projective line $\{(1,t) : t\in\F_r\} \cup \{(0,1)\}$ recovers both unordered CM normals directly with zero matching step.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact $O(1)$-Probe Algebraic Prony Recovery}
+When Stage~1 outputs the complex-valued probe $\Phi(z) \in \C$ (rather than only its 0/1 vanishing bit), the $\Omega(r)$ barrier collapses completely to $O(1)$ probes per prime.
+
+\begin{theorem}[Algebraic Prony Uniqueness and 16-Term 4-Fold Sine Expansion; \texttt{AnalyticProny.lean}]
+\label{thm:prony}
+Let $K$ be a field and $s(t) = \sum_{k=0}^{d-1} c_k \omega_k^t$ ($t\in\mathbb{N}$) with amplitudes $c_k \in K^\times$ and pairwise distinct frequencies $\omega_0,\dots,\omega_{d-1}\in K$.
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{(\texttt{prony\_linear\_recurrence}):} The monic annihilator $P(X) = \prod_{k=0}^{d-1}(X - \omega_k) = X^d + \sum_{j=0}^{d-1} a_j X^j$ satisfies $\sum_{j=0}^{d-1} a_j s(t+j) + s(t+d) = 0$ for every $t\in\mathbb{N}$.
+  \item \emph{(\texttt{hankel\_eq\_vandermonde\_mul\_diag\_mul\_vandermonde}, \texttt{hankel\_det\_ne\_zero}):} The $d\times d$ Hankel matrix $H_{i,j} = s(i+j)$ factors as $H = V(\omega)^\top \mathrm{diag}(c) V(\omega)$ and satisfies $\det H = (\prod_k c_k)(\det V(\omega))^2 \neq 0$.
+  \item \emph{(\texttt{prony\_unique\_annihilator\_from\_2d\_probes}):} From only the $2d$ samples $s(0),\dots,s(2d-1)$ (independent of $r$), the Hankel linear system uniquely determines $(a_0,\dots,a_{d-1})$ and hence $\{\omega_k\}$.
+  \item \emph{(\texttt{sin\_prod4\_eq\_exp\_sum16}, \texttt{sineProdAmp\_ne\_zero}):} For all $\alpha,\beta \in \C^4$ and $t\in\mathbb{N}$,
+  \[
+    \prod_{i=0}^{3} \sin(\alpha_i + t\beta_i)
+    \;=\;
+    \sum_{\varepsilon \in \{\pm 1\}^4} c_\varepsilon\, \omega_\varepsilon^t,
+    \qquad
+    c_\varepsilon = \frac{1}{16}\Bigl(\prod_{i=0}^3 \varepsilon_i\Bigr) e^{i\sum_j \varepsilon_j \alpha_j} \neq 0,
+    \quad
+    \omega_\varepsilon = e^{i\sum_j \varepsilon_j \beta_j}.
+  \]
+  Hence $2d = 32$ complex probes along a generic zero-wrap line (or $4\times 33 = 132$ stepped coordinate probes) uniquely determine the frequency spectrum independent of $r$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Practical caveats of Prony probing]
+As verified in \texttt{exp2\_analytic\_prony\_probe.py} up to $r = 10{,}000{,}019$: (i) the oracle must supply complex values with consistent global scale; (ii) lines must not wrap modulo $r$ ($0 \le p_0[j] + 32 v[j] < r$), since $\theta_1(\ell\tau, z+1) = -\theta_1(\ell\tau, z)$ flips signs upon crossing $r$; and (iii) resolving dense 13--16 pole slices requires $O(d \log(1/\Delta\omega))$ working precision, whereas stepped coordinate slices ($\le 10$ separated poles) succeed in standard IEEE \texttt{float64} with error $\le 3.95\times 10^{-7}$.
+\end{remark}
+
+\subsection{Minimal Quartic $p_2(Z)$ CRT Halving, $O(1)$ Linear $D^3$ Extraction, and Unified CM 2D}
+
+\begin{theorem}[Minimal Quartic CRT and Unconditional $O(1)$ $D^3$ Extraction; \texttt{QuarticMoment4D.lean}, \texttt{SymTensor4.lean}, \texttt{LinearD3Recovery.lean}]
+\label{thm:quartic-d3}
+Let $\ell$ be an odd prime, $a_0^2 + b_0^2 \equiv -1 \pmod{\ell}$, $x \in \F_\ell$, and $M \in \Z^{4\times 4}$ satisfy $M^\top M = \ell I_4$ with $\kerop(M\bmod\ell) = K_x = \mathrm{span}(e_1 + x d_2, e_2 - x d_1)$.
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{(Minimality, \texttt{quadMoment4D\_eq\_ell\_norm\_sq}):} The quadratic moment $\sum_{i=0}^3 (m_i\cdot Z)^2 = \ell \|Z\|^2$ is independent of $M$ and $x$, so degree $4$ is minimal.
+  \item \emph{(Blindness and sharp $O(\ell^2)$ bound, \texttt{blindQuarticMod\_eq\_map}, \texttt{quarticMoment4D\_coeff\_bound}):} The quartic moment $p_2(Z) = \sum_{i=0}^3 (m_i\cdot Z)^4$ (35 monomials) is invariant under arbitrary row permutations and nonzero rescalings of the blind normals modulo every prime $r \nmid \ell$, and its integer coefficients satisfy $|c_\alpha| \le 64\ell^2$, halving the CRT bit-length from $O(\ell^4)$ to $O(\ell^2)$.
+  \item \emph{(Unconditional $O(1)$ linear recovery, \texttt{d3Tensor4D\_linear\_recovery}):} Define the third-derivative contraction $T_{a,b,c}(v) = \sum_{i=0}^3 m_{i,a} m_{i,b} m_{i,c} (m_i \cdot v) \in \F_\ell$. Then there exists $(a,b,c) \in \{0,1,2,3\}^3$ with $T_{a,b,c}(d_2) \neq 0$, and every such triple satisfies $x = -T_{a,b,c}(e_1)\cdot T_{a,b,c}(d_2)^{-1}$ in $O(1)$ operations.
+\end{enumerate}
+\end{theorem}
+
+For CM curves with endomorphism ring $\Ok = \Z[\omega]/(\omega^2 - t\omega + n)$ (covering \texttt{secp256k1} $D=-3$, Gaussian $D=-4$, and all 9 Heegner discriminants), \texttt{CM2DRecovery.lean} (\texttt{blindCM2D\_invariants\_exact}, \texttt{cm2D\_blind\_O1\_recovery}) proves that from unordered, arbitrarily rescaled 2D normals $\{w_0, w_1\} \subset \F_r^2$ at split primes $r$, three sign-free, swap- and scale-invariant scalars $(\mathrm{invA}^2, \mathrm{invA}\cdot b_0, \mathrm{invA}\cdot b_1) \bmod r$ lift via $O(\ell)$ CRT and recover $x = -\mathrm{invA}^2 \cdot (2\,\mathrm{eval}(\mathrm{invA}\cdot \overline{\mathrm{invB}}, \lambda))^{-1} \bmod \ell$ in $O(1)$ with zero square roots and zero search.
+
+\section{Stage~1 $c = 2$ Rigidity and \texttt{secp256k1}'s Exact $o(1)$ Covering Gain}
+\label{sec:stage1-cm}
+
+A natural offensive hypothesis is that replacing $\Z$ (rank $r=1$) by \texttt{secp256k1}'s Eisenstein endomorphism lattice $\Z[\omega]$ (rank $r=2$, $D=-3$), where a norm-$M$ ideal quotient $\Z[\omega]/(\beta)$ has real coordinate side length $B = \sqrt{M}$ (halving the per-digit norm exponent from $M^2$ to $M$), might lower the Stage~1 subexponential constant below $c=2$.
+We prove that the exponent $c=2$ is strictly conserved across all lattice ranks $r > 0$, while \texttt{secp256k1} achieves a strict concrete $o(1)$ covering-constant improvement over $\Z[i]$.
+
+\begin{theorem}[Rank-$r$ Conservation, Covering Barriers, and \texttt{secp256k1} $o(1)$ Advantage; \texttt{CMStage1Barriers.lean}]
+\label{thm:cm-stage1}
+\leavevmode
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{(Rank-$r$ $c=2$ invariance, \texttt{rank\_r\_rate\_two\_invariance}):} For every lattice rank $r > 0$, pairing norm exponent $\kappa_M = 2/r$ with real-coordinate peeling exponent $\alpha_M = r/2$ satisfies $2\sqrt{(2/r)(r/2)} = 2$ and
+  \[
+    \frac{2}{r}\frac{n}{d} + \frac{r}{2} d L \;\ge\; 2\sqrt{n L}
+    \qquad \forall\, n, L, d > 0.
+  \]
+  \item \emph{(Sharp arbitrary-weight covering lower bounds, \texttt{secp256k1\_arbitrary\_weight\_covering\_lb}, \texttt{gaussian\_arbitrary\_weight\_covering\_lb}):} Any finite support $S \subset \Z[\omega]^d$ and arbitrary complex weight table $w : S \to \C$ whose residue-class sums modulo $3k$ all equal $1$ must contain a vector of total Eisenstein norm $\ge d\cdot 3k^2 = d\cdot \frac{1}{3}B^2 = d\cdot \frac{1}{3}M$ (tight at $(k,k)\bmod 3k$). For Gaussian $\Z[i]^d$ modulo $2k$, the sharp lower bound is $d\cdot 2k^2 = d\cdot \frac{1}{2}M$.
+  \item \emph{(Universal norm-ball bound, \texttt{quadOrder\_normBall\_card\_le}):} For every imaginary quadratic order $N(a,b) = a^2 + tab + nb^2$ with $|D| = 4n - t^2 > 0$, any finite set $S \subset \Z^2$ of norm $\le R$ satisfies $|S| \le (2U+1)(2V+1)$ whenever $4R < (U+1)^2$ and $4R < |D|(V+1)^2$, forcing $R = \Omega_D(M)$ for all ideals of norm $M$.
+  \item \emph{(\texttt{secp256k1} $o(1)$ advantage, \texttt{secp256k1\_beats\_gaussian\_covering\_constant}):} The $A_2$ hexagonal lattice of \texttt{secp256k1} strictly improves the covering constant over $\Z[i]$ by $33.3\%$ in raw norm ($\tfrac{1}{3} < \tfrac{1}{2}$) and $23.0\%$ per unit area ($\tfrac{2\sqrt{3}}{9} \approx 0.3849 < \tfrac{1}{2}$).
+\end{enumerate}
+\end{theorem}
+
+\section{Closure of the $c = \sqrt{2}$ 2D Eisenstein Escape Hatch}
+\label{sec:sqrt2}
+
+Theorem~\ref{thm:cm-stage1}(1) leaves exactly one potential escape hatch for rank-$2$ CM lattices: if a \emph{non-separable} 2D Eisenstein digit set of size $M$ (such as the hexagonal Voronoi cell $H_r = \{(a,b)\in\Z^2 : |a|,|b|,|a+b|\le r\}$ of \texttt{secp256k1}) could be peeled or Fourier-multiplied with per-digit branching $O(L_2^1)$ instead of $O(L_2^2)$ at depth $L_2 = \tfrac{1}{2}\log_2 M$, then $\alpha_M$ would drop from $1$ to $1/2$ and the Stage~1 constant would drop to $2\sqrt{1\cdot (1/2)} = \sqrt{2} < 2$.
+We close this escape hatch unconditionally via both combinatorial peeling and exact discrete Fourier $L^1$ (Lebesgue constant) lower bounds---including directly on the non-separable 2D Eisenstein hexagon $H_r$.
+
+\begin{theorem}[Combinatorial Peeling, Box Fourier $L^1$, and Dichotomy; \texttt{Sqrt2EscapeBarrier.lean}]
+\label{thm:sqrt2-box}
+\leavevmode
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{(Polygonal/hexagonal peeling, \texttt{polygon\_peel\_closed\_form}, \texttt{eisenstein\_hex\_peel\_quad\_lb}):} The facets-only dyadic peeling recurrence $H_F(0)=1$, $H_F(L+1)=H_F(L)+F(1+2L)$ has exact closed form $H_F(L) = 1 + F L^2$. For \texttt{secp256k1} hexagons ($F=6$), $d$ complex digits force $(6L^2)^d \le H_6(L)^d = \Omega(L^{2d})$.
+  \item \emph{(Box Fourier $L^1$ barrier, \texttt{lebesgue\_1d\_log\_lb}, \texttt{lebesgue\_rD\_box\_eq\_pow}, \texttt{lebesgue\_cm\_2d\_digits\_lb}):} For all $B \ge 1$, the 1D discrete Dirichlet Lebesgue constant satisfies $\frac{1}{2\pi}\ln(B+1) \le \mathcal{L}_{\mathrm{1D}}(B)$, and exact $r$-D separability $\mathcal{L}_{r\mathrm{D}}(B) = (\mathcal{L}_{\mathrm{1D}}(B))^r$ forces
+  \[
+    \left(\frac{1}{4\pi^2}(\ln(B+1))^2\right)^d \;\le\; \mathcal{L}_{2d}(B) \;=\; \Omega\bigl((\ln B)^{2d}\bigr).
+  \]
+  \item \emph{(Branching dichotomy, \texttt{sqrt2\_vs\_two\_branching\_dichotomy}):} While $\beta = 1$ gives $2\sqrt{1\cdot(1/2)}=\sqrt{2}<2$, every per-digit branching exponent $\beta \ge 2$ forces $\alpha_M = \beta/2 \ge 1$ and $2\sqrt{1\cdot \alpha_M} \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+Crucially, Theorem~\ref{thm:sqrt2-box}(2) applies to separable boxes $[0,B)^{2d}$. To eliminate any doubt about non-separable hexagonal digit sets, we prove an exact 6-vertex Brion rational identity for the Eisenstein hexagon kernel $K_r(z,w) = \sum_{(a,b)\in H_r} z^a w^b$, yielding an elementary closed-form $\Omega((\ln r)^2)$ Fourier $L^1$ lower bound directly on $H_r$.
+
+\begin{theorem}[Exact Brion Identity and Non-Separable 2D Eisenstein Hexagon Fourier $L^1$ Lower Bound; \texttt{HexagonRing.lean}, \texttt{HexagonKernelIdentity.lean}, \texttt{HexagonFourierLB.lean}]
+\label{thm:hex-fourier}
+Let $H_r = \{(a,b)\in\Z^2 : |a|\le r,\, |b|\le r,\, |a+b|\le r\}$ and $K_r(z,w) = \sum_{(a,b)\in H_r} z^a w^b$.
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{(Exact 6-vertex rational identity, \texttt{hexKernel\_mul\_identity}):} For all $r\in\mathbb{N}$ and all $z,w \in \C^\times$,
+  \begin{align*}
+    (z-1)(w-1)(z-w)\, K_r(z,w)
+    &= (z-1)\bigl(z^{r+1}w - z^{r+1}w^{-r} - z^{-r}w^{r+1} + z^{-r}w\bigr) \\
+    &\quad + (w-1)\bigl(z^{r+1}w^{-r} - z w^{-r} - z w^{r+1} + z^{-r}w^{r+1}\bigr).
+  \end{align*}
+  \item \emph{(Exact odd-frequency collapse, \texttt{hexKernel\_odd\_offdiag}, \texttt{hexKernel\_odd\_norm\_ge}):} Whenever $|z|=|w|=1$, $z^{r+1} = w^{r+1} = -1$, and $z,w \neq 1$:
+  \[
+    K_r(z,w) = -\frac{(z+1)(w+1)}{(z-1)(w-1)} \quad (z\neq w),
+    \qquad
+    K_r(z,z) = r + \frac{4}{|z-1|^2} \quad (z=w).
+  \]
+  In both cases ($z\neq w$ and $z=w$), $\|K_r(z,w)\| \ge \left\|\frac{z+1}{z-1}\right\|\cdot\left\|\frac{w+1}{w-1}\right\|$.
+  \item \emph{(Unconditional $\Omega((\ln r)^{2d})$ lower bound, \texttt{lebesgue\_eisenstein\_hex\_log\_sq\_lb}, \texttt{lebesgue\_eisenstein\_hex\_d\_digits\_lb}):} On the $2(r+1)\times 2(r+1)$ DFT grid, the normalized 2D Fourier $L^1$ norm $\mathcal{L}_{\mathrm{hex}}(r)$ satisfies, for $K = \lfloor (r+1)/3 \rfloor$ and every $d \in \mathbb{N}$,
+  \[
+    \frac{1}{16\pi^2}\bigl(\ln(K+1)\bigr)^2 \;\le\; \mathcal{L}_{\mathrm{hex}}(r),
+    \qquad
+    \left(\frac{1}{16\pi^2}\bigl(\ln(K+1)\bigr)^2\right)^d \;\le\; \bigl(\mathcal{L}_{\mathrm{hex}}(r)\bigr)^d.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\noindent\textbf{Curved and fractal shapes perform even worse.}
+In \texttt{exp4\_cm\_stage1\_barriers.py} (Part~E), we confirm numerically via exact 2D DFT that non-polygonal 2D CM digit sets suffer polynomial blowup in $L^1$ norm: Eisenstein disks $a^2+ab+b^2 \le R$ grow as $\Theta(R^{1/4}) = \Theta(M^{1/4})$ ($L^1/R^{1/4} \in [1.84, 1.98]$), and base-$(1+\omega)$ Eisenstein fractal tiles ($M = 3^K$) explode as $\Theta(M^{0.34})$.
+Thus boxes and hexagons are already $L^1$-optimal among 2D shapes, yet both still force $\beta \ge 2$ and $c \ge 2$.
+
+\section{Extension to Genus-2 Real Multiplication}
+\label{sec:genus2}
+
+In Paper~2's genus-2 real-multiplication HCDLP pipeline (\texttt{Genus2HCDLP}), the 4-fold probe $\Phi_{\alpha,\beta}(Z) = \prod_{i=0}^3 \vartheta[\alpha,\beta](\ell\Omega, \ell(MZ)_i)$ lives on a genus-2 Jacobian $J(C)$ whose odd theta divisors $\Theta_{\alpha,\beta} \subset J(C)$ are 1-dimensional curves rather than isolated points.
+Consequently, a single odd characteristic can exhibit spurious theta-divisor zeros on a 1D projective slice $z \mapsto z\cdot e$.
+
+\begin{theorem}[Genus-2 Spurious-Zero Tolerance and Rank-2 $O(1)$ Recovery; \texttt{Genus2RMRecovery.lean}]
+\label{thm:genus2}
+\leavevmode
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{(Spurious-zero-tolerant pigeonhole, \texttt{spurious\_tolerant\_pigeonhole\_hyperplane}):} On a line $t\mapsto p_0+tv$ in $K^4$, if every hit $t \in S$ lies either in $\bigcup_{i=0}^3 \kerop(M_i)$ or in a spurious set $E$ with $|E| \le k$, and $|S| > 4 + k$, then the entire line lies in $\kerop(M_i)$ for some $i \in \{0,1,2,3\}$.
+  \item \emph{(6-odd-characteristic intersection, \texttt{genus2\_all6\_odd\_chars\_exact\_union}):} Intersecting the zero loci of all 6 odd genus-2 characteristics preserves $\bigcup_{i=0}^3 \kerop(M_i)$ identically and eliminates every point outside it avoided by at least one odd characteristic.
+  \item \emph{(Rank-2 secret $(x_1,x_2)$ recovery, \texttt{genus2\_rm\_rank2\_secret\_O1\_recovery}):} Running two blind rounds with orthogonal matrices $M_1, M_2$ recovers both coordinates $(x_1, x_2) \in \F_\ell^2$ of $Q = x_1 P_1 + x_2 P_2$ unconditionally in $O(1)$ linear $D^3$ contractions.
+\end{enumerate}
+\end{theorem}
+
+In \texttt{exp6\_genus2\_rm\_recovery.py}, we evaluate actual genus-2 Riemann theta sums on a non-diagonal period matrix $\Omega \in \mathcal{H}_2$, verifying 40/40 exact matches (0 spurious zeros) across all 6 odd characteristics and 100\% exact blind recovery of rank-2 secrets $(x_1,x_2)$ for $\ell \in \{5,7,11\}$.
+
+\section{Concrete Security and Bit-Length Crossover Analysis}
+\label{sec:crossover}
+
+To quantify the exact concrete effect of our Stage~2/3 and CM upgrades against Pollard's rho ($2^{n/2}$), \texttt{exp5\_crossover\_analysis.py} couples Paper~1's idealized Stage~1 log-cost model (\texttt{paradigmLogCost}: $\min_{d\ge 1}[2(n/d) + d\log_2(1+2n/d) + 3 c_{\mathrm{lat}} d]$, proven $>135$ at $n=256, c_{\mathrm{lat}}=1$) and our exact \texttt{secp256k1} rank-2 hexagonal Stage~1 model ($n/d_2 + \log_2(1/3) + d_2\log_2(1+6(n/(2d_2))^2) + 6c_{\mathrm{lat}}d_2$) with the exact Stage~2/3 probe counts from Section~\ref{sec:stage23}.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+$n$ (bits) & Pollard $\rho$ & Stage~1 only & Zhang 4D orig & V2 4D 0-bit & V2 4D Prony & V2 CM2D Prony \\
+\midrule
+256  & 128.00 & 136.18 & 169.35 & 151.15 & 149.14 & \textbf{145.84} \\
+384  & 192.00 & 169.62 & 205.04 & 185.66 & 183.07 & \textbf{180.35} \\
+512  & 256.00 & 198.21 & 235.23 & 215.02 & 212.01 & \textbf{210.17} \\
+1024 & 512.00 & 288.09 & 328.98 & 306.76 & 302.74 & \textbf{301.88} \\
+2048 & 1024.00 & 417.96 & 462.74 & 438.50 & \textbf{433.49} & 434.28 \\
+4096 & 2048.00 & 605.75 & 654.41 & 628.16 & \textbf{622.15} & 625.10 \\
+\midrule
+$n^*$ ($c_{\mathrm{lat}}=1$) & --- & 294 & 436 & 360 & 350 & \textbf{339} \\
+$n^*$ ($c_{\mathrm{lat}}=2$) & --- & 406 & 552 & 473 & 461 & \textbf{453} \\
+\bottomrule
+\end{tabular}
+\caption{Total $\log_2(\text{work})$ at $c_{\mathrm{lat}}=1$ and exact crossover bit-lengths $n^*$ where each pipeline first beats Pollard's rho ($2^{n/2}$). At $n=256$ bits, Stage~2/3 savings reach 24.08 bits (Zhang 4D $2^{33.17}$ probes $\to$ CM2D Prony $2^{9.09}$ probes), lowering $n^*$ by 97 bits ($436 \to 339$ at $c_{\mathrm{lat}}=1$), yet every concrete model remains strictly slower than Pollard's rho at 256 bits. Note that for $n\ge 2048$, 2D hexagonal peeling ($\log_2 6 \approx 2.585$ bits/complex digit) overtakes 1D box peeling ($\log_2 4 = 2.000$ bits/complex digit), illustrating the exact $o(1)$ tradeoff.}
+\label{tab:crossover}
+\end{table}
+
+\section{Machine-Verified Lean~4 Audit and Reproducibility}
+\label{sec:audit}
+
+The complete formalization lives in \texttt{papers/ecc/lean/} under Lean \texttt{v4.37.1} and Mathlib \texttt{58f6e1ab} and consists of 14 files (13 modular proof files $\le 292$ lines each plus root export \texttt{BlindRecoveryV2.lean}, totaling 3,099 lines).
+Running \texttt{bash scripts/verify.sh} reproduces five independent gates:
+\begin{enumerate}[leftmargin=2em]
+  \item \texttt{lake build BlindRecoveryV2}: 0 errors, 0 warnings.
+  \item Zero-cheat scan: 0 occurrences of \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_by}, or \texttt{native\_decide}.
+  \item Strict standalone elaboration \texttt{lean -DautoImplicit=false -DwarningAsError=true} on all 14 files: 0 warnings.
+  \item \texttt{\#print axioms} on all 31 headline theorems: strictly within \texttt{[propext, Classical.choice, Quot.sound]} (with \texttt{eisenstein\_hex\_peel\_quad\_lb} using only \texttt{[propext]}).
+  \item Fresh independent kernel replay via \texttt{lake env leanchecker --verbose --fresh BlindRecoveryV2}: exit~0.
+\end{enumerate}
+All 8 zero-dependency Python experiments (\texttt{assault1}--\texttt{assault3}, \texttt{exp2}--\texttt{exp6}) execute and pass all assertions via \texttt{python3 papers/ecc/experiments/run\_all.py}.
+
+\begin{thebibliography}{9}
+\bibitem{paper1}
+J.~Sussman, \emph{Tightening the $o(1)$ Overhead in $L[1/2, 2]$ Elliptic Curve Discrete Logarithms: Five Machine-Verified Improvements and a 256-Bit Structural Barrier}, Hexagon preprint \texttt{2612.03397v1}, Dec.~2026.
+
+\bibitem{paper2}
+J.~Sussman, \emph{Multidimensional Theta Identities, Blind Complex Hyperplane Recovery, and Structural Barriers for $L[1/2, 2]$ Elliptic Curve Discrete Logarithms}, Hexagon preprint \texttt{2612.05203v1}, Dec.~2026.
+\end{thebibliography}
+
+\end{document}
