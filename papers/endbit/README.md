@@ -14,6 +14,7 @@ This series asks whether an ordinary decision problem with a quantum algorithm a
 | 8 | [The small eigenvalues that carry the answer](EndBit-spectrum.pdf) | A sharp cost versus cancellation curve for symmetric pairings, the spectrum carrying the target and a stronger bound for unrestricted tree sums | [Source and checks](EndBit-spectrum-checks.zip) |
 | 9 | [Breaking symmetry across spectral layers](EndBit-layers.pdf) | A joint lower bound, an exact split beating the symmetric pairing optimum and a convex reduction for uncorrelated corrections | [Source and checks](EndBit-layers-checks.zip) |
 | 10 | [Coordinating corrections across spectral layers](EndBit-groups.pdf) | Grouped sampling beats the wordwise floor inside the original pairing span. Includes a stronger lower bound and a convex dual for all three trees | [Source and checks](EndBit-groups-checks.zip) |
+| 11 | [The geometry of compatible corrections](EndBit-membership.pdf) | Exact reachability and zero-height thresholds for three trees, a recursive word bound and the five-round pairing diamond | [Source and checks](EndBit-membership-checks.zip) |
 
 Start with pages 6–8 of note 3 for the precise input checks and quantum upper bound. Each archive includes its own instructions. The [recursive arithmetic tensor geometry series](../recursive-atg/) gives related work on proof representation and tensor rank.
 
