@@ -291,13 +291,9 @@ theorem uov_crossCut_oil_tensor_kernel_lb
   have hrg_le : finrank K (LinearMap.range g) ≤ finrank K (tensorSq (dotPerp O)) := Submodule.finrank_le _
   have hperp := finrank_dotPerp_add O
   have hperp_eq : finrank K (dotPerp O) = n - finrank K O := by omega
-  rw [finrank_tensorSq O] at hrn
-  rw [finrank_tensorSq (dotPerp O), hperp_eq] at hrg_le
+  rw [finrank_tensorSq O] at hrn; rw [finrank_tensorSq (dotPerp O), hperp_eq] at hrg_le
   change (finrank K O) ^ 2 - (n - finrank K O) ^ 2 ≤ finrank K (LinearMap.ker C.mulVecLin)
   omega
-
 end FieldRankTheorems
-
 end PQCATG.UOVCrossCutAttack
-
 end

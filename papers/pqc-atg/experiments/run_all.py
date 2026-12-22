@@ -1,15 +1,25 @@
-"""Run all Target 1-3 PQC / ATG / Semaev reproducible experiments with assertions enabled."""
+"""Run all Target 1-3 and Big Swing #2 PQC / ATG / Exterior-Cartan experiments."""
 
 import target1_isogeny_blind_kummer_quat
 import target2_minrank_uov_mayo_atg
 import target3_semaev_symmetrized_orbits
+import swing2_exp1_beullens_intersection_syzygies
+import swing2_exp2_mayo_polar_plucker_atg
+import swing2_exp4_char2_full_wedge_hybrid_and_nist
+import swing2_exp5_gf16_hilbert_and_nist_mayo
+import swing2_exp7_exact_divided_power_and_hybrid_mayo2
 
 
 def main():
     target1_isogeny_blind_kummer_quat.main()
     target2_minrank_uov_mayo_atg.main()
     target3_semaev_symmetrized_orbits.main()
-    print("\nALL 3 PQC-ATG TARGET EXPERIMENTS PASSED.")
+    swing2_exp1_beullens_intersection_syzygies.main()
+    swing2_exp2_mayo_polar_plucker_atg.main()
+    swing2_exp4_char2_full_wedge_hybrid_and_nist.main()
+    swing2_exp5_gf16_hilbert_and_nist_mayo.main()
+    swing2_exp7_exact_divided_power_and_hybrid_mayo2.main()
+    print("\nALL PQC-ATG TARGET 1-3 + BIG SWING #2 EXPERIMENTS PASSED.")
 
 
 if __name__ == "__main__":

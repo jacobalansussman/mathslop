@@ -19,6 +19,9 @@ for f in \
   PQCATG/QuaternionCoveringBarriers.lean \
   PQCATG/UOVCrossCutAttack.lean \
   PQCATG/SemaevSymmetrization.lean \
+  PQCATG/ExteriorOperators.lean \
+  PQCATG/ExteriorCartanSyzygies.lean \
+  PQCATG/OilPluckerSoundness.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -44,6 +47,20 @@ import PQCATG
 #print axioms PQCATG.SemaevSymmetrization.semaev_f3_char2_sym_factor
 #print axioms PQCATG.SemaevSymmetrization.semaev_f3_char2_frob_comm
 #print axioms PQCATG.SemaevSymmetrization.semaev_f3_char2_zero_iff_frob
+#print axioms PQCATG.ExteriorOperators.interior_anticommute
+#print axioms PQCATG.ExteriorOperators.interior_self_zero
+#print axioms PQCATG.ExteriorOperators.cartan_magic_identity
+#print axioms PQCATG.OilPluckerSoundness.koszul_wedge_square_zero
+#print axioms PQCATG.ExteriorCartanSyzygies.alt2_wedge_commutator
+#print axioms PQCATG.ExteriorCartanSyzygies.odd_char_quad_in_polar_inc_span
+#print axioms PQCATG.ExteriorCartanSyzygies.char2_cartan_exact_syzygy
+#print axioms PQCATG.ExteriorCartanSyzygies.char2_polar_incidence_collapse
+#print axioms PQCATG.ExteriorCartanSyzygies.char2_inc_implies_polar_on_W0
+#print axioms PQCATG.ExteriorCartanSyzygies.char2_inc_second_filtration
+#print axioms PQCATG.OilPluckerSoundness.plucker_wedge_zero_of_mem_span
+#print axioms PQCATG.OilPluckerSoundness.plucker_interior_zero_of_ortho
+#print axioms PQCATG.OilPluckerSoundness.plucker_alt2_zero_of_isotropic
+#print axioms PQCATG.OilPluckerSoundness.oil_plucker_vanishing_all_four
 EOF
 lake env lean "$TMP_AX"
 

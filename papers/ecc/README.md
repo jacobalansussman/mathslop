@@ -71,5 +71,5 @@ python3 experiments/run_all.py
 
 ## Draft manuscript & post-Zhang roadmap
 
-- **Complete LaTeX manuscript (ready for review, local in `mathslop` only):** [`paper/ecc_blind_recovery_cm_barriers.tex`](paper/ecc_blind_recovery_cm_barriers.tex) — unifies all 14 verified Lean 4 modules (31 headline theorems), 8 Python experiments, exact crossover table, non-separable 2D Eisenstein hexagon Fourier $L^1$ barrier, and Genus-2 RM blind recovery.
+- **Complete LaTeX manuscript (held locally in `mathslop` for now — not yet submitted externally):** [`paper/ecc_blind_recovery_cm_barriers.tex`](paper/ecc_blind_recovery_cm_barriers.tex) — unifies all 14 verified Lean 4 modules (31 headline theorems), 8 Python experiments, exact crossover table, non-separable 2D Eisenstein hexagon Fourier $L^1$ barrier, and Genus-2 RM blind recovery. Ready to package for Hexagon / Palomar / Prove2.me whenever desired.
 - **Post-Zhang target survey:** [`FUTURE_TARGETS_SURVEY.md`](FUTURE_TARGETS_SURVEY.md) — evaluates the highest-leverage next targets (Higher-Dimensional Isogeny Crypto / Blind Theta-Null Recovery, MinRank/UOV/MAYO via `recursive-atg`, Symmetrized $S_m$ Semaev probe, and the 6-Party Schmidt-Rank Cone / post-`One-coupling` conjectures) against our full `mathslop` toolkit.

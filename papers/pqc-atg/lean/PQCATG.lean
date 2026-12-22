@@ -4,6 +4,9 @@ public import PQCATG.BlindKummerIsogeny
 public import PQCATG.QuaternionCoveringBarriers
 public import PQCATG.UOVCrossCutAttack
 public import PQCATG.SemaevSymmetrization
+public import PQCATG.ExteriorOperators
+public import PQCATG.ExteriorCartanSyzygies
+public import PQCATG.OilPluckerSoundness
 
 @[expose] public section
 
