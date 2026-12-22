@@ -1,0 +1,49 @@
+{
+  "partition_domains": 75,
+  "networks": {
+    "instances": 675,
+    "feasible": 393,
+    "order_tests": 2025
+  },
+  "threshold": {
+    "exhaustive_decodes": 4404,
+    "seeded_decodes": 1200,
+    "min_blocks": {
+      "3": 2,
+      "4": 4,
+      "5": 4,
+      "6": 6,
+      "9": 6,
+      "10": 8,
+      "17": 8,
+      "257": 16
+    }
+  },
+  "triples": {
+    "exhaustive_decodes": 62752,
+    "posterior_cells": 71816,
+    "min_blocks": {
+      "4": 3,
+      "5": 6,
+      "6": 6,
+      "7": 9,
+      "10": 9,
+      "11": 12,
+      "18": 12,
+      "258": 24
+    }
+  },
+  "support": {
+    "intersection_checks": 6168,
+    "unrestricted_pairs": 3
+  },
+  "coalitions": 35,
+  "pentagon": {
+    "recoveries": 5120,
+    "basis_vectors": 35
+  },
+  "restriction": {
+    "subgrids": 784,
+    "average_good_fraction": "36/49"
+  }
+}

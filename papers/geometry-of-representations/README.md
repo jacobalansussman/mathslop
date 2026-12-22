@@ -11,6 +11,7 @@ This track studies three related problems. Which distinctions can we discard? Wh
 | 1 | [What must survive the next operation?](What-must-survive.pdf) | Exact supplementary storage for a change of task, two composition laws and a worked example with power sums | [Source and checks](source/) · [ZIP](What-must-survive-checks.zip) · [Results](source/results.json) |
 | 2 | [When do local compressions compose?](When-compressions-compose.pdf) | Exact criterion and optimal communication schedule for linear observations, a counterexample with a persistent gap, and an exact limiting rate for three stages | [Source and checks](composition/) · [ZIP](When-compressions-compose-checks.zip) · [Results](composition/results.json) |
 | 3 | [Compression strategies in sequence](Strategies-in-sequence.pdf) | Exact block entropy formula for any fixed finite chain, recursive reduction of the strategy graph and two systems that agree after every single deletion | [Source and checks](strategies/) · [ZIP](Strategies-in-sequence-checks.zip) · [Results](strategies/results.json) |
+| 4 | [The Geometry of Optimal Representations](Optimal-representations.pdf) | Representation, compatibility and storage duality for finite networks, with sharp block sizes for pair and triple recovery | [Source and checks](unified/) · [ZIP](Optimal-representations-checks.zip) · [Results](unified/results.json) |
 
 **Status** · AI-assisted research drafts for review, begun 22 December 2026. We use established ideas from automata, information theory and tensor methods. We make no priority claim.
 
@@ -50,3 +51,21 @@ Note 2 lets the sender see the complete sequence. The decoder keeps only its cur
 - **Pages 9–13** exhibit two chains of any length from three onward. Under the uniform laws, deleting any one stage leaves identical distributions. Even the full joint entropies agree. The optimal memory ratio tends to $4/3$ as the field size grows. The construction and lower bound use the same geometry of translated sets.
 
 The [finite checks](strategies/results.json) compare full and reduced searches, verify the two encoders and test the tensor inequality. They do not establish the general limiting claims by computation.
+
+## The Geometry of Optimal Representations
+
+[Note 4](Optimal-representations.pdf) proposes this name for the common theory. The first three theorems ask what a state must distinguish, which states can satisfy every operation simultaneously, and how to certify the minimum peak storage. The same system of partitions answers all three questions. Actions can branch, recombine and form cycles. The encoder sees the whole object and a vertex must have the same state along every route.
+
+- **Pages 2–7** give an exact finite test, a recursive way to construct witnesses and a matching storage dual in the limit over block lengths. The rate counts supplementary storage with specified packet budgets. Finding or computing a representation can require additional resources.
+- **Pages 8–10** reduce the shared-variable construction of Note 3 to one bounded variable per connected set. On a path those sets are intervals. This bounds the search within the construction. The one-copy equality question for a simple chain remains open here.
+- **Pages 11–15** ask how much to save if any two of three summaries must recover a bit. Unrestricted random descriptions can yield a lower bound of zero. The one-copy construction with shared variables and exact recovery costs $2/3$. The true rate is $1/2$, attained by saving the first bit, second bit and parity in separate summaries of two bits.
+- **Pages 16–17** reduce a private and shared storage problem to ordinary index coding. On the five-cycle with unit messages the exact common cap is $5/7$.
+
+For binary inputs, the minimum numbers of bits to group at the optimal rate for all pairs or all triples among $m$ summaries are
+
+$$
+k_{\mathrm{pair}}=2\lceil\log_2(m-1)\rceil \quad(m\ge 3),\qquad
+k_{\mathrm{triple}}=3\lceil\log_2(m-2)\rceil \quad(m\ge 4).
+$$
+
+The lower bounds apply also to the stochastic construction under the ancestor condition on page 8. The matching deterministic schemes use standard finite field constructions. The [examples](unified/) include a four-object partition search and recovery from two of 17 or three of 18 summaries.
