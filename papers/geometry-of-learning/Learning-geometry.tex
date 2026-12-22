@@ -1,0 +1,501 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{graphicx}
+\usepackage[letterpaper,left=0.93in,right=0.93in,top=0.99in,bottom=0.94in,headheight=16pt,headsep=21pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,mathpazo,fancyhdr,xcolor}
+\usepackage[scaled=0.91]{helvet}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When does a cheap representation learn quickly?},pdfauthor={Research draft for Jacob A. Sussman}}
+\definecolor{ink}{HTML}{142B45}
+\definecolor{teal}{HTML}{106863}
+\definecolor{tint}{HTML}{E5F4F1}
+\definecolor{muted}{HTML}{486174}
+\definecolor{amber}{HTML}{A34B20}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\footnotesize\color{teal} GEOMETRY OF OPTIMAL REPRESENTATIONS}
+\rhead{\sffamily\footnotesize\color{muted}LEARNING\quad /\quad 22 DEC 2026}
+\lfoot{\sffamily\footnotesize\color{muted}Research draft for independent review}
+\rfoot{\sffamily\bfseries\footnotesize\color{teal}LEARNING 01\qquad \thepage\ /\ 18}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{teal}\small #1}\par\vspace{-2pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\addvspace{5pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength\parskip{4pt}#1\end{minipage}}\par\endgroup\addvspace{4pt}}
+\newcommand{\cclass}[1]{\mathsf{#1}}
+\newcommand{\EQP}{\cclass{EQP}}\newcommand{\BQP}{\cclass{BQP}}\newcommand{\UP}{\cclass{UP}}
+\newcommand{\coUP}{\cclass{coUP}}\newcommand{\NP}{\cclass{NP}}\newcommand{\Pc}{\cclass{P}}
+\newcommand{\F}{\mathbb F}\newcommand{\B}{\{0,1\}}
+\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\diag}{diag}
+\newcommand{\qed}{\hfill\ensuremath{\square}}
+\newcommand{\avg}{\mathbb E}
+\raggedbottom
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Cor}{\operatorname{Cor}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\xf}{\mathcal X}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Rad}{\operatorname{rad}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\bit}{\mathsf{EndBit}}
+\newcommand{\wt}{\operatorname{wt}}
+\linespread{1.12}\begin{document}\color{ink}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Af}{\mathcal A_{\rm fix}}
+\newcommand{\Ao}{\mathcal A_{\rm opt}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Id}{\mathsf I}
+\newcommand{\fig}[1]{\begin{center}\includegraphics[width=\linewidth]{#1.pdf}\end{center}}
+{\sffamily\bfseries\color{teal}\small THE GEOMETRY OF LEARNING\quad /\quad RESEARCH NOTE 1}\par
+\vspace{8pt}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont When does a cheap representation\\learn quickly?\par}
+\vspace{5pt}
+{\large\color{muted}A sharp comparison between fixed and changing update directions}\par
+
+Suppose a learner can combine many small corrections to fit a target. A representation tells us which corrections could work together. A training rule determines which corrections the learner can reach, and when. We measure both in the same output space.
+
+\panel{\lead{Main result.} For a unit target, let $R$ be the minimum total coefficient norm of an exact representation. Let $W$ be the length of its shortest optimal dual witness. Write $R/W=(1+D)e^{-D}$ with $D\ge0$. Under the common update budget on page 2, the best fixed mixture and the best schedule obey
+\[
+  \Af=R^2/2,\qquad
+  1\le\frac{\Af}{\Ao}\le\frac{(1+D)^2}{1+2D}.
+\]
+Area means integrated squared training error. The upper bound is attained in two dimensions. Smooth polynomial models and finite commuting families can approach it.}
+
+\fig{frontier}
+{\small\color{muted}Left, the largest advantage permitted by the witness. Right, residual coordinates in the sharp construction. The path reaches zero in the limit. The dashed line joins its endpoints.}\par
+
+\subh{Where the correspondence stops}
+Under a tolerance condition, the greedy step count and the squared representation cost have the same growth exponent. In a nonlinear model, even agreement of arbitrarily many prescribed initial derivatives permits exponentially different training times.
+
+{\small\color{muted}AI-assisted research draft for Jacob A. Sussman. Proofs and reproducible checks for review. No priority claim, formal verification, general theorem about transformers or complexity-class separation.}
+\newpage
+\sect{02\quad /\quad THE COMMON MODEL}{Price the corrections and the right to use them}
+Let $H$ be a finite real Euclidean space. A compact family $\D$ of matrices $A$ maps coefficient vectors to $H$. Pad columns with zeros when needed. Assume the ranges together span $H$, restricting to that span when appropriate. Let $\|y\|=1$ be the desired change in predictions.
+
+\subh{The static problem}
+Define the atomic norm and its dual by
+\[
+ R(v)=\min\left\{\sum_j\|u_j\|\ \bigg|\ v=\sum_j A_j u_j,\ A_j\in\D\right\},
+ \qquad h(w)=\max_{A\in\D}\|A^*w\|.
+\]
+The unit ball is the compact convex hull of the images of the coefficient unit balls. A finite decomposition suffices by finite-dimensional convexity. Put
+\[
+ R_\delta=\min_{\|y-v\|\le\delta} R(v)
+   =\max_{h(w)\le1}(\la w,y\ra-\delta\|w\|),\qquad R=R_0.
+\]
+Indeed $y$ must lie in the sum of a scaled atomic ball and a Euclidean ball of radius $\delta$. Testing this inclusion against every linear functional gives the equality by separation.
+
+\subh{The dynamic problem}
+One unit of effort can be distributed over the blocks. The legal kernels are
+\[
+ \K=\conv\{AA^*\mid A\in\D\},\quad
+ r(0)=y,\qquad \dot r(t)=-K(t)r(t),\quad K(t)\in\K.
+\]
+A fixed mixture holds $K$ constant. A schedule may change it measurably and may depend on the residual. An optimal schedule for one target may be planned in advance. We do not charge the computation of that plan. For each mixture $K=\sum\pi_j A_jA_j^*$ the scaled blocks $\sqrt{\pi_j}A_j$ give ordinary linear least-squares gradient flow.
+
+\panel{Write $q=\|r\|$ and $\alpha=\sqrt{\la r,Kr\ra}$. The two basic identities are
+\[
+ -q\dot q=\alpha^2,\qquad R(-\dot r)\le\alpha.
+\]
+The first follows by differentiation. For the second, the coefficients $\pi_j A_j^*r$ have total norm at most $\alpha$ by Cauchy--Schwarz.}
+
+Common rescaling of all matrices changes the unit of time. It leaves every area ratio unchanged. We impose $\|A\|_{\op}\le1$ when counting discrete steps or specifying a time mesh.
+\newpage
+\sect{03\quad /\quad THE STATIC IDENTITY}{A learning curve integrates to a representation cost}
+For a schedule define its area by $\A=\int_0^\infty q(t)^2\dd t$. Denote the infimum over schedules by $\Ao$ and the minimum over fixed kernels by $\Af$. The target is fixed throughout. A positive definite mixture exists by the spanning assumption.
+
+\panel{\lead{Proposition 1.} A fixed kernel $K$ has finite area precisely when $y$ is in its range. In that case
+\[
+  2\A(K)=\la y,K^\dagger y\ra,\qquad 2\Af=R^2 .
+\]}
+\lead{Proof.} A squared spectral component of size $b$ and positive eigenvalue $\lambda$ contributes $b e^{-2\lambda t}$ to the squared error, hence $b/(2\lambda)$ to area. A component at zero persists forever.
+
+For a mixture, the matrix formed from the scaled blocks on page 2 has Gram operator $K$ on outputs. Its minimum squared coefficient norm for $y$ is $\la y,K^\dagger y\ra$ by the singular value decomposition. Before scaling, this norm is the minimum of
+\[
+       \sum_j\frac{\|u_j\|^2}{\pi_j}
+       \quad\text{subject to}\quad \sum_j A_j u_j=y .
+\]
+Omit zero-weight blocks. For fixed nonzero coefficients the best weights are proportional to their norms. The minimum is $(\sum_j\|u_j\|)^2$. Minimize over finite decompositions.\qed
+
+\subh{A parameter we can read from the static problem}
+Among the witnesses attaining $R$ in the dual formula on page 2, take the shortest one $w$. Put $W=\|w\|$. Then $1\le R\le W$ if the blocks are contractions. In general $0<R\le W$. The ratio $R/W$ is the cosine between $y$ and this witness. Equivalently,
+\[
+                    W=\lim_{\delta\downarrow0}\frac{R-R_\delta}{\delta}.
+\]
+Indeed using $w$ gives the upper bound $W$ on the quotient. Any optimizer $w_\delta$ gives a lower bound $\|w_\delta\|$. By compactness all its limit points are optimal at zero, so their norms are at least $W$.
+
+The fixed identity combines familiar minimum-norm and multiple-kernel calculations [1,2]. The next problem allows the mixture to change without restriction on order. The spectral calculation for a single matrix then ceases to apply.
+\newpage
+\sect{04\quad /\quad THE UNIVERSAL LOWER BOUND}{How much can changing directions save?}
+Let $\rho=e^{-D}$, choosing $D\ge0$ uniquely by $R/W=(1+D)e^{-D}$. This is possible since the right side decreases from one to zero.
+
+\panel{\lead{Theorem 2.} Every schedule satisfies
+\[
+        \A\ge W^2\rho^2(D+\tfrac12),\qquad
+        \frac{\Af}{\Ao}\le\frac{(1+D)^2}{1+2D}.
+\]
+The ratio is best possible for every value of $R/W$. Pages 6--9 give sharp constructions.}
+
+\lead{Proof.} For pages 4 and 5 we need only consider finite area. Monotonicity gives $q\to0$. Bounded kernels keep $q>0$ at finite times. For $0<s<1$ let $T_s$ be the first time $q=s$. By page 2,
+\[
+       \int_0^{T_s}\alpha\dd t\ \ge R_s\ge R-Ws .
+\]
+Integrate this inequality in $s$ from zero to $\rho$. Put $M(q)=\min(q,\rho)$. Interchanging integrals gives
+\[
+       R\rho-W\rho^2/2 \le \int_0^\infty M(q)\alpha\dd t .
+\]
+An instant with residual norm $q$ counts toward every still-unreached level below $\min(q,\rho)$. The other factor in Cauchy--Schwarz is known exactly,
+\[
+ \int_0^\infty \frac{M(q)^2\alpha^2}{q^2}\dd t
+   =\int_0^1\frac{M(s)^2}{s}\dd s=\rho^2(\tfrac12+D).
+\]
+Squaring the preceding bound and dividing by this integral proves the result, since $R=W\rho(1+D)$. The fixed identity gives the ratio.\qed
+
+\subh{What equality would demand}
+Equality requires the optimal dual witness to measure the entire progress until each sufficiently small threshold. It also requires
+\[
+                     \alpha=\frac{q^2}{W M(q)}
+\]
+almost everywhere along the moving path. These two conditions suggest constructing the residual trajectory first, then deriving the dictionary that makes it legal. This reverses the usual order of designing the learner and analyzing its error.
+
+\newpage
+\sect{05\quad /\quad RECURSION AND SYMMETRY}{Use the entire approximation curve}
+A single witness gives a line $R-Ws$ under the cost curve. If more witnesses are known, the following finite bound uses them together.
+
+Choose $0=x_0<x_1<\cdots<x_m$ and let $b_i$ be nondecreasing certified lower bounds on $R_{\exp(-x_i)}$, with $b_0=0$. Take the least concave majorant of the points $(x_i,b_i)$ on this interval. Write $k_i$ for its successive slopes.
+
+\panel{\lead{Proposition 3.} Every schedule has
+\[
+                       \A\ge\sum_{i=1}^m k_i^2(x_i-x_{i-1}).
+\]
+Compute the slopes by pooling neighboring intervals whenever the slope increases. Replace the two slopes by their width-weighted mean and repeat.}
+
+\lead{Proof.} The upper concave hull joins contact points. Pooling a rising pair replaces it by a chord above their common vertex, which every concave majorant must dominate. At termination the slopes are nonnegative and nonincreasing. Put $k_{m+1}=0$. Multiply the first inequality of page 4 at $s=e^{-x_i}$ by $k_i-k_{i+1}$ and sum. On the output side this gives at least
+\[
+  \sum_i (k_i-k_{i+1}) b_i=\sum_i k_i^2(x_i-x_{i-1}),
+\]
+since strict drops only occur at contacts. On the path side it gives $\int k(-\ln q)\alpha\dd t$ with $k$ the step function of these slopes, zero beyond $x_m$. Cauchy--Schwarz as on page 4 bounds its square by $\A\int k^2\dd x$. This proves the claim, including the trivial zero case.\qed
+
+\subh{When symmetry rules out any improvement}
+Suppose a finite orthogonal group preserves the atomic ball, fixes $y$ and has common fixed space exactly $\mathbb R y$. Averaging a dual optimum over the group preserves feasibility and value and leaves $Ry$. Therefore $W=R$, $D=0$ and $\Ao=\Af$.
+
+The condition is sufficient. A single fixed anisotropic kernel also allows no scheduling gain, even though its shortest dual witness may tilt away from $y$. A sharp worst-case comparison leaves room for systems with identical $R,W$ and different optimal schedules.
+\newpage
+\sect{06\quad /\quad SHARPNESS IN TWO DIMENSIONS}{Build the path demanded by equality}
+Fix $D>0$, $\rho=e^{-D}$ and a scale $W>0$. Define a residual of norm $q$ in the plane by
+\[
+ r(q)=
+ \begin{cases}
+ (q,0),&0\le q\le\rho,\\
+ (X,\sqrt{q^2-X^2}),\quad X=\rho(1+\ln(q/\rho)),&\rho<q\le1.
+ \end{cases}
+\]
+Set $y=r(1)$. The square root exists by $1+u\le e^u$. The first coordinate increases strictly, and the second is nondecreasing. On the upper arc its slope with respect to $X$ is
+\[
+ g(u)=\frac{e^{2u}-1-u}{\sqrt{e^{2u}-(1+u)^2}},\qquad u=\ln(q/\rho).
+\]
+It tends to one at $u=0$ by Taylor expansion. The lower segment has slope zero.
+
+\subh{Derive the legal blocks}
+Take all column vectors $a=(1,g)/W$ from these slopes, including both one-sided limits at the join. This is a compact dictionary. We may choose $W$ large enough to make every column a contraction. Set $p(q)=W X'(q)$, using $X=q$ below the join. Then
+\[
+     r'(q)=p(q)a(q),\qquad a(q)^*r(q)=q/p(q).
+\]
+Integrating the first relation gives a representation of $y$ costing $WX(1)$. The dual vector $(W,0)$ gives the same value. Every dual optimum must saturate the positively used columns, including the horizontal one and a nonhorizontal one. Thus this vector is unique and $R/W=(1+D)e^{-D}$ as required.
+
+\panel{Apply $K=a(q)a(q)^*$ and let $\dot q=-q/p(q)^2$. The displayed relations give exactly $\dot r=-Kr$. Its area is
+\[
+ \int_0^1 q\,p(q)^2\dd q
+ =W^2\int_0^\rho q\dd q+W^2\rho^2\int_\rho^1\frac{\dd q}{q}
+ =W^2\rho^2(\tfrac12+D).
+\]}
+This attains Theorem 2. For $D=0$ one scalar block suffices. The maximizing two-dimensional example lets the legal direction vary continuously. The next two constructions address smoothness and finite dictionaries separately.
+\newpage
+\sect{07\quad /\quad REALIZING THE PATH}{A scalar parameter can approach the sharp bound}
+A scheduler appears to have more freedom than a gradient-trained model. Here a single parameter can generate the required order. Take the curve from page 6 and write
+\[
+ L=W X(1)=R,\qquad s=W(X(1)-X),\qquad F(s)=y-r(q(s)).
+\]
+Then $F(0)=0$, $F(L)=y$, and $F'(s)=(1,g)/W$ away from the corner. Gradient flow for $\frac12\|y-F(s)\|^2$ has $\dot s=\la F'(s),r\ra$. Thus it follows the prescribed path. At the corner use the two smooth pieces in succession.
+
+\subh{Remove the corner}
+Let $b(s)$ denote the second component $F_2'(s)$ of the derivative, with an arbitrary one-sided value at the jump. Choose nonnegative polynomials $b_n$ uniformly bounded on $[0,L]$, converging to $b$ almost everywhere and with integral $y_2$. For example, take Bernstein polynomials on the scaled interval and normalize their integrals. Convergence at continuity points follows by concentration of a binomial proportion. The normalizing factors tend to one by dominated convergence. Put
+\[
+       F_n(s)=\left(s/W,\ \int_0^s b_n(v)\dd v\right).
+\]
+Each model uses the dictionary of its own derivatives on $[0,L]$. The first coordinate again gives the supporting witness $(W,0)$, and integration gives $R=L$. For large $n$ the slopes are nonconstant, so equality forces the same unique dual witness.
+
+\panel{With $r_n=y-F_n(s)$, the actual gradient-flow area is
+\[
+             \int_0^L\frac{\|r_n\|^2}{\la F_n'(s),r_n\ra}\dd s .
+\]
+The denominator is at least $(L-s)/W^2$ and the numerator at most a constant times $(L-s)^2$. Dominated convergence gives exactly the limiting area on page 6.}
+
+The positive derivative of the first component ensures motion up to the endpoint. For $D=2$ the sharp ratio is $1.8$. Polynomial slope degrees 4, 16 and 64 give approximately $1.78146$, $1.79774$ and $1.79970$. The comparator is the best fixed mixture of all tangent directions along the model interval.
+\newpage
+\sect{08\quad /\quad FINITE COMMUTING BLOCKS}{An exact schedule for independent coordinates}
+Let the available columns be $a_i e_i$ in an orthonormal basis, with $a_i,y_i>0$. Define $v_i=1/a_i^2$, $d_i=a_i^2 y_i^2$. Then
+\[
+ \sum_i v_i d_i=1,\quad
+ R=\sum_i v_i\sqrt{d_i},\quad W^2=\sum_i v_i.
+\]
+Indeed the unique dual optimum has components $1/a_i$. If coordinate $i$ has received time $s_i$, its squared error is $v_i d_i e^{-2s_i/v_i}$. The order of past allocations is immaterial here.
+
+\panel{\lead{Proposition 4.} At elapsed time $t$, choose $\lambda$ so that
+\[
+  s_i=\frac{v_i}{2}\max(0,\ln(d_i/\lambda)),\qquad\sum_i s_i=t .
+\]
+This single schedule minimizes squared error at every time. Put $F(\lambda)=\sum_i v_i\min(d_i,\lambda)$. Then
+\[
+ q^2=F(\lambda),\qquad
+ \Ao=\frac12\int_0^{\max d_i}\frac{F(\lambda)F'(\lambda)}{\lambda}\dd\lambda .
+\]}
+
+\lead{Proof.} For fixed $t$ this is separable convex minimization. At each positive allocation the derivative of squared error with respect to allocated time equals $-2\lambda$. At zero allocation it is at least $-2\lambda$. The tangent inequalities prove optimality. Every allocation increases weakly as the level falls, so the pointwise optima are a legal path with nonnegative rates summing to one. Substitution gives $F$ and $\dd t=-F'(\lambda)\dd\lambda/(2\lambda)$ between breakpoints.\qed
+
+\subh{An exact sum over pairs of scales}
+With $b_i=v_i\sqrt{d_i}$ and $u_{ij}=\frac12|\ln(d_i/d_j)|$, expanding the integral yields
+\[
+        2\Ao=\sum_{i,j} b_i b_j(1+u_{ij})e^{-u_{ij}} .
+\]
+For a pair $d_i\le d_j$ the two orders contribute $v_iv_jd_i(2+\ln(d_j/d_i))$ for distinct indices. The diagonal term is $b_i^2$. In the fixed area every pair has weight one. Hence the gain is strictly positive precisely when at least two initial marginal rates differ.
+\newpage
+\sect{09\quad /\quad THE EXTREMAL SCALES}{Finite dictionaries approach the same limit}
+Choose $n\ge1$, $D>0$, $h=D/n$, $x_i=e^{-2hi}$ and $d_i=x_i^2$ for $0\le i\le n$. Interpolate the points $(d_i,x_i)$ and the origin by straight segments and extend by one above $d_0=1$. This concave function is $F$ from page 8 with $v_i$ equal to the slope drop at $d_i$. Set $y_i=\sqrt{v_i d_i}$ and $a_i=1/\sqrt{v_i}$. A common rescaling of the columns can enforce a unit bound on their norms.
+
+The initial slope gives $W=e^D$. Each interval with square-root endpoints $x<z$ has $F(\lambda)=(\lambda+xz)/(x+z)$. Integration of $F'/(2\sqrt\lambda)$ gives its contribution $(z-x)/(z+x)=\tanh h$ to $R$. The first interval from zero contributes one. Similarly, page 8 gives
+\[
+    R=1+n\tanh h,\qquad
+    2\Ao=1+n\big(\tanh h+h/\cosh^2 h\big).
+\]
+Thus $R/W\to (1+D)e^{-D}$ and $\Af/\Ao\to (1+D)^2/(1+2D)$. To hold the ratio $R/W$ exactly fixed, replace $D$ in the grid by the unique $D_n$ solving $(1+n\tanh(D_n/n))e^{-D_n}=(1+D)e^{-D}$. The left side decreases strictly for positive arguments and converges locally uniformly to the desired function, hence $D_n\to D$.
+
+\fig{diagonal}
+{\small\color{muted}Left, the fixed mixture minimizes total area. The dynamic schedule optimizes all times simultaneously. Right, an unadjusted grid. The applicable bound changes with $n$ because the witness angle also changes.}
+
+The effect survives in systems whose kernels are all diagonal. It comes from reallocating effort between scales. For general systems the order of the factors introduces a second issue.
+
+\newpage
+\sect{10\quad /\quad ORDERED PRODUCTS}{A local test succeeds, then fails}
+For a positive definite fixed kernel $D$ (here a matrix), set $r_D(t)=e^{-Dt}y$. Replacing it at time $t$ by a short pulse of $M\in\K$ and then returning to $D$ gives first derivative of total area with respect to pulse duration
+\[
+       -\la D^{-1}r_D(t),(M-D)r_D(t)\ra .
+\]
+This follows by differentiating the pulse cost plus the remaining fixed area.
+
+\lead{Proposition 5.} Nonnegativity for every $M,t$ is necessary for optimality. It is sufficient if the kernels commute. Indeed in a common eigenbasis the integrand for any schedule is a sum of exponentials of linear functions of cumulative rates. The tangent at the fixed schedule lower-bounds the difference of areas by the integral of the displayed derivative with $M=K(t)$. To see this, integrate each tangent term $-2y_j^2 e^{-2D_j s}\int_0^s(K_j(t)-D_j)\dd t$ in $s$ first. Absolute integrability follows from bounded rates and $D_j>0$.\qed
+
+\subh{A three-dimensional failure}
+Let $y=(1,1,0)/\sqrt2$, $D=\diagop(1,4,4)$, $B_{13}=B_{31}=1$, $B_{23}=B_{32}=-2$ and other entries zero. Allow $D+aB$ for $|a|\le1$. The extremes are positive definite by Schur complements. The derivative vanishes identically since $Br_D$ is transverse. The fixed optimum is $D$ by convexity of $\la y,K^{-1}y\ra=\max_z(2\la y,z\ra-\la z,Kz\ra)$ and reflection of coordinate three.
+
+\fig{pulse}
+For $M=D+B$ the second derivative at zero of the pulse cost starting at $t=0$ equals $\la D^{-1}My,By\ra+\la D^{-1}y,BMy\ra=-1/8$. At duration $1/2$ the area lies in $(0.30807144,0.30807145)$, below $5/16$. The rational check uses degree 40 Taylor bounds on $e^{-M/2}$ with spectral remainder $(7/2)^{41}/41!$.
+\newpage
+\sect{11\quad /\quad OPTIMIZING THE ORDER}{A recursive bound that retains the residual}
+A schedule can be expensive to find even when it is cheap to run. Here is a convergent search with explicit error bounds. Write $H$ here for a time horizon. Assume $0\preceq K\preceq I$ and set $\sigma=\min_{\|z\|=1}h(z)>0$. Hence $R(v)\le\|v\|/\sigma$. Let $V_H$ be the least area through a horizon of length $H$, interpreted as an infimum.
+
+Choose a positive step $\Delta$ with $H=N\Delta$ and a finite operator-norm $\eta$-net $\mathcal N\subseteq\K$ of the convex kernel set. For $K\in\mathcal N$ write
+\[
+ E_K=e^{-\Delta K},\qquad C_K=\int_0^\Delta e^{-2sK}\dd s.
+\]
+Start at $B_0(v)=0$ and compute
+\[
+ B_{j+1}(v)=\min_{K\in\mathcal N}\{\la v,C_Kv\ra+B_j(E_Kv)\}.
+\]
+The value is the lower envelope of finitely many quadratic forms. Each extension sends a form $Q$ to $C_K+E_K^* Q E_K$. A form dominated everywhere by another may be discarded. Equality on the starting vector alone cannot justify discarding it.
+
+\panel{\lead{Proposition 6.} For a unit target,
+\[
+ B_N(y)-2H^2(\Delta+\eta)-4H\Delta\le \Ao
+ \le B_N(y)\big(1+1/(2H\sigma^2)\big).
+\]}
+\lead{Proof.} On each interval replace the schedule by its mean kernel. Starting from the same vector of norm at most one, the two final states differ by at most $\Delta^2$. Both have the same first integral term and each remainder is at most $\int_0^\Delta s\dd s$ by unit speed. Rounding to a net kernel costs at most $\Delta\eta$ by variation of constants. Contraction gives grid error at most $H(\Delta+\eta)$ and between points add $2\Delta$. Integrate twice this state error to bound $B_N(y)-V_H$.
+
+For the other side, append a fixed optimal tail. The terminal squared norm is at most $B_N(y)/H$ by monotonicity. Use page 3 on this residual.\qed
+
+Thus taking $H$ large and the mesh and net sufficiently fine certifies the optimum in principle. The search can be exponential. The accompanying test compares the recursion with all $3^7$ words for one small grid and a prescribed tail.
+\newpage
+\sect{12\quad /\quad TIME TO A FIXED ACCURACY}{A greedy learner pays the squared coefficient scale}
+Assume every block is a contraction. In one step choose any $A\in\D$ and update $r\gets r-AA^*r$. Start at $y$. Let $N_\eps^*$ be the best step count to reach norm at most $\eps$, and $N_\eps^g$ the count when $A$ maximizes $\|A^*r\|$ at each step. A query for this maximizer is treated as available.
+
+\panel{\lead{Theorem 7.} For $0\le\delta<\eps<1$,
+\[
+ \frac{R_\eps^2}{1-\eps^2}
+ \ \le\ N_\eps^*\ \le\ N_\eps^g
+ \ \le\ 1+\frac{R_\delta^2(1-\delta)^4}{3(\eps-\delta)^6}.
+\]
+For fixed tolerances with matching exponential growth of $R_\eps,R_\delta$, both step counts have twice the norm exponent.}
+
+\lead{Proof of the lower bound.} If $a=\|A^*r\|$, a step reduces squared error by at least $a^2$. At the first success after $N$ steps with terminal norm $q$, the coefficients used have total norm at most $\sqrt{N(1-q^2)}$. This alone allows overshoot. Instead, shorten the last update to $r-\theta AA^*r$ so the norm is exactly $\eps$. Its squared decrease is at least $(2\theta-\theta^2)a^2\ge\theta^2 a^2$ for $0\le\theta\le1$. Apply Cauchy--Schwarz to the shortened representation.
+
+\subh{Proof of the upper bound}
+Before a step put $q=\|r\|$, $w=q-\delta$ and $B=R_\delta+\sum_{\rm past} a$. Pair $r$ with a $\delta$-approximation to $y$ minus the fitted vector. Duality gives $qw\le B h(r)=Ba$. If the next residual still exceeds $\eps$, then
+\[
+ w-w_{\rm next}\ge a^2/(2q)\ge wa/(2B).
+\]
+Thus $Bw^2$ cannot increase, since $(1+x)(1-x/2)^2\le1$ for $x=a/B$ in $[0,2]$. Hence $a\ge qw^3/[R_\delta(1-\delta)^2]$. Each such step increases $w^{-6}$ by at least $3/[R_\delta^2(1-\delta)^4]$ by convexity. Count those steps and include the terminal update.\qed
+
+The tolerance dependence is deliberately coarse. Sharp worst-case rates for ordinary matching pursuit are studied in [3]. This argument uses the growth of the approximation cost at fixed error.
+\newpage
+\sect{13\quad /\quad ACCESS TO FEATURES}{A path condition for nonlinear gradient flow}
+For a differentiable prediction map $F$ and squared loss $\|b-F(\theta)\|^2/2$, put $r=b-F(\theta)$ and $J=F'(\theta)$. Along a classical gradient-flow solution
+\[
+ \dot\theta=J^*r,\qquad \dot r=-JJ^*r,\qquad
+ \alpha=\|J^*r\|=\|\dot\theta\|.
+\]
+Assume unit initial residual and a compact dictionary of possible Jacobians containing all those encountered [4]. The lower bounds on pages 2--5 apply. An arbitrary schedule of Jacobians might be impossible to realize with one parameter path.
+
+\panel{\lead{Proposition 8.} Let $T_\eps$ be the time to residual norm $\eps$. Always
+\[
+                T_\eps\ge 2R_\eps^2/(1-\eps^2).
+\]
+If throughout training above $\eps$ the current Jacobian satisfies $\alpha\ge\gamma h(r)$ for some $0<\gamma\le1$, then for $0\le\delta<\eps$,
+\[
+  T_\eps\le
+  \frac{R_\delta^2 (1-\delta)^{2/\gamma}}
+  {\gamma^2(2+2/\gamma)(\eps-\delta)^{2+2/\gamma}} .
+\]}
+\lead{Proof.} Page 2 gives $R_\eps\le\int_0^{T_\eps}\alpha\dd t$ and $2\int_0^{T_\eps}\alpha^2\dd t=1-\eps^2$. For the upper bound set $w=q-\delta$, $B=R_\delta+\int_0^t\alpha\dd s$. The same pairing as on page 12 gives $\alpha\ge\gamma qw/B$. Thus $-\dot w/w\ge\gamma \dot B/B$ and $B\le R_\delta((1-\delta)/w)^{1/\gamma}$. Substitute into $-\dot w=\alpha^2/q$ and integrate using $q\ge w$.\qed
+
+\subh{Two ways a path can lose time}
+Write $L=\int_0^{T_\eps}\alpha\dd t$ and let $\mathrm{CV}$ be the standard deviation of $\alpha$ divided by its mean under uniform time. For finite hitting time,
+\[
+ \frac{T_\eps(1-\eps^2)}{2R_\eps^2}
+       =\left(\frac{L}{R_\eps}\right)^2(1+\mathrm{CV}^2).
+\]
+Excess travel and uneven speed separate exactly. This is a diagnostic after observing the path. The access hypothesis above can give a bound in advance when verified on a region.
+
+\newpage
+\sect{14\quad /\quad TRANSFER TO THE TABLE PROBLEM}{A training prediction from the EndBit bounds}
+In [7], for indices from one to seven let
+\[
+  f_{abcd}=\sqrt{7/12}\,([a=b][c=d]-[a=c][b=d])/7,\qquad y=f^{\otimes p}.
+\]
+The target has unit norm. Fix row spaces for the layouts $AB|CD$, $AC|BD$ and $AD|BC$. Each allowed array space is a linear subspace of the table space. Take its isometric inclusion as a block, so $AA^*$ for that block is its orthogonal projector. Denote these projectors by $P_i$.
+
+Let $E_\delta$ be the minimum sum of squared norms of the three arrays with sum within $\delta$ of $y$. Combining repeated blocks and comparing the sum of norms with the Euclidean norm gives
+\[
+              \sqrt{E_\delta}\le R_\delta\le\sqrt{3E_\delta}.
+\]
+The relation holds on the full output space for representable approximations even when the three spaces do not span it. For the step lower bound only the decomposition inequality is needed.
+
+\panel{\lead{Corollary 9.} Assume the estimates of [7]. Allow total row dimension up to $2^{p\log_2(2\sqrt{48})+o(p)}$. For every fixed $0<\eps<1$, the optimal growth exponent of the greedy step count to residual norm at most $\eps$ lies in
+\[
+                   [\,0.21640,\ 0.24400\,].
+\]
+The same interval holds for the best ordering, the best continuous hitting time and optimal integrated squared error under that rank rate. Each exponent takes the infimum of the base-two upper log rate over admissible choices of rows.}
+
+\lead{Derivation.} Note 14 gives $\sqrt{E_\eps}\ge 2^{0.10820p-o(p)}$ for every fixed error below one. Its exact construction achieves $\sqrt{E_0}\le2^{0.12200p+o(p)}$. Apply pages 12--13 with $\delta=0$. For continuous time one can use the constant kernel $(P_1+P_2+P_3)/3$, whose area on the exact sequence is $3E_0/2$. Always $\A\ge\eps^2T_\eps$. These arguments include infeasible lower-bound cases as infinite costs.
+
+These are iterations or flow time for fitting the entire table. They omit the cost of locating the rows, applying a projector and storing a table. There is no implied lower bound for deciding a single EndBit input.
+\newpage
+\sect{15\quad /\quad A TRAINED NETWORK}{Same initial Jacobian, different time scales}
+Use a three-layer scalar linear network with input one, output $F(a,b,c)=abc$, target one and loss $(1-F)^2/2$. All three weights train by gradient flow. Take $h=2^{-n}$, $n\ge2$.
+
+\begin{center}\begin{tabular}{@{}lccc@{}}
+\toprule
+Start & $(a,b,c)$ & $F$ & Initial Jacobian\\\midrule
+A & $(0,h,h)$ & $0$ & $(h^2,0,0)$\\
+B & $(0,h^2,1)$ & $0$ & $(h^2,0,0)$\\\bottomrule
+\end{tabular}\end{center}
+
+The tangent kernel starts at $h^4$ for both. Freezing it predicts time $h^{-4}\ln 2$ to halve the residual. The actual times are $\Theta(2^n)$ and $\Theta(n)$ respectively.
+
+\lead{Proof.} Each of $a^2,b^2,c^2$ has derivative $2(1-abc)abc$. Thus while approaching output $1/2$, with $a=x$ increasing and $b,c$ positive,
+\[
+ B(x)=\sqrt{x^2+b_0^2}\sqrt{x^2+c_0^2},\qquad
+ T=\int_0^{x_*}\frac{\dd x}{(1-xB(x)) B(x)},\quad x_*B(x_*)=1/2.
+\]
+The endpoint lies between $1/4$ and one, by evaluation. The residual factor stays between $1/2$ and one. For A the integral is within constant factors of $h^{-1}\arctan(x_*/h)$. For B it is comparable to $\operatorname{arsinh}(x_*/h^2)$. This gives the two rates.\qed
+
+\fig{delays}
+{\small\color{muted}Left, both initial Jacobians agree for every $n$. Right, the next example matches the entire derivative list through order four. The vertical axes are logarithmic and the two panels use different stopping thresholds.}
+
+The conserved differences of squares retain information lost in the initial tangent kernel. This example specializes the nonlinear training dynamics of deep linear networks [5].
+\newpage
+\sect{16\quad /\quad HIGHER DERIVATIVES}{No fixed local derivative order suffices in general}
+\panel{\lead{Proposition 10.} For every fixed integer $m\ge1$ there is a family of polynomial models with two starts of equal norm whose prediction and all parameter derivatives through order $m$ agree initially. With the same target and fixed tolerance one training time is constant and the other grows as $2^n$.}
+
+\lead{Construction.} Let $\zeta=4^{-n}$, $H(s)=(2+3s-s^3)/4$ and
+\[
+ F(x,s)=x+(1-\zeta)H(s)
+     \left(-\frac{2x^{m+1}}{m+1}+\frac{x^{2m+1}}{2m+1}\right).
+\]
+Train both parameters from $(0,-1)$ or $(0,1)$ toward target three with loss $(3-F)^2/2$. Stop at output two. The term after $x$ vanishes through derivative order $m$ at both starts. Moreover $H'(\pm1)=0$, so these two lines are invariant under the gradient flow. The comparison uses two different starting states of the same model at each $n$.
+
+\subh{The fast line}
+At $s=-1$, $F=x$ and $\dot x=3-x$. The time is $\ln3$.
+
+\subh{The slow line}
+At $s=1$ the horizontal derivative is
+\[
+           F_x=\zeta+(1-\zeta)(1-x^m)^2 .
+\]
+The stopping point is beyond one, since $F(1,1)\le1$. It is below four, since the correction at four is positive. Up to the stopping point the residual is between one and three. On a fixed neighborhood of one, $F_x$ is comparable to $\zeta+(x-1)^2$ with constants depending only on $m$. Away from that neighborhood on $[0,4]$ it is bounded below uniformly for $n\ge1$. Integrating $\dd x/((3-F)F_x)$, using just the left half of the neighborhood for a lower bound, gives $\Theta_m(\zeta^{-1/2})$.\qed
+
+The example is a designed polynomial parameterization with invariant lines. It rules out a universal prediction from finite initial derivative data alone across this class. It leaves open results for a specified architecture, random initialization or higher-order dynamics under width and regularity assumptions such as those in [6].
+\newpage
+\sect{17\quad /\quad INFORMATION AFTER FITTING}{What does training identify about an unseen output?}
+Suppose the same coefficients that produce the observations also produce a scalar test value. Use finitely many blocks and assume
+\[
+ y_{\rm obs}=\sum_j A_j u_j+e,\qquad
+ z=\sum_j\la b_j,u_j\ra,\qquad
+ \sum_j\|u_j\|\le B,\quad \|e\|\le\nu .
+\]
+A learner sees only $y_{\rm obs}$. This is deterministic optimal recovery [8]. It measures the worst case over a specified model class, with no probabilistic assumptions about future inputs.
+
+\panel{\lead{Proposition 11.} The smallest worst-case absolute error among all predictors equals
+\[
+           \inf_w\left\{B\max_j\|b_j-A_j^*w\|+\nu\|w\|\right\}.
+\]
+The linear predictor $\la w,y_{\rm obs}\ra$ achieves the corresponding upper bound.}
+
+\lead{Proof.} Subtraction gives the upper bound. For the lower bound, pairs $(u,e)$ and $(-u,-e)$ producing zero observation cannot be distinguished. The largest possible $|z|$ there is the norm of the test functional on the kernel of the observation map, with unit ball given by the two budgets. Extend this functional to the entire product space without increasing its norm by finite-dimensional Hahn--Banach. Extensions differ from the original test functional by an observation functional $\la w,y_{\rm obs}\ra$. Their dual norms are exactly the quantities displayed. If a budget is zero, first remove the corresponding variables.\qed
+
+\subh{A one-dimensional warning}
+Take two scalar blocks $A_1=A_2=1$, test weights $b_1=1,b_2=-1$, $B=1$ and $\nu=0$. At observation one, either $(1,0)$ or $(0,1)$ fits perfectly. The test values are $1$ and $-1$. The minimax error is one. If both test weights are one instead, the observed value itself predicts perfectly. All training kernels and residual dynamics remain the same.
+
+\subh{What the theory needs to track}
+The feasible coefficients price representation. The admissible sequence of updates prices discovery. The joint action on observed and held-out outputs prices prediction. A theorem about one of these costs transfers only when the relevant information and operations survive the change of problem.
+
+\newpage
+\sect{18\quad /\quad AUDIT AND NEXT PROBLEMS}{What has been unified?}
+For the stated squared-loss model the same atomic ball controls the best fixed area exactly, limits adaptive area sharply, and bounds the number of greedy updates. The access ratio on page 13 is the extra hypothesis needed for that particular upper bound on nonlinear training time. None of the arguments guarantees that a network can choose its Jacobian freely.
+
+\subh{Two tests worth pursuing}
+First, classify systems with $\Af=\Ao$ beyond the commuting case. Page 10 rules out the natural first-order criterion. Page 11 offers a way to search for finite improving words. Second, for a fixed trainable architecture, bound how much time is spent at poor directional access from conditions on the data and initialization. The polynomial examples show why these conditions matter.
+
+\subh{Reproduction}
+The companion archive includes the source, figures and three programs. \texttt{area.py} evaluates both sharp constructions and the finite allocation equations. \texttt{orders.py} checks the rational pulse interval, the recursive search and 120 greedy examples. \texttt{models.py} checks initial derivatives symbolically for seven orders, integrates the network times and evaluates the smooth models. Floating-point examples illustrate the proofs. Only the pulse interval uses a numerical enclosure backed by rational arithmetic.
+
+\subh{Related work and dependencies}
+{\small
+[1] F. Bach. \href{https://www.jmlr.org/papers/v9/bach08b.html}{\emph{Consistency of the Group Lasso and Multiple Kernel Learning}}. JMLR 9, 2008. Block norms and variational kernel mixtures.
+
+[2] A. Ali, J. Z. Kolter and R. J. Tibshirani. \href{https://proceedings.mlr.press/v89/ali19a.html}{\emph{A Continuous-Time View of Early Stopping for Least Squares Regression}}. AISTATS 2019. Spectral analysis of least-squares flow.
+
+[3] J. M. Klusowski and J. W. Siegel. \href{https://arxiv.org/abs/2307.07679}{\emph{Sharp Convergence Rates for Matching Pursuit}}. arXiv:2307.07679.
+
+[4] A. Jacot, F. Gabriel and C. Hongler. \href{https://arxiv.org/abs/1806.07572}{\emph{Neural Tangent Kernel: Convergence and Generalization in Neural Networks}}. NeurIPS 2018. Tangent dynamics used on page 13.
+
+[5] A. M. Saxe, J. L. McClelland and S. Ganguli. \href{https://arxiv.org/abs/1312.6120}{\emph{Exact solutions to the nonlinear dynamics of learning in deep linear neural networks}}. arXiv:1312.6120.
+
+[6] J. Huang and H.-T. Yau. \href{https://proceedings.mlr.press/v119/huang20l.html}{\emph{Dynamics of Deep Neural Networks and Neural Tangent Hierarchy}}. ICML 2020.
+
+[7] MathSlop. \href{https://github.com/jacobalansussman/mathslop/blob/95e338348afcd13521d78d5cc2c038309826f7b0/papers/endbit/EndBit-angles.pdf}{\emph{Row spaces and the directions that carry the answer}}. EndBit Note 14, pp. 2--6 and 11--16. Research draft, 22 December 2026. Only page 14 here depends on its exponent estimates.
+
+[8] S. Foucart. \href{https://doi.org/10.1017/9781009003933.015}{\emph{Foundational Results of Optimal Recovery}}. Chapter 9 of \emph{Mathematical Pictures at a Data Science Exhibition}, Cambridge University Press, 2022.
+}
+\end{document}

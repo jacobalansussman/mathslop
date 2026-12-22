@@ -1,0 +1,13 @@
+{
+  "ordered": {
+    "static": "5/16",
+    "first": "0",
+    "second": "-1/8",
+    "pulse_area_open_interval": [
+      "0.30807144",
+      "0.30807145"
+    ]
+  },
+  "greedy_trials": 120,
+  "best_of_2187_words_then_D": 0.308071445
+}
