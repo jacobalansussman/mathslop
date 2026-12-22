@@ -1,0 +1,8 @@
+Regular rows checked 10000
+Mixed residual products 13824
+Normalized layer residues 2016
+Whole component cuts 450
+Unguarded split: x=7, n=57, normalized first layer 19, total exponent 2
+Actual square layer 313 -> 181^2 fails the depth test
+Odd-order checks 406
+PASS. Local identities and examples only.
