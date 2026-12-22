@@ -1,0 +1,300 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,xcolor,fancyhdr,titlesec}
+\usepackage[letterpaper,hmargin=1.05in,top=0.99in,bottom=1.02in,headheight=22pt,headsep=17pt,footskip=30pt]{geometry}
+\definecolor{ink}{HTML}{182C40}
+\definecolor{sea}{HTML}{006861}
+\definecolor{line}{HTML}{9EBBB9}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+  pdfauthor={Research draft},pdftitle={One coupling for fractional Pl\"unnecke inequalities}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea} ADDITIVE COMBINATORICS}
+\fancyhead[R]{\sffamily\footnotesize\color{ink} One coupling for all partial sums}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Research draft\quad\textcolor{line}{\textbar}\quad 22 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\large\bfseries\sffamily\color{ink}}{\textcolor{sea}{\thesection}}{.65em}{}
+\titlespacing*{\section}{0pt}{11pt}{6pt}
+\newtheoremstyle{paper}{7pt}{7pt}{\normalfont}{}{\sffamily\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+
+\newcommand{\subhead}[1]{\par\smallskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\dd}{\partial}
+\newcommand{\mi}{\mathop{\rm I}\nolimits}
+\newcommand{\given}{\mid}
+
+\newcommand{\si}{\cup\{i\}}
+
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\linespread{1.035}
+\raggedbottom
+\begin{document}
+\setlength{\parskip}{3pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont
+One coupling for fractional\\Pl\"unnecke inequalities\par}
+\vspace{10pt}
+\noindent\textbf{\textcolor{sea}{Abstract.}}
+We prove Conjecture~3.8 of Madiman, Marcus and Tetali for finite nonempty
+subsets of an abelian group. The key is to maximize the joint entropy of
+a starting point and all increments, keeping their individual laws and the
+law of the total sum fixed. One maximizing coupling makes the entropies of
+all partial sums submodular. A matching supplies the endpoint laws, and
+a chain argument handles arbitrary fractional covers. The accompanying
+Lean~4 formalization proves both the coupling theorem and the sumset bound.
+
+\section{How partial sums control growth}
+Let $E$ be a finite index set and let $A$ and $(B_i)_{i\in E}$ be finite
+nonempty subsets of an abelian group $G$. Write
+\[
+ B_S=\sum_{i\in S} B_i,\qquad B_{\emp}=\{0\},\qquad
+ r_S=\frac{|A+B_S|}{|A|},\qquad
+ D=\min_{\emp\ne Y\subseteq A}\frac{|Y+B_E|}{|Y|}.
+\]
+A sum of sets consists of all sums obtained by choosing one element
+from each set. A \emph{fractional cover} on a family $\mathcal C\subseteq 2^E$
+assigns nonnegative real weights $\lambda_S$ such that
+$\sum_{S\in\mathcal C:\, i\in S}\lambda_S\ge1$ for every $i\in E$.
+Extend weights by zero outside $\mathcal C$.
+
+\begin{thm}[Fractional magnification]\label{t:main}
+Every fractional cover satisfies
+\begin{equation}\label{eq:target}
+                     D\le\prod_{S\in\mathcal C}r_S^{\lambda_S}.
+\end{equation}
+Consequently, any minimizer $Y$ defining $D$ witnesses
+\eqref{eq:target} simultaneously for all covers.
+\end{thm}
+
+\noindent This is the assertion in \cite[Conjecture 3.8]{MMT}.
+Equal weights on the full layer of $k$-subsets recover
+\cite[Theorem 1.3]{GMR} for $1\le k<|E|$. For a partition one can
+treat each block as a single summand in \cite[Theorem 3.3]{NNZ}.
+
+\subhead{Why overlap matters}
+On four indices take $12,13,234,4$, writing indices together, each with
+weight $1/2$. Every index occurs twice, but no subfamily is a partition.
+The assertion becomes
+\[
+                         D^2\le r_{12}r_{13}r_{234}r_4.
+\]
+Choosing a separate coupling for each block gives no common collection
+of partial sums to which one can apply a chain argument.
+One optimizer will impose the needed conditional independence
+at every split of the increments.
+
+\subhead{Why the minimum is needed}
+In $(\mathbb Z/4\mathbb Z)^2\times\mathbb Z/2\mathbb Z$ let $F$ be the
+subgroup with last coordinate zero, $A=F\cup\{(0,0,1)\}$ and $B_1,B_2$
+the two coordinate axes in $F$. Then $|A|=17$, $|A+B_i|=20$ and
+$|A+B_1+B_2|=32$. Taking $Y=A$ would require $32\cdot17\le20^2$
+for the singleton cover. Taking $Y=F$ gives expansion one.
+
+\newpage
+\section{Submodularity at one maximizer}
+Use natural logarithms and $H(X)=-\sum_x p_x\log p_x$ with $0\log0=0$.
+For a tuple $X,(Z_i)_{i\in E}$ of finitely supported random variables in $G$,
+write $V_S=X+\sum_{i\in S}Z_i$ and $U=V_E$.
+
+\begin{thm}[Simultaneous coupling]\label{t:coupling}
+There exists a joint law with the original separate
+marginals of $X$, each $Z_i$, and $U$, under which $h(S)=H(V_S)$ satisfies
+\begin{equation}\label{eq:sub}
+            h(S\cap T)+h(S\cup T)\le h(S)+h(T)
+            \qquad(S,T\subseteq E).
+\end{equation}
+\end{thm}
+
+\begin{proof}
+Among all laws on the product of the input supports with these marginal
+constraints, maximize $H(X,(Z_i)_{i\in E})$. The original law is feasible.
+Continuity on a closed subset of the finite probability simplex gives a
+maximizer. In particular the joint law of $(X,U)$ is allowed to change.
+
+\subhead{Recombining a cut}
+Fix $S$. Put $L=(X,(Z_i)_{i\in S})$, $R=(Z_i)_{i\notin S}$ and $P=V_S$.
+Retain the law of $P$ and sample $L,R$ independently given $P$, using
+their old conditional laws. This is feasible because $L$ determines $P$.
+The laws of $(L,P)$ and $(P,R)$ are unchanged. They determine all required
+marginals, including that of $U=P+\sum_{i\notin S}Z_i$.
+Explicitly, if $p$ is the maximizing law, the competitor at a
+compatible pair $(l,r)$ with partial sum $v$ has mass
+\[
+             q(l,r)=\frac{\Pr_p(L=l)\Pr_p(P=v,R=r)}{\Pr_p(P=v)}.
+\]
+Set this mass to zero when the denominator vanishes.
+The increase in joint entropy is
+\[
+ H(P)+H(L\mid P)+H(R\mid P)-H(L,R)=\mi(L;R\mid P)\ge0 .
+\]
+Conditional mutual information is the average relative entropy from the
+conditional product law. Maximality forces it to vanish. Thus $L$ and $R$
+are conditionally independent given $P$. Every cut was tested at the
+same maximizing law.
+
+\subhead{Four partial sums}
+Fix $S,T$ and put $W=V_{S\cap T}$, $P=V_S$, $Q=V_T$, $V=V_{S\cup T}$.
+Then $W$ is a function of $L$, and $V$ a function of $(P,R)$.
+The cut at $S$ gives $\mi(W;V\mid P)=0$. The cut at $T$ similarly gives
+$\mi(W;V\mid Q)=0$.
+The parallelogram relation $W+V=P+Q$ implies that any three variables
+determine the fourth, even in a group with torsion. Hence
+\begin{align*}
+ H(P)+H(Q)-H(W)-H(V)
+   &= \mi(P;Q\mid W)+\mi(P;Q\mid V)\\
+   &\quad-\mi(W;V\mid P)-\mi(W;V\mid Q)\ge0.
+\end{align*}
+To check the identity, expand $\mi(A;B\mid C)$ as
+$H(A,C)+H(B,C)-H(C)-H(A,B,C)$. The pair entropies cancel, and every
+triple entropy equals the entropy of all four variables.
+\end{proof}
+
+\noindent The two-increment recombination and the entropy identity are due to
+Nair, Namayandeh and Zhu \cite[Theorem 2.1]{NNZ}. The step here is to
+retain the whole tuple in the optimization, permitting cuts at overlapping
+sets without changing the maximizer.
+
+\newpage
+\section{From a matching to the sumset inequality}
+We need the following elementary part of the entropy characterization of
+magnification \cite[Theorem 7]{LN}.
+
+\begin{lem}[Endpoint laws]\label{l:match}
+There is a law on $A\times\prod_i B_i$ with $X$ uniform on $A$ and
+$H(U)\ge\log(|A|D)$.
+\end{lem}
+\begin{proof}
+Write $D=s/t$ for positive integers $s,t$. Make $s$ copies of each
+$x\in A$ on the left and $t$ copies of each $u\in A+B_E$ on the right.
+Join all corresponding copies whenever $u-x\in B_E$.
+A set of left vertices projecting onto $Y\subseteq A$ has size at most
+$s|Y|$ and has $t|Y+B_E|\ge s|Y|$ neighbors.
+Hall's theorem \cite{Hall} gives a matching saturating the left side.
+
+Choose a uniform left vertex and let $X,U$ be its label and its matched
+label. Each value of $U$ has probability at most $t/(s|A|)=1/(D|A|)$.
+Averaging the negative log probability gives the asserted entropy bound.
+Choose a decomposition of each matched difference $U-X$ into elements
+of the $B_i$ to obtain the tuple.
+\end{proof}
+
+\begin{lem}[Fractional bound with a monotone majorant]\label{l:maj}
+Suppose $h$ satisfies \eqref{eq:sub} and $r$ is a nondecreasing real
+set function with $h(S)-h(\emp)\le r(S)$. Then
+\[
+                    h(E)-h(\emp)\le\sum_S\lambda_S r(S).
+\]
+\end{lem}
+\begin{proof}
+Choose an order on $E$. Write $F_i$ for the elements preceding $i$
+and set $a_i=h(F_i\cup\{i\})-h(F_i)$.
+Applying \eqref{eq:sub} to $F_i$ and $S\cap(F_i\cup\{i\})$ for $i\in S$
+gives, after rearranging,
+\[
+ h\big((S\cap F_i)\cup\{i\}\big)-h(S\cap F_i)\ \ge\ a_i.
+\]
+The left side records the gain from inserting $i$ into the part of $S$
+already seen. Summing in order telescopes to
+$\sum_{i\in S}a_i\le h(S)-h(\emp)$, with equality for $S=E$.
+
+Some $a_i$ may be negative. For $p_i=\max(a_i,0)$, apply this bound to
+$S_+=\{i\in S:a_i>0\}$. Then $\sum_{i\in S}p_i\le r(S_+)\le r(S)$.
+Nonnegativity now permits excess cover weight, giving
+\[
+ h(E)-h(\emp)\le\sum_i p_i\le
+   \sum_i p_i\sum_{S\ni i}\lambda_S
+   =\sum_S\lambda_S\sum_{i\in S}p_i\le\sum_S\lambda_S r(S).
+ \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Apply Theorem~\ref{t:coupling} to the law from Lemma~\ref{l:match}.
+The endpoints retain $h(E)-h(\emp)\ge\log D$.
+Also $V_S$ is supported on $A+B_S$, whence
+$h(S)-h(\emp)\le\log|A+B_S|-\log|A|=\log r_S$.
+For $S\subseteq T$, $A+B_T$ contains a translate of $A+B_S$ since
+each $B_i$ is nonempty. Thus $S\mapsto\log r_S$ is nondecreasing.
+Lemma~\ref{l:maj} gives $\log D\le\sum_S\lambda_S\log r_S$.
+Exponentiating proves \eqref{eq:target}.
+\end{proof}
+
+\noindent The only rationality used is that $D$ is a minimum of finitely
+many ratios of positive integers. The cover weights need no approximation.
+The argument uses finite supports throughout and places no finiteness
+condition on the ambient group.
+
+\newpage
+\setlength{\parskip}{2pt}
+\section{What the coupling gives before matching}
+For \emph{any} joint law on $A\times\prod_i B_i$, the same argument gives
+\begin{equation}\label{eq:any}
+ H(U)-H(X)\ \le\
+ \sum_S\lambda_S\big(\log|A+B_S|-H(X)\big).
+\end{equation}
+Indeed, Theorem~\ref{t:coupling} preserves both endpoints and
+$S\mapsto\log|A+B_S|-H(X)$ is a nondecreasing majorant for the entropy
+gains under the new coupling. Lemma~\ref{l:maj} applies directly.
+Inequality~\eqref{eq:any} therefore allows arbitrary dependence in the
+original tuple. For comparison, \cite[Theorem 2.7, (9)]{MMT} uses
+independent inputs and the actual partial-sum entropies on its right.
+
+\subhead{Why the freedom to couple matters}
+Take $A=B_1=\{0,1\}$ in the integers. Then $D=3/2$, so the construction
+of Lemma~\ref{l:match} must make $U$ uniform on three values.
+If $X$ is uniform and $Z_1$ independent of $X$, then $\Pr(U=1)=1/2$
+whatever the law of $Z_1$. A dependent law succeeds. Give
+$(0,0),(0,1),(1,0),(1,1)$ probabilities $1/3,1/6,1/6,1/3$, respectively.
+Both inputs are uniform, and so is the three-valued sum.
+
+\section{Formal verification}
+The accompanying Lean~4 project uses Mathlib v4.28.0. The declarations
+below belong to the namespace \texttt{EntropyCover}.
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\textbf{Mathematical statement} & \textbf{Lean declaration}\\[3pt]
+Simultaneous coupling (Theorem~\ref{t:coupling}) & \texttt{simultaneous\_law}\\
+Endpoint laws (Lemma~\ref{l:match}) & \texttt{endpoints}\\
+Monotone majorant (Lemma~\ref{l:maj}) & \texttt{fractional}\\
+Arbitrary input law \eqref{eq:any} & \texttt{entropy\_cover}\\
+One subset for all covers (Theorem~\ref{t:main}) & \texttt{plunnecke}\\
+Specified family in Conjecture~3.8 & \texttt{conjecture38}
+\end{tabular*}
+\end{center}
+\noindent The formal proof writes conditional information inequalities
+as inequalities of joint entropies. A separate file states the conjecture
+using only Mathlib definitions. The comparison theorem
+\texttt{checkedReference38} depends only on \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\smallskip
+\noindent{\small\emph{Provenance.}
+This AI-assisted research draft develops the entropy argument in
+\href{https://github.com/jacobalansussman/mathslop/blob/69e8bc9dd3af1b8bea8e57d4db7916cc4ab2efd0/papers/recursive-atg/Fractional-Plunnecke.pdf}{\emph{A fractional Pl\"unnecke inequality for different summands}}.
+No priority claim is made.}
+\begingroup\small
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{2.5pt}\setlength{\parskip}{0pt}
+\bibitem{GMR} K. Gyarmati, M. Matolcsi and I. Z. Ruzsa.
+Pl\"unnecke's inequality for different summands. \arx{0810.1488}.
+\bibitem{Hall} P. Hall. On representatives of subsets.
+\emph{J. London Math. Soc.} \textbf{10} (1935), 26--30.
+\bibitem{LN} C. W. Lau and C. Nair. Information inequalities via ideas from additive
+combinatorics. \arx{2312.11017v3}.
+\bibitem{MMT} M. Madiman, A. W. Marcus and P. Tetali. Entropy and set cardinality
+inequalities for partition-determined functions.
+\emph{Random Structures Algorithms} \textbf{40} (2012), 399--424.
+Numbering follows \mbox{\href{https://arxiv.org/pdf/0901.0055v3\#page=17}{arXiv:0901.0055v3, p.~17}}.
+\bibitem{NNZ} C. Nair, A. Namayandeh and Z. Zhu.
+From an entropic inequality for sums in abelian groups to the theorems of Ruzsa
+and Pl\"unnecke. \arx{2610.11614v1}.
+\end{thebibliography}
+\endgroup
+\end{document}

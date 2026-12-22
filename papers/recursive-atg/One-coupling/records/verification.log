@@ -1,0 +1,79 @@
+Source preflight passed for 11 Lean files.
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Checking Statement.lean
+Checking EntropyCover/Finite.lean
+Checking EntropyCover/Glue.lean
+Checking EntropyCover/Maximum.lean
+Checking EntropyCover/Cover.lean
+Checking EntropyCover/Paths.lean
+Checking EntropyCover/Matching.lean
+Checking EntropyCover/Theorem.lean
+Checking EntropyCover.lean
+Checking Compare.lean
+def Reference38.{u, v} : Prop :=
+∀ (I : Type u) (G : Type v) [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : AddCommGroup G]
+  [inst_3 : DecidableEq G] (A : Finset G) (B : I → Finset G) (C : Finset (Finset I)) (w : Finset I → ℝ),
+  A.Nonempty →
+    (∀ (i : I), (B i).Nonempty) →
+      (∀ S ∈ C, 0 ≤ w S) →
+        (∀ (i : I), 1 ≤ ∑ S ∈ C with i ∈ S, w S) →
+          ∃ Y, Y.Nonempty ∧ Y ⊆ A ∧ ↑(Y + ∑ i, B i).card / ↑Y.card ≤ ∏ S ∈ C, (↑(A + ∑ i ∈ S, B i).card / ↑A.card) ^ w S
+'checkedReference38' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntropyCover.conjecture38.{u_1, u_2} {ι : Type u_1} {G : Type u_2} [Fintype ι] [DecidableEq ι] [AddCommGroup G]
+  [DecidableEq G] (A : Finset G) (B : ι → Finset G) (ha : A.Nonempty) (hb : ∀ (i : ι), (B i).Nonempty)
+  (C : Finset (Finset ι)) (w : Finset ι → ℝ) (nonneg : ∀ S ∈ C, 0 ≤ w S)
+  (cover : ∀ (i : ι), 1 ≤ ∑ S ∈ C with i ∈ S, w S) :
+  ∃ Y ⊆ A, Y.Nonempty ∧ ↑(Y + ∑ i, B i).card / ↑Y.card ≤ ∏ S ∈ C, (↑(A + ∑ i ∈ S, B i).card / ↑A.card) ^ w S
+def EntropyCover.Covers.{u_1} : {ι : Type u_1} → [Fintype ι] → (Finset ι → ℝ) → Prop :=
+fun {ι} [Fintype ι] w => (∀ (s : Finset ι), 0 ≤ w s) ∧ ∀ (i : ι), 1 ≤ ∑ s, if i ∈ s then w s else 0
+def EntropyCover.SubMod.{u_1} : {ι : Type u_1} → (Finset ι → ℝ) → Prop :=
+fun {ι} h => ∀ (s t : Finset ι), h (s ∩ t) + h (s ∪ t) ≤ h s + h t
+def EntropyCover.H.{u_1, u_2} : {Ω : Type u_1} → {α : Type u_2} → [Fintype Ω] → (Ω → ℝ) → (Ω → α) → ℝ :=
+fun {Ω} {α} [Fintype Ω] p f => -∑ x, p x * Real.log (EntropyCover.mass p f x)
+def EntropyCover.val.{u_1, u_2} : {ι : Type u_1} →
+  {G : Type u_2} → [AddCommGroup G] → {A : Finset G} → {B : ι → Finset G} → Finset ι → EntropyCover.Path A B → G :=
+fun {ι} {G} [AddCommGroup G] {A} {B} s x => ↑x.1 + ∑ i ∈ s, ↑(x.2 i)
+EntropyCover.simultaneous_law.{u_1, u_2} {ι : Type u_1} {G : Type u_2} [AddCommGroup G] {A : Finset G}
+  {B : ι → Finset G} [Fintype ι] {p : EntropyCover.Path A B → ℝ} (hp : EntropyCover.Law p) :
+  ∃ q,
+    EntropyCover.Law q ∧
+      EntropyCover.mass q (EntropyCover.val ∅) = EntropyCover.mass p (EntropyCover.val ∅) ∧
+        EntropyCover.mass q (EntropyCover.val Finset.univ) = EntropyCover.mass p (EntropyCover.val Finset.univ) ∧
+          (∀ (i : ι), (EntropyCover.mass q fun x => ↑(x.2 i)) = EntropyCover.mass p fun x => ↑(x.2 i)) ∧
+            EntropyCover.SubMod fun s => EntropyCover.H q (EntropyCover.val s)
+EntropyCover.partial_entropy.{u_1, u_2} {ι : Type u_1} {G : Type u_2} [AddCommGroup G] {A : Finset G} {B : ι → Finset G}
+  [Fintype ι] {p : EntropyCover.Path A B → ℝ} (hp : EntropyCover.Law p) :
+  ∃ q,
+    EntropyCover.Law q ∧
+      EntropyCover.H q (EntropyCover.val ∅) = EntropyCover.H p (EntropyCover.val ∅) ∧
+        EntropyCover.H q (EntropyCover.val Finset.univ) = EntropyCover.H p (EntropyCover.val Finset.univ) ∧
+          EntropyCover.SubMod fun s => EntropyCover.H q (EntropyCover.val s)
+EntropyCover.entropy_cover.{u_1, u_2} {ι : Type u_1} {G : Type u_2} [AddCommGroup G] [DecidableEq G] {A : Finset G}
+  {B : ι → Finset G} [Fintype ι] (ha : A.Nonempty) (hb : ∀ (i : ι), (B i).Nonempty) (p : EntropyCover.Path A B → ℝ)
+  (hp : EntropyCover.Law p) {w : Finset ι → ℝ} (hw : EntropyCover.Covers w) :
+  EntropyCover.H p (EntropyCover.val Finset.univ) - EntropyCover.H p (EntropyCover.val ∅) ≤
+    ∑ s, w s * (Real.log ↑(A + ∑ i ∈ s, B i).card - EntropyCover.H p (EntropyCover.val ∅))
+EntropyCover.plunnecke.{u_1, u_2} {ι : Type u_1} {G : Type u_2} [AddCommGroup G] [DecidableEq G] {A : Finset G}
+  {B : ι → Finset G} [Fintype ι] (ha : A.Nonempty) (hb : ∀ (i : ι), (B i).Nonempty) :
+  ∃ Y ⊆ A,
+    Y.Nonempty ∧
+      ∀ (w : Finset ι → ℝ),
+        EntropyCover.Covers w → ↑(Y + ∑ i, B i).card / ↑Y.card ≤ ∏ s, (↑(A + ∑ i ∈ s, B i).card / ↑A.card) ^ w s
+'EntropyCover.simultaneous_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyCover.partial_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyCover.entropy_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyCover.plunnecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyCover.conjecture38' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six dependency reports matched the expected axiom set.
+Replaying project declarations with the Lean kernel
+replaying Compare
+replaying Statement
+replaying EntropyCover.Finite
+replaying EntropyCover.Glue
+replaying EntropyCover.Maximum
+replaying EntropyCover.Cover
+replaying EntropyCover.Paths
+replaying EntropyCover.Matching
+replaying EntropyCover.Theorem
+replaying EntropyCover
+PASS: sources, reference statement, axiom lists and kernel replay
