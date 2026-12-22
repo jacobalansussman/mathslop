@@ -8,5 +8,6 @@ This series asks whether an ordinary decision problem with a quantum algorithm a
 | 2 | [The geometry of decoding with explicit inputs](Decoding-geometry.pdf) | An explicit lower bound for a restricted circuit model and a polynomial-time bypass for the same function | [Source and checks](Decoding-geometry-checks.zip) |
 | 3 | [Shared information and certified quantum paths](Shared-reuse.pdf) | A tradeoff for unrestricted reuse, the definition of EndBit and examples that remain classically easy | [Source and checks](Shared-reuse-checks.zip) |
 | 4 | [Transport between tensor trees in EndBit](EndBit-transport.pdf) | Recursive Pauli symmetry reduction, changing-tree simulation and lower bounds for following the states | [Source and checks](EndBit-transport-checks.zip) |
+| 5 | [Erasing intermediate states in EndBit](EndBit-erasure.pdf) | A linear-weight lower bound for local equations without bounds on cross-time values, a constant-weight shortcut with bounds and a recursive sign test | [Source and checks](EndBit-erasure-checks.zip) |
 
 Start with pages 6–8 of note 3 for the precise input checks and quantum upper bound. Each archive includes its own instructions. The [recursive arithmetic tensor geometry series](../recursive-atg/) gives related work on proof representation and tensor rank.
