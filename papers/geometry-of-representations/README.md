@@ -12,6 +12,7 @@ This track studies three related problems. Which distinctions can we discard? Wh
 | 2 | [When do local compressions compose?](When-compressions-compose.pdf) | Exact criterion and optimal communication schedule for linear observations, a counterexample with a persistent gap, and an exact limiting rate for three stages | [Source and checks](composition/) · [ZIP](When-compressions-compose-checks.zip) · [Results](composition/results.json) |
 | 3 | [Compression strategies in sequence](Strategies-in-sequence.pdf) | Exact block entropy formula for any fixed finite chain, recursive reduction of the strategy graph and two systems that agree after every single deletion | [Source and checks](strategies/) · [ZIP](Strategies-in-sequence-checks.zip) · [Results](strategies/results.json) |
 | 4 | [The Geometry of Optimal Representations](Optimal-representations.pdf) | Representation, compatibility and storage duality for finite networks, with sharp block sizes for pair and triple recovery | [Source and checks](unified/) · [ZIP](Optimal-representations-checks.zip) · [Results](unified/results.json) |
+| 5 | [When Interval Counts Suffice](When-intervals-suffice.pdf) | Exact criterion for all interval weights, an endpoint reduction and two computer-assisted rate bounds | [Source and checks](cuts/) · [ZIP](When-intervals-suffice-checks.zip) · [Results](cuts/results.json) |
 
 **Status** · AI-assisted research drafts for review, begun 22 December 2026. We use established ideas from automata, information theory and tensor methods. We make no priority claim.
 
@@ -69,3 +70,19 @@ k_{\mathrm{triple}}=3\lceil\log_2(m-2)\rceil \quad(m\ge 4).
 $$
 
 The lower bounds apply also to the stochastic construction under the ancestor condition on page 8. The matching deterministic schemes use standard finite field constructions. The [examples](unified/) include a four-object partition search and recovery from two of 17 or three of 18 summaries.
+
+## When is the price of compatibility zero?
+
+[Note 5](When-intervals-suffice.pdf) studies simple chains at a fixed trace law. In every interval, cut the observation string into overlapping left and right halves at an interior stage. The connected component of their bipartite support graph is the most informative quantity both halves determine separately.
+
+- **Pages 2–6** show that the ordered interval entropy bound is sharp for every choice of interval weights exactly when the two halves at every cut are independent given that component. The proof builds one system of states for each weighting. A failed cut supplies three intervals witnessing a loss.
+- **Page 7** gives the test for all input laws. Every connected component at each split must be a star. This is sufficient for the zero-error peak rate to equal the largest interval count after packet credits. One fixed packet schedule may still have a sharp rate when this stronger test fails.
+- **Page 8** shows how to remove an endpoint when its useful dependence on the remaining trace is captured by a common function available at the first two transitions. This can settle the one-copy question even when interval counts fail.
+- **Pages 9–12** give the numerical certificates below. The more general question from Note 3, whether randomized one-copy descriptions always give the limiting rate on a chain, remains open here.
+
+| Example | Interval lower bound | Strict enclosure of the limiting bits per trace |
+| --- | ---: | ---: |
+| Unequal ternary symbols from Note 2 | 1 | (1.10358757, 1.10358758) |
+| Two unequal pairs in a four-stage chain | $2\log_2(3/2)$ | (1.59932690, 1.59932692) |
+
+The [verifier](cuts/certify.py) recursively covers the entire sorted probability triangle with outward bounds. The [finite checks](cuts/check.py) include all 2,516 nonempty supports of up to four distinct binary traces of length four.
