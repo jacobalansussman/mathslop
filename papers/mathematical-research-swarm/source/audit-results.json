@@ -1,0 +1,15 @@
+{
+  "untrained_route_mean": 0.6072671883636362,
+  "symmetries": 48,
+  "switching": {
+    "good_determinant": "103/64",
+    "bad_determinant": "-9/16",
+    "pulse_derivative": "-1",
+    "singular_pair_derivative": "-1/8"
+  },
+  "s9": {
+    "slack": "315509/5760000",
+    "R_threshold": "315509/4680000",
+    "required_strict_R_bound": "530327/585000"
+  }
+}

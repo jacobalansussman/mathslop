@@ -1,0 +1,17 @@
+{
+  "remaining_sets": [
+    [
+      "24"
+    ],
+    [
+      "14",
+      "23"
+    ]
+  ],
+  "completion_probability": "3/4",
+  "next_batch": [
+    "24",
+    "24"
+  ],
+  "interpretation": "Model forecast only. The program does not check mathematics."
+}

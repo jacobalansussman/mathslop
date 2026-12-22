@@ -92,6 +92,8 @@ For nonlinear training, record which directions the current parameters can suppl
 
 [Note 11, pages 15–17](papers/geometry-of-representations/Routing.pdf) answers the switching question for planar systems confined to directions swept by a fixed update. Even when two updates do not commute, a quadratic sign test decides optimality in that sector. In one family the gain is zero through $q=3/4$ and asymptotic to $(2/21)(q-3/4)^2$ from above. A sharp threshold can have a smooth onset. The finite list classification does not extend automatically to learning schedules.
 
+[A mathematical research swarm](papers/mathematical-research-swarm/) asks which relationships a scheduler must retain to choose the next proof attempt. On a six-piece task with known success rates, a neural scheduler that retained complementary pairs averaged 63.33% completion across 55 held-out configurations. Erasing the pairing gave 46.86%. The [paper, pages 7–8](papers/mathematical-research-swarm/MathSlop-Swarm.pdf) also gives a test for when changing a linear update mixture cannot improve integrated squared error for any target in a finite dictionary model. The proposed [research protocol](papers/mathematical-research-swarm/source/Protocol.md) still needs a trial on real proof search.
+
 ## The four-color test
 
 [Note 11, Learning to Choose a Representation](papers/geometry-of-representations/Routing.pdf) reduces the width of the Note 8 interval by about 35%. Fit to the most expensive inputs, let the encoder select a mixture by observed frequencies and verify all of the costs with [rational bounds](papers/geometry-of-representations/routing/). With $B_{\rm orb}$ the particular single-letter entropy budget on page 2, the two results are
