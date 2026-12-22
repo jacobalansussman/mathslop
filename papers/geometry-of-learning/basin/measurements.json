@@ -1,0 +1,23 @@
+{
+  "tasks": 48,
+  "actual_loss_probes": 1344,
+  "reconstructed_counts": 3072,
+  "arities": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "ranks_at_n6": [
+    15,
+    30,
+    30,
+    31,
+    31,
+    31
+  ],
+  "hidden_targets": 254,
+  "comparison_pairs": 21844
+}

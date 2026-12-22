@@ -1,5 +1,15 @@
 # The Geometry of Learning
 
+## Can a learner escape?
+
+MathSlop, Learning Note 3, 22 December 2026. AI-assisted draft for review.
+
+The same smooth network can have a known perfect fit and a difficult local question. In the constructed family, a short checkable certificate for every trapped origin is equivalent to NP = coNP. A uniform polynomial-time controller that always finds a nearby improvement when one exists is equivalent to P = NP. Pages 5–6 and 13 distinguish randomized and nonuniform variants.
+
+Pages 7–14 separate what the learner can observe from what it can compute. Pair counts preserve every improving sign choice for triples. For rows of four, even the complete collection of three-position counts can leave the required answers disjoint. This is a sharp limit in a specified observation model. The paper proves equivalences and finite bounds. It does not resolve a complexity-class equality or train a general neural prover.
+
+[Paper](Basin.pdf) · [Archive with figures](Basin-checks.zip) · [Source and reproduction instructions](basin/) · [Research agenda](../../RESEARCH-GOAL.md)
+
 ## When can a learner find a proof?
 
 MathSlop, Learning Note 2, 22 December 2026. AI-assisted draft for review.

@@ -1,0 +1,401 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{graphicx}
+\usepackage[letterpaper,left=0.93in,right=0.93in,top=0.99in,bottom=0.94in,headheight=16pt,headsep=21pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,mathpazo,fancyhdr,xcolor}
+\usepackage[scaled=0.91]{helvet}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Can a learner escape?},pdfauthor={Research draft for Jacob A. Sussman}}
+\definecolor{ink}{HTML}{142B45}
+\definecolor{teal}{HTML}{106863}
+\definecolor{tint}{HTML}{E5F4F1}
+\definecolor{muted}{HTML}{486174}
+\definecolor{amber}{HTML}{A34B20}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\footnotesize\color{teal} GEOMETRY OF OPTIMAL REPRESENTATIONS}
+\rhead{\sffamily\footnotesize\color{muted}LEARNING\quad /\quad 22 DEC 2026}
+\lfoot{\sffamily\footnotesize\color{muted}Research draft for independent review}
+\rfoot{\sffamily\bfseries\footnotesize\color{teal}LEARNING 03\qquad \thepage\ /\ 16}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{teal}\small #1}\par\vspace{-2pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\addvspace{5pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength\parskip{4pt}#1\end{minipage}}\par\endgroup\addvspace{4pt}}
+\newcommand{\cclass}[1]{\mathsf{#1}}
+\newcommand{\EQP}{\cclass{EQP}}\newcommand{\BQP}{\cclass{BQP}}\newcommand{\UP}{\cclass{UP}}
+\newcommand{\coUP}{\cclass{coUP}}\newcommand{\NP}{\cclass{NP}}\newcommand{\Pc}{\cclass{P}}
+\newcommand{\F}{\mathbb F}\newcommand{\B}{\{0,1\}}
+\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\diag}{diag}
+\newcommand{\qed}{\hfill\ensuremath{\square}}
+\newcommand{\avg}{\mathbb E}
+\raggedbottom
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Cor}{\operatorname{Cor}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\xf}{\mathcal X}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Rad}{\operatorname{rad}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\bit}{\mathsf{EndBit}}
+\newcommand{\wt}{\operatorname{wt}}
+\linespread{1.12}\begin{document}\color{ink}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\fig}[1]{\begin{center}\includegraphics[width=\linewidth]{#1.pdf}\end{center}}
+\newcommand{\taut}{\mathsf{TAUT}}
+\newcommand{\RP}{\mathsf{RP}}
+\newcommand{\ZPP}{\mathsf{ZPP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\Esc}{\mathsf{Escape}}
+\newcommand{\Trap}{\mathsf{Trap}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Pp}{\mathsf{P/poly}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert_\infty}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Mark}{\mathcal M}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\sg}{\{-1,1\}}
+{\sffamily\bfseries\color{teal}\small THE GEOMETRY OF LEARNING\quad /\quad RESEARCH NOTE 3}\par
+\vspace{8pt}
+{\sffamily\bfseries\fontsize{25}{28}\selectfont Can a learner escape?\par}
+\vspace{7pt}
+{\large\color{muted}Proof systems, local minima and the information in a training signal}\par
+
+Every network studied here comes with an explicit zero-loss fit. A second point always has loss one. Its gradient, Hessian and third derivatives vanish. Can we certify that every nearby move makes training worse? When improvement is possible, can a second network tell us which way to move?
+
+\panel{\lead{Two exact equivalences.} For this family, every trapped origin has a short, efficiently checkable certificate exactly when $\NP=\coNP$. A uniform deterministic polynomial-time controller can find a local improvement on every escapable instance exactly when $\Pc=\NP$.}
+
+\fig{radius}
+{\small\color{muted}Exact profiles for triples. Both classes reach loss zero. The right plot magnifies the region near loss one. The orange peak is a lower bound for every path in a trapped task. The green curve is attained by a continuous path.}\par
+
+\subh{Where the learning question enters}
+Which observations suffice for the controller? For rows of $k$ positions the sharp order of the required joint counts is $2\lfloor k/2\rfloor$. Below that order a learner can lose all useful information about exponentially many choices. At that order there is an exact representation of every successful sign direction. The remaining cost is computation.
+
+{\small\color{muted}AI-assisted MathSlop research draft for Jacob A. Sussman, 22 December 2026. These are reformulations and model-specific bounds. No separation, collapse, formal verification or priority claim is made.}
+\newpage
+\sect{02\quad /\quad THE TRAINING TASK}{A common fit and a common starting point}
+Let $H$ be a list of $m$ ordered triples of indices in $[n]$. Indices and rows may repeat. Color every index with a sign. A row passes if its three signs are not all equal. Call such a coloring of the entire list \emph{valid}. We count every index in the input budget.
+
+Use real parameters $z_1,\ldots,z_n,t,s$. Each of the following terms is a squared residual. Define
+\[
+\begin{split}
+ E_H(z,t)&=\sum_i(z_i^2-t^2)^2+
+ \sum_{(i,j,l)\in H}\big((z_i+z_j+z_l)^2-t^2\big)^2,\\
+ a(s)&=s^4-2s^6,\qquad
+ \loss_H(z,t,s)=\big(1-t^4+a(s)\big)^2+64 E_H(z,t).
+\end{split}
+\]
+The $z_i$ are shared trainable biases. Fixed rational linear maps, fan-out and square activations implement all residuals. Products use $4xy=(x+y)^2-(x-y)^2$. Train all displayed parameters, keeping the arithmetic wiring fixed. This gives a tied polynomial network with a sum of squared output errors.
+
+\panel{\lead{The two points.} The origin has loss one and derivatives of orders one through three equal to zero. The point $(0,0,1)$ always has loss zero. Even the network with a single row $(1,1,1)$ has this perfect fit.}
+
+\subh{The same architecture can serve all lists}
+For fixed $n$, encode a training example by its type and one-hot slots. A slot $e_i$ selects $z_i$ by the inner product $\langle e_i,z\rangle$. Compute the residuals for a row, a single index and the common term, then select the required scalar with one-hot type bits. Use zero targets, the factor eight on row and index residuals and sum the squared errors. Only the training data change between lists. This implementation has polynomial size and constant depth with unbounded fan-in affine maps.
+
+\subh{Why the signs matter}
+If $v$ is valid, every row sum of $v$ is $+1$ or $-1$. Thus $E_H(rv,r)=0$ and
+\[
+               \loss_H(rv,r,0)=(1-r^4)^2.
+\]
+For example, $(1,1,2)$ asks for opposite colors. Either choice gives loss $225/256$ at $r=1/2$. A monochromatic triple contributes $64r^4$ to $E_H$, before the outer factor of 64.
+
+One must also exclude a small improvement using unequal magnitudes, a vanishing coordinate or the extra parameter $s$. That is the role of the next estimate.
+\newpage
+\sect{03\quad /\quad THE GAP}{Every small improvement reveals a coloring}
+Write $M=\max(\norm{z},|t|)$. The following alternative is uniform in the numbers of variables and rows.
+
+\panel{\lead{Lemma 1.} For triples, if $64 E_H(z,t)<4M^4$, then all $z_i$ are nonzero and their signs are valid. Consequently an uncolorable instance satisfies $64 E_H\ge 4M^4$ everywhere.}
+
+\lead{Proof.} The strict inequality forces $M>0$ and $|z_i^2-t^2|<M^2/4$ for each $i$. Using the coordinate attaining $M$ gives $t^2>3M^2/4$, hence $z_i^2>M^2/2$. On a monochromatic row the absolute sum exceeds $3M/\sqrt2$. Its squared sum minus $t^2$ would exceed $7M^2/2$, contradicting the assumed bound on $E_H$.\qed
+
+\subh{Local geometry}
+Write $R=\max(M,|s|)$. For $R\le1/2$ we have $a(s)\ge s^4/2$. If the instance is uncolorable, or if the signs are invalid or undefined, then
+\[
+ \loss_H\ge 1+2(a(s)-t^4)+4M^4
+             \ge 1+s^4+2M^4\ge1+R^4.
+\]
+The same bound holds at $M=0$. Thus there are exactly two possibilities.
+\begin{itemize}
+\item A valid coloring gives arbitrarily short descent steps along one ray.
+\item Without a coloring, the origin is a strict local minimum with a fourth-order growth bound. It is suboptimal because the common fit is still available.
+\end{itemize}
+
+\subh{A perturbation check}
+Let an added error $e$ satisfy $|e(w)-e(0)|\le c\norm w^4$ on this ball for some $c<1$. The trapped case remains strict. A valid ray improves loss by $2r^4-r^8>r^4$ before perturbation, so the escape persists. This stability uses a relative fourth-order condition. A tiny linear tilt can erase the local minimum.
+\newpage
+\sect{04\quad /\quad EXACT GEOMETRY}{The best loss in every ball and along every path}
+Let $I_H=1$ for a validly colorable list and zero otherwise. For $0\le r\le1$ set $b(r)=1+\min(0,a(r))$ and $[x]_+=\max(x,0)$.
+
+\panel{\lead{Theorem 2.} With $w=(z,t,s)$,
+\[
+   \min_{\norm w\le r}\loss_H(w)=[b(r)-I_H r^4]_+^2 .
+\]
+The minimum over continuous paths from the origin to the common fit of their maximum loss is $1$ if $I_H=1$, and $784/729$ otherwise.}
+
+\lead{Proof.} At fixed $|s|\le1$ put $B=1+a(s)\ge0$. If colorable, the lower bound $[B-r^4]_+^2$ for $M\le r$ follows from the first term. A valid ray with $t^4=\min(B,r^4)$ achieves it. Without a coloring, the loss is at least
+\[
+     B^2-2Bt^4+t^8+4M^4\ge B^2
+\]
+because $B\le 28/27<2$. Equality holds for $z=t=0$. The minimum of $B$ on $|s|\le r$ is $b(r)$ since the only interior turning point on the positive half-line is a maximum at $s=1/\sqrt3$.
+
+Any path must cross that slice. With no coloring the path along the $s$ axis attains the lower bound $(28/27)^2$. With a coloring $v$, take $s$ from zero to one and use $t=[a(s)]_+^{1/4}$, $z=tv$. This continuous path never exceeds loss one, which is unavoidable at the start.\qed
+
+\subh{A gap between two kinds of verification}
+At the slice $s=1/\sqrt3$, the claim that every point has loss at least $784/729$ is equivalent to trapping. A positive coloring refutes that lower bound. A short certificate establishing the lower bound uniformly would have to handle every uncolorable list. The next page formalizes this difference.
+
+\subh{Equivalent questions}
+For this input family it is equivalent to ask if the origin admits a decrease in every neighborhood, if the radius-$1/2$ minimum is below one, or if the prescribed fit is reachable without ever exceeding the starting loss. The last condition bounds the peak along a path. It does not require descent at each step.
+\newpage
+\sect{05\quad /\quad THE PROOF SYSTEM}{Cook--Reckhow as a local minimum question}
+Use the public list $H$ to encode a training instance. Write $\Esc$ for the language with a local improvement at zero and $\Trap$ for the strict local minimum case. Use a total decoding convention for malformed strings, for example a fixed trapped list. This makes the languages complementary.
+
+\subh{Why the decision problems are complete}
+By Lemma 1 the escape witness is a sign vector. The validity problem for the rows is positive not-all-equal satisfiability [3]. Here is a reduction from 3-SAT, allowing repetitions. Use two indices $x,\bar x$ for each variable and a row $(x,x,\bar x)$ to require opposite signs. Use a common index $f$ to name false. A clause $a\vee b\vee c$ is satisfied precisely when $(a,b,c,f)$ is not monochromatic. The global sign can always be flipped.
+
+Replace that four-position condition by $(a,b,y)$ and $(\bar y,c,f)$ with fresh, opposite $y,\bar y$. If $a=b$, the first row forces $y$ opposite to $a$ and the second now asks that $(a,c,f)$ be mixed. If $a\ne b$, choose $\bar y$ to make the second row mixed. Thus $\Esc$ is $\NP$-complete and $\Trap$ is $\coNP$-complete under polynomial many-one reductions.
+
+\panel{\lead{Theorem 3.} The following statements are equivalent.
+\begin{enumerate}
+\item $\NP=\coNP$.
+\item One sound deterministic polynomial-time verifier accepts a polynomial-length certificate at every trapped origin and none at any escapable origin.
+\item One polynomial-time transformation $D$ turns lists into lists so that $H$ is trapped exactly when $D(H)$ admits a local improvement.
+\end{enumerate}}
+
+\lead{Proof.} Statement 2 says $\Trap\in\NP$. Completeness gives the equivalence with 1. Reducing that language to $\Esc$ gives 3. Conversely a sign vector for $D(H)$ proves that $H$ is trapped.\qed
+
+This is Cook--Reckhow [1] transferred to an explicit family. The transformation need only reverse the answer. Neither an involution nor an efficient algorithm producing the certificates is required.
+\newpage
+\sect{06\quad /\quad THE META NETWORK}{What changes when a learner must produce the move?}
+A controller is a second network reading a description of the first task and proposing signs. A fixed checker accepts exactly valid signs, equivalently a loss decrease at $t=1/2$, $z=v/2$, $s=0$. Any actual near-origin improvement can be converted to such a proposal by Lemma 1.
+
+We allow polynomial-size, polynomial-time uniform networks of Boolean gates implemented by rational ReLUs. For bits, $\operatorname{ReLU}(x+y-1)$ is AND and $1-x$ is NOT. A polynomial-time bit computation can be unrolled uniformly by writing down its bounded configurations and local transition gates [2]. Conversely these networks can be simulated in polynomial time. Count every step of any training, retrieval, adaptation or recursive model construction. Extra random bits are explicit independent fair coins.
+
+\panel{\lead{Theorem 4.} A single controller family must meet its guarantee at every size on every escapable task. Its existence is equivalent to the class statement on the right.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Guarantee & Equivalent statement\\ \midrule
+Uniform deterministic success & $\Pc=\NP$\\
+Uniform success probability $\ge 1/\poly(n_{\rm in})$ & $\RP=\NP$\\
+Deterministic success with advice per length & $\NP\subseteq\Pp$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $n_{\rm in}$ is the input bit length. Advice has polynomial length.}
+
+\lead{Proof.} Run the controller and check. On a trapped task no output passes. Polynomial independent repetition amplifies the randomized guarantee to at least one half. Use completeness of $\Esc$, and $\RP\subseteq\NP$ by witnessing an accepting random tape.
+
+Conversely, extend a prefix of signs one bit at a time. The language of prefixes with a valid extension belongs to $\NP$. Under each hypothesis its corresponding decider is available. In the randomized case amplify each query to error at most $1/(4n)$ and use fresh coins, so all choices are correct with probability at least $3/4$. In the advice case concatenate the advice for all query lengths up to the polynomial bound.\qed
+
+\subh{Why the randomized line differs from Note 2}
+Here the learner produces witnesses for an $\NP$-complete language. Note 2 asked for witnesses for tautologies, a $\coNP$-complete language. Putting the latter in $\RP$ forces $\coNP\subseteq\RP\subseteq\NP$, hence $\NP=\coNP=\RP=\ZPP$ by complementation and $\ZPP=\RP\cap\mathsf{coRP}$.
+
+The neural implementation establishes an expressive equivalence. It does not say that running gradient descent will synthesize the controller.
+\newpage
+\sect{07\quad /\quad INFORMATION IN THE SIGNAL}{Can the controller work without reading the rows?}
+For a sign vector $v$ let $f_H(v)$ count monochromatic rows. For triples the model supplies an exact scalar measurement at any known $r>0$,
+\[
+      \loss_H(rv,r,0)=(1-r^4)^2+4096r^4 f_H(v).
+\]
+At $r=1/2$ successive counts are separated by 256 in this unnormalized sum. Absolute measurement error strictly below 128 permits exact rounding.
+
+\subh{Triples collapse to pairs}
+For three signs $x,y,z$ the indicator that they agree is $(1+xy+xz+yz)/4$. Let $w_{ij}$ count occurrences of the unordered pair $\{i,j\}$ across the three pairs of positions in each row, for $i<j$. Write $f(S)$ for the count after flipping the indices in $S$ from the all-positive vector. A mixed row has two crossing pairs, so
+\[
+        f(S)=m-\tfrac12\sum_{i\in S,\,j\notin S} w_{ij},
+               \qquad w_{ji}=w_{ij}.
+\]
+Repeated positions pose no problem. A self-pair never crosses. The second difference $f(\{i,j\})-f(\{i\})-f(\{j\})+m$ gives $w_{ij}$.
+
+\panel{\lead{Corollary 5.} With $m$ known, $\binom n2$ fixed measurements of loss suffice to recover every sign score. The controller equivalences on page 6 hold with these measurements as the only task-specific input besides dimensions.}
+
+\lead{Proof.} Query all singletons and pairs among $1,\ldots,n-1$. This recovers their mutual weights and all their weighted degrees from singleton cuts. Subtract to obtain the weights to $n$. For the converse in Theorem 4, valid extension remains an $\NP$ test on the recovered table. For the forward implication, each measurement can be simulated directly from the list. Use the same public size budget, with padding if needed.\qed
+
+A fixed affine computation recovers the table after decoding the counts. The table preserves common sign solutions even when it loses the original rows.
+\newpage
+\sect{08\quad /\quad HIGHER-ORDER SYMMETRY}{The exact order of an interaction}
+Now fix any row size $k\ge3$. Let $d=2\lfloor k/2\rfloor$. A measurement of order $h$ consists of the joint counts of the indices in any chosen $h$ distinct row positions, retaining the position labels. Smaller tables follow by summation. The model supplies these tables in aggregate, without row identifiers.
+
+\panel{\lead{Theorem 6, upper bound.} The order-$d$ tables determine the count of failing rows for every sign vector, including all zero-failure witnesses.}
+
+\lead{Proof.} A row with signs $x_1,\ldots,x_k$ is monochromatic if all signs are positive or all are negative. Its indicator equals
+\[
+  \frac{\prod_j(1+x_j)+\prod_j(1-x_j)}{2^k}
+    =2^{1-k}\!\!\!\sum_{\substack{A\subseteq[k]\\ |A|\ {\rm even}}}
+                           \ \prod_{j\in A}x_j .
+\]
+Sum over rows. Each term requires a table of order at most $d$. Invariance under simultaneous reversal cancels every odd term.\qed
+
+\fig{degree}
+{\small\color{muted}Left, the least order sufficient in the worst case. Right, the number of one-radius sign measurements needed for full score recovery with known row count and unrestricted multiplicities. The latter is a different observation model.}\par
+
+\subh{Where the information ends}
+The formula recovers an entire discrete objective as a short list of coefficients for fixed $k$. The minimum may still be hard to find. For even $k$, $d=k$ and the upper bound retains the full joint table. For odd $k$, one position can be dropped from each measured interaction.
+\newpage
+\sect{09\quad /\quad MATCHING IMPOSSIBILITY}{A missing interaction can reverse the required answer}
+\panel{\lead{Theorem 6, lower bound.} Even all tables through order $d-1$ can agree on an escapable and a trapped instance. They can also agree on two escapable instances with disjoint sets of valid signs.}
+
+Use anchors $a,b$ of opposite color, enforced by the row $(a,\ldots,a,b)$. Similarly enforce opposite colors for each pair $(u_i^0,u_i^1)$, $1\le i\le d$. Force $u_i^0$ to have color $a$ for $i<d$ by requiring it opposite to $b$. Leave the last pair free.
+
+For a hidden bit $p$, add one row for every string $h\in\{0,1\}^d$ of parity $p$. Its first $d$ entries are $u_1^{h_1},\ldots,u_d^{h_d}$. If $k=d+1$, repeat the first entry at the end.
+
+\subh{Why the observations agree}
+Any $d-1$ observed positions depend on at most $d-1$ distinct bits of $h$. Flip an unobserved bit to pair the even and odd rows without changing their observed entries. All fixed constraints agree as well.
+
+\subh{Why the solutions disagree}
+The first $d-1$ colors can be monochromatic only for the all-zero or all-one prefix. With the zero prefix, the final bit must be $p$. To avoid failure $u_d^p$ must have color $b$. With the one prefix the final bit is $1-p$ since $d$ is even, forcing the same relation. This suffices. The two instances therefore require opposite relations to the anchor. Also pinning $u_d^0$ to color $a$ makes the even instance impossible and leaves the odd instance possible.\qed
+
+\panel{\lead{Amplification.} Use $g$ copies with independent hidden bits and shared anchors, without the final pins. All $2^g$ lists have the same low-order tables. Any proposed coloring succeeds for at most one hidden string. Some list therefore has success probability at most $2^{-g}$ for any randomized one-shot learner using only these tables.}
+
+This concerns observations with no row identifiers, no raw list and no extra verifier feedback during the proposal. A richer interface can break the indistinguishability.
+\newpage
+\sect{10\quad /\quad THE COMMON LOSS FAMILY}{A smooth realization at every fixed order}
+There is a single recipe for turning the higher-order examples into training tasks. Keep $d=2\lfloor k/2\rfloor$ and define a homogeneous polynomial
+\[
+ P_k(u,t)=u^{d-k+1}\prod_{j=1}^{k-1}\big(u-(k-2j)t\big).
+\]
+The initial factor is one for odd $k$ and $u$ for even $k$. Set
+\[
+\begin{split}
+ E_H&=\sum_i(z_i^2-t^2)^d+
+            \sum_{R\in H}P_k\big(\textstyle\sum_{i\in R}z_i,t\big)^2,\\
+ a_d(s)&=s^{2d}(1-2s^2),\qquad
+ \loss_H=(1-t^{2d}+a_d(s))^2+C_k E_H .
+\end{split}
+\]
+The row sum counts repetitions. Use $C_3=64$ and $C_k=4(4k)^d$ for $k\ge4$. The first summands are squares because $d$ is even. All derivatives of orders $1$ through $2d-1$ vanish at the origin.
+
+\panel{\lead{Theorem 7.} The local gap, radial formula and controller equivalences persist with $4$ as the radial exponent replaced by $2d$, and $a$ replaced by $a_d$. The trapped path peak is $(1+h_d)^2$ with $h_d=(d/(2d+2))^d/(d+1)$.}
+
+\lead{Proof.} For $k\ge4$ suppose $C_k E_H<4M^{2d}$. Put $\eta=1/(4k)$. As on page 3, $t^2>(1-\eta)M^2$ and $z_i^2>(1-2\eta)M^2$. A monochromatic sum has magnitude greater than $(k-1/2)M$. Every root in the product has magnitude at most $(k-2)M$, so $|P_k|>M^d$, impossible. Conversely every mixed sign row vanishes on the scaled ray.
+
+The proof on page 4 now uses the maximum $h_d$ of $a_d$ on $[0,1]$. It occurs at $s^2=d/(2d+2)$. The bound $1+h_d<2$ suffices throughout. Repeating the first entry pads triples to size $k$ without changing valid signs. The remaining complexity arguments are identical.\qed
+
+\subh{An implication for local data}
+For any fixed derivative order $j$, choose a fixed $k$ large enough that $2d>j$. Even when the dimensions and row count are known, the two cases from page 9 agree on the entire derivative list through order $j$ at zero. No procedure receiving only that information can decide whether the origin is trapped. By contrast, values away from the origin can distinguish the cases.
+\newpage
+\sect{11\quad /\quad HOW MANY MEASUREMENTS?}{Recovering the whole score from a single radius}
+On sign probes, the generalized loss is
+\[
+ \loss_H(rv,r,0)=(1-r^{2d})^2+C_k r^{2d}P_k(k,1)^2 f_H(v).
+\]
+The nonzero spacing is known. Below, $m,n,k$ are public, $r=1/2$, and queries specify signs. Multiplicities are unbounded.
+
+\panel{\lead{Theorem 8.} The worst-case number of exact queries for deterministic recovery of \emph{all} sign scores, even with adaptation, is
+\[
+ D=\sum_{\substack{2\le j\le d\\ j\ \mathrm{even}}}\binom nj
+   =\sum_{j=1}^{d}\binom{n-1}j .
+\]
+This is a maximum over row counts. It is not a lower bound for finding just one good move.}
+
+\lead{Upper bound.} Fix the last sign positive by reversal symmetry. The score is a multilinear polynomial of degree at most $d$ in the flip indicators of the other $n-1$ signs, using $x_i^2=x_i$ for indicators. The empty flip set gives $m$. Evaluate all nonempty flip sets of size at most $d$. Subtract the proper-subset coefficients recursively to recover each coefficient. Pascal's identity gives the two counts.
+
+\lead{Lower bound.} For every nonempty even index set $A$ of size at most $d$, make a row supported on $A$, padding by repeating one member. Subtract the constant-one score of a row using only one index. The $D$ resulting functions are independent. In the sign expansion on page 8 each has a nonzero top monomial on $A$ and only proper subsets below it. Distinct sign monomials are orthogonal under uniform signs.
+
+Start with $B$ copies of each of the $D+1$ rows including the constant row. Fewer than $D$ answers leave a nonzero integer null vector of the queried difference functions. Choose $B$ in advance larger than the sum of absolute entries of one such vector for each possible query sequence, taking the maximum over finitely many sequences. Add the vector to the first $D$ multiplicities and subtract its sum from the constant count. Counts stay nonnegative, $m$ is fixed and the adaptive transcript is unchanged. Independence changes some unqueried score.\qed
+\newpage
+\sect{12\quad /\quad LEARNING FROM FEEDBACK}{What if training only reports improvement?}
+Consider hidden triples. The learner sees the number of indices and rows and knows this family. It can query any point with $\norm w\le1/2$ and receives one bit saying whether its loss is strictly below one. No other access to the list is available.
+
+Use opposite anchors $a,b$. A string $y$ of $q$ hidden bits specifies $q$ further indices. For a zero require the index opposite to $b$ and for a one require it opposite to $a$, each by one repeated-index triple.
+
+\panel{\lead{Proposition 9.} The deterministic worst case is exactly $2^q$ queries to obtain a successful reply. With exact losses, $q+1$ probes suffice to identify all bits and hence construct a successful move.}
+
+Indeed, by Lemma 1 every successful query determines all hidden bits from signs relative to $a$. Along the all-negative transcript at most one target is eliminated per query. Enumerating possible colorings with fixed anchor orientation attains the bound. For a uniform target, $Q$ adaptive randomized attempts succeed with probability at most $Q/2^q$ by fixing the random tape. An untested final guess adds one more candidate.
+
+For exact values, use correct anchor colors and guess all hidden choices zero. The failure count equals the Hamming distance to $y$. Flip each guess separately. A decrease of one identifies a hidden one, and an increase identifies a zero.
+
+\fig{channels}
+{\small\color{muted}Left, exact worst case to hit by binary feedback and a sufficient budget to identify the target by values. Right, the true improvement on a valid ray shrinks at a rate determined by the first nonzero order. Both curves are analytic.}
+\newpage
+\sect{13\quad /\quad THE OTHER SIDE OF THE DUALITY}{A distributional statement about neural controllers}
+Can every difficult collection of tasks be handled even a little better by some small model? The quantifier over models matters. Let $X_N$ be the escapable lists of bit length $N$. Take any standard binary encoding with a polynomial bound on dimensions and padding. For a budget $s$, let $\mathcal A_s$ be the finite set of deterministic controllers with at most $s$ bits of explicit gate descriptions as on page 6. Allow a dummy controller in every budget. Define $B(x,A)=1$ when $A$ produces a checked coloring, zero otherwise.
+
+On nonempty $X_N$ the finite minimax theorem gives
+\[
+ \min_{\lambda\in\Delta(X_N)}\max_{A\in\mathcal A_s}
+              \mathbb E_\lambda B(x,A)
+  =\max_{\mu\in\Delta(\mathcal A_s)}\min_{x\in X_N}
+              \mathbb E_\mu B(x,A).
+\]
+The left asks for a model after seeing a distribution. The right asks for one mixture before seeing a task.
+
+\panel{\lead{Theorem 10.} $\NP\subseteq\Pp$ if and only if there are common polynomials $s(N),p(N)\ge1$ such that for every length and every distribution on escapable tasks, some controller of budget $s(N)$ succeeds on at least a $1/p(N)$ fraction in probability.}
+
+\lead{Proof.} The forward direction follows from Theorem 4 with success one. Conversely use the mixture above. Sample $\lceil p(N)(N+1)\rceil$ controllers independently. A fixed task is missed with probability at most $e^{-(N+1)}$. There are at most $2^N$ tasks. Some list covers every task. Hardwire that list as advice and check its outputs in order. Theorem 4 applies.\qed
+
+Equivalently, failure of the inclusion means that for any polynomial budgets there are arbitrarily large lengths with one distribution defeating every controller in budget at the desired inverse-polynomial level. Finitely many exceptional lengths could be hardwired. This is a worst-case statement about nonuniform circuits. The distributions need not be easy to sample. A construction of the covering list in uniform polynomial time would give the stronger deterministic conclusion.
+\newpage
+\sect{14\quad /\quad WHAT HAS TO BE LEARNED}{Simplifying the observations without losing the task}
+The sign-count function is a separate representation of the training task. It preserves all valid sign directions, the radial optimum and the path peak. It can forget differences in loss at other real points.
+
+\subh{A concrete pair}
+Use indices $0$ through $5$. Compare the two lists
+\[
+\begin{array}{c|cccc}
+ A & (0,2,4)&(0,3,5)&(1,2,5)&(1,3,4)\\
+ B & (0,2,5)&(0,3,4)&(1,2,4)&(1,3,5).
+\end{array}
+\]
+Every pair of slots has identical counts. Thus all 64 sign scores match. At $z=(1,2,3,4,5,6)$ and $t=1$ the two values of $E_H$ are $51699$ and $51951$. By homogeneity they differ arbitrarily near the origin as well. Recovering the full continuous objective would demand distinctions that the escape question can discard.
+
+\subh{The exact statement for a learner}
+For each fixed $k\ge3$, take a controller with only the counts through order $h$ and public dimensions. Outputs are checked after the proposal. The controller has no further access during prediction.
+\begin{itemize}
+\item If $h<2\lfloor k/2\rfloor$, even unbounded computation cannot ensure a solution on every solvable instance. The success probability can be forced exponentially low in the number of independent gadgets.
+\item At or above that order, the corresponding deterministic, randomized and advice equivalences on page 6 all hold. Compute the score of any sign vector by page 8, and apply the same prefix argument to the resulting verifier. Conversely the counts can be formed efficiently from the list.
+\end{itemize}
+
+\panel{\lead{Interpretation.} Below the threshold the observation map identifies tasks whose acceptable answers are disjoint. At the threshold a shared answer exists for every observation arising from solvable tasks. Computing one efficiently is exactly the remaining issue.}
+
+This is an order of joint input statistics. It is different from the order of a derivative, network depth, the number of attention heads or a bound on the order of internal nonlinear operations.
+\newpage
+\sect{15\quad /\quad REPRODUCIBILITY}{What the checks establish}
+The companion scripts use integer, rational and symbolic arithmetic. The experiments test identities and small examples. The universal statements use the arguments in the paper.
+
+\subh{The loss and its gap}
+\texttt{landscape.py} evaluates 252 generated tasks of sizes $k=3,\ldots,9$. It compares 8,064 sign probes with the count formula, checks 1,512 radial cases and tests the inequalities at 6,300 rational points. It also tests all 55 multisets of two unordered triples on three indices including repetitions, with 34,375 total grid evaluations of the gap.
+
+\subh{Information lost by projection}
+\texttt{order.py} constructs the two parity families on page 9 for each of the seven row sizes above. It checks the projected counts through every order below $d$, the difference at $d$, and the sets of allowed orientations after imposing the anchor constraints. Pinning the last pair gives zero versus one orientation. Leaving it free gives one orientation on each side with no overlap.
+
+\subh{Exact recovery at one radius}
+\texttt{measurements.py} uses 1,344 loss probes over 48 tasks with six indices and $k=3,\ldots,8$. It recovers all 3,072 counts exactly. For six indices the ranks in this order are $15,30,30,31,31,31$. The script also checks every target and guess pair with one to seven hidden choices, a total of 21,844 comparisons.
+
+\subh{What remains open}
+The arithmetic that converts the supplied measurements to scores is fixed. No model was trained to invent that arithmetic. An informative next experiment would train a controller on small tasks, withhold larger sizes and vary the observation order independently of its internal architecture. Compare three outcomes separately. Measure score recovery, valid proposals and trap certificates.
+
+{\small\color{muted}The figures show calculated curves. The numerical checks involve no learned weights. Reproduction commands and saved outputs are included in the accompanying archive.}
+\newpage
+\sect{16\quad /\quad CONTEXT}{How this fits into proof complexity and learning}
+\subh{Which ingredients are classical?}
+Cook and Reckhow [1] identify polynomially bounded propositional proof systems with $\NP=\coNP$. Standard completeness and search reductions [2] transfer the question to new languages. Positive not-all-equal constraints have long been studied, including under stronger restrictions than used here [3]. Work on neural network training [4], polynomial local minima [5] and tests of nonsmooth stationarity [6] already shows that optimization geometry can encode difficult decisions.
+
+The probe analysis is related to hidden hypergraph reconstruction [7]. An additive subset query and the sign count used here provide different data. Our lower bound allows unrestricted multiplicity and concerns recovery of the score, even if the original list is not identifiable.
+
+\subh{What this note puts together}
+A known global fit, a strict local alternative, exact radial and path costs, and a tight cutoff for observable correlations hold in the same construction. The network has fixed gates and shared trainable biases. The proofs give no general impossibility for training ordinary transformers. Earlier work in this series [8] concerned finding a proof once histories can be merged. Here the lost information occurs before a proposal is chosen.
+
+\subh{References}
+{\small
+[1] S. A. Cook and R. A. Reckhow. \emph{The Relative Efficiency of Propositional Proof Systems}. Journal of Symbolic Logic 44, 1979. Propositions 1.1 and 1.4. \href{https://www.cs.toronto.edu/~sacook/homepage/cook_reckhow.pdf}{Publisher copy via Toronto.}\par
+[2] S. Arora and B. Barak. \emph{Computational Complexity, A Modern Approach}. Cambridge, 2009. See the chapters on NP, circuits and randomness.\par
+[3] A. Darmann, J. D\"ocker and B. Dorn. \emph{An even simpler hard variant of Not-All-Equal 3-SAT}. \href{https://arxiv.org/abs/2412.03395}{arXiv:2412.03395}.\par
+[4] A. L. Blum and R. L. Rivest. \emph{Training a 3-node neural network is NP-complete}. Neural Networks 5, 1992. \href{https://doi.org/10.1016/S0893-6080(05)80010-3}{DOI 10.1016/S0893-6080(05)80010-3}.\par
+[5] A. A. Ahmadi and J. Zhang. \emph{On the complexity of finding a local minimizer of a quadratic function over a polytope}. \href{https://arxiv.org/abs/2008.05558}{arXiv:2008.05558}.\par
+[6] L. Tian and A. M.-C. So. \emph{Testing Stationarity Concepts for ReLU Networks}. \href{https://arxiv.org/abs/2302.12261}{arXiv:2302.12261}.\par
+[7] N. H. Bshouty and H. Mazzawi. \emph{Optimal Query Complexity for Reconstructing Hypergraphs}. \href{https://arxiv.org/abs/1001.0405}{arXiv:1001.0405}.\par
+[8] MathSlop. \href{https://github.com/jacobalansussman/mathslop/blob/geometry-of-learning/papers/geometry-of-learning/Proof-access.pdf}{\emph{When can a learner find a proof?}} Geometry of Learning, Note 2, 2026.\par}
+\end{document}

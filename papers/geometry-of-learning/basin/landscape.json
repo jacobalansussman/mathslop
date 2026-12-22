@@ -1,0 +1,19 @@
+{
+  "arities": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "tasks": 252,
+  "sign_checks": 8064,
+  "profile_checks": 1512,
+  "rational_points": 6300,
+  "all_two_triple_tasks": 55,
+  "integer_grid": 34375,
+  "trapped_peak_k3": "784/729",
+  "escape_loss_half_k3": "225/256"
+}

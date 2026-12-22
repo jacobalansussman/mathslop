@@ -1,0 +1,113 @@
+{
+  "order_checks": [
+    {
+      "k": 3,
+      "required_order": 2,
+      "matched_through": 1,
+      "counts": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "k": 4,
+      "required_order": 4,
+      "matched_through": 3,
+      "counts": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "k": 5,
+      "required_order": 4,
+      "matched_through": 3,
+      "counts": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "k": 6,
+      "required_order": 6,
+      "matched_through": 5,
+      "counts": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "k": 7,
+      "required_order": 6,
+      "matched_through": 5,
+      "counts": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "k": 8,
+      "required_order": 8,
+      "matched_through": 7,
+      "counts": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "k": 9,
+      "required_order": 8,
+      "matched_through": 7,
+      "counts": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "same_pair_tables_different_E": [
+    51699,
+    51951
+  ]
+}
