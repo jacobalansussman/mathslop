@@ -1,0 +1,497 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{graphicx}
+\usepackage[letterpaper,left=0.93in,right=0.93in,top=0.99in,bottom=0.94in,headheight=16pt,headsep=21pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,mathpazo,fancyhdr,xcolor}
+\usepackage[scaled=0.91]{helvet}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When can a learner find a proof?},pdfauthor={Research draft for Jacob A. Sussman}}
+\definecolor{ink}{HTML}{142B45}
+\definecolor{teal}{HTML}{106863}
+\definecolor{tint}{HTML}{E5F4F1}
+\definecolor{muted}{HTML}{486174}
+\definecolor{amber}{HTML}{A34B20}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\footnotesize\color{teal} GEOMETRY OF OPTIMAL REPRESENTATIONS}
+\rhead{\sffamily\footnotesize\color{muted}LEARNING\quad /\quad 22 DEC 2026}
+\lfoot{\sffamily\footnotesize\color{muted}Research draft for independent review}
+\rfoot{\sffamily\bfseries\footnotesize\color{teal}LEARNING 02\qquad \thepage\ /\ 20}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{teal}\small #1}\par\vspace{-2pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\addvspace{5pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength\parskip{4pt}#1\end{minipage}}\par\endgroup\addvspace{4pt}}
+\newcommand{\cclass}[1]{\mathsf{#1}}
+\newcommand{\EQP}{\cclass{EQP}}\newcommand{\BQP}{\cclass{BQP}}\newcommand{\UP}{\cclass{UP}}
+\newcommand{\coUP}{\cclass{coUP}}\newcommand{\NP}{\cclass{NP}}\newcommand{\Pc}{\cclass{P}}
+\newcommand{\F}{\mathbb F}\newcommand{\B}{\{0,1\}}
+\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\diag}{diag}
+\newcommand{\qed}{\hfill\ensuremath{\square}}
+\newcommand{\avg}{\mathbb E}
+\raggedbottom
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Cor}{\operatorname{Cor}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\xf}{\mathcal X}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Rad}{\operatorname{rad}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\bit}{\mathsf{EndBit}}
+\newcommand{\wt}{\operatorname{wt}}
+\linespread{1.12}\begin{document}\color{ink}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\fig}[1]{\begin{center}\includegraphics[width=\linewidth]{#1.pdf}\end{center}}
+\newcommand{\taut}{\mathsf{TAUT}}
+\newcommand{\RP}{\mathsf{RP}}
+\newcommand{\ZPP}{\mathsf{ZPP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+{\sffamily\bfseries\color{teal}\small THE GEOMETRY OF LEARNING\quad /\quad RESEARCH NOTE 2}\par
+\vspace{8pt}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont When can a learner find a proof?\par}
+\vspace{7pt}
+{\large\color{muted}Training time, shared memory and the geometry of verified search}\par
+
+A short proof can be very unlikely under a learned policy. Yet a prover can succeed reliably even when \emph{every} individual proof is unlikely. The missing information is how the successful histories fit together and which distinctions the next step needs.
+
+\panel{\lead{A finite experiment.} A small attention model trained on 128 goals, then faced all 3,968 remaining goals in a synthetic proof language. After quantization, any one valid proof had probability below $2^{-60}$. All valid proofs together had probability $0.954119$. A deterministic search retained at most two live states per layer and returned a checked proof of every held-out goal.}
+\fig{routes}
+{\small\color{muted}Left, negative base-two log probability for one successful prefix and for their union. Right, successful histories through completed blocks and maximum live keys within a block.}\par
+
+\subh{What the results cover}
+Pages 2--4 predict training time from initialization for a restricted family of deep networks. Pages 5--10 price the information lost by a prover. Pages 11--16 connect probability to deterministic search, training error and the experiment. Pages 17--20 state the consequences for complexity classes and the remaining barriers.
+
+{\small\color{muted}AI-assisted research draft for Jacob A. Sussman. The example has a simple direct solution. No claim of a complexity-class collapse, a general transformer theorem, formal verification or priority.}
+\newpage
+\sect{02\quad /\quad ACCESS DURING TRAINING}{A test that can be applied before training}
+The first learning note [1] exhibited two three-weight networks with the same initial output and Jacobian but very different training times. Here we give an initialization statistic valid at any depth and for any finite number of parallel paths.
+
+Consider one input and the scalar prediction
+\[
+ F=\sum_{j=1}^M\prod_{i=1}^{L_j} a_{ji},\qquad L_j\ge3 .
+\]
+The paths have disjoint parameters. Train every weight by gradient flow for loss $(1-F)^2/2$. On each path exactly one weight starts at zero. The remaining weights, sorted at initialization, are $0<b_{j2}\le\cdots\le b_{jL_j}\le1$. Let $T_\eps$ be the first time $F=1-\eps$, for $0<\eps<1$.
+
+\subh{Compute three numbers per path}
+For path $j$ put
+\[
+ b_j=b_{j2},\quad B_j=\prod_{i=3}^{L_j}b_{ji},\qquad
+ w_j=\left(\sum_{i=3}^{L_j} b_{ji}^{-2}\right)^{-1/2},\qquad
+ s_j=\frac{\asinh(w_j/b_j)}{B_j}.
+\]
+Let $s_0$ be the unique positive root of
+\[
+               G(s_0)=1-\eps,\qquad
+ G(s)=\tfrac12\sum_j b_j^2 B_j\sinh(2B_js).
+\]
+This increasing scalar function can be inverted by bisection. Define $S=\min(s_0,s_1,\ldots,s_M)$.
+
+\panel{\lead{Theorem 1.} For every allowed initialization,
+\[
+                      S/e\ \le\ T_\eps\ \le\ 3S/\eps .
+\]
+The constants are independent of depth, width and the imbalance of positive starting weights. At a fixed tolerance, $S$ determines time up to constant factors.}
+
+The collective scale $s_0$ detects many small contributions. The individual scales $s_j$ detect when one path can accelerate enough to finish alone. The theorem is for continuous time and this parameterization. Arithmetic precision, numerical conditioning and discrete training costs require separate estimates.
+\newpage
+\sect{03\quad /\quad THE PROOF}{Separate the common residual from each path}
+Use $s(t)=\int_0^t(1-F)\dd t$. Up to the stopping time, $\eps t\le s(t)\le t$. Within a path every squared weight has the same derivative, twice the product of the path weights in $s$ time. If $x$ is the weight initialized at zero, the others therefore have the form $\sqrt{x^2+b_i^2}$. Suppressing the path index, put
+\[
+ P(x)=\prod_{i\ge3}(1+x^2/b_i^2)^{1/2},\qquad
+ \frac{\dd x}{\dd s}=B\sqrt{b^2+x^2}\,P(x).
+\]
+The contribution to $F$ is $x\,\dd x/\dd s$. Since $P\ge1$, comparison with $z=b\sinh(Bs)$ gives $x\ge z$ and $F\ge G$. Hence the target is reached by $s_0$.
+
+\subh{How long can one path take?}
+Its time in $s$ to any finite $x$ is bounded above by
+\[
+ \frac1B\int_0^\infty\frac{\dd u}{\sqrt{b^2+u^2}\,P(u)}.
+\]
+Write $r=w/b$. When $r\ge1/\sqrt2$, use $P\ge1$ up to $w$ and $P(u)\ge u/w$ thereafter. The integral before dividing by $B$ is at most $\asinh r+1\le3\asinh r$.
+
+When $r<1/\sqrt2$, write $c_i=b_i^{-2}$ for $i\ge3$. Then $\sum c_i=w^{-2}$ and $\max c_i\le b^{-2}<1/(2w^2)$. Thus $\sum_{i<k}c_i c_k\ge1/(4w^4)$. Expanding $P^2$ gives $P(u)\ge1+u^2/(2w^2)$. The integral is at most $\pi r/\sqrt2\le3\asinh r$, using $\asinh r\ge r/\sqrt{1+r^2}$. This proves the upper bound.
+
+\subh{Why no collection can finish too early}
+For $x\le w$, $\ln P(x)\le x^2/(2w^2)$, so $x\le z(\sqrt e\,s)$ up to the first crossing of $w$. Such a crossing requires $s\ge s_j/\sqrt e$. Thus for $s\le S/e$ every path is in this region, and
+\[
+                 F(s)\le\sqrt e\,G(\sqrt e\,s)\le G(S)\le1-\eps .
+\]
+The middle inequality uses convexity and $G(0)=0$. Strict increase before the target precludes earlier stopping. Returning to physical time proves Theorem 1.\qed
+\newpage
+\sect{04\quad /\quad A POLYNOMIAL CRITERION}{Which initializations give polynomial flow time?}
+\panel{\lead{Corollary 2.} For families with polynomially bounded depths and width and fixed $\eps$, time is polynomially bounded exactly when at each size one can choose a path with both $1/B_j$ and $\ln(1/b_j)$ bounded by common polynomials.}
+
+\lead{Proof.} For $m=\min_j s_j$ the contribution of a path to $G(s_j)$ is $B_j w_j\sqrt{b_j^2+w_j^2}\le\sqrt2$. Convexity gives $S\ge (1-\eps)m/(\sqrt2 M)$ and $S\le m$. It remains to test $s_j$.
+
+We have $w_j/b_j\ge1/\sqrt{L_j-2}$ and $w_j\ge B_j/\sqrt{L_j-2}$. A polynomial bound on $s_j$ therefore bounds $1/B_j$ by a polynomial and also bounds
+\[
+       \ln(1/b_j)\le\ln(1/w_j)+\asinh(w_j/b_j).
+\]
+Conversely $w_j\le1$ gives $\asinh(w_j/b_j)\le\ln(3/b_j)$. Apply Theorem 1.\qed
+
+\fig{scales}
+With $h=2^{-n}$ the starts $(0,h,h)$ and $(0,h^2,1)$ both have initial Jacobian $(h^2,0,0)$. The first has $s_1=\asinh(1)/h$, the second $s_1=\asinh(h^{-2})$. At $n=16$ their half-error times are approximately $102{,}943$ and $22.63$. The scales give the exponential and linear rates before integrating the flow.
+
+{\small\color{muted}The two plots use different vertical scales. In 72 further numerical trials of parallel systems the time divided by $S$ ranged from about $0.983$ to $1.429$ at half error. These examples check the implementation. The theorem follows from page 3.}
+
+The criterion explains a feature of multiplication. One very small positive weight can cost only a logarithm when the other positive weights are large. A second small positive weight enters the product $B_j$ and can change the time scale exponentially.
+
+\newpage
+\sect{05\quad /\quad ACCESS TO PROOFS}{What information does the next decision need?}
+A training-time theorem tells us how quickly a prediction map can be fitted. To price what the map must predict, start with a finite set of true goals $x$ and a fixed checker. A candidate trace consists of $H$ actions. A halted trace can be padded by a forced symbol. Let $G_x$ be the nonempty set of accepted traces. The checker may retain the whole history even when the proposer cannot.
+
+\subh{The observation model}
+At the start the proposer draws a shared seed $S$ with at most $M$ values from a distribution $\omega$ independent of $x$. At time $t$ it observes a deterministic context $C_t=c_t(x,S,A_{<t})$. It samples an action from a common table $\pi_t(\cdot\mid S,C_t)$ with fresh randomness. Thus the law on seed and actions is
+\[
+ P_x(s,a_{1:H})=\omega_s\prod_{t=1}^H\pi_t(a_t\mid s,c_t).
+\]
+The seed and all visible context are explicitly budgeted. Memory is restricted only in examples where we say so. Let $G_x$ also denote the event of acceptance in this enlarged space.
+
+\panel{\lead{Definition.} The optimal worst-case sampling cost in bits is
+\[
+                 J_M=\min_{\omega,\pi}\max_x-\log_2 P_x(G_x).
+\]
+With independent complete attempts and a fixed policy, $2^{J_M}$ is the best worst-case expected count until success. We charge one attempt here. Internal computation is counted separately on pages 17--18.}
+
+\subh{One successful proof versus many}
+For any distribution $Q_x$ supported on accepting seed-trace pairs,
+\[
+ \KL(Q_x\|P_x)=-\log_2 P_x(G_x)+
+                 \KL(Q_x\|P_x(\,\cdot\mid G_x)).
+\]
+Thus the minimum over $Q_x$ is exactly the sampling cost. This follows by substituting conditional probabilities in the definition of relative entropy. When acceptance probability is zero the minimum is infinite. All information quantities below use bits.
+
+A single demonstrated proof gives one choice of $Q_x$. Its surprise may grossly overestimate the cost of finding \emph{some} proof. The optimizing conditional law need not be efficiently available.
+\newpage
+\sect{06\quad /\quad THE INFORMATION IDENTITY}{The exact cost of sharing a policy}
+Choose any distribution $\lambda$ over goals, then let $(S,A_{1:H})\mid X=x$ follow $Q_x$ from page 5. In this auxiliary law the seed may depend on $X$. The actual proposer must still choose it independently. All contexts are evaluated on the auxiliary histories.
+
+\panel{\lead{Theorem 3.} For unrestricted probability tables at the specified contexts,
+\[
+ J_M=\min_{(Q_x)}\max_{\lambda}
+ \left[I(X;S)+\sum_{t=1}^H I(A_t;X,A_{<t}\mid S,C_t)\right].
+\]
+Each $Q_x$ must be supported on accepted pairs. The minimum selects a compatible family of proof distributions. The maximum tests it on the most demanding mixture of goals.}
+
+\lead{Proof.} For fixed $\omega,\pi$, minimize each divergence separately on page 5. The resulting maximum over $x$ is unchanged if the independent choices $Q_x$ are made jointly before the maximum. Interchange the two minimizations. For fixed $Q$, write the maximum as a maximum over $\lambda$ of
+\[
+                  \sum_x\lambda_x\KL(Q_x\|P_x).
+\]
+This expression is convex in the collection of probability tables, including $\omega$, and affine in $\lambda$. For strictly positive floors on each table entry we may interchange the minimum over tables and maximum over $\lambda$ by finite-dimensional convex minimax. The floor can be removed uniformly. Mixing any table with a fraction $\eta$ of its uniform law raises the cost by at most $(H+1)\log_2(1/(1-\eta))$ in total.
+
+For each $\lambda$ the best tables are the pooled conditional laws of the seed and each action given its allowed observation. Minimum cross entropy is therefore
+\[
+                H(S)+\sum_t H(A_t\mid S,C_t).
+\]
+Subtract $H(S,A_{1:H}\mid X)$, expand by the chain rule and use the determinism of each $C_t$. This gives the formula. The finite entropies on the compact auxiliary domain are continuous.\qed
+
+\subh{Interpretation}
+Two histories may share an observation whenever their successful continuations can be chosen to agree in distribution. Training on incompatible demonstrations can make a representation look worse than it is. A neural parameterization may impose extra constraints on the tables and can only raise this optimum under the same observations.
+\newpage
+\sect{07\quad /\quad AN EXACT SHARED MEMORY LAW}{Reuse one hidden choice across many obligations}
+Use the following artificial proof language. For each obligation $j$, the axiom is $A_{j,0,0}$. At step $t$ a bit $a$ selects a labelled rule
+\[
+              A_{j,t,z}\longrightarrow A_{j,t+1,z\oplus a}.
+\]
+A final conjunction requires $A_{j,m,b_j}$ for every $j$. The bits of a candidate proof are its rule labels. Each block has $2^{m-1}$ valid strings for its required parity. A proposer seeing the goal can solve it directly. The next results measure precisely specified restrictions on observation.
+
+\subh{A blind proposer}
+The proposer sees only time and a shared seed, with independent action draws given that seed. It gets no feedback within the attempt. There are $d$ independent goal bits, each required in $r$ distinct blocks. The proposer must cover all $2^d$ goals. It may use a fresh seed of $s$ bits on each attempt.
+
+\panel{\lead{Theorem 4.} For $0\le s\le d$ integer, the exact cost is
+\[
+                     J_{2^s}=rd-(r-1)s .
+\]
+With at least $d$ bits the cost is $d$. Each shared bit up to the threshold saves $r-1$ bits of negative log success.}
+
+\lead{Lower bound.} Use uniform $X$ in Theorem 3. For any successful auxiliary law, the cost for this distribution equals $I(X;S)$ plus the sum of single action entropies given $S$, minus $H(A_{1:H}\mid X,S)$. Group the actions by block. By subadditivity the sum dominates the sum of block entropies. Each block determines its required bit. The conditional block entropies left after revealing that bit dominate the joint entropy given all bits and the seed. The result is at least
+\[
+ I(X;S)+r\sum_i H(X_i\mid S)\ge rd-(r-1)I(X;S).
+\]
+Since $I(X;S)\le\min(s,d)$ the claim follows.
+
+\lead{Construction.} Guess $s$ target bits by the shared seed, reusing each guess on all $r$ occurrences. In every other block guess independently. Emit a fixed string of the chosen parity. The success probability is $2^{-s-r(d-s)}$ on every goal.\qed
+\newpage
+\sect{08\quad /\quad A FINITE EXCEPTION}{One retained bit for three overlapping requirements}
+Require the three parities $(u,v,u\oplus v)$ for two unknown bits. The target set consists of the four even triples. With one shared bit, any proposal on triples is a mixture of two independent product laws. Conversely any two such laws can be realized by choosing only the last action in each block randomly.
+
+\panel{\lead{Theorem 5.} The optimal minimum probability on the four even triples is
+\[
+                 1-\sqrt3/2=0.133974596\ldots .
+\]
+This is strictly above the independent uniform value $1/8$. The asymptotic cost in independent copies at one bit per copy will be smaller than the single-copy cost.}
+
+\subh{An inequality for one product law}
+Sort its four even probabilities as $a\ge b\ge c\ge d$. When all are positive, the odd probability opposite an even value $x$ is $\sqrt{abcd}/x$ by coordinatewise multiplication. Thus the total odd mass is
+\[
+ \sqrt{bc}\big(\sqrt{a/d}+\sqrt{d/a}\big)
+ +\sqrt{ad}\big(\sqrt{b/c}+\sqrt{c/b}\big).
+\]
+For fixed $b,c,d$ this increases with $a$ on the allowed interval. Replace $a$ by $b$ to obtain a lower bound. With $t=d/c$ it is
+\[
+     b/\sqrt t+(b+2c)\sqrt t
+       \ \ge\ 2\sqrt{b(b+2c)}\ \ge\ \sqrt3(b+c).
+\]
+The last squared difference is $(b-c)(b+3c)$. Continuity includes zeros. Therefore $a+(1+\sqrt3)(b+c)+d\le1$.
+
+\subh{Two laws}
+Order the first component decreasingly. Pairing it with the second in increasing order can only increase the minimum combined probability. Indeed, to reach a given minimum the largest entries of the first component are needed against the smallest of the second, as follows by swapping any inverted pair. The displayed linear inequality is unchanged by reversal. Consequently $(4+2\sqrt3)$ times the minimum is at most one.
+
+Use mass $2/3-\sqrt3/3$ at $000$ and the remainder on independent bits with probability $(3-\sqrt3)/2$ of one. Substitution gives equality at all four triples.\qed
+\newpage
+\sect{09\quad /\quad THE BLOCK LIMIT}{Rank determines the memory tradeoff for linear demands}
+Let the $k$ required bits be nonzero linear forms of $d$ binary variables spanning the full dual. Repeated forms are allowed. For a subset $A$ of the requirements let $r(A)$ be its rank over $\mathbb F_2$. Let $F$ be the upper concave envelope of the points $(r(A),|A|)$. Use $N$ independent copies, with a common seed of $\lfloor Ns\rfloor$ bits across all of them.
+
+\panel{\lead{Theorem 6.} For $0\le s\le d$ the limiting worst-case cost per copy is $k-F(s)+s$.}
+
+\lead{Proof.} Use a uniform vector of $Nd$ input bits. Let $u=I(X;S)$ and $z_j=I(Y_j;S)$ for each of the $Nk$ demands. As on page 7, cost is at least $Nk-\sum_j z_j+u$. Every independent subset has $\sum z_j\le u$ on that subset, by independence before conditioning.
+
+For $A_t=\{j:z_j\ge t\}$, integrate over $0<t\le1$. The integral of $r(A_t)$ is the weight of a maximum-weight independent set. Indeed scanning in decreasing order and retaining independent columns yields a basis of every threshold set. Thus the integral is at most $u$. Rank adds across copies. Concavity over copies and then over $t$ gives $\sum z_j\le N F(u/N)$. The envelope has slope at least one, since any set extends to full rank by adding one independent requirement per missing dimension. This proves the lower bound.
+
+At any point $(r(A),|A|)$ guess a basis of $A$ once, derive its entire span and guess remaining blocks independently. Cost is at most $r(A)+k-|A|$. Mix between adjacent upper hull vertices on separate copies, rounding toward the smaller rank. The per-copy rounding loss vanishes.\qed
+
+\fig{memory}
+{\small\color{muted}Left, Theorem 4. Right, three copies of one bit together with an independent parity triple. For the triple alone $F(s)=3s/2$, so one shared bit costs $2.5$ bits per copy asymptotically.}
+\newpage
+\sect{10\quad /\quad FEEDBACK AND HIGHER ORDER}{Where does a training signal first appear?}
+Write a proposed action as a sign $U_i\in\{-1,1\}$ and its mean as $\theta_i$. For an independent block of $m$ signs, the probability of the requested product $b\in\{-1,1\}$ is
+\[
+                \Pr\{\prod_i U_i=b\}=\frac{1+b\prod_i\theta_i}{2}.
+\]
+The whole-block reward at the uniform policy has no informative derivative of orders $1,\ldots,m-1$. The full mixed derivative in the block equals $b/2$. With several independent blocks and a single all-correct reward, this derivative is attenuated by a factor $2^{-(k-1)}$ for $k$ blocks.
+
+\subh{The checker can change the statistical problem}
+Suppose $k$ target parities are initially hidden and the only reply to a complete candidate is success or failure. The proposer may adapt across attempts. On the all-failure path of any deterministic algorithm, $q$ proposals cover at most $q$ target vectors. For randomized algorithms average over coins. Thus some target has success at most $q/2^k$ within $q$ attempts. The bound is attained for $q\le2^k$ by a random ordering of guesses without replacement.
+
+If the checker instead returns a separate correctness bit for each block, one query identifies all target bits and a second query succeeds. The shortest valid proof length remains $km$. This lower bound is specific to the hidden-target feedback rule.
+
+\panel{\lead{An exact intermediate case.} Partition the blocks into groups of size at most $g$, at least one of size $g$. Return a single conjunction bit for each group after every attempt. Worst-case deterministic query complexity for an accepting attempt is exactly $2^g$.}
+
+Enumerate guesses independently in all groups at once, freezing each correct group when it first succeeds. Conversely, fix and reveal all groups except a largest one. An adversary can postpone its success until the last of $2^g$ distinct guesses. This establishes both bounds.
+
+In an ordinary theorem prover the statement is visible. These comparisons isolate a feedback mechanism. The experiment on pages 13--14 uses visible goal slots, a supplied running parity and a learned correspondence between slots and subgoals.
+
+\newpage
+\sect{11\quad /\quad VERIFIED DETERMINISTIC SEARCH}{How much accepting probability survives together?}
+Fix a goal. Each history at layer $t$ has a computable key $v$. For now, all histories with a common key induce the same distribution on next keys. The terminal key determines acceptance. An expansion enumerates actions, probabilities and next keys from one representative history. Thus a key can stand for many histories, each with a real prefix.
+
+A family $C=(C_0,\ldots,C_H)$ of sets of keys retains the event $E_C$ of acceptance while staying in those sets throughout. Put $W(C)=\sum_t |C_t|$ and
+\[
+       \Lambda=\max_{W(C)>0}\frac{P(E_C)}{W(C)}.
+\]
+The same family must work at all times. Optimizing each layer in isolation could select pieces of different successful proofs.
+
+\subh{Search without knowing the best sets}
+Start with mass one. Expand the retained representatives. At each new layer sum all incoming mass by key, retaining one actual prefix per key, then discard keys with mass below $\tau$. Do not renormalize. At the end recheck a retained accepting proof in full. Each layer retains at most $1/\tau$ keys.
+
+\panel{\lead{Theorem 7.} Let $\sigma$ be the supremal successful threshold, or zero if none succeeds. Then
+\[
+                 \Lambda\le\sigma\le\sqrt{(H+1)\Lambda}.
+\]
+Consequently inverse-polynomial $\Lambda$ exactly characterizes success at some inverse-polynomial threshold for this search on polynomial horizons.}
+
+\lead{Proof.} Charge each killed path in $E_C$ to its first discarded key. Each key in $C$ receives less than $\tau$ such mass. If $P(E_C)>\tau W(C)$, some accepted mass survives. Conversely at success the retained sets have total size at most $(H+1)/\tau$ and carry at least $\tau$ accepted mass. Substitute these sets in the definition of $\Lambda$.\qed
+
+This is a criterion for the specified pruning procedure. A different proof finder can ignore a failing policy. For bit complexity we require polynomial cost per expansion, including the list of all branches, the keys and the stored histories. Each probability must be dyadic with a polynomial bit budget per step.
+\newpage
+\sect{12\quad /\quad IMPERFECT MERGING}{A certificate that tolerates different continuations}
+The quantity on page 11 has an information form. For an exact Markov law on keys, let $Q$ range over accepting key paths in distribution, and let $Q_t$ denote its layer marginals. Then
+\[
+ -\log_2\Lambda=
+ \min_Q\left[\KL(Q\|P)+\log_2\!\left(\sum_t|\suppo Q_t|\right)\right].
+\]
+Indeed use the supports as sets on page 11 and apply the conditioning identity on page 5. Conversely, condition $P$ on an optimal $E_C$. This quantifies the cost of keeping a jointly compatible family of histories.
+
+\subh{A sufficient test when the learned model remembers more}
+Now histories with the same key may give different distributions $P_h$ on next keys. Terminal acceptance must still be constant on each terminal key. Choose a Markov teacher $Q$ from the initial key, supported on accepting paths. Put
+\[
+ W=\sum_t |\suppo Q_t|,\quad
+ D_*=\sum_{t<H}\sum_{v:Q_t(v)>0} Q_t(v)
+   \sup_{h:\,\phi_t(h)=v}
+     \KL\big(Q(\cdot\mid v,t)\|P_h\big),
+\]
+where $\phi_t$ maps a history to its key. Use only feasible keys and real histories, and require finite divergence. The teacher is a mathematical witness. Search has no access to it.
+
+\panel{\lead{Theorem 8.} For any choice of representatives by the pruning algorithm, every threshold $\tau<2^{-D_*}/W$ returns an accepted proof.}
+
+\lead{Proof.} Record the representative chosen at each expanded key and complete this table arbitrarily with feasible representatives elsewhere. It specifies an auxiliary Markov law $\widetilde P$ on keys. Its pruned computation reproduces exactly the masses in the actual run. Every retained prefix came from a real transition, so terminal acceptance is valid for the saved history.
+
+By the chain rule, $\KL(Q\|\widetilde P)\le D_*$. Thus $\widetilde P$ gives at least $2^{-D_*}$ mass to acceptance within the teacher supports. Apply the first-discard argument.\qed
+
+The auxiliary law can differ from the unmerged rollout law. Its purpose is to certify a successful search even if the model changes its recommendations within a key.
+\newpage
+\sect{13\quad /\quad THE ATTENTION EXPERIMENT}{Learn which part of a goal a proof step needs}
+Use the proof language from page 7, now with $k=12$ independent visible bits and $m=6$ actions per block. The bits are stored in public slots. The checker requires block $j$ to end in the bit at slot $\nu(j)$ for a fixed permutation $\nu$. Training labels are generated by this rule. The learned policy receives the query index, all public bits and the within-block parity, with no table of correct routes.
+
+For the first five actions sample fair bits. At the last action use a single attention head over signed slot values $x_i\in\{-1,1\}$. The query and key addresses are positional. A learned matrix $W$ supplies their logits. With running sign $u$ the network computes
+\[
+  z_j=\sum_i\mathrm{softmax}(W_{j,:})_i x_i,\qquad
+  p=\mathrm{sigmoid}\big(\tanh([z_j,u,1]\,U)\,v\big),
+\]
+where the hidden layer has width 12. The scalar $p$ gives the probability of choosing action one. Round to the nearest multiple of $1/256$, clipping to $[1/256,255/256]$.
+
+\fig{routing}
+{\small\color{muted}The first run. Darker cells carry more weight. The learned attention maximum identifies the correct slot for every query. The output layer must also learn how to combine the read bit with the running parity.}
+
+\subh{Training protocol}
+For each run choose 128 distinct goals from 4,096 and supervise both possible running parities for every final decision. This gives $128\cdot12\cdot2=3{,}072$ labelled local decisions. Use full-batch Adam, step size $0.05$, 500 updates, no validation-based stopping. The first random seed is 241222. Seven subsequent seeds change the permutation, sample and initialization.
+
+This is a small attention module with a supplied state and a known block schedule. It is designed to test proof-state compression. It does not learn the checker, the proof grammar or the running parity computation.
+\newpage
+\sect{14\quad /\quad WHAT THE CHECKER SAW}{An unlikely proof and a reliable prover}
+Across all eight runs, on every held-out final decision, the quantized probability for the correct action was $255/256$. For the first run the program additionally enumerated all goals, ran the pruned search using integer numerators and checked the resulting 72-action strings independently of the model.
+
+\begin{center}\begin{tabular}{@{}lr@{}}
+\toprule
+First run & Result\\\midrule
+Held-out goals with an accepted proof & $3{,}968/3{,}968$\\
+Successful strings per goal & $2^{60}$\\
+Probability of any one successful string & $2^{-60}(255/256)^{12}$\\
+Total probability of success on one draw & $0.9541190816$\\
+Maximum retained keys at one layer & $2$\\
+Representatives expanded per goal & $132$\\
+Passes after changing the required routing & $2/4{,}096$\\\bottomrule
+\end{tabular}\end{center}
+
+\subh{Why two states are enough}
+The time index fixes the block and step. After rejecting completed incorrect blocks, the running parity is the only dynamic key. For each of the first five actions, fair bits split the surviving mass evenly between the two parities. The last action sends a fraction $255/256$ to the correct terminal parity. Reset to the next block at zero. A threshold $1/4$ never prunes either needed key because $(255/256)^{12}/2>1/4$.
+
+Each block expands one initial state and two states at each of its five remaining decisions. This gives $12(1+2\cdot5)=132$. The saved representative is only one of the histories contributing its mass. The search is deterministic once the quantized tables are fixed.
+
+\subh{Two controls and a limitation}
+Removing access to the running parity while keeping the first five actions fair makes each last decision independent of a fair parity. With no other history channel the success mass is $2^{-12}$. Cycling the required slots by one while keeping the trained head frozen leaves only the two constant goals passing the threshold search. These are distinct controls.
+
+The known rule itself solves every goal directly. The test isolates the advantage of merging equivalent histories and the fragility of learned routing. It gives no evidence of an advantage over a handwritten algorithm.
+
+\newpage
+\sect{15\quad /\quad FROM LOGITS TO A PROOF}{How much prediction error can search tolerate?}
+For each history $h$ in a teacher key $v$, choose a distribution $q_h$ on actions inducing $Q(\cdot\mid v,t)$ on next keys. Let $p_h^0$ and $p_h$ be softmax distributions from reference and trained logits $z_h^0,z_h$. Require the implemented dyadic distribution $\widehat p_h$ to satisfy $\widehat p_h(a)\ge2^{-\lambda_t}p_h(a)$ on the teacher support. The rounding penalty $\lambda_t$ is nonnegative.
+
+For functions of histories write $\mathcal L(f)=\sum_{t,v} Q_t(v)\sup_{h:\phi_t(h)=v} f(h)$, with sums over the teacher support before termination. Put
+\[
+ D_0=\mathcal L\big(\KL(q_h\|p_h^0)\big),\qquad
+ E=\mathcal L\big(\|z_h-z_h^0\|_2^2\big).
+\]
+\panel{\lead{Theorem 9.} For the implemented policy the quantity on page 12 satisfies
+\[
+ D_*\le \left(\sqrt{D_0}+\frac{\sqrt E}{2\sqrt{\ln2}}\right)^2+
+             \sum_{t<H}\lambda_t .
+\]
+Hence polynomial teacher width and logarithmic bounds on each of $D_0,E,\sum\lambda_t$ suffice for search at an inverse-polynomial threshold.}
+
+\lead{Proof.} Use natural units temporarily. For $p=\mathrm{softmax}(z)$ the Hessian of $\ln\sum e^{z_i}$ is $\operatorname{diag}(p)-pp^*$, of operator norm at most $1/2$ by absolute row sums. For $d$ the natural-log divergence from $q$ to $p^0$, $\|p^0-q\|_2\le\sqrt d$. Indeed the squared two-norm of a zero-sum vector is at most half its squared one-norm. Pooling positive and negative differences gives the binary divergence bound $d\ge\|p^0-q\|_1^2/2$ by the log-sum inequality and binary second derivative at least four.
+
+Taylor expansion of cross entropy for an increment $e=z-z^0$ now costs at most $d+\sqrt d\|e\|+\|e\|^2/4$. Convert to bits and take suprema, then sum and apply Cauchy--Schwarz. Rounding costs at most $\lambda_t$ per step. Mapping actions to next keys only decreases divergence by log-sum.\qed
+
+The hypothesis permits nonzero probability on wrong actions. A small average error over arbitrary training examples alone cannot bound $E$.
+\newpage
+\sect{16\quad /\quad CLOSING ONE TRANSFER}{A sufficient condition from initial weights to search}
+Here is a setting where both halves of the paper apply together. It uses separate scalar predictors and known linear maps to unseen contexts. This makes the transfer assumptions explicit.
+
+Let $u$ be a vector of training targets, each $+1$ or $-1$. Fit each component by a separate network from page 2, minimizing the sum of the squared losses divided by two. A negative target simply reverses the sign of the initially zero weight on each path. Write $f(t)$ for the vector of outputs. For each relevant history suppose
+\[
+        z_h^0=L_h u,\qquad z_h(t)=L_h f(t),\qquad
+        C=\mathcal L(\|L_h\|_{\infty\to2}^2).
+\]
+Here $\|L\|_{\infty\to2}=\sup_{\|v\|_\infty\le1}\|Lv\|_2$. Assume the reference and teacher satisfy the conditions on page 15. These assumptions require a relation between training and proof states.
+
+\panel{\lead{Corollary 10.} Fix a tolerance $0<\eta<1$, possibly size-dependent. For each scalar predictor compute $S_i$ on page 2 at tolerance $\eta$. At time
+\[
+             t\ge (3/\eta)\max_i S_i
+\]
+the search guarantee of Theorem 9 holds with $E$ replaced by $C\eta^2$.}
+
+Each scalar error is nonincreasing and falls below or reaches $\eta$ by the stated time. Therefore $\|L_h(f-u)\|_2^2\le\eta^2\|L_h\|_{\infty\to2}^2$. Substitute into Theorem 9.\qed
+
+\subh{What the reduction buys}
+A polynomial bound on $1/\eta$ and the initialization scales gives a polynomial \emph{flow-time} estimate. If $C\eta^2$, $D_0$ and the rounding penalty are logarithmic, and $W$ is polynomial, the resulting policy supports deterministic search under the page 11 computation assumptions. The search never has to construct the teacher.
+
+\subh{What it still costs}
+The labels and the maps $L_h$ may contain the hard part. Their production needs a separate cost bound, as does numerical integration to the required precision. The trained attention example uses a different architecture. It tests the search theory directly and is not an instance of this corollary.
+\newpage
+\sect{17\quad /\quad THE COMPLEXITY BOUNDARY}{Three guarantees with three consequences}
+Let $\taut$ be the language of propositional tautologies. Use a fixed deterministic polynomial-time checker $V(x,\pi)$, sound on every formula and complete for $\taut$. All statements concern every input size and every true formula. Nonformulas are rejected. Define a resource bound in terms of formula length $n$.
+
+\panel{\lead{1. Short proofs.} A checker admitting proofs of length polynomial in $n$ for every tautology exists if and only if $\NP=\coNP$ [2].}
+Indeed the witnesses put $\taut$ in $\NP$. Conversely $\NP=\coNP$ puts this $\coNP$-complete language in $\NP$, providing a verifier. The equivalence quantifies over proof systems.
+
+\panel{\lead{2. Randomized discovery.} If a uniform polynomial-time randomized prover produces a checked proof of each tautology with probability at least $1/\mathrm{poly}(n)$, then
+\[
+                  \NP=\coNP=\RP=\mathsf{coRP}=\ZPP .
+\]}
+Repeat independently and verify. The checker makes false acceptance impossible, giving $\taut\in\RP$. Thus $\coNP\subseteq\RP\subseteq\NP$. Taking complements and combining inclusions gives the claimed equality, including $\ZPP=\RP\cap\mathsf{coRP}$. Conversely, if $\NP=\ZPP$, an $\RP$ procedure for $\taut$ provides a checker whose certificates are accepting random tapes. This converse again allows choosing the checker.
+
+\panel{\lead{3. Deterministic discovery.} A uniform deterministic polynomial-time prover that succeeds on every tautology implies $\Pc=\NP$. The converse holds for some checker.}
+Run the prover with its polynomial cutoff and verify. This decides $\taut$ in $\Pc$. Conversely a polynomial-time tautology decider could itself check an empty certificate. For any \emph{fixed} verifier, a long shortest proof can remain an output-length obstruction.
+
+Therefore the uniform realization of page 12 or 15 for every tautology with polynomial total cost would suffice for the third conclusion. We do not establish such a realization. Automatizability, where the bound may depend on shortest proof size, is a different guarantee [3].
+\newpage
+\sect{18\quad /\quad META-LEVEL COMPUTATION}{A controller can choose the prover}
+Let a controller read $x$ and select or construct another model, a tactic library, a search policy and a checker interface. It may adapt after each response. For a classical uniform computation count the work of the entire resulting execution,
+\[
+ T=T_{\rm setup}+T_{\rm train}+\sum_{\rm calls}T_{\rm call}
+   +T_{\rm routing}+T_{\rm verification}.
+\]
+Count primitive bit operations once, including retrieval, intermediate tokens, numerical precision and memory access. The verifier establishing soundness must remain fixed or must check the validity of any changed rules. A proposer cannot certify its own correctness by choosing a permissive verifier.
+
+\subh{What a second or tenth level can change}
+If each level is uniformly generated and the total work is polynomial, one classical machine simulates the execution by following its stack of calls. Polynomial overhead preserves polynomial time. Polynomial work per call without a bound on the number of calls does not suffice. Randomized calls need the corresponding probability accounting. Under a specific generalized pre-norm decoder model, Merrill and Sabharwal [4] characterize polynomial intermediate generation by $\Pc$. Their theorem has architecture hypotheses. The simulation here only uses an explicit bit-cost budget.
+
+\subh{What changes when training is supplied}
+A polynomial-bit weight string per length, supplied without a uniform way to construct it, is advice. A deterministic polynomial-time prover using it on every tautology would place $\taut$ in $\mathsf{P/poly}$ and still give short proofs for the original uniform checker. A single fixed finite model independent of length can be built into the program. A separate uncharged model per input is a much stronger assumption.
+
+For a uniform randomized prover from page 17, amplification to failure below $2^{-n-1}$ and a union bound give a common polynomial-size random tape working for every true input of length $n$. Existence of these tapes does not give an efficient uniform method to choose them.
+
+\panel{\lead{The open target.} Can an efficiently generated controller retain enough probability on a small compatible family of proof states while making the keys and all expansions cheap to compute? A construction would need a worst-case guarantee. A lower bound would have to address the full allowed family of controllers and representations.}
+
+\newpage
+\sect{19\quad /\quad STRESS TESTS}{Which parts of the criterion are essential?}
+\subh{The square root on page 11 is necessary up to constants}
+Let the root lead uniformly to $m$ keys. Each key leads to the unique accepting terminal with probability $1/m$ and to rejection otherwise. Then $\sigma=1/m$. A family containing $k$ intermediate keys carries accepted probability $k/m^2$ at cost at least $k+2$. Hence $\Lambda=1/[m(m+2)]$. Each intermediate state and the accepting terminal have probability $1/m$ even though each accepting history has probability $1/m^2$.
+
+\subh{Large probability in each layer can be misleading}
+Choose a uniform layer $J$ from $1,\ldots,H$ and a uniform label $U$ from $1,\ldots,m$. At layer $J$ display the pair $(J,U)$ and otherwise display only $J$. Accept every history. This has a Markov implementation by drawing $U$ just when it is needed. At each layer after the root, the ordinary keys cover probability $1-1/H$. Retaining only ordinary keys at every layer kills every path. Any sets retaining a fixed fraction $c$ of complete paths must include at least $cHm$ exceptional keys in total.
+
+This example isolates the cost of the given keys. Acceptance is trivial and a coarser representation can solve it instantly. It is also an example where the sufficient search condition says little about the best algorithm.
+
+\subh{A concrete next experiment}
+Use a proof language with two competing legal decompositions per subgoal. Supply the same premises to every policy. Compare complete histories, equality of formal proof states, and learned summaries. Record checker-confirmed success, total bit work, accumulated mass, peak retained width and a witness to any incorrect merge. Progress would mean obtaining a bound that holds for every problem size under the same rule.
+
+\panel{\lead{The research hypothesis after this test.} Separate the cost of expressing a solution, the cost of reaching useful updates, and the cost of preserving compatible continuations. In the models here they have different witnesses. A common complexity theorem must relate all three under one computation budget.}
+\newpage
+\sect{20\quad /\quad REPRODUCTION AND RELATED WORK}{Which claims depend on computation?}
+The theorems use the arguments in this note. The numerical diagnostics and the finite training result can be reproduced from the companion archive. Floating-point training and integration are experiments. The quantized search, checker and enumerations use integers or rational arithmetic.
+
+\subh{Checks}
+\texttt{flow.py} integrates the reduced differential equations in physical time and checks the scale estimates on 72 parallel instances and 48 integral examples. \texttt{laws.py} checks the shared-seed construction on 1,600 cases, the triple inequality on 729 product distributions, its algebraic equality example, one rank envelope and the threshold bounds on 3,125 small layered systems. \texttt{attention.py} trains the network, checks all 4,096 goals on the first run, changes the slot routing as a control, and repeats the held-out probability check on seven additional seeds.
+
+\subh{Reading guide}
+{\small
+[1] MathSlop. \href{https://github.com/jacobalansussman/mathslop/blob/d574f697648650ee9cafe43f8c3ae01073aa0097/papers/geometry-of-learning/Learning-geometry.pdf}{\emph{When does a cheap representation learn quickly?}} Geometry of Learning, Note 1, especially pp. 13--16. Research draft, 22 December 2026.
+
+[2] S. A. Cook and R. A. Reckhow. \href{https://www.cs.toronto.edu/~sacook/homepage/cook_reckhow.pdf}{\emph{The Relative Efficiency of Propositional Proof Systems}}. Journal of Symbolic Logic 44, 1979. Polynomial proof length and the complement question.
+
+[3] J. Kraj\'i\v cek. \href{https://arxiv.org/abs/2104.04711}{\emph{Information in propositional proofs and algorithmic proof search}}. arXiv:2104.04711. The time-bounded information in a proof and the difference between search and length.
+
+[4] W. Merrill and A. Sabharwal. \href{https://proceedings.iclr.cc/paper_files/paper/2024/hash/1f59721c106ea80f613299039112f651-Abstract-Conference.html}{\emph{The Expressive Power of Transformers with Chain of Thought}}. ICLR 2024. A model-specific characterization using intermediate generation.
+
+[5] L. Orseau, M. Hutter and L. H. S. Lelis. \href{https://arxiv.org/abs/2305.16945}{\emph{Levin Tree Search with Context Models}}. arXiv:2305.16945. Policy-guided search and losses on solution trajectories. Our pruning bound uses a family of simultaneous key supports and sums probability across histories.
+
+[6] K. Yang et al. \href{https://arxiv.org/abs/2306.15626}{\emph{LeanDojo: Theorem Proving with Retrieval-Augmented Language Models}}. NeurIPS 2023. An example of learned formal proving with actual proof-assistant interaction.
+
+[7] O. Shamir. \href{https://arxiv.org/abs/1809.08587}{\emph{Exponential Convergence Time of Gradient Descent for One-Dimensional Deep Linear Neural Networks}}. arXiv:1809.08587. Related discrete training lower bounds.
+
+[8] A. M. Saxe, J. L. McClelland and S. Ganguli. \href{https://arxiv.org/abs/1312.6120}{\emph{Exact solutions to the nonlinear dynamics of learning in deep linear neural networks}}. arXiv:1312.6120. Background for the conserved quantities on page 3.
+}
+\end{document}

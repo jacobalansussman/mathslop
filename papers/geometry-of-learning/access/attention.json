@@ -1,0 +1,30 @@
+{
+  "goals": 4096,
+  "train": 128,
+  "held_out_verified": 3968,
+  "positions": 72,
+  "learned_routing": [
+    0,
+    2,
+    7,
+    3,
+    9,
+    8,
+    10,
+    5,
+    4,
+    11,
+    1,
+    6
+  ],
+  "min_quantized_correct_numerator": 255,
+  "denominator": 256,
+  "sampling_mass": "75593101654204447168212890625/79228162514264337593543950336",
+  "sampling_decimal": 0.9541190816,
+  "no_running_bit_mass": "1/4096",
+  "best_single_proof": "75593101654204447168212890625/91343852333181432387730302044767688728495783936",
+  "expanded_per_goal": 132,
+  "max_retained_layer_width": 2,
+  "rerouted_passes_all_goals": 2,
+  "replicated_seeds_held_out_final_probs": 8
+}

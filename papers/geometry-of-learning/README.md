@@ -1,5 +1,15 @@
 # The Geometry of Learning
 
+## When can a learner find a proof?
+
+MathSlop, Learning Note 2, 22 December 2026. AI-assisted draft for review.
+
+The first result gives matching bounds up to constants at fixed accuracy for training time in a family of parallel scalar networks. It distinguishes the two initializations in Note 1. The rest of the paper studies when sharing information between different proof histories makes verified search efficient.
+
+A single proof can have exponentially small probability while valid proofs together carry substantial probability. Pages 11–12 give a deterministic search guarantee when enough of that probability passes through a small family of compatible states. Pages 13–14 test it with a trained attention head on a synthetic proof language. Pages 15–18 bound the effects of prediction error and distinguish short proofs from efficient discovery. The proof grammar and the state used for merging were supplied in the experiment. No complexity-class collapse is claimed.
+
+[Paper](Proof-access.pdf) · [Archive with figures](Proof-access-checks.zip) · [Source and reproduction instructions](access/) · [Research agenda](../../RESEARCH-GOAL.md)
+
 ## When does a cheap representation learn quickly?
 
 MathSlop, Learning Note 1, 22 December 2026. AI-assisted draft for review.
@@ -10,7 +20,7 @@ Only page 14 depends on the exponent bounds in [EndBit Note 14](https://github.c
 
 [Paper](Learning-geometry.pdf) · [Full source archive with figures](Learning-geometry-checks.zip) · [Research agenda](../../RESEARCH-GOAL.md)
 
-## How to reproduce
+## How to reproduce Note 1
 
 Tested with Python 3.12.16. The requirements file pins the packages used. Work inside the extracted directory with assertions enabled.
 
@@ -38,4 +48,4 @@ With pdfLaTeX and the TeX packages in the preamble, compile twice.
 
 ## Open targets
 
-Determine when switching cannot improve on a fixed mixture for a noncommuting dictionary. For trainable feature maps, find sufficient conditions on data and initialization that imply the directional access estimate on page 13. Any test should distinguish the two initializations on page 15.
+Determine when switching cannot improve on a fixed mixture for a noncommuting dictionary. Extend the initialization test of Note 2 to networks that share parameters. For proof discovery, learn when two histories can safely share a state, then compare against exact formal states under the same computation budget. The first experiment to try is on page 19 of Note 2.

@@ -1,0 +1,23 @@
+{
+  "blind_seed_trials": 1600,
+  "triangle": {
+    "seed_weight": "2/3 - sqrt(3)/3",
+    "success": "1-sqrt(3)/2",
+    "rational_grid": 729
+  },
+  "hull": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      3,
+      6
+    ]
+  ],
+  "layered_systems": 3125
+}
