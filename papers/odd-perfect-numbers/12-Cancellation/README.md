@@ -1,6 +1,6 @@
 # Simultaneous prime cancellation and square numerators
 
-[Odd perfect numbers](../README.md) · [Through DR15](Odd-perfect-cancellation-2026-12-22-DR15.zip) · [PS16 ZIP](P11-public-2026-12-22-PS16.zip) · [JR17 ZIP](P11-public-2026-12-22-JR17.zip) · [DC18 ZIP](Dyadic-public-2026-12-22-DC18.zip) · [LS19 ZIP](Leaf-public-2026-12-22-LS19.zip) · [ES20 ZIP](Euler-public-2026-12-22-ES20.zip) · [UL21 ZIP](Layers-public-2026-12-22-UL21.zip) · [RC22 ZIP](Reciprocity-public-2026-12-22-RC22.zip) · [FC23 ZIP](Fermat-public-2026-12-22-FC23.zip) · [SC24 ZIP](Capacity-public-2026-12-22-SC24.zip) · [CN25 ZIP](Network-public-2026-12-22-CN25.zip)
+[Odd perfect numbers](../README.md) · [Through DR15](Odd-perfect-cancellation-2026-12-22-DR15.zip) · [PS16 ZIP](P11-public-2026-12-22-PS16.zip) · [JR17 ZIP](P11-public-2026-12-22-JR17.zip) · [DC18 ZIP](Dyadic-public-2026-12-22-DC18.zip) · [LS19 ZIP](Leaf-public-2026-12-22-LS19.zip) · [ES20 ZIP](Euler-public-2026-12-22-ES20.zip) · [UL21 ZIP](Layers-public-2026-12-22-UL21.zip) · [RC22 ZIP](Reciprocity-public-2026-12-22-RC22.zip) · [FC23 ZIP](Fermat-public-2026-12-22-FC23.zip) · [SC24 ZIP](Capacity-public-2026-12-22-SC24.zip) · [CN25 ZIP](Network-public-2026-12-22-CN25.zip) · [FR26 ZIP](Returns-public-2026-12-22-FR26.zip)
 
 These AI-assisted research drafts study the simultaneous exponent equations of a hypothetical odd perfect number. **The existence problem and the square-numerator conjecture remain open.** No priority claim or formal verification is implied. The public edition omits correspondence and internal review records.
 
@@ -29,6 +29,8 @@ For this equation, put $a=(t-1)/2$. DR15 splits a fixed valuation between the in
 [SC24](Strict-capacity-2026-12-22-SC24.md) rules out equality with at most two shared non-Fermat primes of arbitrary exponents. For larger sets it bounds the contribution from paths with a Fermat supplier, apart from their terminal sources, when 3 is absent.
 
 [CN25](Cancellation-network-2026-12-22-CN25.md) bounds the total contribution of non-Fermat primes at equality, including the residual paths in SC24. Equality requires 3, 5 and 17 to be shared, at least 16 shared Fermat primes and a largest Euler prime. Section 4 applies Learning Note 1. The appendix supplies an independent descent for the curve in [ES10](Square-numerator-P5-elliptic-collapse-2026-12-22-ES10.md).
+
+[FR26](Fermat-returns-2026-12-22-FR26.md) separates repunits at distinct Fermat prime bases. The draft rules out both equality in RC22 and one unit of slack, for any number of shared non-Fermat primes. Section 6 bounds the reciprocal tail at fixed slack and isolates the remaining feedback variables. The slack itself can still be unbounded.
 
 The conductance estimate assumes a cut inequality. LP2 uses an external height assumption, and JR40 distinguishes a preprint-dependent conclusion from its classical argument. EQ8, ES10 and EQ11 use external elliptic-curve data. See each draft for precise dependencies and ranges. Later drafts may narrow open cases in earlier ones.
 
@@ -67,6 +69,7 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 | [Strict Fermat capacity (FC23)](Fermat-capacity-2026-12-22-FC23.md) | [Python](verify_FC23_20261222.py) | [Output](Fermat-capacity-2026-12-22-FC23.log) |
 | [Strict capacity for mixed exponents (SC24)](Strict-capacity-2026-12-22-SC24.md) | [Python](verify_SC24_20261222.py) | [Output](Strict-capacity-2026-12-22-SC24.log) |
 | [A uniform bound from the cancellation network (CN25)](Cancellation-network-2026-12-22-CN25.md) | [Python](verify_CN25_20261222.py) | [Output](Cancellation-network-2026-12-22-CN25.log) |
+| [Fermat returns and the two-unit gap (FR26)](Fermat-returns-2026-12-22-FR26.md) | [Python](verify_FR26_20261222.py) | [Output](Fermat-returns-2026-12-22-FR26.log) |
 
 ## Reproduction
 
@@ -85,8 +88,9 @@ python3 -B verify_RC22_20261222.py
 python3 -B verify_FC23_20261222.py
 python3 -B verify_SC24_20261222.py
 python3 -B verify_CN25_20261222.py
+python3 -B verify_FR26_20261222.py
 ```
 
-The DR15 edition recorded successful runs of its 20 Python programs. The separate PS16, JR17, DC18, LS19, ES20, UL21, RC22, FC23, SC24 and CN25 checkers also passed. The checks cover algebra, examples and bounded computations. The mathematical proofs and external classifications require separate review.
+The DR15 edition recorded successful runs of its 20 Python programs. The separate PS16, JR17, DC18, LS19, ES20, UL21, RC22, FC23, SC24, CN25 and FR26 checkers also passed. The checks cover algebra, examples and bounded computations. The mathematical proofs and external classifications require separate review.
 
 For SN3 see [Section 5](Square-numerators-and-Euler-returns-2026-12-21-SN3.md#5-finite-check-up-to-a-billion) for build commands and dependencies. The [scanner](scan_square_20261221_SN3.cpp) and [GMP audit](audit_square_20261221_SN3.cpp) agreed at the rerun limit of 250,000. The larger runs in the [scan log](scan_sn3.log) and [audit log](audit_sn3.log) are historical. The DR15 ZIP contains the drafts, code and archived output. The parent archive's SHA256SUMS covers the distributed files.
