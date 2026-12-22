@@ -1,0 +1,8 @@
+Mixed rows at 181: 2 + 1 > 2
+Residue cases and 129 first steps passed
+Dyadic identities: 9750 odd base/length pairs
+72 normalized steps and 120 input height checks passed
+C = 5158400/3425571 required residual greater than 3425571/2579200
+First 28 possible terminal primes: 11 31 41 61 71 101 103 131 137 151 181 191 211 239 241 251 271 281 307 311 331 401 409 421 431 443 461 491
+C times first 27 factors = 239374714090756708289991700423974157243359000537162530648011/119712628247330720754708686947934208000000000000000000000000 < 2
+Finite checks passed. Infinite argument requires review.
