@@ -17,6 +17,7 @@ This track studies three related problems. Which distinctions can we discard? Wh
 | 5 | [When Interval Counts Suffice](When-intervals-suffice.pdf) | Exact criterion for all interval weights, an endpoint reduction and two computer-assisted rate bounds | [Source and checks](cuts/) · [ZIP](When-intervals-suffice-checks.zip) · [Results](cuts/results.json) |
 | 6 | [Two Switches and a Storage Gap](Two-switches.pdf) | Counterexample to the correlated one-copy bound being exact, a symmetry test for every even color count, and the budget region for three-stage unequal colors | [Source and checks](budgets/) · [ZIP](Two-switches-checks.zip) · [Results](budgets/results.json) |
 | 7 | [When neighboring states can be chosen separately](Adjacent-states.pdf) | A separator rule for any chain length, a sharp bound on the effect of distant dependence, and a stronger lower bound for the single exchange in Note 6 | [Source and checks](Adjacent-states-checks.zip) |
+| 8 | [The Cost of Carrying a Choice](Transport.pdf) | A quantitative test for compatibility, the sharp eight-cycle entropy constant and tighter single-swap storage bounds | [Source and checks](transport/) · [ZIP](Transport-checks.zip) · [Results](transport/results.json) |
 
 **Status** · AI-assisted research drafts for review, begun 22 December 2026. We use established ideas from automata, information theory and tensor methods. We make no priority claim.
 
@@ -96,7 +97,7 @@ The [verifier](cuts/certify.py) recursively covers the entire sorted probability
 
 [Note 6](Two-switches.pdf) gives a negative answer to the general equality question in Note 3, page 14. Consider a first color, two binary switches and a last color. The last color must differ from the first after applying the permutation specified by the switches. The three packets carry zero, one and one bits respectively. The cost is peak supplementary storage per trace in the limit of joint coding, with zero errors.
 
-| Change applied when both switches are on | Correlated one-copy lower bound | Limiting rate |
+| Change applied when both switches are on | Correlated one-copy lower bound | Limiting rate as bounded in Note 6 |
 | --- | ---: | ---: |
 | Leave all four colors alone | $\log_2 3$ | $\log_2 3$ |
 | Exchange 1 and 2 | $\log_2 3$ | At least $\log_2 3 + 10^{-13}$ and at most $4/(4-\log_2 3)$ |
@@ -118,3 +119,20 @@ The exact block formula in Note 3 still applies. Whether some other finite descr
 - **Pages 11–15** improve the single-exchange row of the Note 6 table above. The lower bound rises to $\log_2 3+1.5\times10^{-6}$. The earlier upper bound still applies. The proof uses a separate estimate on the cycles of the switch graph because the support is not determined by its triples.
 
 The [source archive](Adjacent-states-checks.zip) includes all three checks and expected results. [EndBit Note 13](../endbit/EndBit-escape.pdf) studies how the same question about compatibility plays out for matrix layouts.
+
+## How much does the conflict cost?
+
+[Note 8](Transport.pdf) improves both bounds for the exchange of colors 1 and 2. The encoder knows the entire block in advance. All rates are limiting peak saved bits per trace with zero errors.
+
+$$
+\log_2 3+0.0000115 < R < 1.629394693.
+$$
+
+The uncertainty interval is about 38% narrower than in Note 7. The minimum guaranteed excess rises from 0.0000015 to 0.0000115 bits. The exact optimum is open.
+
+- **Pages 2–4** give a relative entropy minimum $\Lambda$ with certificates in both directions. The switches group the balanced halves of the colors into orbits. Within one orbit, two different halves may cover the same ordered pair. For the single swap the repeated pairs are (3,4) and (4,3). Counting each only once gives $\Lambda=1/6$ bit. A double swap gives zero.
+- **Pages 5–12** prove a bound that applies to all block lengths. The sharp entropy constant for the eight-cycle is $2+\sqrt{2}$. In the even-color switch family $\Lambda=0$ exactly when the baseline is attainable. The value of $\Lambda$ measures a coverage conflict. The extra storage for a single swap is below 0.044433 bits, so adding $1/6$ to the baseline would overcharge it.
+- **Pages 13–15** use eight labels grouped into six orbits. The encoder can retain the same orbit across both switches and update the label inside it. The certified cost formula for this construction lies strictly between 1.629394692 and 1.629394693.
+- **Pages 16–17** show why the obstruction adds for a product of two fixed families of measures, distinguish that result from a claim about all possible codes, and document the verification.
+
+The [verifier](transport/verify.py) uses integer and rational arithmetic. It checks all 24 normalized four-color permutations, both recursive probability covers and all 272 supported local label transitions. The [reproduction guide](transport/) separates these checks from the analytic proofs.

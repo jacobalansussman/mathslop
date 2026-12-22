@@ -66,7 +66,13 @@ The [representation series](papers/geometry-of-representations/) is the first te
 
 These examples suggest a sharper test for future work. Identify the choices left after local optimization, price the remaining conflict for those choices, and prove how much the price can fall when the choices vary. Distinguish an unavoidable cost in the model from the uncertainty left by a particular bound.
 
-**Next target.** Find the exact rate when turning on both switches exchanges just colors 1 and 2. Note 7 uses the four- and eight-edge cycles of the switch graph to improve the lower endpoint. The bounds now run from $\log_2 3+1.5\times10^{-6}$ to $4/(4-\log_2 3)$. Seek a stronger lower bound that accounts for the cost of carrying correlated choices through a change of representation. Test it against the cases where the optimal construction is known, then try to generalize beyond this family.
+[Note 8, The Cost of Carrying a Choice](papers/geometry-of-representations/Transport.pdf) narrows the gap for the four-color single swap by about 38% compared with Note 7. Its two directions meet at a precise test. Group the balanced halves of the colors according to how the switches move them. Count a pair covered by a group only once. The resulting relative entropy minimum $\Lambda$ vanishes exactly when the baseline rate is attainable in this family. The single swap gives $\Lambda=1/6$ bit. The actual extra storage is smaller. The [proof and checks](papers/geometry-of-representations/transport/) give
+
+$$
+\log_2 3+0.0000115 < R < 1.629394693.
+$$
+
+**Next target.** Find the exact single-swap rate. The entropy inequality for an arbitrary distribution on the eight-cycle is sharp. Determine which distributions a working code can actually induce, and bound the cost of correcting mismatches using those restrictions. In parallel, test whether a joint choice over several coordinates can beat the eight-label construction. A useful result would either reduce the interval above or show that one of these proposed improvements is impossible.
 
 Potential transfers include [proof representations](papers/recursive-atg/), [prime cancellation](papers/odd-perfect-numbers/) and [recursive multiplication](papers/masked-rectangles/). For each transfer, first specify its objects, allowable transformations, shared constraints and cost. Prove that a reduction preserves those costs before importing a conclusion. A storage bound alone does not settle a question about proof length or running time.
 

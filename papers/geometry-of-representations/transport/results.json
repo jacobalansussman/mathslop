@@ -1,0 +1,109 @@
+{
+  "channel": {
+    "interval_upper": [
+      "1.629394692083",
+      "1.629394692081",
+      "1.629394692080",
+      "1.629394692082"
+    ],
+    "fixed_channel_lower": "1.629394692075",
+    "row_counts": 12,
+    "traces": 48,
+    "supported_transitions": 272,
+    "labels": 8,
+    "orbits": 6
+  },
+  "projections": {
+    "four": {
+      "identity": {
+        "count": 1,
+        "orbits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "loss": "0"
+      },
+      "transposition": {
+        "count": 6,
+        "orbits": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "loss": "1/6"
+      },
+      "three_cycle": {
+        "count": 8,
+        "orbits": [
+          3,
+          3
+        ],
+        "loss": "1/2"
+      },
+      "double_swap": {
+        "count": 3,
+        "orbits": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "loss": "0"
+      },
+      "four_cycle": {
+        "count": 6,
+        "orbits": [
+          2,
+          4
+        ],
+        "loss": "1/3"
+      }
+    },
+    "odd_pairs": [
+      {
+        "colors": 6,
+        "orbits": 10
+      },
+      {
+        "colors": 10,
+        "orbits": 126
+      },
+      {
+        "colors": 14,
+        "orbits": 1716
+      }
+    ]
+  },
+  "margins": {
+    "transposition": {
+      "guaranteed_excess": "0.000011556696",
+      "rounded_down": "23/2000000"
+    },
+    "three_cycle": {
+      "guaranteed_excess": "0.000010306945",
+      "rounded_down": "51/5000000"
+    },
+    "four_cycle": {
+      "guaranteed_excess": "0.000003992074",
+      "rounded_down": "39/10000000"
+    }
+  },
+  "order_tests": 384,
+  "aligned": {
+    "boxes": 12447,
+    "empty": 161,
+    "accepted": 6063,
+    "depth": 58
+  },
+  "mismatch": {
+    "boxes": 8997,
+    "empty": 427,
+    "accepted": 4072,
+    "depth": 38
+  }
+}
