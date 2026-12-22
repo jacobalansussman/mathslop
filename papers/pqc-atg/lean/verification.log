@@ -1,7 +1,7 @@
 === 1. Lake build ===
-✔ [4169/4173] Built PQCATG.EllipticCurveStorageBarrier (2.6s)
-✔ [4171/4173] Built PQCATG (1.2s)
-Build completed successfully (4173 jobs).
+✔ [4171/4177] Built PQCATG.EllipticCurvePhaseDiagram (1.9s)
+✔ [4173/4177] Built PQCATG.UnionKummerAttack (2.5s)
+Build completed successfully (4177 jobs).
 === 2. Zero-cheat token scan ===
 ZERO cheat tokens found.
 === 3. Strict -DautoImplicit=false -DwarningAsError=true ===
@@ -21,6 +21,8 @@ ZERO cheat tokens found.
   Checking PQCATG/LinearScheduleCompression.lean ...
   Checking PQCATG/MomentLeakageAmbiguity.lean ...
   Checking PQCATG/EllipticCurveStorageBarrier.lean ...
+  Checking PQCATG/UnionKummerAttack.lean ...
+  Checking PQCATG/EllipticCurvePhaseDiagram.lean ...
   Checking PQCATG.lean ...
 === 4. #print axioms audit ===
 'PQCATG.BlindKummerIsogeny.kummer_blind_v4_sign_scale_invariant' depends on axioms: [propext,
@@ -152,6 +154,30 @@ ZERO cheat tokens found.
  Classical.choice,
  Quot.sound]
 'PQCATG.EllipticCurveStorageBarrier.threshold_t_team_direction_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.UnionKummerAttack.union_kummer_product_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.UnionKummerAttack.union_kummer_2frame_v4_scale_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.UnionKummerAttack.union_kummer_2frame_sign_blind_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.UnionKummerAttack.union_kummer_2frame_hadamard_break' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.UnionKummerAttack.kframe_monomial_count_threshold' does not depend on any axioms
+'PQCATG.EllipticCurvePhaseDiagram.ec_3job_feasible_conflict_regime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.EllipticCurvePhaseDiagram.ec_3job_feasible_repaired_regime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.EllipticCurvePhaseDiagram.ec_phase_rate_matches_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.EllipticCurvePhaseDiagram.ec_compatibility_cost_sharp_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.EllipticCurvePhaseDiagram.ec_bidirectional_uncertainty_le_two_thirds' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 === 5. Fresh independent kernel replay (leanchecker) ===

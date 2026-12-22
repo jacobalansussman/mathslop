@@ -27,15 +27,15 @@
 \maketitle
 
 \begin{abstract}
-We present a unified, machine-verified study of algebraic cryptanalysis, side-channel masking boundaries, and representation-geometric storage barriers across NIST Round 2/3 post-quantum signature candidates (\textbf{MAYO}, \textbf{UOV}, \textbf{SNOVA}, \textbf{QR-UOV}, \textbf{MEDS}, \textbf{ALTEQ}, \textbf{SQIsign2D / FESTA}) and elliptic-curve discrete logarithms (\textbf{ECDLP / secp256k1}). Every core theorem is formalized in Lean~4 (\texttt{v4.37.1}, Mathlib \texttt{58f6e1ab}) across 16 submodules plus root export (3,313 lines, every module $\le 300$ lines, 75 audited headline theorems) with zero \texttt{sorry}, zero custom axioms, strict \texttt{-DautoImplicit=false -DwarningAsError=true}, and independent fresh kernel replay via \texttt{leanchecker --verbose --fresh PQCATG}. Nineteen pure-Python standard-library experiments reproduce every finite-field, Hilbert-series, side-channel, and threshold-custody test.
+We present a unified, machine-verified study of algebraic cryptanalysis, side-channel masking boundaries, and representation-geometric storage barriers across NIST Round 2/3 post-quantum signature candidates (\textbf{MAYO}, \textbf{UOV}, \textbf{SNOVA}, \textbf{QR-UOV}, \textbf{MEDS}, \textbf{ALTEQ}, \textbf{SQIsign2D / FESTA}) and elliptic-curve discrete logarithms (\textbf{ECDLP / secp256k1}). Every core theorem is formalized in Lean~4 (\texttt{v4.37.1}, Mathlib \texttt{58f6e1ab}) across 18 submodules plus root export (3,651 lines, every module $\le 300$ lines, 85 audited headline theorems) with zero \texttt{sorry}, zero custom axioms, strict \texttt{-DautoImplicit=false -DwarningAsError=true}, and independent fresh kernel replay via \texttt{leanchecker --verbose --fresh PQCATG}. Twenty-one pure-Python standard-library experiments reproduce every finite-field, Hilbert-series, side-channel, and threshold-custody test.
 
 \medskip
-\noindent\textbf{Honest security verdict.} None of the active NIST Round 2/3 public-key parameter sets (MAYO-1/2/3/5, QR-UOV, odd-prime SNOVA Round 3, generic MEDS, generic ALTEQ $n \ge 13$, unmasked SQIsign2D/FESTA) are broken by our results. Instead, we establish sharp, kernel-verified boundaries separating what fails from what holds:
+\noindent\textbf{Honest security verdict.} None of the active NIST Round 2/3 public-key parameter sets (MAYO-1/2/3/5, QR-UOV, odd-prime SNOVA Round 3, generic MEDS, generic ALTEQ $n \ge 13$, unmasked SQIsign2D/FESTA) are broken by our results. Instead, applying the bidirectional compression--compatibility--impossibility framework ($L \le C^* \le U$), we establish sharp, kernel-verified boundaries separating what fails from what holds:
 (1)~the characteristic-2 Cartan bifurcation, Polar--Incidence collapse, \texttt{Alt2} nilpotency, and $O(\rho)$ Darboux divided-square recursion explaining divided-power pressure on char-2 UOV/SNOVA and why MAYO-2 sits tightest ($\sim 2^{143.2}$ field ops) while odd-prime SNOVA and QR-UOV neutralize the entire wedge surface;
 (2)~exact $\mathrm{GL}$-equivariance, kernel-span shrunk-subspace recovery, and 3-tensor centroid splitting for MEDS/ALTEQ weak keys (including the generic $n=6$ Schouten/Hitchin $3\oplus 3$ split);
-(3)~the exact $\mathrm{Sp}_4(\mathbb{F}_2)$ Kummer frame-covariance involution proving that projective scaling, sign flips, $V_4$ swaps, and \emph{static} Hadamard frame caching inside \texttt{SQIsign/the-sqisign}'s \texttt{theta\_DBL\_iter} loop are $O(1)$-broken, whereas per-call fresh symplectic frame switching destroys the blind quartic kernel;
+(3)~the exact $\mathrm{Sp}_4(\mathbb{F}_2)$ Kummer frame-covariance involution \emph{and} our degree-$4K$ union-variety attack proving that projective scaling, sign flips, $V_4$ swaps, static Hadamard caching, \emph{and even per-call 2-frame $\{I_4, H_4\}$ switching} are $O(1)$-broken (14 points without signs; $\le 45 \ll 128$ points even with full $(\pm 1)^4$ sign flips!), forcing $K \ge 6$ distinct $\mathrm{Sp}_4(\mathbb{F}_2)$ frames inside \texttt{SQIsign/the-sqisign}'s 128-point \texttt{theta\_DBL\_iter} loop;
 (4)~adaptive global-parity probing lower bounds (both disjoint and overlapping with cancellation factor $\kappa^2$), 3rd-order TVLA/moment blindness separating min-entropy on 4 outcomes, $O(m^2)$ optimal multi-round linear/$\mathbb{Z}_{2^k}$-torsion compression, and Fourier cut-width cold-boot key recovery; and
-(5)~an unconditional $4/3$ ambient representation-storage barrier for Weierstrass elliptic curves $E(\mathbb{F}_p) \subset \mathbb{F}_p^2$ via the exact translation-overlap bound $|E \cap (E + \Delta)| \le 4$ ($\ge 340.67$ vs.\ $256.00$ bits/copy at secp256k1 scale), paired with optimal-rate binary 2-of-$m$ and 3-of-$m$ hyperoval threshold custody.
+(5)~the complete bidirectional budget-phase diagram $L(\alpha) \le C^*(\alpha) \le U(\alpha)$ for Weierstrass elliptic curves $E(\mathbb{F}_p) \subset \mathbb{F}_p^2$ via $|E \cap (E + \Delta)| \le 4$ ($U(\alpha) - L(\alpha) \le 2/3$ bits/copy everywhere, exact compatibility cost $\max(0, \frac{3-2\alpha}{3})\log_2 p$ vanishing sharply at $\alpha^* = 3/2$), paired with optimal-rate binary 2-of-$m$ and 3-of-$m$ hyperoval threshold custody.
 \end{abstract}
 
 \tableofcontents
@@ -45,12 +45,12 @@ We present a unified, machine-verified study of algebraic cryptanalysis, side-ch
 Modern post-quantum cryptanalysis and side-channel hardening increasingly rely on delicate multilinear identities---exterior-algebra wedge syzygies, characteristic-2 divided powers, level-2 genus-2 Riemann theta transformations, matrix-space filtrations, and information-theoretic cut dualities---where subtle sign, characteristic, or caching errors can invalidate an entire security claim. In this work we apply three families of algebraic and representation-geometric tools developed in the \texttt{mathslop} program (\texttt{recursive-atg}, \texttt{endbit}, and \texttt{geometry-of-representations}) to active NIST PQC signature candidates and elliptic-curve cryptography, certifying every algebraic theorem inside the Lean~4 kernel.
 
 \paragraph{Zero-cheat formal verification standard.}
-All 16 submodules under \texttt{papers/pqc-atg/lean/PQCATG/} satisfy:
+All 18 submodules under \texttt{papers/pqc-atg/lean/PQCATG/} satisfy:
 \begin{enumerate}
-  \item Every module is $\le 300$ lines (3,313 lines total across 17 files including \texttt{PQCATG.lean}).
+  \item Every module is $\le 300$ lines (3,651 lines total across 19 files including \texttt{PQCATG.lean}).
   \item Zero \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_by}, or \texttt{native\_decide}.
-  \item Clean compilation under \texttt{lean -DautoImplicit=false -DwarningAsError=true} on all 17 files.
-  \item \texttt{\#print axioms} on all 75 headline theorems depends exclusively on standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} (or subsets).
+  \item Clean compilation under \texttt{lean -DautoImplicit=false -DwarningAsError=true} on all 19 files.
+  \item \texttt{\#print axioms} on all 85 headline theorems depends exclusively on standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} (or subsets).
   \item Full independent kernel replay via \texttt{lake env leanchecker --verbose --fresh PQCATG} exits~0.
 \end{enumerate}
 
@@ -142,7 +142,7 @@ Let $H_4(x,y,z,t) = (x+y+z+t, x+y-z-t, x-y+z-t, x-y-z+t) \in \mathrm{Sp}_4(\math
     \mathcal{K}(F',G',H',E';\, H_4 P) = \frac{256}{C_0}\,\mathcal{K}(F,G,H,E;\, P) \qquad (\texttt{hadamard4\_kummer\_frame\_covariance}),
   \]
   with exact involution $C_0 \cdot C_0' = 256$ and $(F'',G'',H'',E'') = (F,G,H,E)$ (\texttt{hadamard4\_consts\_involution}). Thus reusing a static/cached $H_4$ across evaluations merely moves all points onto a single dual surface, which remains $O(1)$-recoverable (`rk = 10/11`, 3/3 trials).
-  \item \textbf{Per-call symplectic defense:} Fresh per-call frame switching between distinct Kummer frames destroys the fixed-surface blind quartic kernel (\texttt{per\_call\_symplectic\_breaks\_fixed\_quartic}; verified `rk = 11/11`, `ker = 0`, 3/3 trials).
+  \item \textbf{Per-call 2-frame $\{I_4, H_4\}$ switching fails at degree~8/16 (\texttt{UnionKummerAttack}):} Although 2-frame switching defeats degree-4 linearization (\texttt{per\_call\_symplectic\_breaks\_fixed\_quartic}), every leaked point lies on the degree-8 union $\mathcal{K}_1(P)\cdot\mathcal{K}_2(P)=0$ (15-dim $V_4$-invariant space; 14 points recover exact $(F,G,H,E)$ in 3/3 trials). Even combined with random $(\pm 1)^4$ sign flips, scaling, and $V_4$ swaps, every point vanishes on a single fixed 46-monomial degree-16 polynomial (\texttt{union\_kummer\_2frame\_hadamard\_break}), broken in $\le 45 \ll 128$ points! Since $\binom{5+4}{4}=126 < 128 < 210 = \binom{6+4}{4}$ (\texttt{kframe\_monomial\_count\_threshold}), defending a 128-point \texttt{theta\_DBL\_iter} loop requires per-call randomization across $K \ge 6$ distinct $\mathrm{Sp}_4(\mathbb{F}_2)$ frames (full orbit $K=15 \implies 3{,}876 \gg 128$).
 \end{enumerate}
 \end{theorem}
 
@@ -178,18 +178,18 @@ Over any field $K$ with $2 \neq 0$ and $3 \neq 0$, for any short Weierstrass ell
 \]
 \end{theorem}
 
-\paragraph{Consequence: $4/3$ ambient representation-storage barrier for ECDLP.}
-Exhaustive verification across all $p^2 - 1$ nonzero shifts on secp256k1-type curves $y^2 = x^3 + 7$ ($p = 31, 61, 101$) and generic Weierstrass curves confirms $\mu(E) = 4$ is sharp. Substituting $\mu \le 4$ and $N = |E(\mathbb{F}_p)| = p + O(\sqrt{p})$ into the generalized cubic operator bound $\|M_E f\|_3 \le (\mu(N + 3p^{2/3}))^{1/3}\|f\|_{3/2}$ yields an unconditional multi-stage representation storage lower bound:
+\paragraph{Consequence: complete bidirectional budget-phase diagram for ECDLP (\texttt{EllipticCurvePhaseDiagram}).}
+Exhaustive verification across all $p^2 - 1$ nonzero shifts on secp256k1-type curves $y^2 = x^3 + 7$ ($p = 31, 61, 101$) and generic Weierstrass curves confirms $\mu(E) = 4$ is sharp. For start packet rate $\beta=1$ and final packet rate $\alpha \in [1, 2]$, combining the generalized Lemma~7 top-down lower bound with our constructive 3-job streaming encoder (fractions $(\alpha/3, 1-2\alpha/3, \alpha/3)$ for $1 \le \alpha \le 3/2$ and $(1/2, 0, 1/2)$ for $\alpha \ge 3/2$) closes the bidirectional sandwich $L(\alpha) \le C^*(\alpha) \le U(\alpha)$ to within $U(\alpha) - L(\alpha) \le 2/3$ bits/copy everywhere (\texttt{ec\_bidirectional\_uncertainty\_le\_two\_thirds}), with exact normalized compatibility cost
 \[
-  R_{E(\mathbb{F}_p)} \ge \frac{4}{3}\log_2 p - \frac{2}{3} - o(1) \qquad \text{vs.} \qquad R_{\mathrm{line}} = \log_2 p,
+  C^*(\alpha) - C_{\mathrm{local}}(\alpha) = \max\!\left(0,\; \frac{3 - 2\alpha}{3}\right)\log_2 p + O(1) \qquad (\texttt{ec\_compatibility\_cost\_sharp\_transition}),
 \]
-even though deleting any single stage leaves identical uniform marginals. At secp256k1 scale ($p \approx 2^{256}$), this imposes an unconditional $+84.67$ bits/copy ambient representation tax ($340.67$ vs.\ $256.00$ bits/copy).
+vanishing sharply at the critical repair threshold $\alpha^* = 3/2$ (`384` bits/copy on secp256k1: $L=U=256.00$ bits, zero compatibility cost; verified end-to-end across 25/25 traces on $y^2=x^3+7$ over $\mathbb{F}_{101}$).
 
 \paragraph{Optimal-rate binary threshold ECC/PQC custody.}
 In \texttt{EllipticCurveStorageBarrier.lean}, we also formalize the affine-plane and orthogonal-array rigidity bounds (\texttt{threshold\_pair\_direction\_bound}, \texttt{threshold\_t\_team\_direction\_bound}), proving $k_{\min} = 2\lceil\log_2(m-1)\rceil$ (rate $1/2$) for 2-of-$m$ and $k_{\min} = 3\lceil\log_2(m-2)\rceil$ (rate $1/3$) for 3-of-$m$ binary secret sharing, verified constructively over $\mathrm{GF}(2^b)$ across all 136 pairs (2-of-17) and all 816 triples (3-of-18 hyperovals).
 
 \section{Complete Lean 4 Verification Manifest}
-Table~\ref{tab:manifest} lists all 16 verified submodules in \texttt{PQCATG} (plus \texttt{PQCATG.lean}, 28 lines), totaling 3,313 lines and 75 audited headline theorems.
+Table~\ref{tab:manifest} lists all 18 verified submodules in \texttt{PQCATG} (plus \texttt{PQCATG.lean}, 30 lines), totaling 3,651 lines and 85 audited headline theorems.
 
 \begin{table}[h]
 \centering
@@ -214,9 +214,11 @@ Lean 4 Module & Lines & Headline Verified Theorems (Count) \\
 \texttt{LinearScheduleCompression.lean} & 133 & Disjoint-interval LB, $O(m^2)$ DP optimality, subgroup-index tower (5) \\
 \texttt{MomentLeakageAmbiguity.lean} & 157 & Prop~1--2 storage laws, 3rd-order top-2 \& PTE-3 $H_\infty$ blindness (5) \\
 \texttt{EllipticCurveStorageBarrier.lean} & 276 & Exact $|E \cap (E+\Delta)| \le 4$ overlap, threshold custody rigidity (6) \\
+\texttt{UnionKummerAttack.lean} & 195 & Degree-$4K$ union break of 2-frame $\{I_4,H_4\}$ masking, $K\ge 6$ threshold (5) \\
+\texttt{EllipticCurvePhaseDiagram.lean} & 141 & Exact 3-job bidirectional phase diagram, $\alpha^*=3/2$, $U-L \le 2/3$ (5) \\
 \bottomrule
 \end{tabular}
-\caption{Complete verified \texttt{PQCATG} Lean 4 suite (16 submodules + 28-line root = 3,313 lines; 75 audited theorems; \texttt{leanchecker --verbose --fresh PQCATG} exit~0).}
+\caption{Complete verified \texttt{PQCATG} Lean 4 suite (18 submodules + 30-line root = 3,651 lines; 85 audited theorems; \texttt{leanchecker --verbose --fresh PQCATG} exit~0).}
 \label{tab:manifest}
 \end{table}
 

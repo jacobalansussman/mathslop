@@ -31,6 +31,8 @@ for f in \
   PQCATG/LinearScheduleCompression.lean \
   PQCATG/MomentLeakageAmbiguity.lean \
   PQCATG/EllipticCurveStorageBarrier.lean \
+  PQCATG/UnionKummerAttack.lean \
+  PQCATG/EllipticCurvePhaseDiagram.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -116,6 +118,16 @@ import PQCATG
 #print axioms PQCATG.EllipticCurveStorageBarrier.ec_translate_overlap_le_four_v_eq_zero
 #print axioms PQCATG.EllipticCurveStorageBarrier.threshold_pair_direction_bound
 #print axioms PQCATG.EllipticCurveStorageBarrier.threshold_t_team_direction_bound
+#print axioms PQCATG.UnionKummerAttack.union_kummer_product_vanishes
+#print axioms PQCATG.UnionKummerAttack.union_kummer_2frame_v4_scale_invariant
+#print axioms PQCATG.UnionKummerAttack.union_kummer_2frame_sign_blind_invariant
+#print axioms PQCATG.UnionKummerAttack.union_kummer_2frame_hadamard_break
+#print axioms PQCATG.UnionKummerAttack.kframe_monomial_count_threshold
+#print axioms PQCATG.EllipticCurvePhaseDiagram.ec_3job_feasible_conflict_regime
+#print axioms PQCATG.EllipticCurvePhaseDiagram.ec_3job_feasible_repaired_regime
+#print axioms PQCATG.EllipticCurvePhaseDiagram.ec_phase_rate_matches_envelope
+#print axioms PQCATG.EllipticCurvePhaseDiagram.ec_compatibility_cost_sharp_transition
+#print axioms PQCATG.EllipticCurvePhaseDiagram.ec_bidirectional_uncertainty_le_two_thirds
 EOF
 lake env lean "$TMP_AX"
 

@@ -130,9 +130,9 @@ start("01 / Overview & Verification Standard",
 
 par("<b>Author:</b> Jacob A. Sussman (AI-assisted research draft, <font name='Courier'>mathslop/papers/pqc-atg</font>). "
     "All core theorems are kernel-verified in Lean 4 (<font name='Courier'>v4.37.1</font>, Mathlib <font name='Courier'>58f6e1ab</font>) "
-    "across <b>16 submodules + root export (3,313 lines, 75 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
+    "across <b>18 submodules + root export (3,651 lines, 85 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
     "zero custom axioms, strict <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, and fresh replay via "
-    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 19 Python 3.9+ stdlib experiments pass with assertions.",
+    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 21 Python 3.9+ stdlib experiments pass with assertions.",
     sz=10.3, lead=13.8, gap=8)
 
 par("<b>Honest Security Verdict.</b> None of the active NIST Round 2/3 public-key parameter sets we audited "
@@ -152,14 +152,14 @@ table([
      "GL-equivariant slope filtrations; shrunk-subspace ker M &le; U recovery even with trivial SpaceAdj; ALTEQ centroid conjugacy & n=6 split.",
      "1 module (6 thms)"],
     ["3. Kummer Side-Channel", "SQIsign2D, FESTA (live C/Rust)",
-     "Exact H4 frame covariance & C0&middot;C0'=256 involution prove projective/sign/V4 & cached H4 fail in O(1); per-call Sp4(F2) defends.",
-     "3 modules (13 thms)"],
+     "H4 covariance &amp; degree-8/16 union break prove static H4 AND per-call 2-frame {I4,H4} fail (14 / 45 pts); need K &ge; 6 Sp4(F2) frames.",
+     "4 modules (18 thms)"],
     ["4. Probing, Moments & Schedules", "Masking, TVLA, Cold-Boot, MPC-itH",
      "Disjoint & overlapping-&kappa;&sup2; adaptive parity probing bounds; 3rd-order TVLA min-entropy blindness; O(m&sup2;) DP linear/Z2k scheduling; 32-bit nonlinear cold-boot recovery.",
      "4 modules (22 thms)"],
     ["5. Optimal Rep. for ECDLP & Custody", "secp256k1, 2-of-m & 3-of-m Custody",
-     "Exact |E &cap; (E+&Delta;)| &le; 4 yields unconditional 4/3 ambient storage barrier (&ge;340.67 vs 256 bits/copy); sharp binary MDS/hyperoval custody.",
-     "2 modules (11 thms)"],
+     "Exact |E &cap; (E+&Delta;)| &le; 4 + 3-job codec closes bidirectional phase diagram U-L &le; 2/3 bits (&alpha;*=3/2); sharp hyperoval custody.",
+     "3 modules (16 thms)"],
 ], [106, 108, 212, 80], font_sz=8.2)
 
 par("<b>Literature Attribution.</b> Characteristic-2 exterior/wedge attacks and divided-power / Schur-Macaulay extensions on UOV, MAYO, SNOVA, "
@@ -261,8 +261,12 @@ par("<b>Theorem 4.1 (Exact Kummer Frame-Covariance, Involution &amp; Per-Call De
     "2. <i>Static / cached H<sub>4</sub> fails:</i> K(F',G',H',E'; H<sub>4</sub> P) = (256/C<sub>0</sub>)&middot;K(F,G,H,E; P) "
     "(<font name='Courier'>hadamard4_kummer_frame_covariance</font>), with exact involution C<sub>0</sub>&middot;C<sub>0</sub>' = 256 and (F'',G'',H'',E'') = (F,G,H,E) "
     "(<font name='Courier'>hadamard4_consts_involution</font>). Recovering the static dual surface immediately recovers the secret surface!<br/>"
-    "3. <i>Per-call Sp<sub>4</sub>(F<sub>2</sub>) defends:</i> Fresh per-call frame switching destroys the fixed-surface blind quartic kernel "
-    "(<font name='Courier'>per_call_symplectic_breaks_fixed_quartic</font>; verified rk=11/11, ker=0 across 3/3 trials).",
+    "3. <i>Per-call 2-frame {I<sub>4</sub>, H<sub>4</sub>} STILL FAILS at degree 8/16 (<font name='Courier'>UnionKummerAttack.lean</font>):</i> "
+    "Although 2-frame switching beats degree-4 linearization (<font name='Courier'>per_call_symplectic_breaks_fixed_quartic</font>), every point lies on "
+    "K<sub>1</sub>&middot;K<sub>2</sub>=0 (15-dim V<sub>4</sub> space: <b>14 pts recover exact (F,G,H,E)</b>, 3/3 trials!), and even with random (&plusmn;1)<sup>4</sup> "
+    "sign flips, scaling &amp; V<sub>4</sub> swaps, every point vanishes on a fixed <b>46-monomial degree-16</b> polynomial "
+    "(<font name='Courier'>union_kummer_2frame_hadamard_break</font>, broken in &le;45 &lt;&lt; 128 pts!). Since C(5+4,4)=126 &lt; 128 &lt; 210=C(6+4,4) "
+    "(<font name='Courier'>kframe_monomial_count_threshold</font>), defending a 128-pt <font name='Courier'>theta_DBL_iter</font> loop requires <b>K &ge; 6 distinct Sp<sub>4</sub>(F<sub>2</sub>) frames</b>!",
     shade=True)
 
 sub("Live Reference Code Audit (SQIsign/the-sqisign & Theta-Rust, 22 Dec 2026)")
@@ -374,20 +378,20 @@ par("<b>Theorem 7.1 (Uniform Elliptic-Curve Translation Overlap &le; 4; <font na
     "(<font name='Courier'>ec_translate_overlap_le_four_v_ne_zero</font>, <font name='Courier'>ec_translate_overlap_le_four_v_eq_zero</font>).",
     shade=True)
 
-sub("Consequence: Unconditional 4/3 Ambient Storage Tax on secp256k1 (bridge6)")
-par("Plugging &mu;(E) &le; 4 and N = |E(F<sub>p</sub>)| = p + O(&radic;p) into the generalized cubic operator inequality of "
-    "<font name='Courier'>Strategies-in-sequence.pdf</font> Lemma 7 gives ||M<sub>E</sub>f||<sub>3</sub> &le; (&mu;(N + 3p<sup>2/3</sup>))<sup>1/3</sup>||f||<sub>3/2</sub> "
-    "(verified empirically across 30/30 trials on y&sup2;=x&sup3;+7 over F<sub>19</sub>) and proves the unconditional multi-stage storage lower bound "
-    "<b>R<sub>E(Fp)</sub> &ge; (4/3)log<sub>2</sub>p - 2/3 - o(1)</b> vs. <b>R<sub>line</sub> = log<sub>2</sub>p</b>&mdash;even though deleting any single stage "
-    "yields identical uniform marginals and arbitrary nonlinear block coding is allowed!")
+sub("Bidirectional Budget-Phase Diagram & Critical Repair Threshold (bridge6 & bridge8)")
+par("Combining our Lean-proved &mu;(E) &le; 4 with a matching bottom-up 3-job streaming encoder (<font name='Courier'>EllipticCurvePhaseDiagram.lean</font>: "
+    "fractions (&alpha;/3, 1-2&alpha;/3, &alpha;/3) for 1 &le; &alpha; &le; 3/2 and (1/2, 0, 1/2) for &alpha; &ge; 3/2) closes the bidirectional sandwich "
+    "<b>L(&alpha;) &le; C*(&alpha;) &le; U(&alpha;)</b> to within <b>U - L &le; 2/3 bits/copy everywhere</b> (<font name='Courier'>ec_bidirectional_uncertainty_le_two_thirds</font>), "
+    "with exact compatibility cost <b>max(0, (3-2&alpha;)/3)&middot;log<sub>2</sub>p</b> vanishing sharply at <b>&alpha;* = 3/2</b> (384 bits/copy on secp256k1; "
+    "verified end-to-end across 25/25 traces on y&sup2;=x&sup3;+7 over F<sub>101</sub>)!")
 
 table([
-    ["Curve / Scale", "Exact Max Overlap &mu;", "Linear Target R_line", "Elliptic Target R_E LB", "Ratio / Tax"],
-    ["y^2 = x^3 + 7 (p = 31, 61, 101)", "EXACT &mu; = 4 &le; 4 (sharp!)", "4.95 / 5.93 / 6.66 b", "5.92 / 6.98 / 7.97 b", "~1.20x (finite p)"],
-    ["y^2 = x^3 + 3x + 5 (p = 67)", "EXACT &mu; = 4 &le; 4", "6.066 bits/copy", "7.344 bits/copy", "1.211x"],
-    ["Asymptotic 128-bit prime", "&mu; &le; 4 (Lean-proved)", "128.00 bits/copy", "&ge; 170.00 bits/copy", "+42.00 b (1.328x)"],
-    ["secp256k1 scale (p &approx; 2^256)", "&mu; &le; 4 (Lean-proved)", "256.00 bits/copy", "&ge; 340.67 bits/copy", "+84.67 b (1.331x &rarr; 4/3)"],
-], [142, 108, 86, 86, 84], font_sz=8.2)
+    ["secp256k1 Packet Rate &alpha;", "Top-Down LB L(&alpha;)", "Bottom-Up 3-Job U(&alpha;)", "Uncertainty U-L", "Compatibility Cost"],
+    ["&alpha; = 1.000 (256.0 b/copy)", "340.67 bits/copy", "341.33 bits/copy (4/3x)", "0.67 bits", "+85.33 bits/copy"],
+    ["&alpha; = 1.250 (320.0 b/copy)", "298.00 bits/copy", "298.67 bits/copy (7/6x)", "0.67 bits", "+42.67 bits/copy"],
+    ["&alpha; = 1.500 (CRITICAL &alpha;*)", "256.00 bits/copy", "256.00 bits/copy (1.0x)", "0.00 bits (EXACT)", "+0.00 bits (REPAIRED!)"],
+    ["&alpha; = 2.000 (512.0 b/copy)", "256.00 bits/copy", "256.00 bits/copy (1.0x)", "0.00 bits (EXACT)", "+0.00 bits"],
+], [134, 92, 110, 82, 88], font_sz=8.1)
 
 sub("Optimal-Rate Binary Threshold ECC/PQC Key Custody (Theorems 8 & 9)")
 par("In <font name='Courier'>EllipticCurveStorageBarrier.lean</font>, we formalize the affine-plane and orthogonal-array rigidity inequalities "
@@ -400,14 +404,14 @@ end()
 
 # ================= PAGE 8: COMPLETE VERIFICATION MANIFEST =================
 start("08 / Verification Manifest",
-      "Complete Lean 4 Kernel Audit (75 Theorems, 19 Python Experiments)")
+      "Complete Lean 4 Kernel Audit (85 Theorems, 21 Python Experiments)")
 
 par("Every theorem in this paper is machine-verified under <font name='Courier'>papers/pqc-atg/lean/</font> via "
     "<font name='Courier'>scripts/verify.sh</font> (full transcript in <font name='Courier'>verification.log</font>): "
     "<b>0 errors, 0 warnings</b> under <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, "
     "<b>0 cheat tokens</b>, <font name='Courier'>#print axioms</font> strictly within "
     "<font name='Courier'>[propext, Classical.choice, Quot.sound]</font>, and <font name='Courier'>lake env leanchecker --verbose --fresh PQCATG</font> exit 0.",
-    sz=10.0, lead=13.5)
+    sz=9.6, lead=13.0)
 
 table([
     ["Lean 4 Submodule (PQCATG.*)", "Lines", "Thms", "Core Verified Content"],
@@ -419,7 +423,7 @@ table([
     ["ExteriorCartanSyzygies.lean", "300", "6", "Cartan bifurcation, char-2 Polar-Incidence collapse on W0"],
     ["OilPluckerSoundness.lean", "298", "5", "Koszul wedge^2=0, four-family Oil Plucker vanishing"],
     ["DividedPowerWedge.lean", "280", "4", "Char-2 Alt2^2=0, O(rho) Darboux e2 recursion, Pfaffian vanishing"],
-    ["KummerSymplecticDefense.lean", "178", "4", "H4 frame covariance, C0*C0'=256 involution, per-call defense"],
+    ["KummerSymplecticDefense.lean", "178", "4", "H4 frame covariance, C0*C0'=256 involution, deg-4 defense"],
     ["QRUOVCompanionSplit.lean", "116", "4", "QR-UOV 4-tensor companion intertwiner, SNOVA odd-prime closure"],
     ["MEDSAlteqFiltration.lean", "144", "6", "MEDS slope equivariance, ker M <= U, ALTEQ centroid conjugacy"],
     ["EndBitLeakageDuality.lean", "234", "6", "Disjoint & overlapping-kappa^2 Lemma 1, adaptive d-parity probing"],
@@ -427,12 +431,14 @@ table([
     ["LinearScheduleCompression.lean", "133", "5", "Disjoint-interval LB, O(m^2) DP optimality, subgroup-index tower"],
     ["MomentLeakageAmbiguity.lean", "157", "5", "Prop 1-2 storage laws, 3rd-order top-2 & PTE-3 H_inf blindness"],
     ["EllipticCurveStorageBarrier.lean", "276", "6", "Exact |E cap (E+Delta)| <= 4 overlap, threshold custody rigidity"],
-    ["PQCATG.lean (root) — TOTAL", "3,313", "75", "17 files (all <= 300 lines), leanchecker --verbose --fresh exit 0"],
-], [156, 36, 32, 282], font_sz=7.9)
+    ["UnionKummerAttack.lean", "195", "5", "Deg-8/16 union break of 2-frame {I4,H4} masking, K >= 6 threshold"],
+    ["EllipticCurvePhaseDiagram.lean", "141", "5", "Exact 3-job bidirectional phase diagram, alpha*=3/2, U-L <= 2/3"],
+    ["PQCATG.lean (root) — TOTAL", "3,651", "85", "19 files (all <= 300 lines), leanchecker --verbose --fresh exit 0"],
+], [156, 36, 32, 282], font_sz=7.5)
 
 par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~37s, Python 3.9+ stdlib only, "
-    "19 scripts with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib). "
-    "Held inside <font name='Courier'>jacobalansussman/mathslop</font> as a working research manuscript.", shade=True, sz=9.6, lead=13.0)
+    "21 scripts with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib). "
+    "Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.", shade=True, sz=9.4, lead=12.6)
 end()
 
 c.save()

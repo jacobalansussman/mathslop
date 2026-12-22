@@ -16,6 +16,8 @@ public import PQCATG.DualCutWidthDuality
 public import PQCATG.LinearScheduleCompression
 public import PQCATG.MomentLeakageAmbiguity
 public import PQCATG.EllipticCurveStorageBarrier
+public import PQCATG.UnionKummerAttack
+public import PQCATG.EllipticCurvePhaseDiagram
 
 @[expose] public section
 
