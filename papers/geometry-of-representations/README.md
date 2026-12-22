@@ -4,6 +4,8 @@ What information must survive a change of representation so that the next operat
 
 This track studies three related problems. Which distinctions can we discard? Which summaries can coexist when two tasks draw on the same object? How much work does it take to change from one useful representation to another?
 
+[Research goal and five open directions](../../RESEARCH-GOAL.md) · [Project index](../../README.md)
+
 ## Research notes
 
 | # | Note | Result | Reproduce |

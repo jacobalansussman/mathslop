@@ -4,6 +4,10 @@ Small mathematical research notes, half-finished arguments and reproducible expe
 
 These are AI-assisted working drafts. A passing computation checks the example it ran. The general arguments are open for review, and some results may already be known.
 
+## Research goal
+
+[The Geometry of Optimal Representations](RESEARCH-GOAL.md) asks when locally efficient solutions can work together and how much it costs when they conflict. Follow the [papers and reproducible experiments](papers/geometry-of-representations/) for the first concrete tests.
+
 ## Papers
 
 | Note | Files | Status |
