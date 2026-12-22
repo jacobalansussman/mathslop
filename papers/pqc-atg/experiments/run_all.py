@@ -16,6 +16,8 @@ import front3_snova_and_qruov_audit
 import bridge1_meds_alteq_slope_commutant
 import bridge2_endbit_probing_leakage_duality
 import bridge3_dual_cutwidth_coldboot_cipher
+import bridge4_linear_schedule_and_torsion_compression
+import bridge5_moment_leakage_ambiguity
 
 
 def main():
@@ -35,7 +37,9 @@ def main():
     bridge1_meds_alteq_slope_commutant.main()
     bridge2_endbit_probing_leakage_duality.main()
     bridge3_dual_cutwidth_coldboot_cipher.main()
-    print("\nALL 16 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-3) PASSED.")
+    bridge4_linear_schedule_and_torsion_compression.main()
+    bridge5_moment_leakage_ambiguity.main()
+    print("\nALL 18 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-5) PASSED.")
 
 
 if __name__ == "__main__":

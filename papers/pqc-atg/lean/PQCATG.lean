@@ -13,6 +13,8 @@ public import PQCATG.QRUOVCompanionSplit
 public import PQCATG.MEDSAlteqFiltration
 public import PQCATG.EndBitLeakageDuality
 public import PQCATG.DualCutWidthDuality
+public import PQCATG.LinearScheduleCompression
+public import PQCATG.MomentLeakageAmbiguity
 
 @[expose] public section
 

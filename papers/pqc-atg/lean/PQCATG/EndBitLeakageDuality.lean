@@ -78,6 +78,58 @@ theorem disjoint_support_normSq_sum {M : ℕ} (G : Fin M → ι → ℝ)
   simp_rw [hpt]
   exact Finset.sum_comm
 
+private lemma cauchy_schwarz_sq {M : ℕ} (a b c : Fin M → ℝ)
+    (hb : ∀ s, 0 ≤ b s) (hc : ∀ s, 0 ≤ c s) (habc : ∀ s, (a s) ^ 2 ≤ b s * c s) :
+    (∑ s : Fin M, a s) ^ 2 ≤ (∑ s : Fin M, b s) * (∑ s : Fin M, c s) := by
+  have hpair : ∀ s t : Fin M, 2 * (a s * a t) ≤ b s * c t + b t * c s := by
+    intro s t
+    have h1 : (a s * a t) ^ 2 ≤ (b s * c s) * (b t * c t) := by
+      have hsq : (a s * a t) ^ 2 = (a s) ^ 2 * (a t) ^ 2 := by ring
+      rw [hsq]
+      exact mul_le_mul (habc s) (habc t) (sq_nonneg _) (mul_nonneg (hb s) (hc s))
+    have h2 : 4 * ((b s * c s) * (b t * c t)) ≤ (b s * c t + b t * c s) ^ 2 := by
+      nlinarith [sq_nonneg (b s * c t - b t * c s)]
+    have h3 : (2 * (a s * a t)) ^ 2 ≤ (b s * c t + b t * c s) ^ 2 := by nlinarith
+    have hnn : 0 ≤ b s * c t + b t * c s :=
+      add_nonneg (mul_nonneg (hb s) (hc t)) (mul_nonneg (hb t) (hc s))
+    nlinarith
+  have hsum : ∑ s : Fin M, ∑ t : Fin M, 2 * (a s * a t) ≤
+      ∑ s : Fin M, ∑ t : Fin M, (b s * c t + b t * c s) :=
+    Finset.sum_le_sum fun s _ => Finset.sum_le_sum fun t _ => hpair s t
+  have hlhs : ∑ s : Fin M, ∑ t : Fin M, 2 * (a s * a t) = 2 * (∑ s : Fin M, a s) ^ 2 := by
+    rw [sq, Finset.sum_mul, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun s _ => ?_
+    rw [Finset.mul_sum, Finset.mul_sum]
+  have hrhs : ∑ s : Fin M, ∑ t : Fin M, (b s * c t + b t * c s) =
+      2 * ((∑ s : Fin M, b s) * (∑ t : Fin M, c t)) := by
+    simp_rw [Finset.sum_add_distrib]
+    have h1 : ∑ s : Fin M, ∑ t : Fin M, b s * c t = (∑ s : Fin M, b s) * (∑ t : Fin M, c t) := by
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl fun s _ => (Finset.mul_sum Finset.univ c (b s)).symm
+    have h2 : ∑ s : Fin M, ∑ t : Fin M, b t * c s = (∑ s : Fin M, b s) * (∑ t : Fin M, c t) := by
+      rw [Finset.sum_comm]
+      exact h1
+    linarith
+  linarith
+
+/-- **Theorem 2a (`EndBit-duality` §3 & `EndBit-spectrum` — Overlapping-Branch Cancellation Bound):**
+Even WITHOUT disjoint supports (allowing arbitrary overlapping branches with cancellation energy
+`E = ∑ s, ‖G_s‖² = κ² · ‖∑ s, G_s‖²`), every cut-grouped sum satisfies:
+  `⟨F, ∑ s, G_s⟩² ≤ ‖F‖² · (∑ s, ‖G_s‖²) · (∑ s, P_s)`.
+Hence beating the disjoint cut width forces an exponentially large cancellation factor `κ²`! -/
+theorem endbit_overlapping_branch_corr_bound {M : ℕ} (F : ι → ℝ) (G : Fin M → ι → ℝ)
+    (P : Fin M → ℝ) (hP : ∀ s, 0 ≤ P s)
+    (hcut : ∀ s : Fin M, (innerR F (G s)) ^ 2 ≤ normSq F * normSq (G s) * P s) :
+    (innerR F (fun x => ∑ s : Fin M, G s x)) ^ 2 ≤
+      normSq F * (∑ s : Fin M, normSq (G s)) * (∑ s : Fin M, P s) := by
+  rw [innerR_sum_right]
+  have hmain := cauchy_schwarz_sq (fun s => innerR F (G s)) (fun s => normSq F * normSq (G s)) P
+    (fun s => mul_nonneg (normSq_nonneg F) (normSq_nonneg (G s))) hP hcut
+  have hfac : (∑ s : Fin M, normSq F * normSq (G s)) = normSq F * (∑ s : Fin M, normSq (G s)) :=
+    (Finset.mul_sum Finset.univ (fun s => normSq (G s)) (normSq F)).symm
+  rw [hfac] at hmain
+  exact hmain
+
 /-- **Theorem 2 (`EndBit-duality` Lemma 1 — Adaptive Cut-Grouping Correlation Bound):**
 Group adaptive disjoint branches by their expensive cut `s ∈ Fin M`. If each group sum `G_s`
 satisfies the singular-mass bound `⟨F, G_s⟩² ≤ ‖F‖² · ‖G_s‖² · P_s`, then
@@ -88,50 +140,8 @@ theorem endbit_lemma1_grouped_corr_bound {M : ℕ} (F : ι → ℝ) (G : Fin M �
     (hcut : ∀ s : Fin M, (innerR F (G s)) ^ 2 ≤ normSq F * normSq (G s) * P s) :
     (innerR F (fun x => ∑ s : Fin M, G s x)) ^ 2 ≤
       normSq F * normSq (fun x => ∑ s : Fin M, G s x) * (∑ s : Fin M, P s) := by
-  rw [innerR_sum_right, disjoint_support_normSq_sum G hdisj]
-  -- By Cauchy-Schwarz on `∑_s |innerR F (G s)|` paired with `√(normSq F * normSq (G s)) * √(P s)`:
-  -- Avoid square roots completely by proving the elementary algebraic Cauchy-Schwarz:
-  -- `(∑_s a_s)² ≤ (∑_s b_s) * (∑_s P_s)` whenever `a_s² ≤ b_s * P_s` and `b_s, P_s ≥ 0`!
-  have hcs : ∀ (a b c : Fin M → ℝ), (∀ s, 0 ≤ b s) → (∀ s, 0 ≤ c s) →
-      (∀ s, (a s) ^ 2 ≤ b s * c s) →
-      (∑ s : Fin M, a s) ^ 2 ≤ (∑ s : Fin M, b s) * (∑ s : Fin M, c s) := by
-    intro a b c hb hc habc
-    have hpair : ∀ s t : Fin M, 2 * (a s * a t) ≤ b s * c t + b t * c s := by
-      intro s t
-      have h1 : (a s * a t) ^ 2 ≤ (b s * c s) * (b t * c t) := by
-        have hsq : (a s * a t) ^ 2 = (a s) ^ 2 * (a t) ^ 2 := by ring
-        rw [hsq]
-        exact mul_le_mul (habc s) (habc t) (sq_nonneg _) (mul_nonneg (hb s) (hc s))
-      have h2 : 4 * ((b s * c s) * (b t * c t)) ≤ (b s * c t + b t * c s) ^ 2 := by
-        nlinarith [sq_nonneg (b s * c t - b t * c s)]
-      have h3 : (2 * (a s * a t)) ^ 2 ≤ (b s * c t + b t * c s) ^ 2 := by nlinarith
-      have hnn : 0 ≤ b s * c t + b t * c s :=
-        add_nonneg (mul_nonneg (hb s) (hc t)) (mul_nonneg (hb t) (hc s))
-      nlinarith
-    have hsum : ∑ s : Fin M, ∑ t : Fin M, 2 * (a s * a t) ≤
-        ∑ s : Fin M, ∑ t : Fin M, (b s * c t + b t * c s) :=
-      Finset.sum_le_sum fun s _ => Finset.sum_le_sum fun t _ => hpair s t
-    have hlhs : ∑ s : Fin M, ∑ t : Fin M, 2 * (a s * a t) = 2 * (∑ s : Fin M, a s) ^ 2 := by
-      rw [sq, Finset.sum_mul, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun s _ => ?_
-      rw [Finset.mul_sum, Finset.mul_sum]
-    have hrhs : ∑ s : Fin M, ∑ t : Fin M, (b s * c t + b t * c s) =
-        2 * ((∑ s : Fin M, b s) * (∑ t : Fin M, c t)) := by
-      simp_rw [Finset.sum_add_distrib]
-      have h1 : ∑ s : Fin M, ∑ t : Fin M, b s * c t = (∑ s : Fin M, b s) * (∑ t : Fin M, c t) := by
-        rw [Finset.sum_mul]
-        exact Finset.sum_congr rfl fun s _ => (Finset.mul_sum Finset.univ c (b s)).symm
-      have h2 : ∑ s : Fin M, ∑ t : Fin M, b t * c s = (∑ s : Fin M, b s) * (∑ t : Fin M, c t) := by
-        rw [Finset.sum_comm]
-        exact h1
-      linarith
-    linarith
-  have hmain := hcs (fun s => innerR F (G s)) (fun s => normSq F * normSq (G s)) P
-    (fun s => mul_nonneg (normSq_nonneg F) (normSq_nonneg (G s))) hP hcut
-  have hfac : (∑ s : Fin M, normSq F * normSq (G s)) = normSq F * (∑ s : Fin M, normSq (G s)) :=
-    (Finset.mul_sum Finset.univ (fun s => normSq (G s)) (normSq F)).symm
-  rw [hfac] at hmain
-  exact hmain
+  rw [disjoint_support_normSq_sum G hdisj]
+  exact endbit_overlapping_branch_corr_bound F G P hP hcut
 
 /-- Projection lemma: relative error `‖F - G‖² ≤ ε² ‖F‖²` forces squared correlation
 `⟨F, G⟩² ≥ (1 - ε²) ‖F‖² ‖G‖²`. -/

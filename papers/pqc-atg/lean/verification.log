@@ -1,8 +1,7 @@
 === 1. Lake build ===
-✔ [4111/4117] Built PQCATG.DualCutWidthDuality (1.7s)
-✔ [4113/4117] Built PQCATG.EndBitLeakageDuality (2.8s)
-✔ [4115/4117] Built PQCATG (1.5s)
-Build completed successfully (4117 jobs).
+✔ [4117/4121] Built PQCATG.LinearScheduleCompression (1.7s)
+✔ [4119/4121] Built PQCATG (1.4s)
+Build completed successfully (4121 jobs).
 === 2. Zero-cheat token scan ===
 ZERO cheat tokens found.
 === 3. Strict -DautoImplicit=false -DwarningAsError=true ===
@@ -19,6 +18,8 @@ ZERO cheat tokens found.
   Checking PQCATG/MEDSAlteqFiltration.lean ...
   Checking PQCATG/EndBitLeakageDuality.lean ...
   Checking PQCATG/DualCutWidthDuality.lean ...
+  Checking PQCATG/LinearScheduleCompression.lean ...
+  Checking PQCATG/MomentLeakageAmbiguity.lean ...
   Checking PQCATG.lean ...
 === 4. #print axioms audit ===
 'PQCATG.BlindKummerIsogeny.kummer_blind_v4_sign_scale_invariant' depends on axioms: [propext,
@@ -95,6 +96,9 @@ ZERO cheat tokens found.
 'PQCATG.MEDSAlteqFiltration.alteq_self_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PQCATG.MEDSAlteqFiltration.alteq_centroid_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PQCATG.EndBitLeakageDuality.disjoint_support_normSq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.EndBitLeakageDuality.endbit_overlapping_branch_corr_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'PQCATG.EndBitLeakageDuality.endbit_lemma1_grouped_corr_bound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -111,6 +115,24 @@ ZERO cheat tokens found.
 'PQCATG.DualCutWidthDuality.dual_cut_width_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PQCATG.DualCutWidthDuality.fourier_unique_solution_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PQCATG.DualCutWidthDuality.weighted_centroid_lower_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.LinearScheduleCompression.schedule_disjoint_interval_lb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.LinearScheduleCompression.dp_schedule_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.LinearScheduleCompression.dp_schedule_meets_demands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.LinearScheduleCompression.dp_schedule_total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.LinearScheduleCompression.pgroup_coset_index_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.MomentLeakageAmbiguity.supplementary_storage_pigeonhole_lb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.MomentLeakageAmbiguity.fiber_card_composition_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.MomentLeakageAmbiguity.fiber_card_prod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.MomentLeakageAmbiguity.moment3_blindness_top2_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.MomentLeakageAmbiguity.moment3_blindness_min_entropy_separation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 === 5. Fresh independent kernel replay (leanchecker) ===
