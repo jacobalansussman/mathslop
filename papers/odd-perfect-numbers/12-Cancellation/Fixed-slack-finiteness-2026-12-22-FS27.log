@@ -1,0 +1,7 @@
+Euler-shaped samples {'deficient': 27606, 'nondeficient': 1118, 'outside_charge': 28704, 'shared_F': 2986, 'shared_M': 1726, 'total': 28725}
+truncations (limit, omission, empty interval) [(1, 0, 2), (1, 0, 1), (0, 1, 0), (1, 0, 1), (0, 0, 1)]
+disjoint square extensions with cost +2 442
+normalized dyadic checks 4846 tangent tests 10000 Pell y <= 20000 [1, 13, 181, 2521]
+first cutoff indices n (d=2, k=0..3) [15, 27, 248, 10947]
+toy forests 120 discovery orders 25791991
+PASS finite checks only. No evaluation of K_d, no formal proof.
