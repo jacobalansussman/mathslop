@@ -21,6 +21,8 @@ import bridge5_moment_leakage_ambiguity
 import bridge6_ecdlp_optimal_representation_barrier
 import bridge7_union_kummer_sp4_break
 import bridge8_ec_exact_phase_diagram
+import bridge9_optimal_rep_metatheory
+import bridge10_sqisign_sp4_molien_and_bench
 
 
 def main():
@@ -45,7 +47,9 @@ def main():
     bridge6_ecdlp_optimal_representation_barrier.main()
     bridge7_union_kummer_sp4_break.main()
     bridge8_ec_exact_phase_diagram.main()
-    print("\nALL 21 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-8) PASSED.")
+    bridge9_optimal_rep_metatheory.main()
+    bridge10_sqisign_sp4_molien_and_bench.main()
+    print("\nALL 23 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-10) PASSED.")
 
 
 if __name__ == "__main__":

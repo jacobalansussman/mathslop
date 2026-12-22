@@ -18,6 +18,8 @@ public import PQCATG.MomentLeakageAmbiguity
 public import PQCATG.EllipticCurveStorageBarrier
 public import PQCATG.UnionKummerAttack
 public import PQCATG.EllipticCurvePhaseDiagram
+public import PQCATG.OptimalRepMetatheory
+public import PQCATG.SQIsignSp4Masking
 
 @[expose] public section
 

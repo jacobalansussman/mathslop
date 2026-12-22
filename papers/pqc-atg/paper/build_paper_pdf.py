@@ -130,9 +130,9 @@ start("01 / Overview & Verification Standard",
 
 par("<b>Author:</b> Jacob A. Sussman (AI-assisted research draft, <font name='Courier'>mathslop/papers/pqc-atg</font>). "
     "All core theorems are kernel-verified in Lean 4 (<font name='Courier'>v4.37.1</font>, Mathlib <font name='Courier'>58f6e1ab</font>) "
-    "across <b>18 submodules + root export (3,651 lines, 85 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
+    "across <b>20 submodules + root export (4,097 lines, 97 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
     "zero custom axioms, strict <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, and fresh replay via "
-    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 21 Python 3.9+ stdlib experiments pass with assertions.",
+    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 23 Python 3.9+ stdlib experiments (+ compiled C99 NIST-I bench) pass.",
     sz=10.3, lead=13.8, gap=8)
 
 par("<b>Honest Security Verdict.</b> None of the active NIST Round 2/3 public-key parameter sets we audited "
@@ -152,14 +152,14 @@ table([
      "GL-equivariant slope filtrations; shrunk-subspace ker M &le; U recovery even with trivial SpaceAdj; ALTEQ centroid conjugacy & n=6 split.",
      "1 module (6 thms)"],
     ["3. Kummer Side-Channel", "SQIsign2D, FESTA (live C/Rust)",
-     "H4 covariance &amp; degree-8/16 union break prove static H4 AND per-call 2-frame {I4,H4} fail (14 / 45 pts); need K &ge; 6 Sp4(F2) frames.",
-     "4 modules (18 thms)"],
+     "H4 covariance, deg-8/16 break (K=2), &amp; Molien+S4 collapse (495&rarr;85&rarr;69, breaking K=8 diag in 68 pts!); mult-free K=6/15 C bench.",
+     "5 modules (24 thms)"],
     ["4. Probing, Moments & Schedules", "Masking, TVLA, Cold-Boot, MPC-itH",
      "Disjoint & overlapping-&kappa;&sup2; adaptive parity probing bounds; 3rd-order TVLA min-entropy blindness; O(m&sup2;) DP linear/Z2k scheduling; 32-bit nonlinear cold-boot recovery.",
      "4 modules (22 thms)"],
-    ["5. Optimal Rep. for ECDLP & Custody", "secp256k1, 2-of-m & 3-of-m Custody",
-     "Exact |E &cap; (E+&Delta;)| &le; 4 + 3-job codec closes bidirectional phase diagram U-L &le; 2/3 bits (&alpha;*=3/2); sharp hyperoval custody.",
-     "3 modules (16 thms)"],
+    ["5. Optimal Rep. Metatheory &amp; ECDLP", "secp256k1, K-Curve Pools, Custody",
+     "Universal K*(N,m) &amp; &alpha;* schema; EC phase diagram U-L &le; 2/3 (&alpha;*=3/2); K=21 Weierstrass/Mont/Edwards pool break; hyperoval custody.",
+     "4 modules (22 thms)"],
 ], [106, 108, 212, 80], font_sz=8.2)
 
 par("<b>Literature Attribution.</b> Characteristic-2 exterior/wedge attacks and divided-power / Schur-Macaulay extensions on UOV, MAYO, SNOVA, "
@@ -266,8 +266,14 @@ par("<b>Theorem 4.1 (Exact Kummer Frame-Covariance, Involution &amp; Per-Call De
     "K<sub>1</sub>&middot;K<sub>2</sub>=0 (15-dim V<sub>4</sub> space: <b>14 pts recover exact (F,G,H,E)</b>, 3/3 trials!), and even with random (&plusmn;1)<sup>4</sup> "
     "sign flips, scaling &amp; V<sub>4</sub> swaps, every point vanishes on a fixed <b>46-monomial degree-16</b> polynomial "
     "(<font name='Courier'>union_kummer_2frame_hadamard_break</font>, broken in &le;45 &lt;&lt; 128 pts!). Since C(5+4,4)=126 &lt; 128 &lt; 210=C(6+4,4) "
-    "(<font name='Courier'>kframe_monomial_count_threshold</font>), defending a 128-pt <font name='Courier'>theta_DBL_iter</font> loop requires <b>K &ge; 6 distinct Sp<sub>4</sub>(F<sub>2</sub>) frames</b>!",
-    shade=True)
+    "(<font name='Courier'>kframe_monomial_count_threshold</font>), defending a 128-pt <font name='Courier'>theta_DBL_iter</font> loop requires <b>K &ge; 6 non-abelian Sp<sub>4</sub>(F<sub>2</sub>) frames</b>!<br/>"
+    "4. <i>Diagonal Sp<sub>4</sub>(F<sub>2</sub>) Molien+S<sub>4</sub> double collapse (<font name='Courier'>SQIsignSp4Masking.lean</font>):</i> "
+    "Even the 8-frame diagonal subgroup &lt;D<sub>1</sub>,D<sub>2</sub>,D<sub>3</sub>&gt; (naive 495 &gt;&gt; 128) acts by abelian V<sub>4</sub>&times;Z<sub>2</sub> sign flips "
+    "(collapsing to 85 Molien monomials) and satisfies the universal P&sup3; degree-4 syzygy S<sub>4</sub>(P<sub>0</sub>..P<sub>4</sub>)=0 "
+    "(<font name='Courier'>universal_p3_kummer_syzygy_S4</font>), dropping to dim <b>69</b> &mdash; broken in <b>68 pts</b> (3/3 trials)! "
+    "Non-abelian mult-free {I<sub>4</sub>,H<sub>4</sub>,H<sub>x</sub>,H<sub>y</sub>,D<sub>1</sub>H<sub>4</sub>,D<sub>2</sub>H<sub>4</sub>} escapes (dim 195; 1,036 sign-blind) "
+    "at +36.4% (+5.5% over broken K=2; K=15 +45.4%) with 0 fp2_mul in compiled 256-bit constant-time C!",
+    shade=True, sz=9.1, lead=12.4)
 
 sub("Live Reference Code Audit (SQIsign/the-sqisign & Theta-Rust, 22 Dec 2026)")
 table([
@@ -285,7 +291,7 @@ table([
 
 par("<b>Quaternion Covering Companion (<font name='Courier'>QuaternionCoveringBarriers.lean</font>).</b> For SQIsign's Hurwitz maximal order O<sub>Hur</sub> = D<sub>4</sub> "
     "(base curve E<sub>0</sub>) vs. Lipschitz Z<sup>4</sup>, we also machine-verified the exact 50.0% raw-norm / 29.3% volume-normalized covering advantage "
-    "(1/&radic;2 vs 1.0, <font name='Courier'>hurwitz_beats_lipschitz_covering_constant</font>).", sz=9.8, lead=13.2)
+    "(1/&radic;2 vs 1.0, <font name='Courier'>hurwitz_beats_lipschitz_covering_constant</font>).", sz=9.2, lead=12.2)
 end()
 
 # ================= PAGE 5: ENDBIT PROBING, CANCELLATION & COLD-BOOT =================
@@ -393,25 +399,26 @@ table([
     ["&alpha; = 2.000 (512.0 b/copy)", "256.00 bits/copy", "256.00 bits/copy (1.0x)", "0.00 bits (EXACT)", "+0.00 bits"],
 ], [134, 92, 110, 82, 88], font_sz=8.1)
 
-sub("Optimal-Rate Binary Threshold ECC/PQC Key Custody (Theorems 8 & 9)")
-par("In <font name='Courier'>EllipticCurveStorageBarrier.lean</font>, we formalize the affine-plane and orthogonal-array rigidity inequalities "
-    "(<font name='Courier'>threshold_pair_direction_bound</font>: m(q-1) &le; q&sup2;-1 &rArr; m &le; q+1; "
-    "<font name='Courier'>threshold_t_team_direction_bound</font>: (m-t+2)(q-1) &le; q&sup2;-1 &rArr; m &le; q+t-1), certifying minimum binary block sizes "
-    "<b>k<sub>pair</sub> = 2&middot;ceil(log<sub>2</sub>(m-1))</b> (rate 1/2) and <b>k<sub>triple</sub> = 3&middot;ceil(log<sub>2</sub>(m-2))</b> (rate 1/3). "
-    "Constructively verified in <font name='Courier'>bridge6</font> across all <b>136/136 pairs</b> (2-of-17, k=8) and all <b>816/816 triples</b> (3-of-18 GF(16) hyperovals, k=12), "
-    "beating 1-copy shared-variable custody (0.941 and 0.889 bits/share).")
+sub("Optimal-Rate Binary Custody & Universal K-Curve Pool Metatheory (bridge6 & bridge9)")
+par("In <font name='Courier'>EllipticCurveStorageBarrier.lean</font>, affine-plane &amp; OA rigidity (<font name='Courier'>threshold_pair_direction_bound</font>, "
+    "<font name='Courier'>threshold_t_team_direction_bound</font>) certifies <b>k<sub>pair</sub>=2&middot;ceil(log<sub>2</sub>(m-1))</b> (136/136 pairs) and "
+    "<b>k<sub>triple</sub>=3&middot;ceil(log<sub>2</sub>(m-2))</b> (816/816 GF(16) hyperoval triples). In <font name='Courier'>OptimalRepMetatheory.lean</font>, "
+    "we unify Bridges 7-8 into a single domain-independent schema (<font name='Courier'>universal_orbit_repair_thresholds</font>, "
+    "<font name='Courier'>bidirectional_critical_threshold</font>): instantiating m=3 simultaneously breaks precomputed <b>K=21 curve pools</b> "
+    "across <b>Short Weierstrass</b>, <b>Montgomery</b>, and <b>Twisted Edwards</b> in &le;252 &lt; 256 unlabeled points (sharp repair threshold <b>K*=22</b>, dim 276 &gt; 256)!",
+    sz=9.5, lead=12.8)
 end()
 
 # ================= PAGE 8: COMPLETE VERIFICATION MANIFEST =================
 start("08 / Verification Manifest",
-      "Complete Lean 4 Kernel Audit (85 Theorems, 21 Python Experiments)")
+      "Complete Lean 4 Kernel Audit (97 Theorems, 23 Python Experiments)")
 
 par("Every theorem in this paper is machine-verified under <font name='Courier'>papers/pqc-atg/lean/</font> via "
     "<font name='Courier'>scripts/verify.sh</font> (full transcript in <font name='Courier'>verification.log</font>): "
     "<b>0 errors, 0 warnings</b> under <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, "
     "<b>0 cheat tokens</b>, <font name='Courier'>#print axioms</font> strictly within "
     "<font name='Courier'>[propext, Classical.choice, Quot.sound]</font>, and <font name='Courier'>lake env leanchecker --verbose --fresh PQCATG</font> exit 0.",
-    sz=9.6, lead=13.0)
+    sz=9.2, lead=12.4, gap=6)
 
 table([
     ["Lean 4 Submodule (PQCATG.*)", "Lines", "Thms", "Core Verified Content"],
@@ -433,12 +440,14 @@ table([
     ["EllipticCurveStorageBarrier.lean", "276", "6", "Exact |E cap (E+Delta)| <= 4 overlap, threshold custody rigidity"],
     ["UnionKummerAttack.lean", "195", "5", "Deg-8/16 union break of 2-frame {I4,H4} masking, K >= 6 threshold"],
     ["EllipticCurvePhaseDiagram.lean", "141", "5", "Exact 3-job bidirectional phase diagram, alpha*=3/2, U-L <= 2/3"],
-    ["PQCATG.lean (root) — TOTAL", "3,651", "85", "19 files (all <= 300 lines), leanchecker --verbose --fresh exit 0"],
-], [156, 36, 32, 282], font_sz=7.5)
+    ["OptimalRepMetatheory.lean", "170", "6", "Universal K*(N,m) thresholds, 3-gen ECC pools, general alpha* schema"],
+    ["SQIsignSp4Masking.lean", "274", "6", "Universal P^3 syzygy S4=0, 495->85->69 collapse, mult-free K=6"],
+    ["PQCATG.lean (root) — TOTAL", "4,097", "97", "21 files (all <= 300 lines), leanchecker --verbose --fresh exit 0"],
+], [156, 36, 32, 282], font_sz=7.1)
 
-par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~37s, Python 3.9+ stdlib only, "
-    "21 scripts with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib). "
-    "Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.", shade=True, sz=9.4, lead=12.6)
+par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~42s, Python 3.9+ stdlib + clang -O3, "
+    "23 scripts with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib). "
+    "Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.", shade=True, sz=9.0, lead=12.0)
 end()
 
 c.save()

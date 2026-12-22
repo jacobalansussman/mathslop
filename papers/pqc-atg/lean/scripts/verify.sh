@@ -33,6 +33,8 @@ for f in \
   PQCATG/EllipticCurveStorageBarrier.lean \
   PQCATG/UnionKummerAttack.lean \
   PQCATG/EllipticCurvePhaseDiagram.lean \
+  PQCATG/OptimalRepMetatheory.lean \
+  PQCATG/SQIsignSp4Masking.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -128,6 +130,18 @@ import PQCATG
 #print axioms PQCATG.EllipticCurvePhaseDiagram.ec_phase_rate_matches_envelope
 #print axioms PQCATG.EllipticCurvePhaseDiagram.ec_compatibility_cost_sharp_transition
 #print axioms PQCATG.EllipticCurvePhaseDiagram.ec_bidirectional_uncertainty_le_two_thirds
+#print axioms PQCATG.OptimalRepMetatheory.union_variety_annihilates_all_frames
+#print axioms PQCATG.OptimalRepMetatheory.sym_monomial_dim_strict_mono
+#print axioms PQCATG.OptimalRepMetatheory.universal_orbit_repair_thresholds
+#print axioms PQCATG.OptimalRepMetatheory.curve_pool_3gen_union_vanishes
+#print axioms PQCATG.OptimalRepMetatheory.bidirectional_critical_threshold
+#print axioms PQCATG.OptimalRepMetatheory.bidirectional_sandwich_uncertainty
+#print axioms PQCATG.SQIsignSp4Masking.diag_sp4_kummer_action_sign_flips
+#print axioms PQCATG.SQIsignSp4Masking.diag_sp4_8frame_molien_symmetry
+#print axioms PQCATG.SQIsignSp4Masking.diag_sp4_8frame_union_vanishes
+#print axioms PQCATG.SQIsignSp4Masking.universal_p3_kummer_syzygy_S4
+#print axioms PQCATG.SQIsignSp4Masking.diag_sp4_double_collapse_69_lt_128
+#print axioms PQCATG.SQIsignSp4Masking.hadamard_partial_involution_and_6frame_safe
 EOF
 lake env lean "$TMP_AX"
 
