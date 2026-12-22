@@ -15,6 +15,7 @@ These are AI-assisted working drafts. A passing computation checks the example i
 | [Masked rectangles for recursive integer multiplication](papers/masked-rectangles/) | [PDF](papers/masked-rectangles/Masked-rectangles.pdf) · [Checks ZIP](papers/masked-rectangles/Masked-rectangles-checks.zip) · [Browse source](papers/masked-rectangles/source/) | Conditional research draft · 21 Dec 2026 |
 | [Elliptic curve discrete logarithms & congruent numbers](papers/ecc/) | [Overview, links & proofs](papers/ecc/README.md) · [Experiments](papers/ecc/experiments/) | Published papers, Lean 4 formalizations & experiments · 22 Dec 2026 |
 | [Post-Zhang PQC & recursive-ATG cryptanalysis](papers/pqc-atg/) | [Overview & verified Lean 4 proofs](papers/pqc-atg/README.md) · [Experiments](papers/pqc-atg/experiments/) | Research notes, Lean 4 formalizations & experiments · 22 Dec 2026 |
+| [EndBit and classical decoding](papers/endbit/) | [Research notes and checks](papers/endbit/README.md) | Research series · 22 Dec 2026 |
 
 ## Corrections and related work
 
