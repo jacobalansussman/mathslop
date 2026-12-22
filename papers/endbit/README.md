@@ -12,6 +12,7 @@ This series asks whether an ordinary decision problem with a quantum algorithm a
 | 6 | [Compression and lower bounds from the same cuts](EndBit-duality.pdf) | Matching rates for repeated tables with adaptive branches, a parity tradeoff and a width test for EndBit | [Source and checks](EndBit-duality-checks.zip) |
 | 7 | [When cancellation beats entropy width](EndBit-cancellation.pdf) | An exponential advantage for overlapping trees, matching rates in a symmetric pairing model and a spectral test for general layouts | [Source and checks](EndBit-cancellation-checks.zip) |
 | 8 | [The small eigenvalues that carry the answer](EndBit-spectrum.pdf) | A sharp cost versus cancellation curve for symmetric pairings, the spectrum carrying the target and a stronger bound for unrestricted tree sums | [Source and checks](EndBit-spectrum-checks.zip) |
+| 9 | [Breaking symmetry across spectral layers](EndBit-layers.pdf) | A joint lower bound, an exact split beating the symmetric pairing optimum and a convex reduction for uncorrelated corrections | [Source and checks](EndBit-layers-checks.zip) |
 
 Start with pages 6–8 of note 3 for the precise input checks and quantum upper bound. Each archive includes its own instructions. The [recursive arithmetic tensor geometry series](../recursive-atg/) gives related work on proof representation and tensor rank.
 
