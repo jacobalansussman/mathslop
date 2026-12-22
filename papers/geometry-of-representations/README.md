@@ -37,6 +37,7 @@ A duality gives both sides of a bound under specified rules. This track also stu
 | --- | --- | --- |
 | [EndBit and classical decoding](../endbit/) | [Note 6, pages 1 and 16](../endbit/EndBit-duality.pdf) | The same cut data give a representation and a lower bound in a specified model. Computing a single output can be a different task. |
 | [Recursive arithmetic tensor geometry](../recursive-atg/) | [Note 38](../recursive-atg/Bridge.pdf) | Two separately useful reductions can place conflicting demands on a shared tensor factor. |
+| [Shared linear observations](../recursive-atg/Joint.pdf) | [Note 45, pages 2 and 9](../recursive-atg/Joint.pdf) · [Checks](../recursive-atg/Joint-checks.zip) | Exact rank loss when two groups of linear tests are combined. Shared answers exclude a candidate six-party tensor profile in dimension eight. |
 | [Distribution examples](../universal-one-way-functions/) | [Pages 5–6](../universal-one-way-functions/Symmetry-and-universality.pdf) | Moment summaries that agree can leave many different sorted probability lists possible. |
 
 ## When do local choices work together?
