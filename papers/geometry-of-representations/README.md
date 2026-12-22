@@ -10,6 +10,7 @@ This track studies three related problems. Which distinctions can we discard? Wh
 | --- | --- | --- | --- |
 | 1 | [What must survive the next operation?](What-must-survive.pdf) | Exact supplementary storage for a change of task, two composition laws and a worked example with power sums | [Source and checks](source/) · [ZIP](What-must-survive-checks.zip) · [Results](source/results.json) |
 | 2 | [When do local compressions compose?](When-compressions-compose.pdf) | Exact criterion and optimal communication schedule for linear observations, a counterexample with a persistent gap, and an exact limiting rate for three stages | [Source and checks](composition/) · [ZIP](When-compressions-compose-checks.zip) · [Results](composition/results.json) |
+| 3 | [Compression strategies in sequence](Strategies-in-sequence.pdf) | Exact block entropy formula for any fixed finite chain, recursive reduction of the strategy graph and two systems that agree after every single deletion | [Source and checks](strategies/) · [ZIP](Strategies-in-sequence-checks.zip) · [Results](strategies/results.json) |
 
 **Status** · AI-assisted research drafts for review, begun 22 December 2026. We use established ideas from automata, information theory and tensor methods. We make no priority claim.
 
@@ -40,4 +41,12 @@ Note 2 lets the sender see the complete sequence. The decoder keeps only its cur
 - **Arbitrary triples, pages 7–11.** A binary middle observation between two ternary observations gives a persistent gap. One saved bit per copy passes every interval count, yet a lower bound of $1 + \log_2(4/3)/8$ bits per copy holds. The note gives an entropy formula for the limiting rate of any finite triple.
 - **Longer chains, pages 12–13.** Under the regular branching and packet assumptions there, count the distinct sets of permitted futures at each visible value. With transitive symmetry, sublinear extra initial storage cannot improve these rates.
 
-A remaining question is how to characterize the limiting cost for four or more arbitrary stages. Even if each triple has an optimal code, two overlapping triples may assign incompatible meanings to the same middle label.
+## What happens beyond three stages?
+
+[Note 3](Strategies-in-sequence.pdf) answers the limiting-rate question for any fixed finite chain by allowing strategies on blocks of copies. An interior partition is the same on its incoming and outgoing edges. The recursive step groups candidate partitions that have the same storage cost and the same cheapest transition into every class of future strategies.
+
+- **Pages 2–5** give the exact limit and its dual. A single source law and one set of interval weights suffice for a certificate that holds at every block size.
+- **Pages 6–8 and 14** give one-copy bounds. They coincide for three stages and for certain interval weights in longer chains. Whether the one-copy lower bound is always attainable remains open here.
+- **Pages 9–13** exhibit two chains of any length from three onward. Under the uniform laws, deleting any one stage leaves identical distributions. Even the full joint entropies agree. The optimal memory ratio tends to $4/3$ as the field size grows. The construction and lower bound use the same geometry of translated sets.
+
+The [finite checks](strategies/results.json) compare full and reduced searches, verify the two encoders and test the tensor inequality. They do not establish the general limiting claims by computation.

@@ -1,0 +1,89 @@
+{
+  "strategies": {
+    "width": [
+      1,
+      225,
+      225,
+      1
+    ],
+    "classes": [
+      1,
+      28,
+      25,
+      1
+    ],
+    "prices": 20,
+    "paths_per_price": 50625,
+    "full_interval_optimum": 2.0,
+    "one_path": [
+      0,
+      18,
+      164,
+      0
+    ],
+    "weighted_instances": 60
+  },
+  "buffer_schedules": 7380,
+  "planes": {
+    "exhaustive": [
+      {
+        "prime": 3,
+        "middle_stages": 1,
+        "both_families": 486
+      },
+      {
+        "prime": 3,
+        "middle_stages": 2,
+        "both_families": 4374
+      },
+      {
+        "prime": 3,
+        "middle_stages": 3,
+        "both_families": 39366
+      },
+      {
+        "prime": 5,
+        "middle_stages": 1,
+        "both_families": 6250
+      }
+    ],
+    "total": 50476,
+    "independent_blocks": 1200
+  },
+  "tensor": {
+    "cubic_tests": 19933,
+    "rectangle_tests": 500
+  },
+  "rates": [
+    {
+      "prime": 5,
+      "flat": 2.321928094887362,
+      "lower": 2.6086562396682704,
+      "upper": 3.095904126516483
+    },
+    {
+      "prime": 17,
+      "flat": 4.087462841250339,
+      "lower": 5.078109914141069,
+      "upper": 5.449950455000452
+    },
+    {
+      "prime": 101,
+      "flat": 6.658211482751795,
+      "lower": 8.638489569956057,
+      "upper": 8.877615310335726
+    },
+    {
+      "prime": 1009,
+      "flat": 9.978710459106358,
+      "lower": 13.179107797577858,
+      "upper": 13.304947278808477
+    },
+    {
+      "prime": 1000003,
+      "flat": 19.931572897402805,
+      "lower": 26.56121576474096,
+      "upper": 26.575430529870406
+    }
+  ]
+}
