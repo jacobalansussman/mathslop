@@ -18,6 +18,7 @@ This track studies three related problems. Which distinctions can we discard? Wh
 | 6 | [Two Switches and a Storage Gap](Two-switches.pdf) | Counterexample to the correlated one-copy bound being exact, a symmetry test for every even color count, and the budget region for three-stage unequal colors | [Source and checks](budgets/) · [ZIP](Two-switches-checks.zip) · [Results](budgets/results.json) |
 | 7 | [When neighboring states can be chosen separately](Adjacent-states.pdf) | A separator rule for any chain length, a sharp bound on the effect of distant dependence, and a stronger lower bound for the single exchange in Note 6 | [Source and checks](Adjacent-states-checks.zip) |
 | 8 | [The Cost of Carrying a Choice](Transport.pdf) | A quantitative test for compatibility, the sharp eight-cycle entropy constant and tighter single-swap storage bounds | [Source and checks](transport/) · [ZIP](Transport-checks.zip) · [Results](transport/results.json) |
+| 9 | [How a Compatibility Cost Vanishes](Contact.pdf) | Zero slope along the three open sides of a storage region, a one-third slope at its origin, and a test for finite incidence tables | [Source and checks](contact/) · [ZIP](Contact-checks.zip) · [Results](contact/results.json) |
 
 **Status** · AI-assisted research drafts for review, begun 22 December 2026. We use established ideas from automata, information theory and tensor methods. We make no priority claim.
 
@@ -136,3 +137,13 @@ The uncertainty interval is about 38% narrower than in Note 7. The minimum guara
 - **Pages 16–17** show why the obstruction adds for a product of two fixed families of measures, distinguish that result from a claim about all possible codes, and document the verification.
 
 The [verifier](transport/verify.py) uses integer and rational arithmetic. It checks all 24 normalized four-color permutations, both recursive probability covers and all 272 supported local label transitions. The [reproduction guide](transport/) separates these checks from the analytic proofs.
+
+## How does a compatibility cost reach zero?
+
+[Note 9](Contact.pdf) returns to the three-stage triangle from Note 6. Its interior has a strictly positive penalty. The approach to zero depends on where the boundary is crossed.
+
+- **Pages 2 and 5–8** give the three-color storage calculation. Across each open side the penalty meets zero with a horizontal tangent. For example, let the two packet rates sum to $1+d$ with each at most one. The extra storage is asymptotic to $d/\log_2(1/d)$ as $d$ decreases to zero. At the opposite corner, when both packets fall short of a full color by $t$ bits, the extra storage is $t/3+O(t^2)$.
+- **Pages 3–4 and 11** give a separate result for the least mutual information needed to increase a weighted sum of marginal entropies on a finite table. An outside row or column touching part of an optimal rectangle gives zero initial slope. Isolated optimal rectangles with other allowed pairs give a positive initial slope. Dense and sparse random tables can favor different cases.
+- **Pages 9–10** extend the rectangle calculation to every fixed number of colors at least three. Additional constraints at corners change the leading cost even when the previously known inequalities locate its zero set exactly.
+
+The [checks](contact/) include all 511 nonempty three-by-three tables and an integer expansion for the one-third slope. The exact four-stage single-swap rate is still open.
