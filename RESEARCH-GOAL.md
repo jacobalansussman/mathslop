@@ -116,6 +116,14 @@ For nonlinear training, record which directions the current parameters can suppl
 
 [A mathematical research swarm](papers/mathematical-research-swarm/) asks which relationships a scheduler must retain to choose the next proof attempt. On a six-piece task with known success rates, a neural scheduler that retained complementary pairs averaged 63.33% completion across 55 held-out configurations. Erasing the pairing gave 46.86%. The [paper, pages 7–8](papers/mathematical-research-swarm/MathSlop-Swarm.pdf) also gives a test for when changing a linear update mixture cannot improve integrated squared error for any target in a finite dictionary model. The proposed [research protocol](papers/mathematical-research-swarm/source/Protocol.md) still needs a trial on real proof search.
 
+## The Analytic Geometry of Proofs
+
+[This track](papers/analytic-geometry-of-proofs/) asks whether nearby observations of a proof determine its response to arbitrary changes. Fix the syntax, the observable and the class of permissible alternatives. A proposed finite analogue of holomorphicity combines bounds on the independent effects visible across every cut with a local test that exposes those effects.
+
+[Note 1](papers/analytic-geometry-of-proofs/Proof-continuation.pdf) gives the exact determining radius on trees with independent multilinear maps and a local criterion for continuation from every center when all rank bounds are tight. With rules shared across positions, pool tests of the same operation in different contexts. In the 255-choice experiment of Representation Note 12, the radius at the zero assignment falls from eight to five when rules of the same height must agree. A [single loop](papers/analytic-geometry-of-proofs/source/cycle.json) visits all 464 required observations in 498 one-bit moves. The [decoder](papers/analytic-geometry-of-proofs/source/) can then recover any final answer. Relaxing the shared linear dimension from four to five raises the necessary radius to 255.
+
+The next target is to certify these rank limits from the inference rules themselves, especially when two branches depend on a common witness. Separately measure the cost of discovering the required observations. Prediction of an observable and discovery of a checked proof remain distinct tasks.
+
 ## The four-color test
 
 [Note 11, Learning to Choose a Representation](papers/geometry-of-representations/Routing.pdf) reduces the width of the Note 8 interval by about 35%. Fit to the most expensive inputs, let the encoder select a mixture by observed frequencies and verify all of the costs with [rational bounds](papers/geometry-of-representations/routing/). With $B_{\rm orb}$ the particular single-letter entropy budget on page 2, the two results are

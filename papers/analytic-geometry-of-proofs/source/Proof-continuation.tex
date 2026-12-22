@@ -1,0 +1,353 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.94in,right=0.94in,top=1.01in,bottom=0.96in,headheight=15pt,headsep=17pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\usepackage{libertine,newtxmath}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182B3D}
+\definecolor{teal}{HTML}{006D66}
+\definecolor{rust}{HTML}{9B4319}
+\definecolor{wash}{HTML}{E7F5F1}
+\definecolor{shade}{HTML}{516374}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={What can one proof tell us about the others?},pdfauthor={MathSlop | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{teal}\footnotesize MATHSLOP\quad / \quad ANALYTIC GEOMETRY OF PROOFS}
+\fancyhead[R]{\sffamily\color{shade}\footnotesize RESEARCH NOTE \enspace 01}
+\fancyfoot[L]{\sffamily\footnotesize\color{shade}AI-assisted draft for review\quad / \quad 22 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parskip}{5.8pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.115}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\titlepageof}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}%
+{\sffamily\bfseries\small\color{rust}#1\par}\vspace{2pt}%
+{\color{ink}\bfseries\fontsize{24}{27}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{teal}\sffamily\bfseries\large #1\par}\nopagebreak}
+\newcommand{\call}[1]{\par\vspace{3pt}{\setlength{\fboxsep}{9pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}#1}}}\par\vspace{2pt}}
+\newcommand{\lbl}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\fin}{\unskip\nobreak\hfill$\square$}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\begin{document}\color{ink}
+\titlepageof{01 \quad / \quad UNIQUE CONTINUATION}{What can one proof tell us about the others?}
+{\large An exact reconstruction radius for finite proof trees, with a test of what symmetry buys.\par}
+
+Think of a proof with a fixed branching pattern. Each inference has a choice. We observe only the final judgment. If we change a few choices at a time, when do the answers determine the effect of changing \emph{any} number?
+
+\call{\lbl{Main result.} For tree computations with known bounds on the ranks across cuts, we give the exact radius of observations needed around one input. At each cut, ask how many changes expose all the independent behaviors on each side. The worst local sum gives the radius after contracting every cut with unused rank. The proof constructs both a decoder and a competing function just beyond the last insufficient radius.}
+
+\sub{One experiment, three different answers}
+In the two-rule experiment from Representation Note 12 [1], a height-eight proof has 255 binary decisions. Both answer bits have algebraic degree 255. At the all-zero proof, the determining radius depends on what is known about the rules.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Promise on the candidate answer functions} & \textbf{Exact radius}\\
+\midrule
+Four binary coordinates per cut, maps shared by height & 5\\
+Four binary coordinates per cut, maps allowed to vary by position & 8\\
+Five binary coordinates per cut, maps shared by height & 255\\
+\bottomrule
+\end{tabular}
+\end{center}
+The upper bounds concern all answers on all $2^{255}$ inputs. With sharing and four coordinates, 464 selected final answers suffice. The accompanying certificate places them on a simple cycle of 498 one-bit moves inside radius five. A second example treats implication composition with type matching and rejection.
+
+\sub{What the analogy means}
+The proposed analogue of holomorphicity is a structural promise together with local tests strong enough to determine a unique extension. We work over a finite field. A loop here is a closed walk in a graph of rule assignments. There is no complex integral and no assertion that arbitrary mathematical proofs have this property.
+
+{\small\color{shade}Pages 2--6 give the theory. Pages 7--11 prove and reproduce the experiment. Pages 12--14 treat typed proofs, limitations and references. The arguments are for independent review. No priority or proof-assistant verification claim is made.\par}
+
+\titlepageof{02 \quad / \quad THE OBSERVABLE}{A point, its differences and its neighborhood}
+Fix a syntax tree. Assign each vertex a disjoint set of binary choices, possibly empty. A proposed derivation is a word $x\in\{0,1\}^n$. Its observable $F(x)\in\F^p$ might encode a goal, a witness property or a rejection. Encode illegal joins explicitly so that $F$ is total. When the original task permits only some queries, this access assumption must be checked.
+
+A point is one such assignment, together with the observed value. We study the variation of the answer as its choices change. This keeps proof objects distinct even if a logic would identify all proofs of a proposition. It makes no assumption about a canonical tangent space of a proof.
+
+\sub{A discrete Taylor formula}
+Write $1_S$ for a flip on a subset $S$ of positions. Center the cube at $a$. The empty difference is the value. Higher differences use addition modulo two in every output bit.
+\[
+ D_SF(a)=\bigoplus_{T\subseteq S} F(a\oplus 1_T),
+ \qquad F(a\oplus 1_S)=\bigoplus_{T\subseteq S} D_TF(a).
+\]
+In the composite sum each proper subset is counted an even number of times. Thus the order-$k$ jet, meaning all differences up to order $k$, contains exactly the information of the closed Hamming ball $B_k(a)$. This finite identity is subset inversion over the binary field.
+
+\sub{Which class do we continue in?}
+Let $\mathcal C$ be a specified class of functions, $F\in\mathcal C$. Define
+\[
+ K_{\mathcal C}(F,a)=\min\{k\ge 0:\ \forall G\in\mathcal C,\quad
+ G|_{B_k(a)}=F|_{B_k(a)}\ \Longrightarrow\ G=F\}.
+\]
+The unrestricted answer is $n$ because changing a single value at the antipode leaves every smaller ball untouched. In the class of degree at most $k$, the Taylor formula gives radius at most $k$. We seek small radii even at maximum degree.
+
+\call{\lbl{The information budget.} A small radius counts how many decisions change in a single observation. It does not count the observations themselves. A whole ball costs $\sum_{i=0}^k\binom ni$ values. We separately give a sparse set of queries and an algorithm for the two-rule example.}
+
+We can assume $a=0$ by reindexing input bits. At repeated copies of a shared operation we use the same center pattern when pooling words. The unrestricted tree theorem allows any center.
+
+\titlepageof{03 \quad / \quad RECURSIVE TENSOR GEOMETRY}{What the rest of the proof can see}
+Root a tree $T$ at the output. Each edge $e$ splits the choices into a descendant side $A$ and the remaining side $B$. Form the contextual matrix
+\[
+ M_e[u,(v,j)]=F_j(u,v),\qquad u\in\{0,1\}^A,\quad
+ v\in\{0,1\}^B,\quad 1\le j\le p .
+\]
+Its rows are answers under every continuation. Each column probes one outside assignment and one answer bit. A row basis is a collection of partial proofs whose observable effects linearly generate all the rest. Rank here always means rank over $\F$.
+
+\sub{Lemma 1. The minimum linear message dimension}
+If a subtree sends a vector of dimension $b$ to the rest, which uses it linearly with everything else fixed, $M_e$ factors through $\F^b$. Conversely the ranks $r_e=\rk M_e$ are simultaneously attainable. Use the row space itself as the message. At a vertex, fix its own bits. A linear relation among the rows of one child holds in every external context, in particular with the other children fixed and any continuation above the vertex. It therefore descends through this join. Applying this argument one child at a time gives a well-defined multilinear map on their row spaces. At the root it gives the final vector. \fin
+
+This is the familiar idea of a tree tensor network or a finite, layered version of the Hankel construction for weighted tree automata [2--4]. Here recursive ATG means applying the same reachability and observability questions to these spaces of effects, proceeding both upward and downward.
+
+\sub{Charge for exposing the basis}
+For each directed side of $e$ define its access cost. On the descendant side $\rho_e$ is the least Hamming weight cutoff at which the rows span. On the opposite side $\sigma_e$ is the corresponding cutoff for columns, with output bits free. Equivalently, minimize the largest cost of a basis. An increasing-cost scan with ordinary elimination attains both minima.
+
+\call{\lbl{Dual test.} On a side of cost $t$ there is a linear functional on that side's span which kills all messages of cost below $t$ and is nonzero at cost $t$. Indeed the cheaper messages span a proper subspace. Extend their basis by a first independent message at cost $t$ and take the associated coordinate. This includes $t=0$ for a nonzero span.}
+
+This test gives an indistinguishable competitor. In the other direction a rank bound is an algebraic law. All minors one larger than the bound vanish. Given an invertible submatrix $P=M[U,V]$ of full allowed size, expanding a bordered minor or using row coordinates yields
+\[
+ M[u,v]=M[u,V]\,P^{-1}\,M[U,v].
+\]
+A missing answer is determined by two lists of available answers and how they intersect. The tree argument applies this equation recursively to those lists.
+
+
+\titlepageof{04 \quad / \quad THE EXACT RADIUS}{Which cuts transmit enough information?}
+Let $\mathcal C(T,b)$ consist of all answer functions satisfying $\rk M_e\le b_e$ for given positive integers $b_e$. Assume $F\in\mathcal C(T,b)$ and $F\ne 0$. Call a cut tight if equality holds. Contract all other edges. One resulting vertex $C$ may contain many original rule sites. Let $m_C$ count their bits, $I(C)$ be the edges entering from children and $o(C)$ the edge toward the output. For the root take $\sigma_{o(C)}=0$.
+
+\call{\lbl{Theorem 2. Exact radius with independent maps.} At every center,
+\[
+ \boxed{\displaystyle K_{\mathcal C(T,b)}(F,a)=
+ \max_C\left(m_C+\sum_{e\in I(C)}\rho_e+\sigma_{o(C)}\right).}
+\]
+The costs on retained edges are computed on their original sides. Each sum uses disjoint sets of choices.}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[teal,thick] (0,0) -- (-2.6,-.95) (0,0) -- (2.6,-.95) (0,0) -- (0,1.15);
+\node[fill=wash,draw=teal,rounded corners=2pt,inner sep=6pt] at (0,0) {\sffamily local choices $m_C$};
+\node[below,ink] at (-2.6,-.95) {left basis $\rho_L$};
+\node[below,ink] at (2.6,-.95) {right basis $\rho_R$};
+\node[above,ink] at (0,1.15) {outside test $\sigma$};
+\node[anchor=west,text width=4.8cm,align=left,text=shade] at (4.1,0) {\small The worst cost of exposing a transition pays for both inputs, its local setting and a test that makes the result visible.};
+\end{tikzpicture}
+\end{center}
+
+\sub{Proof of sufficiency}
+On every tight edge pick rows $U_e$ and columns $V_e$ attaining the two costs. The square matrix $P_e=M_e[U_e,V_e]$ is nonsingular. Indeed a combination of basis rows vanishing on spanning columns vanishes everywhere. The cost $\rho_e$ is at most $m_C+\sum_{f\in I(C)}\rho_f$ for the vertex below $e$, since joining child basis rows in all local settings spans the parent by multilinearity. Thus all the pivots $P_e$ occur in the stated ball.
+
+Now sample each local join on all child basis words, all local settings and all its parent tests $V_e$. At the root use all answer bits. The same radius covers these samples. Given any competing function matching the observations, the pivot and the rank bound force exactly the same rank and bases. A parent row observed as $y$ on its tests has coordinates $yP_e^{-1}$. Thus both functions have the same transition tables in these bases. Induction from the leaves gives equality on the whole cube. \fin
+
+\titlepageof{05 \quad / \quad THE OBSTRUCTION}{Why one fewer change can fail}
+\sub{Proof of necessity in Theorem 2}
+Choose a maximizing component $C$ and realize $F$ on the contracted tree by Lemma 1. For every incoming edge choose a functional $\lambda_e$ from the dual test on page 3. In the outgoing space choose a vector $w$ invisible to all tests of cost below $\sigma_{o(C)}$ but visible at that cost. This is the same dual argument applied to columns. At the root use any nonzero output vector.
+
+Alter just this component's join, adding the multilinear term
+\[
+ {\bf 1}\{\text{all local bits differ from their center}\}
+ \left(\prod_{e\in I(C)}\lambda_e(x_e)\right)w
+\]
+to the result on child vectors $x_e$. An empty product is one. All other maps stay fixed. Because $C$ occurs once and the rest is linear in its output, the change in the final answer is exactly the contraction of this term with the outside test.
+
+The new function first differs at the claimed radius. Every nonzero factor needs its own cost, and witnesses attaining those costs can be combined since the branches, local bits and outside assignments are disjoint. The same argument handles components with no local bits.
+
+\sub{Why contracting loose edges was legitimate}
+The retained edges still satisfy their bounds by the unchanged message dimensions. An original edge internal to $C$ separates whole incident branches and splits the local indicator into two factors. Hence the change across that cut is an outer product and adds at most one to its rank.
+For a contracted edge in any other component, retain the original minimal network on all other components, including their internal edges. The new join at $C$ does not change those dimensions. To do this choose the contracted realization by first taking the original minimal network and composing its maps inside $C$. Thus every original cap is respected. \fin
+
+\call{\lbl{Degenerate cases.} A zero cap forces the identically zero output. With positive caps and zero target the antipodal point indicator times a nonzero vector has rank one on every cut. The radius is $n$. A nonzero target with no tight cuts also has radius $n$.}
+
+With known pivots, the number of scalar join entries needed at a component is $2^{m_C}r_{o(C)}\prod_{e\in I(C)}r_e$, taking $r_{o(C)}=p$ at the root. Each pivot also uses $r_e^2$ entries if sampled separately. A large contracted component can be expensive even for small ranks.
+
+A brute-force comparison on all $65{,}536$ scalar functions of four bits on a path and 16 cap profiles found agreement in all $124{,}072$ feasible cases. The program groups functions by their literal restricted truth tables.
+
+\titlepageof{06 \quad / \quad HIGHER-ORDER SYMMETRY}{When the same join occurs more than once}
+On a complete ordered binary tree, allow a different multilinear rule table at each height, but require its copies at that height to agree. Local settings index separate tables. This is parameter sharing across positions. It need not make swapping left and right a symmetry of the final answer.
+
+For each nonroot height $h$, form $M_h$ with one row per possible height-$h$ word. Its columns are triples consisting of the position of the hole, an outside word and an output bit. All copies contribute tests to the \emph{same} matrix. This compares effects in joint configurations while retaining the location and orientation of each occurrence.
+
+\sub{Proposition 3. Pooled ranks and reconstruction}
+The rank of $M_h$ is exactly the least dimension of a shared linear message at that height, simultaneously for all heights. The factorization argument of Lemma 1 applies. For the converse, a row relation now holds at every hole of that height. Inserting a fixed sibling on either side and a fixed local bit pattern therefore carries it to a relation at every parent hole. The resulting join is well defined and shared.
+
+Suppose all pooled ranks saturate their caps. With a common zero center and $m_h$ local bits, let $\rho_h,\sigma_h$ be the pooled access costs. For two identical child types the sufficient radius is
+\[
+ K_{\rm shared}\ \le\ \max_h (m_h+2\rho_{h-1}+\sigma_h),
+\]
+with absent inputs and the final outside cost zero. The same basis and inversion proof as on page 4 works. A test may use whichever copy exposes the desired distinction. The rule recovered from that test is valid at every copy. This pooling relies on preserving the relative positions of a whole configuration. Independently shuffling the two children or forgetting which outside context supplied a test could change its effect.
+
+\call{\lbl{A useful sharpness condition.} If a maximizing level has $q=m_h+2\rho_{h-1}>\sigma_h$, add the term on page 5 at every copy of that level. Activation at each copy needs at least $q$ changes inside its subtree. Up to radius $q+\sigma_h<2q$ at most one activates. Thus the same lower bound holds, including the witness at equality.}
+
+Without this condition simultaneous activations can interact. We make no general necessity claim for the pooled bound. Without a tight cap, even one unused coordinate can change the answer drastically (page 10).
+
+
+\titlepageof{07 \quad / \quad THE TWO-RULE LAB}{Full degree with eight reachable states}
+Use a complete binary tree of height $H$. Give each of its $N=2^H-1$ internal nodes a choice $b\in\{0,1\}$. Leaves are fixed at vector 8. Each join $B_b(x,y)$ is bilinear on four-bit vectors. We number bits from zero, write vectors as decimal integers and use binary inner products.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & \textbf{Mask for bit 0} & \textbf{Mask for bit 1} & \textbf{Mask for bit 2}\\
+\midrule
+$B_0$ & 7665 & 27904 & 65043\\
+$B_1$ & 4320 & 63496 & 11873\\
+\bottomrule
+\end{tabular}
+\end{center}
+Bit $4i+j$ of a mask is the coefficient of $x_i y_j$ in that output bit. The last output bit is $x_3 y_3$. Read the bottom two bits at the root. These are the relevant coordinates of the example in [1] before its change of basis. Its remaining six history bits never feed the first four bits or the readout. Every reachable state has bit 3 set, allowing at most eight states. Linear combinations can occupy the full four-dimensional space.
+
+\sub{Lemma 4. Maximum order at all positive even heights}
+At a node the update as a function of the choice and child states is
+\[
+ B_0(x,y)\oplus b\big(B_0(x,y)\oplus B_1(x,y)\big).
+\]
+Let $t_h$ be the coefficient vector of the monomial involving every choice in the height-$h$ subtree. Left choices, right choices and the local bit are disjoint. Hence
+\[
+ t_0=8,\qquad t_{h+1}=B_0(t_h,t_h)\oplus B_1(t_h,t_h).
+\]
+The masks give $8,6,3,4,3,4,\ldots$. Consequently each output bit has degree $2^H-1$ when $H$ is even and positive. The leading coefficient is unchanged by translating the center. \fin
+
+\call{\lbl{Two different questions.} At height eight, only 13 single flips change the all-zero answer. Yet the mixed derivative in all 255 positions is 3. The parities of the four goal counts in [1] are $0,1,1,0$, giving the same derivative by $1\oplus2=3$. High derivatives can be nonzero and still be forced by much smaller observations.}
+
+\titlepageof{08 \quad / \quad THE SHARED CASE}{Five changes suffice, and four can fail}
+\call{\lbl{Theorem 5.} Let $H\ge5$. Among all ordered binary multilinear trees with the same sites, two output bits and at most four linear coordinates per edge, with joins shared within each height, the function on page 7 has radius exactly five at zero. The competing joins may differ between heights.}
+
+\sub{Row words}
+Use paths from each subtree root. The empty path $\epsilon$ is the root itself. A word lists sites with bit one, omitting all other sites. At height one take both possible words. At height two take
+\[
+ \varnothing,\quad \{R\},\quad \{\epsilon,L\},\quad \{\epsilon,R\}
+ \qquad\longmapsto\qquad 10,\ 9,\ 12,\ 14 .
+\]
+At $h\ge3$ take
+\[
+ \varnothing,\quad\{\epsilon\},\quad\{L^{h-2}R\},\quad\{L^{h-3}RR\}.
+\]
+These yield $10,8,z_h,13$, where $z_h$ alternates between 14 at odd heights and 9 at even heights. Check the first cases from the masks. Above height three $x\mapsto B_0(x,10)$ fixes 10 and 13 and exchanges 14 and 9. Each displayed quadruple is linearly independent over the binary field. All are nested, meaning that the two child words are among the preceding representatives. Height two needs cost two since words of cost at most one give only 10 and 9 there.
+
+\sub{Tests at a hole}
+At depth $d=H-h\ge1$ use both output bits at path $L^d$ and the first at $L^{d-1}R$, always with zero outside. For the fourth test use the first bit at $L^{d-2}RL$ if $d\ge2$. For $d=1$ use the second at $L$ with the root choice one. The four pulled-back masks are
+\[
+ (4,12,14,5)\quad (d\text{ odd}),\qquad
+ (1,9,14,5)\quad (d\text{ even}).
+\]
+Here $h\ge2$. Pulling through the leading left steps alternates the pairs $(4,12)$ and $(1,9)$ after the initial pair $(1,2)$. The last one or two indicated steps give 14 and 5 in both parities. Each quadruple spans. Thus the row and column tests certify rank four throughout heights $2,\ldots,H-1$. Height one can simply pass the two local choices as basis vectors.
+
+\titlepageof{09 \quad / \quad RECONSTRUCTION}{A decoder that sees only final answers}
+Use both choices at a join, both child basis lists and the preceding outside tests. At the root take the two final answer bits directly. A height-two join costs at most three flips. At height three the children cost at most two each and outside tests are free since $H\ge5$. At every higher level the two children cost at most one each, the local bit one and the outside test at most one. Hence radius five suffices by Proposition 3, using literal indices at height one.
+
+\sub{A matching competitor}
+Change only the shared height-three join by adding
+\[
+ b\,x_2 y_2\,e_0 ,
+\]
+where $x_2,y_2$ are the third bits of its two inputs and $e_0$ is the vector 1. To turn this term on requires two flips within each child and one at the parent. Hence every word of weight at most four is unchanged. At weight five use $\{\epsilon,L\}$ inside both height-two children and switch the parent. One of the zero-cost tests from page 8 detects $e_0$. No other copy activates. This proves Theorem 5. \fin
+
+\sub{How to decode the observations}
+For each height below the root, write the four answers to the chosen scalar tests as a row $y$. Stack the rows of the four representatives to make $P_h$. Convert any join on representatives to the coordinate row $yP_h^{-1}$. Extend the resulting table bilinearly. At height one use the two unit vectors, and at the root retain the two-bit output. An induction now evaluates any input with one constant-size contraction per internal vertex.
+
+\call{\lbl{Cost.} For $H\ge5$, at most $24+96(H-3)+32$ two-bit probes suffice before removing duplicates. The first term is height two, the last the root. At the other heights there are 32 local triples and at most three outside assignments per triple. Nesting already includes the pivots. The plan is fixed before the answers arrive.}
+
+This is linear in height in the query model. A lower bound of $(H-1)/5$ probes follows since every height from 2 to $H$ must be touched. Otherwise modify the one-choice map there by a constant vector times the product of the two homogeneous bits. On a single flip at a suitable copy, a nonzero outside test detects a suitable vector. At the root choose a visible vector directly. Each radius-five query touches at most five heights. Query length and evaluation work are separate costs. A closed walk of linear length always exists for this plan. Visit each query from the origin and retrace the steps, using at most ten moves per query. Page 11 gives a simple cycle for height eight.
+
+\titlepageof{10 \quad / \quad THE PRICE OF FORGETTING SYMMETRY}{Position can hide a change}
+\call{\lbl{Theorem 6.} For the same target and $H\ge5$, independent positional maps of linear width at most four give exact radius
+\[
+ 5+\left\lceil (H-3)/2\right\rceil .
+\]
+With sharing but width at most five the exact radius is $2^H-1$.}
+
+\sub{A two-step visibility test}
+For sibling height at least three, the default state is 10 and the states within one flip span $\F^4$. Start with the two output tests. For any single direction or any ordered pair of directions, pulling tests down along that path with at most one total flip spans all four coordinates. The ranks with zero and then one flip are given below. The second row starts with all four test directions already available.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Starting tests & $L$ & $R$ & $LL$ & $LR$ & $RL$ & $RR$\\
+\midrule
+Output & 2/4 & 2/4 & 2/4 & 2/4 & 2/4 & 1/4\\
+Full & 3/4 & 2/4 & 3/4 & 2/4 & 2/4 & 1/4\\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the finite calculation, a left step sends mask $v$ to the vector with entries $v\cdot B_b(e_i,y)$, and a right step uses $B_b(y,e_i)$. At cost zero use $(b,y)=(0,10)$. At one extra flip include $(1,10)$ and $(0,y)$ for a spanning set of siblings. Keep independent tests by increasing cost. This gives the table by binary elimination. The same calculation from full tests with sibling height two gives rank four within one step of cost one. With sibling height one it sees both reachable dimensions within cost one. See \file{radii.py}.
+
+Grouping the downward path into pairs thus costs at most $\lceil d/2\rceil$ for a height-$h$ hole with $h\ge3$ at depth $d$. Every such nonroot cut has full rank four. The last two heights require at most one more change apiece. Using the child costs on page 8, the local sums are largest at height three or bounded by its value. At heights two and one their bounds are respectively $3+\lceil(H-3)/2\rceil+1$ and $1+\lceil(H-3)/2\rceil+2$. Treat height one as literal. This proves sufficiency.
+
+\titlepageof{11 \quad / \quad A CLOSED SET OF OBSERVATIONS}{A single loop through the proof cube}
+\sub{The hard position and the spare coordinate}
+Apply the modification on page 9 only at the all-right height-three position. It takes five flips to activate. On each of the $d=H-3$ steps toward the root with no external change, the difference evolves by $M(u)=B_0(10,u)$. On vectors with top bit zero the image is $\{0,7\}$ and $M(1)=M(7)=0$. Even modified steps preserve zero top bit in the difference. Thus the first upward step must be changed, and two consecutive unchanged steps kill the difference. At least $\lceil d/2\rceil$ disjoint outside changes are needed. The visibility test on page 10 ensures some context detects it. This proves the first equality.
+
+For the second equality add the indicator of the all-one word to one output bit. One shared extra coordinate computes the product of all choices in a subtree. At a join it is the local bit times the two child products, with leaf product one. It changes just the antipode. \fin
+
+\sub{The loop certificate at height eight}
+A query specifies a vertex of the 255-dimensional cube. An edge toggles one decision. The file \file{cycle.json} gives paths to toggle from zero. Read \file{answers.json} before each move. The verifier checks every step, distinctness before return, inclusion of all required observations and the final return.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Distance from origin & 0 & 1 & 2 & 3 & 4 & 5 & Total\\
+\midrule
+Required vertices & 1 & 57 & 208 & 153 & 33 & 12 & 464\\
+Whole cycle & 1 & 57 & 209 & 178 & 39 & 14 & 498\\
+\bottomrule
+\end{tabular}
+\end{center}
+\input{loop.tex}
+The cycle uses 63 distinct positions. To check the decoded rule on \emph{every} input, propagate pairs of true and reconstructed states on the same word. For each ordered pair of child pairs and each common rule bit, apply both transitions and add the product of the child multiplicities. At the root all pairs agree on both answer bits and their counts sum to $2^{255}$.
+
+\call{\lbl{What closure contributes.} It supplies a way to collect every required value while changing one inference at a time. Reconstruction uses the spanning tests. An arbitrary loop need not contain them. We claim no minimal length or topological invariance.}
+
+
+\titlepageof{12 \quad / \quad TYPED PROOFS}{A join with a genuine compatibility test}
+Choose $2^s$ distinct atomic types indexed by $s$-bit strings, $s\ge1$. A leaf supplies an assumption $f_i:P_{a_i}\to P_{b_i}$. Form the fixed ordered composition of $2^H$ assumptions, with a balanced bracketing. The two endpoint strings at every leaf are independent choices. An internal node composes two derivations by implication elimination and introduction, requiring the target of the first to equal the source of the second. Failed joins return rejection. No alternative derivations or conversions are allowed.
+
+Encode a judgment by a matrix unit $E_{ab}$, and rejection by zero. In this encoding the whole syntax-directed checker uses the rule
+\[
+ E_{ab} E_{cd} = {\bf 1}\{b=c\} E_{ad}.
+\]
+The answer retains the endpoints. The task concerns the specified proof term. General type inhabitance is a separate question.
+
+\call{\lbl{Theorem 7.} At the all-zero assignment and for $H\ge3$, the exact determining radius for this answer in the independent tree class of width $2^{2s}$ is $6s$. With maps shared by height, it is $5s$. Both lower bounds can be witnessed by adding a single extra side condition to composition.}
+
+\sub{Upper bounds}
+A subtree can supply any matrix unit by changing only its two exterior endpoints, at cost at most $2s$. An outside context detects a specified unit by matching its ends with the nearest arrows on both sides, leaving the rest zero. At a free boundary use the output bit to select that endpoint instead. Thus the full rank is $2^{2s}$, the outside cost is at most $2s$ and in the shared case a boundary copy suffices at cost at most $s$. Apply Theorem 2 and Proposition 3. A leaf itself has $2s$ local bits and an internal node has none.
+
+\sub{Lower bounds}
+Let $z$ be the all-one type. Forbid composing $E_{zz}$ with itself at the join of leaves three and four. This changes a single entry of a bilinear map. A difference in final judgment requires a formerly valid chain, so all four endpoints there and one matching neighbor on each side must equal $z$. Exactly $6s$ flips suffice. With sharing, forbid the same pair at every bottom join. One boundary join requires just one extra neighbor, giving $5s$ flips. All other endpoints can remain zero. \fin
+
+The binary eight-arrow check enumerates all $65{,}536$ assignments, including 512 accepted chains. It compares recursive composition with a direct check of all seven matches.
+
+\titlepageof{13 \quad / \quad A LOCAL LAW}{When continuation works from every point}
+Finite determination at one favorable input is weaker than continuation from every point. For independent maps and fixed caps, consider the following test at every center $a$ with an integer $k$ fixed in advance.
+
+\call{\lbl{Local test.} From $B_k(a)$ choose invertible row and column pivots of the prescribed cap size on every edge. Require the sum of the largest chosen child costs, all local bits and the largest chosen outside cost at each vertex to be at most $k$. Require the pivot entries themselves inside the ball. Build the tables on page 4. Check the resulting answers on $B_{k+1}(a)$, including the original observations.}
+
+\sub{Theorem 8. A local characterization under tight caps}
+An arbitrary table passes this test everywhere if and only if it is in $\mathcal C(T,b)$ with all cuts tight and its determining radius within that class is at most $k$ at every point. We assume positive caps, at least one edge and nonempty output.
+
+Indeed, in the reverse direction Theorem 2 supplies the pivots and matches the whole table. For the forward direction, each local reconstruction defines a global candidate of the prescribed widths. Its replayed pivots force saturation and the observations on the inner ball determine it uniquely. At adjacent centers $a,b'$, the inclusion $B_k(a)\subseteq B_{k+1}(b')$ forces their candidates to coincide. Connectivity propagates this equality across the cube. The common candidate agrees with every central value. \fin
+
+\sub{An example at every center}
+Identify two output bits with $\mathbb F_4=\F[\omega]/(\omega^2+\omega+1)$. On a full binary tree with one bit at each site take $F(x)=\omega^{\sum_i x_i}$, with an ordinary integer exponent. Multiplication in this field is bilinear over $\F$. Each proper subtree has rank two. At any center the baseline and a one-bit change give two distinct nonzero elements, hence a basis. The fixed outside product is invertible, so the two output tests already span at outside cost zero. With at least one binary join, Theorem 2 gives radius three under independent width-two maps. Yet the full mixed difference at zero is $(1+\omega)^n\ne0$.
+
+\call{This is the proposed finite counterpart of analytic rigidity. A local test enforces a global law, and small jets determine all further values. Checking the test everywhere can be expensive. The height-eight result certifies a particular center and makes no such uniform claim.}
+
+\titlepageof{14 \quad / \quad SCOPE AND SOURCES}{What this gives a proof searcher}
+\lbl{Representation.} A continuation matrix distinguishes which changes can affect any final judgment. Its rank measures linear dimension. The four-dimensional example uses eight reachable values because one bit is fixed. Dimension, number of states and algebraic degree are separate resources.
+
+\lbl{Compatibility.} A repeated subtree must support interventions from every context in which it occurs. Combining their columns can eliminate an expensive test at one position. If two branches reuse a witness or if a join can inspect the entire earlier derivation, independent replacement needs a new justification. One option is to record sufficient witness data in the cut message and prove the resulting rank bound.
+
+\lbl{Learning.} The sample locations on pages 8--9 are a fixed, auditable plan designed for the displayed instance. The decoder receives the query plan, observations, tree shape and structural promise. It recovers a representation of the answer function up to hidden changes of basis. An interpolating candidate does not prove an unknown target has the promised rank. A search for pivots may itself be difficult. The next test is to infer or certify the ranks from a proof calculus with dependent joins and measure the cost of finding useful pivots.
+
+Constructivity helps when the proof retains access to a witness. The example with a hidden all-one input is itself executable. Access to a construction alone cannot guarantee small determining radius. No claim is made about proof length, automated discovery of a proof for an arbitrary theorem, or a complexity-class separation.
+
+\sub{Prior work and verification}
+{\small
+[1] MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/75ff82b1e3260989484ed4b85ad94c201a7e8a45/papers/geometry-of-representations/Third-pillar.pdf}{\emph{Learning as a Third Pillar}}, Representation Note 12, pp.\ 13--16. The two-rule experiment and the distinction between learning from rule probes and from final goals.
+
+[2] J. Ballani, L. Grasedyck and M. Kluge, \href{https://doi.org/10.1016/j.laa.2011.08.010}{\emph{Black box approximation of tensors in hierarchical Tucker format}} (2013). Background on hierarchical sampling and cross interpolation.
+
+[3] S. Kiefer, I. Marusic and J. Worrell, \href{https://arxiv.org/abs/1410.5352}{\emph{Minimisation of Multiplicity Tree Automata}}. Rank, reachability and observability for weighted trees.
+
+[4] I. Marusic and J. Worrell, \href{https://jmlr.csail.mit.edu/papers/volume16/marusic15a/marusic15a.pdf}{\emph{Complexity of Equivalence and Learning for Multiplicity Tree Automata}} (2015). Learning using Hankel submatrices and queries.
+
+[5] T. Ehrhard, \href{https://arxiv.org/abs/1606.01642}{\emph{An Introduction to Differential Linear Logic}}. A distinct theory of differentiation in logic. Our differences act on choices in an observable.
+
+[6] E. Rijke, \href{https://hott.github.io/HoTT-2019/images/hott-intro-rijke.pdf}{\emph{Introduction to Homotopy Type Theory}}, 2019 notes, Theorem 14.2.1. A circle section requires a base value and a transport identification. This is a separate reconstruction principle.
+
+Run \file{python3 run\_all.py} in the source directory. The exact finite checks support the examples. They do not replace the general proofs. No claim of priority is intended.\par}
+\end{document}
+

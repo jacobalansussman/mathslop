@@ -1,0 +1,109 @@
+{
+  "layers": [
+    {
+      "height": 1,
+      "variables": 1,
+      "states": 2,
+      "nonzero_first": 1,
+      "degree": 1,
+      "full_difference": 2,
+      "nonzero_coefficients": 1
+    },
+    {
+      "height": 2,
+      "variables": 3,
+      "states": 5,
+      "nonzero_first": 1,
+      "degree": 3,
+      "full_difference": 3,
+      "nonzero_coefficients": 6
+    },
+    {
+      "height": 3,
+      "variables": 7,
+      "states": 8,
+      "nonzero_first": 2,
+      "degree": 6,
+      "full_difference": 0,
+      "nonzero_coefficients": 43
+    },
+    {
+      "height": 4,
+      "variables": 15,
+      "states": 8,
+      "nonzero_first": 5,
+      "degree": 15,
+      "full_difference": 3,
+      "nonzero_coefficients": 5099
+    },
+    {
+      "height": 5,
+      "variables": 31,
+      "states": 8,
+      "nonzero_first": 6,
+      "degree": 30,
+      "full_difference": 0,
+      "nonzero_coefficients": 60909048
+    },
+    {
+      "height": 6,
+      "variables": 63,
+      "states": 8,
+      "nonzero_first": 9,
+      "degree": 63,
+      "full_difference": 3,
+      "nonzero_coefficients": 7010422981182198
+    },
+    {
+      "height": 7,
+      "variables": 127,
+      "states": 8,
+      "nonzero_first": 10,
+      "degree": 126,
+      "full_difference": 0,
+      "nonzero_coefficients": 103076050331904041729569724869763
+    },
+    {
+      "height": 8,
+      "variables": 255,
+      "states": 8,
+      "nonzero_first": 13,
+      "degree": 255,
+      "full_difference": 3,
+      "nonzero_coefficients": 21204295023097400775732378468080431654098166901404779878045880127
+    }
+  ],
+  "top_orbit": [
+    8,
+    6,
+    3,
+    4,
+    3,
+    4,
+    3,
+    4,
+    3
+  ],
+  "origin": 2,
+  "sensitive_positions_one_based": [
+    1,
+    9,
+    12,
+    13,
+    16,
+    20,
+    24,
+    35,
+    40,
+    66,
+    72,
+    129,
+    136
+  ],
+  "goal_counts": [
+    14361719005382530145275538132699628685701669534770593506480936612855771558226,
+    14709379835270994497756257331781330143635677321776376665591855981759228599601,
+    18415256024153186725229158586687078356169299364493896321786734252544402384119,
+    10409689753851386343524538453175916741128346111779415525869265156797162278022
+  ]
+}

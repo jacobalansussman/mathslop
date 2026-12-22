@@ -1,0 +1,570 @@
+{
+  "checks": {
+    "context_masks": [
+      [
+        4,
+        12,
+        14,
+        5
+      ],
+      [
+        1,
+        9,
+        14,
+        5
+      ],
+      [
+        4,
+        12,
+        14,
+        5
+      ]
+    ],
+    "path_costs": {
+      "output_L": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "output_R": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "output_LL": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "output_LR": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "output_RL": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "output_RR": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "full_L": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "full_R": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "full_LL": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "full_LR": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "full_RL": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "full_RR": [
+        0,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "profiles": [
+    {
+      "height": 5,
+      "tied": 5,
+      "untied": 6,
+      "node_orders": {
+        "1": 3,
+        "2": 9,
+        "3": 5,
+        "4": 6,
+        "5": 4,
+        "6": 4
+      },
+      "right_depths": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "height": 6,
+      "tied": 5,
+      "untied": 7,
+      "node_orders": {
+        "1": 5,
+        "2": 15,
+        "3": 12,
+        "4": 14,
+        "5": 9,
+        "6": 6,
+        "7": 2
+      },
+      "right_depths": [
+        0,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "height": 7,
+      "tied": 5,
+      "untied": 7,
+      "node_orders": {
+        "1": 5,
+        "2": 27,
+        "3": 27,
+        "4": 26,
+        "5": 24,
+        "6": 10,
+        "7": 8
+      },
+      "right_depths": [
+        0,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "height": 8,
+      "tied": 5,
+      "untied": 8,
+      "node_orders": {
+        "1": 7,
+        "2": 42,
+        "3": 57,
+        "4": 53,
+        "5": 52,
+        "6": 22,
+        "7": 20,
+        "8": 2
+      },
+      "right_depths": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "height": 9,
+      "tied": 5,
+      "untied": 8,
+      "node_orders": {
+        "1": 7,
+        "2": 65,
+        "3": 113,
+        "4": 106,
+        "5": 110,
+        "6": 56,
+        "7": 42,
+        "8": 12
+      },
+      "right_depths": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "height": 10,
+      "tied": 5,
+      "untied": 9,
+      "node_orders": {
+        "1": 9,
+        "2": 93,
+        "3": 211,
+        "4": 219,
+        "5": 220,
+        "6": 141,
+        "7": 86,
+        "8": 42,
+        "9": 2
+      },
+      "right_depths": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ]
+    },
+    {
+      "height": 11,
+      "tied": 5,
+      "untied": 9,
+      "node_orders": {
+        "1": 9,
+        "2": 131,
+        "3": 373,
+        "4": 444,
+        "5": 440,
+        "6": 334,
+        "7": 186,
+        "8": 114,
+        "9": 16
+      },
+      "right_depths": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "height": 12,
+      "tied": 5,
+      "untied": 10,
+      "node_orders": {
+        "1": 11,
+        "2": 176,
+        "3": 628,
+        "4": 883,
+        "5": 878,
+        "6": 746,
+        "7": 427,
+        "8": 272,
+        "9": 72,
+        "10": 2
+      },
+      "right_depths": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "height": 5,
+      "shared": true,
+      "distance": 5,
+      "positions": [
+        "LL",
+        "LLL",
+        "LLLL",
+        "LLR",
+        "LLRR"
+      ],
+      "goals": [
+        2,
+        1
+      ]
+    },
+    {
+      "height": 5,
+      "shared": false,
+      "distance": 6,
+      "positions": [
+        "RLRR",
+        "RR",
+        "RRL",
+        "RRLR",
+        "RRR",
+        "RRRL"
+      ],
+      "goals": [
+        2,
+        1
+      ]
+    },
+    {
+      "height": 6,
+      "shared": true,
+      "distance": 5,
+      "positions": [
+        "RLL",
+        "RLLL",
+        "RLLLL",
+        "RLLR",
+        "RLLRR"
+      ],
+      "goals": [
+        2,
+        1
+      ]
+    },
+    {
+      "height": 6,
+      "shared": false,
+      "distance": 7,
+      "positions": [
+        "",
+        "RRLRR",
+        "RRR",
+        "RRRL",
+        "RRRLR",
+        "RRRR",
+        "RRRRL"
+      ],
+      "goals": [
+        0,
+        3
+      ]
+    },
+    {
+      "height": 7,
+      "shared": true,
+      "distance": 5,
+      "positions": [
+        "LLLL",
+        "LLLLL",
+        "LLLLLL",
+        "LLLLR",
+        "LLLLRR"
+      ],
+      "goals": [
+        2,
+        1
+      ]
+    },
+    {
+      "height": 7,
+      "shared": false,
+      "distance": 7,
+      "positions": [
+        "RLRLLR",
+        "RRRLRR",
+        "RRRR",
+        "RRRRL",
+        "RRRRLR",
+        "RRRRR",
+        "RRRRRL"
+      ],
+      "goals": [
+        2,
+        1
+      ]
+    },
+    {
+      "height": 8,
+      "shared": true,
+      "distance": 5,
+      "positions": [
+        "RLLLL",
+        "RLLLLL",
+        "RLLLLLL",
+        "RLLLLR",
+        "RLLLLRR"
+      ],
+      "goals": [
+        2,
+        1
+      ]
+    },
+    {
+      "height": 8,
+      "shared": false,
+      "distance": 8,
+      "positions": [
+        "",
+        "RRLRLLR",
+        "RRRRLRR",
+        "RRRRR",
+        "RRRRRL",
+        "RRRRRLR",
+        "RRRRRR",
+        "RRRRRRL"
+      ],
+      "goals": [
+        0,
+        3
+      ]
+    },
+    {
+      "height": 9,
+      "shared": true,
+      "distance": 5,
+      "positions": [
+        "LLLLLL",
+        "LLLLLLL",
+        "LLLLLLLL",
+        "LLLLLLR",
+        "LLLLLLRR"
+      ],
+      "goals": [
+        2,
+        1
+      ]
+    },
+    {
+      "height": 9,
+      "shared": false,
+      "distance": 8,
+      "positions": [
+        "RLRLLLLR",
+        "RRRLRLLR",
+        "RRRRRLRR",
+        "RRRRRR",
+        "RRRRRRL",
+        "RRRRRRLR",
+        "RRRRRRR",
+        "RRRRRRRL"
+      ],
+      "goals": [
+        2,
+        1
+      ]
+    },
+    {
+      "height": 10,
+      "shared": true,
+      "distance": 5,
+      "positions": [
+        "RLLLLLL",
+        "RLLLLLLL",
+        "RLLLLLLLL",
+        "RLLLLLLR",
+        "RLLLLLLRR"
+      ],
+      "goals": [
+        2,
+        1
+      ]
+    },
+    {
+      "height": 10,
+      "shared": false,
+      "distance": 9,
+      "positions": [
+        "",
+        "RRLRLLLLR",
+        "RRRRLRLLR",
+        "RRRRRRLRR",
+        "RRRRRRR",
+        "RRRRRRRL",
+        "RRRRRRRLR",
+        "RRRRRRRR",
+        "RRRRRRRRL"
+      ],
+      "goals": [
+        0,
+        3
+      ]
+    },
+    {
+      "height": 11,
+      "shared": true,
+      "distance": 5,
+      "positions": [
+        "LLLLLLLL",
+        "LLLLLLLLL",
+        "LLLLLLLLLL",
+        "LLLLLLLLR",
+        "LLLLLLLLRR"
+      ],
+      "goals": [
+        2,
+        1
+      ]
+    },
+    {
+      "height": 11,
+      "shared": false,
+      "distance": 9,
+      "positions": [
+        "RLRLLLLLLR",
+        "RRRLRLLLLR",
+        "RRRRRLRLLR",
+        "RRRRRRRLRR",
+        "RRRRRRRR",
+        "RRRRRRRRL",
+        "RRRRRRRRLR",
+        "RRRRRRRRR",
+        "RRRRRRRRRL"
+      ],
+      "goals": [
+        2,
+        1
+      ]
+    },
+    {
+      "height": 12,
+      "shared": true,
+      "distance": 5,
+      "positions": [
+        "RLLLLLLLL",
+        "RLLLLLLLLL",
+        "RLLLLLLLLLL",
+        "RLLLLLLLLR",
+        "RLLLLLLLLRR"
+      ],
+      "goals": [
+        2,
+        1
+      ]
+    },
+    {
+      "height": 12,
+      "shared": false,
+      "distance": 10,
+      "positions": [
+        "",
+        "RRLRLLLLLLR",
+        "RRRRLRLLLLR",
+        "RRRRRRLRLLR",
+        "RRRRRRRRLRR",
+        "RRRRRRRRR",
+        "RRRRRRRRRL",
+        "RRRRRRRRRLR",
+        "RRRRRRRRRR",
+        "RRRRRRRRRRL"
+      ],
+      "goals": [
+        0,
+        3
+      ]
+    }
+  ]
+}
