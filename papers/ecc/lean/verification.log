@@ -1,0 +1,36 @@
+Verification record for BlindRecoveryV2
+Date: 2026-12-22
+Toolchain: leanprover/lean4:v4.37.1
+Mathlib commit: 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Host: 50 GiB RAM / 8-core Linux worker (colab-lean-1)
+
+=== 1. LAKE BUILD ===
+✔ [4115/4119] Built BlindRecoveryV2.LinearD3Recovery (3.4s)
+✔ [4117/4119] Built BlindRecoveryV2 (1.1s)
+Build completed successfully (4119 jobs).
+
+=== 2. ZERO-CHEAT SCAN ===
+Zero sorry / admit / custom axiom / unsafe / implemented_by / native_decide / sorryAx / ofReduceBool declarations across all 6 modules (1,231 lines total; every module <= 274 lines).
+
+=== 3. STRICT -DautoImplicit=false -DwarningAsError=true ===
+  Checking BlindRecoveryV2/PigeonholeHyperplanes.lean ... OK (0 warnings)
+  Checking BlindRecoveryV2/QuarticMoment4D.lean ... OK (0 warnings)
+  Checking BlindRecoveryV2/SymTensor4.lean ... OK (0 warnings)
+  Checking BlindRecoveryV2/LinearD3Recovery.lean ... OK (0 warnings)
+  Checking BlindRecoveryV2/CM2DRecovery.lean ... OK (0 warnings)
+  Checking BlindRecoveryV2.lean ... OK (0 warnings)
+
+=== 4. #print axioms ===
+'BlindRecoveryV2.PigeonholeHyperplanes.line_hits_five_implies_subset_hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecoveryV2.PigeonholeHyperplanes.two_points_three_interior_same_hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecoveryV2.PigeonholeHyperplanes.cm_2d_one_line_recovers_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecoveryV2.QuarticMoment4D.quadMoment4D_eq_ell_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecoveryV2.QuarticMoment4D.blindQuarticMod_eq_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecoveryV2.QuarticMoment4D.quarticMoment4D_coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecoveryV2.LinearD3Recovery.d3Tensor4D_linear_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecoveryV2.CM2DRecovery.blindCM2D_invariants_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecoveryV2.CM2DRecovery.cm2D_blind_O1_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== 5. LEANCHECKER --verbose --fresh ===
+replaying BlindRecoveryV2 with --fresh
+Exit code: 0
