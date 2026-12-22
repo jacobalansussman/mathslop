@@ -1,7 +1,8 @@
 === 1. Lake build ===
-✔ [4107/4111] Built PQCATG.KummerSymplecticDefense (5.1s)
-✔ [4109/4111] Built PQCATG (1.4s)
-Build completed successfully (4111 jobs).
+✔ [4111/4117] Built PQCATG.DualCutWidthDuality (1.7s)
+✔ [4113/4117] Built PQCATG.EndBitLeakageDuality (2.8s)
+✔ [4115/4117] Built PQCATG (1.5s)
+Build completed successfully (4117 jobs).
 === 2. Zero-cheat token scan ===
 ZERO cheat tokens found.
 === 3. Strict -DautoImplicit=false -DwarningAsError=true ===
@@ -15,6 +16,9 @@ ZERO cheat tokens found.
   Checking PQCATG/DividedPowerWedge.lean ...
   Checking PQCATG/KummerSymplecticDefense.lean ...
   Checking PQCATG/QRUOVCompanionSplit.lean ...
+  Checking PQCATG/MEDSAlteqFiltration.lean ...
+  Checking PQCATG/EndBitLeakageDuality.lean ...
+  Checking PQCATG/DualCutWidthDuality.lean ...
   Checking PQCATG.lean ...
 === 4. #print axioms audit ===
 'PQCATG.BlindKummerIsogeny.kummer_blind_v4_sign_scale_invariant' depends on axioms: [propext,
@@ -82,6 +86,33 @@ ZERO cheat tokens found.
  Classical.choice,
  Quot.sound]
 'PQCATG.QRUOVCompanionSplit.snova_odd_prime_quad_redundancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.MEDSAlteqFiltration.meds_equiv_img_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.MEDSAlteqFiltration.meds_equiv_img_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.MEDSAlteqFiltration.meds_shrunk_kernel_contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.MEDSAlteqFiltration.meds_strict_intertwiner_conjugate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.MEDSAlteqFiltration.alteq_self_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.MEDSAlteqFiltration.alteq_centroid_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.EndBitLeakageDuality.disjoint_support_normSq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.EndBitLeakageDuality.endbit_lemma1_grouped_corr_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.EndBitLeakageDuality.flat_spectrum_branch_cost_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.EndBitLeakageDuality.adaptive_parity_probing_corr_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.EndBitLeakageDuality.parity_mask_indicator_product_expand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.DualCutWidthDuality.dual_cut_width_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.DualCutWidthDuality.dual_cut_width_grassmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.DualCutWidthDuality.dual_span_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.DualCutWidthDuality.dual_cut_width_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.DualCutWidthDuality.fourier_unique_solution_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.DualCutWidthDuality.weighted_centroid_lower_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 === 5. Fresh independent kernel replay (leanchecker) ===
 replaying PQCATG with --fresh
 === ALL VERIFICATION CHECKS PASSED ===

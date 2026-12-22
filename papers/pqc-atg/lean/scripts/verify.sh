@@ -25,6 +25,9 @@ for f in \
   PQCATG/DividedPowerWedge.lean \
   PQCATG/KummerSymplecticDefense.lean \
   PQCATG/QRUOVCompanionSplit.lean \
+  PQCATG/MEDSAlteqFiltration.lean \
+  PQCATG/EndBitLeakageDuality.lean \
+  PQCATG/DualCutWidthDuality.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -76,6 +79,23 @@ import PQCATG
 #print axioms PQCATG.QRUOVCompanionSplit.qruov_crossCut_companion_intertwiner
 #print axioms PQCATG.QRUOVCompanionSplit.qruov_trace_symmetrizer_intertwines
 #print axioms PQCATG.QRUOVCompanionSplit.snova_odd_prime_quad_redundancy
+#print axioms PQCATG.MEDSAlteqFiltration.meds_equiv_img_eq
+#print axioms PQCATG.MEDSAlteqFiltration.meds_equiv_img_finrank
+#print axioms PQCATG.MEDSAlteqFiltration.meds_shrunk_kernel_contained
+#print axioms PQCATG.MEDSAlteqFiltration.meds_strict_intertwiner_conjugate
+#print axioms PQCATG.MEDSAlteqFiltration.alteq_self_kernel
+#print axioms PQCATG.MEDSAlteqFiltration.alteq_centroid_conjugate
+#print axioms PQCATG.EndBitLeakageDuality.disjoint_support_normSq_sum
+#print axioms PQCATG.EndBitLeakageDuality.endbit_lemma1_grouped_corr_bound
+#print axioms PQCATG.EndBitLeakageDuality.flat_spectrum_branch_cost_lb
+#print axioms PQCATG.EndBitLeakageDuality.adaptive_parity_probing_corr_bound
+#print axioms PQCATG.EndBitLeakageDuality.parity_mask_indicator_product_expand
+#print axioms PQCATG.DualCutWidthDuality.dual_cut_width_symm
+#print axioms PQCATG.DualCutWidthDuality.dual_cut_width_grassmann
+#print axioms PQCATG.DualCutWidthDuality.dual_span_submodular
+#print axioms PQCATG.DualCutWidthDuality.dual_cut_width_submodular
+#print axioms PQCATG.DualCutWidthDuality.fourier_unique_solution_exact
+#print axioms PQCATG.DualCutWidthDuality.weighted_centroid_lower_certificate
 EOF
 lake env lean "$TMP_AX"
 

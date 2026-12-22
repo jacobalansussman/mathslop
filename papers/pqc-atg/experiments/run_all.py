@@ -13,6 +13,9 @@ import front1b_dp_exact_audit_uov_mayo2
 import front1c_verify_dp2_inc_collapse
 import front2_sqisign_kummer_sp4_audit
 import front3_snova_and_qruov_audit
+import bridge1_meds_alteq_slope_commutant
+import bridge2_endbit_probing_leakage_duality
+import bridge3_dual_cutwidth_coldboot_cipher
 
 
 def main():
@@ -29,7 +32,10 @@ def main():
     front1c_verify_dp2_inc_collapse.main()
     front2_sqisign_kummer_sp4_audit.main()
     front3_snova_and_qruov_audit.main()
-    print("\nALL PQC-ATG TARGET 1-3 + BIG SWING #2 + FRONTS 1-3 EXPERIMENTS PASSED.")
+    bridge1_meds_alteq_slope_commutant.main()
+    bridge2_endbit_probing_leakage_duality.main()
+    bridge3_dual_cutwidth_coldboot_cipher.main()
+    print("\nALL 16 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-3) PASSED.")
 
 
 if __name__ == "__main__":

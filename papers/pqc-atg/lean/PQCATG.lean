@@ -10,6 +10,9 @@ public import PQCATG.OilPluckerSoundness
 public import PQCATG.DividedPowerWedge
 public import PQCATG.KummerSymplecticDefense
 public import PQCATG.QRUOVCompanionSplit
+public import PQCATG.MEDSAlteqFiltration
+public import PQCATG.EndBitLeakageDuality
+public import PQCATG.DualCutWidthDuality
 
 @[expose] public section
 
