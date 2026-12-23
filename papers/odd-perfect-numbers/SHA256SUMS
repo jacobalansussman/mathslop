@@ -1059,5 +1059,8 @@ c3969445b24022e848d05c476cf83905a75d14c7dfb595d04fca8b5f94ecd526  lean/transfer/
 816fa86dfa62633d2f51de18998ab38cdf21a28c26cc28846af8b81041d0bef1  12-Cancellation/verify_FM36_20261223.py
 1832c6ed9ac531064646bb4fdb0e10230e4f51eaf03ec4aed663f4bd36196bf2  12-Cancellation/Pell-terminal-congruence-blindness-2026-12-23-FM36.log
 55ae447edf703fecb9f9a0a2ac2a84e743d75c4b78847eee36a37a163f4b121f  12-Cancellation/Pell-terminal-congruence-blindness-public-2026-12-23-FM36.zip
-
+44ddb0f6763e8cd1d706b4fe313c0513ffd15bcfae44ab092812f2ef1248d4c3  12-Cancellation/Nagell-collapse-prime-index-terminal-2026-12-23-FM37.md
+a0bab5c8859ed4ac7a4b69ddab87295a2515f43e71200d1ed9318de3c573568e  12-Cancellation/verify_FM37_20261223.py
+e6cc3228e19c00186301fb8fb011b2a442937a50f26ce3c37cce9edce924523d  12-Cancellation/Nagell-collapse-prime-index-terminal-2026-12-23-FM37.log
+f26b5a8772b49b9d47cce00eb8f3faed1eb3163348325a56b2c67805d2897b0e  12-Cancellation/Nagell-collapse-prime-index-terminal-public-2026-12-23-FM37.zip
 

@@ -1,0 +1,9 @@
+FM37 Nagell-collapse/prime-index checks: PASS
+odd Pell solutions checked: 1000
+Chebyshev composition checks: 81
+odd-index modulo-120 period: 6 (equivalently m modulo 12)
+prime m == 1 mod 12 through 1000: 36
+simultaneous-prime hits in that scan: []
+prime-z indices in that scan: [13]
+Nagell's theorem: external published dependency, not checked here
+scope: finite exact checks; no formal verification or OPN claim
