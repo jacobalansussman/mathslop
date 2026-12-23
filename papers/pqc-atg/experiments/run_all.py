@@ -49,6 +49,10 @@ import bridge33_lhalf2_fp8_precision_floor
 import bridge34_lhalf2_pfaffian_diffusion_barrier
 import bridge35_lhalf2_wht_entanglement_audit
 import bridge36_lhalf2_batched_multitarget
+import bridge37_cm_rank_multiplier_floor
+import bridge38_stabilizer_magic_trinity
+import bridge39_hybrid_quantum_lhalf2_pareto
+import bridge40_pade_continuation_and_cm_c2
 
 
 def main():
@@ -101,7 +105,11 @@ def main():
     bridge34_lhalf2_pfaffian_diffusion_barrier.main()
     bridge35_lhalf2_wht_entanglement_audit.main()
     bridge36_lhalf2_batched_multitarget.main()
-    print("\nALL 49 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-36) PASSED.")
+    bridge37_cm_rank_multiplier_floor.main()
+    bridge38_stabilizer_magic_trinity.main()
+    bridge39_hybrid_quantum_lhalf2_pareto.main()
+    bridge40_pade_continuation_and_cm_c2.main()
+    print("\nALL 53 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-40) PASSED.")
 
 
 if __name__ == "__main__":

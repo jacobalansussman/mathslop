@@ -46,6 +46,10 @@ public import PQCATG.LHalf2PrecisionFloor
 public import PQCATG.PfaffianDiffusionBarrier
 public import PQCATG.WHTEntanglementBarrier
 public import PQCATG.LHalf2BatchedMultitarget
+public import PQCATG.CMRankMultiplierBarrier
+public import PQCATG.StabilizerMagicBarrier
+public import PQCATG.HybridQuantumLHalf2
+public import PQCATG.PadeContinuationAndCMC2
 
 @[expose] public section
 

@@ -61,6 +61,10 @@ for f in \
   PQCATG/PfaffianDiffusionBarrier.lean \
   PQCATG/WHTEntanglementBarrier.lean \
   PQCATG/LHalf2BatchedMultitarget.lean \
+  PQCATG/CMRankMultiplierBarrier.lean \
+  PQCATG/StabilizerMagicBarrier.lean \
+  PQCATG/HybridQuantumLHalf2.lean \
+  PQCATG/PadeContinuationAndCMC2.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -296,6 +300,26 @@ import PQCATG
 #print axioms PQCATG.LHalf2BatchedMultitarget.multitarget_rho_widens_gap_when_online_exceeds_rho
 #print axioms PQCATG.LHalf2BatchedMultitarget.pretrain_crossover_exact_formula
 #print axioms PQCATG.LHalf2BatchedMultitarget.bridge36_multitarget_bit_audit_witness
+#print axioms PQCATG.CMRankMultiplierBarrier.eisenstein_a2_block_det_eq_three
+#print axioms PQCATG.CMRankMultiplierBarrier.cm_rank_2d_beats_128_even_at_zero_cprec
+#print axioms PQCATG.CMRankMultiplierBarrier.rank_1d_would_cross_below_128_witness
+#print axioms PQCATG.CMRankMultiplierBarrier.cm_2d_saves_d_bits_over_4d_rank_3d
+#print axioms PQCATG.CMRankMultiplierBarrier.rank_multiplier_monotone_in_k
+#print axioms PQCATG.StabilizerMagicBarrier.stabilizer_state_zero_magic_criterion
+#print axioms PQCATG.StabilizerMagicBarrier.single_t_gate_exact_stabilizer_purity
+#print axioms PQCATG.StabilizerMagicBarrier.haar_magic_purity_strict_below_one
+#print axioms PQCATG.StabilizerMagicBarrier.stabilizer_rank_exponential_lb_of_purity_decay
+#print axioms PQCATG.StabilizerMagicBarrier.quantum_simulation_trinity_closed_witness
+#print axioms PQCATG.HybridQuantumLHalf2.qae_halves_wht_rank_multiplier
+#print axioms PQCATG.HybridQuantumLHalf2.hybrid_qae_cm_2d_beats_classical_2d
+#print axioms PQCATG.HybridQuantumLHalf2.small_qubit_footprint_vs_shor
+#print axioms PQCATG.HybridQuantumLHalf2.cauchy_schwarz_inner_product_visibility_le_one
+#print axioms PQCATG.HybridQuantumLHalf2.hybrid_pareto_regime_summary
+#print axioms PQCATG.PadeContinuationAndCMC2.cm_norm_splitting_conserves_am_gm_constant
+#print axioms PQCATG.PadeContinuationAndCMC2.am_gm_lhalf2_optimal_balance
+#print axioms PQCATG.PadeContinuationAndCMC2.pade_rational_reproduces_simple_pole_exact
+#print axioms PQCATG.PadeContinuationAndCMC2.geometric_continuation_error_decay
+#print axioms PQCATG.PadeContinuationAndCMC2.analytic_geometry_width_budget_saving
 EOF
 lake env lean "$TMP_AX"
 
