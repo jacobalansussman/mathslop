@@ -28,7 +28,7 @@ c.setTitle("Machine-Verified Algebraic, Side-Channel, and Representation-Geometr
 c.setAuthor("Jacob A. Sussman | mathslop")
 
 page = 0
-TOTAL_PAGES = 14
+TOTAL_PAGES = 16
 y = 0
 
 
@@ -130,9 +130,9 @@ start("01 / Overview & Verification Standard",
 
 par("<b>Author:</b> Jacob A. Sussman (AI-assisted research draft, <font name='Courier'>mathslop/papers/pqc-atg</font>). "
     "All core theorems are kernel-verified in Lean 4 (<font name='Courier'>v4.37.1</font>, Mathlib <font name='Courier'>58f6e1ab</font>) "
-    "across <b>37 submodules + root export (6,292 lines, 180 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
+    "across <b>42 submodules + root export (6,991 lines, 205 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
     "zero custom axioms, strict <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, and fresh replay via "
-    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 40 Python 3.9+ stdlib experiments (+ compiled C99 NIST-I bench) pass.",
+    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 45 Python 3.9+ stdlib experiments (+ compiled C99 NIST-I bench) pass.",
     sz=10.3, lead=13.8, gap=8)
 
 par("<b>Honest Security Verdict.</b> None of the active NIST Round 2/3 public-key parameter sets we audited "
@@ -151,15 +151,15 @@ table([
     ["2. Equivalence PQC", "MEDS, ALTEQ",
      "GL-equivariant slope filtrations; shrunk-subspace ker M &le; U recovery even with trivial SpaceAdj; ALTEQ centroid conjugacy & n=6 split.",
      "1 module (6 thms)"],
-    ["3. Kummer Side-Channel", "SQIsign2D, FESTA (live C/Rust)",
-     "H4 covariance, deg-8/16 break (K=2), &amp; Molien+S4 collapse (495&rarr;85&rarr;69, breaking K=8 diag in 68 pts!); mult-free K=6/15 C bench.",
-     "5 modules (24 thms)"],
-    ["4. DL-SCA, ZK Hashes &amp; Relational ML", "TVLA, Poseidon, HNP, FunSearch, SAT",
-     "5th-order TVLA &amp; 2D XOR breaks, 10/10 ECDSA HNP sieve, ZK Poseidon +23.1% S-pair &amp; 2.4x BSG, +95.5% proof-pairing &amp; 2-pt slope wall.",
-     "17 modules (87 thms)"],
-    ["5. Optimal Rep., ECC &amp; High-Dim Theta", "secp256k1, P-256, Semaev, Dim-g",
-     "EC phase diagram (&alpha;*=3/2), K-curve &amp; 1-pt C_d collapse, Kummer ladder, Semaev/Welch grokking audit, dim-g 2^C(g,2) theta erasure.",
-     "8 modules (38 thms)"],
+    ["3. Kummer Side-Channel", "SQIsign2D, SQIsignHD 4D, FESTA",
+     "H4 covariance, deg-8/16 break (K=2), Molien+S4 collapse (68 pts), &amp; 4D 64x collapse; zero-mult K=6/15 &amp; 4D H_k (+4.2%) shields.",
+     "6 modules (29 thms)"],
+    ["4. DL-SCA, ZK Hashes &amp; Relational ML", "CF-TVLA, Poseidon2/Anemoi, HNP, SAT",
+     "Universal CF-TVLA all-NN cap, 10/10 ECDSA HNP sieve, Poseidon2/Anemoi/Griffin audit, decoy-immune Lyapunov theorem (+95.5% SAT).",
+     "19 modules (97 thms)"],
+    ["5. Optimal Rep., ECC &amp; MPCitH/Dim-g", "secp256k1, MPCitH DP, p^(2/5) &amp; Twists",
+     "EC phase diagram (&alpha;*=3/2), K-curve/C_d collapse, 52.5% MPCitH SRAM DP, O(p^(2/5)) wrap-free triples vs. p^(2/3) wall &amp; twist D=2.",
+     "10 modules (48 thms)"],
 ], [106, 108, 212, 80], font_sz=8.2)
 
 par("<b>Literature Attribution.</b> Characteristic-2 exterior/wedge attacks and divided-power / Schur-Macaulay extensions on UOV, MAYO, SNOVA, "
@@ -652,62 +652,122 @@ table([
 ], [110, 148, 134, 114], font_sz=6.9, pad=2.5)
 end()
 
-# ================= PAGE 14: COMPLETE VERIFICATION MANIFEST =================
-start("14 / Verification Manifest",
-      "Complete Lean 4 Kernel Audit (180 Theorems, 40 Python Experiments)")
+# ================= PAGE 14: REAL-WORLD ADVANCES & ECC SANDWICH CLOSURE (BRIDGES 28-32) =================
+start("14 / Real-World Advances & ECC Sandwich Closure",
+      "CF-TVLA, 4D SQIsignHD, Lyapunov/ZK, Embedded MPCitH & O(p^(2/5)) Triples (Bridges 28-32)")
+
+par("<b>Bridge 28 (CF-TVLA Universal Certification, <font name='Courier'>CFTVLACertification.lean</font>).</b> "
+    "We prove the unconditional Bayes / all-neural-network accuracy ceiling Acc &le; 1/2 + (1/4)&Sigma;|p<sub>i</sub>&minus;q<sub>i</sub>| "
+    "(<font name='Courier'>bayes_optimal_accuracy_le_half_plus_half_tv</font>), exact max CF separation 2 on 5th-order TVLA-blind combs and 2D XOR "
+    "checkerboards, Gaussian damping monotonicity, and discrete Plancherel L<sup>1</sup>&ndash;L<sup>2</sup> energy. Empirically catches Chip A at "
+    "<b>|z|=104.8</b> (TVLA 1.88) &amp; Chip B at <b>|z|=215.1</b> (TVLA 1.48), certifies secure chip safe (|z|=1.77), and matches exact damping "
+    "(95.71% &rarr; 51.83% across &sigma;=0.25..1.00).", shade=True, sz=8.3, lead=11.1, gap=5)
+
+par("<b>Bridge 29 (4D SQIsignHD Zero-Mult Sp<sub>8</sub>(F<sub>2</sub>) Masking, <font name='Courier'>SQIsignHD4DMasking.lean</font>).</b> "
+    "Proving exact <b>64&times; diagonal collapse</b> (1,024&rarr;16), all four single-axis involutions H<sub>k</sub>&sup2;=2I<sub>16</sub>, "
+    "pairwise commutativity &amp; H<sub>16</sub>&sup2;=16I<sub>16</sub>, and 4D union-variety thresholds (K=4: 126 &lt; 128 &lt; 252: K=5; "
+    "K=16: <b>20,349</b>), diagonal-invariant 4D quartics leak <b>100/100</b> under all 1,024 diagonal frames yet shatter to <b>0/100</b> under "
+    "per-call H<sub>k</sub> with <b>0 extra fp2_mul</b> (+4.2% 1-axis / +8.3% 2-axis)!", sz=8.3, lead=11.1, gap=5)
+
+par("<b>Bridge 30 (Unified Lyapunov Metatheory &amp; Production ZK Hashes, <font name='Courier'>LyapunovBranchMetatheory.lean</font>).</b> "
+    "Proves universal &le;&Phi;(s<sub>0</sub>) termination (<font name='Courier'>lyapunov_strict_descent_terminates_in_phi0</font>) and decoy-immune "
+    "speedup bounds: as decoys scale D=0..64, Size-Only blows up (14&rarr;350&rarr;TIMEOUT) while Lyapunov overlap stays flat at <b>18 steps</b>! "
+    "Audits production ZK hashes over F<sub>101</sub>: <b>Poseidon2</b> linear slice (BSG 2.40&times;), <b>Anemoi</b> deg-67 forward vs. "
+    "<b>10,201/10,201 exact implicit cubic</b>, and <b>Griffin</b> mixed 67/3/1 lanes (BSG 2.40&times;).", shade=True, sz=8.3, lead=11.1, gap=5)
+
+par("<b>Bridge 31 (Embedded NIST Round 2 MPCitH Streaming DP, <font name='Courier'>MPCitHTranscriptSchedules.lean</font>).</b> "
+    "Proves Store-All upper bounds, exact multi-party VOLE linear aggregation, GGM seed-tree compression (3.8&times;/31.9&times;/<b>341.2&times;</b> "
+    "at d=4,8,12), and exact 8-round SRAM optimality: schedule [2,3,1,3,2,3,2,3] cuts SRAM by <b>52.5%</b> (40&rarr;19 elems, tight dual <b>19==19</b>, "
+    "<b>50/50</b> lossless backward decode) for FAEST / MQOM / SDitH microcontrollers!", sz=8.3, lead=11.1, gap=5)
+
+par("<b>Bridge 32 (O(p<sup>2/5</sup> log p) y-Sorted Wrap-Free Triples &amp; secp256k1 Twists, <font name='Courier'>P25WindowAndTwists.lean</font>).</b> "
+    "Sorting centered F={|x| &le; 1.6 p<sup>2/5</sup>} by y across p=16,879&rarr;65,539&rarr;262,147 finds <b>12, 18, and 6</b> exact 100%-wrap-free "
+    "closed 3-way relations P+Q+R=O with <b>0 modular divisions</b>, scaling <b>1.71&times; &amp; 1.75&times;</b> per 4&times; jump in p (matching "
+    "4<sup>2/5</sup>=1.74&times;, up to <b>13.7&times;</b> faster than M&sup2;/2), while we prove a full matrix forces B<sub>x</sub> &ge; p<sup>2/3</sup> "
+    "&gt; &radic;p (<font name='Courier'>p25_full_index_calculus_forces_p23</font>). Also verifies E/&mu;<sub>6</sub> linearization and positive-rank twist "
+    "2y&sup2;=x&sup3;+7 (P=(1,2), 6/6 exact mod-4159 secp256k1 iso, quadratic height h/k&sup2; ~ 1.13)!", shade=True, sz=8.3, lead=11.1, gap=5)
+
+table([
+    ["Bridge (28-32)", "Headline Breakthrough / Live Result", "Proved Boundary / Cost", "Lean 4 Module"],
+    ["28. CF-TVLA Cert", "Catches Comb (|z|=104.8) &amp; XOR (215.1); Safe (1.77)", "Caps ALL NNs <= 1/2 + TV/2", "CFTVLACertification"],
+    ["29. 4D SQIsignHD", "64x diag collapse; H_k breaks quartic 100/100->0/100", "0 fp2_mul (+4.2%), K=16->20,349", "SQIsignHD4DMasking"],
+    ["30. Lyapunov &amp; ZK", "D=0..64: Size TIMEOUT vs Lyap 18; Anemoi 10201/10201", "Poseidon2/Griffin BSG 2.40x", "LyapunovBranchMetatheory"],
+    ["31. MPCitH DP", "8-rd SRAM 40->19 (-52.5%), dual 19==19, 50/50 exact", "GGM tree 341.2x (d=12)", "MPCitHTranscriptSchedules"],
+    ["32. p^(2/5) &amp; Twist", "12/18/6 wrap-free closed triples (13.7x, 4^(2/5)=1.74x)", "Full matrix >= p^(2/3); h~k^2", "P25WindowAndTwists"],
+], [84, 186, 126, 110], font_sz=6.8, pad=2.3)
+end()
+
+# ================= PAGE 15: COMPLETE VERIFICATION MANIFEST (PART I) =================
+start("15 / Verification Manifest (Part I)",
+      "Complete Lean 4 Kernel Audit — Modules 1-24 (205 Theorems, 45 Experiments)")
 
 par("Every theorem in this paper is machine-verified under <font name='Courier'>papers/pqc-atg/lean/</font> via "
     "<font name='Courier'>scripts/verify.sh</font> (full transcript in <font name='Courier'>verification.log</font>): "
     "<b>0 errors, 0 warnings</b> under <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, "
     "<b>0 cheat tokens</b>, <font name='Courier'>#print axioms</font> strictly within "
     "<font name='Courier'>[propext, Classical.choice, Quot.sound]</font>, and <font name='Courier'>lake env leanchecker --verbose --fresh PQCATG</font> exit 0.",
-    sz=7.8, lead=10.0, gap=2)
+    sz=8.4, lead=11.0, gap=6)
 
 table([
-    ["Lean 4 Submodule (PQCATG.*)", "Lines", "Thms", "Core Verified Content"],
+    ["Lean 4 Submodule (PQCATG.* — Modules 1-24)", "Lines", "Thms", "Core Verified Content"],
     ["BlindKummerIsogeny.lean", "193", "4", "V4/sign/scale invariance, Hadamard duality, dual null recovery"],
     ["QuaternionCoveringBarriers.lean", "169", "5", "Hurwitz D4 vs. Lipschitz Z4 exact 50% / 29.3% covering advantage"],
     ["UOVCrossCutAttack.lean", "298", "3", "Cross-cut GL-equivariance, singular UOV kernel &ge; o^2 - v^2"],
-    ["SemaevSymmetrization.lean", "67", "3", "Char-2 Semaev f3 symmetric & Frobenius factorization"],
+    ["SemaevSymmetrization.lean", "67", "3", "Char-2 Semaev f3 symmetric &amp; Frobenius factorization"],
     ["ExteriorOperators.lean", "299", "3", "Interior anticommutation, nilpotency, Cartan magic identity"],
     ["ExteriorCartanSyzygies.lean", "300", "6", "Cartan bifurcation, char-2 Polar-Incidence collapse on W0"],
     ["OilPluckerSoundness.lean", "298", "5", "Koszul wedge^2=0, four-family Oil Plucker vanishing"],
     ["DividedPowerWedge.lean", "280", "4", "Char-2 Alt2^2=0, O(rho) Darboux e2 recursion, Pfaffian vanishing"],
     ["KummerSymplecticDefense.lean", "178", "4", "H4 frame covariance, C0*C0'=256 involution, deg-4 defense"],
     ["QRUOVCompanionSplit.lean", "116", "4", "QR-UOV 4-tensor companion intertwiner, SNOVA odd-prime closure"],
-    ["MEDSAlteqFiltration.lean", "144", "6", "MEDS slope equivariance, ker M <= U, ALTEQ centroid conjugacy"],
-    ["EndBitLeakageDuality.lean", "234", "6", "Disjoint & overlapping-kappa^2 Lemma 1, adaptive d-parity probing"],
+    ["MEDSAlteqFiltration.lean", "144", "6", "MEDS slope equivariance, ker M &lt;= U, ALTEQ centroid conjugacy"],
+    ["EndBitLeakageDuality.lean", "234", "6", "Disjoint &amp; overlapping-kappa^2 Lemma 1, adaptive d-parity probing"],
     ["DualCutWidthDuality.lean", "143", "6", "Cut-width symmetry, Grassmann, submodularity, Prop 6 certificates"],
     ["LinearScheduleCompression.lean", "133", "5", "Disjoint-interval LB, O(m^2) DP optimality, subgroup-index tower"],
-    ["MomentLeakageAmbiguity.lean", "157", "5", "Prop 1-2 storage laws, 3rd-order top-2 & PTE-3 H_inf blindness"],
-    ["EllipticCurveStorageBarrier.lean", "276", "6", "Exact |E cap (E+Delta)| <= 4 overlap, threshold custody rigidity"],
-    ["UnionKummerAttack.lean", "195", "5", "Deg-8/16 union break of 2-frame {I4,H4} masking, K >= 6 threshold"],
-    ["EllipticCurvePhaseDiagram.lean", "141", "5", "Exact 3-job bidirectional phase diagram, alpha*=3/2, U-L <= 2/3"],
+    ["MomentLeakageAmbiguity.lean", "157", "5", "Prop 1-2 storage laws, 3rd-order top-2 &amp; PTE-3 H_inf blindness"],
+    ["EllipticCurveStorageBarrier.lean", "276", "6", "Exact |E cap (E+Delta)| &lt;= 4 overlap, threshold custody rigidity"],
+    ["UnionKummerAttack.lean", "195", "5", "Deg-8/16 union break of 2-frame {I4,H4} masking, K &gt;= 6 threshold"],
+    ["EllipticCurvePhaseDiagram.lean", "141", "5", "Exact 3-job bidirectional phase diagram, alpha*=3/2, U-L &lt;= 2/3"],
     ["OptimalRepMetatheory.lean", "170", "6", "Universal K*(N,m) thresholds, 3-gen ECC pools, general alpha* schema"],
-    ["SQIsignSp4Masking.lean", "274", "6", "Universal P^3 syzygy S4=0, 495->85->69 collapse, mult-free K=6"],
+    ["SQIsignSp4Masking.lean", "274", "6", "Universal P^3 syzygy S4=0, 495-&gt;85-&gt;69 collapse, mult-free K=6"],
     ["Secp256k1GLVMask.lean", "125", "5", "Jacobian/GLV C3 covariance, m=2 pool, 1-pt C_d collapse"],
     ["ECCKummerAndGroupLaw.lean", "172", "4", "Vieta collinearity, y-free biquadratics, 2-to-1 x-only fiber"],
-    ["SemaevCompatibilityBarrier.lean", "152", "4", "Semaev f3 S3-form, quadratic fiber <= 2, W7 = 1,329,890,705"],
+    ["SemaevCompatibilityBarrier.lean", "152", "4", "Semaev f3 S3-form, quadratic fiber &lt;= 2, W7 = 1,329,890,705"],
     ["HigherDimThetaMasking.lean", "133", "5", "Arbitrary dim-g 2^C(g,2) diagonal erasure, universal H_k^2=2I"],
+], [156, 36, 32, 282], font_sz=7.0, pad=2.5)
+end()
+
+# ================= PAGE 16: COMPLETE VERIFICATION MANIFEST (PART II) =================
+start("16 / Verification Manifest (Part II)",
+      "Complete Lean 4 Kernel Audit — Modules 25-42 & Reproducibility")
+
+table([
+    ["Lean 4 Submodule (PQCATG.* — Modules 25-42 + Root)", "Lines", "Thms", "Core Verified Content"],
     ["NoisyDLSCACollapse.lean", "129", "5", "3-share TVLA-0, single-rail d! leak, (1+v)^d-1 SNR decay"],
     ["MomentAttackBypass.lean", "121", "5", "5th-order TVLA bypass (TV=1), 8-ReLU comb, noise invariance"],
     ["ECDSALatticeNeuralSCA.lean", "132", "5", "ECDSA-HNP lattice containment, norm bound, Bernoulli filter"],
-    ["NoSyntheticSideChannel.lean", "225", "6", "1/l-bit & K[E] deg walls (>= 2^251), MOV ord_n(p), Parseval LB"],
-    ["GeometricSQBarrier.lean", "111", "4", "Negation-involution 0-corr, SQ wall B >= (sigma/eps)^2, p-adic spike"],
-    ["RelationalBranchLearning.lean", "107", "5", "Pigeonhole M=257 fails, S-poly cancel, cos(theta)>1/2 sieve iff"],
-    ["LocalIslandObstruction.lean", "120", "5", "Real Kazhdan |Phi|<=eps, NFS core, L(L+1)/2 island, deg-4 wrap"],
-    ["CollinearityWagnerBarrier.lean", "120", "5", "Rank-3 Veronese f3, 3-way recovery, Wagner closure, M^2 > sqrt(n)"],
-    ["SoftIslandBSGBarrier.lean", "164", "5", "1/4<1/3 proj wall, div-free add, 0%-closure BSG, E(F) >= |F|^4/n"],
-    ["RelationalIslandAndLift.lean", "96", "5", "100% wrap-free 2-pt slope island, dual hash T >= sqrt(p), GLV C3"],
+    ["NoSyntheticSideChannel.lean", "225", "6", "1/l-bit &amp; K[E] deg walls (&gt;= 2^251), MOV ord_n(p), Parseval LB"],
+    ["GeometricSQBarrier.lean", "111", "4", "Negation-involution 0-corr, SQ wall B &gt;= (sigma/eps)^2, p-adic spike"],
+    ["RelationalBranchLearning.lean", "107", "5", "Pigeonhole M=257 fails, S-poly cancel, cos(theta)&gt;1/2 sieve iff"],
+    ["LocalIslandObstruction.lean", "120", "5", "Real Kazhdan |Phi|&lt;=eps, NFS core, L(L+1)/2 island, deg-4 wrap"],
+    ["CollinearityWagnerBarrier.lean", "120", "5", "Rank-3 Veronese f3, 3-way recovery, Wagner closure, M^2 &gt; sqrt(n)"],
+    ["SoftIslandBSGBarrier.lean", "164", "5", "1/4&lt;1/3 proj wall, div-free add, 0%-closure BSG, E(F) &gt;= |F|^4/n"],
+    ["RelationalIslandAndLift.lean", "96", "5", "100% wrap-free 2-pt slope island, dual hash T &gt;= sqrt(p), GLV C3"],
     ["ZKHashRelationalAudit.lean", "84", "5", "Poseidon partial linear island, 2-rd deg collapse, cubic diff, 3^r"],
-    ["PostTVLAAndHNPSieve.lean", "105", "5", "Whitened scale invariance, 2D XOR TVLA-0, isotropic HNP norm <= d"],
+    ["PostTVLAAndHNPSieve.lean", "105", "5", "Whitened scale invariance, 2D XOR TVLA-0, isotropic HNP norm &lt;= d"],
     ["SymbolicSearchAndProofPairing.lean", "82", "5", "Resolution soundness, overlap width drop, elitist FunSearch mono"],
-    ["PQCATG.lean (root) — TOTAL", "6,292", "180", "38 files (all <= 300 lines), leanchecker --verbose --fresh exit 0"],
-], [156, 36, 32, 282], font_sz=5.1, pad=1.05)
+    ["CFTVLACertification.lean", "179", "5", "Bayes/all-NN TV cap, 1D comb &amp; 2D XOR CF sep, Gaussian damp, L1-L2"],
+    ["SQIsignHD4DMasking.lean", "156", "5", "4D 64x diag collapse, H_k^2=2I, commute/H_16^2=16I, 20,349 bound"],
+    ["LyapunovBranchMetatheory.lean", "111", "5", "Universal &lt;= Phi_0 termination, decoy immunity, Anemoi/Poseidon2/Griffin"],
+    ["MPCitHTranscriptSchedules.lean", "100", "5", "Store-All UB, VOLE sum, GGM 2^d-1 tree, 52.5% witness, phase gap"],
+    ["P25WindowAndTwists.lean", "148", "5", "y-window wrap-free, p^(2/3)&gt;sqrt(p) wall, E/mu_6, twist D=2, parabola"],
+    ["PQCATG.lean (root, 54 lines) — TOTAL", "6,991", "205", "43 files (all &lt;= 300 lines), leanchecker --verbose --fresh exit 0"],
+], [156, 36, 32, 282], font_sz=7.2, pad=2.8)
 
-par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~75s, Python 3.9+ stdlib + clang -O3, "
-    "40 scripts with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib). "
-    "Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.", shade=True, sz=7.5, lead=9.5)
+par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~80s, Python 3.9+ stdlib + clang -O3, "
+    "<b>45 scripts</b> with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib, "
+    "<b>43 Lean files, 6,991 lines, 205 audited theorems</b>). Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.",
+    shade=True, sz=8.4, lead=11.2)
 end()
 
 c.save()

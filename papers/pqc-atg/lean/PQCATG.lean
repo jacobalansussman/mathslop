@@ -37,6 +37,11 @@ public import PQCATG.RelationalIslandAndLift
 public import PQCATG.ZKHashRelationalAudit
 public import PQCATG.PostTVLAAndHNPSieve
 public import PQCATG.SymbolicSearchAndProofPairing
+public import PQCATG.CFTVLACertification
+public import PQCATG.SQIsignHD4DMasking
+public import PQCATG.LyapunovBranchMetatheory
+public import PQCATG.MPCitHTranscriptSchedules
+public import PQCATG.P25WindowAndTwists
 
 @[expose] public section
 

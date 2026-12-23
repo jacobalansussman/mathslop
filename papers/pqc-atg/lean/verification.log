@@ -1,5 +1,7 @@
 === 1. Lake build ===
-Build completed successfully (4221 jobs).
+✔ [4227/4231] Built PQCATG.CFTVLACertification (2.1s)
+✔ [4229/4231] Built PQCATG (1.6s)
+Build completed successfully (4231 jobs).
 === 2. Zero-cheat token scan ===
 ZERO cheat tokens found.
 === 3. Strict -DautoImplicit=false -DwarningAsError=true ===
@@ -40,6 +42,11 @@ ZERO cheat tokens found.
   Checking PQCATG/ZKHashRelationalAudit.lean ...
   Checking PQCATG/PostTVLAAndHNPSieve.lean ...
   Checking PQCATG/SymbolicSearchAndProofPairing.lean ...
+  Checking PQCATG/CFTVLACertification.lean ...
+  Checking PQCATG/SQIsignHD4DMasking.lean ...
+  Checking PQCATG/LyapunovBranchMetatheory.lean ...
+  Checking PQCATG/MPCitHTranscriptSchedules.lean ...
+  Checking PQCATG/P25WindowAndTwists.lean ...
   Checking PQCATG.lean ...
 === 4. #print axioms audit ===
 'PQCATG.BlindKummerIsogeny.kummer_blind_v4_sign_scale_invariant' depends on axioms: [propext,
@@ -376,6 +383,45 @@ ZERO cheat tokens found.
  Classical.choice,
  Quot.sound]
 'PQCATG.SymbolicSearchAndProofPairing.symbolic_grammar_search_space_bound' does not depend on any axioms
+'PQCATG.CFTVLACertification.bayes_optimal_accuracy_le_half_plus_half_tv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.CFTVLACertification.cf_tvla_comb_pi_exact_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.CFTVLACertification.cf_tvla_2d_xor_exact_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.CFTVLACertification.gaussian_cf_damping_preserves_tv_ordering' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.CFTVLACertification.plancherel_l1_le_sqrt_n_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.SQIsignHD4DMasking.sp8_diag_order_1024_collapses_to_16' depends on axioms: [propext]
+'PQCATG.SQIsignHD4DMasking.partial_hadamard_4d_involutions' depends on axioms: [propext]
+'PQCATG.SQIsignHD4DMasking.partial_hadamard_4d_commute_and_h16' depends on axioms: [propext, Quot.sound]
+'PQCATG.SQIsignHD4DMasking.sqisignhd_4d_kframe_union_thresholds' does not depend on any axioms
+'PQCATG.SQIsignHD4DMasking.sqisignhd_4d_zero_mult_overhead_bound' does not depend on any axioms
+'PQCATG.LyapunovBranchMetatheory.lyapunov_strict_descent_terminates_in_phi0' does not depend on any axioms
+'PQCATG.LyapunovBranchMetatheory.decoy_immune_relational_speedup_lb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.LyapunovBranchMetatheory.anemoi_flystel_implicit_cubic_identity' depends on axioms: [propext, Quot.sound]
+'PQCATG.LyapunovBranchMetatheory.poseidon2_internal_diag_linear_subspace' depends on axioms: [propext, Quot.sound]
+'PQCATG.LyapunovBranchMetatheory.griffin_horst_quadratic_lane_degree' depends on axioms: [propext, Quot.sound]
+'PQCATG.MPCitHTranscriptSchedules.mpcit_store_all_ge_dp_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.MPCitHTranscriptSchedules.mpcit_vole_linear_check_preserved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.MPCitHTranscriptSchedules.mpcit_seed_tree_depth_leaf_count' depends on axioms: [propext]
+'PQCATG.MPCitHTranscriptSchedules.mpcit_ram_savings_exact_witness' does not depend on any axioms
+'PQCATG.MPCitHTranscriptSchedules.mpcit_bidirectional_sram_phase_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.P25WindowAndTwists.p25_ysort_no_y_wrap_and_closed_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.P25WindowAndTwists.p25_full_index_calculus_forces_p23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.P25WindowAndTwists.secp256k1_mu6_quotient_linearizes_curve' depends on axioms: [propext, Quot.sound]
+'PQCATG.P25WindowAndTwists.secp256k1_twist_D2_rational_point_and_iso' depends on axioms: [propext, Quot.sound]
+'PQCATG.P25WindowAndTwists.parabola_wrap_free_forces_z_factorization' depends on axioms: [propext, Quot.sound]
 === 5. Fresh independent kernel replay (leanchecker) ===
 replaying PQCATG with --fresh
 === ALL VERIFICATION CHECKS PASSED ===

@@ -52,6 +52,11 @@ for f in \
   PQCATG/ZKHashRelationalAudit.lean \
   PQCATG/PostTVLAAndHNPSieve.lean \
   PQCATG/SymbolicSearchAndProofPairing.lean \
+  PQCATG/CFTVLACertification.lean \
+  PQCATG/SQIsignHD4DMasking.lean \
+  PQCATG/LyapunovBranchMetatheory.lean \
+  PQCATG/MPCitHTranscriptSchedules.lean \
+  PQCATG/P25WindowAndTwists.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -242,6 +247,31 @@ import PQCATG
 #print axioms PQCATG.SymbolicSearchAndProofPairing.unit_contradiction_derives_false
 #print axioms PQCATG.SymbolicSearchAndProofPairing.evolutionary_elitism_monotone
 #print axioms PQCATG.SymbolicSearchAndProofPairing.symbolic_grammar_search_space_bound
+#print axioms PQCATG.CFTVLACertification.bayes_optimal_accuracy_le_half_plus_half_tv
+#print axioms PQCATG.CFTVLACertification.cf_tvla_comb_pi_exact_separation
+#print axioms PQCATG.CFTVLACertification.cf_tvla_2d_xor_exact_separation
+#print axioms PQCATG.CFTVLACertification.gaussian_cf_damping_preserves_tv_ordering
+#print axioms PQCATG.CFTVLACertification.plancherel_l1_le_sqrt_n_l2
+#print axioms PQCATG.SQIsignHD4DMasking.sp8_diag_order_1024_collapses_to_16
+#print axioms PQCATG.SQIsignHD4DMasking.partial_hadamard_4d_involutions
+#print axioms PQCATG.SQIsignHD4DMasking.partial_hadamard_4d_commute_and_h16
+#print axioms PQCATG.SQIsignHD4DMasking.sqisignhd_4d_kframe_union_thresholds
+#print axioms PQCATG.SQIsignHD4DMasking.sqisignhd_4d_zero_mult_overhead_bound
+#print axioms PQCATG.LyapunovBranchMetatheory.lyapunov_strict_descent_terminates_in_phi0
+#print axioms PQCATG.LyapunovBranchMetatheory.decoy_immune_relational_speedup_lb
+#print axioms PQCATG.LyapunovBranchMetatheory.anemoi_flystel_implicit_cubic_identity
+#print axioms PQCATG.LyapunovBranchMetatheory.poseidon2_internal_diag_linear_subspace
+#print axioms PQCATG.LyapunovBranchMetatheory.griffin_horst_quadratic_lane_degree
+#print axioms PQCATG.MPCitHTranscriptSchedules.mpcit_store_all_ge_dp_optimal
+#print axioms PQCATG.MPCitHTranscriptSchedules.mpcit_vole_linear_check_preserved
+#print axioms PQCATG.MPCitHTranscriptSchedules.mpcit_seed_tree_depth_leaf_count
+#print axioms PQCATG.MPCitHTranscriptSchedules.mpcit_ram_savings_exact_witness
+#print axioms PQCATG.MPCitHTranscriptSchedules.mpcit_bidirectional_sram_phase_gap
+#print axioms PQCATG.P25WindowAndTwists.p25_ysort_no_y_wrap_and_closed_x
+#print axioms PQCATG.P25WindowAndTwists.p25_full_index_calculus_forces_p23
+#print axioms PQCATG.P25WindowAndTwists.secp256k1_mu6_quotient_linearizes_curve
+#print axioms PQCATG.P25WindowAndTwists.secp256k1_twist_D2_rational_point_and_iso
+#print axioms PQCATG.P25WindowAndTwists.parabola_wrap_free_forces_z_factorization
 EOF
 lake env lean "$TMP_AX"
 

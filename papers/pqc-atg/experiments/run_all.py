@@ -40,6 +40,11 @@ import bridge24_2pt_slope_island_and_lift
 import bridge25_zk_hash_relational_audit
 import bridge26_post_tvla_and_hnp_sieve
 import bridge27_symbolic_search_and_proof_pairing
+import bridge28_cf_tvla_certification_audit
+import bridge29_sqisignhd_4d_sp8_masking
+import bridge30_lyapunov_theory_and_zk_hashes
+import bridge31_mpcit_streaming_transcript_dp
+import bridge32_p25_ysort_and_secp256k1_twists
 
 
 def main():
@@ -83,7 +88,12 @@ def main():
     bridge25_zk_hash_relational_audit.main()
     bridge26_post_tvla_and_hnp_sieve.main()
     bridge27_symbolic_search_and_proof_pairing.main()
-    print("\nALL 40 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-27) PASSED.")
+    bridge28_cf_tvla_certification_audit.main()
+    bridge29_sqisignhd_4d_sp8_masking.main()
+    bridge30_lyapunov_theory_and_zk_hashes.main()
+    bridge31_mpcit_streaming_transcript_dp.main()
+    bridge32_p25_ysort_and_secp256k1_twists.main()
+    print("\nALL 45 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-32) PASSED.")
 
 
 if __name__ == "__main__":
