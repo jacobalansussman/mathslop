@@ -1,0 +1,6 @@
+verified exact common-lift constants; minimal weight is 11:4
+exhaustive nonempty subsets checked: 2047
+smallest D/2^|C| without 3: 25/2 (5,)
+smallest 16D/2^|C| with 3: 72 (3,)
+exceptional reciprocal triple D(3^2*13^2*61^2)=61
+finite checks only; the all-size inequalities are proved separately
