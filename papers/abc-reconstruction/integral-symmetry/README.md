@@ -15,6 +15,8 @@ Can we keep every symmetry of the three-line tensor model while satisfying its c
 | Recovery of the original arrangement by sums and intersections inside the modified model | Possible with the same pair guarantee. The arithmetic bound can fail after restriction to the recovered space. |
 | Exact pair ranks in arbitrary representations with different higher intersections | Open here. Section 16 rules out the strategy of mixing increasing Boolean rules on tensor copies. |
 
+**Follow-up.** [When pair ranks force majority](../pair-geometry/) gives a fourfold intersection criterion under exact pair ranks. It rules out the usual tensor action even when all higher intersections are allowed to change, and tests alternatives built from signed parity rules.
+
 ## Why mixing copies cannot fix the original model
 
 The recursive index formula compares the input lattices with the two nonzero kernels. Averaging over 24 relabelings turns the remaining calculation into a symmetric submodular cut problem with eight distinguished patterns and six others. The ordinary lattice minimizes the average separately at every prime, including 3. This also bounds the worst relabeling. The argument allows the symmetries to act on the copies and even applies when the lattice has no symmetry.

@@ -1,0 +1,506 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.91in,left=1in,right=1in,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr,microtype,hyperref}
+\newcommand{\urw}{/usr/share/fonts/opentype/urw-base35/}
+\setmainfont{P052}[Path=\urw,Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setsansfont{NimbusSans}[Path=\urw,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{sea}{HTML}{125C58}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{muted}{HTML}{516377}
+\definecolor{tint}{HTML}{E8F5F1}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={When pair ranks force majority},pdfauthor={MathSlop research notes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea} MATHSLOP\quad / \quad ARITHMETIC GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}ABC RECONSTRUCTION\quad 08}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Research draft\enspace $\cdot$\enspace 23 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{ink}When pair ranks force majority\qquad\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.2pt plus 0.4pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\baselinestretch}{1.085}
+\newcommand{\partpage}[3]{\newpage\phantomsection\pdfbookmark[1]{#3}{s#1}
+{\sffamily\bfseries\color{sea}\small #1\quad / \quad #2\par}\vspace{2pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #3\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\thm}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\Z}{\mathbf Z}\newcommand{\F}{\mathbf F}\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathcal C}\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}\newcommand{\N}{\mathcal N}
+\newcommand{\rel}{\operatorname{rel}}\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\red}{\operatorname{red}}\newcommand{\Real}{\operatorname{real}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\src}[1]{\textcolor{muted}{\small [L#1]}}
+\newcommand{\repo}{https://github.com/jacobalansussman/mathslop/tree/main/papers/abc-reconstruction}
+\newcommand{\R}{\mathbf R}\newcommand{\E}{\mathbb E}
+\newcommand{\VP}{\mathcal V}\newcommand{\one}{\mathbf1}
+\newcommand{\Vol}{\operatorname{vol}}\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\op}{\mathrm{op}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Gr}{\operatorname{Gr}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\ATG}{\textsc{atg}}
+\newcommand{\bits}{\log_2}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\imr}{\mathcal I}
+\newcommand{\Loss}{\mathcal L}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\bk}{\mathcal K}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\spc}{\operatorname{sp}}
+\newcommand{\Maj}{\operatorname{Maj}}
+\newcommand{\fref}{\mathrm{ref}}
+\newcommand{\sym}{\mathcal G}
+\newcommand{\ind}{\operatorname{ind}}
+\begin{document}\color{ink}
+
+
+\newcommand{\maj}{\operatorname{Maj}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\act}{\mathcal A}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\sg}{\sigma}
+{\sffamily\bfseries\small\color{sea}PAIRWISE RANKS, FOURFOLD INTERSECTIONS AND SITE SYMMETRY\par}
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{26}{31}\selectfont When pair ranks force majority\par}
+{\sffamily\large\color{muted}A four-space criterion for exact reconstruction in the three-letter model\par}
+\vspace{7pt}
+
+The previous paper [S] kept full symmetry and the arithmetic inequality by changing pair ranks slightly. Can we keep them exactly? We find a local measurement that any successful alternative must change.
+
+\boxnote{\thm{Main result}With exact pair ranks and full symmetry, one fourfold intersection decides whether the entire rational model is the ordinary tensor majority arrangement, up to copies. If that intersection is zero, the answer is yes. A positive value requires all three eigenvalues of the three-letter cycle at every site.}
+
+In particular the usual tensor action admits no repair by changing higher intersections, even if the lattice and all marked spaces are chosen anew. This uses the arithmetic obstruction in [S] at $53{,}567$ factors. The result leaves open actions with sufficiently many other components.
+
+\hd{Why four spaces}
+On a choice of two letters at each site, the pair ranks force simultaneous coordinates. Each coordinate then records a Boolean rule. On a square, two positive values can sit on a diagonal or on an edge. Their frequencies are linked. If both disappear, a single change of sign propagates across a complete boundary between consecutive Hamming layers. The total number of changes forces majority.
+
+\hd{An exact binary alternative and its limit}
+Signed parity rules can reproduce every pair rank and pass the arithmetic test on a binary cube. We show why this construction cannot extend across the third letters. In fact some coordinate rule has to differ from every signed odd parity on at least one eighth of the cube. At odd lengths at least seven we also exclude every mixture of signed parities with rules having no evenly split square.
+
+\hd{Scope}
+The unrestricted exact pair problem remains open in this draft. We make no identification with an unpublished theory or with the full arithmetic object used in an abc proof. The arguments have not been formalized in Lean.
+
+\vfill
+{\small\sffamily\color{muted}MathSlop \enspace / \enspace AI-assisted research draft for Jacob A. Sussman's project\\
+\href{\repo/pair-geometry}{Source, verification programs and integer results}\par}
+
+\partpage{01}{THE EXACT TARGET}{What information is prescribed?}
+Let $n=2r+1\ge3$. The labels are all words over $A,B,C$. In the ordinary model these are the lines of $e_1,e_2,e_1+e_2$ in $\Q^2$. Write $V=(\Q^2)^{\otimes n}$, $D=2^n$. The ordinary space $U_w^0$ is spanned by tensors lying on the specified lines at a strict majority of sites.
+
+We allow arbitrary subspaces $U_w$ of a rational space $W$ of finite dimension $N>0$. Write $\mu(X)=\dim X/N$. Require the exact pair ranks
+\[
+ \mu(U_u)=\tfrac12,\qquad \mu(U_u\cap U_w)=\tfrac12(1-p_h),
+ \qquad h=d_H(u,w),                                                   \tag{1}
+\]
+where $d_H$ is Hamming distance. With $x$ a uniform sign vector, $x^S$ the result of flipping sites in $S$ and $m(x)=\sgn\sum_i x_i$, set
+\[
+                       p_h=\Prb(m(x)\ne m(x^S)),\qquad |S|=h.
+\]
+A common tensor basis for two words gives (1) in the ordinary model. Each site uses their two letters, or completes the shared letter to a basis. The votes for the two words then differ by precisely those flips.
+
+\hd{The symmetry requirement}
+Full symmetry means that the group $S_3^n\rtimes S_n$ acts linearly on $W$, sending the spaces to their relabelings. For arithmetic compatibility a single full lattice must be preserved by the action and satisfy the inequality in Section 2. Most geometric arguments only need (1). We flag where we use symmetry.
+
+\hd{Two identities that will do most of the work}
+\[
+ p_{n-h}=1-p_h,\qquad p_{2j-1}=p_{2j}\quad(1\le j\le r),
+ \qquad p_1=2^{-2r}\binom{2r}r .                                      \tag{2}
+\]
+The first follows by negating the second vote. For the second, compare the two disagreement probabilities before and after flipping one more sign. Condition on the other signs. The change can be nonzero only if those signs give ties for both votes, since a single sign has zero mean. Simultaneous ties require the previously flipped signs to sum to zero, impossible for an odd number of them. With no previous flips a tie gives exactly the stated probability.
+
+\partpage{02}{ARITHMETIC COMPATIBILITY}{The precise consequence for lattices}
+For a full lattice $\Lambda$ in $W$, put $\Lambda(S)=S\cap\Lambda^l$ for $S\subseteq W^l$. Choose $l$ inputs $U_j$ from the labeled family and integer columns $v_i\in\Z^l$, acting by $F_i x=v_i\otimes x$. Start with $S_0=\bigoplus_j U_j$, set $S_i=S_{i-1}+F_iW$, and require the final span to be $W^l$.
+
+At step $i$ set $a_i=(\dim S_i-\dim S_{i-1})/N$. The row inequality in bits asks for
+\[
+ \frac1N\sum_i\bits[\Lambda(S_i):\Lambda(S_{i-1})+F_i\Lambda]
+ \le\frac l2+\max_w\sum_{ji} w_{ji}\bits\frac{|v_{ji}|}{w_{ji}}.         \tag{3}
+\]
+Weights are nonnegative, supported on nonzero entries, with row sums $1/2$ and column sums $a_i$. Sum only over positive weights. Each step uses the full lattice of the preceding rational span.
+
+\hd{The arithmetic input from the previous paper}
+For $n=53{,}567$, take blocks of sizes $39{,}327,7{,}120,7{,}120$. Each letter below repeats throughout its block. Use the four rows and three columns
+\[
+ \begin{array}{ccc|rrr}
+ A&A&A&1&0&1\\
+ A&B&B&0&1&0\\
+ B&A&B&1&1&0\\
+ C&B&A&1&-1&0
+ \end{array}
+\]
+and their 24 relabelings by a common permutation of the data letters and independent swaps of $A,B$ in the two remaining blocks.
+
+For any number of ordinary copies and any full lattice, [S, Theorem 1 and Corollary 5] give average cost at least $5.26687643$ against budget at most $5.26682594$. We use that result as a dependency. Its \href{https://github.com/jacobalansussman/mathslop/blob/19fb258219e089ad32571f874abc11a019cefdfa/papers/abc-reconstruction/integral-symmetry/source/certificate.py}{integer certificate} concerns the numerical gap. The comparison across lattices uses the proof in [S].
+
+Thus if any rational isomorphism carries our labeled arrangement to the ordinary one up to copies, transporting the lattice contradicts (3). The isomorphism need not respect the group action. No claim about the first failing length is required.
+
+
+\partpage{03}{THE FIRST RECURSION}{From subspaces to Boolean rules}
+A binary frame chooses two letters at each site and names them $+,-$. For its words $x$ and $-x$, (1) gives $W=U_x\oplus U_{-x}$. Let $P_x$ be the projection onto $U_x$ along $U_{-x}$.
+
+\thm{Lemma 1}In a frame all these projections commute. There is a decomposition into simultaneous subspaces $E_f$, indexed by odd sign rules $f$ on the cube, such that
+\[
+             W=\bigoplus_f E_f,\qquad
+             U_x=\bigoplus_{f(x)=1} E_f,\qquad f(-x)=-f(x).
+\]
+Indeed for any $y$ in the frame the dimensions of $U_y\cap U_x$ and $U_y\cap U_{-x}$ sum to $\dim U_y$ by (2). Thus $P_x$ preserves both $U_y$ and $U_{-y}$. Simultaneous splitting gives the result. An atom means a nonzero $E_f$. \qed
+
+Choose an atom with probability $\mu(E_f)$. Then $\Prb(f(x)\ne f(y))=p_{d_H(x,y)}$. Under full symmetry the law is invariant under flipping any set of label signs and permuting sites. In particular negating every label sign exchanges $f$ with $-f$. Hence all triple intersection ranks in this frame are fixed. For example
+\[
+       \mu(U_x\cap U_y\cap U_z)
+       =\frac{1+\E[f(x)f(y)]+\E[f(x)f(z)]+\E[f(y)f(z)]}{8},
+\]
+and each correlation is $1-2p_h$ at the indicated distance.
+
+\hd{How to read a fourth-order quantity}
+For a square in sites $i,j$ let $x^i,x^j,x^{ij}$ abbreviate the flips. Put
+\[
+             Z=U_x\cap U_{x^{ij}}\cap U_{-x^i}\cap U_{-x^j},
+             \qquad \gamma=\mu(Z).                                    \tag{4}
+\]
+This picks out exactly the rules positive at $x,x^{ij}$ and negative at $x^i,x^j$. We call this a checkerboard with specified sign. Full symmetry makes $\gamma$ independent of the frame and square. In the ordinary model $\gamma=0$ because a threshold on two bits cannot alternate around a square.
+
+\partpage{04}{THE LOCAL TEST}{One intersection decides reconstruction}
+\thm{Theorem 2}For a fully symmetric system satisfying (1), the following are equivalent.
+\begin{itemize}
+\item The fourfold intersection in (4) is zero for one square.
+\item Every atom on every frame is a translated majority $f_z(x)=\sgn\sum_i z_i x_i$.
+\item There exists a rational identification $W\simeq V\otimes M$ taking every $U_w$ to $U_w^0\otimes M$.
+\end{itemize}
+At the length of Section 2, arithmetic compatibility therefore requires $\gamma>0$.
+
+\hd{Two ways a square can split evenly}
+Call a square balanced for $f$ if it has two positive and two negative corners. The positive pair is either diagonal (a checkerboard) or adjacent (a stripe). Let $e$ be the number of edges changing sign and $d$ the number of diagonals changing sign.
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{l|rrr}
+\text{pattern}&e&d&e-2d\\ \hline
+\text{constant}&0&0&0\\
+\text{one exceptional corner}&2&1&0\\
+\text{stripe}&2&2&-2\\
+\text{checkerboard}&4&0&4
+\end{array}
+\]
+Taking expectations gives $\E(e-2d)=4(p_1-p_2)=0$. Thus stripes occur twice as often as checkerboards. With symmetry the two checkerboards and the four stripes each have mass $\gamma$. In particular if $\gamma=0$, every atom has no balanced square anywhere.
+
+\hd{The next step}
+For a sign rule $f$ let $\partial f$ be all unoriented cube edges with different signs at their ends. By (2),
+\[
+       \E|\partial f|=n2^{n-1}p_1=n\binom{n-1}r .                       \tag{5}
+\]
+The argument on the next page shows that the absence of balanced squares makes this average a lower bound for \emph{each} odd rule, with equality exactly at translated majority. This is the key use of the prescribed magnitude of $p_1$.
+
+\partpage{05}{PROPAGATION ON THE CUBE}{A change forces a whole Hamming layer}
+\thm{Lemma 3}If an odd rule $f$ has no balanced square, then
+\[
+                |\partial f|\ge n\binom{n-1}r .
+\]
+Equality holds precisely for translated majorities.
+
+\emph{Proof.} For a vertex $v$ put $I(v)=\{i:f(v)\ne f(v^i)\}$. Suppose $v,w=v^i$ are joined by a changing edge. For every other direction $j$, the other two corners of the square must agree. Otherwise the square would split evenly. Hence
+\[
+               I(w)=\{i\}\cup([n]\setminus I(v)).                     \tag{6}
+\]
+Pick a vertex $v$ with an incident changing edge. Set $k=n-|I(v)|$, and choose $z$ by reversing precisely the coordinates outside $I(v)$ at $v$. The edges incident to $v$ in $\partial f$ coincide with those in the boundary of the radius-$k$ ball about $z$. The boundary graph joins levels $k,k+1$ about $z$ by all edges between them. Its incident directions obey (6) as well.
+
+That graph is connected on its incident vertices. Any two $k$-subsets are connected by adding and deleting elements one exchange at a time, and every $(k+1)$-subset meets level $k$. Thus (6) propagates the agreement to the entire component, with no other changing edge leaving it. Every component containing an edge is such a boundary.
+
+\hd{Why a middle boundary must occur}
+Replace a ball by its complementary ball about the opposite center when necessary to use $k\le r$. For $k<r$ the antipodal boundary is a different component since the two pairs of levels are disjoint. Oddness makes both appear. For any path from $x$ to $-x$, the parity of its number of crossings of a ball boundary records whether its endpoints have different membership. Two antipodally paired boundaries contribute even total parity. Since $f(-x)=-f(x)$, some boundary must have $k=r$.
+
+That one boundary already has $(n-r)\binom nr=n\binom{n-1}r$ edges. Equality leaves no other changing edge. The signs on a connected cube are determined up to a global sign by their changing edges. Negating the resulting majority replaces its center by the opposite center. \qed
+
+Together with (5) this proves the first implication of Theorem 2.
+
+\partpage{06}{CHANGING FRAMES}{Why the recovered coordinates agree}
+Suppose every atom is a translated majority. Write $X_z$ for the atom of center $z$ in a frame, allowing a zero space for a missing center. Symmetry under flipping bits gives $\mu(X_z)=1/D$ in each frame.
+
+\hd{An intrinsic description}
+Take two frames containing $z$ and differing at a single site $i$. In either frame intersect the $U_w$ with $w_i=z_i$ and $d_H(w,z)\le r$. These are exactly the same labels in both frames. They isolate $X_z$. Indeed any other center $z'$ differs in $a$ positions outside $i$ and possibly at $i$. Among the permitted centers we can choose one at distance
+\[
+          a+\min(r,2r-a)+\one_{z'_i\ne z_i}
+\]
+from $z'$ by flipping positions of agreement outside $i$. This is greater than $r$ whenever $z'\ne z$. Changing one alternative letter at a time now identifies $X_z$ across every frame containing $z$.
+
+Each $X_z$ lies in every $U_w$ with $d_H(w,z)\le r$, since a frame contains both labels. It follows that the intersection over the full ternary ball is exactly $X_z$.
+
+\hd{The linear identifications}
+This is the equality case of the reconstruction criterion [S, Sections 10--11]. We recall the mechanism. Fix all letters except one. Each pair of the three resulting coordinates spans the same two-coordinate space. Indeed intersect the majority spaces in a frame containing the first two centers over the labels within $r$ of both. The remaining sites range over a ball of radius $r-1$, which isolates those two coordinates by the same distance calculation. The third coordinate lies in all these spaces.
+
+In an $A,B$ frame each $C$ coordinate is therefore the graph of an isomorphism along its edge. On a square the double-$C$ coordinate projects isomorphically to one vertex and lies in both sums of parallel edge graphs. Thus both composites to the opposite vertex agree. Commuting flips and cancelling backtracks gives path independence. Identify all coordinates with one space $M$ along these edges. By successively splitting the $C$ positions, each ternary coordinate is the diagonal on its face. The frame sums are now $U_w^0\otimes M$. This proves the second implication. The ordinary model has zero checkerboard mass, completing the equivalence. \qed
+
+
+\partpage{07}{THE THIRD LETTER}{Two commuting families of projections}
+Fix a site $i$, choose a binary frame on the other $n-1$ sites, and write $t$ for the remaining signs. Write $a t$ for the label having $a$ at $i$ and $t$ elsewhere. For distinct site letters $a,b$ define
+\[
+        P_{a|b}(t)\quad\text{onto }U_{a t}\text{ along }U_{b,-t}.
+\]
+Here and below the comma merely separates the letter from a negated word. All six ordered choices are available. Call $\prod_j t_j$ the parity of $t$. Since $n-1$ is even, $t$ and $-t$ have the same parity.
+
+\thm{Lemma 4}If $t$ and $s$ have opposite parity, then
+\[
+                    [P_{a|b}(t),P_{c|d}(s)]=0                        \tag{7}
+\]
+for every two ordered letter pairs. This needs only (1).
+
+\emph{Proof.} It suffices that the first projection preserve the image and kernel of the second. For $U_{c s}$ with $c=a$ or $b$, use the common binary frame. Otherwise set $h=d_H(t,s)$, which is odd. The distances from $c s$ to $a t$ and $b,-t$ are $h+1$ and $n-h$. By (2),
+\[
+                p_{h+1}+p_{n-h}=p_h+1-p_h=1 .
+\]
+The two intersections with $U_{c s}$ therefore have dimensions adding to $\dim U_{c s}$, and are disjoint. This proves preservation. The argument for $U_{d,-s}$ uses the same parity. \qed
+
+\hd{What a single change can mix}
+Start in the $A,B$ frame at $i$. The projections arising from any third letter at $t$ preserve the simultaneous eigenspaces of all the original projections at the opposite parity. In terms of Lemma 1, group the atoms according to the restriction
+\[
+      f(\epsilon,s)\qquad(\epsilon=\pm1,\ \prod_j s_j=-\prod_j t_j).
+\]
+A matrix block of the new projection can only connect atoms within a group. This simple restriction will control the parity construction in Sections 10--13.
+
+\partpage{08}{THE SYMMETRY OBSTRUCTION}{All three eigenvalues are necessary}
+\thm{Theorem 5}Suppose a linear operator $G$ of order three implements the cycle of the three letters at site $i$ alone. For a checkerboard subspace $Z$ from (4) on any square using $i$,
+\[
+                  Z+GZ+G^2 Z\quad\text{is a direct sum}.                \tag{8}
+\]
+In particular each complex eigenspace of $G$ has dimension at least $\dim Z$. The dimension of its rational fixed space is at least $\dim Z$ as well.
+
+\emph{Proof.} Put $D_a(t)=U_{a t}\cap U_{a,-t}$. If the square uses sites $i,j$ and its starting letter at $i$ is $a$ with alternative $b$, put $s=t^j$ on the remaining sites. Then
+\[
+                       Z=D_a(t)\cap D_b(s).
+\]
+For $h=0,1,2$ write $a_h=G^h a$, $b_h=G^h b$ for the permuted letters. On $G^hZ$ the two letters are $a_h,b_h$. The product
+\[
+                   P_{a_0|a_1}(t)\,P_{b_0|b_2}(s)
+\]
+fixes $Z$, kills $G^2Z$ by the second factor and kills $GZ$ by the first, using (7) to exchange the order. Cyclically shifting the indices isolates the other two summands. This proves (8).
+
+For any cube root of unity $\zeta$, the map
+$x\mapsto x+\zeta^{-1}Gx+\zeta^{-2}G^2x$ is therefore injective on the complexification of $Z$ and lands in the $\zeta$ eigenspace. At $\zeta=1$ it works over $\Q$. \qed
+
+\boxnote{\thm{Consequence}A fully symmetric exact pair solution of (3) at $53{,}567$ sites must contain at least $\gamma N$ independent fixed vectors for the cycle at \emph{each} site. In the standard tensor action the cycle on that site has polynomial $X^2+X+1$, so no choice of new higher intersections or integral lattice can work. The conclusion includes copies on which that cycle acts trivially on the multiplicity factor.}
+
+This condition is necessary. Extra copies with a different action can supply every eigenvalue, so the spectral test alone leaves a genuine case open.
+
+\partpage{09}{AN EXACT BINARY MODEL}{Parity can reproduce every pair}
+For a subset $S$ of the sites put $\chi_S(x)=\prod_{i\in S}x_i$. Let $\widehat m(S)=2^{-n}\sum_x m(x)\chi_S(x)$ be the Walsh coefficients of majority. We use only orthogonality and the sign reversal of majority [O].
+
+\thm{Proposition 6}On a single binary cube there is a coordinate model with the exact pair ranks, full binary flip and permutation symmetry, positive checkerboard mass and the arithmetic bound (3) for every full test.
+
+\emph{Proof.} For each $S$ use both rules $\pm\chi_S$, each with mass $\widehat m(S)^2/2$. Only odd $|S|$ have nonzero mass. The weights add to one by the orthogonality of the characters. They are rational, so take whole numbers of coordinates by clearing denominators. Let $U_x$ select the coordinates whose rule takes value $+1$. Each space has half rank. Averaging over the coordinate rules gives
+\[
+    \E_f[f(x)f(y)]
+       =\sum_S\widehat m(S)^2\chi_S(xy)
+       =2^{-n}\sum_z m(zx)m(zy).
+\]
+This gives (1). Binary flips and site permutations act on the coordinates by permuting the signed rules with their copies. The common coordinate lattice satisfies (3) by the zero-height case of [H, Theorem 6].
+
+The mass in (4) equals $\tfrac12\sum_{S\supseteq\{i,j\}}\widehat m(S)^2$. In this model $p_1$ is the probability of including a chosen index and $p_2$ the probability of including exactly one of a chosen pair. Using $p_2=p_1$ gives
+\[
+                          \gamma=p_1/4>0 .                             \tag{9}
+\]
+Thus the binary system differs from ordinary majority already on a fourfold intersection. \qed
+
+\hd{What still has to fit together}
+A separate construction in every frame leaves the third-letter projections undetermined. Even if we allow arbitrary changes of basis, a fully symmetric ternary system cannot use only these atomic rules. The next theorem rules out a larger class as well.
+
+
+\partpage{10}{THE SECOND RECURSION}{Which atoms can mix with a character?}
+\thm{Theorem 7}Suppose (1) and full symmetry hold. For odd $n\ge7$, assume each atom on one frame either has no balanced square or is a signed character $\pm\chi_S$. Then there are no character atoms and the whole system is ordinary majority up to copies. A model made entirely of signed characters is impossible for every odd $n\ge3$.
+
+In the mixed assertion the allowed rules include all translated majorities and other rules as well. By symmetry the hypothesis holds on every frame.
+
+\hd{Separating the two kinds of atoms}
+Fix a site and a parity class of the remaining signs $t$. A signed odd character on the whole cube is either independent of the chosen bit (inactive) or flips with it (active). We show that a rule $f$ with no balanced square cannot agree with such a character on both chosen-bit values throughout this parity class when $n\ge7$.
+
+In the active case, every parallel edge in the other parity class must be constant. Otherwise an adjacent pair of flipping edges would give a balanced square. Denote the common value at an opposite-parity word $y$ by $h(y)$. Pick three remaining positions which either all occur in the character or all do not. They exist by counting. For any pair $j,k$ among them, the character at $y^j,y^k$ has equal values at a fixed chosen bit. As we vary that bit the values reverse. Avoiding a balanced square on $j,k$ therefore requires $h(y)\ne h(y^{jk})$. The three vertices $y,y^{jk},y^{jl}$ form a triangle of required reversals, impossible.
+
+In the inactive case the set of used remaining positions and its complement are both nonempty, since its size is odd and $n-1$ is even. For $j,k$ in different parts, the prescribed values at $y^j,y^k$ are opposite. Thus $f$ at $y$ and $y^{jk}$ must agree for each fixed chosen bit. These cross-part flips generate all even flips, since two flips sharing one index give a same-part flip. Hence $f$ is constant on the other parity class for each chosen bit. Choose $j,k$ in the same part. At $y^j,y^k$ the prescribed values now agree, and take both signs as $y$ varies. One choice produces a balanced square. This proves the separation.
+
+\partpage{11}{REDUCING THE SUPPORT}{Only singletons and full parity remain}
+Return to a fixed $A,B$ frame, and write $H_S=E_{\chi_S}\oplus E_{-\chi_S}$ with missing atoms counted as zero. In the pure character case we need no separation argument. Otherwise use Section 10.
+
+Fix a site $i$ and let $J$ be all sites except $i$. Put $R=S\mathbin{\triangle}J$, the symmetric difference. Two signed characters agree on the layer of Section 7 only if their ratio is constant there. Varying the chosen bit, and then making all two-bit flips on $J$, shows their supports are equal or differ by $J$. Thus
+\[
+                             H=H_S\oplus H_R
+\]
+is invariant under all the new site-$i$ projections by (7). This means that their images inside $H$ are the intersections of their full images with $H$, and likewise for kernels.
+
+\hd{A contradiction for intermediate degrees}
+Suppose $i\in S$ with $1<|S|<n$. Both $S$ and $R$ include $i$. Choose $t,t'$ of the same remaining parity for which $\chi_{S\setminus\{i\}}$ changes sign. Flip one used and one unused remaining bit. Then $\chi_{R\setminus\{i\}}$ also changes sign. Consequently on $H$,
+\[
+   U_{A t'}=U_{B t},\qquad U_{A t'}\oplus U_{A t}=H ,
+\]
+where each displayed space is understood as its intersection with $H$.
+
+In the $A,C$ frame, $P_{A|C}(t)$ preserves $U_{A t'}$. Inside $H$ it therefore kills $U_{A t'}$, since its range is $U_{A t}$. This forces $U_{B t}\cap H$ into $U_{C,-t}$. These two labels differ everywhere. Hence $U_{B t}\cap H=0$ and switching $t,t'$ gives $H=0$.
+
+This excludes every intermediate odd degree by selecting an index in the support. A singleton and full parity are the only possible remaining character types.
+
+\hd{Notation for the last step}
+Write $X_i^\pm=E_{\pm\chi_{\{i\}}}$ and $P^\pm=E_{\pm\chi_{[n]}}$. Set $X_i=X_i^+\oplus X_i^-$ and $P=P^+\oplus P^-$. The remaining active block at $i$ is $H_i=X_i\oplus P$.
+
+\partpage{12}{A COMMON PARITY SPACE}{How the third letter acts}
+For $j\ne i$, the partner of the singleton $j$ is $J\setminus\{j\}$, of degree $n-2$. For $n\ge5$ its space vanishes by Section 11, so the inactive block is just $X_j$. At $n=3$ the partner is another singleton.
+
+For clarity, both the invariant blocks and the sums of the other atoms are preserved by the new projections. Indeed each block is a union of whole restriction classes for either parity. This lets us intersect images and sums of images with a block by restricting the projections to it.
+
+On an invariant inactive block the two labels $A t,B t$ give the same subspace, complementary to $U_{A,-t}$ within the block. The projection $P_{C|A}(t)$ preserves $U_{A t}$ in the $A,C$ frame. Its kernel inside the block is $U_{A,-t}$, so its restriction to $U_{A t}$ is the identity. Thus $U_{C t}$ selects the same coordinates there. For $n=3$ apply this argument to the joint inactive block of the two other singletons. It again leaves their coordinate rules unchanged.
+
+\hd{The four active pieces}
+On $H_i$ use coordinates $(x,y,z,w)$ in $X_i^+,P^-,P^+,X_i^-$ respectively. For even remaining parity ($\prod t_j=+1$), $U_{A t}$ selects $x,z$ and $U_{B t}$ selects $y,w$. For odd parity the two selections are $x,y$ and $z,w$. These descriptions also hold at $-t$.
+
+By complementarity $U_{C t}$ on this block is a graph between the two selections. It is independent of $t$ within each parity. Indeed the $P_{A|C}(-t)$ have equal ranges on the block and commute in the $A,C$ frame, hence have equal kernels there. By (7) the graph splits according to the original projections at the opposite parity. We obtain
+\[
+       C_{\rm even}:\ y=a x,\quad w=c z,
+       \qquad C_{\rm odd}:\ z=b x,\quad w=d y .                      \tag{10}
+\]
+Here the four maps are isomorphisms because either coordinate selection is complementary to the graph. All four coordinate dimensions equal a common $q$.
+
+Inside $H_i$ the two projections onto these $C$ spaces along the matching $A$ spaces commute. The intersection has dimension $q$, as its projection onto the $w$ coordinate is an isomorphism. Indeed the product fixes the $w$ component, and a common graph vector with $w=0$ is zero. Equivalently $cb=da$ and the intersection consists of $(x,ax,bx,dax)$.
+
+\partpage{13}{THE DIMENSION OBSTRUCTION}{Three independent images in two copies}
+Let $D_i$ denote the singleton atom for the letter $C$ when the frame uses $A,C$ at $i$. It is the intersection of the spaces with $C$ at that site over all remaining binary labels. This description follows from oddness, which fixes the value on every other label in that frame. Similarly let $T_i$ be the sum over those same spaces.
+
+The intersection in (10) is $D_i$. It lies in $D_i$ by construction, and full symmetry gives $\dim D_i=\dim X_i^+=q$. Section 12 shows that changing the frame at a different site preserves the singleton space. Explicitly the inactive calculation puts the old singleton in every newly required input, and the dimension is unchanged by symmetry. Thus in any frame using $A,C$ at both $i,j$ and $A,B$ elsewhere we have
+\[
+                            D_j\subseteq T_i\quad(j\ne i),             \tag{11}
+\]
+where for this assertion we must also identify the sum $T_i$ across the change of frame.
+
+To see that identification, dualize. The spaces $U_w^\perp$ in $W^*$ have the same pair ranks, and in a frame the dual rules are $-f$. They obey the same hypotheses. The annihilator of $T_i$ is the singleton for $C$ in that system, so the same invariance applies. Now (11) follows by taking a label with $C$ at both positions.
+
+\hd{The rank contradiction}
+On $H_i$ the quotient by $T_i\cap H_i$ is represented by
+\[
+              L_i(x,y,z,w)=da x-dy-cz+w .
+\]
+Indeed this kills both graphs in (10), whose sum has codimension $q$. The block and its complementary sum of atoms are preserved by the site projections, by the restriction argument of Sections 10--11. Hence the formula computes the quotient on $H_i$. The space $T_i$ contains $X_j$ for $j\ne i$ by the inactive calculation.
+
+Project $D_j$ onto $P$ along $X_j$, giving an image $B_j$ of dimension $q$. For $j\ne i$ the map $L_i$ kills $B_j$ by (11). But on $B_i$ its value is $-2da x$, an isomorphism over $\Q$. Thus all $B_i$ sum directly inside $P$. This requires $nq\le2q$, so $q=0$. No characters remain. This contradicts positive dimension in the pure case. In the mixed case the square criterion gives ordinary majority, proving Theorem 7. \qed
+
+
+\partpage{14}{A COMPUTABLE FILTER}{Testing new rules before building a lattice}
+For the remaining rules, Lemma 4 gives necessary conditions involving only a binary table of atom dimensions. Fix a site with letters $A,B$ and a remaining word $t$. Fix values of $f$ for both site letters on the entire opposite parity layer. Let $H$ be the sum of all atoms with these values.
+
+For any other remaining words $s$ of the same parity as $t$, every $P_{a|b}(s)$ preserves $H$. Let $Y$ be any sum of intersections of the $U_{A s}$ using these $s$, including $W$ as an empty intersection. Put $L=H\cap Y$. In the original frame $L$ corresponds to retaining the fixed layer data and imposing an increasing condition on the $A$ entries on the other layer.
+
+\thm{Proposition 8}Any ternary extension satisfying (1) must obey
+\[
+              \dim(L\cap U_{B t})\ \le\ \dim(L\cap U_{A t}).           \tag{11}
+\]
+For $Y=W$ there is equality.
+
+\emph{Proof.} Both $P_{B|A}(-t)$ and $P_{C|A}(-t)$ preserve $L$. They preserve $H$ by (7), and preserve $Y$ because all its defining labels belong to both required binary frames. Their restrictions have the same kernel $L\cap U_{A t}$. In particular
+\[
+          \dim(L\cap U_{C,-t})
+           =\dim L-\dim(L\cap U_{A t}).
+\]
+The left side counts vectors in a subspace disjoint from $L\cap U_{B t}$. This proves (11). When $Y=W$, the projection onto $U_{B t}$ along $U_{C,-t}$ also preserves $H$. The two intersections then fill $H$. \qed
+
+\hd{An interpretation}
+On each fixed opposite layer, the positive $A$ vote and the positive $B$ vote at $t$ carry equal mass. After any additional increasing restriction on the $A$ votes in the other layer, the $B$ vote cannot become more frequent than the $A$ vote. This condition is linear in the atom masses. It can be applied before searching for the third-letter subspaces. No arithmetic input or symmetry is needed for this proposition.
+
+\partpage{15}{TWO FIVE-SITE EXAMPLES}{Equal pairs, different extension tests}
+Use binary inputs numbered $0,\ldots,31$ by their five bits. A hexadecimal table has bit $x$ set exactly when $f(x)=+1$. Take the uniform orbit of each table under permutations and flips of the inputs. Mix the orbits in each example with the following integer weights, normalized within that example.
+\[
+\renewcommand{\arraystretch}{1.18}
+\begin{array}{c|lrr}
+ \text{example}&\text{table}&\text{orbit size}&\text{weight}\\ \hline
+ 1&\texttt{00033fff}&320&40\\
+  &\texttt{69969669}&2&9\\
+  &\texttt{0000ffff}&10&15\\ \hline
+ 2&\texttt{00017fff}&160&5\\
+  &\texttt{16696997}&32&1
+\end{array}
+\]
+Both give odd rules with equal half ranks and disagreement probabilities
+$(0,3/8,3/8,5/8,5/8,1)$, precisely the five-site target. Each defines an integral coordinate model on its binary frame by clearing denominators. In the second example the first orbit comes from changing one antipodal pair of a single-bit rule. The second comes from the same kind of change to full parity.
+
+\hd{Applying the test}
+Take the least significant bit as the site, with $A$ encoded by zero, and the four remaining bits all zero at $t$. Group the tables by their restriction to the odd remaining layer, with unset bits outside that layer. For each group test equality at $Y=W$, then (11) for all $255$ nonempty subsets of the eight available $A$ entries, using a single intersection for $Y$.
+
+\begin{itemize}
+\item Example 1 has 98 groups. Equality fails in 66. For instance the group \texttt{1000c334} gives normalized dimensions $3/512$ for $A$ and $1/256$ for $B$. There are 192 strict violations among the further tests. This binary arrangement cannot extend.
+\item Example 2 has 90 groups. All equalities and all $22{,}950$ inequalities tested hold. Input symmetry transports these checks to other choices of the site and base word. No extension is inferred.
+\end{itemize}
+
+The tests above concern single intersections. General unions of conditions, simultaneous realization by linear maps, and one common lattice are further requirements.
+
+
+\partpage{16}{DECODING THE RULES}{A uniform distance from signed parity}
+The second example passes the preceding finite tests. It still cannot extend. The following argument uses two different restrictions of a Boolean table, both containing half the inputs.
+
+\thm{Theorem 9}In any fully symmetric ternary realization of (1), every binary frame has an atom $f$ for which
+\[
+          \min_{\substack{|S|\ \mathrm{odd}\\ \epsilon=\pm1}}
+            2^{-n}\#\{x:f(x)\ne \epsilon\chi_S(x)\}\ \ge\ 1/8 .        \tag{12}
+\]
+The bound is on at least one atom. It does not prescribe the mass of such atoms.
+
+\emph{Proof.} Otherwise by symmetry on every frame each rule $f$ has a signed odd character $g_f$ at distance strictly less than $1/8$. This character is unique since distinct ones differ on at least half the cube. Decode by putting
+\[
+                  U'_x=\bigoplus_{g_f(x)=1} E_f
+\]
+in that frame. Opposite inputs still split the whole space. The main issue is whether this definition agrees across different frames.
+
+\hd{First restriction, a fixed letter}
+Suppose two frames differ at one site and contain the label $x$. Their common half-cube $H$ fixes the letter at that site. Antipodes exchange the halves, and errors occur in antipodal pairs by oddness. Thus each rule has error fraction less than $1/8$ also on $H$.
+
+On $H$ distinct signed characters restrict to signed characters, possibly constant. If the positive set of one restricted character is not contained in that of another, the first is positive and the second negative on at least a quarter of $H$. Indeed two nonconstant characters are either equal up to sign or independent, and the constant cases are immediate. The two error sets cannot cover this quarter. Consequently on $H$, writing $F_f=\{y\in H:f(y)=1\}$ and $G_f=\{y\in H:g_f(y)=1\}$, we have
+\[
+                         F_f\subseteq F_b\ \Longrightarrow\
+                         G_f\subseteq G_b.                              \tag{13}
+\]
+Here $f,b$ can come from either of the two frames. The same argument applies to any two signed characters arising from choices of sign coordinates on the shared cube.
+
+\partpage{17}{PRESERVING COMMUTATION}{Why the decoded spaces still interact correctly}
+For $x\in H$ use the expression
+\[
+                  \sum_{f:\ x\in G_f}\ \bigcap_{y\in F_f} U_y ,
+\]
+where the sum uses rules from both frames, and an empty intersection means $W$. In either frame its value is $U'_x$. Indeed an atom $b$ contributes precisely when some displayed $F_f$ lies in $F_b$, which is equivalent to $x\in G_b$ by (13) and the option $f=b$. All labels in this expression are shared. Change one alternative letter at a time to get a well-defined ternary arrangement. Uniqueness of nearest characters makes the decoding equivariant.
+
+\hd{Second restriction, a fixed remaining parity}
+At a chosen site take both letters but keep only the remaining words of one parity. This layer $L$ is also half the cube. We need no inclusion property here. The error fraction is less than $1/4$ on $L$, even if all errors are there. Distinct restrictions of signed characters to $L$ disagree on at least half of it. Indeed $L$ is a coset of a subgroup and the ratio of two characters is constant or balanced there. It follows that
+\[
+                      f|_L=b|_L\ \Longrightarrow\ g_f|_L=g_b|_L .
+\]
+So each decoded projection at this parity is a polynomial in the original projections at the same parity. Take products of those projections and their complements to select joint patterns, then sum the selected idempotents. Since the original two parity families commute across all three letter choices by (7), so do the decoded ones.
+
+\hd{The contradiction}
+The pure character exclusion of Sections 11--13 uses only full symmetry, simultaneous binary splitting with odd rules and (7). These properties pass to the dual as well, since the dual projections are transposes of the complementary projections. The decoded system has all these properties and consists entirely of signed odd characters. This is impossible. \qed
+
+In Example 2 all 192 tables differ on just $2/32$ inputs from their nearest characters. They decode to twelve signed characters. Theorem 9 excludes the example even though the single-intersection checks of Section 15 all pass.
+\partpage{18}{VERIFICATION AND LIMITS}{What remains to be built}
+\hd{Checks accompanying the proofs}
+\texttt{checks.py} exhausts all 16 square patterns, all 16 odd sign rules on three sites and all $65{,}536$ on five sites. At five sites 64 rules have no balanced face. Of these, 32 have the minimum 30 changing edges and are translated majorities. The remaining 32 have 40 edges. Thus the edge count in Section 5 is essential.
+
+The same program compares the Walsh construction against direct disagreement counts for every odd length from 3 to 15, checks the character restriction classes at 7, 9 and 11 sites, and tests the scalar version of (10) and its quotient on all 64 choices of three nonzero parameters over $\F_5$. These are small checks of individual steps.
+
+\texttt{layers.py} generates the two orbit mixtures, compares their integer pair counts against direct majority counts and implements the tests of Section 15. In Example 2 it checks (13) and the layer implication on every ordered pair of rules, for 368,640 choices of pair, site and binary value for each test. The accompanying JSON files record the results. The numerical witness in Section 2 is supplied separately by [S].
+
+\hd{The remaining exact problem}
+At the witness length a fully symmetric solution needs a positive value in (4), all three eigenvalues at every site, and at least one atom that has a balanced square and is not a signed parity. Some atom must also meet (12), possibly a different one. The full collection of atoms must pass (11). The five-site example explains why a test of two-label statistics alone can miss an obstruction. Neither the existence of an unrestricted solution nor an impossibility proof follows here.
+
+The target is one finite arithmetic inequality on a particular family of labels. The work does not establish a Gaussian filtration or Frobenius compatibility and supplies no reconstruction of the full structure behind an abc proof.
+
+\hd{References and dependencies}
+{\small
+\textbf{[S] MathSlop.} \href{https://github.com/jacobalansussman/mathslop/tree/19fb258219e089ad32571f874abc11a019cefdfa/papers/abc-reconstruction/integral-symmetry}{Symmetry and the choice of lattice}. Theorem 1 and Corollary 5 supply the arithmetic obstruction. Sections 10--11 give the final rational identification.
+
+\textbf{[H] MathSlop.} \href{https://github.com/jacobalansussman/mathslop/tree/dde6d4e7074f1ac17060b59b119c9bc6e9248dce/papers/abc-reconstruction/adelic-geometry}{One height across all primes}. Theorem 6 covers a family with a common integral coordinate basis.
+
+\textbf{[O] R. O'Donnell.} \href{https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf}{Analysis of Boolean Functions}, 2021 edition. Chapters 1, 2 and 5 supply background on Walsh expansion, influence and majority.
+\par}
+\end{document}

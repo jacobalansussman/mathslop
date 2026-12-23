@@ -1,0 +1,59 @@
+{
+  "first": {
+    "decoding": null,
+    "orbit_sizes": [
+      320,
+      2,
+      10
+    ],
+    "table_count": 332,
+    "disagreements": [
+      "0",
+      "3/8",
+      "3/8",
+      "5/8",
+      "5/8",
+      "1"
+    ],
+    "classes": 98,
+    "unequal": 66,
+    "first_unequal": [
+      "0x1000c334",
+      [
+        "3/512",
+        "1/256"
+      ]
+    ],
+    "defects": 192,
+    "first_defect": [
+      "0x2000c338",
+      "0x1000",
+      "1/512"
+    ]
+  },
+  "second": {
+    "decoding": {
+      "decoded": 12,
+      "errors_per_table": 2,
+      "slice_comparisons": 368640
+    },
+    "orbit_sizes": [
+      160,
+      32
+    ],
+    "table_count": 192,
+    "disagreements": [
+      "0",
+      "3/8",
+      "3/8",
+      "5/8",
+      "5/8",
+      "1"
+    ],
+    "classes": 90,
+    "unequal": 0,
+    "first_unequal": null,
+    "defects": 0,
+    "first_defect": null
+  }
+}
