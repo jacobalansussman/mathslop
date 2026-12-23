@@ -219,7 +219,7 @@ All occurrences of O(log L) come from f, g ≤ 2 + L/log 2 for the relevant cano
 
 ### MathSlop sources and review status
 
-**[3]** [What the abc proofs remember](https://github.com/jacobalansussman/mathslop/blob/be4f27c1c187c2d3d3ae435f225f67f89339faac/papers/abc-reconstruction/What-abc-remembers.pdf), especially pages 4–7, along with the [geometry of learning](https://github.com/jacobalansussman/mathslop/tree/be4f27c1c187c2d3d3ae435f225f67f89339faac/papers/geometry-of-learning) and [geometry of representations](https://github.com/jacobalansussman/mathslop/tree/be4f27c1c187c2d3d3ae435f225f67f89339faac/papers/geometry-of-representations).
+**[3]** [What the abc proofs remember](https://github.com/jacobalansussman/mathslop/blob/be4f27c1c187c2d3d3ae435f225f67f89339faac/papers/abc-reconstruction/What-abc-remembers.pdf), especially pages 4–7, along with the [geometry of learning](https://github.com/jacobalansussman/mathslop/tree/e725cef03c2c8482eda46d7b4e9d99f9687d03ac/papers/geometry-of-learning) and [geometry of representations](https://github.com/jacobalansussman/mathslop/tree/be4f27c1c187c2d3d3ae435f225f67f89339faac/papers/geometry-of-representations).
 
 **[4]** [Odd perfect number cancellation series](https://github.com/jacobalansussman/mathslop/tree/be4f27c1c187c2d3d3ae435f225f67f89339faac/papers/odd-perfect-numbers/12-Cancellation). FR26 and FS27 introduce the counting problem. FM28–30 give the packet and merger questions. FM32–35 define the cut and graph. FM37–39 analyze the Pell terminal.
 

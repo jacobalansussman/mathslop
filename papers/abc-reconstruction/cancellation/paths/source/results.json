@@ -1,0 +1,81 @@
+{
+  "small_curves": {
+    "critical_resultants_mod_11": [
+      [
+        2,
+        7,
+        1,
+        6,
+        8
+      ],
+      [
+        5,
+        10,
+        7,
+        2
+      ],
+      [
+        7,
+        9,
+        8
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        4
+      ]
+    ],
+    "discriminants_mod_11": [
+      [
+        3,
+        6,
+        3,
+        5,
+        1,
+        5
+      ],
+      [
+        5,
+        2,
+        9,
+        5,
+        5,
+        4
+      ]
+    ]
+  },
+  "quadratic": {
+    "conic_indices": 200,
+    "odd_pairs": 50,
+    "substitutions": 400
+  },
+  "diagonal": {
+    "suffix_cases": 1800,
+    "denominator_not_invertible": 45,
+    "positive_gcd_log": 76,
+    "initial_norms": 42
+  },
+  "final_edges": {
+    "degrees": [
+      4,
+      8,
+      4,
+      8,
+      4,
+      8,
+      4,
+      8,
+      4,
+      4
+    ],
+    "parameter_checks": 10000,
+    "split_boundary": "4/19",
+    "minimum_euler_weight": "11/57"
+  },
+  "cuts": {
+    "graphs": 1099,
+    "cuts": 33866
+  }
+}

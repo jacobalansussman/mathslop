@@ -15,6 +15,10 @@ $$
 
 The result rules out any sequence with arbitrarily many shared Fermat primes and total exponent in $M$ staying a fixed proportion below $3|F|$. The large additive constant may overwhelm the estimate in any practical example. We have neither evaluated it nor bounded the overall cancellation slack.
 
+## Follow-up
+
+[How much must split?](paths/) extends the analysis to all odd prime row lengths. It derives a lower bound on the product of regular split components and shows which measurements recover the directions of the remaining payments. [Paper](paths/Split-mass.pdf)
+
 ## What changes in the earlier argument
 
 - **Pages 2–5** count regular rows supplying Fermat primes and rows with Fermat prime bases. Eliminating their common output before applying three-term abc gives a uniform bound on overlaps in this count. This uses the setup of [FR26](../../odd-perfect-numbers/12-Cancellation/Fermat-returns-2026-12-22-FR26.md), [FM29](../../odd-perfect-numbers/12-Cancellation/Canonical-Fermat-suppliers-2026-12-22-FM29.md) and [FM30](../../odd-perfect-numbers/12-Cancellation/Triangular-Fermat-mergers-2026-12-22-FM30.md).
@@ -33,4 +37,4 @@ diff -u source/results.json /tmp/mathslop-mergers.json
 
 The counts in the JSON describe finite algebraic tests and synthetic cases. They do not count odd perfect numbers. The paper contains the arguments for uniform bounds. To typeset it, run `python3 source/build.py` with the [parent paper's dependencies](../README.md#reproduce).
 
-[Cancellation project](../../odd-perfect-numbers/12-Cancellation/) · [Geometry of learning](../../geometry-of-learning/) · [Geometry of representations](../../geometry-of-representations/)
+[Cancellation project](../../odd-perfect-numbers/12-Cancellation/) · [Geometry of learning](https://github.com/jacobalansussman/mathslop/tree/e725cef03c2c8482eda46d7b4e9d99f9687d03ac/papers/geometry-of-learning/) · [Geometry of representations](../../geometry-of-representations/)
