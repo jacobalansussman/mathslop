@@ -1,0 +1,4 @@
+integer inequalities 256 packet products 31
+bipartite graphs 57164 tight positive-defect examples 511
+G_15(31) active orders {3: [331], 5: [11, 17351], 15: [2521, 327412201]}
+PASS finite checks only. No OPN existence or formal verification claim.
