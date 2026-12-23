@@ -1,0 +1,6 @@
+checked n=1..5000 (m=2n+1)
+sample rows (n,m,s,U,V,x,z):
+(1, 3, 3, 7, 4, 22, 13)
+(2, 5, 11, 26, 15, 313, 181)
+(3, 7, 41, 97, 56, 4366, 2521)
+all tensor, gcd, contraction, primitivity, and height assertions passed
