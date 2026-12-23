@@ -1,0 +1,6 @@
+FM33 exact-cut checks: PASS
+balanced synthetic valuation ledgers: 5000
+Fermat product comparisons: 24
+internal square/parity ledgers: 15625
+canonical two-row data: A=1434364129, sigma_A=1582847715, L=15, D_A=1434364129, D_C=1582847715, R=148483586
+scope: exact algebra and finite synthetic checks; no OPN existence claim
