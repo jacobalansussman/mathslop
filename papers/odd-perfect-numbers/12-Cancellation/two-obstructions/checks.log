@@ -1,0 +1,10 @@
+Common fifth-order or length-prime incidences: 36536 [('inverse', 4), ('polynomial', 7), ('small', 36518), ('square', 7)]
+First zero mod 7, starting residues 0..6: [5, 3, 1, 5, 1, 3, 5]
+Exact sieve quadratics: 5. Complete progression blocks: 4992
+n=30, vertices=390, arrows=1140, exact balances OK
+  top error < 8^-13, height ratio > 8^29
+  signs of the maximum tree excess in order of size: ['-', '-', '-', '-', '-', '+']
+n=100, vertices=1480, arrows=4280, exact balances OK
+  top error < 8^-48, height ratio > 8^99
+  signs of the maximum tree excess in order of size: ['-', '-', '-', '-', '-', '-', '-', '-', '+']
+Finite checks passed. No test proves the asymptotic claims or Fourier estimate.

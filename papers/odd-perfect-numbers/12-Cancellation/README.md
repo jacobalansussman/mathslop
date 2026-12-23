@@ -6,6 +6,8 @@ These AI-assisted research drafts study the simultaneous exponent equations of a
 
 ## Reading guide
 
+[The two-step sieve](two-obstructions/Sieve.md) counts middle suppliers with a congruence inherited from their own inputs. It gives a conditional exclusion for a three-tier family under a subgroup bound of exponent $0.52$. [The graph paper](two-obstructions/Trees.md) bounds a common fifth-order target by three times the product of its two sources and constructs finite weighted graphs without bounded positive-excess sets. The graph examples fail an actual prime-chain test modulo 7.
+
 Start with [shared suppliers](Shared-supply-2026-12-21-SF5.md) for the graph and [square numerators](Square-numerators-and-Euler-returns-2026-12-21-SN3.md) for the conjectural step. The singleton-root arguments treat restricted configurations. In the composite case, CK7 leads to normalized cyclotomic equations. GD12 through JR17 study one of them, $\Phi_{11}(t)=11y^2$.
 
 For this equation, put $a=(t-1)/2$. DR15 splits a fixed valuation between the index and the product of pair sums. The split distinguishes three absolute values of the trace multiplier. Its sign remains undetermined. This controls primes in $a$ within the auxiliary problem. It supplies no general bound on simultaneous cancellation in $N$.
@@ -177,6 +179,8 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 | [Two steps from an odd perfect number (AD1)](arithmetic-dynamics/Two-steps.pdf) | [Python in the ZIP](arithmetic-dynamics/Two-steps-checks.zip) | checks.log in the ZIP |
 
 ## Reproduction
+
+For the [two-step sieve and tree tests](two-obstructions/), run `python3 -B two-obstructions/check.py` with Python 3.10 or later and compare with [checks.log](two-obstructions/checks.log).
 
 Run the linked Python scripts from this directory with assertions enabled. Use Python 3.12 and SymPy. For example,
 
