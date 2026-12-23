@@ -1,0 +1,479 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.91in,left=1in,right=1in,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr,microtype,hyperref}
+\newcommand{\urw}{/usr/share/fonts/opentype/urw-base35/}
+\setmainfont{P052}[Path=\urw,Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setsansfont{NimbusSans}[Path=\urw,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{sea}{HTML}{125FA0}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{muted}{HTML}{516377}
+\definecolor{tint}{HTML}{ECF4FB}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={One height across all primes},pdfauthor={MathSlop research notes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea} MATHSLOP\quad / \quad ARITHMETIC GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}ABC RECONSTRUCTION\quad 04}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Research draft\enspace $\cdot$\enspace 23 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{ink}One height across all primes\qquad\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.2pt plus 0.4pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\baselinestretch}{1.085}
+\newcommand{\partpage}[3]{\newpage\phantomsection\pdfbookmark[1]{#3}{s#1}
+{\sffamily\bfseries\color{sea}\small #1\quad / \quad #2\par}\vspace{2pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #3\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\thm}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\Z}{\mathbf Z}\newcommand{\F}{\mathbf F}\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathcal C}\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}\newcommand{\N}{\mathcal N}
+\newcommand{\rel}{\operatorname{rel}}\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\red}{\operatorname{red}}\newcommand{\Real}{\operatorname{real}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\src}[1]{\textcolor{muted}{\small [L#1]}}
+\newcommand{\repo}{https://github.com/jacobalansussman/mathslop/tree/main/papers/abc-reconstruction}
+\newcommand{\R}{\mathbf R}\newcommand{\E}{\mathbb E}
+\newcommand{\VP}{\mathcal V}\newcommand{\one}{\mathbf1}
+\newcommand{\Vol}{\operatorname{vol}}\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\op}{\mathrm{op}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Gr}{\operatorname{Gr}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\ATG}{\textsc{atg}}
+\begin{document}\color{ink}
+{\sffamily\bfseries\small\color{sea}ADELIC DESCENT AND THE ABSOLUTE SHTUKA QUESTION\par}
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{30}{34}\selectfont One height across all primes\par}
+{\sffamily\large\color{muted}Exterior powers, recursive tensor tests and measured subspaces\par}
+\vspace{7pt}
+Suppose every prime supplies a plane, with all its congruences, and Frobenius respects each local construction. Why should there be one rational plane behind the answers? Even two different rational lines used at different primes pass local descent separately. A global constraint must rule out such choices.
+
+\boxnote{\thm{Main result}For integral direct summands of a fixed rank, a uniform bound on the summed prime divisibility of determinant tests is equivalent to coming from a single rational plane. The least additive constant is exactly its logarithmic Plücker height. A short list of two-coordinate tests read at one prime determines the plane under this bound.}
+
+We then use OpenAI's simultaneous adelic comparison theorem as an external input. Contracting by the primitive exterior vector charges one copy of this height for an entire exterior block of any degree. This gives a comparison for placed tensors with marked legs. On matrices, the derivative of the local comparison loss reads the digit defect of the integral tower.
+
+\hd{What survives in real rank}
+We build a model with measurable families of rational subspaces, real ranks, marked Witt modules at all primes and a common height. We derive the row allocation and entropy bound used in the Alpöge--Anonymous--Claude framework for specified classes of inputs. Independent random planes show how averaging can conceal an obstruction. A representation of a product of symmetric groups gives a second obstruction to one proposed proof strategy.
+
+\hd{Status}
+This paper gives arguments for review. The global construction covers finite-dimensional and measurable families as specified below. We have no equivalence with the general Gaussian geometry in the Lean proofs, no construction of its full path and power laws, and no identification with a private definition of absolute shtukas. No priority claim is intended.
+
+\vfill
+{\small\sffamily\color{muted}MathSlop \enspace / \enspace AI-assisted research draft for Jacob A. Sussman's project\\
+\href{\repo/adelic-geometry}{Paper source, upstream references and reproducible checks}\par}
+
+\partpage{01}{LOCAL OBJECTS}{What has to agree across primes}
+Fix $1\le r\le n$. For each prime $p$ let $E_p\subset\Z_p^n$ be a rank-$r$ direct summand. In the preceding paper we studied systems of submodules with more general real ranks. Here we begin with ordinary finite free modules. All logarithms are natural.
+
+A summand lifts to $W(\overline{\F}_p)^n$ by scalar extension, with Witt Frobenius on coefficients. Conversely a Frobenius-stable free summand of this module comes from $\Z_p$. Indeed, choose a unit minor and put an identity matrix in those rows by changing the column basis. The remaining graph entries are unique, hence Frobenius-fixed. The fixed Witt vectors have all digits in $\F_p$. The same proof works through all compatible finite depths.
+ 
+Thus local descent gives a point of $\prod_p\Gr(r,n)(\Z_p)$. At modulus $N$ its reductions combine by the Chinese remainder theorem. This alone imposes no rationality. Call the family \emph{global} when there is an $r$-plane $E\subset\Q^n$ with
+\[
+         E_p=(E\cap\Z^n)\otimes\Z_p \quad\text{for every }p.
+\]
+The integral lattice is saturated. A basis matrix $B$ has primitive exterior vector $x=\bigwedge^r B$ up to sign, since the basis extends to a unimodular matrix. Write $h(E)=\log\|x\|_2$. This is the logarithm of the Euclidean covolume. Exterior coordinate vectors are orthonormal.
+
+For a global family the local and rational data fit into a literal intersection. Set $R=\prod_p W(\overline{\F}_p)$, $A=R\otimes_{\Z}\Q$, and $M=\prod_p(E_p\otimes_{\Z_p}W(\overline{\F}_p))$. Inside $A^n$,
+\[
+     E\otimes_\Q A=M\otimes_\Z\Q,\qquad E\cap M=E\cap\Z^n .
+\]
+The first equality follows in a saturated basis, the second from rational integrality at every prime. Each coordinate Frobenius preserves $M$. Integral matrices respecting two markings act on these intersections, and exterior and tensor products of the saturated bases give the corresponding products. The point is to detect when this construction is available from the local input alone.
+
+\hd{The all-prime test}
+Choose primitive exterior generators $x_p$ for the local summands. Changing one by a unit never changes a test. For a nonzero decomposable integral $r$-covector $\omega$ define
+\[
+ D(\omega)=\sum_p v_p(\langle\omega,x_p\rangle)\log p,
+ \qquad v_p(0)=+\infty.
+\]
+Exclude a probe only if it vanishes at \emph{every} prime. A zero at just one prime on a surviving probe is a failure. Equivalently use the supremum of finite sums with each valuation cut at any chosen positive integer.
+
+\thm{Theorem 1}The supremum of $D(\omega)-\log\|\omega\|_2$ over surviving probes is finite exactly for global families. In that case it is $h(E)$. It suffices for finiteness to test coordinate minors and combinations of two minors differing in one index.
+
+\partpage{02}{PROOF OF THEOREM 1}{One prime can select the common plane}
+For a global plane the sum on a surviving probe is $\log|\langle\omega,x\rangle|$ by integer factorization. Cauchy--Schwarz gives the upper bound. Use the metric dual of $x$ as probe. It is decomposable and integral and its pairing is $\|x\|^2$. This proves sharpness over the full test family.
+
+Conversely suppose the smaller family has bound $\log B_0$, with $B_0\ge1$. Use the prime $2$ and fix a chart index $I$ whose minor $x_{2,I}$ is odd. Testing that coordinate shows that $x_{p,I}$ is nonzero for every $p$. It need not be a unit everywhere. Choose a power of two $L>\sqrt{2}B_0$ and set $N=L^2$.
+
+For each $J$ obtained from $I$ by swapping one index, pigeonhole the $(L+1)^2$ values of
+\[
+             u x_{2,I}+v x_{2,J}\pmod{N},\qquad 0\le u,v\le L.
+\]
+A collision yields integers $a,b$ of absolute value at most $L$, not both zero. Necessarily $b\ne0$ since $x_{2,I}$ is a unit and $L<N$. The covector $\omega=a e_I^*+b e_J^*$ is decomposable by the common $r-1$ factors. Were it surviving, it would satisfy
+\[
+               \log N\le D(\omega)
+               \le\log(B_0\sqrt2 L)<\log N .
+\]
+Hence $x_{p,J}/x_{p,I}=-a/b$ at every prime. Up to the ordering signs these $r(n-r)$ ratios are the graph matrix in chart $I$. They determine a common rational plane. A saturated $\Z_p$-submodule is the intersection of its rational span with $\Z_p^n$, so the lattices also agree. \qed
+
+\hd{What finite data certify}
+Given a promised bound, one unit chart and one collision per graph entry recover the candidate. If another prime disagrees, either the chart probe fails or one collision becomes a surviving probe whose finite cost already exceeds the bound. Without the promise, a finite sample alone cannot establish agreement at unseen primes.
+
+Two different primitive Plücker vectors of norm at most $B_0$ agreeing projectively modulo $M$ have all cross minors divisible by $M$. Their wedge has norm at most $B_0^2$. Hence $M>B_0^2$ ensures uniqueness of the plane. Equality can fail. The vectors $(2,3)$ and $(-3,2)$ give different lines with the same reduction modulo $13$.
+
+\hd{A second test with only linear forms}
+There is also a finiteness criterion using single integer rows $t$. Replace $v_p(\langle\omega,x_p\rangle)$ by the minimum valuation in $tB_p$ for local basis matrices $B_p$. A finite uniform bound after subtracting $\log\|t\|$ again forces global descent. Indeed, let $s$ be the dimension over $\Q$ of the row space modulo the common rational annihilator. If $s>r$, take $s$ independent integer rows in the quotient. Pigeonholing combinations with coefficients from $0$ to $\lceil 2^{mr/s}\rceil$ modulo $2^m$ on the first frame at $p=2$ gives a globally surviving row with cost at least $m\log2$ and log norm at most $(mr/s)\log2+O(1)$. This is impossible. Thus $s=r$ and the common annihilator cuts out the desired plane. The converse follows by testing a fixed integral global frame. The sharp constant asserted in Theorem 1 concerns the determinant tests.
+
+\partpage{03}{ARITHMETIC TENSOR GEOMETRY}{The comparison we use}
+We use the simultaneous comparison of OpenAI [A, Theorem 1.3] as a black box only for the general placed-tensor statement. Here are the precise features needed. A placed tensor has an index space at each of finitely many points of the plane, with indices at a common point grouped. Let $w$ be half the perimeter of the convex hull, counting a segment twice before halving. At distance one two points have $w=1$.
+
+The geometric value $H$ uses the trivial valuation. Local values $P_{\lambda,p}$ at scale $\lambda>0$ use $\lambda\log|c|_p$ on rational scalars. There may be randomness even at a fixed place. Products add values, integral maps at a site do not increase them and direct sums have value
+\[
+             w\log\sum_i\exp(P_i/w)
+\]
+with maximum at $w=0$. A split integral inclusion preserves the value. For every nonzero integral placed tensor $T$, the same comparison laws give
+\[
+ \Delta_{\lambda,p}(T)=H(T)-P_{\lambda,p}(T)\ge0,\qquad
+ \sum_p\E\Delta_{\lambda,p}(T)\le \lambda\log\|T\|_{\rm F}.
+ \tag{1}
+\]
+The norm is Euclidean on entries. We use the rational case.
+
+\hd{Evaluating local input matrices}
+For completeness, local values extend continuously from rational arrays to nonzero $\Q_p$ arrays of fixed format. For $w>0$, the function $f(T)=\exp(P(T)/w)$, with $f(0)=0$, is subadditive by folding a direct sum at the sites. Coordinate expansion and projections give
+\[
+ \max_j |T_j|_p^{\lambda/w}\le f(T)\le\sum_j|T_j|_p^{\lambda/w}.
+\]
+Thus $|f(T)-f(S)|\le f(T-S)$ yields the extension and positivity. At $w=0$ the value is exactly the maximum scalar value. Approximate integral matrices by integer matrices to keep monotonicity. Pointwise limits preserve measurability. This avoids assuming that the local frames have algebraic entries.
+
+In particular, changing the frame of $E_p$ by $\GL_r(\Z_p)$ is invisible to all local values. This makes a comparison on a marked tensor intrinsic, even though individual array entries depend on the frame.
+
+\partpage{04}{EXTERIOR REPRESENTATIONS}{One height for a whole exterior block}
+A marked index of $T$ lies in $\bigwedge^k(\Z^n)^*$ with $1\le k\le r$. At $p$ restrict this block to $E_p$ by $\bigwedge^k B_p^\mathsf{T}$ for a local frame $B_p$. Call the resulting array $T_p$. Allow arbitrarily many such blocks and free indices at any placements. Use the same plane for now.
+
+\thm{Theorem 2}Assume (1). For a global family and $b$ marked blocks, either all $T_p$ vanish or all are nonzero and admit one geometric comparison value $H_T$ such that
+\[
+ H_T-P_{\lambda,p}(T_p)\ge0,\qquad
+ \sum_p\E[H_T-P_{\lambda,p}(T_p)]
+       \le \lambda\big(\log\|T\|_{\rm F}+b\,h(E)\big).
+ \tag{2}
+\]
+Conversely, if this alternative and estimate hold for every probe with some finite constant $C$ in place of $h(E)$, independent of probe and scale, the family is global. The best such $C$ is $h(E)$.
+
+\emph{Proof.} Let $x$ be the primitive Plücker vector. At each marked block apply the integral map
+\[
+ C_{x,k}:\bigwedge^k(\Z^n)^*\longrightarrow\bigwedge^{r-k}\Z^n,
+ \qquad \eta\longmapsto\iota_\eta x.
+\]
+In orthonormal coordinates adapted to $E$, this is projection to the exterior covectors of $E$ followed by signed complementation and multiplication by $\|x\|$. Its operator norm is $\|x\|$ for every $k$. At $p$ it factors through the stated restriction, signed complementation in the frame, and the split inclusion $\bigwedge^{r-k} B_p$, up to a unit. This follows by expanding the contraction of a wedge of basis columns.
+
+The new global array $T'$ therefore has the local values of $T_p$ and norm at most $\|T\|_{\rm F}\|x\|^b$. Apply (1) with $H_T=H(T')$. For several global planes charge the sum of the heights of the marked blocks.
+
+Conversely take $k=r$ and a single decomposable probe. The local output is scalar. On a surviving probe the required alternative excludes local zeros. Sending $\lambda$ to zero in (2) at any fixed prime forces $H_T=0$. Dividing by $\lambda$ gives Theorem 1. \qed
+
+\boxnote{Using $k$ separate degree-one bounds could charge $k$ heights. The contraction pays one height for an alternating block. The gain comes from the exterior representation.}
+\partpage{05}{DIGIT DEPTH}{An exact dictionary on matrices}
+Take an integral matrix $A$ of rational rank $s>0$. Let $d_1\mid\cdots\mid d_s$ be its positive Smith factors and $a_i=v_p(d_i)$. At distance one the two-site functional of [A] is deterministic. Integral Smith operations, projection of zero rows and columns, and the direct sum rule give
+\[
+      \Delta_{\lambda,p}(A)
+       =-\log\left(s^{-1}\sum_{i=1}^s p^{-\lambda a_i}\right).
+\]
+This formula is already in [A]. We compare it to the integral tower of [F]. Its depth-$m$ defect equals $D_{p,m}=\sum_i\min(a_i,m)$, by counting image sizes modulo $p^m$. Thus
+\[
+  \frac{s}{\log p}\Delta'_{0+,p}(A)=D_{p,\infty},\qquad
+  D_{p,m}-D_{p,m-1}=\#\{i:a_i\ge m\}.
+\]
+The whole scale function determines every layer. In the variable $z=p^{-\lambda}$ the expression $s\exp(-\Delta)$ is the polynomial $\sum_i z^{a_i}$. Its coefficients are multiplicities. The first derivative alone gives only their weighted sum.
+
+\hd{Higher exterior powers}
+For $1\le k\le s$, the compound matrix $\bigwedge^k A$ has nonzero local diagonal factors indexed by the $k$-subsets, of valuations $\sum_{i\in I}a_i$. Applying the same formula gives
+\[
+ \exp(-\Delta^{(k)}_{\lambda,p})=
+    \binom{s}{k}^{-1}e_k(p^{-\lambda a_1},\ldots,p^{-\lambda a_s}),
+ \qquad (\Delta^{(k)}_{p})'_{0+}=\frac{k}{s}\log p\sum_i a_i ,
+\]
+where $e_k$ is elementary symmetric. The recursion $e_j\gets e_j+z^{a_i}e_{j-1}$, in descending $j$, evaluates all orders with no subset enumeration. The top order is linear in scale and records the gcd of maximal minors.
+
+\hd{A comparison which needs no external tensor theorem}
+For the restricted matrix $A=TB$ with $B$ a primitive global frame, the content of its $s$-minors is also the content after applying $C_{x,s}$ to the $s$-fold row wedges of $T$. This follows from the split factorization at every prime. Their combined Euclidean norm is $\|x\|$ times the product of the $s$ nonzero singular values of $T|_E$. Consequently
+\[
+             \sum_p D_{p,\infty}\log p
+             \le h(E)+\log\|\bigwedge^s T\|_{\op}.
+\]
+This bound uses the integer content and the restriction of the operator norm. No division by a vanishing scale or infinite interchange is needed.
+
+\partpage{06}{RECURSION}{How the height moves through a computation}
+Take a finite directed acyclic computation with nonzero primitive integral arrays at its inputs. A gate applies an integral linear map $A_v$ to a tensor product of its incoming arrays. Repeated arguments occupy repeated slots. For a nonzero raw output write
+\[
+       y_v=A_v\left(\bigotimes_{u\to v}x_u\right)=c_v x_v,
+       \qquad c_v=\gcd_j |y_{v,j}|>0 .
+\]
+This permits changes of representation between stages. Let $h_v=\log\|x_v\|$ and let $\epsilon_v$ be the nonnegative logarithm of the ratio of $\|A_v\|_{\op}\prod_{u\to v}\|x_u\|$ to $\|y_v\|$. Then
+\[
+ h_v+\sum_p v_p(c_v)\log p+\epsilon_v
+     =\log\|A_v\|_{\op}+\sum_{u\to v} h_u.                 \tag{3}
+\]
+The three terms are residual height, divisibility removed and loss from the norm bound. All arrays here use Hilbert tensor norms.
+
+\thm{Proposition 3}Choose one output $o$. Give it weight $m_o=1$, discard vertices with no path to it, and propagate weights backwards by adding the weight of a gate to each of its input slots. Then
+\[
+ h_o+\sum_{v\ {\rm gate}}m_v\left(\sum_p v_p(c_v)\log p+\epsilon_v\right)
+ =\sum_{u\ {\rm input}}m_u h_u+
+   \sum_{v\ {\rm gate}}m_v\log\|A_v\|_{\op}.
+\]
+Indeed all intermediate height terms cancel after weighting (3). This counts algebraic multiplicities. A reused intermediate can be computed once even if its degree in the result is large.
+
+\hd{Why intermediate representations matter}
+A normalized exterior output that is decomposable gives a new marked plane. At later gates Section 4 can charge it once per alternating block. For a shared tensor in the sense of [A], the same realization of the comparison law works for every integral array at every stage. One should keep the intermediate arrays when later maps mix their coordinates.
+
+For example $\operatorname{diag}(1,p)$ and $\operatorname{diag}(p,1)$ have identical losses at every scale and exterior degree. After taking their first rows the losses differ by $\lambda\log p$. Remembering all Smith factors suffices for compound matrices. It does not suffice for arbitrary continuations. A projection can still observe the direction of a lost digit.
+
+\partpage{07}{MEASURED GEOMETRY}{A model with continuously varying ranks}
+Let $(\Omega,\mu)$ be a probability space, for example the unit interval. In arity $n$ use measurable fields $E(\omega)\le\Q^{dn}$, modulo equality almost everywhere. The Grassmannian here is a countable discrete set of rational subspaces of all dimensions. Set
+\[
+ \rho(E)=d^{-1}\int \dim E(\omega)\,d\mu,\qquad
+ h_\mu(E)=d^{-1}\int h(E(\omega))\,d\mu .
+\]
+The zero plane has height zero. Matrix operations act on the $n$ slots, with $d$ internal coordinates per slot. Use pointwise sums, meets, images and preimages. They preserve measurability. Strictness and modularity of rank follow pointwise. The rank metric is complete since it bounds the probability of disagreement divided by $d$. A Cauchy subsequence with summable errors eventually stabilizes almost everywhere.
+
+\hd{All places at once}
+At each prime take $E(\omega)\cap\Z^{dn}$, extend to $\Z_p$, reduce through every depth and then extend to the unramified Witt coefficients. These constructions use the same $\omega$. At a fixed depth the local coefficient ring $W_m(\overline{\F}_p)$ is countable. Submodule fields therefore act on measurable vector fields by membership almost everywhere. Finite linear witnesses can be chosen by first occurrence in an enumeration. Passage to the inverse limit gives compatible vector sequences, with Frobenius acting at every depth. Countability of the places and depths lets us discard one common null set.
+
+Products across primes have the Chinese remainder reductions at every integer modulus. The extra data are the common rational subspace field and its integrated height. For a measurable family of coordinate projections on $\Omega$ even a one-dimensional ambient space realizes every rank in $[0,1]$ when $\Omega=[0,1]$.
+
+\thm{Proposition 4}Start instead from measurable local summands of fixed rank over the same probability space. The least integrated excess for adaptive determinant tests equals $\int h(E(\omega))\,d\mu$ if there is a common rational field almost everywhere, and is infinite otherwise. Either side may be infinite.
+
+\emph{Proof.} Include a zero-payoff option. Assign zero payoff to a probe vanishing everywhere in the prime index at the given sample. Enumerate the countable probes of Section 1. The maximum payoff over the first $j$ and the zero option is attained by a measurable finite choice. Monotone convergence and Theorem 1 give the claim. The rational field is measurable by countable enumeration and testing equality at every finite depth. \qed
+
+\partpage{08}{HIGHER-ORDER TESTS}{A gap between fixed and adaptive probes}
+Proposition 4 allows the observer to choose the probe after seeing the sample. A fixed probe followed by expectation is a weaker protocol. Here is a quantitative separation by exterior order.
+
+\thm{Proposition 5}Let $2\le r<n$. At each prime independently choose a Haar-uniform rank-$r$ summand of $\Z_p^n$ using an $n\times r$ matrix $B_p$ of independent Haar entries conditioned to have full rank modulo $p$. For every fixed integer $k\times n$ matrix $T$ of row rank $k<r$,
+\[
+ \sum_p \log p\ \E\,v_p\big(\gcd\text{ of the }k\text{-minors of }TB_p\big)
+ \le \log\|\bigwedge^k T\|+C_{n,r}.
+\]
+Here the wedge is the exterior row vector. Yet for the fixed first $r$ coordinate rows the order-$r$ sum is infinite almost surely. The family is almost surely nonglobal.
+
+\emph{Proof.} Smith operations on $T$ take out its determinantal divisor, whose logarithm is bounded by the indicated norm. Left-invariance of the conditioned law on $B_p$ reduces the rest to the first $k$ rows. Without conditioning their expected minimal valuation of maximal minors is
+\[
+                    \sum_{i=0}^{k-1}\frac{1}{p^{r-i}-1}.
+\]
+Indeed the first row has a common power of $p$ with tail $p^{-rj}$ at depth $j$. Divide that out and use an integral invertible column operation to turn the primitive row into a unit coordinate. The remaining rows retain their independent Haar law conditional on the first. Expansion along the pivot reduces both dimensions by one. Induct.
+
+The conditioning event has probability $\prod_{i=0}^{r-1}(1-p^{i-n})\ge1/2$, by the union bound on the missing factors. Thus the remaining expectations are at most twice the displayed quantities, summable with $\log p$ for $k<r$.
+
+At order $r$, require the first $r-1$ rows independent modulo $p$, the next row in their span, and the next outside. This event forces full column rank and has probability at least $1/(4p)$, also after conditioning. Independence and the divergent prime harmonic series imply infinitely many hits almost surely. The minors in question are almost surely nonzero in $\Q_p$ by the same unconditioned calculation at $k=r$. Theorem 1 excludes global descent. \qed
+
+Fixed lower-order expected inequalities can therefore miss a failure seen by one top determinant. This does not assert that any particular comparison law in [A] has this distribution.
+\partpage{09}{THE ARITHMETIC COMPARISON}{A row operation in the public proof}
+The condition called \texttt{primeDefectBound} in the readable Lean edition [B] compares a sequence of local image defects with one common allocation of weights. We now work out its exact counterpart for the rational model of Section 7. First fix a single sample, writing $V=\Q^d$ and taking $l$ rows. Use the standard Euclidean structure.
+
+Choose $U_j\le V$ rational and integer columns $v_i\in\Z^l$. Put
+\[
+ S_0=\bigoplus_{j=1}^l U_j,\quad F_i z=v_i\otimes z,\quad
+ S_i=S_{i-1}+F_i V,\qquad S_m=V^l .
+\]
+Write $L(S)=S\cap\Z^{dl}$ in the output ambient space. The finite index
+\[
+                 I_i=[L(S_i): L(S_{i-1})+F_i\Z^d]
+\]
+measures the local errors simultaneously. Its $p$-part has length $v_p(I_i)$ by Smith form. Replacing the output by its saturation at each stage matters.
+
+Set $u_j=\dim U_j/d$ and $a_i=(\dim S_i-\dim S_{i-1})/d$. An allocation is a nonnegative matrix $w$ supported on nonzero $v_{ji}$ with
+\[
+                \sum_i w_{ji}=1-u_j,\qquad \sum_j w_{ji}=a_i.
+\]
+In [B] the diagonal input columns carry mass $u_j$ and make each full row sum one. The desired inequality in this model is
+\[
+ \frac1d\sum_i\log I_i\le
+ \sum_{ji}w_{ji}\log|v_{ji}|-\sum_{ji}w_{ji}\log w_{ji}
+                       -\sum_j u_j\log u_j .                      \tag{4}
+\]
+All zero-weight terms are omitted. The identity $\log I_i=\sum_p v_p(I_i)\log p$ explains the all-prime left side. Use $b(t)=-t\log t-(1-t)\log(1-t)$, continuously at the endpoints.
+
+\thm{Theorem 6}There is an allocation satisfying (4) whenever
+\[
+        \sum_j h(U_j)-\sum_i h(F_i^{-1}S_{i-1})
+                    \ \le\ \frac d2\sum_j b(u_j).                 \tag{5}
+\]
+In particular it suffices that each $h(U_j)\le d\,b(u_j)/2$. We prove the theorem by separating the arithmetic indices from the real volume distortion.
+
+\partpage{10}{PROOF OF THEOREM 6}{The height that cancels between steps}
+Let $K_i=F_i^{-1}S_{i-1}$ and $J_i$ be the absolute Jacobian of the isomorphism
+\[
+       K_i^\perp \ \xrightarrow{\ \operatorname{pr}_{S_{i-1}^\perp}F_i\ }\
+                         S_i\cap S_{i-1}^\perp
+\]
+over $\R$. Use $J_i=1$ in dimension zero. Then
+\[
+     \log I_i=h(S_{i-1})-h(S_i)-h(K_i)+\log J_i .                 \tag{6}
+\]
+To see this, a basis for the primitive kernel lattice extends to an integer basis of $\Z^d$. Projection of the remaining vectors to $K_i^\perp$ has covolume $\exp(-h(K_i))$ there, by block volumes. After applying the displayed map, multiply by the covolume of $L(S_{i-1})$ and divide by that of $L(S_i)$. This gives (6).
+
+Summing replaces all intermediate heights by $\sum_j h(U_j)$, since $S_m$ is full. To bound $\prod_i J_i$, assemble a square matrix with orthonormal columns in each initial row space and, for each $i$, the $F_i$-images of an orthonormal basis of $K_i^\perp$. Successively projecting away earlier columns shows that its absolute determinant is $\prod_i J_i$.
+
+\hd{Row rescaling}
+Multiply row block $j$ by $e^{x_j}$. This multiplies the determinant by $\exp(d\sum_j x_j)$. Initial columns have lengths $e^{x_j}$ and each new column of type $i$ has length $(\sum_j |v_{ji}|^2e^{2x_j})^{1/2}$. Hadamard's inequality gives, for all real $x$,
+\[
+ \frac1d\sum_i\log J_i\le
+       \sum_{i:a_i>0}\frac{a_i}{2}\log\sum_j |v_{ji}|^2e^{2x_j}
+                      -\sum_j(1-u_j)x_j .                         \tag{7}
+\]
+
+An allocation exists independently of any minimization. A nonzero determinant term matches all initial columns inside their row blocks. The remaining matches use only allowed positions. Divide their block counts by $d$.
+
+\boxnote{Equation (6) is the recursive step. A kernel with a large covolume can pay for earlier input heights. Dropping all kernel terms gives an easier sufficient condition and can lose essential information.}
+
+\partpage{11}{ENTROPY DUALITY}{One allocation for all primes}
+For a probability vector $q$ let $\Ent(q)=-\sum q_j\log q_j$. The infimum of the right side of (7) over $x$ equals
+\[
+ \max_{w}\left\{\sum_{ji} w_{ji}\log|v_{ji}|
+            +\frac12\sum_{i:a_i>0} a_i\,\Ent(w_{\cdot i}/a_i)\right\}, \tag{8}
+\]
+where the maximum is over allocations. To justify equality even on a boundary, first keep only the column constraints and support. They define a compact polytope. For each possible row total vector $y$, maximize the expression in braces on that fibre. The resulting function $f(y)$ is concave by mixing and upper semicontinuous by compactness. Extend it by $-\infty$ outside the possible totals.
+
+The log-sum-exp variational identity, obtained by taking the optimizing probabilities proportional to $|v_{ji}|^2e^{2x_j}$, makes the right side of (7) equal to
+\[
+                \sup_y\{f(y)+x\cdot(y-(1-u))\}.
+\]
+Its infimum is $f(1-u)$ by separation of the closed convex hypograph from the point vertically above that value. The coefficient of the vertical coordinate in a strict separator is positive because $1-u$ is feasible. This proves (8) without assuming a finite minimizing rescaling.
+
+\hd{Closing the estimate}
+Choose a maximizing $w$. Put $Z=-\sum_{ji} w_{ji}\log w_{ji}$. Since $a_i\le1$ and grouping by rows loses entropy,
+\[
+ \sum_i a_i\Ent(w_{\cdot i}/a_i)=Z+\sum_i a_i\log a_i\le Z,\qquad
+           Z\ge-\sum_j(1-u_j)\log(1-u_j).
+\]
+The difference between the right side of (4) and (8) is at least
+\[
+    \tfrac12 Z-\sum_j u_j\log u_j\ \ge\ \tfrac12\sum_j b(u_j).
+\]
+Use (5), (6) and (7) to finish Theorem 6. \qed
+
+\hd{Measurable inputs}
+If (5) holds almost everywhere for the same matrix of columns, choose a maximizing allocation on each of the countably many input tuples. Average the allocations. Their margins are the real ranks and rank increments of Section 7. Concavity increases the right side of (4) upon averaging. Tonelli's theorem exchanges the sum over primes and the integral of the nonnegative lengths. Thus a single real allocation works for the entire measured family.
+
+\partpage{12}{CONCRETE MODELS}{Partition subspaces and tensor products}
+Take $V=\Q^d$ with coordinates indexed by a finite set. Choose disjoint nonempty blocks and require the coordinates to be constant on each block and zero off their union. These spaces include the line of constant vectors, coordinate subspaces, and spaces of functions on a finite quotient. If there are $k$ blocks of sizes $b_i$, their indicator vectors form an orthogonal integral basis. Thus, for $u=k/d>0$,
+\[
+ \frac{2h(U)}d=\frac1d\sum_i\log b_i
+       \le u\log(1/u)\le b(u).
+\]
+The zero case is immediate. Theorem 6 applies even if different rows use unrelated partitions. For example the three lines spanned by $e_1,e_2,e_1+e_2$ give a nondistributive subspace lattice, since one line meets the span of the other two in itself, and meets each separately in zero.
+
+\hd{A recursively closed class}
+More generally use the sufficient condition $2h(U)\le k\log(d/k)$, with $k=\dim U$. In a second coordinate space of dimension $e$ take a space $W$ of dimension $l$. Saturated integral bases tensor to a saturated basis, by extension to ambient bases. Gram determinants give
+\[
+           h(U\otimes W)=l\,h(U)+k\,h(W).
+\]
+For positive ranks divide by $kl$ and add the two bounds. The result is $\log(de/(kl))$ for twice the height per dimension. Therefore all finite tensor products of members stay in this class. Direct sums in disjoint coordinate blocks also stay in it by concavity of $u\log(1/u)$. Orthogonal complements have equal height by the integral Hodge star, so they too satisfy the symmetric binary bound in (5).
+
+\hd{Why a condition on the inputs is necessary}
+Take two rows in $V=\Q^2$, the initial lines generated by $(1,0)$ and $(1,N)$, and the sole column $(1,1)^\mathsf{T}$. The final span is full for $N>0$ and the index is $N$, by taking the difference of the two row slots modulo the initial lines. The only allocation has right side $2\log 2$. Inequality (4) fails for $N>16$.
+
+Thus the full prime bound does not follow merely from having rational subspaces and all their Frobenius towers. It needs a condition on the family of allowable steps. Theorem 6 provides one such condition.
+
+\partpage{13}{HIGHER SYMMETRY}{A tensor threshold that resists balancing}
+The tensor product of individual subspaces behaves well. Tensor filtrations also involve sums of overlapping products. We test the binary height criterion on the following family. In $\Q^2$ take the three lines generated by $e_1,e_2,e_1+e_2$. For odd $n$ choose a word $a=(a_1,\ldots,a_n)$ of these lines and put $D=2^n$. Define
+\[
+ U_a=\sum_{|S|\ge(n+1)/2}\bigotimes_{i=1}^n V_i(S),\qquad
+ V_i(S)=\begin{cases}a_i&i\in S,\\ \Q^2&i\notin S.\end{cases}
+\]
+This is the majority step in a tensor product of two-step flags. Every $U_a$ has dimension $D/2$. Write $h_g(U)$ for the log covolume of the original saturated lattice measured after applying a common real matrix $g$ of determinant one. Its arithmetic lattice is held fixed.
+
+\thm{Theorem 7}The best simultaneous height over this entire family is
+\[
+ \inf_{\det g=1}\ \max_a\frac{h_g(U_a)}D
+       = \frac{\log(4/3)}4\,
+            \frac{n\binom{n-1}{(n-1)/2}}{2^n}.                    \tag{9}
+\]
+The same value results from minimizing the uniform average. It grows as a positive constant times $\sqrt n$. The first odd $n$ where it exceeds $\tfrac12\log 2$ is $147$.
+
+\hd{An explicit metric}
+Use the determinant-one Gram matrix
+\[
+                   G=\frac1{\sqrt3}\begin{pmatrix}2&-1\\-1&2\end{pmatrix}
+\]
+on each factor. All three primitive generators have length $c=(4/3)^{1/4}$. Complete each to a unimodular basis. The successive Gram--Schmidt lengths are $c,c^{-1}$. In the tensor basis the words with a majority of first vectors form an integral basis of $U_a$, since they are a subset of a unimodular basis. Replacing a second vector by its orthogonalized version adds only terms with more first vectors, hence preserves their exterior volume.
+
+The logarithm of that volume is
+$(\log c)\sum_{k>n/2}(2k-n)\binom nk
+ =(\log c)n\binom{n-1}{(n-1)/2}$
+by telescoping adjacent binomial coefficients. This proves the upper bound, equally for every word.
+
+\partpage{14}{PROOF OF THEOREM 7}{Why a common metric cannot do better}
+Pass to Euclidean coordinates for $G^{\otimes n}$ and let $P_a$ project orthogonally onto the transformed $U_a$. The symmetry group of the three unoriented lines contains a rotation of order three and a reflection. They permute the three lines transitively. The commutant of these two transformations on the real plane consists only of scalars. For example a map commuting with the rotation is a linear combination of the identity and the quarter-turn, and commuting with the reflection kills the second coefficient.
+
+Act independently in each tensor factor. An operator commuting with the first factor group is identity there tensored with an operator on the remaining factors, by applying the commutant calculation to each block. Iterating leaves only scalars. The uniform average of $P_a$ commutes with this product group. Its trace is $D/2$, hence
+\[
+                         3^{-n}\sum_a P_a=\tfrac12 I_D .
+\]
+By polar decomposition it remains to consider metric changes $e^X$ with $X$ symmetric and traceless, applied after the explicit metric. For a unit simple exterior representative $z_a$ of the transformed plane the change of height along $e^{tX}$ is
+\[
+        f_a(t)=\log\|(\bigwedge^{D/2} e^{tX})z_a\|.
+\]
+In an eigenbasis this is half the logarithm of a sum of exponentials with nonnegative coefficients. It is convex. Differentiating the Gram determinant of an orthonormal frame gives $f'_a(0)=\tr(P_aX)$. Averaging gives zero derivative by the preceding identity. Convexity shows the average cannot decrease. The maximum is at least the average, and the displayed metric equalizes all words. This proves (9). The central binomial estimate gives the asymptotic. The finite threshold is checked by integer inequalities in the accompanying program. \qed
+
+\hd{What the obstruction says}
+No common volume-one real metric puts every majority step in this family below the simple per-input height threshold. This does not disprove (4). The kernel terms in (6) can offset a large initial height, and a change of metric also changes kernel heights. We next use the symmetry to bound the kernel terms at the minimizing metric.
+
+For a single word its adapted integral basis already makes that word coordinate. The obstruction comes from demanding one choice that works across all words.
+\partpage{15}{USING THE SYMMETRY}{A positive result through 327 factors}
+The optimal metric does more than locate the obstruction. It also controls every kernel in the recursive computation, including kernels outside the family used to construct it.
+
+\thm{Lemma 8}In the metric $G^{\otimes n}$ of Section 13 every rational subspace $K\subset\Q^D$ has $h_G(K)\ge0$, using the tensor metric in the subscript.
+
+\emph{Proof.} The shortest exterior volume among all rational subspaces is attained. In each rank the primitive wedge vectors form a discrete subset of a Euclidean lattice, and there are finitely many ranks. Heights are submodular,
+\[
+ h_G(A\cap B)+h_G(A+B)\le h_G(A)+h_G(B).
+\]
+Indeed extend a basis of the integral intersection to bases of both lattices. Project the extra vectors orthogonally away from the intersection. Their joint volume is at most the product of the separate volumes. Saturating the sum lattice can only decrease its covolume.
+
+Hence the maximum-dimensional minimizer is unique, since the sum of two minimizers also minimizes. The factor symmetries preserve the integral lattice. Explicit generators send $(e_1,e_2)$ to $(e_2,-e_1-e_2)$ and to $(e_2,e_1)$. They preserve $G$ and realize the rotation and reflection. The unique minimizer is invariant, so its orthogonal projector commutes with the product group. Section 14 forces the subspace to be zero or full. Both have height zero. \qed
+
+\thm{Theorem 9}For every odd $n\le327$, all tuples of the majority spaces $U_a$ in Section 13 satisfy (4) for every integer column sequence reaching the full space.
+
+\emph{Proof.} Use the tensor metric on each copy of the internal space, keeping the row slots mutually orthogonal. Equations (6)--(8) are unchanged with these heights. The ambient covolume is one, and $F_i$ still multiplies lengths by $\|v_i\|$. Lemma 8 makes kernel heights nonnegative. Each $u_j=1/2$. The stronger intermediate bound in Section 11 gives slack per row of at least
+$\tfrac12(-\tfrac12\log\tfrac12)-\tfrac12\log\tfrac12=\tfrac34\log2$.
+Formula (9) fits this budget through $327$ and first exceeds it at $329$. Apply the same cancellation. \qed
+
+For arbitrary odd $n$, if at most two of the three symbols occur at each position across the chosen tuple, use those two primitive generators as a common unimodular basis at that position. Every step then becomes coordinate. Theorem 6 applies with zero input heights. At $329$ and beyond we have no general failure claim.
+
+\partpage{16}{EVIDENCE}{What the finite checks establish}
+The \href{\repo/adelic-geometry/source}{companion program} uses exact integers, rational arithmetic and Smith decompositions. It is separate from the general proofs. The table gives the sizes of the exhaustive finite families run for this draft.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lr}
+\hline
+Test & Cases\\ \hline
+Two-planes in four coordinates, graph entries from $-2$ to $2$ &625\\
+Recovered adjacent Plücker ratios &2,500\\
+Elementary symmetric evaluations of four local factors &972\\
+Two-row paths with two columns in $\{-1,0,1\}^2$ &2,025\\
+Paths reaching the full target &1,521\\
+Full paths with nonunit index product &80\\
+Full rank $3\times 2$ residue frames over $\F_2,\F_3,\F_5$ &15,546\\
+Direct tensor Gram checks at length three &27\\ \hline
+\end{tabular}
+\end{center}
+
+\hd{Details that matter for replication}
+The chart test chooses the last odd minor, giving a noninitial chart in 544 cases. It uses the known squared height to set the precision. The collision search sees only the reduced coordinates. The compound calculation compares a coefficient recursion with direct enumeration, and also checks the derivative and 243 layer identities.
+
+The path test uses initial spaces zero, full, the two axes and the diagonal in dimension two. It recomputes the saturated lattice at every step. For the full paths it found feasible half-integer allocations satisfying (4). Exponentiating twice the budget makes each tested inequality rational. The continuous proof makes no assertion that this grid always suffices. A separate input has index 25 against an exponentiated budget of 16.
+
+For $r=2,n=3$, the observed one-row and two-row failure proportions modulo $p$ are $1/(p^2+p+1)$ and $(p+1)/(p^2+p+1)$ respectively. The program checks these identities prime by prime. It checks (9) through both odd crossings by bracketing $\log_2(4/3)$ between $0.41503$ and $0.41504$ using integer powers. It never constructs a matrix of size $2^{329}$.
+
+\boxnote{No computational check verifies a general descent statement, an infinite sum or the unseen parts of either upstream proof. All new arguments are open for review.}
+
+\partpage{17}{SOURCES AND SCOPE}{How the constructions fit together}
+\hd{Primary mathematical inputs}
+\textbf{[A] OpenAI.} \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L174-L245}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}, 14 December 2026 edition. We assume the simultaneous comparison theorem for the placed-tensor implication in Theorem 2. The \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L256-L311}{matrix calculation and entry bounds} appear in the same introduction. The determinant descent, row bound and majority calculation have elementary proofs independent of that theorem.
+
+\textbf{[B] Alpöge, Anonymous and Claude.} Project 13, readable Lean release maintained by Andrew Sutherland. See \href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/13-abc-number-fields/src/P/Framework/GaussianModels/StepRankIntegrals/ArithmeticGaussianGeometry.lean#L26-L64}{\texttt{ArithmeticGaussianGeometry}}, especially the prime defect inequality beginning at line 44, and \href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/13-abc-number-fields/src/P/Framework/GaussianModelRealization/PartitionPaths/PartitionPathsAndColumnAxioms.lean#L138-L147}{the row-allocation and entropy definitions}. The names are editorial. See the \href{https://math.mit.edu/~drew/alpoge-anon-claude/}{upstream verification report}. We match the finite row inequality under the explicit hypotheses of Section 9. We do not deduce all of the defining axioms from it.
+
+\textbf{[F] MathSlop.} \href{\repo/absolute-shtuka}{\emph{Frobenius at every depth}}, especially Sections 3--5 and 10--12. That draft studies the rank completion and a possible realizing module. The new finite-rank descent argument starts directly with summands. It does not require the general module-realization claim from that draft.
+
+\hd{Context}
+Ulam.AI's \href{https://www.ulam.ai/archive/shtukas-over-spec-z.pdf}{\emph{Shtukas over Spec Z}}, Sections 5 and 15--18, motivates the question of a common arithmetic object. For related methods compare \href{https://arxiv.org/abs/1804.04051}{geodesic convexity for Brascamp--Lieb constants} and \href{https://arxiv.org/abs/2109.14141}{the exterior description of rational approximation}. Here we use elementary exterior algebra, determinant inequalities, entropy duality and a finite symmetry group.
+
+The \href{https://github.com/jacobalansussman/mathslop/tree/main/papers/recursive-atg}{recursive tensor notes} and \href{https://github.com/jacobalansussman/mathslop/tree/main/papers/geometry-of-representations}{representation program} motivate asking which observations survive later operations. Equations (2), (3) and (6) are three different accounting rules. The first concerns restrictions of placed tensors, the second tracks algebraic reuse, and the last subtracts the kernel cost when saturating each intermediate image.
+
+\hd{The remaining step}
+A genuine comparison with the entire Gaussian construction would have to control overlapping tensor filtrations with a common system of heights and verify the Gaussian, independent-product, lift and power laws. The obstruction in Section 14 rules out one uniform per-input shortcut. It leaves the signed inequality and the original prime bound open for the unrestricted family.
+\end{document}

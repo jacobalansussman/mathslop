@@ -28,6 +28,12 @@ The proof on paper gives an action on a system of subspaces. Constructing a semi
 
 The follow-up gives a proof of fixed-point descent after completion, answering the question on page 5 above. It extends the interval construction through all finite Witt depths and builds a semilinear operator on a new realizing module. It also identifies an additional Galois coordinate in the repeated scalar extension that marked matrix tests can fail to detect. The result on the new module leaves the original carrier question open.
 
+## One height across all primes
+
+[Global construction](adelic-geometry/) · [PDF](adelic-geometry/One-height.pdf) · [Upstream sources](adelic-geometry/Sources.md) · [Exact checks](adelic-geometry/source/checks.py)
+
+The next draft characterizes when local direct summands come from one rational plane. It extends the construction to measurable families, relates tensor comparison losses to the depth filtration, and proves the row-and-entropy bound in specified models, including the three-line majority family through 327 factors at odd lengths. The general Gaussian comparison remains open.
+
 ## Application to odd perfect numbers and learning
 
 [Where the prime factors go](cancellation/) · [PDF](cancellation/Prime-mergers.pdf) · [Exact checks](cancellation/source/checks.py)

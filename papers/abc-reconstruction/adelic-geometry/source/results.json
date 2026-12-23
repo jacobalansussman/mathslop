@@ -1,0 +1,42 @@
+{
+  "charts": {
+    "noninitial_charts": 544,
+    "planes": 625,
+    "recovered_ratios": 2500,
+    "uniqueness_boundary_modulus": 13
+  },
+  "majority": {
+    "binomial_checks": 165,
+    "first_odd_length_over_half_entropy": 147,
+    "first_odd_length_over_stronger_budget": 329,
+    "gram_examples": 27
+  },
+  "random_frames": {
+    "2": {
+      "frames": 42,
+      "one_row_fail": 6,
+      "two_row_fail": 18
+    },
+    "3": {
+      "frames": 624,
+      "one_row_fail": 48,
+      "two_row_fail": 192
+    },
+    "5": {
+      "frames": 14880,
+      "one_row_fail": 480,
+      "two_row_fail": 2880
+    }
+  },
+  "rows": {
+    "counterexample_budget_exp_times_dimension": 16,
+    "counterexample_index": 25,
+    "full_paths": 1521,
+    "nonunit_paths": 80,
+    "paths": 2025
+  },
+  "smith": {
+    "compound_evaluations": 972,
+    "truncated_defects": 243
+  }
+}
