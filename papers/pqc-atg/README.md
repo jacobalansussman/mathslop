@@ -4,6 +4,8 @@ Offensive, defensive, and structural-barrier investigations applying our [`maths
 
 **Manuscript** — Full 21-page paper: [`paper/PQCATG-Paper.pdf`](paper/PQCATG-Paper.pdf) · LaTeX source [`paper/PQCATG-Paper.tex`](paper/PQCATG-Paper.tex) · PDF builder [`paper/build_paper_pdf.py`](paper/build_paper_pdf.py).
 
+**Hardware Validation (ChipWhisperer Husky)** — Ready-to-flash bare-metal Cortex-M4 blueprints & SimpleSerial v2.1 firmware/capture code: [`hardware/CHIPWHISPERER_HUSKY_PLAN.md`](hardware/CHIPWHISPERER_HUSKY_PLAN.md) · [`hardware/cw_husky_cftvla_target.c`](hardware/cw_husky_cftvla_target.c) · [`hardware/cw_husky_cftvla_capture.py`](hardware/cw_husky_cftvla_capture.py).
+
 **Status** — All 67 Python 3.9+ stdlib experiments (plus 2 standalone C99 benchmarks: NIST-I `fp2` + 256-bit `secp256k1` vs. FP64 `L[1/2,2]`) pass with assertions (`experiments/run_all.py`) and 64 Lean 4 submodules + root export (`lean/`, `PQCATG`, Lean `v4.37.1`, Mathlib `58f6e1ab`, **9,070 lines**, every module $\le 300$ lines, **315 headline theorems**) are audited via `-DautoImplicit=false -DwarningAsError=true`, `#print axioms`, and `leanchecker --verbose --fresh PQCATG`. Working research repository strictly inside `papers/pqc-atg/`.
 
 ## Headline Results Across All Tracks
