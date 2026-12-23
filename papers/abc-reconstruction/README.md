@@ -70,6 +70,12 @@ At 53,567 sites, Theorem 10 in this draft forces the ordinary rational tensor ar
 
 This draft classifies polynomial towers with one affine coordinate per digit. Models indistinguishable on ordinary residues can differ on infinitesimal inputs. A sublinear loss in a common degree test on integer-valued polynomials forces ordinary Witt differentiation in this class. Repeated tensor ranks detect the difference even with the factor labels removed. The comparison with the height space of the published proof remains open.
 
+## What the height can see
+
+[Integral digit tests](height-tests/) · [PDF](height-tests/Height-tests.pdf) · [Lean source guide](height-tests/Sources.md) · [Reproducible checks](height-tests/source/)
+
+The finite adelic height measures the digit index through graphs of integral pairings. Its inequality allows a positive limiting loss. The follow-up proves exactly what ranks of low-cost tests would force ordinary arithmetic differentiation, and recovers every bounded sequence of extra Frobenius powers from two asymptotic terms of the permutation-invariant ranks. The comparison with the actual digit points remains open.
+
 ## Application to odd perfect numbers and learning
 
 [Where the prime factors go](cancellation/) · [PDF](cancellation/Prime-mergers.pdf) · [Exact checks](cancellation/source/checks.py)

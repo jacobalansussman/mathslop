@@ -7,6 +7,8 @@ MathSlop · 23 December 2026 · AI-assisted research draft for review
 
 **Knowing the arithmetic of every ordinary residue leaves a choice in how that arithmetic extends to infinitesimal changes.** In the class studied here, we classify the choices. One global compatibility condition on degree forces the usual Witt tower and its polynomial arithmetic derivative. A separate tensor experiment detects the same distinction.
 
+**Follow-up** · [What the height can see](../height-tests/) realizes the index in the finite adelic height, proves sharp thresholds for partial rank and recovers every bounded profile from two asymptotic coefficients of the symmetric ranks.
+
 ## The smallest example
 
 Take two binary digits. The two candidate second coordinates for addition are

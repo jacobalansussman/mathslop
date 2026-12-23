@@ -1,0 +1,164 @@
+{
+  "determinants": {
+    "degree_five": {
+      "diagonal": [
+        1,
+        1,
+        1,
+        3,
+        6,
+        6
+      ],
+      "passing": {
+        "2": 4,
+        "3": 3
+      },
+      "divisors": [
+        1,
+        1,
+        1,
+        3,
+        18,
+        108
+      ],
+      "count": 923
+    },
+    "crossing": {
+      "diagonal": [
+        3,
+        2,
+        1
+      ],
+      "passing": {
+        "2": 2,
+        "3": 2
+      },
+      "divisors": [
+        1,
+        1,
+        6
+      ],
+      "count": 19
+    },
+    "total_minors": 8544,
+    "matrices": 32
+  },
+  "graphs": {
+    "projection_images": 660,
+    "at_108": [
+      {
+        "k": 1,
+        "product_of_indices": 108,
+        "squared_Euclidean_length": 11665
+      },
+      {
+        "k": 2,
+        "product_of_indices": 11664,
+        "squared_Euclidean_length": 136048897
+      },
+      {
+        "k": 3,
+        "product_of_indices": 1259712,
+        "squared_Euclidean_length": 1586874322945
+      },
+      {
+        "k": 5,
+        "product_of_indices": 14693280768,
+        "squared_Euclidean_length": 215892499727278669825
+      }
+    ]
+  },
+  "binary": [
+    {
+      "jump": 1,
+      "degree": 1,
+      "passing": 2,
+      "cost_bits": 0
+    },
+    {
+      "jump": 1,
+      "degree": 2,
+      "passing": 2,
+      "cost_bits": 1
+    },
+    {
+      "jump": 1,
+      "degree": 11,
+      "passing": 6,
+      "cost_bits": 6
+    },
+    {
+      "jump": 1,
+      "degree": 13,
+      "passing": 8,
+      "cost_bits": 6
+    },
+    {
+      "jump": 1,
+      "degree": 255,
+      "passing": 128,
+      "cost_bits": 128
+    },
+    {
+      "jump": 3,
+      "degree": 7,
+      "passing": 8,
+      "cost_bits": 0
+    },
+    {
+      "jump": 3,
+      "degree": 8,
+      "passing": 8,
+      "cost_bits": 1
+    },
+    {
+      "jump": 3,
+      "degree": 47,
+      "passing": 24,
+      "cost_bits": 24
+    },
+    {
+      "jump": 3,
+      "degree": 55,
+      "passing": 32,
+      "cost_bits": 24
+    },
+    {
+      "jump": 3,
+      "degree": 1023,
+      "passing": 512,
+      "cost_bits": 512
+    },
+    {
+      "jump": 9,
+      "degree": 511,
+      "passing": 512,
+      "cost_bits": 0
+    },
+    {
+      "jump": 9,
+      "degree": 512,
+      "passing": 512,
+      "cost_bits": 1
+    },
+    {
+      "jump": 9,
+      "degree": 3071,
+      "passing": 1536,
+      "cost_bits": 1536
+    },
+    {
+      "jump": 9,
+      "degree": 3583,
+      "passing": 2048,
+      "cost_bits": 1536
+    },
+    {
+      "jump": 9,
+      "degree": 65535,
+      "passing": 32768,
+      "cost_bits": 32768
+    }
+  ],
+  "local_counts": 115
+}

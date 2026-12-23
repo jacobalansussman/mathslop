@@ -1,0 +1,423 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.02in,bottom=0.91in,left=1in,right=1in,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr,microtype,hyperref}
+\newcommand{\urw}{/usr/share/fonts/opentype/urw-base35/}
+\setmainfont{P052}[Path=\urw,Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setsansfont{NimbusSans}[Path=\urw,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{sea}{HTML}{245398}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{muted}{HTML}{516377}
+\definecolor{tint}{HTML}{E9F2FF}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={What the height can see},pdfauthor={MathSlop research notes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea} MATHSLOP\quad / \quad ARITHMETIC GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}ABC RECONSTRUCTION\quad 11}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Research draft\enspace $\cdot$\enspace 23 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{ink}What the height can see\qquad\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8.0pt plus 0.4pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\baselinestretch}{1.16}
+\newcommand{\partpage}[3]{\newpage\phantomsection\pdfbookmark[1]{#3}{s#1}
+{\sffamily\bfseries\color{sea}\small #1\quad / \quad #2\par}\vspace{2pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #3\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\thm}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\Z}{\mathbf Z}\newcommand{\F}{\mathbf F}\newcommand{\Q}{\mathbf Q}
+
+\newcommand{\R}{\mathbf R}\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathbf A}\newcommand{\G}{\mathbf G}
+\newcommand{\D}{\mathcal D}\newcommand{\T}{\mathcal T}
+\newcommand{\I}{\mathcal I}\newcommand{\B}{\mathcal B}
+\newcommand{\cF}{\mathcal F}\newcommand{\cR}{\mathcal R}
+\newcommand{\bits}{\log_2}\newcommand{\id}{\mathrm{id}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\wt}{\operatorname{wt}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Dist}{\operatorname{Dist}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\repo}{https://github.com/jacobalansussman/mathslop/tree/main/papers/abc-reconstruction}
+\newcommand{\srcroot}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\begin{document}\color{ink}
+
+
+{\sffamily\bfseries\small\color{sea}ARITHMETIC INFORMATION\quad / \quad HEIGHTS AND SYMMETRIC POWERS\par}
+\vspace{7pt}
+{\sffamily\bfseries\fontsize{29}{33}\selectfont What the height can see\par}
+{\sffamily\large\color{muted}Integral digit tests and the recovery of Frobenius powers\par}
+\vspace{9pt}
+
+Does a global height inequality force ordinary arithmetic differentiation? In the digit models of \href{\repo/digit-jets}{\emph{When do digits force derivatives?}} [D], the obstruction is a lattice index. The question is whether the global height in the public abc development makes that index small.
+
+\boxnote{\textbf{We can measure the index in the published adelic model.} The height of the graph of an integer, divided by a repetition count, gives the exact cost in the limit. The same inequalities allow a positive limiting cost. Forcing it to vanish requires an additional estimate on the graphs or a comparable source of small integral tests.}
+
+\hd{Two further results}
+How much information would suffice? In one variable, small cost at just over half the available rank forces the ordinary digits. For symmetric tensors we give the sharp threshold even at the boundary where the leading growth rates coincide.
+
+At a fixed prime, suppose the extra Frobenius exponents are bounded. Two coefficients in the asymptotic growth of the symmetric ranks recover the entire infinite sequence. The leading coefficient measures the total delay. The next coefficient locates every missing power by its base-$p$ digits.
+
+\hd{Scope}
+The graph construction is an application of the finite height axioms in Luke Sernau's rewrite [S] of the Alp\"oge--Anonymous--Claude proofs. We introduce the maps it measures. We distinguish these graphs from the digit points used later in [S]. The conclusions concern a specified class of polynomial models and leave the unpublished geometry undetermined.
+
+\vfill
+{\sffamily\small\color{muted}MathSlop research draft\quad / \quad AI-assisted, for review\par
+\href{\repo/height-tests}{Paper, sources and reproducible checks}\qquad
+\href{\repo}{ABC reconstruction series}\par}
+
+\partpage{01}{THE MODEL}{What a point can hide}
+Fix a prime $p$. Work with the polynomial digit towers of [D]. Start with ordinary $p$-typical Witt vectors of length $n$ over $\F_p$, with coordinates $X_0,\ldots,X_{n-1}$. Given integers
+\[
+        0=d_0\le d_1\le\cdots,\qquad e_i=i+d_i,\qquad w_i=p^{e_i},
+\]
+use the coordinate map $Q_d:X\mapsto Y$, with $Y_i=X_i^{p^{d_i}}$. The target has the transported ring laws. Indeed, the $i$th ordinary law uses only coordinates $j\le i$. Raising it to $p^{d_i}$ writes each such variable as $Y_j^{p^{d_i-d_j}}$. These polynomials satisfy the identities because pullback is injective.
+
+This construction supplies every example below. We use [D, Theorems 1--2] to extend the interpretation to its classified class and identify the derivative. The hypotheses there include a commutative unital affine ring scheme at each depth, ordinary residue line, coordinate truncation and characteristic $p^n$ on the $\F_p$-points.
+
+\hd{Points and derivatives}
+On every perfect field $Q_d$ is a natural bijection. It preserves addition, multiplication, truncations and the shear $(X,V)\mapsto(X+zV,V)$ with the parameter transported too. On $\F_p$ it fixes the coordinate list.
+
+Witt Frobenius $F$ over perfect fields determines $\delta(x)=(F(x)-x^p)/p$ from depth $n+1$ to $n$, using division modulo $p^n$. At the first positive $d_j$, take only $Y_j=u$ nonzero. The ring power $x^p$ vanishes through that digit. Multiplication by $p$ on the previous layer raises its coordinate to $p^{1+d_j}$, so the output $z=\delta(x)$ satisfies $z_{j-1}^{p^{1+d_j}}=u^p$. No polynomial in $u$ solves this over $\overline{\F}_p$. For $d_i=0$ throughout, the standard Witt expansion gives polynomial maps [D, Section 6].
+
+\boxnote{Our target is polynomial dependence on varying digits. On integers the operation $a\mapsto(a-a^p)/p$ is already fixed.}
+
+\partpage{02}{ONE GLOBAL LATTICE}{A choice of tests at every prime}
+Let $\I_D$ be the rational polynomials of degree at most $D$ taking integer values on $\Z$. Successive differences at zero give the integral basis $B_a=\binom Xa$, $0\le a\le D$. For each prime use its own profile $d_{p,i}$ from Section 1 and write
+\[
+      b_p(a)=\sum_i a_i p^{i+d_{p,i}},\qquad
+      a=\sum_i a_i p^i,\quad 0\le a_i<p .
+\]
+The cost $b_p(a)$ inserts zero digits at the positions skipped by $i+d_{p,i}$. Hence it increases strictly and is at least $a$.
+
+\thm{Local rule}Reduce an integer-valued polynomial modulo $p$ as a function on $\Z/p^n\Z$ with $p^n>D$. Require a representative of weight at most $D$ in the $Y$ coordinates, with weights $w_i$. The passing space is
+\[
+ \langle B_0,\ldots,B_{h_p(D)-1}\rangle_{\F_p},
+ \qquad h_p(D)=\#\{a\ge0:b_p(a)\le D\}.
+\]
+Indeed, $B_a$ with $a<p^n$ are periodic modulo $p$ by Vandermonde's identity and form a basis by triangular evaluation. Reduced digit monomials, with exponents below $p$, are also a basis. Reducing $Y_i^p=Y_i$ lowers weight, so counting these monomials gives $h_p(D)$. Translation preserves the weight bound by homogeneity of addition before a summand is fixed. The forward difference sends $B_a$ to $B_{a-1}$ and kills $B_0$. A single nilpotent Jordan block has just one invariant space of each dimension. This proves the rule.
+
+\hd{The simultaneous constraint}
+Let $L_D$ consist of the elements of $\I_D$ passing at every prime. Then
+\[
+          L_D=\bigoplus_{a=0}^D m_a\Z B_a,\qquad
+          m_a=\prod_{p:\, h_p(D)\le a}p .                              \tag{1}
+\]
+Primes $p>D$ impose nothing. We use natural logs for heights, dividing by $\log 2$ to express costs in bits. In particular the index in bits of [D] is $H_D=\sum_a\bits m_a$.
+
+
+\partpage{03}{THE PUBLISHED INEQUALITY}{The two coordinates of a graph}
+Use any \texttt{AdelicModel} over $\Q$ in [S]. Write $W$ for its ambient module of normalized dimension one. The proof uses no basis for $W$. Fix one two-element coordinate type throughout. Write $0_2$ and $T_2$ for the zero and full subspaces of $W^2$.
+
+For a definable subspace $A$ and an integral matrix $P$, the axiom \texttt{η\_infKer\_add\_le} of [S, Adelic/Defs] gives
+\[
+ \eta(A\cap\ker P)+\sum_{p\in S}i_{p,n}(P,A)\log p
+        \le \eta(A)+\sum_j\log\Big(1+\sum_i|P_{ji}|\Big).               \tag{2}
+\]
+Here $S$ is any finite prime set, $n$ a common precision, and $i_{p,n}$ the truncated index of the image. We use the rational field normalization. Definability includes the full space and is closed under imposing integral equations.
+
+\thm{Theorem 1}For a nonzero integer $u$, let $G(u)=\{(x,y):y=ux\}$ in $W^2$. Then
+\[
+ \eta(0_2)+\log|u|-\log 2\le \eta(G(u))
+                  \le\eta(T_2)+\log(|u|+2).                            \tag{3}
+\]
+In particular $\eta(G(u))=\log|u|+O(1)$ with a constant independent of $u$.
+
+\emph{Upper bound.} Use the single row $(-u,1)$ on $T_2$ with $S$ empty. This row has size $\log(|u|+2)$. The graph is its kernel.
+
+\emph{Lower bound.} Apply the row $P=(0,1)$ to the graph. Its kernel there is zero and its image is $W$ since $u\ne0$. Its size is $\log 2$. Take $S$ to be the prime divisors of $u$ and $n$ at least the largest valuation, using $n=1$ if $S$ is empty. The local calculation on the next page gives $i_{p,n}\ge v_p(u)$. Equation (2) and the product formula then give (3).
+
+\hd{Why keep both coordinates?}
+The rational span of $u\Z$ is the same for all nonzero $u$. The subspace $G(u)$ keeps the input and output together. Projecting to the output exposes divisibility even when projection to the input is free.
+
+\partpage{04}{LOCAL CALCULATION}{Why the projection pays for every prime}
+For a subspace $A$, write $\Lambda_k(A)$ for its ray of lattices at $p$, $O$ for the base lattice in one coordinate and $B_k^{\rm loc}$ for the depth-$k$ ball. We use the order and maps of the place module. In the ordinary lattice picture $B_k^{\rm loc}=p^kO$.
+
+\hd{The argument at the precision of the divisor}
+Put $k=v_p(u)>0$. By compatibility of integral maps with lattices, $(-u,1)$ sends $\Lambda_k(G(u))$ into $\Lambda_k(0_1)=B_k^{\rm loc}$. The first projection sends it into $\Lambda_k(W)\le O$. Since $u\in(p)^k$, the annihilator axiom gives $uO\le B_k^{\rm loc}$. Adding the two rows $(-u,1)$ and $(u,0)$ shows that $P=(0,1)$ sends the graph lattice into $B_k^{\rm loc}$.
+
+The index at that precision is defined by
+\[
+ i_{p,k}=\operatorname{val}\Lambda_k(PG(u))-
+          \operatorname{val}\big(P\Lambda_k(G(u))+B_k^{\rm loc}\big).
+\]
+The first term is $k(\dim W-1)=0$ and the second is $\operatorname{val}B_k^{\rm loc}=-k$. Thus $i_{p,k}=k$. Monotonicity of the truncated index gives $i_{p,n}\ge k$ at the common precision $n$. This completes Theorem 1. \qed
+
+\hd{What was needed}
+The calculation uses the lattice map and volume rules, the annihilator axiom, and the monotonicity theorem in [S]. It does not assume that every abstract local index agrees exactly with its ordinary lattice counterpart at every precision. We leave both $\eta(0_2)$ and $\eta(T_2)$ unspecified.
+
+\boxnote{For a nonzero integer $a$, substitute $u=a^k$ in (3). Then $\lim_{k\to\infty}\eta(G(a^k))/k=\log|a|$. The ambient dimension stays fixed as the matrix entries grow. A fixed graph divided by a growing normalization would lose this signal.}
+
+\partpage{05}{EXTERIOR POWERS}{The exact cost of retaining rank}
+Let $I$ be free of rank $N$ over $\Z$. For finitely many primes choose subspaces $U_p\subset I/pI$ of dimension $h_p$. Elsewhere take the full space. Let $L\subset I$ be the simultaneous preimage. Take $1\le r\le N$.
+
+Pair $r$ vectors of $L$ with $r$ integral linear forms on $I$ and take the determinant. Write $J_r$ for the ideal of all integral sums of such determinants. Equivalently it is the image of $\bigwedge^r L\otimes(\bigwedge^r I)^*\to\Z$. Put $x_+=\max(x,0)$.
+
+\thm{Theorem 2}The least positive integer $g_r$ in $J_r$ satisfies
+\[
+ C_r:=\log g_r=\sum_p(r-h_p)_+\log p
+      =\lim_{k\to\infty}\frac1k
+             \inf_{0\ne u\in J_r^k}\eta(G(u)).                       \tag{4}
+\]
+The infimum before division is $k C_r+O(1)$ uniformly in all the lattice data for a fixed adelic model. At $r=N$ one has $g_N=[I:L]$.
+
+\emph{Proof.} Work at one prime $p$ and lift an adapted basis of $I/pI$ to $\Z_p$. By the Chinese remainder theorem the other conditions disappear on localization and completion. The inclusion becomes diagonal with $h_p$ ones and $N-h_p$ copies of $p$. The smallest valuation of a nonzero $r$-minor is $(r-h_p)_+$. Integral basis changes with integral inverses preserve the ideal of minors by multilinearity. This computes $J_r$ prime by prime.
+
+The image obtained by multiplying $k$ independent pairings and taking integral sums is $J_r^k=g_r^k\Z$. Every nonzero value has magnitude at least $g_r^k$, and this value occurs. Apply the lower bound of (3) to all the values and the upper bound to $g_r^k$. \qed
+
+\boxnote{The height inequality controls any integer supplied as a graph. The use of integral exterior pairings to supply that integer is our construction. The cost measures their outputs and does not charge the size of the linear combinations used to produce them.}
+
+\partpage{06}{TWO SMALL EXAMPLES}{Where a unit can come from}
+At $D=5$ take the same offset list $(0,1,1,\ldots)$ at $2$ and $3$, and use ordinary digits elsewhere. Formula (1) gives $h_2=4$, $h_3=3$ and the following table.
+\[
+\begin{array}{c|rrrrrr}
+  a&0&1&2&3&4&5\\ \hline
+  b_2(a)&0&1&4&5&8&9\\
+  b_3(a)&0&1&2&9&10&11\\
+  m_a&1&1&1&3&6&6\\
+  g_{a+1}&1&1&1&3&18&108
+\end{array}
+\]
+The full cost is $\log 108$. In the standard Euclidean lattice the primitive graph vector $(1,108^k)$ has log length $\tfrac12\log(1+108^{2k})$. Theorem 1 obtains the same limiting slope without choosing this metric.
+
+\hd{When different primes prefer different tests}
+Consider five variables with total degree at most five. For a partition $\lambda$ take the sum of distinct permutations of $\prod B_{\lambda_i}(X_i)$, padding with zero parts. Restrict to the three basis vectors for $(3),(2,2),(1)$. Local costs add over the parts, by Section 8. At $2$ their costs are $5,8,1$ and at $3$ they are $9,4,1$. This gives the diagonal $(3,2,1)$.
+
+Each prime permits two coordinates, yet only the third is permitted by both. No pair of the three diagonal entries has product one. Nevertheless $g_2=1$. Pair $(3,2,0)$ and $(0,0,1)$ with the forms $X_1-X_2$ and $X_3$. The matrix of pairings is the identity.
+
+\hd{The meaning of the minimum}
+In general the integer Smith normal form gives a single determinant attaining $g_r$ after changing both bases. An extra requirement that each vector be a particular orbit sum, or that each form have small coefficients, would define a different minimization problem.
+
+
+\partpage{07}{A SHARP THRESHOLD}{How many cheap tests are enough?}
+Say that a sequence of ranks $1\le r\le N$ \emph{detects every delay} if, for every fixed family of profiles, $C_r=o(r)$ along the entire sequence implies that all $d_{p,i}$ vanish. The converse always holds. By (4) the small cost condition is equivalent to the existence of nonzero integral contractions in $J_r^k$ with $\eta(G(u))=o(kr)$ along any chosen $k\to\infty$.
+
+\thm{Theorem 3}In the one-variable problem, $N=D+1$. Detection holds exactly when
+\[
+                      \limsup_{D\to\infty} r_D/(D+1)>1/2 .            \tag{5}
+\]
+For each fixed prime let $s=\sup_i d_{p,i}$. If $s<\infty$, then $b_p(a)=p^s a+O(1)$ since only finitely many low digits contribute to the difference. For $s=\infty$ we have $b_p(a)\ge p^t a-O_t(1)$ for every fixed $t$. Thus $h_p(D)/N\to p^{-s}$, using zero for $p^{-\infty}$. A delay at any prime gives a limit at most $1/2$. Along a subsequence above $1/2$ by a fixed margin, (4) charges a positive amount per retained rank.
+
+Conversely, use one binary jump at position $j\ge1$ and set $B=2^j$. All other primes are ordinary. Here
+\[
+     b_2(a)=2a-(a\bmod B),\qquad
+     h_2(D)=B\lfloor N/(2B)\rfloor+\min(B,N\bmod 2B).
+\]
+Hence $h_2(D)\ge N/2$. If the limsup is at most $1/2$, the positive part $(r-h_2)_+$ is $o(r)$, including when $r$ is small since it then vanishes. \qed
+
+\hd{The full-rank counterexample}
+At $r=N$, this family costs $(\tfrac12+o(1))N$ bits. In every adelic model the graphs in (4) obey (2) for every $k$ and have exactly this positive limiting cost after the stated normalizations. Thus (2) alone imposes no vanishing of the cost. The choice of a delayed tower leaves the adelic model itself unchanged.
+
+\partpage{08}{HIGHER SYMMETRY}{Two kinds of tensor test}
+Take $m$ variables and total degree at most $m$. The integral basis consists of products $\prod_{i=1}^m B_{a_i}(X_i)$ with $\sum a_i\le m$. This follows by iterated forward differences. Require the local filtration with the sum of the weights in the separate variables. The one-variable basis is adapted to every degree cut by Section 2. Hence a local basis is indexed by
+\[
+                     \sum_{i=1}^m b_p(a_i)\le m .                     \tag{6}
+\]
+For the symmetric problem retain the invariants for permutation of the inputs. Equating basis coefficients on orbits works over $\Z$ and over every $\F_p$. It involves no division by $m!$. In either case form $I,L,C_r$ as in Section 5.
+
+\hd{Ordered inputs}
+The unrestricted rank is $N_m=\binom{2m}{m}$. At a prime with any delay the count $h_{p,m}$ of (6) satisfies
+\[
+       h_{p,m}\le (2Z_p)^m,\qquad Z_p=\sum_{a\ge0}2^{-b_p(a)}<2.
+\]
+Indeed, weight each passing tuple by $2^{-\sum b_p(a_i)}\ge 2^{-m}$ and sum over every tuple. At least one $b_p(a)$ exceeds $a$.
+
+\thm{Theorem 4}Ordered detection holds exactly when $\limsup_m (\log r_m)/m=\log 4$.
+
+For sufficiency, take a subsequence approaching that rate. Then $h_{p,m}/r_m\to0$ for any fixed affected prime, contradicting small cost by (4). For necessity choose $l$ so that $\log\binom{2l}{l}/l$ exceeds the smaller limsup. A binary jump with $2^j>l$ preserves all tuples grouped into $\lfloor m/l\rfloor$ blocks of $l$ entries, each block of sum at most $l$, with leftover entries zero. Their number $\binom{2l}{l}^{\lfloor m/l\rfloor}$ eventually exceeds $r_m$. Other primes can be ordinary. \qed
+
+\hd{Unordered inputs}
+Write $P_{p,m}$ for the passing rank in the symmetric problem. A part of size $a>0$ costs $b_p(a)$. Since each costs at least one, the number of parts is automatically at most $m$. Thus $P_{p,m}$ counts partitions of total cost at most $m$.
+
+\partpage{09}{THE INVERSE PROBLEM}{Where did each Frobenius power go?}
+Fix $p$, omit the subscript on $d$, and suppose $s=\sup d_i<\infty$. The increasing exponents $e_i=i+d_i$ skip a finite set
+\[
+             E=\Z_{\ge0}\setminus\{e_i:i\ge0\},\quad
+             |E|=s,\quad c=p^s,\quad M_E=\sum_{e\in E}p^e .
+\]
+The allowed costs are precisely the nonnegative integers with zeros in the base-$p$ positions of $E$. In particular, after choosing $J$ with $d_i=s$ for $i\ge J$, the cost of $a=p^J t+r$, $0\le r<p^J$, is $c p^Jt+b_p(r)$.
+
+\thm{Theorem 5}For some constant $K>0$ depending on the profile,
+\[
+ P_{p,m}\sim K m^\beta \exp\!\left(\pi\sqrt{\frac{2m}{3c}}\right),
+ \qquad
+ \beta=-\frac12+\frac{(p-1)M_E-(c-1)}{4c}.                             \tag{7}
+\]
+Consequently the coefficients of $\sqrt m$ and $\log m$ in $\log P_{p,m}$ determine the entire profile. If the first coefficient is $\alpha$, recover
+\[
+             c=\frac{2\pi^2}{3\alpha^2},\qquad
+             M_E=\frac{4c(\beta+1/2)+c-1}{p-1}.                        \tag{8}
+\]
+The base-$p$ expansion of $M_E$ has ones exactly on $E$. Enumerating its complementary positions gives $e_i$, then $d_i=e_i-i$.
+
+\hd{An example with two missing positions}
+For $p=2$ and $d=(0,1,2,2,\ldots)$ the available positions are $0,2,4,5,\ldots$. Here $c=4$ and $\beta=-1/16$. Equation (8) gives $M_E=10=2^1+2^3$. Moving both jumps to the first edge gives $d=(0,2,2,\ldots)$, the same $c$, but $\beta=-5/16$ and $M_E=6$.
+
+\boxnote{This inverse statement takes exact asymptotic coefficients as input. The constants in convergence depend on the profile. An arbitrarily late jump is invisible to any fixed finite list of degree tests.}
+
+\partpage{10}{PROOF OF THEOREM 5}{The logarithmic correction}
+Put $L=p^J$, $T=cL$ and $R=\{b_p(r):1\le r<L\}\cup\{T\}$. The positive costs form the disjoint progressions $t+T\Z_{\ge0}$, $t\in R$. The product for exact total cost is
+\[
+       F(q)=\prod_{t\in R}\prod_{\nu\ge0}(1-q^{t+T\nu})^{-1}.
+\]
+Its coefficients are nonnegative and their partial sums are $P_{p,m}$. It converges on $|q|<1$. Use $\mathcal L(z)=\log F(e^{-z})$ with the branch from the power series on $\Re z>0$.
+
+\hd{The sector estimate}
+Set $f(w)=w/(e^w-1)$ with $f(0)=1$. In every fixed sector $|\arg z|\le\theta<\pi/2$, $f$ is holomorphic on a neighborhood of the sector and all derivatives decay exponentially at infinity there. Differentiating the absolutely locally convergent series and applying [B, Theorem 1.2] at shift $t/T$ gives, uniformly as $z\to0$,
+\[
+\begin{aligned}
+  -z\mathcal L'(z)
+    &=\sum_{t\in R}\sum_{\nu\ge0} f\big(Tz(\nu+t/T)\big)\\
+    &=\frac{A}{z}+\Delta+O(|z|),\\
+  A&=\frac{\pi^2}{6c},\qquad \Delta=\sum_{t\in R}(1/2-t/T).
+\end{aligned}
+\]
+Here $\int_0^\infty f(x)\,dx=\sum_{n\ge1}n^{-2}=\pi^2/6$. The derivative of $\mathcal L(z)-A/z+\Delta\log z$ is bounded. Taking a limit on the positive ray and integrating on a circular arc of length $O(|z|)$ gives
+\[
+                  F(e^{-z})\sim \lambda z^{-\Delta}e^{A/z}
+\]
+in each such sector with the same $\lambda>0$. Since $\Re(1/z)\le1/|z|$, this supplies the complex bound in [B, Theorem 1.1]. Its partial-sum form yields
+\[
+          P_{p,m}\sim\frac{\lambda A^{-\Delta/2-1/4}}{2\sqrt\pi}
+                      m^{\Delta/2-1/4}e^{2\sqrt{Am}}.                 \tag{9}
+\]
+
+
+\partpage{11}{EXACT INVERSION}{Reading the missing positions}
+In the list $0\le r<L$ each base-$p$ digit in the first $J$ positions has average $(p-1)/2$. Replacing the residue $0$ by $T$ in $R$ contributes an extra $-1$ to $\Delta$. Thus
+\[
+\begin{aligned}
+ \Delta &= L/2-1-\frac{p-1}{2c}\sum_{i<J}p^{e_i}\\
+        &=-\frac12+\frac{(p-1)M_E-(c-1)}{2c}.
+\end{aligned}
+\]
+The second line uses $\sum_{i<J}p^{e_i}=(cL-1)/(p-1)-M_E$, because the positions from $J+s$ onward are all present. Substitution in (9) proves (7). \qed
+
+\hd{A numerical check of the smaller term}
+Let $\widehat\beta_m=(\log(P_{p,4m}/P_{p,m})-\alpha\sqrt m)/\log 4$ with the theoretical $\alpha$. This eliminates the unknown factor $K$. The counts below are integers obtained by a partition recurrence. The estimates use $m=2048$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{clrrr}
+$p$ & Missing positions & $P_{p,64}$ & $\beta$ & $\widehat\beta_{2048}$\\ \hline
+2 & none & $12{,}308{,}139$ & $-1/2$ & $-0.5046$\\
+2 & $1$ & $103{,}831$ & $-3/8$ & $-0.3779$\\
+2 & $2$ & $364{,}462$ & $-1/8$ & $-0.1271$\\
+2 & $3$ & $1{,}760{,}135$ & $3/8$ & $0.3779$\\
+2 & $1,2$ & $4{,}064$ & $-5/16$ & $-0.3135$\\
+2 & $1,3$ & $12{,}985$ & $-1/16$ & $-0.0612$\\
+3 & $1$ & $37{,}447$ & $-1/6$ & $-0.1672$\\
+5 & $1$ & $71{,}029$ & $3/10$ & $0.3150$
+\end{tabular}
+\end{center}
+
+\hd{Unbounded profiles}
+If $d_i$ is unbounded, capping it at $s$ can only increase the passing rank. Equation (7) for every cap shows $\log P_{p,m}/\sqrt m\to0$. The two-coefficient inversion is restricted to bounded profiles. The full series still determines the positive costs by removing the slack factor and then the least remaining part successively [D, Theorem 9].
+
+\partpage{12}{THE BOUNDARY CASE}{How little symmetric data will suffice?}
+Use the symmetric tests of Section 8. The available rank $P_m$ is (7) with no omissions, so $\log P_m=\pi\sqrt{2m/3}-\tfrac12\log m+O(1)$. Choose any sequence $1\le r_m\le P_m$.
+
+\thm{Theorem 6}The condition $C_{r_m}=o(r_m)$ forces ordinary digits in every profile, including unbounded ones, exactly for rank sequences satisfying
+\[
+           \limsup_{m\to\infty}
+           \frac{\log r_m-\pi\sqrt{m/3}}{\log m}=+\infty .             \tag{10}
+\]
+
+\emph{Proof.} Any affected prime has passing ranks bounded above by those of a single binary omission $E=\{j\}$ for some fixed $j$. For $p=2$ keep just the first jump. For $p\ge3$, ignoring all but the first increment at position $i$ gives
+\[
+  b_p(a)\ge pa-(p-1)(a\bmod p^i)\ge 2a
+\]
+for all sufficiently large $a$, where the second comparison holds beyond a fixed threshold. Take $B=2^j$ beyond that threshold. The binary cost is $a$ for $a<B$ and at most $2a$ thereafter. This proves the domination part by part.
+
+For this binary omission, (7) gives
+\[
+       \log P_{2,m}=\pi\sqrt{m/3}+\frac{2^j-5}{8}\log m+O_j(1).
+\]
+Under (10) there is a subsequence on which $P_{p,m}/r_m\to0$ for the affected prime. Its term in (4) alone prevents small cost. If (10) fails, choose $j$ with $(2^j-5)/8$ above the limsup. The binary omission then passes at least $r_m$ tests eventually. With all other primes ordinary the cost is eventually zero. \qed
+
+\boxnote{For example, $r_m$ of size $\exp(\pi\sqrt{m/3}+(\log m)^2)$ suffices and is a vanishing fraction of $P_m$. Replacing $\exp((\log m)^2)$ by any fixed polynomial fails for a sufficiently late binary jump.}
+
+\partpage{13}{WHAT THE INEQUALITY ALLOWS}{A positive loss can attain equality}
+There are two distinct places to compare with the public proofs. Sections 3--5 use an actual adelic model in [S]. The argument here uses the finite rational version of the row inequality of [A], as specified in [R, Section 9].
+
+\hd{A diagonal calculation}
+Start with all initial subspaces zero in $\Q^N$ and add the columns $m_a e_a$ of (1) successively, saturating each preceding span. Every rank increment is one. At step $a$ the index of the image together with the preceding saturated lattice in the new saturation is $m_a$. Each column has just one supported row, so the only allocation has a one on every diagonal entry. Its entropy is zero. The row bound is precisely
+\[
+             \sum_p\sum_a v_p(m_a)\log p\ \le\ \sum_a\log m_a .
+\]
+There is equality for every profile, including the half-bit example. This calculation concerns that finite specialization. It makes no assertion about realizing the entire Gaussian system by this finite example.
+
+\hd{Why a one-sided test can miss a jump}
+On the polynomial ring, $Q_d^*$ sends $Y^\nu$ to $X^{(p^{d_i}\nu_i)_i}$. With target weights $p^{i+d_i}$ and source weights $p^i$ it preserves weighted degree exactly. At a geometric point, expand $f$ about $Q_d(x)$ with coefficients $a_\nu$. Then
+\[
+ \ord_x Q_d^* f =\min_{a_\nu\ne0}\sum_i p^{d_i}\nu_i
+                 \ \ge\ \ord_{Q_d(x)} f .
+\]
+This follows by Frobenius applied to each translated coordinate. In particular, restrictions on maximum weight and minimum ordinary multiplicity survive pullback. The map is injective, and its image can be proper. A theorem excluding witnesses using just these constraints and preserved evaluations transfers in this direction. Exact jet order, the existence of interpolants and the dimensions of the retained spaces require separate arguments.
+
+\partpage{14}{THE REMAINING IMPLICATION}{A precise target for the height cone}
+In [S], the finite height $\eta$ on definable subspaces and the later Lipschitz height $\mathcal H_\Lambda$ of filtration points have different domains. The proof of (4) uses only the first. The second has nonnegative values for the unmoved lattices, vanishes on information points, and satisfies the following bound for an admissible local sum $T$ of norm bounded by $G$. Use $x\boxplus y$ for the cone sum and set
+\[
+             \Gamma_T(x,y)=T(x)+T(y)-T(x\boxplus y).
+\]
+By [S, Lift/Height/Lipschitz, lines 479--482],
+\[
+ \Gamma_T(x,y)+\mathcal H_\Lambda(x\boxplus y)
+       \le \mathcal H_{\Lambda+2G}(x)+\mathcal H_{\Lambda+2G}(y).       \tag{11}
+\]
+The controlled quantity is the gain $\Gamma_T$. A bound on $T(x)$ alone would not follow.
+
+\thm{Conditional criterion}For a detecting rank sequence, suppose that for each size we have finitely many instances of (11) such that
+\[
+ C_r\le\sum_j \Gamma_{T_j}(x_j,y_j)+o(r),\qquad
+ \sum_j(\Lambda_j+2G_j)\big(d(x_j,I_j)+d(y_j,I'_j)\big)=o(r)
+\]
+for information points $I_j,I'_j$. Then all profiles are ordinary. Indeed, Lipschitz continuity and zero height of those points bound the sum of the right sides of (11) by $o(r)$. Nonnegativity gives $C_r=o(r)$ and the applicable threshold theorem finishes. \qed
+
+\hd{What is missing}
+The lower comparison with $C_r$ is new input. If the inputs are information points themselves, every gain is nonpositive. Divisibility cannot be inserted as a free positive gain. The fraction estimate in [S] bounds a digit height after subtracting a divisor pairing under interpolation and uniformity hypotheses. Its statement supplies no identification with our determinant ideals. The Witt part of [S] already prescribes the powers $p^j$.
+
+\boxnote{The remaining task is to produce small integral pairings from independently specified arithmetic data, or to realize the displayed gain comparison with controlled errors. Neither follows here from relabeling perfect-field points.}
+
+
+\partpage{15}{CONCRETE COMPARISONS}{Two ways to use the graph calculation}
+\hd{Sufficient data from an interpolation argument}
+Suppose that a construction gives $r$ rationally independent tests $f_j\in L$ in the lattice of Section 5. Write their coordinates in any integral basis of $I$ as the columns of $A$. At least one maximal minor is nonzero and all belong to $J_r$. Cauchy--Binet and Hadamard give
+\[
+     g_r\le\sqrt{\det(A^{\mathsf T}A)}\le\prod_{j=1}^r\|A_j\|_2 .
+\]
+Thus an interpolation theorem furnishing such tests with log volume $o(r)$ would suffice at any detecting rank sequence. In one variable one may take columns of values at $0,\ldots,D$, since evaluation is unimodular. In the Newton basis the lower bound is sharp for every $r$ by taking the first $r$ diagonal columns of (1). Here the choice of integral scale matters. For example, $m_a B_a$ and $B_a$ have the same projective coordinates.
+
+\hd{Recovery without a bounded profile}
+There is also a way to read individual digits from graph measurements if one can omit a chosen prime from the input conditions. Take $N=p^t$, $D=N-1$, and let $g$ and $g'$ denote the full-rank generators with all tests and with $p$ omitted, respectively. Then, writing $a_t=\#\{i:e_i<t\}$ at this prime,
+\[
+    h_p(p^t-1)=p^{a_t},\qquad
+    \log(g/g')=(p^t-p^{a_t})\log p .
+\]
+Indeed, $b_p(a)<p^t$ permits $p$ choices at each available position below $t$ and fixes all others. The height difference $\big(\eta(G(g^k))-\eta(G((g')^k))\big)/k$ estimates this logarithm with error $O(1/k)$ uniformly in $t$. Once the error is below $\tfrac12\log p$, division by $\log p$ and rounding recovers the integer deficit exactly. Starting at $a_0=0$, the differences $a_{t+1}-a_t$ give the membership indicator of the allowed positions.
+
+\boxnote{This uses two families of input lattices. A single unmarked height with bounded additive error need not yield the prime contributions by rounding. The symmetric inversion in Section 9 uses asymptotics of local ranks instead.}
+\partpage{16}{SOURCES AND CHECKS}{What can be verified}
+\hd{Public mathematical inputs}
+{\small
+\textbf{[S]} Luke Sernau, \href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16}{\emph{abc-lean}}, revision \texttt{6b1a33c1a329}. See \href{\srcroot/Model/Adelic/Defs.lean\#L79-L93}{the height axiom},
+\href{\srcroot/Model/Adelic/Lattices/Defs.lean\#L32-L76}{the local and global lattices},
+\href{\srcroot/Foundations/Place/IntegralStructure.lean\#L54-L87}{the lattice and index rules},
+\href{\srcroot/Lift/Height/Lipschitz.lean\#L476-L482}{the product formula} and
+\href{\srcroot/WittVanishing/FractionHeight/Main.lean\#L274-L293}{the fraction estimate}. See the \href{\repo/height-tests/Sources.md}{line-by-line source guide} and \href{https://math.mit.edu/~drew/abc-lean/}{Andrew Sutherland's verification report} for the upstream Lean project.
+
+\textbf{[A]} Alp\"oge, Anonymous and Claude, \href{https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/13-abc-number-fields}{project 13, readable release}. The row comparison in Section 13 uses the normalization of \texttt{primeDefectBound} and \texttt{logWeightPlusEntropy}.
+
+\textbf{[B]} K. Bringmann, C. Jennings-Shaffer and K. Mahlburg, \href{https://arxiv.org/abs/1910.03036}{\emph{On a Tauberian theorem of Ingham and Euler--Maclaurin summation}}, Theorems 1.1 and 1.2. We check the sector hypothesis in Section 10.
+
+\textbf{[D, R]} Earlier MathSlop drafts \href{\repo/digit-jets}{\emph{When do digits force derivatives?}} and \href{\repo/adelic-geometry}{\emph{One height across all primes}}. We use the explicit coordinate family throughout. No general comparison theorem for arithmetic tensors is assumed.
+}
+
+\hd{Finite checks}
+\texttt{heights.py} computes 8,544 minors of 32 matrices following integral basis changes, checks the two examples of Section 6 and enumerates 660 projection images in ordinary residue rings. It also tests the delayed binary rank formula.
+
+\texttt{ranks.py} verifies the coefficient inversion on 1,030 bounded profiles, checks partition counts by an independent recurrence through degree 256 for eight examples and produces the table on page 12. The estimates are floating-point illustrations. See the \href{\repo/height-tests/source}{programs and recorded outputs}.
+
+\boxnote{The proofs in this note are on paper. The checks do not formalize them or test the abstract Lean model by simulation. No claim of priority, proof of abc or recovery of a private construction is made.}
+\end{document}
