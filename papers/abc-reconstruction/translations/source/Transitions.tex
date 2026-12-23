@@ -1,0 +1,361 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.02in,bottom=0.91in,left=1in,right=1in,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr,microtype,hyperref}
+\newcommand{\urw}{/usr/share/fonts/opentype/urw-base35/}
+\setmainfont{P052}[Path=\urw,Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setsansfont{NimbusSans}[Path=\urw,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{sea}{HTML}{006358}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{muted}{HTML}{516377}
+\definecolor{tint}{HTML}{E1F2F0}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={One block recovers the Witt digits},pdfauthor={MathSlop research notes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea} MATHSLOP\quad / \quad ARITHMETIC GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}ABC RECONSTRUCTION\quad 13}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Research draft\enspace $\cdot$\enspace 23 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{ink}One block recovers the Witt digits\qquad\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8.0pt plus 0.4pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\baselinestretch}{1.24}
+\newcommand{\partpage}[3]{\newpage\phantomsection\pdfbookmark[1]{#3}{s#1}
+{\sffamily\bfseries\color{sea}\small #1\quad / \quad #2\par}\vspace{2pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #3\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\thm}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\Z}{\mathbf Z}\newcommand{\F}{\mathbf F}\newcommand{\Q}{\mathbf Q}
+
+\newcommand{\R}{\mathbf R}\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathbf A}\newcommand{\G}{\mathbf G}
+\newcommand{\D}{\mathcal D}\newcommand{\T}{\mathcal T}
+\newcommand{\I}{\mathcal I}\newcommand{\B}{\mathcal B}
+\newcommand{\cF}{\mathcal F}\newcommand{\cR}{\mathcal R}
+\newcommand{\bits}{\log_2}\newcommand{\id}{\mathrm{id}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\wt}{\operatorname{wt}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Dist}{\operatorname{Dist}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\repo}{https://github.com/jacobalansussman/mathslop/tree/main/papers/abc-reconstruction}
+\newcommand{\srcroot}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\begin{document}\color{ink}
+
+\newcommand{\K}{\overline{\F}_p}
+\newcommand{\HH}{\mathcal H}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\graph}{\operatorname{graph}}
+\newcommand{\jd}{\srcroot/WittVanishing/JetDuality}
+\newcommand{\wact}{\jd/WittAction}
+{\sffamily\bfseries\small\color{sea}ARITHMETIC INFORMATION\quad / \quad TRANSLATION OPERATORS\par}
+\vspace{7pt}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont One block recovers the Witt digits\par}
+{\sffamily\large\color{muted}Reading arithmetic from changes of grading\par}
+\vspace{7pt}
+
+Can an operator in a public proof distinguish a variable from its $p$th power? The distinction disappears on ordinary integer inputs. It determines whether certain arithmetic derivatives can be expressed by polynomials.
+
+\boxnote{\textbf{Main result.} At an admissible depth $n$, use the explicit product of digit translations in Sernau's Lean rewrite [S] for a full-depth block with positive one-digit norm. Allow shifts of the weight origin and observe the whole operator. There is a single rational shift and a single scalar entry whose integer translates generate the entire polynomial ring in the $n$ Witt coordinates.}
+
+\hd{How the recovery works}
+Compare the gradings at the two ends of the last translation. A difference between their lower filtrations must appear at a cut. Project to the first level above that cut. After normalization the resulting scalar is the last digit plus powers of earlier digits. The carries from adding one recover the earlier digits in descending order. Integer samples fix the remaining coefficients.
+
+The recovered functions give a series satisfying Pascal's shift and the repeated-input identity from \href{\repo/pascal}{the preceding paper} [P]. We also bound the rank error of an attempt to read the operators through delayed coordinates. The bound uses the size of the detected block.
+
+\hd{Scope}
+The result concerns a particular realization and a specified set of observations. We show how taking a smaller quotient can destroy detection. We leave open whether the final estimates alone force the same coordinates, and which choices an unpublished theory would make.
+
+{\small\color{muted}MathSlop research draft for review\enspace $\cdot$\enspace AI-assisted\enspace $\cdot$\enspace 23 December 2026\par
+\href{\repo/translations}{Paper, source guide and checks}\qquad\href{\repo}{ABC reconstruction series}\par}
+
+\partpage{01}{THE QUESTION}{Which functions are observable?}
+Let $p$ be prime, $K=\K$, $n=j+1\ge1$, and $h=p^j$. Write $X=(X_0,\ldots,X_j)$ for the ordinary coordinates of the $p$-typical Witt scheme $W_n$ over $K$. Write $\tau f(X)=f(X+1)$ for translation by the Witt unit and $\partial=\tau-1$. This $\partial$ is a finite difference. The arithmetic derivative is a different operation.
+
+\thm{Theorem 1}Use the full-depth digit data of Section 2 with nonzero one-digit norm. For each weight shift $c$ take the product $A_c(X)$ of Section 3 on the full carrier $V$. For some $c\in\Q$, $v\in V$ and $K$-linear functional $\lambda$ on $V$, the scalar
+\[
+ f(X)=\lambda\big((A_c(X)-A_c(0))v\big)
+      =X_j+\sum_{i<j} a_i X_i^{p^{j-i}}                                      \tag{1}
+\]
+satisfies
+\[
+ K[f(X+r):0\le r<h]=K[X_0,\ldots,X_j].                                    \tag{2}
+\]
+Here $r$ is an ordinary integer acting by Witt addition. The resulting ring supports a polynomial series $H$ through degree $h$ with $H(0,T)=1$, $H_1=X_0$ and
+\[
+ H(X+1,T)=(1-T)^{-1}H(X,T),\qquad H(pX,T)=H(X,T)^p.                       \tag{3}
+\]
+
+\hd{What is allowed}
+One may take a fixed vector and a fixed linear readout of the operator, subtract a constant, and evaluate at translates of the variable. No inverse Frobenius is allowed. For calibration we use the integer points $0,p^0,\ldots,p^j$ as well. The theorem is an existence statement. Finding the cut and the vector from finitely many ranks is a separate problem.
+
+Equivalently, any $K$-subalgebra of the ordinary coordinate ring stable under $\tau$ and containing this one scalar is the whole ring. The inverse in (2) will be given by polynomials, with no assumption about the degrees of competing descriptions.
+
+\partpage{02}{PUBLIC INPUT}{Why the last two centres differ}
+Fix a block of depth $n$ in [S, \href{\jd/DistributionModel.lean\#L62-L93}{DistributionModel}]. Its real gradings $L_z$ at natural numbers $z$ have one upper filtration $Y$. Write $x(\chi)$ for the slope filtration, periodic modulo $p^n$ in $\chi\in W(K)$. With $a$ the public scaling exponent, set $\bar x=p^{-a}x$. The orbit law is
+\[
+ N_{L_z}(t^{p^j})\bar x(\chi)=\bar x\big(z+[t](\chi-z)\big)
+ \qquad(t\in K^\times).                                                    \tag{4}
+\]
+Here $[t]$ is the Teichm\"uller lift. We only need that $N$ depends on the grading and the parameter. The source constructs it on filtrations.
+
+\thm{Lemma 2}For the data of \href{\wact/DigitExtension.lean\#L151-L167}{DigitExtension} assume that the one-digit filtration with scaled profile $\delta$ has positive norm. Then $x(z+h)\ne x(z)$ and $L_{z+h}\ne L_z$ for every $z$.
+
+\emph{Proof.} Write $\zeta$ for the centred family with profile $\delta$ on all $n$ digits. For jointly uniform residues $U,V'$ modulo $p^n$, the two values are $\zeta(E+hD)$ and $\zeta(E)$, where $(E,D)=(U+zV',V')$ is jointly uniform. Equality on this pair implies equality of the two families on the product by \href{\srcroot/ModP/Family/Basic.lean\#L103-L139}{injectivity of evaluation}. Both input maps are balanced. Thus the equality holds for every such pair.
+
+This gives absorption by zero along multiplication by $h$. With $m=v=\zeta$ and $y=0$, \href{\srcroot/ModP/Family/Lattice.lean\#L284-L302}{the join distance bound} gives $\|\zeta.\mathrm{restrict}(h)\|\le0$. By \href{\srcroot/ModP/SpectralMeasure/Laws.lean\#L133-L140}{restriction to low digits} this is the family on the lowest digit, whose norm equals the stated one-digit norm by the inner product formula in the same file. This is impossible.
+
+If the gradings agree, compare (4) on $\chi=z$ at the two centres, with $t\ne0,1$. It gives $x(z)=x(z+(1-[t])h)$. Apply (4) at $z$ with parameter coming from $u=(1-t)^{-1}$. Since $[u](1-[t])\equiv1\bmod p$, periodicity gives $x(z)=x(z+h)$, a contradiction. \qed
+
+\partpage{03}{THE EXPLICIT PRODUCT}{How the coordinates enter}
+Write $Y_u=Y_{\ge u}$ and $K_z(u)$ for the part of $L_z$ strictly below $u$. Let $E_z(u)$ be projection onto $Y_u$ along $K_z(u)$. For a shift $c$ of the weight origin and $R=p^{a+1}\ge2$, set $u=c+1$. The level projections at centre $z$ are
+\[
+\begin{split}
+ P_{z,0}&=I-E_z(u),\qquad P_{z,R}=E_z(c+R),\\
+ P_{z,l}&=E_z(c+l)-E_z(c+l+1)\quad(0<l<R).
+\end{split}
+\]
+Both end levels are unbounded. The projections at each centre are orthogonal idempotents summing to $I$. The common upper filtration gives $P_{b,k}P_{a',l}=0$ for $k<l$. Following \href{\srcroot/Foundations/RankModule/Levels.lean\#L148-L185}{Levels}, put
+\[
+ C_{b,a'}(s)=\sum_{k\ge l}s^{k-l}P_{b,k}P_{a',l}.
+\]
+For $s\ne0$ this is $D_b(s)D_{a'}(s)^{-1}$ for $D_z(s)=\sum_l s^lP_{z,l}$. Consequently $C_{b,a'}C_{a',w}=C_{b,w}$ at the same $s$, including zero by polynomial identity. Also $C_{b,a'}(1)=I$.
+
+\hd{The witness we use}
+Write $z_i=\sum_{r<i}p^r$ and $s_i=X_i^{p^{j-i}}$. The inductive construction in \href{\wact/Translation.lean\#L202-L242}{Translation} gives the witness
+\[
+ A_c(X)= C_{z_0,z_1}(s_0)\ C_{z_1,z_2}(s_1)\ \cdots\ C_{z_j,z_{j+1}}(s_j).       \tag{5}
+\]
+The rightmost factor acts first. For $X_i=t^{p^i}$ the common torus parameter for this edge is $t^{p^j}$. The last parameter is exactly $X_j$.
+
+The source's \href{\jd/DistributionModel.lean\#L102-L116}{atCorner} allows every real $c$ with the other shifts zero. We use these shifted models to select a single cut. The later definition \texttt{translation} uses choice from an existence theorem. We fix (5) explicitly throughout.
+
+\partpage{04}{A SEPARATING CUT}{A difference must reach the first level}
+Fix centres $b,a'$ and write $B(u)=E_b(u)-E_{a'}(u)$. Its image is in $Y_u$, and it kills $Y_u$. Define
+\[
+ \beta(u): V/Y_u\longrightarrow Y_u/Y_{u+1},\qquad
+ [v]\longmapsto [B(u)v].
+\]
+Let $r(u)=\rank B(u)$, $b(u)=\rank\beta(u)$. We use the normalized dimensions of the rank module, with the graph justification in Section 9. For the lifted block, $(I-E_b(u+1))B(u)=P_{b,1}P_{a',0}$, so $b(u)$ is its rank.
+
+\thm{Lemma 3}For every integer $m\ge1$,
+\[
+ r(u)\ \le\ \sum_{k=0}^{m-1} b(u+k)+\dim Y_{u+m}.                         \tag{6}
+\]
+If the two gradings differ, $b$ is positive on a nonempty interval, hence at some rational cut.
+
+\emph{Proof.} The image of $B(u)$ is $E_b(u)K_{a'}(u)$. On this image $E_b(u+1)$ has kernel of dimension at most $b(u)$, since reduction modulo $Y_{u+1}$ is injective there on the kernel. Its image lies in $E_b(u+1)K_{a'}(u+1)$ by nesting of the two flags. Thus $r(u)\le b(u)+r(u+1)$. Iteration gives (6).
+
+The upper tail has dimension tending to zero by the finite second moment. If all $b$ vanish then $E_b(u)=E_{a'}(u)$ for all $u$. The kernels give the strict lower flag. The lower filtration at $t$ is the meet of the strict lower cuts at $u>-t$ by left continuity, so the gradings coincide.
+
+For a single grading the rank of $E_z(u)-E_z(v)$ is $|\dim Y_u-\dim Y_v|$ by nesting. Thus $E_z$ is left continuous in rank, as is the finite product giving the lifted block. It follows that positivity at any cut persists from the left. \qed
+
+\boxnote{Apply the lemma to $b=z_j$ and $a'=z_{j+1}$. Lemma 2 supplies the disagreement. The proof uses no lower bound on its size.}
+
+
+\partpage{05}{THE FIRST TWO LEVELS}{Composition becomes addition}
+Fix the cut from Lemma 3. For any endomorphism $U$ such that $(U-I)V\subseteq Y_u$ and $(U-I)Y_u\subseteq Y_{u+1}$, put
+\[
+ \ell(U)[v]=[(U-I)v]\in Y_u/Y_{u+1}.
+\]
+This map on $V/Y_u$ satisfies $\ell(UW)=\ell(U)+\ell(W)$ because the cross term has image in $Y_{u+1}$. We can therefore read one level of a long product without multiplying out all its higher terms.
+
+\thm{Lemma 4}The two inclusions hold for every $C_{b,a'}(s)$, and
+\[
+ \ell(C_{b,a'}(s))=(s-1)\beta_{b,a'}(u),\qquad
+ \ell(A_c(X))=\sum_{i=0}^j(s_i-1)\beta_{z_i,z_{i+1}}(u).                  \tag{7}
+\]
+\emph{Proof.} Subtract the expansion at $s=1$. Only terms with $k>l$ remain. All land in $Y_u$ and only $k=1,l=0$ survives modulo $Y_{u+1}$. This term kills $Y_u$ and gives the lifted block in Lemma 3. Add the factors using the composition formula. \qed
+
+\hd{A single scalar suffices}
+Choose $v$ whose class has nonzero image under the last $\beta$, and a linear functional on $Y_u/Y_{u+1}$ taking that image to $1$. Pull back and extend it to $\lambda$ on $V$. In (7) subtract the value at $X=0$. This gives (1). Equally, one can observe $A_c(X)A_c(0)^{-1}$ relative to the identity, since $\ell$ subtracts the constant in this quotient.
+
+On a last-digit line with earlier inputs fixed the resulting function is affine with slope $1$. Thus this family has a genuine first derivative. At the integer $p^i$ only coordinate $i$ is $1$, all others being zero. The coefficients in (1) are $a_i=f(p^i)$ and the top coefficient is normalized by $f(h)=1$.
+
+\partpage{06}{THE CARRY CALCULATION}{How adding one reads a lower digit}
+Write $q_m=p^m$. In characteristic $p$, $\partial^{q_m}=\tau^{q_m}-1$. Adding $q_m$ fixes coordinates below $m$ and adds one to $X_m$. Hence $\partial^{q_m} X_m=1$, and the next difference is zero.
+
+\thm{Lemma 5}For every $m\ge1$ there is a constant $c_m\in\F_p$ with
+\[
+ \partial^{q_m-q_{m-1}}X_m=X_{m-1}+c_m.                                 \tag{8}
+\]
+\emph{Proof.} The operator is $\sum_{r=0}^{p-1}\tau^{r q_{m-1}}$ by the binomial theorem in characteristic $p$. The shift $r q_{m-1}$ starts at slot $m-1$ with digits $(r,\kappa_r)$ where $\kappa_r=(r-r^p)/p\bmod p$ for the integer representative. A Witt vector is the sum of its disjoint digit parts. The tail starting in this slot is a Verschiebung of a length-two vector, and Verschiebung is additive. Thus only a two-digit carry is involved. Writing $x=X_{m-1}$, the new top coordinate is
+\[
+ X_m+\kappa_r-\sum_{k=1}^{p-1}\frac{\binom pk}{p}\,x^k r^{p-k}.
+\]
+The coefficients are integers before reduction. The sum of $r^d$ over the field is zero for $1\le d<p-1$ and $-1$ for $d=p-1$. Only $k=1$ survives in the carry, with coefficient $+1$. The remaining constant is $\sum_r\kappa_r$. \qed
+
+\hd{Undoing the lower powers}
+For $l<j$ the exponent $h-p^l$ is at least $p^{j-1}$. Each lower term in (1) becomes constant or zero after this many differences, since integer shifts commute with Frobenius. Iterating (8) therefore gives
+\[
+ X_l=(\partial^{h-p^l} f)(X)-(\partial^{h-p^l} f)(0)
+     =\sum_{r=0}^{p^{j-l}-1}\big(f(X+rp^l)-f(rp^l)\big).                  \tag{9}
+\]
+The last equality uses $(Z-1)^{p^{j-l}-1}=\sum_{r<p^{j-l}}Z^r$. Recover $X_j$ by subtraction in (1). This proves (2), also for $j=0$.
+
+\boxnote{\textbf{Two binary digits.} If $f(x,y)=y+a x^2$, adding one sends $(x,y)$ to $(x+1,y+x)$. Thus $f(X+1)-f(X)=x+a$. The integer value $f(1)=a$ removes the constant and $y=f(X)-ax^2$.}
+
+\partpage{07}{THE REPETITION LAW}{Building the series from the same shifts}
+Here is a direct construction of (3) from (9), independent of a choice of symmetric-function lift. For $0\le m\le j$, define
+\[
+ F_m(X,Z)=\sum_{d=0}^{q_m}(\partial^{q_m-d}X_m)Z^d,\qquad
+ G_m(X,Z)=F_m(X,Z)/F_m(0,Z)\pmod{Z^{q_m+1}}.
+\]
+Only the first $m+1$ digits enter. The constant coefficient is one and $\partial F_m=ZF_m$ through degree $q_m$. Therefore $\tau G_m=(1+Z)G_m$. The base case is $G_0=1+X_0 Z$, which satisfies repetition modulo $Z^2$.
+
+\thm{Lemma 6}For $m\ge1$, the series $G_m$ reduces to $G_{m-1}$ through degree $q_{m-1}$, and $G_m(pX,Z)=G_m(X,Z)^p$ through degree $q_m$.
+
+\emph{Proof.} By (8) the lower truncation of $F_m$ equals $F_{m-1}+c_m Z^{q_{m-1}}$. In the quotient the same last constant occurs above and below and cancels.
+
+At index $d=pl$ the difference operator is $(\tau^p-1)^{q_{m-1}-l}$. Evaluating at $pX$ turns a shift by $p$ into $X\mapsto X+1$ before multiplying by $p$. Since $(pX)_m=X_{m-1}^p$, this coefficient is $([Z^l]F_{m-1})^p$.
+
+The other coefficients require care. An ordinary integer $0\le s<p$ may have nonzero higher Witt coordinates. Choose $b_s$ a nonnegative integer representing $(s-[s])/p$ modulo $p^m$ in $\Z_p=W(\F_p)$. The disjoint digit sum $[s]+p(Y+b_s)$ gives
+\[
+                  (pY+s)_m=(Y+b_s)_{m-1}^p.                              \tag{10}
+\]
+This converts the extra shifts to integer shifts at the preceding depth. We finish the calculation on the next page.
+
+\partpage{08}{NORMALIZATION}{Why the constants cancel}
+For $1\le t<p$ and $0\le l<q_{m-1}$ set $d=pl+t$. Then
+\[
+ q_m-d=p(q_{m-1}-l-1)+(p-t).
+\]
+Expand the last $p-t$ differences with coefficients $w_s=(-1)^{p-t-s}\binom{p-t}{s}$, $0\le s\le p-t$. The remaining shifts are multiples of $p$. Apply (10), followed by the shift formula at depth $m-1$, to obtain
+\[
+\begin{split}
+ [Z^{pl+t}]F_m(pX,Z)
+ &=\sum_s w_s\left([Z^{l+1}]F_{m-1}(X+b_s,Z)\right)^p\\
+ &=[Z^{p(l+1)}]\left(F_{m-1}(X,Z)^p\sum_s w_s(1+Z^p)^{b_s}\right).
+\end{split}
+\]
+Define $M_t(Z)=\sum_s w_s(1+Z^p)^{b_s}$. Since $\sum_s w_s=0$, $M_t$ is divisible by $Z^p$. Combining all residue classes gives, modulo $Z^{q_m+1}$,
+\[
+ F_m(pX,Z)=F_{m-1}(X,Z)^p
+   \left(1+\sum_{t=1}^{p-1}Z^t M_t(Z)/Z^p\right).
+\]
+The factor in parentheses is independent of $X$ and has constant coefficient one. Dividing by the same formula at zero gives $G_m(pX,Z)=G_{m-1}(X,Z)^p$. The first assertion of Lemma 6 replaces $G_{m-1}$ by $G_m$ after taking the $p$th power. \qed
+
+\hd{Pascal's normalization}
+Finally take $H(X,T)=G_j(X,T/(1-T))$ modulo $T^{h+1}$. This gives (3) and completes Theorem 1. In particular, by repetition,
+\[
+                         H_{p^i}(p^i[t])=t^{p^i}\quad(0\le i\le j).
+\]
+This constructs scalar polynomial observables from an operator block. It does not identify powers of a fixed operator with translations at the next digit.
+
+\partpage{09}{DIMENSION}{Rank on the actual carrier}
+The carrier may be infinite dimensional. We detail the rank calculus used in Lemma 3 and in the quantitative result. Use the subspaces in finite powers of the rank module of [S]. They are closed under finite intersections, direct products, images and inverse images for scalar matrices on the indices. They have a strictly increasing modular dimension, additive on direct products, normalized to one on $V$.
+
+\hd{Which maps have rank?}
+Call a linear map admissible here if its graph is one of these subspaces. For a projection $E$ onto $Y$ along $K'$, its graph is given by $w\in Y$ and $v-w\in K'$ on pairs $(v,w)$. The two conditions use scalar matrices. Conjunction and elimination of intermediate variables are intersection and coordinate projection. This proves closure under composition, linear combinations, and finite block arrays. The transition operators and their polynomial coefficients are therefore admissible.
+
+Coordinate projection on a graph gives rank--nullity by the \href{\srcroot/Foundations/RankModule/Dimension.lean\#L60-L85}{dimension formula} in [S]. Consequently rank is subadditive under sums and cannot increase under composition on either side. For a map to a quotient use the dimension of the image plus the denominator subspace, less the dimension of that denominator. Equivalently use the image of a lift in a chosen complement when available. These rules justify all ranks in Sections 4 and 5. Linear functionals used solely to select scalar polynomials do not enter this rank calculation.
+
+\hd{Measuring the discrepancy}
+The dimension of $E_b(u)K_{a'}(u)$ is
+\[
+ r(u)=\dim K_{a'}(u)-\dim(K_{a'}(u)\cap K_b(u)).
+\]
+Both kernels complement $Y_u$, so this is half their lattice distance. In particular a nonzero block has strictly positive rank. No interchange of arbitrary intersections of carrier submodules with completed lattice meets is needed. The tail estimate (6) takes its limit in real dimensions.
+
+
+\partpage{10}{A QUANTITATIVE TEST}{How much error can a delay hide?}
+Let $q=p^e$ with $e\ge1$. Consider an admissible operator polynomial $T(s)=sB-F(s^q)$ of degree at most $D$ with $\rank B=b$. The missing dependence on $s$ is the important feature. The following estimate works entirely over $K$.
+
+\thm{Theorem 7}For any integer $L\ge1$ and any set $S$ of $L+D$ distinct scalars,
+\[
+                \sum_{s\in S}\rank T(s)\ \ge\ (L-\lfloor L/q\rfloor)b.     \tag{11}
+\]
+For every $\epsilon>0$ all but finitely many scalars have rank at least $(1-1/q)b-\epsilon$. The same last assertion holds for rational $F$ with a common scalar denominator in its argument, away from poles.
+
+\emph{Proof.} Multiply polynomials with $L$ input coefficients by $T$ and retain all output coefficients. Evaluation on $S$ is an invertible scalar Vandermonde map on the output slots. Evaluating the inputs and then applying the block diagonal map with blocks $T(s)$ gives the same result. This proves the upper bound on multiplication rank by the left side of (11).
+
+Retain input indices $k<L$ with residue $0,\ldots,q-2$ modulo $q$ and output rows $k+1$ for those same indices. Order the pairs by input residue, then by index. The $sB$ term is block diagonal with copies of $B$. The $F$ term in a retained row uses only columns of the next larger residue, so the matrix is block upper triangular. Its rank is at least the sum of the diagonal ranks. Indeed projection of the image to the final row has rank $b$, and the kernel contains the image obtained by dropping the final column and row. Induct. This proves (11).
+
+An infinite exceptional set would supply arbitrarily large samples violating (11). For rational $F$, clear a denominator $g(s^q)$. The $sB$ term now has the extra scalar $g(s^q)$. Retain rows $k+1+q\nu$ where $\nu$ is the least nonzero coefficient index of $g$. Within each residue the diagonal block is triangular with diagonal $g_\nu B$, so the proof still works. \qed
+
+\partpage{11}{APPLYING THE TEST}{A bound in units of the detected block}
+Fix all earlier coordinates in (5), let $s=X_j$, and use the cut of Section 4. Compress by the level-one projection at $z_j$. By (7), the resulting polynomial in $s$ has the form $sB+M$ for constant $M$ and $B=P_{z_j,1}P_{z_{j+1},0}$ of rank $b(u)>0$. Indeed that projection kills $Y_{u+1}$ and reads the last block in its own complement. Earlier terms contribute only to $M$.
+
+\thm{Corollary 8}Let an admissible approximation of (5) on this line be polynomial in $s^q$. For any $\epsilon>0$ and all but finitely many $s$ its rank error on the full carrier is at least
+\[
+                        (1-1/q)b(u)-\epsilon.                           \tag{12}
+\]
+This also holds for rational dependence as in Theorem 7. For a polynomial of compressed error degree at most $D$, (11) gives the finite sample version. Use the compressed error in Theorem 7 and the fact that compression cannot increase rank. \qed
+
+\hd{What is sharp?}
+The factor $1-1/q$ is optimal for the abstract pencil bound. In dimension $q$ take $B=I$ and $F(t)$ multiplication by $w$ on the basis $1,w,\ldots,w^{q-1}$ with $w^q=t$. After setting $t=s^q$, multiplication by $s-w$ has rank $q-1$ since $(w-s)^q=0$ and $1,\ldots,(w-s)^{q-1}$ is another basis. We make no extremality claim for the specific digit model.
+
+\hd{What the order estimates leave open}
+For a fixed error cap $e_0$ holding on infinitely many parameters one needs $e_0\ge(1-1/q)b(u)$. A discrepancy $r(u)$ and a tail bound in (6) give some block among $m$ consecutive cuts of size at least $(r(u)-\dim Y_{u+m})/m$. We have no uniform lower bound on this fraction in the application. The public $2p^a$ error per factor controls order of distributions. It supplies no such rank bound here.
+
+\partpage{12}{TWO DIFFERENT REPETITIONS}{Moving the centre versus taking a power}
+At fixed $s$ the cocycle from Section 3 gives an exact identity for any integer step $d>0$,
+\[
+ C_{z,z+pd}(s)=\prod_{r=0}^{p-1} C_{z+rd,z+(r+1)d}(s),                    \tag{13}
+\]
+with factors ordered from left to right by increasing $r$. For $d=p^i$ and $i+1<n$, the same $t$ gives the next digit's parameter when its ordinary coordinate is $t^{p^{i+1}}$. Using the public single-edge estimate on the long edge then costs $2p^a$ in order, instead of the sum of $p$ errors. Equality (13) alone gives no equality with a power of the first factor.
+
+\hd{An exact power on a larger space}
+Form a direct sum of copies $V_z$ indexed by nonnegative integers. Define $S_d$ by sending $V_{z+d}$ to $V_z$ using $C_{z,z+d}(s)$, killing the first $d$ copies. Then $S_d^p=S_{pd}$ by (13). Identifying $V_z$ with $V_0$ by $C_{0,z}(s)$ turns $S_d$ into the ordinary backward shift. This parameter-dependent change of frame explains why a naked power identity gives little information about the coordinate $s$.
+
+\hd{A counterexample for the flag axioms}
+On $K^2$ put $e_2$ at weight one and $e_1+c_z e_2$ at weight zero, with $c_z=\lfloor z/p\rfloor\bmod p$. Use $c=0$ for the weight origin. The upper flag is common to the centres. If $E_z$ projects onto $Ke_2$ along the lower line, then
+\[
+ C_{b,a'}(s)=I+(s-1)(E_b-E_{a'}).
+\]
+The difference has square zero. Every such matrix has $p$th power $I$, but $C_{0,p}(s)$ is nonidentity for $s\ne1$. This tests the flag and cocycle arguments alone. The model has no asserted slope orbit law (4).
+
+\partpage{13}{WHAT THE SERIES REMEMBERS}{The two-input test is stronger}
+The series in Section 7 is chosen by taking successive finite differences and then dividing by its value at zero. This natural choice satisfies (3) but can fail
+\[
+                         H(X+Y,T)=H(X,T)H(Y,T).
+\]
+In two small cases the first defect occurs at degree six. Put $u=X_0^p-X_0$ and $v=Y_0^p-Y_0$. For the difference between the left and right sides, the coefficient is
+\[
+\begin{array}{c|c|c}
+p& n & [T^6]\text{ defect}\\ \hline
+2 &4& uv(u+v)\\
+3 &3& uv
+\end{array}
+\]
+Both vanish on prime-field inputs. The binary defect vanishes when $X=Y$. In the ternary case the repeated-input test uses three copies.
+
+\hd{A reproducible polynomial calculation}
+For $X,Y$ over the integers compute their sum $S$ one coordinate at a time by
+\[
+ S_m=X_m+Y_m+\frac{1}{p^m}\sum_{i<m}p^i
+         (X_i^{p^{m-i}}+Y_i^{p^{m-i}}-S_i^{p^{m-i}}).
+\]
+Check divisibility of each coefficient before reducing modulo $p$. Compute shifts using $Y=[1]$, use the binomial expansion of $\partial^d$, and divide the resulting series coefficient by coefficient. Substitute the general $S$ in $G_m$ and subtract the product. The first nonzero coefficient is unchanged by $Z=T/(1-T)$. The program \texttt{digits.py} verifies the displayed polynomials and the vanishing of all earlier coefficients symbolically.
+
+\boxnote{Once all coordinates are recovered, a different choice of series can also satisfy the full addition law. Section 6 of \href{\repo/pascal}{[P]} gives one by repeating the Witt ghost of index $v_p(r)$ at every positive integer $r$. The example distinguishes choices of lifts of the same integer sequence.}
+
+\partpage{14}{THE BOUNDARY MATTERS}{Which observations force the result?}
+\thm{Corollary 9}Consider the polynomial comparison $Q_d(X)_i=X_i^{p^{d_i}}$ with $0=d_0\le\cdots\le d_j$ from \href{\repo/digit-jets}{[D]}. The explicit products (5) for all weight origins factor polynomially through $Q_d$ exactly when every $d_i=0$.
+
+\emph{Proof.} If $d_j>0$, hold the lower digits fixed. Every polynomial through $Q_d$ has zero derivative in the last variable, contradicting (1). If $d_j=0$ all delays vanish and the factorization is immediate. More generally (2) rules out any proper $\tau$-stable subalgebra containing even the scalar (1). \qed
+
+For these towers this selects the ordinary coordinates in which the canonical arithmetic derivative $(F(x)-x^p)/p$ on perfect-field Witt points has a polynomial expression from precision $n$ to $n-1$ [D]. The $F$ here is Witt Frobenius. This is a statement at each tested prime and depth. Untested primes or deeper digits require additional inputs.
+
+\hd{An observation that loses the derivative}
+Consider two gradings of a plane with upper line $Ke_2$ of weight $p$ and lower lines $Ke_1$ and $K(e_1+e_2)$ of weight zero. Let $R>p$. Suppose only the action on the window $Y_c/Y_{c+R}$ is observed. If both weights survive, their level difference is exactly $p$, since $\lfloor p-c\rfloor-\lfloor-c\rfloor=p$. The induced transition is $I+(s^p-1)(E_b-E_{a'})$, with $E$ the projections onto the upper line. If at most one survives, it is the identity on the quotient.
+
+On the full carrier take $c=p-1$. The two clipped levels are zero and one, and the dependence is through $s$ itself. Here the lower weight has already disappeared from the window. This example shows why the full-carrier conclusion cannot simply be transferred to a window using only the common upper filtration. It leaves open the effect of the additional digit axioms on restricted observations.
+
+\partpage{15}{AUDIT AND NEXT TEST}{What remains to reconstruct}
+The pinned source [S] is Luke Sernau's rewrite of the Alp\"oge--Anonymous--Claude Lean proofs, revision \texttt{6b1a33c1a329}. The \href{https://math.mit.edu/~drew/abc-lean/}{upstream verification report} concerns that development. The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/abc-reconstruction/translations/Sources.md}{source guide} connects the hypotheses here to individual definitions. Our arguments and computations are separate research drafts.
+
+\hd{Three limits of the comparison}
+The \href{\jd/Margins.lean\#L44-L67}{margins} impose large-prime restrictions relative to depth and block count. The algebraic calculations work at every prime. The small computational cases test the algebra only. Nonzero norm is essential, as zero profiles admit trivial actions.
+
+The slope labels in \href{\wact/DigitExtension.lean\#L191-L203}{DigitExtension} already incorporate a Frobenius reindexing fixing integers. We use the parameter of \href{\wact/Translation.lean\#L133-L151}{digitTranslation} as published. A further change of parameter by Frobenius changes what can be observed.
+
+Finally \href{\wact/Translation.lean\#L285-L305}{translation} selects a witness satisfying estimates. The next issue is whether every allowed witness, or the restricted data retained later, admits a comparable separating block. One concrete target is a positive lower bound for the image of the difference of the two projections after restricting the source to the retained window and reducing the target modulo its upper end.
+
+\hd{Checks and references}
+The \href{\repo/translations/source}{checks} include 14 symbolic digit cases, 480 cuts, 2,040 products, 216 sample inequalities and 84 instances of equality for the companion pencil. See \href{https://arxiv.org/abs/1409.7445}{Rabinoff, \emph{The Theory of Witt Vectors}} for the background on Witt operations. The prior papers are \href{\repo/digit-jets}{[D] \emph{When do digits force derivatives?}} and \href{\repo/pascal}{[P] \emph{Pascal interpolation and Witt digits}}.
+
+\boxnote{This is an explicit reconstruction of digit functions from a specified realization. It gives neither a new proof of abc nor an identification of an unpublished theory. The new arguments have not been independently reviewed or formalized in Lean.}
+\end{document}

@@ -1,0 +1,30 @@
+[
+  {
+    "characteristic": 2,
+    "q": 2,
+    "cardinality": 16,
+    "sample_checks": 54,
+    "sharp_ranks": 16
+  },
+  {
+    "characteristic": 2,
+    "q": 4,
+    "cardinality": 16,
+    "sample_checks": 54,
+    "sharp_ranks": 16
+  },
+  {
+    "characteristic": 3,
+    "q": 3,
+    "cardinality": 27,
+    "sample_checks": 54,
+    "sharp_ranks": 27
+  },
+  {
+    "characteristic": 5,
+    "q": 5,
+    "cardinality": 25,
+    "sample_checks": 54,
+    "sharp_ranks": 25
+  }
+]

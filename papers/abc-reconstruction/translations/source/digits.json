@@ -1,0 +1,114 @@
+[
+  {
+    "p": 2,
+    "digits": 1,
+    "degree": 1,
+    "differences_tested": 1,
+    "normalized_terms": 2,
+    "first_addition_failure": null
+  },
+  {
+    "p": 2,
+    "digits": 2,
+    "degree": 2,
+    "differences_tested": 4,
+    "normalized_terms": 4,
+    "first_addition_failure": null
+  },
+  {
+    "p": 2,
+    "digits": 3,
+    "degree": 4,
+    "differences_tested": 9,
+    "normalized_terms": 10,
+    "first_addition_failure": null
+  },
+  {
+    "p": 2,
+    "digits": 4,
+    "degree": 8,
+    "differences_tested": 16,
+    "normalized_terms": 48,
+    "first_addition_failure": 6
+  },
+  {
+    "p": 2,
+    "digits": 5,
+    "degree": 16,
+    "differences_tested": 25,
+    "normalized_terms": 322,
+    "first_addition_failure": "untested"
+  },
+  {
+    "p": 3,
+    "digits": 1,
+    "degree": 1,
+    "differences_tested": 1,
+    "normalized_terms": 2,
+    "first_addition_failure": null
+  },
+  {
+    "p": 3,
+    "digits": 2,
+    "degree": 3,
+    "differences_tested": 4,
+    "normalized_terms": 7,
+    "first_addition_failure": null
+  },
+  {
+    "p": 3,
+    "digits": 3,
+    "degree": 9,
+    "differences_tested": 9,
+    "normalized_terms": 58,
+    "first_addition_failure": 6
+  },
+  {
+    "p": 3,
+    "digits": 4,
+    "degree": 27,
+    "differences_tested": 16,
+    "normalized_terms": 1101,
+    "first_addition_failure": "untested"
+  },
+  {
+    "p": 5,
+    "digits": 1,
+    "degree": 1,
+    "differences_tested": 1,
+    "normalized_terms": 2,
+    "first_addition_failure": null
+  },
+  {
+    "p": 5,
+    "digits": 2,
+    "degree": 5,
+    "differences_tested": 4,
+    "normalized_terms": 14,
+    "first_addition_failure": null
+  },
+  {
+    "p": 5,
+    "digits": 3,
+    "degree": 25,
+    "differences_tested": 9,
+    "normalized_terms": 487,
+    "first_addition_failure": "untested"
+  },
+  {
+    "p": 7,
+    "digits": 1,
+    "degree": 1,
+    "differences_tested": 1,
+    "normalized_terms": 2,
+    "first_addition_failure": null
+  },
+  {
+    "p": 7,
+    "digits": 2,
+    "degree": 7,
+    "differences_tested": 4,
+    "normalized_terms": 26,
+    "first_addition_failure": null
+  }
+]

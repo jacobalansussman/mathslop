@@ -7,6 +7,8 @@ MathSlop · 23 December 2026 · AI-assisted research draft for review
 
 The division step in the [public Lean rewrite](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/WittVanishing/Interpolant/Fractions.lean#L34-L51) supplies a full integral basis when we vary the interpolation order. Reading that basis from the digits is a separate problem. We identify a repetition law that solves it in the [polynomial digit models](../digit-jets/) and give a counterexample for the weaker shift law.
 
+**Follow-up** · [One block recovers the Witt digits](../translations/) obtains the repetition test from the explicit product on the full carrier at a suitable shift of the weight origin. It also identifies the limitations of using order estimates alone.
+
 ## The calculation
 
 The inverse of $(1-Y)^n$ through degree $D$ has coefficients $\binom{n+j-1}{j}$ for $0\le j\le D$. As functions of the order $n$ they have determinant one in the lattice of integer-valued polynomials. A complementary identity allows the denominator exponent to vary while the jet order stays fixed.

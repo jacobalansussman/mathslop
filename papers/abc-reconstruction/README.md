@@ -82,6 +82,12 @@ The finite adelic height measures the digit index through graphs of integral pai
 
 The elementary division argument yields a full integral basis as interpolation order varies. Every delayed digit tower can obey Pascal’s rule for adding one. Compatibility with repeating a variable input at its prime determines the delay at each depth. The draft also gives a simultaneous lifting theorem for symmetric functions and rank thresholds for approximate operators and subspaces. The exact comparison with the published filtration operators remains open.
 
+## One block recovers the Witt digits
+
+[Translation operators](translations/) · [PDF](translations/Transitions.pdf) · [Lean source guide](translations/Sources.md) · [Exact checks](translations/source/)
+
+At an admissible depth with positive one-digit norm, one scalar from the explicit product of digit translations at a suitable weight shift recovers all ordinary Witt coordinates using integer translates. The draft derives the repeated-input identity, gives a lower bound on the rank cost of hiding a digit, and shows how taking a smaller quotient can lose the derivative. Detection from the downstream estimates alone remains open.
+
 ## Application to odd perfect numbers and learning
 
 [Where the prime factors go](cancellation/) · [PDF](cancellation/Prime-mergers.pdf) · [Exact checks](cancellation/source/checks.py)
