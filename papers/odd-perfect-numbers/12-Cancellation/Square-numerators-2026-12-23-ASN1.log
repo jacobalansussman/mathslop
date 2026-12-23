@@ -1,0 +1,5 @@
+External prime-power inequalities: 720 largest upper bound < 14727/10000 at 83 (8,)
+e = 4 slots = 2 {'Euler_min': 13, 'above': 376, 'below': 90231, 'denominators': 94962, 'fallback': 2459, 'frozen': 74, 'leaves': 254871, 'max_L': 1701, 'max_floor_z': 439, 'no_role': 150062, 'no_small_prime': 2, 'nodes': 436767, 'overdrawn': 11717, 'roots': 207, 'tightened': 2396}
+e = 6 slots = 1 {'Euler_min': 13, 'above': 2074, 'below': 49987, 'denominators': 108639, 'fallback': 525, 'frozen': 8, 'leaves': 168016, 'max_L': 4887, 'max_floor_z': 408, 'no_role': 100386, 'no_small_prime': 135, 'nodes': 347033, 'overdrawn': 17, 'roots': 556, 'tightened': 15396}
+e = 8 slots = 1 {'Euler_min': 162, 'above': 4699, 'below': 4368, 'denominators': 65022, 'fallback': 96, 'frozen': 2, 'leaves': 87204, 'max_L': 27999, 'max_floor_z': 315, 'no_role': 71318, 'no_small_prime': 47, 'nodes': 165311, 'overdrawn': 15, 'roots': 105, 'tightened': 6593}
+All branches closed.
