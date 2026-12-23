@@ -31,6 +31,7 @@ import bridge15_dl_sca_noisy_molien_and_mlp
 import bridge16_dl_sca_tvla_bypass_and_neural_distinguisher
 import bridge17_ecdsa_neural_hnp_and_attention_attack
 import bridge18_no_synthetic_sidechannel_barriers
+import bridge19_geometric_embedding_metal_detector
 
 
 def main():
@@ -65,7 +66,8 @@ def main():
     bridge16_dl_sca_tvla_bypass_and_neural_distinguisher.main()
     bridge17_ecdsa_neural_hnp_and_attention_attack.main()
     bridge18_no_synthetic_sidechannel_barriers.main()
-    print("\nALL 31 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-18) PASSED.")
+    bridge19_geometric_embedding_metal_detector.main()
+    print("\nALL 32 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-19) PASSED.")
 
 
 if __name__ == "__main__":

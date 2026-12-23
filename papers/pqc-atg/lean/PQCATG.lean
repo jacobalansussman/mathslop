@@ -28,6 +28,7 @@ public import PQCATG.NoisyDLSCACollapse
 public import PQCATG.MomentAttackBypass
 public import PQCATG.ECDSALatticeNeuralSCA
 public import PQCATG.NoSyntheticSideChannel
+public import PQCATG.GeometricSQBarrier
 
 @[expose] public section
 

@@ -43,6 +43,7 @@ for f in \
   PQCATG/MomentAttackBypass.lean \
   PQCATG/ECDSALatticeNeuralSCA.lean \
   PQCATG/NoSyntheticSideChannel.lean \
+  PQCATG/GeometricSQBarrier.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -189,6 +190,10 @@ import PQCATG
 #print axioms PQCATG.NoSyntheticSideChannel.mov_pairing_embedding_degree_lb
 #print axioms PQCATG.NoSyntheticSideChannel.spectral_flatness_sparse_energy_lb
 #print axioms PQCATG.NoSyntheticSideChannel.no_synthetic_sidechannel_secp256k1_summary
+#print axioms PQCATG.GeometricSQBarrier.involution_even_embedding_zero_odd_corr
+#print axioms PQCATG.GeometricSQBarrier.sq_flat_gradient_batch_lb
+#print axioms PQCATG.GeometricSQBarrier.homomorphism_embedding_positive_corr
+#print axioms PQCATG.GeometricSQBarrier.bridge19_three_scale_primes_verified
 EOF
 lake env lean "$TMP_AX"
 

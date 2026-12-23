@@ -28,7 +28,7 @@ c.setTitle("Machine-Verified Algebraic, Side-Channel, and Representation-Geometr
 c.setAuthor("Jacob A. Sussman | mathslop")
 
 page = 0
-TOTAL_PAGES = 10
+TOTAL_PAGES = 11
 y = 0
 
 
@@ -130,9 +130,9 @@ start("01 / Overview & Verification Standard",
 
 par("<b>Author:</b> Jacob A. Sussman (AI-assisted research draft, <font name='Courier'>mathslop/papers/pqc-atg</font>). "
     "All core theorems are kernel-verified in Lean 4 (<font name='Courier'>v4.37.1</font>, Mathlib <font name='Courier'>58f6e1ab</font>) "
-    "across <b>28 submodules + root export (5,294 lines, 136 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
+    "across <b>29 submodules + root export (5,406 lines, 140 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
     "zero custom axioms, strict <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, and fresh replay via "
-    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 31 Python 3.9+ stdlib experiments (+ compiled C99 NIST-I bench) pass.",
+    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 32 Python 3.9+ stdlib experiments (+ compiled C99 NIST-I bench) pass.",
     sz=10.3, lead=13.8, gap=8)
 
 par("<b>Honest Security Verdict.</b> None of the active NIST Round 2/3 public-key parameter sets we audited "
@@ -147,19 +147,19 @@ table([
     ["Pillar", "Targets Audited", "Key Verified Outcome", "Lean Modules"],
     ["1. Exterior & Divided Powers", "MAYO, UOV, SNOVA, QR-UOV",
      "Cartan bifurcation; char-2 Polar-Incidence collapse; Alt2 nilpotency & O(&rho;) Darboux DP2 recursion; QR-UOV 4-tensor Galois splitting.",
-     "5 modules (23 thms)"],
+     "6 modules (25 thms)"],
     ["2. Equivalence PQC", "MEDS, ALTEQ",
      "GL-equivariant slope filtrations; shrunk-subspace ker M &le; U recovery even with trivial SpaceAdj; ALTEQ centroid conjugacy & n=6 split.",
      "1 module (6 thms)"],
     ["3. Kummer Side-Channel", "SQIsign2D, FESTA (live C/Rust)",
      "H4 covariance, deg-8/16 break (K=2), &amp; Molien+S4 collapse (495&rarr;85&rarr;69, breaking K=8 diag in 68 pts!); mult-free K=6/15 C bench.",
      "5 modules (24 thms)"],
-    ["4. DL-SCA, TVLA Bypass &amp; Functor Walls", "Masking, 5th-Order TVLA, Neural HNP",
-     "5th-order TVLA bypass (TV=1.0), noisy d-share SNR, Neural+Attention+LLL ECDSA break, &amp; No-Synthetic-Side-Channel functor impossibility.",
-     "8 modules (43 thms)"],
+    ["4. DL-SCA, Functor &amp; SQ Walls", "Masking, 5th-Order TVLA, 10 Geometries",
+     "5th-order TVLA bypass (TV=1.0), Neural+Attention+LLL ECDSA break, No-Synthetic-Side-Channel walls, &amp; 10-geometry multi-scale metal detector.",
+     "9 modules (47 thms)"],
     ["5. Optimal Rep., ECC &amp; High-Dim Theta", "secp256k1, P-256, Semaev, Dim-g",
      "EC phase diagram (&alpha;*=3/2), K-curve &amp; 1-pt C_d collapse, Kummer ladder, Semaev/Welch grokking audit, dim-g 2^C(g,2) theta erasure.",
-     "8 modules (40 thms)"],
+     "8 modules (38 thms)"],
 ], [106, 108, 212, 80], font_sz=8.2)
 
 par("<b>Literature Attribution.</b> Characteristic-2 exterior/wedge attacks and divided-power / Schur-Macaulay extensions on UOV, MAYO, SNOVA, "
@@ -454,7 +454,7 @@ start("09 / Deep-Learning Side-Channel Analysis",
 
 par("Connecting <font name='Courier'>mathslop</font>'s neural-net / transformer parallels directly to physical side-channel analysis "
     "(noisy power/EM traces, Boolean d-share masking, TVLA certification, and ECDSA partial-nonce lattice attacks) yields three "
-    "machine-verified DL-SCA &amp; functor-barrier breakthroughs (<b>Bridges 15&ndash;18</b>, 21 Lean 4 theorems, 4 end-to-end pure-Python audits):")
+    "machine-verified DL-SCA breakthroughs (<b>Bridges 15&ndash;17</b>, 15 Lean 4 theorems, 3 end-to-end pure-Python audits):")
 
 par("<b>1. Boolean d-Share Noise Amplification, Single-Rail d! Leakage &amp; MLP Grokking (<font name='Courier'>NoisyDLSCACollapse.lean</font>, <font name='Courier'>bridge15</font>).</b> "
     "Averaging over uniform 3-share maskings (x<sub>1</sub>x<sub>2</sub>x<sub>3</sub>=s) annihilates all 1st- and 2nd-order marginals "
@@ -462,7 +462,7 @@ par("<b>1. Boolean d-Share Noise Amplification, Single-Rail d! Leakage &amp; MLP
     "(<font name='Courier'>d_share_noisy_product_variance_exact</font>; empirical 0.953 vs exact 0.953 at &sigma;=0.5). Crucially, on a single shared power rail "
     "R=x<sub>1</sub>+x<sub>2</sub>+x<sub>3</sub>, &Sigma;R=0 and &Sigma;R&sup2;=12 (TVLA-blind), yet &Sigma;R&sup3;=24s=4&middot;3!&middot;s leaks s directly "
     "(<font name='Courier'>boolean_3share_single_rail_factorial_leakage</font>). A trained 2-layer MLP groks 3-share noisy traces from 69%&rarr;<b>100.00%</b> "
-    "while 1st/2nd-order TVLA both pass (|t|=0.54, 2.35 &lt; 4.5)!", shade=True, sz=9.1, lead=12.2)
+    "while 1st/2nd-order TVLA both pass (|t|=0.54, 2.35 &lt; 4.5)!", shade=True, sz=9.4, lead=12.8)
 
 par("<b>2. Exact 5th-Order TVLA Bypass (TV=1.0) Surviving Arbitrary Thermal Noise (<font name='Courier'>MomentAttackBypass.lean</font>, <font name='Courier'>bridge16</font>).</b> "
     "The disjoint odd/even leakage laws D<sub>0</sub>={&plusmn;1,&plusmn;3} (weights 16,48,48,16/128) and D<sub>1</sub>={0,&plusmn;2,&plusmn;4} (weights 3,36,50,36,3/128) "
@@ -470,7 +470,7 @@ par("<b>2. Exact 5th-Order TVLA Bypass (TV=1.0) Surviving Arbitrary Thermal Nois
     "<b>arbitrary independent thermal noise preserves all 5 matched moments identically</b> (<font name='Courier'>additive_noise_preserves_matched_moments</font>). "
     "Yet an explicit 8-neuron ReLU network <font name='Courier'>combReLU</font> separates D<sub>0</sub>(&minus;1) from D<sub>1</sub>(+1) at <b>100% single-trace accuracy</b> "
     "(<font name='Courier'>tvla5_bypass_relu_piecewise_perfect</font>), and a trained noisy ReLU MLP hits <b>94.5% / 83.5%</b> single-trace and <b>100.0% in 10 traces</b> "
-    "(&sigma;=0.25, 0.35) while ALL 1st&ndash;5th-order TVLA pass (|t| &le; 1.24 &lt; 4.5)!", sz=9.1, lead=12.2)
+    "(&sigma;=0.25, 0.35) while ALL 1st&ndash;5th-order TVLA pass (|t| &le; 1.24 &lt; 4.5)!", sz=9.4, lead=12.8)
 
 par("<b>3. End-to-End Neural DL-SCA + Softmax Attention Filtering + LLL ECDSA Key Recovery (<font name='Courier'>ECDSALatticeNeuralSCA.lean</font>, <font name='Courier'>bridge17</font>).</b> "
     "Formalizing ECDSA-to-HNP reduction (<font name='Courier'>ecdsa_hnp_linear_relation</font>), Kannan lattice containment "
@@ -478,33 +478,70 @@ par("<b>3. End-to-End Neural DL-SCA + Softmax Attention Filtering + LLL ECDSA Ke
     "and Bernoulli clean-batch bound 1&minus;m&delta; &le; (1&minus;&delta;)<sup>m</sup> (<font name='Courier'>attention_filtering_clean_batch_bound</font>), "
     "our 3-layer pipeline chains a 3-head calibrated ReLU nonce decoder (breaking 5th-order TVLA-blind 4-bit noisy nonce traces; fixing unbounded ReLU tail overconfidence!) "
     "&rarr; attention top-28 filtering (lifting batch purity from 87% to 96.4&ndash;100%) &rarr; pure-Python LLL to recover the <b>exact 64-bit ECDSA private key d</b> "
-    "in <b>3/3 trials (1&ndash;2 draws)</b>, whereas unfiltered 22-trace batches fail!", shade=True, sz=9.1, lead=12.2)
+    "in <b>3/3 trials (1&ndash;2 draws)</b>, whereas unfiltered 22-trace batches fail!", shade=True, sz=9.4, lead=12.8)
 
 table([
     ["Bridge 17 Trial (64-bit ECDSA, 4-bit 5th-order TVLA-blind noisy nonce)", "Raw Pool (240)", "Unfiltered 22", "Attention Top-28", "LLL Key Recovery"],
     ["Trial 1 (sigma=0.22, 1st..5th TVLA = 0)", "209/240 (87.1%)", "20/22 (FAILS)", "27/28 (96.4%)", "EXACT d (2 draws)"],
     ["Trial 2 (sigma=0.22, 1st..5th TVLA = 0)", "217/240 (90.4%)", "19/22 (FAILS)", "28/28 (100.0%)", "EXACT d (1 draw)"],
     ["Trial 3 (sigma=0.22, 1st..5th TVLA = 0)", "209/240 (87.1%)", "21/22 (FAILS)", "28/28 (100.0%)", "EXACT d (1 draw)"],
-], [202, 74, 72, 76, 82], font_sz=7.5, pad=3)
-
-par("<b>4. Why No Metamathematical Analog Breaks secp256k1 (<font name='Courier'>NoSyntheticSideChannel.lean</font>, <font name='Courier'>bridge18</font>).</b> "
-    "Physical leakage hands the attacker World-B integer bits for free; synthesizing them algebraically hits four proved functor walls: "
-    "1-bit univariate poly |S| &le; 2&middot;deg(f), bivariate K[E] |S<sub>c</sub>| &le; deg(N<sub>c</sub>), <i>l</i>-bit poly |S| &le; 2<sup><i>l</i></sup>&middot;deg(f) "
-    "(<b>deg &ge; 2<sup>251</sup></b> for 4-bit leakage on secp256k1 vs. 65 physical traces!), MOV ord<sub>n</sub>(p) | k, and s-sparse Parseval energy &le; s&middot;B&sup2;. "
-    "On E(F<sub>967</sub>) (|E|=907), 1-bit/4-bit/dlog ALL hit maximal deg <b>452/452</b>, ord=453, and 50% energy needs <b>92/453 heads</b>!",
-    sz=8.8, lead=11.8)
+], [202, 74, 72, 76, 82], font_sz=7.9, pad=3.5)
 end()
 
-# ================= PAGE 10: COMPLETE VERIFICATION MANIFEST =================
-start("10 / Verification Manifest",
-      "Complete Lean 4 Kernel Audit (136 Theorems, 31 Python Experiments)")
+# ================= PAGE 10: FUNCTOR WALLS & 10-GEOMETRY METAL DETECTOR =================
+start("10 / Functor Impossibility & Geometric Metal Detector",
+      "Why No Metamathematical Analog Breaks secp256k1 (Bridges 18-19)")
+
+par("<b>Bridge 18: No-Synthetic-Side-Channel Functor Impossibility (<font name='Courier'>NoSyntheticSideChannel.lean</font>, <font name='Courier'>bridge18</font>).</b> "
+    "Physical leakage hands an attacker World-B integer bits for free; synthesizing them algebraically hits four proved functor walls: "
+    "1-bit univariate poly |S| &le; 2&middot;deg(f) (<font name='Courier'>poly_bit_synthetic_sidechannel_degree_lb</font>), bivariate K[E] "
+    "|S<sub>c</sub>| &le; deg(N<sub>c</sub>) (<font name='Courier'>bivariate_ec_bit_sidechannel_degree_lb</font>), <i>l</i>-bit poly "
+    "|S| &le; 2<sup><i>l</i></sup>&middot;deg(f) (<b>deg &ge; 2<sup>251</sup></b> for 4-bit leakage on secp256k1 vs. 65 physical traces!), "
+    "MOV ord<sub>n</sub>(p) | k (<font name='Courier'>mov_pairing_embedding_degree_lb</font>), and s-sparse Parseval energy &le; s&middot;B&sup2; "
+    "(<font name='Courier'>spectral_flatness_sparse_energy_lb</font>). On E(F<sub>967</sub>) (|E|=907), 1-bit/4-bit/dlog ALL hit maximal deg "
+    "<b>452/452</b>, ord=453, and 50% energy requires <b>92/453 attention heads</b>!", shade=True, sz=9.1, lead=12.4)
+
+par("<b>Bridge 19: Multi-Scale 10-Geometry &ldquo;Metal Detector&rdquo; &amp; SQ Gradient Wall (<font name='Courier'>GeometricSQBarrier.lean</font>, <font name='Courier'>bridge19</font>).</b> "
+    "To test whether <i>any</i> geometric embedding &Psi; : E(F<sub>p</sub>) &rarr; M creates a persistent constructive signal for neural nets "
+    "(MLP, Transformer, GNN, Diffusion), we calibrated a multi-scale detector (Welch ratio, spectral entropy, linear |r|, held-out MLP accuracy) "
+    "on an <b>anomalous curve positive control</b> (y&sup2;=x&sup3;+14x+4 mod 503, |E|=503, Smart p-adic lift) and swept <b>10 candidate geometries</b> "
+    "across 3 growing prime-order secp256k1-type curves (p=967/n=907, p=4159/n=4243, p=16879/n=17107; <b>18&times; scale jump</b>). "
+    "We prove exact negation-involution cancellation for every even embedding (<font name='Courier'>involution_even_embedding_zero_odd_corr</font>, "
+    "explaining exact 0.00&sigma; rows), the paradigm-independent SQ batch-size wall <b>B &ge; (&sigma;/&epsilon;)&sup2;</b> "
+    "(<font name='Courier'>sq_flat_gradient_batch_lb</font>), and positive-control homomorphism spike (<font name='Courier'>homomorphism_embedding_positive_corr</font>).",
+    sz=9.1, lead=12.4)
+
+table([
+    ["Candidate Geometric Embedding Psi(P)", "Welch Ratio (3 scales)", "Linear |r| (sigma)", "Held-Out MLP (3 scales)", "Verdict"],
+    ["POSITIVE CONTROL: Smart p-adic lift (|E|=p=503)", "5.64x (Ent 0.268)", "22.40 sigma!", "100.0% (EXACT!)", "FIRES AT 100%!"],
+    ["1. Affine x(P) [even]", "0.99x / 1.03x / 0.96x", "0.00 / 0.00 / 0.00", "50.5% / 51.8% / 50.5%", "White noise (exact 0)"],
+    ["2. Slope y(P)/x(P) [odd]*", "1.11x / 1.37x / 1.35x", "4.35 / 0.09 / 0.75", "57.5% / 50.8% / 56.3%*", "White noise (6-curve: 51.5%)"],
+    ["3. Doubling x(2P)/x(P) [even]", "1.08x / 1.11x / 1.01x", "0.17 / 0.92 / 0.80", "50.5% / 51.5% / 51.0%", "White noise"],
+    ["4. Chord jet lambda(P, G)", "1.03x / 1.07x / 1.05x", "0.00 / 0.04 / 0.00", "45.2% / 51.0% / 53.0%", "White noise"],
+    ["5. GLV C3-invariant x(P)^3 [even]", "0.96x / 1.17x / 1.01x", "0.00 / 0.00 / 0.00", "46.5% / 51.8% / 52.3%", "White noise (exact 0)"],
+    ["6. Legendre pair ((x/p), ((x-Gx)/p))", "0.96x / 0.94x / 0.87x", "0.00 / 0.00 / 0.00", "50.5% / 51.8% / 49.0%", "White noise (exact 0)"],
+    ["7. Div-poly psi_3(P)/(4y^2) [even]", "1.03x / 1.15x / 0.97x", "0.00 / 0.00 / 0.00", "50.5% / 51.8% / 51.8%", "White noise (exact 0)"],
+    ["8. Hensel p-adic digit (non-anom)", "1.11x / 1.23x / 1.28x", "0.84 / 2.37 / 0.53", "45.8% / 52.3% / 44.4%", "White noise (odd parity)"],
+    ["9. 3-pt curvature d^2 x(P)", "1.07x / 1.03x / 1.06x", "0.02 / 0.04 / 0.03", "51.8% / 51.8% / 54.0%", "White noise"],
+    ["10. Velu 3-isogeny x + 28/x^2 [even]", "1.12x / 0.99x / 0.89x", "0.00 / 0.00 / 0.00", "49.8% / 51.8% / 51.3%", "White noise (exact 0)"],
+], [164, 88, 76, 88, 90], font_sz=7.2, pad=2.6)
+
+par("<i>*Honest follow-up on Slope y/x:</i> An apparent 57.5% fluctuation at p=967 was independently audited across 6 prime-order curves "
+    "(p=967, 1831, 2503, 4159, 8191, 16879) &times; 3 seeds: 58.97%, 48.74%, 51.94%, 51.60%, 49.33%, <b>48.48%</b> (grand mean 51.51%), "
+    "confirming finite-size noise; the ~1.3x Welch ratio on odd-y embeddings is purely Hermitian conjugate symmetry &Psi;(&minus;P)=&minus;&Psi;(P).",
+    sz=8.4, lead=11.2)
+end()
+
+# ================= PAGE 11: COMPLETE VERIFICATION MANIFEST =================
+start("11 / Verification Manifest",
+      "Complete Lean 4 Kernel Audit (140 Theorems, 32 Python Experiments)")
 
 par("Every theorem in this paper is machine-verified under <font name='Courier'>papers/pqc-atg/lean/</font> via "
     "<font name='Courier'>scripts/verify.sh</font> (full transcript in <font name='Courier'>verification.log</font>): "
     "<b>0 errors, 0 warnings</b> under <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, "
     "<b>0 cheat tokens</b>, <font name='Courier'>#print axioms</font> strictly within "
     "<font name='Courier'>[propext, Classical.choice, Quot.sound]</font>, and <font name='Courier'>lake env leanchecker --verbose --fresh PQCATG</font> exit 0.",
-    sz=8.4, lead=11.0, gap=4)
+    sz=8.3, lead=10.8, gap=4)
 
 table([
     ["Lean 4 Submodule (PQCATG.*)", "Lines", "Thms", "Core Verified Content"],
@@ -536,12 +573,13 @@ table([
     ["MomentAttackBypass.lean", "121", "5", "5th-order TVLA bypass (TV=1), 8-ReLU comb, noise invariance"],
     ["ECDSALatticeNeuralSCA.lean", "132", "5", "ECDSA-HNP lattice containment, norm bound, Bernoulli filter"],
     ["NoSyntheticSideChannel.lean", "225", "6", "1/l-bit & K[E] deg walls (>= 2^251), MOV ord_n(p), Parseval LB"],
-    ["PQCATG.lean (root) — TOTAL", "5,294", "136", "29 files (all <= 300 lines), leanchecker --verbose --fresh exit 0"],
-], [156, 36, 32, 282], font_sz=6.2, pad=2.0)
+    ["GeometricSQBarrier.lean", "111", "4", "Negation-involution 0-corr, SQ wall B >= (sigma/eps)^2, p-adic spike"],
+    ["PQCATG.lean (root) — TOTAL", "5,406", "140", "30 files (all <= 300 lines), leanchecker --verbose --fresh exit 0"],
+], [156, 36, 32, 282], font_sz=6.0, pad=1.8)
 
-par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~52s, Python 3.9+ stdlib + clang -O3, "
-    "31 scripts with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib). "
-    "Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.", shade=True, sz=8.0, lead=10.4)
+par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~60s, Python 3.9+ stdlib + clang -O3, "
+    "32 scripts with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib). "
+    "Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.", shade=True, sz=7.9, lead=10.2)
 end()
 
 c.save()
