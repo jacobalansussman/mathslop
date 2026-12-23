@@ -1,0 +1,5 @@
+packet inequalities 255 odd multiple checks 200
+covered graphs 57164 decorated models 126084 tight models 2221
+G_3(313) = 3 * 181^2; order=3
+G_5(11) = 5 * 3221^1; order=5
+PASS finite checks only. No OPN existence or formal verification claim.

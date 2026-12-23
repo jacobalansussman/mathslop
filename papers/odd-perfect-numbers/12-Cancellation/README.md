@@ -1,6 +1,6 @@
 # Simultaneous prime cancellation and square numerators
 
-[Odd perfect numbers](../README.md) · [Through DR15](Odd-perfect-cancellation-2026-12-22-DR15.zip) · [PS16 ZIP](P11-public-2026-12-22-PS16.zip) · [JR17 ZIP](P11-public-2026-12-22-JR17.zip) · [DC18 ZIP](Dyadic-public-2026-12-22-DC18.zip) · [LS19 ZIP](Leaf-public-2026-12-22-LS19.zip) · [ES20 ZIP](Euler-public-2026-12-22-ES20.zip) · [UL21 ZIP](Layers-public-2026-12-22-UL21.zip) · [RC22 ZIP](Reciprocity-public-2026-12-22-RC22.zip) · [FC23 ZIP](Fermat-public-2026-12-22-FC23.zip) · [SC24 ZIP](Capacity-public-2026-12-22-SC24.zip) · [CN25 ZIP](Network-public-2026-12-22-CN25.zip) · [FR26 ZIP](Returns-public-2026-12-22-FR26.zip) · [FS27 ZIP](Finiteness-public-2026-12-22-FS27.zip) · [FM28 ZIP](Fermat-packets-public-2026-12-22-FM28.zip)
+[Odd perfect numbers](../README.md) · [Through DR15](Odd-perfect-cancellation-2026-12-22-DR15.zip) · [PS16 ZIP](P11-public-2026-12-22-PS16.zip) · [JR17 ZIP](P11-public-2026-12-22-JR17.zip) · [DC18 ZIP](Dyadic-public-2026-12-22-DC18.zip) · [LS19 ZIP](Leaf-public-2026-12-22-LS19.zip) · [ES20 ZIP](Euler-public-2026-12-22-ES20.zip) · [UL21 ZIP](Layers-public-2026-12-22-UL21.zip) · [RC22 ZIP](Reciprocity-public-2026-12-22-RC22.zip) · [FC23 ZIP](Fermat-public-2026-12-22-FC23.zip) · [SC24 ZIP](Capacity-public-2026-12-22-SC24.zip) · [CN25 ZIP](Network-public-2026-12-22-CN25.zip) · [FR26 ZIP](Returns-public-2026-12-22-FR26.zip) · [FS27 ZIP](Finiteness-public-2026-12-22-FS27.zip) · [FM28 ZIP](Fermat-packets-public-2026-12-22-FM28.zip) · [FM29 ZIP](Fermat-canonical-public-2026-12-22-FM29.zip)
 
 These AI-assisted research drafts study the simultaneous exponent equations of a hypothetical odd perfect number. **The existence problem and the square-numerator conjecture remain open.** No priority claim or formal verification is implied. The public edition omits correspondence and internal review records.
 
@@ -35,6 +35,8 @@ For this equation, put $a=(t-1)/2$. DR15 splits a fixed valuation between the in
 [FS27](Fixed-slack-finiteness-2026-12-22-FS27.md) gives a computable bound for the entire support and number at each fixed cancellation slack. A backward height estimate and a two-level induction convert the reciprocal tail into a gap around 2 unless a bounded perfect unitary divisor is present. The converse construction describes approach from above. Unrestricted finiteness and existence remain open.
 
 [FM28](Fermat-packet-matching-2026-12-22-FM28.md) proves an exponential cost for simultaneous Fermat cancellation. If one regular row supplies \(s\) shared Fermat primes, it consumes at least \(2^s-2\) slack units. Hall's theorem then assigns distinct regular suppliers to all but at most \(\lfloor\Delta/2\rfloor\) shared Fermat primes. The remaining escape consists of distinct singleton packets.
+
+[FM29](Canonical-Fermat-suppliers-2026-12-22-FM29.md) canonicalizes that escape. Outside at most \(\Delta\) shared Fermat labels, a distinct regular source has exact exponent \(f-1\), supplies no other shared Fermat prime and has exactly one active target: \(\sigma(x^{f-1})=f z^e\), with \(x\equiv z\equiv1\pmod{2f}\). The remaining gap is a label-preserving bound on mergers at shared non-Fermat targets.
 
 The conductance estimate assumes a cut inequality. LP2 uses an external height assumption, and JR40 distinguishes a preprint-dependent conclusion from its classical argument. EQ8, ES10 and EQ11 use external elliptic-curve data. See each draft for precise dependencies and ranges. Later drafts may narrow open cases in earlier ones.
 
@@ -76,6 +78,7 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 | [Fermat returns and the two-unit gap (FR26)](Fermat-returns-2026-12-22-FR26.md) | [Python](verify_FR26_20261222.py) | [Output](Fermat-returns-2026-12-22-FR26.log) |
 | [Finiteness at bounded slack (FS27)](Fixed-slack-finiteness-2026-12-22-FS27.md) | [Python](verify_FS27_20261222.py) | [Output](Fixed-slack-finiteness-2026-12-22-FS27.log) |
 | [Exponential Fermat-packet cost (FM28)](Fermat-packet-matching-2026-12-22-FM28.md) | [Python](verify_FM28_20261222.py) | [Output](Fermat-packet-matching-2026-12-22-FM28.log) |
+| [Canonical Fermat suppliers (FM29)](Canonical-Fermat-suppliers-2026-12-22-FM29.md) | [Python](verify_FM29_20261222.py) | [Output](Canonical-Fermat-suppliers-2026-12-22-FM29.log) |
 
 ## Reproduction
 
@@ -97,8 +100,9 @@ python3 -B verify_CN25_20261222.py
 python3 -B verify_FR26_20261222.py
 python3 -B verify_FS27_20261222.py
 python3 -B verify_FM28_20261222.py
+python3 -B verify_FM29_20261222.py
 ```
 
-The DR15 edition recorded successful runs of its 20 Python programs. The separate PS16, JR17, DC18, LS19, ES20, UL21, RC22, FC23, SC24, CN25, FR26, FS27 and FM28 checkers also passed. The checks cover algebra, examples and bounded computations. The mathematical proofs and external classifications require separate review.
+The DR15 edition recorded successful runs of its 20 Python programs. The separate PS16, JR17, DC18, LS19, ES20, UL21, RC22, FC23, SC24, CN25, FR26, FS27, FM28 and FM29 checkers also passed. The checks cover algebra, examples and bounded computations. The mathematical proofs and external classifications require separate review.
 
 For SN3 see [Section 5](Square-numerators-and-Euler-returns-2026-12-21-SN3.md#5-finite-check-up-to-a-billion) for build commands and dependencies. The [scanner](scan_square_20261221_SN3.cpp) and [GMP audit](audit_square_20261221_SN3.cpp) agreed at the rerun limit of 250,000. The larger runs in the [scan log](scan_sn3.log) and [audit log](audit_sn3.log) are historical. The DR15 ZIP contains the drafts, code and archived output. The parent archive's SHA256SUMS covers the distributed files.
