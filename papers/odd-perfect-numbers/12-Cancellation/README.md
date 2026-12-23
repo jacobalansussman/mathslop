@@ -1,6 +1,6 @@
 # Simultaneous prime cancellation and square numerators
 
-[Odd perfect numbers](../README.md) · [Through DR15](Odd-perfect-cancellation-2026-12-22-DR15.zip) · [PS16 ZIP](P11-public-2026-12-22-PS16.zip) · [JR17 ZIP](P11-public-2026-12-22-JR17.zip) · [DC18 ZIP](Dyadic-public-2026-12-22-DC18.zip) · [LS19 ZIP](Leaf-public-2026-12-22-LS19.zip) · [ES20 ZIP](Euler-public-2026-12-22-ES20.zip) · [UL21 ZIP](Layers-public-2026-12-22-UL21.zip) · [RC22 ZIP](Reciprocity-public-2026-12-22-RC22.zip) · [FC23 ZIP](Fermat-public-2026-12-22-FC23.zip) · [SC24 ZIP](Capacity-public-2026-12-22-SC24.zip) · [CN25 ZIP](Network-public-2026-12-22-CN25.zip) · [FR26 ZIP](Returns-public-2026-12-22-FR26.zip) · [FS27 ZIP](Finiteness-public-2026-12-22-FS27.zip) · [FM28 ZIP](Fermat-packets-public-2026-12-22-FM28.zip) · [FM29 ZIP](Fermat-canonical-public-2026-12-22-FM29.zip) · [FM30 ZIP](Fermat-mergers-public-2026-12-22-FM30.zip) · [FM31 ZIP](Canonical-core-public-2026-12-22-FM31.zip) · [FM32 ZIP](Fermat-type-separation-public-2026-12-22-FM32.zip) · [FM33 ZIP](Exact-cut-denominators-public-2026-12-23-FM33.zip) · [FM34 ZIP](Collision-signatures-public-2026-12-23-FM34.zip) · [FM35 ZIP](Odd-collision-DAG-public-2026-12-23-FM35.zip) · [FM36 ZIP](Pell-terminal-congruence-blindness-public-2026-12-23-FM36.zip) · [FM37 ZIP](Nagell-collapse-prime-index-terminal-public-2026-12-23-FM37.zip) · [FM38 ZIP](Half-index-square-bridge-public-2026-12-23-FM38.zip) · [FM39 ZIP](Pell-shift-tensor-public-2026-12-23-FM39.zip) · [FM40 ZIP](Cofactor-contraction-public-2026-12-23-FM40.zip) · [FM41 ZIP](Reciprocal-cycle-capacity-public-2026-12-23-FM41.zip) · [FM42 ZIP](Pell-chain-reciprocity-public-2026-12-23-FM42.zip) · [FM43 ZIP](Exponential-port-cut-public-2026-12-23-FM43.zip) · [FM44 ZIP](Cyclotomic-fanout-barrier-public-2026-12-23-FM44.zip)
+[Odd perfect numbers](../README.md) · [Through DR15](Odd-perfect-cancellation-2026-12-22-DR15.zip) · [PS16 ZIP](P11-public-2026-12-22-PS16.zip) · [JR17 ZIP](P11-public-2026-12-22-JR17.zip) · [DC18 ZIP](Dyadic-public-2026-12-22-DC18.zip) · [LS19 ZIP](Leaf-public-2026-12-22-LS19.zip) · [ES20 ZIP](Euler-public-2026-12-22-ES20.zip) · [UL21 ZIP](Layers-public-2026-12-22-UL21.zip) · [RC22 ZIP](Reciprocity-public-2026-12-22-RC22.zip) · [FC23 ZIP](Fermat-public-2026-12-22-FC23.zip) · [SC24 ZIP](Capacity-public-2026-12-22-SC24.zip) · [CN25 ZIP](Network-public-2026-12-22-CN25.zip) · [FR26 ZIP](Returns-public-2026-12-22-FR26.zip) · [FS27 ZIP](Finiteness-public-2026-12-22-FS27.zip) · [FM28 ZIP](Fermat-packets-public-2026-12-22-FM28.zip) · [FM29 ZIP](Fermat-canonical-public-2026-12-22-FM29.zip) · [FM30 ZIP](Fermat-mergers-public-2026-12-22-FM30.zip) · [FM31 ZIP](Canonical-core-public-2026-12-22-FM31.zip) · [FM32 ZIP](Fermat-type-separation-public-2026-12-22-FM32.zip) · [FM33 ZIP](Exact-cut-denominators-public-2026-12-23-FM33.zip) · [FM34 ZIP](Collision-signatures-public-2026-12-23-FM34.zip) · [FM35 ZIP](Odd-collision-DAG-public-2026-12-23-FM35.zip) · [FM36 ZIP](Pell-terminal-congruence-blindness-public-2026-12-23-FM36.zip) · [FM37 ZIP](Nagell-collapse-prime-index-terminal-public-2026-12-23-FM37.zip) · [FM38 ZIP](Half-index-square-bridge-public-2026-12-23-FM38.zip) · [FM39 ZIP](Pell-shift-tensor-public-2026-12-23-FM39.zip) · [FM40 ZIP](Cofactor-contraction-public-2026-12-23-FM40.zip) · [FM41 ZIP](Reciprocal-cycle-capacity-public-2026-12-23-FM41.zip) · [FM42 ZIP](Pell-chain-reciprocity-public-2026-12-23-FM42.zip) · [FM43 ZIP](Exponential-port-cut-public-2026-12-23-FM43.zip) · [FM44 ZIP](Cyclotomic-fanout-barrier-public-2026-12-23-FM44.zip) · [FM45 ZIP](Square-cut-public-2026-12-23-FM45.zip)
 
 These AI-assisted research drafts study the simultaneous exponent equations of a hypothetical odd perfect number. **The existence problem and the square-numerator conjecture remain open.** No priority claim or formal verification is implied. The public edition omits correspondence and internal review records.
 
@@ -70,6 +70,8 @@ For this equation, put $a=(t-1)/2$. DR15 splits a fixed valuation between the in
 
 The conductance estimate assumes a cut inequality. LP2 uses an external height assumption, and JR40 distinguishes a preprint-dependent conclusion from its classical argument. EQ8, ES10 and EQ11 use external elliptic-curve data. See each draft for precise dependencies and ranges. Later drafts may narrow open cases in earlier ones.
 
+[FM45](Square-cut-2026-12-23-FM45.md) bounds the i-th largest prime of a class-1 square block by 9 times its reduced denominator divided by i. This gives a mixed-exponent height bound without the paired-prime product. It also corrects the FM43 sample size and checks all 4,095 nonempty subsets of the first twelve odd primes.
+
 ## Notes and programs
 
 | Research draft | Check | Archived log |
@@ -124,6 +126,7 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 | [Pell-chain reciprocity (FM42)](Pell-chain-reciprocity-2026-12-23-FM42.md) | [Python](verify_FM42_20261223.py) | [Output](Pell-chain-reciprocity-2026-12-23-FM42.log) |
 | [Exponential port-cut bound (FM43)](Exponential-port-cut-2026-12-23-FM43.md) | [Python](verify_FM43_20261223.py) | [Output](Exponential-port-cut-2026-12-23-FM43.log) |
 | [Cyclotomic fan-out barrier (FM44)](Cyclotomic-fanout-barrier-2026-12-23-FM44.md) | [Python](verify_FM44_20261223.py) | [Output](Cyclotomic-fanout-barrier-2026-12-23-FM44.log) |
+| [Ordered square cut (FM45)](Square-cut-2026-12-23-FM45.md) | [Python](verify_FM45_20261223.py) | [Output](Square-cut-2026-12-23-FM45.log) |
 
 ## Reproduction
 
@@ -161,9 +164,10 @@ python3 -B verify_FM41_20261223.py
 python3 -B verify_FM42_20261223.py
 python3 -B verify_FM43_20261223.py
 python3 -B verify_FM44_20261223.py
+python3 -B verify_FM45_20261223.py
 ```
 
-The DR15 edition recorded successful runs of its 20 Python programs. The separate PS16, JR17, DC18, LS19, ES20, UL21, RC22, FC23, SC24, CN25, FR26, FS27, FM28, FM29, FM30, FM31, FM32, FM33, FM34, FM35, FM36, FM37, FM38, FM39, FM40, FM41, FM42, FM43 and FM44 checkers also passed. The checks cover algebra, examples and bounded computations. The mathematical proofs and external classifications require separate review.
+The DR15 edition recorded successful runs of its 20 Python programs. The separate PS16, JR17, DC18, LS19, ES20, UL21, RC22, FC23, SC24, CN25, FR26, FS27, FM28, FM29, FM30, FM31, FM32, FM33, FM34, FM35, FM36, FM37, FM38, FM39, FM40, FM41, FM42, FM43, FM44 and FM45 checkers also passed. The checks cover algebra, examples and bounded computations. The mathematical proofs and external classifications require separate review.
 
 For SN3 see [Section 5](Square-numerators-and-Euler-returns-2026-12-21-SN3.md#5-finite-check-up-to-a-billion) for build commands and dependencies. The [scanner](scan_square_20261221_SN3.cpp) and [GMP audit](audit_square_20261221_SN3.cpp) agreed at the rerun limit of 250,000. The larger runs in the [scan log](scan_sn3.log) and [audit log](audit_sn3.log) are historical. The DR15 ZIP contains the drafts, code and archived output. The parent archive's SHA256SUMS covers the distributed files.
 
