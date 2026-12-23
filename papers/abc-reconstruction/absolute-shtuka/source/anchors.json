@@ -1,0 +1,213 @@
+{
+  "upstream": "AndrewVSutherland/alpoge-anon-claude",
+  "revision": "91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14",
+  "anchors": [
+    {
+      "id": 1,
+      "path": "projects/13-abc-number-fields/src/P/Framework/GaussianModelRealization/GaussianModels/GaussianGeometry.lean",
+      "sha": "2a2200eb5e08065a2ec613b735f8cf301bfef2dd",
+      "first": 23,
+      "last": 42,
+      "line": "structure GaussianGeometry (K : Type) [Field K] where",
+      "what": "Gaussian filtration, scaling and power laws"
+    },
+    {
+      "id": 2,
+      "path": "projects/13-abc-number-fields/src/P/Framework/GaussianModels/StepRankIntegrals/ArithmeticGaussianGeometry.lean",
+      "sha": "2cc59addd4bfb3ada1e51050e24bd4600a1b2f95",
+      "first": 26,
+      "last": 64,
+      "line": "structure ArithmeticGaussianGeometry extends GaussianGeometry ℚ where",
+      "what": "Global geometry, place lattices, integral realization and reduction axioms"
+    },
+    {
+      "id": 3,
+      "path": "projects/13-abc-number-fields/src/P/Framework/GaussianModels/StepRankIntegrals/ArithmeticGaussianGeometry.lean",
+      "sha": "2cc59addd4bfb3ada1e51050e24bd4600a1b2f95",
+      "first": 67,
+      "last": 69,
+      "line": "def localImageDefect (ℓ : Nat.Primes) (t : Matrix κ ι ℤ) (S : A.M.Sub ι) : ℝ :=",
+      "what": "Local and global image defects"
+    },
+    {
+      "id": 4,
+      "path": "projects/13-abc-number-fields/src/P/Framework/SubmoduleSystems/LatticeSystemsAndDegrees/LatticeSystem.lean",
+      "sha": "84bf8c7ae49340ecc7c018d55a3108dd10f75252",
+      "first": 15,
+      "last": 35,
+      "line": "structure LatticeSystem (R : Type) [CommRing R] extends CompleteMeasuredSubmoduleSystem.{u} R where",
+      "what": "Completeness, shifts, normalization and relative length"
+    },
+    {
+      "id": 5,
+      "path": "projects/13-abc-number-fields/src/P/Framework/SubmoduleSystems/LatticeSystemsAndDegrees/ClosedSubmoduleSystem.lean",
+      "sha": "a4307fc36912cd471cff07fa11ce6733cf86bd0a",
+      "first": 15,
+      "last": 33,
+      "line": "structure ClosedSubmoduleSystem extends LatticeSystem.{0} ℤ where",
+      "what": "Truncations, detection of relative length and reconstruction from towers"
+    },
+    {
+      "id": 6,
+      "path": "projects/13-abc-number-fields/src/P/Framework/SubmoduleSystems/LatticeSystemsAndDegrees/ClosedSubmoduleSystem.lean",
+      "sha": "a4307fc36912cd471cff07fa11ce6733cf86bd0a",
+      "first": 39,
+      "last": 43,
+      "line": "def IsPure (S : T.toSubmoduleSystem.Sub ι) : Prop :=",
+      "what": "Purity, local rank and adjoining the depth cut"
+    },
+    {
+      "id": 7,
+      "path": "projects/13-abc-number-fields/src/P/Framework/SubmoduleSystems/FiniteMassSystems/Lift.lean",
+      "sha": "a09b711070ab9f6bf018005761ef7572fadd9dfd",
+      "first": 40,
+      "last": 47,
+      "line": "structure Lift (T : ClosedSubmoduleSystem) (R : Type) [CommRing R] where",
+      "what": "Realization of the depth-one interval by a measured system"
+    },
+    {
+      "id": 8,
+      "path": "projects/13-abc-number-fields/src/P/Framework/SubmoduleSystems/FiniteMassSystems/Lift.lean",
+      "sha": "a09b711070ab9f6bf018005761ef7572fadd9dfd",
+      "first": 189,
+      "last": 195,
+      "line": "theorem liftZMod (P : ℕ) [hP : Fact P.Prime] (h : T.SubmoduleSystemSubCondition P) : Nonempty (Lift T (ZMod P)) := by",
+      "what": "Obtaining an Fp model"
+    },
+    {
+      "id": 9,
+      "path": "projects/13-abc-number-fields/src/P/Framework/GaussianModels/StepRankIntegrals/DepSubalgebraEndDegreeDepData.lean",
+      "sha": "025df0ade9cbdd43edb877a49e5484f623abcf3f",
+      "first": 40,
+      "last": 76,
+      "line": "  monotone' _ _ h := sSup_le_sSup fun _ hX => hX.trans (sup_le_sup_right h _)",
+      "what": "The reduction above S is S plus pO, when the lift witness is retained"
+    },
+    {
+      "id": 10,
+      "path": "projects/13-abc-number-fields/src/P/Framework/GaussianModels/StepRankIntegrals/IntCastSurjectiveAct.lean",
+      "sha": "922a5923d1039e017a6bc07c46d6a2dff8156cb5",
+      "first": 18,
+      "last": 37,
+      "line": "  {ι κ : Type} [Fintype ι] [Fintype κ]",
+      "what": "Reduction of a global subspace through an integral realization"
+    },
+    {
+      "id": 11,
+      "path": "projects/13-abc-number-fields/src/P/Framework/GaussianModels/StepRankIntegrals/IntCastSurjectiveAct.lean",
+      "sha": "922a5923d1039e017a6bc07c46d6a2dff8156cb5",
+      "first": 80,
+      "last": 93,
+      "line": "theorem zMod_81 : Nonempty (NumberFieldFinrankCondition Z.massRep D.grpOverPrimes_2 (ZMod P)) := by",
+      "what": "A prime-field residue witness from each local model"
+    },
+    {
+      "id": 12,
+      "path": "projects/13-abc-number-fields/src/P/Framework/GaussianModels/StepRankIntegrals/AppEqRel.lean",
+      "sha": "b57d0a2267e6169ea875496e0c3e7a5deb508cf0",
+      "first": 44,
+      "last": 59,
+      "line": "theorem NumberFieldFinrankCondition.appEqRel {A : GaussianGeometry ℚ} {T : ClosedSubmoduleSystem} {b : ClosedSubPurePureData A.M T} (r : NumberFieldFinrankCondition A b K) :",
+      "what": "First base change and transport of the reduction"
+    },
+    {
+      "id": 13,
+      "path": "projects/13-abc-number-fields/src/P/Framework/GaussianModels/StepRankIntegrals/SurjectiveEqCone.lean",
+      "sha": "1ea6dc4e49161ebab4904c7e62d71d9f5ced1db4",
+      "first": 17,
+      "last": 20,
+      "line": "theorem PowerInvariantGaussianModel.LocalImpl.surjectiveEqCone {Z : PowerInvariantGaussianModel} (P : Nat.Primes) (D : Z.LocalImpl P) :",
+      "what": "Composition of prime-field existence and base change"
+    },
+    {
+      "id": 14,
+      "path": "projects/13-abc-number-fields/src/P/Framework/GaussianModels/StepRankIntegrals/SurjectiveIffValuation.lean",
+      "sha": "1dfd7b6bd9c752a27b19de3088afb5ca261d7a73",
+      "first": 36,
+      "last": 68,
+      "line": "theorem PowerInvariantGaussianModel.nonempty_arithmeticGaussianGeometry_of_powerInvariantModel (Z : PowerInvariantGaussianModel) : Nonempty ArithmeticGaussianGeometry := by",
+      "what": "Existence of the arithmetic geometry"
+    },
+    {
+      "id": 15,
+      "path": "projects/13-abc-number-fields/src/P/Framework/SubmoduleSystems/FiniteMassSystems/BaseChange.lean",
+      "sha": "24897c0f627c8ce0698765fc477a24e1f40360e5",
+      "first": 16,
+      "last": 54,
+      "line": "structure FiniteMassSubmoduleSystem.BaseChange {K K' : Type} [Field K] [Field K'] [Algebra K K'] (M : FiniteMassSubmoduleSystem.{u} K) (N : FiniteMassSubmoduleSystem.{u} K') where",
+      "what": "Regular multiplication matrices, density and existence"
+    },
+    {
+      "id": 16,
+      "path": "projects/13-abc-number-fields/src/P/Framework/SubmoduleSystems/MeasuredSystems/OverValuationCondition.lean",
+      "sha": "42ca9cb49e511bb186b54f575bd24cedaf69f11b",
+      "first": 17,
+      "last": 24,
+      "line": "variable {R : Type} [CommRing R] (M : MeasuredSubmoduleSystem.{u} R) {ι κ : Type} [Fintype ι] [Fintype κ]",
+      "what": "Contraction of the relative rank operations"
+    },
+    {
+      "id": 17,
+      "path": "projects/13-abc-number-fields/src/P/AbcPolynomialMethod/AllDegreesAbc/ScalarColumnImage.lean",
+      "sha": "cecf32d35db51ecf3e74e3982a029f3726d88bac",
+      "first": 22,
+      "last": 27,
+      "line": "def PrimesMatrixCondition (A : ArithmeticGaussianGeometry) : Prop :=",
+      "what": "Numerical Frobenius test and existential conclusion"
+    },
+    {
+      "id": 18,
+      "path": "projects/13-abc-number-fields/src/P/GaloisGaussianGeometry/BaseGeometryExistence/BaseChangeHom.lean",
+      "sha": "3bbf4b23afb3a9808247f0b12dd4263050f78060",
+      "first": 60,
+      "last": 73,
+      "line": "def submoduleInProof_465 (ι : Type) : Set (Submodule K (ι → M.W)) := {A | ∃ B ∈ M.D ι, B.restrictScalars K = A}",
+      "what": "Restriction retains admissible subspaces"
+    },
+    {
+      "id": 19,
+      "path": "projects/13-abc-number-fields/src/P/GaloisGaussianGeometry/BaseGeometryExistence/BaseChangeHom.lean",
+      "sha": "3bbf4b23afb3a9808247f0b12dd4263050f78060",
+      "first": 162,
+      "last": 199,
+      "line": "def subInProof_143 (ι : Type) [Fintype ι] : M.Sub ι ≃o (submoduleSystemRel_2 K M).Sub ι := subSubmoduleSystem_3 K M ι",
+      "what": "Order, matrices, direct sums and ranks under restriction"
+    },
+    {
+      "id": 20,
+      "path": "projects/13-abc-number-fields/src/P/GaloisGaussianGeometry/BaseGeometryExistence/BaseChangeHom.lean",
+      "sha": "3bbf4b23afb3a9808247f0b12dd4263050f78060",
+      "first": 264,
+      "last": 282,
+      "line": "def resResMonotone (r : NumberFieldFinrankCondition A b K') : NumberFieldFinrankCondition A b K where",
+      "what": "Restriction of the residue data"
+    },
+    {
+      "id": 21,
+      "path": "projects/13-abc-number-fields/src/P/GaloisGaussianGeometry/BaseGeometryExistence/BaseChangeHom.lean",
+      "sha": "3bbf4b23afb3a9808247f0b12dd4263050f78060",
+      "first": 354,
+      "last": 393,
+      "line": "theorem appCard [Fintype K] {M : FiniteMassSubmoduleSystem.{0} K} {N : FiniteMassSubmoduleSystem.{0} K'}",
+      "what": "Change of basis proves Frobenius invariance, then constructs an extension"
+    },
+    {
+      "id": 22,
+      "path": "projects/13-abc-number-fields/src/P/NumberFieldAbc/NumberFieldGaussianGeometry/Closed.lean",
+      "sha": "a067880d9af2a7c477a96d60a2ee5aab8e51f77b",
+      "first": 10,
+      "last": 41,
+      "line": "theorem existsMatrixSub_3 (A : ArithmeticGaussianGeometry) (P : Nat.Primes) :",
+      "what": "Replacement of residue data in an arbitrary arithmetic geometry"
+    },
+    {
+      "id": 23,
+      "path": "projects/13-abc-number-fields/src/P/NumberFieldAbc/NumberFieldGaussianGeometry/LinLtOrGe.lean",
+      "sha": "2657c8b5cc355e82a39e8afed0da998a8035654e",
+      "first": 22,
+      "last": 29,
+      "line": "theorem boundedDegreeResRed_2 : KeepKeepData.NumberFieldOrderReductionCondition := fun F _ _ T s m J hyp one hJImpl =>",
+      "what": "Use of the existential result in height transfer"
+    }
+  ]
+}

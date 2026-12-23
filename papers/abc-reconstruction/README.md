@@ -22,6 +22,12 @@ The central evidence is in [the reduction law](https://github.com/AndrewVSutherl
 
 The proof on paper gives an action on a system of subspaces. Constructing a semilinear map on the general underlying module remains open here. The interpretation of the announcement is tentative. We claim no new proof of abc or priority for these techniques.
 
+## Frobenius at every depth
+
+[Absolute shtuka reconstruction](absolute-shtuka/) · [PDF](absolute-shtuka/Frobenius.pdf) · [Lean source guide](absolute-shtuka/Sources.md) · [Exact checks](absolute-shtuka/source/checks.py)
+
+The follow-up gives a proof of fixed-point descent after completion, answering the question on page 5 above. It extends the interval construction through all finite Witt depths and builds a semilinear operator on a new realizing module. It also identifies an additional Galois coordinate in the repeated scalar extension that marked matrix tests can fail to detect. The result on the new module leaves the original carrier question open.
+
 ## Application to odd perfect numbers and learning
 
 [Where the prime factors go](cancellation/) · [PDF](cancellation/Prime-mergers.pdf) · [Exact checks](cancellation/source/checks.py)

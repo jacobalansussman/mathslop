@@ -1,0 +1,34 @@
+{
+  "F4": {
+    "comparisons": 35,
+    "fixed": 5,
+    "one_pivot_worse": 4,
+    "strict_sum": 6,
+    "submodules": 7
+  },
+  "W2_F4": {
+    "comparisons": 495,
+    "fixed": 15,
+    "one_pivot_worse": 64,
+    "strict_sum": 198,
+    "submodules": 33
+  },
+  "Z_mod_8": {
+    "layers_of_horizontal_and_slope_two": [
+      1,
+      1,
+      1
+    ],
+    "nested_pairs": 286,
+    "ordered_distinct_pairs_with_identical_layers": 48,
+    "submodules": 37
+  },
+  "transition": {
+    "meet_failures": 60,
+    "ordered_pairs": 1089
+  },
+  "two_by_two_images": {
+    "depth_comparisons": 12288,
+    "matrices": 4096
+  }
+}
