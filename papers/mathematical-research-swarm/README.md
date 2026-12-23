@@ -6,6 +6,12 @@
 
 AI-assisted design and proof draft for independent review, 22 December 2026.
 
+## Applying the swarm to odd perfect numbers
+
+[Read the Gemini protocol and copy the `/goal` command](OPN-Swarm.md) · [Read the PDF](OPN-Swarm.pdf)
+
+Begin with the [existing results](../odd-perfect-numbers/), [cancellation notes](../odd-perfect-numbers/12-Cancellation/) and [Lean audits](../odd-perfect-numbers/lean/). The protocol shows how to choose an open step, test it independently and carry checked progress into the next session.
+
 ## What was tested
 
 In a six-piece exercise inspired by [Representation Note 8](../geometry-of-representations/Transport.pdf), workers have four rounds of two attempts to finish a certificate. Each piece has a known probability of success per independent attempt. The experiment holds out 55 of 220 symmetry classes of probability assignments. Both neural schedulers use the same architecture, labels and training budget.

@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [A small swarm for odd perfect numbers](../mathematical-research-swarm/OPN-Swarm.md) gives Gemini a paste-ready `/goal` command and a guide to continuing from the current results, corrections and Lean audits. [Read the PDF](../mathematical-research-swarm/OPN-Swarm.pdf).
 - [Could a perfect number be odd?](01-Sieve/Odd-perfect-numbers.pdf) introduces the sieve approach. The [verification notes](lean/sieve/REVIEW-SCOPE.md) identify the analytic inputs and the finite computations.
 - [Deleting one component](04-Denominators/Odd-perfect-minimum-deletion.md) leads to a [conjecture about deficient numbers](04-Denominators/Odd-perfect-denominators.pdf). The [conditional Lean argument](lean/conditional/OddPerfectConditional-Audit.md) spells out what would suffice.
 - [Reciprocal reflections](10-Cycles/Reciprocal-reflections-2026-12-21.md) rule out mutual strict majorities in the draft argument. [Directed cycles of strict majorities](10-Cycles/Majority-cycles.pdf) treats higher dimensions. The [full note](10-Cycles/Majority-cycles-2026-12-21.md) separates the unrestricted triangle argument from the computer-assisted exclusion.
