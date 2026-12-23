@@ -59,6 +59,10 @@ public import PQCATG.ConcreteSecp256k1Budget
 public import PQCATG.BitcoinFp12CRTHarvest
 public import PQCATG.CubicMetaplecticBarrier
 public import PQCATG.SerreTatePadicAndAGPWidth
+public import PQCATG.EisensteinShellSparsity
+public import PQCATG.PadeTightContinuation
+public import PQCATG.IsogenyGraphSmoothness
+public import PQCATG.HigherGenusWeilDescent
 
 @[expose] public section
 

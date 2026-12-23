@@ -28,7 +28,7 @@ c.setTitle("Machine-Verified Algebraic, Side-Channel, and Representation-Geometr
 c.setAuthor("Jacob A. Sussman | mathslop")
 
 page = 0
-TOTAL_PAGES = 20
+TOTAL_PAGES = 21
 y = 0
 
 
@@ -130,9 +130,9 @@ start("01 / Overview & Verification Standard",
 
 par("<b>Author:</b> Jacob A. Sussman (AI-assisted research draft, <font name='Courier'>mathslop/papers/pqc-atg</font>). "
     "All core theorems are kernel-verified in Lean 4 (<font name='Courier'>v4.37.1</font>, Mathlib <font name='Courier'>58f6e1ab</font>) "
-    "across <b>59 submodules + root export (8,609 lines, 290 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
+    "across <b>63 submodules + root export (8,985 lines, 310 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
     "zero custom axioms, strict <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, and fresh replay via "
-    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 62 Python 3.9+ stdlib experiments (+ compiled C99 NIST-I bench) pass.",
+    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 66 Python 3.9+ stdlib experiments (+ compiled C99 NIST-I bench) pass.",
     sz=10.3, lead=13.8, gap=8)
 
 par("<b>Honest Security Verdict.</b> None of the active NIST Round 2/3 public-key parameter sets we audited "
@@ -158,8 +158,8 @@ table([
      "Universal CF-TVLA all-NN cap, 10/10 ECDSA HNP sieve, Poseidon2/Anemoi/Griffin audit, decoy-immune Lyapunov theorem (+95.5% SAT).",
      "19 modules (97 thms)"],
     ["5. Optimal Rep., ECC &amp; L[1/2,2] Walls", "secp256k1, L[1/2,2], MPCitH, Hybrid QAE",
-     "EC phase, 52.5% MPCitH DP, 4-island classical sim wall, 38-qubit QAE, concrete 2D CM stack, F_p^14 BTC CRT, cubic &amp; Serre-Tate walls.",
-     "27 modules (133 thms)"],
+     "EC phase, 52.5% MPCitH DP, 4-island sim wall, 38-qubit QAE, self-dual A_2 disk (c_p*=6.67b, n*=261), BTC F_p^14 CRT, CM &amp; Weil-descent walls.",
+     "31 modules (153 thms)"],
 ], [106, 108, 212, 80], font_sz=8.2)
 
 par("<b>Literature Attribution.</b> Characteristic-2 exterior/wedge attacks and divided-power / Schur-Macaulay extensions on UOV, MAYO, SNOVA, "
@@ -878,19 +878,61 @@ table([
 ], [98, 166, 146, 96], font_sz=6.4, pad=2.1)
 end()
 
-# ================= PAGE 19: COMPLETE VERIFICATION MANIFEST (PART I) =================
-start("19 / Verification Manifest (Part I)",
-      "Complete Lean 4 Kernel Audit — Modules 1-29 (290 Theorems, 62 Experiments)")
+# ================= PAGE 19: NEEDLES #1 & #2 — SELF-DUAL A_2 DISK, SPARSITY, VOLCANO & WEIL DESCENT =================
+start("19 / Needles #1 & #2: Exact A_2 Break-Even, CM Volcano & Prime-Field Weil Descent",
+      "The Two Final Classical Needles: Crossing GLV Rho at c_p*=6.67b & Prime-Field Walls (Bridges 50-53)")
+
+par("<b>Bridge 50 (Needle #1A — Exact Eisenstein A<sub>2</sub> Landau-Ramanujan Norm Sparsity, <font name='Courier'>EisensteinShellSparsity.lean</font>).</b> "
+    "Proves exact norm multiplicativity, universal mod-3 empty-shell wall (a&sup2;&minus;ab+b&sup2;) mod 3 &ne; 2, and parity-4 wall 2|Q &rArr; 4|Q. "
+    "Live Bernays constant C<sub>&minus;3</sub> = 0.638909 (5,000/5,000 exact criterion match) predicts <b>89.96% empty 1D shells</b> at Q<sub>max</sub> ~ 2<sup>58.47</sup> "
+    "(9.96x, <b>&minus;3.32 bits saved ONCE</b>, pushing c<sub>p</sub>=0 below GLV rho: 128.79 &rarr; <b>125.47 &lt; 126.71</b>!), while exact 2-plane "
+    "sums Q<sub>1</sub>+Q<sub>2</sub> cover <b>5,000/5,000 (100%)</b> of integers &mdash; proving sparsity NEVER multiplies by d!",
+    shade=True, sz=8.1, lead=10.8, gap=5)
+
+par("<b>Bridge 51 (Needle #1B — Exact Self-Dual A<sub>2</sub> Gaussian Disk &amp; Zero-Double-Count secp256k1 Break-Even, <font name='Courier'>PadeTightContinuation.lean</font>).</b> "
+    "Replaces <font name='Courier'>ParameterFreeBarrier</font>'s loose linear tail proxy 8+P (=65) with the exact verified self-dual A<sub>2</sub> Gaussian disk "
+    "(&tau;<sub>*</sub> = 2/&radic;3, 3&tau;<sub>*</sub>&sup2;=4, live Poisson duality rel_err = 1.91e&minus;16). Because Q=10,11 are empty shells, truncating at Q &le; 9 "
+    "(<b>37 points vs 65</b>, &minus;0.813b/coord!) already achieves &lt; 2<sup>&minus;57</sup> error. Combined with Bridge 50 (zero double-counting!): "
+    "secp256k1 drops to <b>120.04 (c<sub>p</sub>=0)</b>, <b>124.04 (c<sub>p</sub>=4)</b>, <b>126.04 &lt; 126.71 (c<sub>p</sub>=6)</b>, and <b>128.04 (c<sub>p</sub>=8)</b> &mdash; "
+    "pinning the exact classical break-even at <b>c<sub>prec</sub>* = 6.67 bits (~102 ops/query)</b> and pushing classical crossover down to <b>n* = 229 / 247 / 261 / 300 bits</b>!",
+    sz=8.1, lead=10.8, gap=5)
+
+par("<b>Bridge 52 (Needle #2A — CM Isogeny-Volcano &amp; Endomorphism-Ring deg = 2 Lock, <font name='Courier'>IsogenyGraphSmoothness.lean</font>).</b> "
+    "Tests whether mapping secp256k1 (j=0, h(&minus;3)=1) into its CM isogeny volcano creates a degree-d &ge; 3 NFS smoothness sieve. Proves every Z[&omega;] "
+    "endomorphism obeys &alpha;&sup2; &minus; (2a&minus;b)&alpha; + (a&sup2;&minus;ab+b&sup2;) = 0 (5/5 isogenies deg 7..37 verified live across 3 curves), volcano descent "
+    "strictly shrinks O<sub>q</sub> = Z+qZ[&omega;] (|disc| = 3q&sup2; &ge; 12 &gt; 3) without raising degree, and 2D hexagonal covering 3&middot;max N(&alpha;) &lt; n "
+    "locks norms at &Theta;(n) (254.4b; coeff 128b) vs. NFS's 54.6b at d ~ 4.68!",
+    shade=True, warm=True, sz=8.1, lead=10.8, gap=5)
+
+par("<b>Bridge 53 (Needle #2B — Genus-2 Cover y&sup2; = x<sup>6</sup> + 7 &amp; Prime-Field m = 1 Weil-Descent Wall, <font name='Courier'>HigherGenusWeilDescent.lean</font>).</b> "
+    "Constructs the explicit degree-2 cover &phi;(x,y)=(x&sup2;,y) from genus-2 C: y&sup2;=x<sup>6</sup>+7 onto secp256k1 (100% verified across p=67,331,967). "
+    "While extension-field GHS (m=4, g=4) beats rho at (2&minus;2/4)/4 = <b>0.375 &lt; 0.500</b>, over ANY prime field F<sub>p</sub> (m=1) EVERY genus g &ge; 2 obeys BOTH "
+    "Gaudry <b>2 &minus; 2/g &ge; 1 &gt; 1/2</b> (&ge; 256b) AND smoothness balance <b>g/(g+1) &ge; 2/3 &gt; 1/2</b> (&ge; 171b on secp256k1!), while large-genus Enge-Gaudry "
+    "(g ~ ln p) explodes to <b>1,167.1 bits</b>!",
+    sz=8.1, lead=10.8, gap=5)
+
+table([
+    ["Needle / Bridge (50-53)", "Exact Numerical / Empirical Outcome", "Formal Kernel-Verified Law", "Lean 4 Module"],
+    ["50. A_2 LR Sparsity", "89.96% empty 1D shells (-3.32b); 2-plane sum 100%", "N mod 3 != 2; 2|N => 4|N; 125.47 < 126.71 (c_p=0)", "EisensteinShellSparsity"],
+    ["51. Self-Dual A_2 Disk", "37 pts vs 65; c_p*=6.67b; n*=229/247/261/300", "3*tau_*^2=4; 1+6+6+6+12+6=37<65; 126.04<126.71", "PadeTightContinuation"],
+    ["52. CM Isogeny Volcano", "h(-3)=1; 5/5 deg-2 charpoly; max N/n <= 0.323<1/3", "a^2-(2a-b)a+N=0; descent 3q^2>=12; 254.4b vs 54.6b", "IsogenyGraphSmoothness"],
+    ["53. Prime Weil Descent", "y^2=x^6+7 100% cover; m=1 >=171b; Enge-Gaudry 1167b", "2-2/g>=1>1/2; g/(g+1)>=2/3>1/2; m=4 GHS 3/8<1/2", "HigherGenusWeilDescent"],
+], [98, 166, 146, 96], font_sz=6.4, pad=2.1)
+end()
+
+# ================= PAGE 20: COMPLETE VERIFICATION MANIFEST (PART I) =================
+start("20 / Verification Manifest (Part I)",
+      "Complete Lean 4 Kernel Audit — Modules 1-31 (310 Theorems, 66 Experiments)")
 
 par("Every theorem in this paper is machine-verified under <font name='Courier'>papers/pqc-atg/lean/</font> via "
     "<font name='Courier'>scripts/verify.sh</font> (full transcript in <font name='Courier'>verification.log</font>): "
     "<b>0 errors, 0 warnings</b> under <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, "
     "<b>0 cheat tokens</b>, <font name='Courier'>#print axioms</font> strictly within "
     "<font name='Courier'>[propext, Classical.choice, Quot.sound]</font>, and <font name='Courier'>lake env leanchecker --verbose --fresh PQCATG</font> exit 0.",
-    sz=8.2, lead=10.6, gap=5)
+    sz=8.0, lead=10.2, gap=4)
 
 table([
-    ["Lean 4 Submodule (PQCATG.* — Modules 1-29)", "Lines", "Thms", "Core Verified Content"],
+    ["Lean 4 Submodule (PQCATG.* — Modules 1-31)", "Lines", "Thms", "Core Verified Content"],
     ["BlindKummerIsogeny.lean", "193", "4", "V4/sign/scale invariance, Hadamard duality, dual null recovery"],
     ["QuaternionCoveringBarriers.lean", "169", "5", "Hurwitz D4 vs. Lipschitz Z4 exact 50% / 29.3% covering advantage"],
     ["UOVCrossCutAttack.lean", "298", "3", "Cross-cut GL-equivariance, singular UOV kernel &ge; o^2 - v^2"],
@@ -920,17 +962,17 @@ table([
     ["ECDSALatticeNeuralSCA.lean", "132", "5", "ECDSA-HNP lattice containment, norm bound, Bernoulli filter"],
     ["NoSyntheticSideChannel.lean", "225", "6", "1/l-bit &amp; K[E] deg walls (&gt;= 2^251), MOV ord_n(p), Parseval LB"],
     ["GeometricSQBarrier.lean", "111", "4", "Negation-involution 0-corr, SQ wall B &gt;= (sigma/eps)^2, p-adic spike"],
-], [156, 36, 32, 282], font_sz=6.2, pad=1.7)
-end()
-
-# ================= PAGE 20: COMPLETE VERIFICATION MANIFEST (PART II) =================
-start("20 / Verification Manifest (Part II)",
-      "Complete Lean 4 Kernel Audit — Modules 30-59 & Reproducibility")
-
-table([
-    ["Lean 4 Submodule (PQCATG.* — Modules 30-59 + Root)", "Lines", "Thms", "Core Verified Content"],
     ["RelationalBranchLearning.lean", "107", "5", "Pigeonhole M=257 fails, S-poly cancel, cos(theta)&gt;1/2 sieve iff"],
     ["LocalIslandObstruction.lean", "120", "5", "Real Kazhdan |Phi|&lt;=eps, NFS core, L(L+1)/2 island, deg-4 wrap"],
+], [156, 36, 32, 282], font_sz=6.0, pad=1.4)
+end()
+
+# ================= PAGE 21: COMPLETE VERIFICATION MANIFEST (PART II) =================
+start("21 / Verification Manifest (Part II)",
+      "Complete Lean 4 Kernel Audit — Modules 32-63 & Reproducibility")
+
+table([
+    ["Lean 4 Submodule (PQCATG.* — Modules 32-63 + Root)", "Lines", "Thms", "Core Verified Content"],
     ["CollinearityWagnerBarrier.lean", "120", "5", "Rank-3 Veronese f3, 3-way recovery, Wagner closure, M^2 &gt; sqrt(n)"],
     ["SoftIslandBSGBarrier.lean", "164", "5", "1/4&lt;1/3 proj wall, div-free add, 0%-closure BSG, E(F) &gt;= |F|^4/n"],
     ["RelationalIslandAndLift.lean", "96", "5", "100% wrap-free 2-pt slope island, dual hash T &gt;= sqrt(p), GLV C3"],
@@ -959,13 +1001,17 @@ table([
     ["BitcoinFp12CRTHarvest.lean", "77", "5", "Frob t_3, deg-4 C_4 factor, sum phi=80, 19 BTC primes, D*=14&gt;256"],
     ["CubicMetaplecticBarrier.lean", "83", "5", "Deg-k AM-GM 4k*beta*n, sqrt(k/2) worse, k=2 opt, Weyl, +31.9b cubic"],
     ["SerreTatePadicAndAGPWidth.lean", "83", "5", "Smart recovery, l*P_can=0 0-leak, gcd, A_2 rank 1, 20/20 Hankel"],
-    ["PQCATG.lean (root, 71 lines) — TOTAL", "8,609", "290", "60 files (all &lt;= 300 lines), leanchecker --verbose --fresh exit 0"],
-], [156, 36, 32, 282], font_sz=5.9, pad=1.35)
+    ["EisensteinShellSparsity.lean", "113", "5", "N(zw), N mod 3!=2, 2|N=&gt;4|N, 2-plane full, -3.32b (&lt;126.71)"],
+    ["PadeTightContinuation.lean", "89", "5", "3*tau_*^2=4, A_2 disk 37&lt;65, c_p*=6.67b, n*=229/247/261/300"],
+    ["IsogenyGraphSmoothness.lean", "84", "5", "Deg-2 charpoly, 5 norms, 3q^2&gt;3 descent, 3N&lt;n, vs NFS 54.6b"],
+    ["HigherGenusWeilDescent.lean", "86", "5", "y^2=x^6+7 cover, 2-2/g&gt;=1, g/(g+1)&gt;=2/3, m=4 GHS, 1167b EG"],
+    ["PQCATG.lean (root, 75 lines) — TOTAL", "8,985", "310", "64 files (all &lt;= 300 lines), leanchecker --verbose --fresh exit 0"],
+], [156, 36, 32, 282], font_sz=5.75, pad=1.2)
 
-par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~85s, Python 3.9+ stdlib + clang -O3, "
-    "<b>62 scripts</b> with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib, "
-    "<b>60 Lean files, 8,609 lines, 290 audited theorems</b>). Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.",
-    shade=True, sz=7.8, lead=10.2)
+par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~90s, Python 3.9+ stdlib + clang -O3, "
+    "<b>66 scripts</b> with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib, "
+    "<b>64 Lean files, 8,985 lines, 310 audited theorems</b>). Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.",
+    shade=True, sz=7.7, lead=10.0)
 end()
 
 c.save()

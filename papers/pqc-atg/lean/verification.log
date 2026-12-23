@@ -1,10 +1,10 @@
 === 1. Lake build ===
-✔ [4255/4265] Built PQCATG.ConcreteSecp256k1Budget (1.0s)
-✔ [4257/4265] Built PQCATG.SerreTatePadicAndAGPWidth (1.0s)
-✔ [4259/4265] Built PQCATG.BitcoinFp12CRTHarvest (1.2s)
-✔ [4261/4265] Built PQCATG.CubicMetaplecticBarrier (1.3s)
-✔ [4263/4265] Built PQCATG (1.2s)
-Build completed successfully (4265 jobs).
+✔ [4263/4273] Built PQCATG.PadeTightContinuation (1.1s)
+✔ [4265/4273] Built PQCATG.IsogenyGraphSmoothness (1.3s)
+✔ [4267/4273] Built PQCATG.HigherGenusWeilDescent (1.4s)
+✔ [4269/4273] Built PQCATG.EisensteinShellSparsity (1.6s)
+✔ [4271/4273] Built PQCATG (1.2s)
+Build completed successfully (4273 jobs).
 === 2. Zero-cheat token scan ===
 ZERO cheat tokens found.
 === 3. Strict -DautoImplicit=false -DwarningAsError=true ===
@@ -67,6 +67,10 @@ ZERO cheat tokens found.
   Checking PQCATG/BitcoinFp12CRTHarvest.lean ...
   Checking PQCATG/CubicMetaplecticBarrier.lean ...
   Checking PQCATG/SerreTatePadicAndAGPWidth.lean ...
+  Checking PQCATG/EisensteinShellSparsity.lean ...
+  Checking PQCATG/PadeTightContinuation.lean ...
+  Checking PQCATG/IsogenyGraphSmoothness.lean ...
+  Checking PQCATG/HigherGenusWeilDescent.lean ...
   Checking PQCATG.lean ...
 === 4. #print axioms audit ===
 'PQCATG.BlindKummerIsogeny.kummer_blind_v4_sign_scale_invariant' depends on axioms: [propext,
@@ -609,6 +613,36 @@ ZERO cheat tokens found.
 'PQCATG.SerreTatePadicAndAGPWidth.anomalous_vs_nonanomalous_gcd' does not depend on any axioms
 'PQCATG.SerreTatePadicAndAGPWidth.eisenstein_a2_sixfold_minors_vanish' depends on axioms: [propext]
 'PQCATG.SerreTatePadicAndAGPWidth.serre_tate_and_agp_separation_witness' does not depend on any axioms
+'PQCATG.EisensteinShellSparsity.eisenstein_norm_mul' depends on axioms: [propext, Quot.sound]
+'PQCATG.EisensteinShellSparsity.eisenstein_norm_mod_three_ne_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.EisensteinShellSparsity.eisenstein_norm_even_forces_div_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.EisensteinShellSparsity.two_plane_eisenstein_covers_empty_shells' depends on axioms: [propext]
+'PQCATG.EisensteinShellSparsity.eisenstein_lr_sparsity_budget_witness' does not depend on any axioms
+'PQCATG.PadeTightContinuation.eisenstein_a2_self_dual_tau_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.PadeTightContinuation.eisenstein_disk_q9_exact_count' does not depend on any axioms
+'PQCATG.PadeTightContinuation.a2_exact_disk_strictly_lt_loose' does not depend on any axioms
+'PQCATG.PadeTightContinuation.secp256k1_tight_breakeven_witness' does not depend on any axioms
+'PQCATG.PadeTightContinuation.tight_classical_crossover_n_star' does not depend on any axioms
+'PQCATG.IsogenyGraphSmoothness.eisenstein_endomorphism_charpoly' depends on axioms: [propext, Quot.sound]
+'PQCATG.IsogenyGraphSmoothness.small_cm_isogeny_norms_exact' depends on axioms: [propext]
+'PQCATG.IsogenyGraphSmoothness.volcano_descent_discriminant_shrinks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.IsogenyGraphSmoothness.cm_covering_radius_bound_witness' does not depend on any axioms
+'PQCATG.IsogenyGraphSmoothness.cm_deg2_vs_nfs_norm_gap' does not depend on any axioms
+'PQCATG.HigherGenusWeilDescent.genus2_cover_maps_to_secp256k1' depends on axioms: [propext]
+'PQCATG.HigherGenusWeilDescent.prime_field_gaudry_exponent_ge_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.HigherGenusWeilDescent.prime_field_smoothness_floor_ge_two_thirds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.HigherGenusWeilDescent.extension_field_ghs_beats_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.HigherGenusWeilDescent.prime_field_higher_genus_256_witness' does not depend on any axioms
 === 5. Fresh independent kernel replay (leanchecker) ===
 replaying PQCATG with --fresh
 === ALL VERIFICATION CHECKS PASSED ===

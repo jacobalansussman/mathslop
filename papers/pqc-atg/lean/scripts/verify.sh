@@ -74,6 +74,10 @@ for f in \
   PQCATG/BitcoinFp12CRTHarvest.lean \
   PQCATG/CubicMetaplecticBarrier.lean \
   PQCATG/SerreTatePadicAndAGPWidth.lean \
+  PQCATG/EisensteinShellSparsity.lean \
+  PQCATG/PadeTightContinuation.lean \
+  PQCATG/IsogenyGraphSmoothness.lean \
+  PQCATG/HigherGenusWeilDescent.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -374,6 +378,26 @@ import PQCATG
 #print axioms PQCATG.SerreTatePadicAndAGPWidth.anomalous_vs_nonanomalous_gcd
 #print axioms PQCATG.SerreTatePadicAndAGPWidth.eisenstein_a2_sixfold_minors_vanish
 #print axioms PQCATG.SerreTatePadicAndAGPWidth.serre_tate_and_agp_separation_witness
+#print axioms PQCATG.EisensteinShellSparsity.eisenstein_norm_mul
+#print axioms PQCATG.EisensteinShellSparsity.eisenstein_norm_mod_three_ne_two
+#print axioms PQCATG.EisensteinShellSparsity.eisenstein_norm_even_forces_div_four
+#print axioms PQCATG.EisensteinShellSparsity.two_plane_eisenstein_covers_empty_shells
+#print axioms PQCATG.EisensteinShellSparsity.eisenstein_lr_sparsity_budget_witness
+#print axioms PQCATG.PadeTightContinuation.eisenstein_a2_self_dual_tau_sq
+#print axioms PQCATG.PadeTightContinuation.eisenstein_disk_q9_exact_count
+#print axioms PQCATG.PadeTightContinuation.a2_exact_disk_strictly_lt_loose
+#print axioms PQCATG.PadeTightContinuation.secp256k1_tight_breakeven_witness
+#print axioms PQCATG.PadeTightContinuation.tight_classical_crossover_n_star
+#print axioms PQCATG.IsogenyGraphSmoothness.eisenstein_endomorphism_charpoly
+#print axioms PQCATG.IsogenyGraphSmoothness.small_cm_isogeny_norms_exact
+#print axioms PQCATG.IsogenyGraphSmoothness.volcano_descent_discriminant_shrinks
+#print axioms PQCATG.IsogenyGraphSmoothness.cm_covering_radius_bound_witness
+#print axioms PQCATG.IsogenyGraphSmoothness.cm_deg2_vs_nfs_norm_gap
+#print axioms PQCATG.HigherGenusWeilDescent.genus2_cover_maps_to_secp256k1
+#print axioms PQCATG.HigherGenusWeilDescent.prime_field_gaudry_exponent_ge_one
+#print axioms PQCATG.HigherGenusWeilDescent.prime_field_smoothness_floor_ge_two_thirds
+#print axioms PQCATG.HigherGenusWeilDescent.extension_field_ghs_beats_rho
+#print axioms PQCATG.HigherGenusWeilDescent.prime_field_higher_genus_256_witness
 EOF
 lake env lean "$TMP_AX"
 
