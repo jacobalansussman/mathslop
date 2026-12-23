@@ -1,0 +1,8 @@
+FM34 recursive collision-signature checks: PASS
+random merge-tree comparisons: 15000
+exhaustive positive-profile bound checks: 2713
+order-two split/merge checks: 78125
+even-capacity crossing-parity checks: 440
+verified blindness profiles: [3] vs [1,2], and [3,1,1,1] vs [2,2,2]
+verified internal-edge example: sigma(13^2)=3*61 and 2*3*5 | 61-1
+scope: exact finite algebra; no realizability, formal, or OPN claim
