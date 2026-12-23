@@ -1,0 +1,47 @@
+{
+  "action": {
+    "patterns": 14,
+    "terminals": 8,
+    "flips": 8
+  },
+  "pair_comparisons": 1300,
+  "estimates": {
+    "sample_size": 327,
+    "pair_error_upper": "0.01402695",
+    "height_upper": "0.74910608"
+  },
+  "walk_enclosures": 108,
+  "logarithm_checks": 1401,
+  "mixtures": {
+    "n": 53567,
+    "full_height_upper": "9.58049837",
+    "1": {
+      "full_share": "73/1000",
+      "height_upper": "0.74746886"
+    },
+    "327": {
+      "full_share": "1/10000",
+      "height_upper": "0.74998922"
+    }
+  },
+  "balls": {
+    "edges": 25,
+    "sample_sizes": 15
+  },
+  "recovery": [
+    {
+      "n": 3,
+      "k": 1,
+      "centers": 27,
+      "subsets": 3,
+      "recovered_dimension": 8
+    },
+    {
+      "n": 5,
+      "k": 3,
+      "centers": 243,
+      "subsets": 10,
+      "recovered_dimension": 32
+    }
+  ]
+}

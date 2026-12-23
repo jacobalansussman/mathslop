@@ -1,0 +1,28 @@
+{
+  "orbit": {
+    "paths": 24,
+    "standard": [
+      1,
+      64,
+      1
+    ],
+    "adapted_first": 16,
+    "index_histogram": {
+      "16": 4,
+      "64": 12,
+      "256": 8
+    },
+    "total_excess_bits": 8
+  },
+  "trace": {
+    "prime": 5,
+    "sites": 3,
+    "multiplicity": 8,
+    "generators": 6,
+    "indices": [
+      5,
+      1,
+      1
+    ]
+  }
+}

@@ -7,6 +7,8 @@ MathSlop · 23 December 2026 · AI-assisted research draft for review
 
 Which compatibility requirement excludes the four-space obstruction from [the preceding paper](../kernel-obstruction/)? We traced the joint estimate in the readable public Lean development and derived a necessary test using only ranks. The same allocation must cover the costs visible across all primes.
 
+**Follow-up.** [Symmetry and the choice of lattice](../integral-symmetry/) treats arbitrary mixing of copies and all primes. It proves an obstruction for the exact family at 53,567 sites and constructs a symmetric alternative with controlled pair ranks.
+
 ## Main findings
 
 * At each prime, reduce the original inputs and run the column operations. Compare the rank after each prefix with its rational counterpart. The weighted sum over primes of the largest loss at each prime must fit the entropy budget. This is a necessary condition even if higher layers of the local lattices are unknown.

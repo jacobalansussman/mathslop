@@ -1,0 +1,563 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.91in,left=1in,right=1in,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr,microtype,hyperref}
+\newcommand{\urw}{/usr/share/fonts/opentype/urw-base35/}
+\setmainfont{P052}[Path=\urw,Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setsansfont{NimbusSans}[Path=\urw,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{sea}{HTML}{88401C}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{muted}{HTML}{516377}
+\definecolor{tint}{HTML}{FCF1E7}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Symmetry and the choice of lattice},pdfauthor={MathSlop research notes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea} MATHSLOP\quad / \quad ARITHMETIC GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}ABC RECONSTRUCTION\quad 07}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Research draft\enspace $\cdot$\enspace 23 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{ink}Symmetry and the choice of lattice\qquad\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.2pt plus 0.4pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\baselinestretch}{1.085}
+\newcommand{\partpage}[3]{\newpage\phantomsection\pdfbookmark[1]{#3}{s#1}
+{\sffamily\bfseries\color{sea}\small #1\quad / \quad #2\par}\vspace{2pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #3\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\thm}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\Z}{\mathbf Z}\newcommand{\F}{\mathbf F}\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathcal C}\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}\newcommand{\N}{\mathcal N}
+\newcommand{\rel}{\operatorname{rel}}\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\red}{\operatorname{red}}\newcommand{\Real}{\operatorname{real}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\src}[1]{\textcolor{muted}{\small [L#1]}}
+\newcommand{\repo}{https://github.com/jacobalansussman/mathslop/tree/main/papers/abc-reconstruction}
+\newcommand{\R}{\mathbf R}\newcommand{\E}{\mathbb E}
+\newcommand{\VP}{\mathcal V}\newcommand{\one}{\mathbf1}
+\newcommand{\Vol}{\operatorname{vol}}\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\op}{\mathrm{op}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Gr}{\operatorname{Gr}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\ATG}{\textsc{atg}}
+\newcommand{\bits}{\log_2}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\imr}{\mathcal I}
+\newcommand{\Loss}{\mathcal L}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\bk}{\mathcal K}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\spc}{\operatorname{sp}}
+\newcommand{\Maj}{\operatorname{Maj}}
+\newcommand{\fref}{\mathrm{ref}}
+\newcommand{\sym}{\mathcal G}
+\newcommand{\ind}{\operatorname{ind}}
+\begin{document}\color{ink}
+{\sffamily\bfseries\small\color{sea}INTEGRAL REPRESENTATIONS AND THE MAJORITY FILTRATION\par}
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{26}{31}\selectfont Symmetry and the choice of lattice\par}
+{\sffamily\large\color{muted}An orbit bound for arbitrary multiplicities and a symmetric alternative\par}
+\vspace{6pt}
+
+The preceding note [R] repaired a four-space inequality by changing the common lattice. The repair lost symmetries. Could one keep those symmetries by allowing them to act on additional copies of the rational space?
+
+\boxnote{\thm{Answer for exact copies}For the majority family the standard lattice minimizes the average arithmetic cost over 24 relabelings, separately at every prime. This holds for every finite multiplicity and every full lattice, including lattices mixing the copies. A symmetric choice cannot improve even one of the 24 costs.}
+
+A three-column example at $53{,}567$ tensor factors exceeds the permitted budget. Hence no single integral structure works for all its relabelings. This improves the previous explicit length $55{,}001$. We do not locate the first failure.
+
+\hd{What the proof uses}
+A recursive index identity reduces the lattice change to two kernels. In a common coordinate system the remaining terms define a symmetric submodular cut function. The key count is eight distinguished sign patterns among fourteen. An isolating cut argument then bounds both kernel contributions.
+
+\hd{Beyond finite copies}
+Sections 9--13 give a reconstruction criterion. If opposite labels are disjoint, maximizing a single average of higher intersection ranks forces the entire tensor representation. The arithmetic bound rules out that maximum at the witness length, even in a measured model with the stated local rules.
+
+Sections 14--17 construct a different representation that does have the full symmetry and the arithmetic bound at every odd length. It changes the majority spaces. All normalized pair intersection ranks change by less than $0.014027$. A further construction retains an exact component that can be recovered using just sums and intersections. The inequality need not survive restriction to this component.
+
+\hd{Scope}
+This research draft tests a specific representation of the majority words. It neither derives that representation from the public abc proofs nor excludes different arithmetic geometries. The proofs have not been checked in Lean.
+
+\vfill
+{\small\sffamily\color{muted}MathSlop \enspace / \enspace AI-assisted research draft for Jacob A. Sussman's project\\
+\href{\repo/integral-symmetry}{Source, verification programs and integer bounds}\par}
+
+\partpage{01}{THE PROBLEM}{Which data are held fixed?}
+Use the lines $A,B,C$ in $\Q^2$ generated by $e_1,e_2,e_1+e_2$. Let $V=(\Q^2)^{\otimes n}$, $D=2^n$ for odd $n$. For a length-$n$ word $w$ in the three lines let $U_w$ be the span of tensors with a strict majority of positions forced onto the specified lines. In any adapted tensor basis this selects exactly half the words.
+
+\hd{Copies and lattices}
+For a rational space $M$ of dimension $d\ge1$, set $W=V\otimes M$, $N=Dd$. In the exact problem the input labeled by $w$ is $U_w\otimes M$. Choose \emph{any} full lattice $\Lambda$ in $W$. For a subspace $S\subseteq W^l$ write $\Lambda(S)=S\cap\Lambda^l$. The reference lattice $\Lambda_0$ uses the standard tensor coordinates and any fixed basis of $M$.
+
+Given $l$ inputs $U_j$ (now including the copy factor) and integer columns $v_i\in\Z^l$, put $F_i x=v_i\otimes x$ and
+\[
+ S_0=\bigoplus_j U_j,\quad S_i=S_{i-1}+F_iW,\quad
+ K_i=F_i^{-1}S_{i-1},\qquad a_i=1-\dim K_i/N .
+\]
+Require final span $W^l$. Define the indices and costs in bits by
+\[
+ I_i=[\Lambda(S_i):\Lambda(S_{i-1})+F_i\Lambda],\quad
+ c_{\Lambda,p}=\frac{1}{N}\sum_i v_p(I_i),\quad
+ \imr_\Lambda=\sum_p(\bits p)c_{\Lambda,p}.
+\]
+Each step begins with its predecessor saturated. The finite row inequality of [F, (4)] for half-rank inputs asks for $\imr_\Lambda\le\B$, where
+\[
+    \B=\frac l2+\max_w\sum_{ji}
+              \left(w_{ji}\bits |v_{ji}|-w_{ji}\bits w_{ji}\right).       \tag{1}
+\]
+Allocation weights are nonnegative, supported on nonzero entries, with row sums $1/2$ and column sums $a_i$. Omit zero terms. This budget depends only on the rational computation.
+
+\hd{Symmetry}
+Full symmetry here means independent permutations of the three lines at each site and permutations of sites, acting by lattice automorphisms taking each input to its relabeling. We allow any action on the copies compatible with these requirements.
+
+\partpage{02}{MAIN THEOREM}{Twenty-four computations on one lattice}
+Use positive block lengths $m,b,c$ with $m+b+c=n$. Each displayed letter repeats throughout its block. Let $\mathcal P$ be this ordered computation.
+\[
+ \renewcommand{\arraystretch}{1.16}
+ \begin{array}{c|ccc|rrr}
+  &m&b&c&v_1&v_2&v_3\\ \hline
+ 1&A&A&A&1&0&1\\
+ 2&A&B&B&0&1&0\\
+ 3&B&A&B&1&1&0\\
+ 4&C&B&A&1&-1&0
+ \end{array}
+\]
+The last column is $e_1$. In [K] it was $v_1-e_1$. Their images agree up to sign modulo the first column, over every lattice. This leaves the indices and kernels unchanged while reducing the budget.
+
+Let $\sym=S_3\times C_2\times C_2$ act by a common permutation on the $m$ data sites and by swapping $A,B$ simultaneously within either control block. Permutations are integral in the reference coordinates, for example by the cycle $(e_1,e_2)\mapsto(e_2,-e_1-e_2)$ and the swap. The orbit uses twelve distinct words among the 24 ordered tests.
+
+\thm{Theorem 1}For every prime $p$, every $d$ and every full lattice, including a local lattice over $\Z_p$,
+\[
+     \frac1{24}\sum_{g\in\sym}c_{\Lambda,p}(g\mathcal P)
+                       \ \ge\ c_{\Lambda_0,p}(\mathcal P).              \tag{2}
+\]
+The right side is independent of $d$. Consequently
+\[
+ \inf_{\Lambda}\max_{g\in\sym}\imr_\Lambda(g\mathcal P)
+   =\inf_{\Lambda}\frac1{24}\sum_g\imr_\Lambda(g\mathcal P)
+   =\imr_{\Lambda_0}(\mathcal P).                                      \tag{3}
+\]
+The reference lattice attains both infima. If the relabelings are implemented by automorphisms of the chosen lattice, all the costs on the left of (2) are equal.
+
+\hd{Consequences}
+Even an action $g\mapsto g_V\otimes \tau(g)$ with arbitrary rational $\tau$ on the copies cannot lower the cost below the standard one. The same is true if each relabeling is implemented separately with no group law. Theorem 1 also covers mixtures of finite copies by averaging, since the rational margins are constant. It includes the prime $3$, where the matrix algebra argument in [R] had an exception.
+
+
+\partpage{03}{RECURSIVE INDEX ACCOUNTING}{The exact price of changing a lattice}
+Work at one prime. Scale the reference lattice by a power of $p$ so that $L=\Lambda_0\subseteq\Lambda$. This common scalar does not affect any index. Use $\ell$ for length in units of $\log p$. For any rational subspace of any arity put
+\[
+                     f(S)=-\ell(\Lambda(S)/L(S)).
+\]
+This function is additive over separate row slots. It need not be invariant under $\sym$. We will eventually use the invariant average $\bar f(S)=\frac1{24}\sum_g f(gS)$.
+
+\thm{Lemma 2}The change of cost for the whole computation is
+\[
+ N(c_{\Lambda,p}-c_{L,p})=
+       \sum_j f(U_j)+(\#\mathrm{columns}-l)f(W)-\sum_i f(K_i).          \tag{4}
+\]
+Indeed use the map $(s,x)\mapsto s+F_i x$ on $S_{i-1}\oplus W$. Its integral kernel is the graph of $-F_i$ over the integral part of $K_i$, because $v_i$ is integral. On passing from $L$ to $\Lambda$, the length gained by the image is the length gained by the source minus that gained by the kernel. Subtract this from the gain of the target $S_i$. The result is
+\[
+              f(S_{i-1})+f(W)-f(K_i)-f(S_i)
+\]
+for the change in $v_p(I_i)$. Summing cancels every intermediate span and proves (4). \qed
+
+\hd{Submodularity where the reference splits}
+If $L(X)+L(Y)=L(X+Y)$, the same image calculation with the addition map gives
+\[
+ f(X)+f(Y)-f(X\cap Y)-f(X+Y)
+       =\ell\big(\Lambda(X+Y)/(\Lambda(X)+\Lambda(Y))\big)\ge0.       \tag{5}
+\]
+The stated hypothesis holds for any two spans of subsets of one integral reference basis. It also holds after relabeling, so the inequality applies to $\bar f$ there.
+
+For a partition of such a basis into blocks indexed by $\Omega$, let $X_S$ be the span of the blocks in $S$. The function
+\[
+     \lambda(S)=\bar f(X_S)+\bar f(X_{\Omega\setminus S})-\bar f(W)
+\]
+is symmetric under complementation and submodular. It measures the average length lost when splitting the new lattice along that coordinate cut. The argument never assumes that the new lattice actually splits.
+
+\partpage{04}{THE CUT ARGUMENT}{Eight distinguished patterns and six others}
+We record an elementary form of submodular uncrossing, related to the isolating cut method [C]. A real set function $\lambda$ on a finite set $\Omega$ is symmetric if $\lambda(A)=\lambda(A^c)$ and submodular if
+\[
+          \lambda(A)+\lambda(B)\ge\lambda(A\cap B)+\lambda(A\cup B).
+\]
+Replacing $B$ by $B^c$ also gives the lower bound $\lambda(A\setminus B)+\lambda(B\setminus A)$.
+
+\thm{Lemma 3}Suppose $T\subseteq\Omega$ has at least two elements and $|T|>|\Omega\setminus T|$. A group preserving $\lambda$ and $T$ acts transitively on $T$. If each pair of distinct members of $T$ can be separated by a cut of value at most $b$, then
+\[
+                         \lambda(\{t\})\le b\qquad(t\in T).
+\]
+\emph{Proof.} Among all sides of minimum cuts for individual pairs of members of $T$, take one $A$ of smallest cardinality. Say $x\in A$, $y\notin A$ are its defining pair. Suppose $x'\ne x$ is another member of $T$ in $A$. Choose a minimum cut $B$ for $x,x'$ containing $x$ and excluding $x'$.
+
+If $y\notin B$, then $A\cup B$ separates $x,y$ and $A\cap B$ separates $x,x'$. Submodularity and the two minimal values force $A\cap B$ to be minimum for $x,x'$, a contradiction. If $y\in B$, use $B\setminus A$ for $x,y$ and $A\setminus B$ for $x,x'$ and argue identically. Hence $A$ isolates $x$ among $T$ and has value at most $b$.
+
+Translate $A$ to one such side $A_t$ for every $t$. If two sides for distinct terminals overlap, each difference still isolates its own terminal. In particular it still separates that terminal from its defining partner. The difference inequality forces equality for both minima and gives a smaller side. Thus the $A_t$ are disjoint. If each contained an additional element, the complement of $T$ would have at least $|T|$ elements. Therefore all are singletons. \qed
+
+\boxnote{The hypothesis on the number of patterns eliminates a possible loss. Isolating a terminal could otherwise leave auxiliary patterns attached to it. We need a bound for the singleton itself.}
+
+
+\partpage{05}{THE KERNELS}{Reducing four inputs to two triples}
+Suppress the copy factor for the rational calculations. Write
+\[
+ E_j=U_1\cap U_2\cap U_j,\qquad F'_j=U_1+U_2+U_j\quad(j=3,4).
+\]
+\thm{Lemma 4}The three kernels are
+\[
+       K_1=0,\qquad K_2=E_3\oplus E_4,\qquad K_3=F'_3\cap F'_4 .     \tag{6}
+\]
+Moreover $L(E_3)+L(E_4)=L(K_2)$ and $L(F'_3)+L(F'_4)=L(W)$.
+
+\emph{Proof.} Rows 3 and 4 use distinct letters everywhere, so $U_3,U_4$ are complementary even integrally in their common tensor basis. With their projections write $J=P_4-P_3$. Identify the last two initial quotients with $W$ via the diagonal. The first column becomes a split graph, and eliminating it leaves the next two maps
+\[
+               x\mapsto(-q_1Jx,q_2x),\qquad x\mapsto(q_1x,0)
+\]
+with $q_i$ the quotient by $U_i$. Hence $K_2=U_2\cap JU_1$, $K_3=U_1+JU_2$. Fullness follows. The inclusions $E_3\oplus E_4\subseteq K_2$ and $K_3\subseteq F'_3\cap F'_4$ follow from the signs of $J$ and $J=\pm I\mp2P_j$.
+
+To verify equality, split integrally by control basis words of signed imbalances $y,z$ in the $A,B$ basis. Let $M_0=m+1$, $H=[(M_0+y+z)/2]$, $s=[(M_0-y+z)/2]$ with brackets clipping to $[0,M_0]$. In the data block $A_t$ spans words with fewer than $t$ copies of $B$, and $B_t$ spans the rest. Replacing $B$ by $C$ leaves the low span unchanged and gives the high span $C_t$. The four inputs restrict to
+\[
+                    A_H,\quad A_{M_0-H},\quad B_s,\quad C_{M_0-s}.
+\]
+Put $h=\min(H,M_0-H)$, $k=M_0-h$. If $s\ge k$, then $A_k\cap B_s=0$. An element of $A_h$ whose $J$-image lies in $A_k$ therefore has zero $B_s$ projection. Using $J^2=1$ handles either order of the two low spans. This yields $K_2=A_h\cap C_{M_0-s}$. For $s\le h$ interchange the two high spans. In both cases $K_2$ has dimension $f(h)-f(\min(s,M_0-s))$ for $f(t)=\sum_{0\le j<t}\binom mj$, by counting the surviving levels in the corresponding basis.
+
+\partpage{06}{THE MIDDLE INTERVAL}{Why there are no other rational kernel terms}
+In the remaining case $h<s<k$, each triple intersection is zero. We recall why $K_2$ vanishes there as well. The case $h=0$ is immediate. With $\pi$ the quotient by $A_k$, the second cokernel is that of
+\[
+             2\pi P_3|_{A_h}:A_h\longrightarrow (\Q^2)^{\otimes m}/A_k.
+\]
+Indeed eliminating $q_2$ gives the quotient by $U_1+JU_2$, and $J$ can interchange the two thresholds. The source and target have the same dimension. Omitting the two for the moment, lift along $B_s\to V_{\rm data}/A_k$ and then along $P_3$. This gives the quotient by $C_{M_0-s}+A_h+(B_s\cap A_k)$. Expanding $B=C-A$ gives, up to signs, subset inclusion
+\[
+ Z_{T,S}=\one_{T\subseteq S},\quad h\le |T|<M_0-s,\quad s\le |S|<k .
+\]
+These level intervals are reflections about $m/2$. The determinant formula [K, Section 5] with $u=M_0-s-h$, $v=s-h$ is
+\[
+ |\det Z|=\prod_{j=0}^{h-1}
+ \left(\prod_{i=0}^{u-1}\frac{(h-j+v+i)!\,i!}{(h-j+i)!\,(v+i)!}\right)^{
+                  \binom mj-\binom m{j-1}}>0 .                       \tag{7}
+\]
+For clarity, split subset space into the orthogonal raising chains starting at level $j$ in the kernel of deletion. There are $\binom mj-\binom m{j-1}$ chains ending at $m-j$ [K]. With deletion coefficient $r$ at level $j+r$, inclusion from level $b'$ to $a'$ has entry $\binom{b'-j}{a'-j}$. The change-of-basis volumes cancel by reflection. Truncated chains starting at $j\ge h$ give a unit Pascal determinant. For $a=h-j>0$, factor
+$\binom{a+v+i}{a+r}=\binom{a+v+i}a\binom{v+i}r/\binom{a+r}a$
+and use $\det[\binom{v+i}r]=1$ by consecutive differences. This gives (7).
+
+Thus the second map is onto in the middle case and has equal source and target dimensions in that sector. This finishes $K_2$. The tensor of the plane alternating forms makes each majority space its own perpendicular, since forced majorities overlap. Hence $F'_j=E_j^\perp$. As $\dim K_3=D-\dim K_2$ before copying, the other inclusion is equality. The integral assertions follow from the integral splitting by rows 3 and 4. \qed
+
+
+\partpage{07}{PROOF OF THEOREM 1}{The two kernel contributions fit together}
+Take the triple $1,2,3$ in the $A,B$ tensor basis, or the triple $1,2,4$ in the $A,C$ data basis with $A,B$ controls. For any basis word let $X,Y,Z$ count first letters minus second letters within the respective blocks. Form four scores
+\[
+        X+Y+Z,\qquad X-Y-Z,\qquad -X+Y-Z,\qquad -X-Y+Z.
+\]
+Each is odd and their sum is zero. Use as $\Omega$ the 14 sign patterns other than the two constant ones. Group the basis words and their copy factors by pattern, allowing empty blocks. Each sign-positive side is a majority space in our orbit. So is its complement in this basis. Put $H_*=\bar f(U_1)$ and $F_*=\bar f(W)$. Each of the four cuts in Section 3 therefore has value $2H_*-F_*$.
+
+\hd{The action on the patterns}
+Take as terminals the eight patterns with one or three positive signs. Even numbers of block flips permute the four scores transitively, by multiplying their coefficient triples componentwise. Flipping all three blocks negates the scores. All these flips act in $\sym$ in the chosen basis, up to signs on vectors. They preserve $\lambda$ and act transitively on the eight terminals. Any two terminals differ on some cut, and there are only six remaining patterns.
+
+$E_j$ is the single pattern positive on the three chosen scores. The complement of the opposite pattern spans $F'_j$. Simultaneous reversal of all blocks therefore identifies the complement of the first pattern with the latter space. By Lemma 3,
+\[
+             \bar f(E_j)+\bar f(F'_j)-F_*\le 2H_*-F_* .
+\]
+Now apply (5) to $E_3,E_4$ and to $F'_3,F'_4$ using Lemma 4. This gives
+\[
+               \bar f(K_2)+\bar f(K_3)\le 4H_*-F_* .
+\]
+This is exactly (4) averaged over the orbit, with $K_1=0$. The reference cost is invariant. Summing over the primes gives (3). \qed
+
+\boxnote{There is an equality test. The average excess times $N$ is the sum of four nonnegative quantities. Two are the gaps in the singleton bounds and two are the averaged lengths in (5) for the indicated pairs. Equality requires every one of these losses to vanish.}
+
+\partpage{08}{THE ARITHMETIC TEST}{A smaller explicit failure}
+Let $X,Y,Z$ now be independent fair sign sums of lengths $m,b,c$. Define
+\[
+ \rho=\Prb(X>|Y|+|Z|),\qquad \delta=\Prb(|Y+Z|<X\le |Y|+|Z|).
+\]
+The reference formula of [K, Section 6] is unchanged. With $g=(X-1-Y-Z)/2$ on the event in the expectation, it reads
+\[
+ \imr_{\Lambda_0}=\rho+
+ 2\E\left[\one_{\{Y,Z>0,\ X>Y+Z\}}\bits
+            \frac{(g+Y+Z)!\,g!}{(g+Y)!\,(g+Z)!}\right].              \tag{8}
+\]
+Here $\rho$ counts the rank on which multiplication by two contributes. The second term comes from (7). Summation by parts replaces each power $\binom mj-\binom m{j-1}$ by the weight $\binom mj$ times the log ratio of consecutive bases, giving the factorials in (8). The two equal contributions come from the two common signs of the controls. In the outer sectors of Section 5 the projected image is primitive before multiplication by two [K, Section 3].
+
+The rank gains are $1,1-\delta,\delta$. Indeed by Sections 5--6 the sector dimension of $K_2$ is $f(h)-f(\min(h,s,M_0-s))$. Dividing by $2^m$ turns this into the probability that $X$ lies above $|y+z|$ and at most $\max(|y+z|,|y-z|)=|y|+|z|$. The last column now uses only row 1. Rows 1 and 2 are forced, and averaging rows 3 and 4 maximizes entropy. The optimal rows and resulting budget are
+\[
+ \begin{array}{ccc}
+ 1/2-\delta&0&\delta\\
+ 0&1/2&0\\
+ 1/4+\delta/2&1/4-\delta/2&0\\
+ 1/4+\delta/2&1/4-\delta/2&0
+ \end{array}
+ \qquad
+ \B=4+H_2(1/2-\delta)+\tfrac12 H_2(2\delta) ,                       \tag{9}
+\]
+where $H_2$ is binary entropy in bits.
+
+\thm{Corollary 5}For $(m,b,c)=(39{,}327,7{,}120,7{,}120)$, the integer certificate of Section 18 gives
+\[
+ 5.26687643\le\imr_{\Lambda_0}\le5.26687646,\qquad \B\le5.26682594.
+\]
+At least one relabeling exceeds its budget by more than $0.00005049$ bits per dimension, on every lattice. Under symmetry they all do. By [K, Section 7] the cost grows as a positive multiple of $\sqrt n$ along fixed positive limiting block proportions, whereas (9) is bounded. The obstruction thus persists at all sufficiently large odd lengths.
+
+
+\partpage{09}{AN ABSTRACT EXTENSION}{The exact hypotheses on a local model}
+We now ask whether infinite-dimensional arithmetic structures could evade the comparison while matching all finite rational ranks. We use the following part of the framework described in [U, Definitions 2.1, 5.1 and 5.2]. We give the assumptions explicitly. The intersection condition in Section 10 is an additional hypothesis.
+
+\hd{Global and local structures}
+Globally let $W$ be a rational vector space of measured dimension one. Distinguished subspaces of finite powers are closed under sums, intersections, direct products and images and preimages by scalar matrices. Dimension is additive for such exact sequences, and strictly increases with strict inclusion.
+
+At $p$ use a module $o$ inside the local structure, and write $\ell(A/B)$ for the possibly real relative length of a distinguished inclusion $B\subseteq A$. Use additive lengths on chains, zero detecting equality, and the usual image formula
+\[
+     \ell((tA+B)/B)=\ell\big(A/(A\cap t^{-1}B)\big)
+\]
+for integer matrices $t$. A submodule of finite colength will be called cofinite. All the finite operations used below are distinguished. The increasing realization $\spc$ into powers of $o$ preserves products and satisfies
+\[
+ \spc(X\cap t^{-1}Y)=\spc X\cap t^{-1}\spc Y,\qquad
+ t\spc X\subseteq\spc(tX).
+\]
+Use $\spc W=o$, $\spc 0=0$, and for $B=\spc X$ require
+$\ell(B/pB)=\dim X$ and $qB=B$ for $q$ prime to $p$.
+
+These rules follow in the mass-one setting of [U] from (D1)--(D4), purity, $p$-typicality and (A4). In detail, rank zero and purity give $\spc0=p\spc0$, so (T8) gives zero. Full rank gives $o=\spc W+po$, hence $o=\spc W+p^ko$ for every $k$ and (T8) gives equality. Pullback through a nonzero scalar now implies injectivity on $o$.
+
+\hd{The inequality}
+Assume (A5) on the specified tests, in bits. In (1) the $a_i$ are measured dimension gains and $c_p$ is the sum of the lengths
+$\ell(\spc S_i/(\spc S_{i-1}+F_i o))$. They are already normalized. We will use this bound also on two complementary marked spaces with sole column $(1,1)^\mathsf T$.
+
+
+\partpage{10}{A RIGIDITY CRITERION}{One average of higher intersections}
+Work first in the global structure alone. Let $r=(n-1)/2$ and let $d_H$ be Hamming distance. Suppose $U_u\cap U_v=0$ whenever $d_H(u,v)=n$. For each ternary word $z$ set
+\[
+        X_z=\bigcap_{w:\ d_H(w,z)\le r}U_w,\qquad
+        \beta=3^{-n}\sum_{z\in\{A,B,C\}^n}\dim X_z .                     \tag{10}
+\]
+\thm{Theorem 6}Always $\beta\le 2^{-n}$. Equality forces the whole rational majority arrangement with a common copy space. In the arithmetic setting of Section 9 at $n=53{,}567$, the inequality is strict. Under transitive symmetry preserving distances and ranks it is enough to measure a single ball. No symmetry is needed for the average statement.
+
+\emph{Proof.} A frame chooses two letters at each site, giving $D$ binary words. In the template the tensor line for $z$ lies in $X_z$, since each center agrees with it on a strict majority. In any arrangement the $X_z$ in one frame sum directly. Indeed each pair of opposite centers partitions the frame into the two balls of radius $r$, and the corresponding two spaces are disjoint. These cuts separate distinct words $i,j$. If $d_H(i,j)>r$ use center $i$. Otherwise flip $r$ positions on which $i,j$ agree to obtain a separating center. Apply the cuts successively to any vanishing sum to isolate each term.
+
+Thus the sum of these dimensions in each frame is at most one. Averaging over the uniform frame proves the bound on $\beta$, attained in the template. Equality forces direct spanning in every frame. Also every $U_w$ is its indicated coordinate sum in any frame containing $w$, because the two opposite sums exhaust $W$ and lie in disjoint spaces.
+
+\hd{The three coordinates on an edge}
+Fix all letters but one. The three resulting $X$ spaces lie in the same two-coordinate span. To see this, take the frame of the first two words $i,j$ and intersect the spaces of all centers in it within $r$ of both. Each such center also lies within $r$ of the third word. The intersection is $X_i\oplus X_j$. Indeed the allowed centers on the remaining $2r$ sites are precisely the ball of radius $r-1$ about the fixed letters. Any different remaining word has distance at least $r+1$ from some full center by choosing the free letter opposite it and maximizing the distance on the other sites. For $n=1$ use the empty intersection $W$.
+
+\partpage{11}{RECOVERING THE TENSOR}{Consistency around every square}
+Each pair on an edge is disjoint by the frame decomposition and spans the same plane by the preceding argument applied in each order. The three dimensions are equal. By connectivity every $X_z$ has dimension $1/D$, and all the $U_w$ have dimension $1/2$.
+
+In the $A,B$ cube orient each edge $i\to j$ by changing $A$ to $B$. Let $Y_{ij}$ denote the coordinate with $C$ instead. Its two projections identify it with both endpoints. Thus $Y_{ij}$ is the graph of an isomorphism $T_{ij}:X_i\to X_j$. Use the inverse for a reversed edge.
+
+\hd{Why the identifications agree}
+On a square denote the four coordinates by $00,10,01,11$. The coordinate with two $C$ letters belongs to each of
+\[
+        X_{C0}\oplus X_{C1},\qquad X_{0C}\oplus X_{1C}.
+\]
+Its projection to $X_{00}$ is an isomorphism, by projecting twice along edges. For any $x\in X_{00}$ the $11$ component is therefore both
+\[
+ T_{10,11}T_{00,10}x \quad\text{and}\quad T_{01,11}T_{00,01}x .
+\]
+The two composites agree. Any path in a cube reduces to an ordered path by commuting different flips and cancelling successive equal flips. Thus all edge identifications are consistent.
+
+Fix a spanning tree and form the distinguished space
+\[
+ M=\{(x_i)\in\textstyle\prod_i X_i:\ x_i+x_j\in Y_{ij}
+                                      \text{ on each tree edge}\}.
+\]
+A value at any root extends uniquely, so each projection $M\to X_i$ is an isomorphism and $\dim M=1/D$. The integer evaluation map
+\[
+ e:M^D\longrightarrow W,\qquad (x^{(i)})_i\longmapsto\sum_i x^{(i)}_i
+\]
+is a global isomorphism. In these coordinates $Y_{ij}$ is the diagonal on its edge, including edges outside the tree.
+
+More generally a word with $s$ copies of $C$ gives the diagonal on its entire $2^s$-vertex face. For $s\ge2$ split on any $C$ position. The space lies in the sum of the two smaller face diagonals by induction. Each edge of the face lies in a half for some such split, so all components agree. Projection onto a vertex is onto by successive edge projections. This identifies every $X_z$, and the frame sums give precisely the claimed majority spaces.
+
+
+\partpage{12}{THE ARITHMETIC EXTENSION}{Constructing a common reference module}
+Assume now the local rules of Section 9 and $\beta=2^{-n}$. We build a reference module inside $o$ at each prime. It will work at once for all 24 tests.
+
+\hd{The integral cost of a frame is finite}
+For opposite centers the marked spaces $A',B'$ are complementary. The diagonal test in Section 9, using the difference of slots, gives
+\[
+                  \ell\big(o/(\spc A'+\spc B')\big)<\infty .
+\]
+If $Y$ is a coordinate sum in that frame, the split
+\[
+ \spc Y\cap(\spc A'+\spc B')=
+       \spc(Y\cap A')+\spc(Y\cap B')
+\]
+is exact. To see this, impose $y=a+b$ on $Y\oplus A'\oplus B'$. All global solutions have $a,b\in Y$ because $Y$ is coordinate. Realization preserves this system of equations by the pullback rule, so all integral solutions satisfy the same containments.
+
+The left side is cofinite in $\spc Y$. Repeated splitting by the finitely many opposite tests separates every pair of coordinates. Consequently for every subset $J$ of a frame,
+$\bigoplus_{z\in J}\spc X_z$ is cofinite in $\spc(\bigoplus_{z\in J}X_z)$. Directness follows by realizing the kernel of summation.
+
+In particular each pair of the three coordinates on an edge lies in a frame, so its integral sum is cofinite in the realization of the same plane.
+\hd{The local copy module}
+Let $B=\spc M$. Its elements are exactly the integral tuples satisfying these edge constraints, by pullback. Projection of an edge relation onto the first coordinate has domain
+\[
+                  \spc X_i\cap(\spc Y_{ij}+\spc X_j),
+\]
+cofinite in $\spc X_i$, and likewise at the other end. Both projections are injective by the zero intersections. On rooting the tree, require the value at each child to extend to its subtree. Inductively this costs finite length, since inverse images of cofinite conditions have finite colength by the image formula. Intersect the finitely many conditions at each vertex. Rerooting shows that $B$ projects cofinitely onto every $\spc X_i$. Thus $N_0=e(B^D)$ is cofinite in $o$, by the frame argument above. The local restriction of $e$ is injective by pullback.
+
+\partpage{13}{LOCAL COMPARISON}{Why one reference works for every test}
+For a template subspace $S\subseteq V^l$ of ordinary dimension $r$, choose integer columns $C_S$ giving a basis of $S\cap\Z^{Dl}$. Use the notation
+\[
+ S_M=e^l C_S M^r,\qquad L_S=e^l C_S B^r .
+\]
+Here $e^l$ means $l$ parallel evaluations. Globally this operation transports the entire rational template with a common copy space. Ordinary changes of rational basis work on $M$, so it preserves the subspace operations, and $\dim S_M=r/D$. Section 11 identifies all marked steps with the corresponding $S_M$.
+
+\hd{An exact intersection}
+We claim $L_S=\spc(S_M)\cap N_0^l$. Pull back through $e^l$ on $M^{Dl}$. The global condition is membership in $C_S M^r$, hence the local condition is membership in $\spc(C_S M^r)$. The primitive matrix $C_S$ has an integer left inverse $R$. Its image on $M^r$ is the fixed space of $C_S R$ in $M^{Dl}$. Pullback of that equation gives precisely $C_S B^r$. This proves the claim without assuming that realization commutes with arbitrary images.
+
+Consequently $f(S)=-\ell(\spc(S_M)/L_S)$ is finite. The reference lengths for each step are the ordinary reference lengths divided by $D$. Indeed, express the sum map in primitive source and target bases and take Smith form. Unimodular matrices preserve powers of $B$. Each nonzero diagonal entry $a$ contributes
+\[
+              \ell(B/aB)=v_p(a)\ell(B/pB)=v_p(a)/D
+\]
+by injectivity, additivity and the unit rule. Any integral splitting identity for the template reference carries over, by using its integral right inverse in primitive bases.
+
+\hd{Close the argument}
+The local kernel of each sum map is the graph over $\spc((K_i)_M)$ by pullback. The same calculation on $L_S$ uses the intersection just proved. The length proof of (4) therefore works with the left side replaced by $c_p-c_{\Lambda_0,p}$ for one template copy. Equation (5) holds by the identical addition argument. Now average the function on \emph{template} subspaces over the 24 relabelings. Section 7 gives (2) without any action on $o$. Summing with weights $\bits p$ contradicts (A5) by Corollary 5. \qed
+
+
+\partpage{14}{A POSITIVE CONSTRUCTION}{Keeping the symmetry by sampling sites}
+Keep the same labels and the same tensor factors. Put $k=\min(n,327)$ and take one copy of $V$ for each $k$-subset $S$ of the sites. In that summand use majority on $S$ alone, with every remaining site unrestricted. Write
+\[
+ \widetilde W=\bigoplus_{|S|=k} V,\qquad
+ \widetilde U_w=\bigoplus_{|S|=k} U_{w|S}\otimes V_{S^c}.
+\]
+Use the standard lattice throughout. This is a direct sum over \emph{all} subsets of the given size. There is no random choice in the representation.
+
+\thm{Theorem 7}For every odd $n$ this construction has full $S_3^n\rtimes S_n$ symmetry and satisfies (1) for every full integer column test. Each input has half rank. Every pair of inputs has normalized intersection dimension within $0.014027$ of its original value, uniformly in $n$ and in the labels.
+
+\emph{Proof of arithmetic compatibility.} Independent site actions use the integral generators of Section 2. A site permutation also permutes the summands by their subsets. These give the stated group action.
+
+Every computation splits across the summands, including each saturation. Within a summand it is a direct sum of $2^{n-k}$ identical computations on $k$ sites. Fullness holds on each summand. By [F, Theorem 9] each has a feasible allocation paying for all its primes. For clarity, that result uses the determinant-one plane Gram matrix $\frac1{\sqrt3}\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$. The height per ambient dimension in bits is
+\[
+       \frac{\bits(4/3)}4\frac{k\binom{k-1}{(k-1)/2}}{2^k}
+                         \ \le\ 0.74910608<3/4 .
+\]
+The expression increases at successive odd lengths. Kernel heights are nonnegative by the invariant minimum argument of [F, Lemma 8]. For later use, the row determinant estimate there yields a feasible $w$ with
+\[
+ \imr\le l h_k+\sum_{ji}w_{ji}\bits|v_{ji}|
+                  +\tfrac12\sum_{i:a_i>0}a_i\Ent_2(w_{\cdot i}/a_i),
+\]
+where $h_k$ is the displayed height and $\Ent_2$ denotes Shannon entropy. Put $Z=-\sum_{ji}w_{ji}\bits w_{ji}$. The sum of weighted entropies equals $Z+\sum_i a_i\bits a_i\le Z$. Grouping by rows gives $Z\ge l/2$. Thus the right side is at most the budget of this allocation plus $l(h_k-3/4)$.
+
+Average the allocations with equal weights. Row and column sums are correct by additivity of rational ranks. The normalized arithmetic costs average exactly. The entropy term is concave, so the averaged allocation pays at least that much. This proves (1).
+
+\partpage{15}{UNIFORM ERROR}{How much a pair of words remembers}
+In a common adapted basis for two labels $u,w$, let $z_i=1$ for agreement and $-1$ for disagreement. With $x$ a uniform sign vector and $f_n$ the sign of its sum, the normalized intersection rank is
+\[
+        \tfrac14(1+\E[f_n(x)f_n(zx)]).
+\]
+Expand $f_n$ in products of signs, an orthonormal basis on the cube. Let $W_j(n)$ be the sum of squared coefficients at degree $j$. By permutation symmetry the correlation equals
+\[
+ \sum_j W_j(n)K_j(z),\qquad
+ K_j(z)=\binom nj^{-1}\sum_{|T|=j}\prod_{i\in T}z_i .
+\]
+Sampling a uniform $j$-subset of a uniform $k$-subset gives a uniform $j$-subset of all sites. The modified correlation therefore uses exactly the same $K_j$ with weights $W_j(k)$.
+
+\hd{The mass in higher degrees}
+Only odd degrees occur. For $n=2a+1$ and $j=2s+1\le n$ the majority formula [O] gives
+\[
+ W_j(n)=\frac{2a+1}{2s+1}
+  \left(\frac{\binom{2a}a}{4^a}\right)^2
+  \frac{\binom as^2}{\binom{2a}{2s}} .
+\]
+Indeed half the difference on flipping one specified bit is the tie indicator on the others. Conditional on a tie, the mean product of $2s$ bits is the coefficient of $t^{2s}$ in $(1-t^2)^a$ divided by $\binom{2a}{2s}$. Square the coefficient and count the $j$-sets.
+
+For fixed $j$ the successive ratio is
+$\frac{(2a+3)(2a+1-2s)}{(2a+2)(2a+2-2s)}<1$.
+By the central binomial asymptotic the limit is
+$\frac{2}{\pi}\frac{\binom{2s}s}{4^s(2s+1)}$.
+Both weight vectors sum to one. Thus their $\ell^1$ distance is twice the mass of $W(n)$ above $k$. Since $|K_j|\le1$, the rank error when $n>327$ is bounded by
+\[
+       \tfrac12\sum_{j>327}W_j(n)
+          \le \tfrac12-\frac1\pi\sum_{s=0}^{163}
+                    \frac{\binom{2s}s}{4^s(2s+1)}<0.014027 .          \tag{11}
+\]
+Section 18 gives the numerical check. For smaller lengths the error is zero. \qed
+
+\partpage{16}{THE EXACT BOUNDARY}{Why matching neighbors matters}
+Theorem 7 controls every pair, including pairs at Hamming distance one. It also controls ranks of linear tests using two labels many times. Suppose a scalar matrix produces $l$ outputs from independent inputs of three types, unrestricted vectors and vectors from $U_u$ or $U_w$. Let $R$ be the span of the unrestricted columns. In the coefficient space modulo $R$, let $P,Q$ be the spans of the remaining columns of each type.
+
+If the normalized pair rank is $\alpha$, the image rank divided by one ambient dimension is
+\[
+       \dim R+\tfrac12(\dim P+\dim Q)-\alpha\dim(P\cap Q).
+\]
+Indeed after quotienting by the full columns the two images intersect in $(P\cap Q)\otimes(U_u\cap U_w)$, by adapted bases. Thus the error is at most $0.014027\,l$. This estimate does not control arbitrary expressions using three or more labels.
+
+\hd{Exact agreement in a natural class}
+Allow finite direct sums of copies with a different increasing Boolean rule $f:\{-1,1\}^n\to\{-1,1\}$ in each copy. A basis word is selected if $f$ accepts its matches with the label. Increasing rules give intrinsic spaces, since changing a second basis vector can add only words with more matches. This class includes the construction of Section 14.
+
+\thm{Proposition 8}If all half ranks and all intersection ranks for labels differing at one site agree exactly with the original values, each rule is majority.
+
+\emph{Proof.} For a neighbor differing at $i$, the normalized size of the symmetric difference of the two coordinate subsets is the flip probability $\Prb(f(x)\ne f(x^{(i)}))$. This is determined after averaging by the two ranks minus twice the intersection rank. For an increasing rule the flip probability is $\E[f(x)x_i]$ by conditioning on the other signs. Hence total influence satisfies
+\[
+         \sum_i \E[f(x)x_i]=\E[f(x)\textstyle\sum_i x_i]
+                                   \le \E|\textstyle\sum_i x_i| .
+\]
+Majority attains the maximum, uniquely since there are no ties. Exact neighbor data attain it on average, forcing equality in every summand. \qed
+
+At the witness length Corollary 5 now excludes \emph{every} lattice in this class with exact neighbor data. Whether arbitrary representations can preserve just the pair ranks while satisfying the arithmetic bound remains open here.
+
+
+\partpage{17}{A RECOVERABLE EXACT PART}{What survives inside a larger model}
+The sampled representation alone loses every intersection in (10) when $n>k$. Fix a binary frame containing $z$. In a summand for $S$, each basis word can be excluded by a center differing from $z$ on at most $(k+1)/2$ sites. Simply force that many mismatches with the basis word inside $S$ and use $z$ elsewhere. Since $(k+1)/2\le r$, intersecting over the centers leaves zero.
+
+\thm{Theorem 9}For every odd $n>327$ there is a finite integral representation satisfying (1) and full symmetry, with the pair guarantee of Theorem 7, from which the exact majority arrangement can be recovered by sums and intersections alone, up to copies.
+
+\emph{Proof.} Write $h_j$ for the height formula in Section 14 at length $j$. Mix an ambient dimension share $t$ of ordinary full majority copies with $1-t$ of the sampled system at $k=327$. Use whole copies by clearing denominators. Choose any rational $0<t<1$ with
+\[
+                   t h_n+(1-t)h_k\le 3/4 .                           \tag{12}
+\]
+Such $t$ exist because $h_k<3/4$. In each summand the proof of [F, Sections 10--11 and 15] gives an allocation with cost at most its budget plus $l(h_j-3/4)$, even when this last term is positive. Indeed the kernel heights are nonnegative, and the determinant estimate leaves at least $3l/4$ bits for input heights. Average as in Section 14. Equation (12) cancels the excess. Pair errors are multiplied by $1-t$.
+
+For the resulting inputs $U'_w$ take
+\[
+          R=\sum_z\ \bigcap_{d_H(w,z)\le r} U'_w .
+\]
+The sampled part contributes zero. The ordinary part contributes the full span of its tensor lines. Thus $R$ is exactly the ordinary summand, $\dim R/\dim W'=t$, and $R\cap U'_w$ gives the original arrangement on it. Symmetry preserves $R$ and the integral lattice splits across this sum. \qed
+
+\boxnote{At $53{,}567$ factors $t=1/10{,}000$ gives average height below $0.749990$. Using $k=1$ instead permits $t=73/1000$ with height below $0.747469$, relinquishing the stated pair guarantee. Both recover the exact arrangement. In both, the normalized arithmetic inequality fails on the recovered summand.}
+
+\partpage{18}{REPRODUCIBILITY}{Integer bounds and small lattices}
+\hd{The certificate}
+In \texttt{certificate.py} retain endpoints of absolute value at most 1401. Round each binomial probability down at denominator $2^{80}$. The missing probability is one minus the product of the three retained masses. This bounds the omitted error for $\rho,\delta$. On the event in (8) the factorial ratio decreases with $g$, so its logarithm is at most $\bits\binom{Y+Z}{Y}\le b+c$. The two signs in (8) are disjoint. Thus $(b+c)$ times the missing probability suffices for the expectation term.
+
+To enclose $\ln r$ for $1\le r\le2$, sum $2t^i/i$ over odd $1\le i\le31$ with $t=(r-1)/(r+1)$. The geometric remainder is at most $3/3^{33}$. Divide intervals by the interval for $\ln2$ after removing powers of two. The program checks both endpoints certify each floor of $2^{32}\bits j$, handling powers of two directly.
+
+Use cumulative floors for log factorials. At $y+z=t$ use suffix sums over $x>t$ with shifts $\pm t/2,\pm(y-z)/2$ of $(x-1)/2$. Two differences each involve $\min(y,z)$ logarithms. Their rounding errors have the same sign, so the total absolute error per ratio is at most $\min(y,z)2^{-32}$. Round the two entropy arguments upward on a $2^{-28}$ grid within $[0,1/2]$. The code compares rational endpoints before formatting.
+
+\hd{Independent checks}
+\texttt{checks.py} compares 108 small walk computations with direct sums and 1,300 sampled pair correlations with direct counts. It checks the flips on the 14 patterns. It checks (12) at both stated shares and the small ball and edge formulas through nine sites. A separate elimination over $\F_2$ intersects the constraints from every ternary ball for $(n,k)=(3,1),(5,3)$. It recovers dimensions $8,32$ respectively on one full copy and zero on every sampled summand. Bound (11) uses the alternating arctangent series in Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$.
+
+\texttt{lattices.py} independently projects to the row quotients and takes a Smith decomposition at each step. At $(3,1,1)$ it modifies just the two equal-control sectors. In each it requires both projections onto the complementary $B,C$ data majorities to have even $B^{\otimes3}$ coefficient in the $A,B$ basis. The ordinary index product 64 becomes
+\[
+            16\ \text{on 4 tests},\quad 64\ \text{on 12},\quad
+            256\ \text{on 8}.
+\]
+The total change is $+8$ bits before normalization. Each individual change agrees with the kernel formula (4).
+
+\partpage{19}{INTERPRETATION AND SOURCES}{What remains possible}
+\hd{A symmetric example that mixes the copies}
+At $n=3$ identify $V\otimes V^*$ with endomorphisms. Take the integral matrices whose trace is zero modulo five. This lattice is invariant under conjugation by every integral symmetry, including site permutations. Its index is five, whereas a product of the standard $V$ lattice with a lattice in $V^*$ has relative covolume an eighth power in $\Q$. The action really does allow more lattices. For $m=b=c=1$, direct calculation gives step indices $(5,1,1)$ in place of $(1,1,1)$.
+
+\hd{A narrower reconstruction problem}
+The four-space test obstructs the exact rational majority representation. Theorem 6 shows exactly why the higher intersections matter. With disjoint opposite labels, the largest possible average dimension of the intersections in (10) forces the full tensor arrangement. The arithmetic axioms give no reason to assume that this maximum is attained. The positive construction keeps the row inequality and full site symmetry at the cost of changing the marked spaces.
+
+A sharper target is to impose the exact pair ranks on arbitrary subspaces without prescribing the higher intersections. Proposition 8 explains why varying a monotone rule on each tensor copy cannot do this. The arguments here leave general arrangements open. No Gaussian filtration, Frobenius descent or identification with an unpublished theory follows from the sampled construction.
+
+\hd{References and dependencies}
+{\small
+\textbf{[F] MathSlop.} \href{https://github.com/jacobalansussman/mathslop/tree/dde6d4e7074f1ac17060b59b119c9bc6e9248dce/papers/abc-reconstruction/adelic-geometry}{One height across all primes}. Sections 9--15 give the height argument and the positive result used in Section 14.
+
+\textbf{[K] MathSlop.} \href{https://github.com/jacobalansussman/mathslop/tree/b9ac3fc703550a4468c6297a094ff9543ff4ff42/papers/abc-reconstruction/kernel-obstruction}{Four spaces break the bound}. Sections 3--7 give the determinant and walk computations for the standard lattice.
+
+\textbf{[R] MathSlop.} \href{https://github.com/jacobalansussman/mathslop/tree/821613fa31196cd8ded3da8fc3d4598231df8c66/papers/abc-reconstruction/residue-ranks}{What survives reduction}. The adapted lattice and the rigidity question motivate this note.
+
+\textbf{[U] Ulam.AI.} \href{https://www.ulam.ai/archive/shtukas-over-spec-z.pdf}{Shtukas over $\operatorname{Spec}\Z$}. Definitions 2.1, 5.1 and 5.2. Exposition of the public formal development. See also the \href{\repo/residue-ranks/Sources.md}{source guide} in [R].
+
+\textbf{[C] C. Chekuri and K. Quanrud.} \href{https://arxiv.org/abs/2103.12908}{Isolating Cuts, (Bi-)Submodularity, and Faster Algorithms for Global Connectivity Problems}. Background on isolating cuts.
+
+\textbf{[O] R. O'Donnell.} \href{https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf}{Analysis of Boolean Functions}, 2021 edition. Chapters 2 and 5 on influences and the Fourier coefficients of majority.
+\par}
+\end{document}

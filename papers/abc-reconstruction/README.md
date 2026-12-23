@@ -46,6 +46,12 @@ The unrestricted extension beyond 327 factors fails in the finite majority model
 
 The first reductions at 77 primes already exclude the 65,535-factor example. Exact independent Gaussian pair laws and Frobenius invariance can coexist with failure of the joint arithmetic estimate. Adapting the integral lattice restores the inequality on the four chosen inputs. A separate rigidity theorem explains which factor symmetries prevent that repair in the tensor model.
 
+## Symmetry and the choice of lattice
+
+[Integral representations](integral-symmetry/) · [PDF](integral-symmetry/Symmetry.pdf) · [Integer certificate](integral-symmetry/source/certificate.py) · [Checks](integral-symmetry/source/)
+
+The ordinary lattice minimizes the average over 24 relabelings at every prime, even if symmetries mix the copies. At 53,567 factors no single lattice works for all 24. The draft also gives a criterion for reconstructing the exact tensor arrangement from higher intersections. A modified family has full symmetry and satisfies the arithmetic inequality at every odd length, with all normalized pair intersection ranks within 0.014027 of the original values. An exact component can be recovered inside this family, though the bound can fail on that component.
+
 ## Application to odd perfect numbers and learning
 
 [Where the prime factors go](cancellation/) · [PDF](cancellation/Prime-mergers.pdf) · [Exact checks](cancellation/source/checks.py)
