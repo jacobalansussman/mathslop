@@ -1,0 +1,6 @@
+FM36 Pell-terminal checks: PASS
+exact Pell recurrence checks: 1001
+matrix return orders mod 2M: M=60:T=6, M=816:T=72, M=197376:T=16512
+M=60 prime-x return indices through 300: [6, 30, 90]
+simultaneous prime-x / prime-power-y hits through 300: 0
+scope: finite exact checks; no formal verification or OPN claim
