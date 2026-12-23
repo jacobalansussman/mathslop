@@ -1,0 +1,10 @@
+{
+  "guaranteed_ternary_count": {
+    "327": 327,
+    "329": 328,
+    "55001": 4249,
+    "65535": 4638
+  },
+  "quadrature_diagnostic": "0.0272516",
+  "analytic_value_rounded": "0.0272517"
+}

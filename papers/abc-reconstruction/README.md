@@ -34,6 +34,12 @@ The follow-up gives a proof of fixed-point descent after completion, answering t
 
 The next draft characterizes when local direct summands come from one rational plane. It extends the construction to measurable families, relates tensor comparison losses to the depth filtration, and proves the row-and-entropy bound in specified models, including the three-line majority family through 327 factors at odd lengths. The general Gaussian comparison remains open.
 
+## Four spaces break the bound
+
+[Kernel representations](kernel-obstruction/) · [PDF](kernel-obstruction/Four-spaces.pdf) · [Integer certificate](kernel-obstruction/source/certificate.py) · [Bounds](kernel-obstruction/source/certificate.json)
+
+The unrestricted extension beyond 327 factors fails in the finite majority model. At most three distinct majority spaces work at every odd length. Four suffice for failure at 55,001 factors. The minimum number of positions using all three letters needed for failure grows on the order of the square root of the length. The first failing odd length remains open.
+
 ## Application to odd perfect numbers and learning
 
 [Where the prime factors go](cancellation/) · [PDF](cancellation/Prime-mergers.pdf) · [Exact checks](cancellation/source/checks.py)

@@ -1,0 +1,482 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.91in,left=1in,right=1in,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr,microtype,hyperref}
+\newcommand{\urw}{/usr/share/fonts/opentype/urw-base35/}
+\setmainfont{P052}[Path=\urw,Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setsansfont{NimbusSans}[Path=\urw,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{sea}{HTML}{00665C}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{muted}{HTML}{516377}
+\definecolor{tint}{HTML}{E9F4F0}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Four spaces break the bound},pdfauthor={MathSlop research notes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea} MATHSLOP\quad / \quad ARITHMETIC GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}ABC RECONSTRUCTION\quad 05}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Research draft\enspace $\cdot$\enspace 23 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{ink}Four spaces break the bound\qquad\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.2pt plus 0.4pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\baselinestretch}{1.085}
+\newcommand{\partpage}[3]{\newpage\phantomsection\pdfbookmark[1]{#3}{s#1}
+{\sffamily\bfseries\color{sea}\small #1\quad / \quad #2\par}\vspace{2pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #3\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\thm}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\Z}{\mathbf Z}\newcommand{\F}{\mathbf F}\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathcal C}\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}\newcommand{\N}{\mathcal N}
+\newcommand{\rel}{\operatorname{rel}}\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\red}{\operatorname{red}}\newcommand{\Real}{\operatorname{real}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\src}[1]{\textcolor{muted}{\small [L#1]}}
+\newcommand{\repo}{https://github.com/jacobalansussman/mathslop/tree/main/papers/abc-reconstruction}
+\newcommand{\R}{\mathbf R}\newcommand{\E}{\mathbb E}
+\newcommand{\VP}{\mathcal V}\newcommand{\one}{\mathbf1}
+\newcommand{\Vol}{\operatorname{vol}}\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\op}{\mathrm{op}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Gr}{\operatorname{Gr}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\ATG}{\textsc{atg}}
+\newcommand{\bits}{\log_2}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dd}{\mathrm d}
+\begin{document}\color{ink}
+{\sffamily\bfseries\small\color{sea}KERNEL REPRESENTATIONS AND THE MAJORITY FILTRATION\par}
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{29}{34}\selectfont Four spaces break the bound\par}
+{\sffamily\large\color{muted}An exact obstruction to a uniform arithmetic entropy inequality\par}
+\vspace{6pt}
+
+Can the bound proved through 327 tensor factors in \emph{One height across all primes} extend to all odd lengths? For the three-line majority model we find a sharp distinction by the number of distinct input spaces.
+
+\boxnote{\thm{Main result}At most three distinct majority spaces always satisfy the row inequality, in any odd length and with arbitrary repetitions. Four distinct spaces suffice for failure. A fixed three-column computation has a normalized index growing on the order of $\sqrt n$ and a bounded entropy budget.}
+
+At length $55{,}001$ the example needs more than $5.3216$ bits per dimension. The best permitted allocation gives fewer than $5.2863$. At $65{,}535$ a single determinant contribution already beats the simpler universal upper bound of $5.5$. We give an asymptotic proof independent of computation and finite certificates using only integers and rational numbers. Neither length is claimed minimal.
+
+\hd{A criterion at every length}
+Count positions where the chosen words use all three lines. We give a sufficient bound on that count for any number of rows. The minimum count needed for failure grows on the order of $\sqrt n$. Sections 14--15 give explicit constants.
+
+\hd{Why the kernel matters}
+The first column produces a saturated graph. The second column sees a projection between two complementary integral subspaces. Its kernel controls the rank left for the last column. Its \emph{image lattice} also has torsion in the quotient, measured by a determinant on consecutive layers of the Boolean lattice. The rank alone loses this information.
+
+We compute the determinant by the raising and lowering operators on subsets. For three inputs a different calculation with an integral basis shows that the relevant inclusions are saturated. We also locate the primes that contribute to the growing defect.
+
+\hd{Scope}
+This is a research draft about a finite model introduced in MathSlop. The Lean framework that motivated it imposes further hypotheses. The counterexample concerns only (1) for the majority family. The new arguments have not been checked in Lean.
+
+\vfill
+{\small\sffamily\color{muted}MathSlop \enspace / \enspace AI-assisted research draft for Jacob A. Sussman's project\\
+\href{\repo/kernel-obstruction}{Paper source, exact certificates and verification programs}\par}
+
+\partpage{01}{PROBLEM}{Which inequality is at stake?}
+Let $n$ be odd, $D=2^n$, $V=(\Q^2)^{\otimes n}$, with its standard lattice $L=(\Z^2)^{\otimes n}$. Use the primitive lines
+\[
+           A=\langle e_1\rangle,\qquad B=\langle e_2\rangle,\qquad
+           C=\langle e_1+e_2\rangle.
+\]
+A word $w$ of length $n$ in these lines specifies $U_w$, the sum over $|S|>n/2$ of tensor products with the line $w_j$ in slots $j\in S$ and the whole plane elsewhere. In a basis adapted at every site this selects words with a strict majority of first vectors. Such bases can be unimodular. Thus $\dim U_w=D/2$ and the selected words form a basis of the saturated lattice.
+
+Given $l$ row spaces $U_j$ of this form and integer columns $v_i\in\Z^l$, start at $S_0=\bigoplus_j U_j$ and set
+\[
+ F_i x=v_i\otimes x,\quad S_i=S_{i-1}+F_iV,\quad
+ I_i=[L(S_i):L(S_{i-1})+F_iL],
+\]
+where $L(S)=S\cap L^l$. Require $S_{\mathrm{last}}=V^l$ after the last column. Each step starts with its predecessor saturated. Write $a_i=(\dim S_i-\dim S_{i-1})/D$ and $K_i=F_i^{-1}S_{i-1}$. Thus $a_i=1-\dim K_i/D$.
+
+\hd{The row inequality}
+Use bits throughout the arithmetic comparison. An allocation has $w_{ji}\ge0$ supported on $v_{ji}\ne0$, row sums $1/2$ and column sums $a_i$. The other half of each row is its initial diagonal column. The target [F, (4)] is
+\[
+ {\cal I}:=\frac1D\sum_i\bits I_i\ \le\
+ {\cal B}:=\max_w\left\{\frac l2+
+      \sum_{ji} w_{ji}\bits |v_{ji}|-\sum_{ji}w_{ji}\bits w_{ji}\right\}. \tag{1}
+\]
+Omit zero terms. The index logarithm adds the lengths at every prime, weighted by $\bits p$. Changing every internal basis by the same unimodular transformation leaves (1) unchanged.
+
+\thm{Theorem A}If there are at most three distinct $U_j$, (1) holds for every odd $n$ and every such computation.
+
+\thm{Theorem B}Four rows and three fixed columns can violate (1) for every sufficiently large odd $n$. The supremum of the positive excess per row has order $\sqrt n$.
+
+\thm{Theorem C}The minimum number of tensor positions using all three letters across the rows in a failing example has order $\sqrt n$ (Sections 14--15).
+
+\partpage{02}{THE CONSTRUCTION}{Four words and three columns}
+Split $n=m+b+c$ into a data block and two control blocks. From now on $m$ denotes the length of the data block. A letter in a block means the same line at every site of that block. The three columns on the right are applied from left to right.
+\[
+\renewcommand{\arraystretch}{1.18}
+\begin{array}{c|ccc|rrr}
+ &m&b&c&v_1&v_2&v_3\\ \hline
+ 1&A&A&A&1&0&0\\
+ 2&A&B&B&0&1&0\\
+ 3&B&A&B&1&1&1\\
+ 4&C&B&A&1&-1&1
+\end{array}
+\]
+The controls use only $A,B$. Split the lattice integrally by their individual standard basis words. Let $y,z$ be the numbers of $A$ choices minus $B$ choices in the two control words. All maps and saturations split over these summands. Consequently logarithms of indices add. A uniformly weighted control word makes $y,z$ independent symmetric walks of lengths $b,c$.
+
+In the data lattice $E=(\Z^2)^{\otimes m}$ write $N=2^m$ and $M=m+1$. Index the $A,B$ tensor basis by subsets $S$ of $[m]$, recording the positions of $B$. Write $A_t$ for the lattice with $|S|<t$, and $B_t$ for that with $|S|\ge t$. In the $A,C$ basis define $C_t$ by at least $t$ copies of $C$. The low part in that basis is again $A_t$ by triangularity.
+
+Let $[u]$ mean clipping an integer to $[0,M]$. Define
+\[
+          H=[(M+y+z)/2],\qquad L_0=[(M-y+z)/2].
+\]
+The parity of $n$ ensures integral thresholds. Direct counting of each majority condition gives the four saturated row lattices in this summand,
+\[
+              A_H,\qquad A_{M-H},\qquad B_{L_0},\qquad C_{M-L_0}.       \tag{2}
+\]
+The last two are complementary \emph{over the integers}. In the unimodular $B,C$ basis they select complementary sets of tensor words, since their count thresholds sum to $m+1$.
+
+\boxnote{The construction uses four majority words over the original three lines. No fourth line or extra input operation is needed. The last column ensures fullness even on the summands where the second column has a kernel.}
+
+\partpage{03}{KERNEL RECURSION}{The only index that can contribute}
+Write $P_B,P_C$ for the complementary integral projections in (2), and $J=P_C-P_B=1-2P_B$. Then $J^2=1$. Denote the maps to $Q_1=E/A_H$ and $Q_2=E/A_{M-H}$ by $q_1,q_2$.
+
+Identify the last two initial quotients together with $E$ by the diagonal isomorphism $z\mapsto(z\bmod B_{L_0},z\bmod C_{M-L_0})$. Its inverse adds the $C$-projection of the first lift and the $B$-projection of the second. The three columns in $Q_1\oplus Q_2\oplus E$ are therefore
+\[
+          (q_1x,0,x),\qquad(0,q_2x,Jx),\qquad(0,0,x).
+\]
+The first is a split graph, so $K_1=0$, $I_1=1$. Subtracting it leaves the second column $x\mapsto(-q_1Jx,q_2x)$. Thus the integral second kernel and its cokernel are
+\[
+       A_{M-H}\cap JA_H,\qquad E/(A_H+JA_{M-H}).                 \tag{3}
+\]
+For the cokernel, eliminate the second slot using surjectivity of $q_2$. The size of its torsion subgroup is the second index on this summand. The third column supplies all of $Q_1$ and so finishes surjectively even before the second image is saturated. Hence $I_3=1$.
+
+\hd{Reducing the cokernel further}
+Applying $J$ exchanges $H$ and $M-H$ in (3). Put $h=\min(H,M-H)$ and $k=M-h$. With $\pi:E\to E/A_k$, the cokernel is the cokernel of
+\[
+                 2R,\qquad R=\pi P_B|_{A_h}:A_h\longrightarrow E/A_k . \tag{4}
+\]
+Indeed $A_h\subseteq A_k$. The two ranks in (4) equal $f(h)$, where
+$f(t)=\sum_{0\le j<t}\binom mj$ for clipped $t$. For $r=\rank R$ the index equals $2^r$ times the product of the nonzero Smith factors of $R$. The rank increment still needed is $f(h)-r$.
+
+\hd{The outside cases}
+If $L_0\ge k$, then $A_h+C_{M-L_0}=E$ so $P_B(A_h)=B_{L_0}$, which projects primitively modulo $A_k$. If $L_0\le h$, use $-P_C$ in (4). Now $A_h+B_{L_0}=E$ and $C_{M-L_0}$ projects primitively in the $A,C$ basis. These two cases have no torsion for $R$ and $r=f(\min(L_0,M-L_0))$.
+
+\partpage{04}{THE MIDDLE CASE}{An inclusion matrix inside the kernel calculation}
+Suppose $h<L_0<k$. Then $B_{L_0}$ maps onto $E/A_k$. Lift the quotient for $R$ first to $B_{L_0}$ and then along $P_B$. This gives
+\[
+ \coker R \cong
+ E\Big/\big(C_{M-L_0}+A_h+(B_{L_0}\cap A_k)\big).
+\]
+Indeed the kernel of the first map is $B_{L_0}\cap A_k$ and the kernel of the second is $C_{M-L_0}$. In the $A,C$ basis the surviving rows have $h\le |T|<M-L_0$. The columns in the intersection have $L_0\le |S|<k$ in the $A,B$ basis. Expanding $B=C-A$ gives the matrix, up to row and column signs,
+\[
+       Z_{T,S}=\one_{\{T\subseteq S\}},\quad
+       h\le |T|<M-L_0,\quad L_0\le |S|<M-h.                    \tag{5}
+\]
+Here letters in a basis denote their specified primitive generators. The row and column intervals are reflections under $s\mapsto m-s$, so (5) is square.
+
+\thm{Example}Take $m=3$, $y=z=1$. Then $h=1$, $k=3$, $L_0=2$. Matrix (5) records which singleton lies in which pair. After ordering its columns it is
+\[
+                  \begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}.
+\]
+The determinant has absolute value $2$. Section 5 proves full rank in general. Here $r=f(1)=1$, so the sector index is $2\cdot2=4$. This tiny example already exhibits the contribution beyond the explicit factor of two in (4).
+
+\hd{Parameters}
+If $h=0$ the map (4) is empty and contributes nothing. In the nontrivial middle case $h>0$, we have $yz>0$ because $|y+z|>|y-z|$. Reversing both signs preserves $h$ and exchanges $L_0$ with $M-L_0$. In the determinant formula below this exchanges two side lengths and preserves the answer. For $y,z>0$,
+\[
+              h=(M-y-z)/2,\quad L_0=h+z,\quad M-L_0=h+y .
+\]
+When $h>0$ and a control is zero or signs differ, the outside cases apply. These conventions also cover the clipping endpoints.
+
+\partpage{05}{HIGHER SYMMETRY}{The determinant on each irreducible chain}
+On real subset space with orthonormal coordinates let $U$ add one element in every possible way and let $T=U^*$ delete one. Counting terms at level $s$ gives $[T,U]=(m-2s)I$. In particular $U$ is injective below the middle by comparing squared norms. For $j\le m/2$ choose an orthonormal basis in $\ker T$ at level $j$. It has size $b_j=\binom mj-\binom m{j-1}$, with $\binom m{-1}=0$.
+
+For such a vector $w_j$, form $w_{j+r}=U^r w_j/(m-2j)_{\underline r}$ through $r=m-2j$, using a falling factorial. Commutation gives $Tw_{j+r}=r w_{j+r-1}$ and $\|w_{j+r}\|^2=1/\binom{m-2j}r$. The next raising is zero by the same norm calculation. Moving powers across the inner product shows different chains are orthogonal, since a starting vector is orthogonal to the image of $U$. Their dimensions at each level sum to $\binom ms$ by telescoping. This is the Boolean $\mathrm{sl}_2$ decomposition [S].
+
+The inclusion operator from level $s$ down to $t\le s$ is $T^{s-t}/(s-t)!$. Thus on each chain its entry is $\binom{s-j}{t-j}$, zero for $t>s$. Intersect both intervals in (5) with $[j,m-j]$. They remain reflections, so the two change-of-basis volumes cancel by the norm formula. If $j\ge h$, nonempty row levels start at $j$. Consecutive columns then give determinant one by the unit Pascal determinant $\det[\binom{d+i}r]_{0\le r,i<u}=1$ (subtract consecutive columns and induct).
+
+For $j<h$ set $a=h-j$, $u=M-L_0-h$, $v=L_0-h$. Entries are $\binom{a+v+i}{a+r}$ for $0\le r,i<u$. Factoring them as $\binom{a+v+i}a\binom{v+i}r/\binom{a+r}a$ gives
+\[
+ \Delta(a,u,v)=\prod_{i=0}^{u-1}\frac{(a+v+i)!\,i!}{(a+i)!\,(v+i)!}
+ =\prod_{i=1}^u\prod_{d=1}^v\frac{a+i+d-1}{i+d-1}.
+\]
+This is the box product of MacMahon [M]. In particular it is symmetric in $u,v$ and positive. Hence $R$ has full rank here and
+\[
+                    |\det Z|=\prod_{j<h}\Delta(h-j,u,v)^{b_j}.       \tag{6}
+\]
+Only absolute volumes cancelled above. We do not assume the chain bases are unimodular.
+
+\partpage{06}{EXACT FORMULA}{From all the kernels to three random walks}
+Let $X,Y,Z$ now denote independent sums of $m,b,c$ fair signs. Set
+\[
+ {\cal E}=\{Y>0,\ Z>0,\ X>Y+Z\},\qquad
+ g=(X-1-Y-Z)/2\quad\text{on }{\cal E}.
+\]
+Define the following nonnegative quantity for integers $g,u,v\ge0$,
+\[
+        \Phi(g,u,v)=\bits\frac{(g+u+v)!\,g!}{(g+u)!\,(g+v)!}.
+\]
+In (6) sum by parts using $b_j=\binom mj-\binom m{j-1}$ and $\Delta(0,u,v)=1$. Decreasing $a$ by one subtracts $\Phi(a-1,u,v)$ from $\bits\Delta(a,u,v)$, by cancellation of consecutive factorials. Thus for positive controls with $h>0$ the log determinant divided by $N$ equals
+\[
+         \sum_{j<h}2^{-m}\binom mj\Phi(h-1-j,y,z).
+\]
+Here $X=m-2j$, so $j<h$ is exactly $X>y+z$. For $h=0$ the event is empty. Two negative controls double the average by symmetry. The other sectors contribute zero to this term.
+
+\hd{Rank and saturation}
+In all cases $r=f(\min(h,L_0,M-L_0))$. Since $\max(|y+z|,|y-z|)=|y|+|z|$, dividing by $N$ turns this into $\Prb(X>|y|+|z|)$. Similarly $f(h)/N=\Prb(X>|y+z|)$. Clipping leaves both probabilities unchanged. Averaging (4) gives
+\[
+ \begin{aligned}
+ \rho&=\Prb(X>|Y|+|Z|), &\delta&=\Prb(|Y+Z|<X\le |Y|+|Z|),\\
+ {\cal I}&=\rho+F, & F&=2\E[\one_{\cal E}\Phi(g,Y,Z)].                 
+ \end{aligned}\tag{7}
+\]
+Expressions restricted to an event are defined as zero off that event. The three rank gains are $(1,1-\delta,\delta)$ because the middle map has rank $N-f(h)+r$ per sector.
+
+\hd{Optimizing the allocation}
+Rows 1 and 2 are forced. Averaging rows 3 and 4 can only increase entropy. Each becomes $(1/4,1/4-\delta/2,\delta/2)$, feasible since $\delta\le1/2$. All nonzero coefficients have modulus one. For binary entropy $H_2$ in bits we obtain exactly
+\[
+                 {\cal B}=5+\tfrac12 H_2(2\delta)\ \le\ 5.5 .           \tag{8}
+\]
+
+\partpage{07}{GROWTH}{Why every fixed budget eventually fails}
+Take any sequence of odd $n$ with $(m,b,c)/n\to(\alpha,\beta,\gamma)$, all three proportions positive. Let $x,y,z$ be independent centered normal variables with variances $\alpha,\beta,\gamma$. Put
+\[
+ E_*=\{y,z>0,\ x>y+z\},\qquad t=(x-y-z)/2,\qquad s(w)=w\bits w
+\]
+with $s(0)=0$. Then
+\[
+ \frac{{\cal I}}{\sqrt n}\longrightarrow
+ \kappa=2\E\!\left[\one_{E_*}
+ \big(s(t+y+z)+s(t)-s(t+y)-s(t+z)\big)\right]>0 .             \tag{9}
+\]
+\emph{Proof.} The normalized endpoints converge jointly by the central limit theorem. The boundary of $E_*$ has probability zero. On bounded sets after rescaling, Stirling's formula with error $O(\log(2+k))$ for $\log(k!)$ reduces $\Phi/\sqrt n$ to the displayed difference of $s$ values. The linear and $\log n$ terms cancel. The half-unit displacement in $g$ disappears by continuity.
+
+For a uniform tail bound, the ratio defining $\Phi$ is a product of $u$ factors $1+v/(g+i)$, $1\le i\le u$. Its maximum at $g=0$ is $\binom{u+v}u$. Thus $0\le\Phi\le u+v$. The rescaled integrands have bounded second moments because $\E(Y^2+Z^2)=b+c$. This gives uniform integrability, while $\rho/\sqrt n$ tends to zero. Finally the mixed difference is positive on $E_*$ by strict convexity of $s$. This open set has positive probability. \qed
+
+\hd{The lower bound in Theorem B}
+For example take $b=c=2\lfloor n/16\rfloor$ and $m=n-b-c$. Every sufficiently large odd $n$ fails (1) by (8)--(9). The excess divided by the number of rows is asymptotic to $\kappa\sqrt n/4$. Section 10 supplies the matching upper order uniformly in the columns and row count.
+
+\boxnote{Even perfect tracking of every kernel height cannot yield (1) for all these inputs. Equations (3)--(7) evaluate the actual saturated indices. The problem lies in the proposed inequality itself.}
+
+
+\partpage{08}{PRIME CONTRIBUTIONS}{The scale of the primes carrying the defect}
+For $q=p^k$ define
+\[
+ \chi_q(g,u,v)=\left\lfloor\frac{g+u+v}q\right\rfloor+
+ \left\lfloor\frac gq\right\rfloor-
+ \left\lfloor\frac{g+u}q\right\rfloor-
+ \left\lfloor\frac{g+v}q\right\rfloor,\qquad
+ d_q=2\E[\one_{\cal E}\chi_q(g,Y,Z)] .
+\]
+Legendre's factorial formula in (7) gives $v_p(I_2)/D=\one_{\{p=2\}}\rho+\sum_{k\ge1}d_{p^k}$. This equality follows by the same multiplicative telescoping as for (6), before taking logarithms.
+
+\thm{Lemma}For each $q\ge2$, $0\le d_q\le 2\exp(-2q^2/n)$.
+
+\emph{Proof.} The floor difference is the indicator of the final $v\bmod q$ residues evaluated at $g+u$, minus the same indicator at $g$. On a segment $g=0,\ldots,a-1$ the unshifted segment hits that final interval as few times as possible. Full cycles do not matter, and a prefix of length $r<q$ has the minimum overlap $\max(0,r+(v\bmod q)-q)$. Thus partial sums are nonnegative. For fixed positive controls the weights of $g=0,1,\ldots$ are nonincreasing binomial masses, proving the lower bound by partial summation. The difference is at most one and can contribute only for $X+Y+Z\ge2q$. The walk tail bound follows by optimizing $\E e^{s(X+Y+Z)}\le e^{ns^2/2}$. \qed
+
+\hd{A limit measure}
+With (9)'s hypotheses and notation, using natural log for the measure, we have weak convergence of finite measures on $[0,\infty)$,
+\[
+     \frac1{D\sqrt n}\sum_p v_p(I_2)\ln p\,\delta_{p/\sqrt n}
+       \ \longrightarrow\ 2\E[\one_{E_*}\chi_r(t,y,z)]\,\dd r.           \tag{10}
+\]
+Here $\delta_a$ denotes a point mass. For $r>0$ use the same floor formula with real arguments. If $q/\sqrt n\to r>0$, the central limit theorem gives convergence of $d_q$ to the density at $r$ since floor discontinuities have Gaussian measure zero. The same reasoning gives continuity, hence the convergence is uniform on compact subintervals away from zero. The prime number theorem $\sum_{p\le x}\ln p\sim x$ yields (10) there for $k=1$.
+
+\partpage{09}{THE UPPER ESTIMATE}{How the kernel height enters the budget}
+To finish (10), the total weight $\sum_{p^k\le x}\ln p$ is $O(x)$, with $k\ge2$ contributing $O(\sqrt x\log x)$ by summing over exponents. Thus $q\le\varepsilon\sqrt n$ costs $O(\varepsilon)$ after normalization. The range $q>A\sqrt n$ costs $O(\sum_{j\ge0}2^j A e^{-2(2^j A)^2})$ by dyadic summation. Between the cutoffs higher powers cost $o(1)$, as does the explicit $\rho$ term. This proves (10), whose mass is $\kappa\ln 2$ by (9). Any fixed prime contributes at most $O(\log n)$ bits per dimension before division by $\sqrt n$, since $q>n$ cannot occur.
+
+\hd{A height estimate valid for any tuple}
+Use a common covolume-one metric on $L$, orthogonal across rows. Write $H(W)$ for the base-two log covolume of the saturated lattice in a rational subspace. For (1) the estimate of [F, Sections 10--11] gives
+\[
+ {\cal I}-{\cal B}\ \le\
+ \frac{\sum_j H(U_j)-\sum_i H(K_i)}D-\frac{3l}{4}.             \tag{11}
+\]
+Here is a proof. Write $J_i$ for the volume factor of $F_i$ restricted to $K_i^\perp$ then projected off $S_{i-1}$. Extending an integral basis of the primitive kernel to one of $L$ shows that the projected domain lattice has volume $2^{-H(K_i)}$. Taking volumes in the index gives
+\[
+ \bits I_i=H(S_{i-1})-H(S_i)-H(K_i)+\bits J_i .
+\]
+Sum and use fullness. The product of the $J_i$ is the absolute determinant formed from orthonormal initial columns in each row and images of orthonormal frames of $K_i^\perp$ in order, by block orthogonalization. A nonzero determinant term in row-adapted ambient coordinates assigns each column to an allowed row, giving a feasible allocation after dividing counts by $D$.
+
+Rescale each row by $2^{x_j}$. Hadamard's inequality gives
+\[
+ \frac1D\sum_i\bits J_i
+ \le\frac12\sum_{i:a_i>0}a_i\bits\!\sum_j |v_{ji}|^2 2^{2x_j}
+                  -\frac12\sum_j x_j .
+\]
+The factor $1/2$ in the final term accounts for the $D/2$ initial columns in each row.
+
+\partpage{10}{THE UPPER ESTIMATE}{A matching square-root upper bound}
+The infimum of the last display is the maximum over allocations of
+\[
+  \sum_{ji} w_{ji}\bits|v_{ji}|+
+      \tfrac12\sum_{i:a_i>0}a_i \Ent_2(w_{\cdot i}/a_i),                    \tag{12}
+\]
+where $\Ent_2$ is Shannon entropy in bits. Indeed, allow arbitrary row totals $y$ and maximize (12) at those totals, getting a concave upper semicontinuous function $f(y)$ by compactness. The log-sum variational formula makes the preceding bound $\sup_y(f(y)+x\cdot(y-\one/2))$. Strict separation of the closed hypograph from any point above $f(\one/2)$ gives the infimum identity, since feasibility forces a positive vertical coefficient. This includes boundary optima.
+
+If $W=-\sum w_{ji}\bits w_{ji}$ then $W\ge l/2$ by the row totals. The entropy sum before halving in (12) is $W+\sum_i a_i\bits a_i\le W$. Comparing at the optimizer of (12) proves (11).
+
+\hd{The symmetric metric of [F]}
+On each factor take $G=\frac1{\sqrt3}\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$. Every rational kernel has nonnegative height in $G^{\otimes n}$. Indeed a minimum height is attained by discreteness of the exterior lattices. Heights satisfy
+\[
+ H(P\cap Q)+H(P+Q)\le H(P)+H(Q)
+\]
+by extending a common intersection basis, projecting off it, bounding joint volume by the product and saturating. Thus the largest-dimensional minimizer is unique. It is invariant under the independent integral isometries taking $(e_1,e_2)$ to $(e_2,-e_1-e_2)$ and $(e_2,e_1)$ on each factor. A rotation of order three and a reflection have scalar common commutant on the plane, hence on tensor space by taking blocks one factor at a time. So the minimizer's orthogonal projector is zero or identity. Both heights are zero.
+
+All three generators have length $c_0=(4/3)^{1/4}$. In an adapted unimodular basis the orthogonalized lengths are $c_0,c_0^{-1}$. Orthogonalizing selected tensor words adds only words with more first entries. Summing their log lengths gives
+\[
+ \frac{H(U_j)}D=\frac{\bits(4/3)}4\,\frac{n\binom{n-1}{(n-1)/2}}{2^n}
+                    =O(\sqrt n).
+\]
+Here $(2s-n)\binom ns=n(\binom{n-1}{s-1}-\binom{n-1}s)$ telescopes. This proves Theorem B by (11). The displayed height fits $3/4$ through $327$ [F, Theorem 9].
+
+
+\partpage{11}{INTEGRAL REPRESENTATIONS}{An inclusion map with primitive image}
+We turn to Theorem A. A sublattice is \emph{primitive} if its quotient in the ambient free lattice is torsion-free. In a matrix this means that the image has the same rank modulo every prime as over $\Q$, by Smith form.
+
+\thm{Lemma}Take rows indexed by subsets $S$ of $[m]$ with sizes in any consecutive interval $[a,b]$, and columns indexed by subsets $R$ of sizes $0$ through $u$. Then $[\one_{\{R\subseteq S\}}]_{S,R}$ has primitive image.
+
+\emph{Proof.} At level $s$ use the integral Bier basis [B] of vectors
+\[
+   \langle R\rangle_s=\sum_{|S|=s,\ R\subseteq S}e_S,\qquad
+   R=\{r_1<\cdots<r_j\},\quad r_i\ge2i,\quad j\le\min(s,m-s).
+\]
+Here is a proof of the basis claim. Induct on $m$, with level zero immediate. For $s\le m/2$, split the rows according to whether $m$ is present. Labels without $m$ project on the first part to the level $s$ basis on $[m-1]$. When $m=2s$ no size-$s$ label can omit $m$. Labels containing $m$ vanish on that part and give on the second part the level $s-1$ basis after deleting $m$. For $s>m/2$ complement the rows. Inclusion-exclusion expresses the new vectors as $\sum_{P\subseteq R}(-1)^{|P|}\langle P\rangle_{m-s}$. Subsets of admissible labels are admissible, so this is unimodular triangular. By subtracting consecutive basis sizes below the middle there are $b_j$ labels of size $j$.
+
+From level $t$ to $s\ge t$ the map sends $\langle R\rangle_t$ to $\binom{s-j}{t-j}\langle R\rangle_s$ by counting intermediate sets. It vanishes for $s<t$. When $s>m-j$ only smaller labels occur in the target basis. Thus the matrix is block triangular by label size, diagonal by label within a size.
+
+For each size $j$, intersect both level ranges with $[j,m-j]$. Let $d_j$ be the smaller of their two cardinalities. Section 5 applied to the transpose bounds rational rank by $\sum b_jd_j$. In the integral bases choose the first $d_j$ levels on each side for each label. Column levels start at $j$ whenever $d_j>0$. Each diagonal block is a consecutive Pascal determinant of value one. This produces a unit minor of the upper-bound size, proving the lemma. \qed
+
+\partpage{12}{THREE INPUTS}{Why three majority spaces have primitive sums}
+Take three majority lattices $U_1,U_2,U_3$, allowing repetitions. We use the same letters for their rational spans when computing dimensions. Any two have a common coordinate basis, by completing the letters at each site to a unimodular pair. This proves primitivity of pair sums and compatibility of pair intersections with reduction.
+
+\hd{Reduction to the inclusion lemma}
+Where at most two letters occur, use such a basis for all three words and split integrally according to the tensor choices at these sites. At every remaining site send the three lines in row order to $A,B,C$. This is possible integrally since any two generators form a basis and the third has both coefficients equal to $\pm1$. Signs may be absorbed into the first two generators.
+
+On a summand with $m$ remaining sites the majority conditions are now $A_t,B_s,C_v$ in the notation of Section 2, with thresholds depending on that summand. If $t\ge s$, the first two already span. Otherwise their quotient has the $A,B$ coordinates with $t\le |S|<s$. In the $A,C$ basis a generator of $C_v$ has $A$ at a set $R$ of at most $m-v$ positions and $C$ everywhere else. Expanding $C=A+B$ gives exactly
+\[
+                     \one_{\{R\subseteq S^c\}} .
+\]
+Complementing the surviving row indices produces a consecutive interval. Section 11 proves primitivity. Empty ranges give the same conclusion directly. Hence $U_1+U_2+U_3$ is primitive over $\Z$.
+
+\hd{Why intersections behave well too}
+The tensor product of the standard alternating pairings on the planes is unimodular. Each majority space is its own orthogonal complement for this pairing, integrally and over every field. Indeed any two generating tensors share at least one forced position, so they pair to zero, and the dimension is half. Therefore the dimension of the triple intersection is $D-\dim(U_1+U_2+U_3)$ over every field. It is unchanged modulo every prime.
+
+The integral intersection is primitive, and its reduction lies in the intersection of the reductions. Equality follows from these dimensions. In particular each sum $(U_i\cap U_j)+U_k$ is primitive by the dimension formula and the pair statement above. This extra property lets us split off pair intersections without introducing denominators.
+
+\partpage{13}{PROOF OF THEOREM A}{One integral basis for three spaces}
+We show that an ambient integral basis splits the triple into coordinate lines and two-dimensional blocks of three lines $A,B,C$.
+
+First retract onto the primitive triple intersection. Every input contains it and hence splits under this retraction. Work in the common complementary summand. For $P=U_1\cap U_2$, the sum $P\oplus U_3$ is primitive by Section 12. A basis of it extends to the ambient lattice, giving a retraction to $P$ killing $U_3$. It splits $P$ from both $U_1$ and $U_2$. Repeat for the other two pairs. All primitivity statements used here descend to the remaining summand because the inputs, their intersections and their sums split across these decompositions.
+
+\hd{The part with disjoint pairs}
+Now $U_1\oplus U_2$ is primitive and $P=U_3\cap(U_1\oplus U_2)$ projects injectively to both factors. The first projection has image $(U_3+U_2)\cap U_1$, primitive in $U_1$ since $U_3+U_2$ is primitive. The second is similar. Choose a basis $p_i$ of $P$ and extend its two projections $a_i,b_i$ to bases of the two factors. In the plane generated by $a_i,b_i$ the third input has generator $p_i=a_i+b_i$.
+
+Extend the $p_i$ to a basis of $U_3$. The extra vectors together with the two factor bases freely generate the triple sum, since the only overlap was $P$. By primitivity of that sum extend to an ambient basis. This establishes the asserted integral decomposition, including any unused coordinate directions.
+
+\hd{Paying for every repetition}
+Declare the resulting ambient basis orthonormal. The lattice has volume one and all kernel heights are nonnegative, since a nonzero integral exterior vector has length at least one. Each input has height at most $D/4$ bits. Indeed only the diagonals in the two-dimensional blocks cost anything, at $1/2$ bit per block, with at most $D/2$ blocks.
+
+Use this one metric for every row, including repetitions of any of the three inputs. With fewer distinct inputs pad the triple by repeats. Equation (11) gives
+\[
+                    {\cal I}-{\cal B}\le l/4-3l/4=-l/2 .
+\]
+This proves Theorem A. \qed
+\boxnote{Four is therefore the minimum number of distinct majority spaces for failure. This minimum concerns the input spaces. The first failing odd tensor length remains unknown.}
+
+
+\partpage{14}{A LENGTH-FREE CRITERION}{Count the sites where all three lines occur}
+Call a site ternary if its letters across the chosen rows include $A,B,C$. Let $T$ count these sites. A majority space determines its word uniquely. Indeed, intersect it with a proposed line in one slot tensored with all remaining slots. In an adapted basis the intersection dimension is $\sum_{j\ge(n-1)/2}\binom{n-1}j$ for the prescribed line and $\sum_{j>(n-1)/2}\binom{n-1}j$ for any other line, by looking at the second coordinate. Thus $T$ depends only on the input spaces.
+
+\thm{Theorem C}For all odd lengths, (1) holds provided
+\[
+           T\le T_0(n)=\frac{3\cdot2^n}{\bits(4/3)\binom{n-1}{(n-1)/2}} .
+                                                                    \tag{13}
+\]
+Let $T_{\min}(n)$ be the least number of ternary sites among failures at length $n$, set to infinity when no failure exists. Then
+\[
+ \frac{3\sqrt{2\pi}}{\bits(4/3)}
+ \ \le\ \liminf\frac{T_{\min}(n)}{\sqrt n}
+ \ \le\ \limsup\frac{T_{\min}(n)}{\sqrt n}
+ \ \le\ \frac{20\sqrt{2\pi}}{4/\pi-1} .                               \tag{14}
+\]
+The endpoints are approximately $18.119$ and $183.475$. Limits run through odd lengths. This determines the growth order of the minimum. It leaves the optimal constants open.
+
+\hd{Proof of the sufficient condition}
+Use $G$ from Section 10 at ternary sites. Elsewhere make a common unimodular pair including every line used at that site orthonormal. Kernel heights are still nonnegative. The same minimizer argument works with signed coordinate permutations on every orthonormal factor, since their commutant on a plane is scalar.
+
+For each ternary site the net exponent of $c_0$ in the majority volume is the number of selected words using the first vector there minus the number using the second. Only ties in the remaining $n-1$ entries contribute. Other sites cost zero. Thus
+\[
+          H(U_j)/D=T\,\binom{n-1}{(n-1)/2}\frac{\bits(4/3)}{4\cdot2^n}.
+\]
+Apply (11), then the central binomial asymptotic for the first inequality of (14). For example at $55{,}001$ factors any tuple with at most $4{,}249$ ternary sites is covered. The finite witness instead uses $39{,}001$.
+
+\partpage{15}{A SPARSE COUNTEREXAMPLE}{An explicit constant at the square-root scale}
+In Section 2 set $c=m$, $b=n-2m$, with $m\to\infty$ and $m=o(n)$. Only the $m$ data sites are ternary. We claim
+\[
+       F\sim\frac{4/\pi-1}{4\sqrt{2\pi}}\,\frac m{\sqrt n},\qquad
+       \rho+\delta=O(\sqrt{m/n}).                                      \tag{15}
+\]
+For the second estimate condition on $X$ and bound each point mass of $Y+Z$ by $O(1/\sqrt n)$. The event $|Y+Z|<X$ admits at most $2|X|+1$ endpoints.
+
+Let $x,z$ now be independent standard normals. For $x>z>0$ put
+\[
+ J(x,z)=\int_0^{x-z}
+ \big[s(t+y+z)+s(t)-s(t+y)-s(t+z)\big]\,\dd y,\qquad t=(x-y-z)/2 .
+\]
+We have $F\sqrt n/m\to 2\E[\one_{\{x>z>0\}}J(x,z)]/\sqrt{2\pi}$. Indeed, condition on $X,Z$ and rescale all endpoints by $\sqrt m$. On bounded rescaled ranges, Stirling's formula gives $\Prb(Y=k)=(2+o(1))/\sqrt{2\pi n}$ uniformly for the appropriate parity since $k^2/b=o(1)$. The spacing is $2/\sqrt m$. The conditional sum in (7) is therefore a Riemann sum by the uniform factorial estimate in Section 7. The two other walks obey the central limit theorem. Tails are harmless, since $\Phi\le Y+Z<X$ on the event and maximal $Y$ mass is $O(1/\sqrt n)$. The scaled conditional contribution is $O((1+X^2)/m)$ with bounded second moment by $\E X^4=3m^2-2m$.
+
+Write $a(w)=w^2\bits|w|$ with $a(0)=0$. Integration gives
+\[
+ J(x,z)=a(x)+a(z)-\tfrac12 a(x-z)-\tfrac12 a(x+z)+2xz .
+\]
+The right side is symmetric, so the restricted expectation equals one eighth of the expectation of this expression at $(|x|,|z|)$. By sign symmetry the two half terms there average together to $\E a(x+z)=2\E a(x)+1$, since $x+z$ has the law of $\sqrt2 x$. The last term averages to $4/\pi$. This proves (15).
+
+Take $m=\lfloor\lambda\sqrt n\rfloor$. Then $\B\to5$ and $\mathcal I\to\lambda(4/\pi-1)/(4\sqrt{2\pi})$. Every $\lambda$ strictly above the right endpoint in (14) therefore yields failure for all sufficiently large odd $n$. This proves Theorem C. \qed
+
+\partpage{16}{FINITE CERTIFICATES}{Two explicit failures with rigorous bounds}
+The following intervals are outward enclosures from \texttt{certificate.py}. The block lengths are $(39001,8000,8000)$ and $(49151,8192,8192)$, respectively. Every row except the rank increment is in bits per dimension.
+\[
+ \renewcommand{\arraystretch}{1.34}
+ \begin{array}{l|cc}
+     & n=55{,}001 & n=65{,}535\\ \hline
+ F &[5.07077175,5.07266497]&[5.51369390,5.51583466]\\
+ \rho &[0.25090502,0.25090503]&[0.26995205,0.26995206]\\
+ \delta &[0.06776626,0.06776627]&[0.06338268,0.06338269]\\
+ {\cal I} &[5.32167678,5.32357000]&[5.78364595,5.78578671]\\
+ {\cal B} &[5.28613742,5.28626335]&[5.27412573,5.27436018]
+ \end{array}
+\]
+In the second column of results $F$ alone exceeds $5.5$. That failure does not require either the factor $2^r$ or the optimized budget in (8).
+
+\hd{How to audit the calculation}
+Truncate each walk at absolute value $1401$ and round each endpoint probability down to a multiple of $2^{-48}$. The discarded probability is one minus the product of the three retained masses. This bounds the error in each event probability, and multiplying by $b+c$ bounds the omitted contribution to $F$. The doubling in (7) accounts for two disjoint sign events with symmetric weights.
+
+For $Q=4096$ compute $\lfloor Q\bits i\rfloor$ from the bit length of $i^Q$. Let $G_j$ be the sum of these floors through $j$, with $G_0=0$. Replace each log factorial in $\Phi$ by $G_j/Q$. The expression is a difference of two sums of $\min(y,z)$ logs. Each sum underestimates by at most $\min(y,z)/Q$, so this also bounds the absolute error in the difference.
+
+For each even $t=y+z$ in descending order maintain weighted suffix sums over $x>t$ of $G_{(x-1)/2+j}$ for $|j|\le t/2$. Adding the endpoint $t+1$ updates every needed entry. The four shifts are $\pm t/2$ and $\pm(y-z)/2$. This gives quadratic work in the cutoff. The code brackets $2\delta$ by multiples of $2^{-16}$ below $1/2$ and uses monotonicity of binary entropy with the same integer log bounds. All comparisons precede decimal formatting.
+
+\partpage{17}{REPRODUCTION AND SOURCES}{What the computations establish}
+From the \href{\repo/kernel-obstruction/source}{source directory}, use Python 3.10 or later. The certificate and sparse calculation use only the standard library. The two matrix programs use SymPy 1.14. Run with assertions enabled.
+
+\begin{quote}
+\ttfamily\small
+python3 certificate.py\\
+python3 checks.py\\
+python3 triples.py\\
+python3 sparse.py
+\end{quote}
+
+Compare each output with its same-stem JSON file. The second program computes Smith forms on 175 individual summands and five full tensor computations. It also checks 22 raw subset determinants and 7,680 floor sums. The third checks 45 integral bases, 266 layer intervals and all $\binom{27}3=2{,}925$ triples of distinct words at length three. The fourth verifies the integer thresholds from (13). It also uses numerical quadrature as a diagnostic for (15). No floating-point computation enters the large certificates.
+
+\hd{Mathematical sources}
+{\small
+\textbf{[F] MathSlop.} \href{https://github.com/jacobalansussman/mathslop/blob/dde6d4e7074f1ac17060b59b119c9bc6e9248dce/papers/abc-reconstruction/adelic-geometry/One-height.pdf}{\emph{One height across all primes}}, Sections 9--15. Equations (1) and (11) use its finite model and height method in bits. The present paper studies the kernels and quotients of that model.
+
+\textbf{[S] M. K. Srinivasan.} \href{https://arxiv.org/abs/1001.0280}{\emph{Symmetric chains, Gelfand--Tsetlin chains, and the Terwilliger algebra of the binary Hamming scheme}}. Background on the orthogonal chains of Section 5.
+
+\textbf{[M] MacMahon's product.} See \href{https://arxiv.org/abs/math/9808017}{\emph{Plane partitions I, a generalization of MacMahon's formula}}. We evaluate the determinant directly without assuming a tiling interpretation.
+
+\textbf{[B] Bier basis.} See Theorem 8 of \href{https://doi.org/10.1007/s10801-017-0791-1}{\emph{Resilience of ranks of higher inclusion matrices}}. Section 11 gives a direct integral proof and treats several levels at once.
+
+\textbf{Context.} The \href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/13-abc-number-fields/src/P/Framework/GaussianModels/StepRankIntegrals/ArithmeticGaussianGeometry.lean#L26-L64}{readable Lean formulation of the prime defect condition} motivated [F]. The \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L174-L245}{simultaneous adelic comparison theorem} is background. The proofs here use integer lattices, representation theory and classical probability, plus the prime number theorem for (10).\par}
+
+\boxnote{The first odd failure lies between $329$ and $55{,}001$ inclusive by [F] and Section 16. The exact first length and the sharp constants in (14) remain open here.}
+\end{document}
