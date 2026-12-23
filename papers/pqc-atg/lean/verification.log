@@ -1,5 +1,7 @@
 === 1. Lake build ===
-Build completed successfully (4205 jobs).
+✔ [4207/4211] Built PQCATG.RelationalBranchLearning (1.3s)
+✔ [4209/4211] Built PQCATG (1.2s)
+Build completed successfully (4211 jobs).
 === 2. Zero-cheat token scan ===
 ZERO cheat tokens found.
 === 3. Strict -DautoImplicit=false -DwarningAsError=true ===
@@ -32,6 +34,9 @@ ZERO cheat tokens found.
   Checking PQCATG/ECDSALatticeNeuralSCA.lean ...
   Checking PQCATG/NoSyntheticSideChannel.lean ...
   Checking PQCATG/GeometricSQBarrier.lean ...
+  Checking PQCATG/RelationalBranchLearning.lean ...
+  Checking PQCATG/LocalIslandObstruction.lean ...
+  Checking PQCATG/CollinearityWagnerBarrier.lean ...
   Checking PQCATG.lean ...
 === 4. #print axioms audit ===
 'PQCATG.BlindKummerIsogeny.kummer_blind_v4_sign_scale_invariant' depends on axioms: [propext,
@@ -286,6 +291,37 @@ ZERO cheat tokens found.
  Classical.choice,
  Quot.sound]
 'PQCATG.GeometricSQBarrier.bridge19_three_scale_primes_verified' does not depend on any axioms
+'PQCATG.RelationalBranchLearning.pigeonhole_subset_sum_collision_in_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.RelationalBranchLearning.secp256k1_257_fails_pigeonhole_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.RelationalBranchLearning.buchberger_spoly_leading_cancel' depends on axioms: [propext]
+'PQCATG.RelationalBranchLearning.lattice_sieve_angle_norm_drop_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.RelationalBranchLearning.lattice_sieve_equal_norm_cosine_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.LocalIslandObstruction.global_approx_hom_real_zero_on_finite_group' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.LocalIslandObstruction.fp_mul_small_core_no_wrap' depends on axioms: [propext]
+'PQCATG.LocalIslandObstruction.interval_island_closed_pair_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.LocalIslandObstruction.ec_doubling_rational_numerator_identity' depends on axioms: [propext]
+'PQCATG.LocalIslandObstruction.bridge21_island_enrichment_thresholds' does not depend on any axioms
+'PQCATG.CollinearityWagnerBarrier.semaev_f3_rank3_veronese_dot' depends on axioms: [propext, Quot.sound]
+'PQCATG.CollinearityWagnerBarrier.ec_collinear_triple_linear_key_recovery' depends on axioms: [propext]
+'PQCATG.CollinearityWagnerBarrier.wagner_zn_centered_window_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.CollinearityWagnerBarrier.three_way_batch_sub_sqrt_threshold' depends on axioms: [propext]
+'PQCATG.CollinearityWagnerBarrier.three_way_naive_pair_cost_exceeds_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 === 5. Fresh independent kernel replay (leanchecker) ===
 replaying PQCATG with --fresh
 === ALL VERIFICATION CHECKS PASSED ===

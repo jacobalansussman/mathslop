@@ -29,6 +29,9 @@ public import PQCATG.MomentAttackBypass
 public import PQCATG.ECDSALatticeNeuralSCA
 public import PQCATG.NoSyntheticSideChannel
 public import PQCATG.GeometricSQBarrier
+public import PQCATG.RelationalBranchLearning
+public import PQCATG.LocalIslandObstruction
+public import PQCATG.CollinearityWagnerBarrier
 
 @[expose] public section
 

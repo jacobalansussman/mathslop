@@ -44,6 +44,9 @@ for f in \
   PQCATG/ECDSALatticeNeuralSCA.lean \
   PQCATG/NoSyntheticSideChannel.lean \
   PQCATG/GeometricSQBarrier.lean \
+  PQCATG/RelationalBranchLearning.lean \
+  PQCATG/LocalIslandObstruction.lean \
+  PQCATG/CollinearityWagnerBarrier.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -194,6 +197,21 @@ import PQCATG
 #print axioms PQCATG.GeometricSQBarrier.sq_flat_gradient_batch_lb
 #print axioms PQCATG.GeometricSQBarrier.homomorphism_embedding_positive_corr
 #print axioms PQCATG.GeometricSQBarrier.bridge19_three_scale_primes_verified
+#print axioms PQCATG.RelationalBranchLearning.pigeonhole_subset_sum_collision_in_fails
+#print axioms PQCATG.RelationalBranchLearning.secp256k1_257_fails_pigeonhole_bound
+#print axioms PQCATG.RelationalBranchLearning.buchberger_spoly_leading_cancel
+#print axioms PQCATG.RelationalBranchLearning.lattice_sieve_angle_norm_drop_iff
+#print axioms PQCATG.RelationalBranchLearning.lattice_sieve_equal_norm_cosine_half
+#print axioms PQCATG.LocalIslandObstruction.global_approx_hom_real_zero_on_finite_group
+#print axioms PQCATG.LocalIslandObstruction.fp_mul_small_core_no_wrap
+#print axioms PQCATG.LocalIslandObstruction.interval_island_closed_pair_count
+#print axioms PQCATG.LocalIslandObstruction.ec_doubling_rational_numerator_identity
+#print axioms PQCATG.LocalIslandObstruction.bridge21_island_enrichment_thresholds
+#print axioms PQCATG.CollinearityWagnerBarrier.semaev_f3_rank3_veronese_dot
+#print axioms PQCATG.CollinearityWagnerBarrier.ec_collinear_triple_linear_key_recovery
+#print axioms PQCATG.CollinearityWagnerBarrier.wagner_zn_centered_window_closure
+#print axioms PQCATG.CollinearityWagnerBarrier.three_way_batch_sub_sqrt_threshold
+#print axioms PQCATG.CollinearityWagnerBarrier.three_way_naive_pair_cost_exceeds_sqrt
 EOF
 lake env lean "$TMP_AX"
 
