@@ -1,0 +1,81 @@
+{
+  "top_sums": {
+    "3": -4,
+    "5": 12,
+    "7": -40,
+    "9": 140,
+    "11": -504,
+    "13": 1848,
+    "15": -6864
+  },
+  "orbit_sizes": {
+    "3": [
+      1,
+      6,
+      12,
+      8
+    ],
+    "5": [
+      1,
+      10,
+      40,
+      80,
+      80,
+      32
+    ],
+    "7": [
+      1,
+      14,
+      84,
+      280,
+      560,
+      672,
+      448,
+      128
+    ]
+  },
+  "cube_counts": {
+    "3": {
+      "balanced": 8,
+      "majority": 8
+    },
+    "5": {
+      "balanced": 65472,
+      "majority": 32,
+      "other": 32
+    }
+  },
+  "center_counts": {
+    "3": [
+      3,
+      2
+    ],
+    "5": [
+      11,
+      10
+    ],
+    "7": [
+      42,
+      44
+    ],
+    "9": [
+      163,
+      186
+    ],
+    "11": [
+      638,
+      772
+    ]
+  },
+  "constants": {
+    "n": 53567,
+    "popcount_r": 9,
+    "preliminary_dimension_ratio": "513/512",
+    "arithmetic_ratio_min_after_theorem_10": "10000 + 1/512",
+    "log2_J": 160726,
+    "log2_correction_ceiling": 352823,
+    "error_upper": "77/4194304",
+    "remaining_gap_lower": "3/100000",
+    "coarse_exponent_power": 160727
+  }
+}

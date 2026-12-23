@@ -1,0 +1,655 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.91in,left=1in,right=1in,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr,microtype,hyperref}
+\newcommand{\urw}{/usr/share/fonts/opentype/urw-base35/}
+\setmainfont{P052}[Path=\urw,Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setsansfont{NimbusSans}[Path=\urw,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{sea}{HTML}{3D488D}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{muted}{HTML}{516377}
+\definecolor{tint}{HTML}{EEF0FB}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={How much symmetry must act?},pdfauthor={MathSlop research notes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea} MATHSLOP\quad / \quad ARITHMETIC GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}ABC RECONSTRUCTION\quad 09}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Research draft\enspace $\cdot$\enspace 23 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{ink}How much symmetry must act?\qquad\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.2pt plus 0.4pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\baselinestretch}{1.085}
+\newcommand{\partpage}[3]{\newpage\phantomsection\pdfbookmark[1]{#3}{s#1}
+{\sffamily\bfseries\color{sea}\small #1\quad / \quad #2\par}\vspace{2pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #3\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\thm}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\Z}{\mathbf Z}\newcommand{\F}{\mathbf F}\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbb C}\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}\newcommand{\N}{\mathcal N}
+\newcommand{\rel}{\operatorname{rel}}\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\red}{\operatorname{red}}\newcommand{\Real}{\operatorname{real}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\src}[1]{\textcolor{muted}{\small [L#1]}}
+\newcommand{\repo}{https://github.com/jacobalansussman/mathslop/tree/main/papers/abc-reconstruction}
+\newcommand{\R}{\mathbf R}\newcommand{\E}{\mathbb E}
+\newcommand{\VP}{\mathcal V}\newcommand{\one}{\mathbf1}
+\newcommand{\Vol}{\operatorname{vol}}\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\op}{\mathrm{op}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Gr}{\operatorname{Gr}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\ATG}{\textsc{atg}}
+\newcommand{\bits}{\log_2}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\imr}{\mathcal I}
+\newcommand{\Loss}{\mathcal L}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\bk}{\mathcal K}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\spc}{\operatorname{sp}}
+\newcommand{\Maj}{\operatorname{Maj}}
+\newcommand{\fref}{\mathrm{ref}}
+\newcommand{\sym}{\mathcal G}
+\newcommand{\ind}{\operatorname{ind}}
+\begin{document}\color{ink}
+
+
+\newcommand{\maj}{\operatorname{Maj}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\cyc}{\mathcal T}
+\newcommand{\base}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+{\sffamily\bfseries\small\color{sea}SYMMETRY ACTIONS, EXACT PAIR RANKS AND ARITHMETIC STABILITY\par}
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{26}{31}\selectfont How much symmetry must act?\par}
+{\sffamily\large\color{muted}Dimension bounds and a uniform gap for the tensor majority problem\par}
+\vspace{7pt}
+
+We ask how a finite rational representation could reproduce the pairwise intersections of the three-letter tensor majority family and still satisfy a common arithmetic inequality. The preceding paper [P] identified a fourfold intersection that would have to change. Here we study how the group must act and how much of that change is unavoidable.
+
+\boxnote{\thm{Minimum dimension}For odd $n\ge3$, full symmetry and the exact pair law require at least $2^n$ dimensions. At equality the whole rational arrangement is the ordinary tensor model. At $n=53{,}567$ we prove rigidity up to copies all the way through $10{,}000\cdot 2^n$ dimensions. Every model in that range fails the arithmetic test.}
+
+\hd{Why enlarging the representation is hard}
+Adding directions fixed by every site cycle supplies the missing eigenvalue identified in [P]. We show why this fails for the ordinary action on the tensor copies, even when all the marked spaces can be redesigned. Alternating tensors control the middle levels. Sections 17--24 then treat arbitrary actions under the dimension cap by separating periodic and nonperiodic rules.
+
+\hd{A uniform obstruction}
+At the same witness length the proportion of any one specified checkerboard pattern in a symmetric solution must exceed
+\[
+                           2^{-2^{160727}} .
+\]
+The bound is extremely small. Its significance is that it holds for \emph{all} finite multiplicities and lattices. A sequence of exact solutions with this proportion tending to zero is impossible. The proof extracts a large exact tensor subspace and controls the effect of the remaining directions on prime-by-prime lattice indices.
+
+\hd{Scope}
+The general existence question remains open. The geometry concerns one finite family and its row inequality. It does not reconstruct the full arithmetic object of an abc proof. The arguments are research drafts without Lean verification.
+
+\vfill
+{\small\sffamily\color{muted}MathSlop \enspace / \enspace AI-assisted research draft for Jacob A. Sussman's project\\
+\href{\repo/action-geometry}{Paper, programs and exact checks}\par}
+
+\partpage{01}{THE DATA}{A finite family of half-dimensional spaces}
+Take $n=2r+1\ge3$, $D=2^n$, and ternary labels $w\in\{A,B,C\}^n$. The reference model on $V=(\Q^2)^{\otimes n}$ uses lines $A,B,C$ generated by $e_1,e_2,e_1+e_2$. Its subspace $U_w^0$ is spanned by tensors lying on the specified lines at a strict majority of sites.
+
+In the general problem $U_w\subset W$ with $\dim_\Q W=N$. Write $\mu(X)=\dim X/N$. For a uniform sign vector $x$ put $m(x)=\sgn\sum_i x_i$. Write $x^S$ for reversing signs on $S$. The exact pair law is
+\[
+  \mu(U_w)=1/2,\quad \mu(U_w\cap U_v)=(1-p_h)/2,\qquad
+  p_h=\Prb(m(x)\ne m(x^S)),\quad h=|S|=d_H(w,v).                    \tag{1}
+\]
+Two labels can be read in a common binary tensor basis, proving (1) for the reference. We use $p_{n-h}=1-p_h$ and $p_1=2\binom{n-1}r/D$, by reversal and the tie count on the remaining signs.
+
+Full symmetry means a linear action of $G=S_3^n\rtimes S_n$ taking spaces to their relabelings. The arithmetic requirement in Section 8 uses one full lattice invariant under this action. The index comparison in Sections 12--15 will even allow lattices without symmetry.
+
+\hd{Binary frames}
+Choose two letters at every site and identify these labels with the binary cube. Opposite spaces $U_x,U_{-x}$ are complementary by (1). The projections onto $U_x$ along $U_{-x}$ commute throughout the frame. Indeed $U_y$ splits into its two intersections with this pair by $p_h+p_{n-h}=1$. Thus there are simultaneous coordinate spaces, called atoms,
+\[
+ W=\bigoplus_f E_f,\qquad U_x=\bigoplus_{f(x)=1} E_f,\qquad f(-x)=-f(x).
+\]
+Use mass $\mu(E_f)$ for a sign rule $f$. Then $\Prb_f(f(x)\ne f(y))=p_{d_H(x,y)}$. Symmetry makes the law invariant under flips and site permutations. We need no inner product making the marked subspaces mutually orthogonal.
+
+\partpage{02}{THE HIGHEST DEGREE}{What an arbitrary projection remembers}
+Let $\cyc=(C_3)^n$ be generated by cycling $A,B,C$ independently. Over $\C$ its simultaneous eigenspaces have characters $z\in\F_3^n$, with eigenvalue $\exp(2\pi i z_j/3)$ at site $j$. Write $k$ for the largest number of nonzero coordinates of an occurring character. We refer to this number for an individual character as its support size.
+
+\thm{Theorem 1}For any $\cyc$-equivariant system with (1), $k\ge r+1$. In fact two occurring characters must differ at every site.
+
+\emph{Proof.} On a binary frame put $\chi(x)=\prod_j x_j$. For each atom choose $v\in E_f$ nonzero and a functional $\lambda$ vanishing on every other atom with $\lambda(v)=1$. For any linear projection $Q_x$ onto $U_x$ we have
+\[
+                           2\lambda Q_xv-1=f(x).                       \tag{2}
+\]
+If $f(x)=1$ the projection fixes $v$. Otherwise $\lambda$ annihilates the whole image. The kernel of the projection is immaterial.
+
+By the pair law,
+\[
+ \E_f\left( D^{-1}\sum_x f(x)\chi(x)\right)^2
+     = \left(D^{-1}\sum_x m(x)\chi(x)\right)^2>0 .
+\]
+Indeed expanding gives the same two-point correlation after a uniform translation of majority, and translation preserves the square. The unnormalized sum for majority is $2(-1)^r\binom{2r}r$ by the alternating binomial sum [O].
+
+Choose a projection $Q$ for the all-$A$ word. Transport it by products of site cycles with exponents $u_j\in\{0,1\}$ to the $A,B$ frame. Between two character spaces $z,z'$ each matrix entry is a constant times
+\[
+                            \prod_j \exp(2\pi i (z_j-z'_j)u_j/3).
+\]
+The alternating sum on the cube vanishes on every such term missing a variable. Equation (2) and the positive square require a surviving term. Its characters differ at every site. Their supports cover $[n]$, so $2k\ge n$. \qed
+
+This works because we can use conjugates of one projection even when the transported kernels differ from the binary opposite spaces.
+
+
+\partpage{03}{ORBIT SIZE}{The minimum ambient dimension}
+\thm{Theorem 2}Under full symmetry and (1), $N\ge D$. If the support size $n$ is absent then $N\ge n2^{n-1}$. If $N=D$, the marked spaces are the ordinary tensor model up to rational isomorphism.
+
+\emph{Proof.} Inverting any cycle and permuting the sites act on the characters by independent sign changes and permutations. An occurring support size $k$ therefore costs at least
+\[
+                         2^k\binom nk
+\]
+dimensions. If $r+1\le k<n$, put $a=n-k$, so $1\le a\le r$. We have $\binom na\ge n2^{a-1}$ because $\binom{n-1}{a-1}\ge\binom{2a}{a-1}\ge a2^{a-1}$. For the last inequality the ratio of consecutive values of $\binom{2a}{a-1}/(a2^{a-1})$ is $(2a+1)/(a+2)\ge1$, starting at one. This and Theorem 1 give the two lower bounds.
+
+At $N=D$ all the characters have support size $n$. Thus no site cycle has a fixed vector. By [P, Theorems 2 and 5] this implies ordinary majority up to copies. The dimension leaves one copy. \qed
+
+\hd{The spacing of possible dimensions}
+The missing dimension in a neighboring pair is $(p_1/2)N=N\binom{2r}r/D$, an integer. If $s_2(r)$ counts the ones in the binary expansion of $r$, then
+\[
+                    2^{n-s_2(r)}\mid N .                              \tag{3}
+\]
+Indeed counting powers of two in $m!$ gives $\sum_{j\ge1}\lfloor m/2^j\rfloor=m-s_2(m)$, hence $v_2\binom{2r}r=s_2(r)$.
+
+\boxnote{At $n=53{,}567$ the ordinary arrangement fails the arithmetic test in Section 8, so an exact symmetric arithmetic solution would need
+\[
+                           N\ge (513/512)2^n .
+\]
+Here $s_2(26{,}783)=9$. Without a character of full support the lower bound is $(53{,}567/2)2^n$. Section 24 will strengthen the first bound substantially.}
+
+\partpage{04}{A CANDIDATE ENLARGEMENT}{Adding a space fixed by the cycles}
+Consider an enlargement
+\[
+              W=(V\otimes M)\oplus K,\qquad d=\dim M>0,\quad w=\dim K .
+\]
+On $V$ take the standard two-dimensional representation of $S_3$ at each site. Permutations of sites act by permuting the factors. The copy space $M$ carries trivial letter actions. We allow site permutations to act on $M$ by scalars. On $K$ each site cycle acts trivially. Subject to this, all group actions on $K$ are allowed. Neither the marked spaces nor the lattice are assumed to split over the displayed sum.
+
+\thm{Theorem 3}Under these actions (1) forces $K=0$. In fact if $U$ is the half-dimensional space for the all-$A$ label and the opposite space is complementary, the rank lost at a one-site neighbor satisfies
+\[
+            \dim U-\dim(U\cap U_{\rm neighbor})
+               \ \ge\ d\binom{n-1}r+\frac{3n-1}{4n}w.                       \tag{4}
+\]
+The pair law would give $d\binom{n-1}r+w\binom{n-1}r/D$ instead. Since $\binom{n-1}r/D\le1/4<(3n-1)/(4n)$ for $n\ge3$, a nonzero $K$ is impossible. The central binomial fraction decreases at successive odd lengths by the ratio $(2r+1)/(2r+2)$.
+
+\hd{Two subspaces accounting for any mixing}
+Write $T=V\otimes M$, $X=\pr_T U$ and $Y=U\cap T$. Let $g$ be the product of all site cycles. Since $U\oplus gU=W$ and $g$ fixes $K$ pointwise, $U\cap K=0$ and $\pr_K U=K$. Thus
+\[
+             \dim X=N/2,\qquad \dim X-\dim Y=w .
+\]
+For any product $h$ of site cycles, the difference $hu-u$ lies in $T$ and equals $(h-I)\pr_T u$. Hence
+\[
+ \dim U-\dim(U\cap hU)=\rank\big(X\xrightarrow{\,h-I\,} T/Y\big).       \tag{5}
+\]
+At $h=g$ this map is an isomorphism by dimensions and complementarity. This is the only global rank condition used in proving (4).
+
+\partpage{05}{THE MIDDLE LEVELS}{Reducing the all-site test to one site}
+At each site diagonalize the transposition fixing $A$. In a suitable rational basis it and the cycle have matrices
+\[
+             J=\diag(1,-1),\qquad
+             R=\frac12\begin{pmatrix}-1&-3\\1&-1\end{pmatrix}.
+\]
+Indeed $R^3=I$, $JRJ=R^{-1}$ and the invariant Gram matrix is $\diag(1,3)$. Write $e_S$ for the tensor with second vector precisely at positions $S$. Both $X,Y$ are invariant under every such transposition, so they split by these simultaneous signs. Site permutations on $M$ are scalar. Therefore
+\[
+ X=\bigoplus_S e_S\otimes X_{|S|},\qquad
+ Y=\bigoplus_S e_S\otimes Y_{|S|},\qquad Y_j\subseteq X_j\subseteq M.
+\]
+Put $w_j=\dim X_j-\dim Y_j$, so $w=\sum_j\binom nj w_j$.
+
+\hd{An alternating subspace}
+Keep the first site and group the other $2r$ sites in pairs. Project onto tensors alternating in every pair, by the product of $(I-\mathrm{swap})/2$ on $V$ and identity on $M$. This preserves $X,Y$ and commutes with $g$. Thus (5) at $g$ is still an isomorphism on the images of this projection, including the projected quotient.
+
+Each pair now spans the line of $e_1\otimes e_2-e_2\otimes e_1$, on which $R\otimes R$ acts by $\det R=1$. The pair part contributes exactly $r$ second vectors. The surviving isomorphism is
+\[
+ X_r\oplus X_{r+1}
+        \ \xrightarrow{\ R-I\ }\ (M/Y_r)\oplus(M/Y_{r+1}).              \tag{6}
+\]
+The dimensions of the source and target add to $2d+w_r+w_{r+1}$. Hence the rank is
+$d+(w_r+w_{r+1})/2\ge d$.
+
+\boxnote{At a single changed site each fixed assignment to the remaining sites is a separate block. Every one of the $\binom{n-1}r$ middle blocks is exactly (6).}
+
+\partpage{06}{COUNTING THE OTHER BLOCKS}{An unavoidable excess for fixed directions}
+For the one-site map (5), a choice of $j$ second vectors at the other sites gives a block
+\[
+ X_j\oplus X_{j+1}\xrightarrow{\ R-I\ }
+                (M/Y_j)\oplus(M/Y_{j+1}).
+\]
+Every such block has rank at least $w_j+w_{j+1}$. Equip $M$ with a positive definite form, and the site with the invariant form of Section 5. For $z\ne0$ one has
+\[
+               \langle (R-I)z,z\rangle=-\tfrac32\|z\|^2 .
+\]
+This follows from $R+R^{-1}=-I$. Restricting to the orthogonal complement of $Y_j\oplus Y_{j+1}$ in the source, a nonzero vector cannot map into $Y_j\oplus Y_{j+1}$. The dimension of that complement is the asserted lower bound.
+
+Use the exact rank from (6) at the middle and the lower bounds elsewhere. The excess over $d\binom{n-1}r$ is at least
+\[
+ \begin{aligned}
+  \sum_{j=0}^{n-1}\binom{n-1}j(w_j+w_{j+1})-\tfrac12\binom{n-1}r(w_r+w_{r+1})
+       &=w-\tfrac12\binom{n-1}r(w_r+w_{r+1})\\
+       &\ge \left(1-\frac{r+1}{2n}\right)w .
+ \end{aligned}
+\]
+The last inequality uses the ratios to the full level sizes $\binom nr$ and $\binom n{r+1}$. This proves (4) and Theorem 3. \qed
+
+\hd{What the hypothesis buys}
+Only the dependence of the two projected subspaces on the size of $S$ was needed after (5). Thus the result holds whenever this dependence can be proved by other means. It does not assume any particular graph map describing how $K$ and the tensor coordinates were mixed in $U$.
+
+For example, when $d=1$ there are three possibilities per level. A coordinate can be absent, present only in $X$, or present in both $X$ and $Y$. At five sites 39 level lists have the required half dimension, 27 pass the necessary middle test, and just two also have the exact neighbor rank. Both are the usual thresholds with opposite orientations. Section 25 gives the finite checks.
+
+
+\partpage{07}{A UNIVERSAL ACTION}{A single projection on a permutation module}
+Full symmetry does not in itself prevent existence if arbitrary enlargement is allowed. Here is a way to remove the choice of action from an unrestricted search.
+
+\thm{Proposition 4}If any finite system satisfies (1) and the row inequality of Section 8 with a full lattice, one exists on a sum of regular permutation modules with the coordinate lattice. The original system need not carry an action.
+
+\emph{Proof.} Use a basis of the original lattice. Take one copy for every $g\in G$ with input $U_{g^{-1}w}$ at label $w$. Left translation of the copies is the required action. All pair ranks are unchanged. Each full row computation is a direct sum of full computations. Normalized costs and rank increments average. Averaging feasible allocations gives the right margins, and concavity of the entropy term pays for the average cost. \qed
+
+\hd{A single unknown subspace}
+Write $R_g$ for this permutation action and $L$ for the all-$A$ stabilizer. A seed is a rational matrix $Q$ with
+\[
+         Q^2=Q,\qquad Q^\mathsf{T}=Q,\qquad \tr Q=N/2,\qquad
+                   R_hQ=QR_h\quad(h\in L).
+\]
+Here we may take the Euclidean orthogonal projection because the action is by permutations. Set $U_{gA^n}=R_g\im Q$. For $g_j$ changing just the first $j$ letters to $B$, the remaining pair equations are precisely
+\[
+                   \rank[\,Q\ \ R_{g_j}Q\,]=N(1+p_j)/2 .
+\]
+Indeed the stabilizer acts transitively on labels of each fixed distance from $A^n$. Conversely these equations give (1) for the entire orbit.
+
+This reduction leaves the arithmetic inequality to be checked. It does not give a bound on the number of regular copies required. At the witness length Section 15 gives another necessary test on the seed. It uses just four of its translates.
+
+\partpage{08}{THE INDEX INEQUALITY}{The numerical gap to be preserved}
+For a full lattice $\Lambda$ put $\Lambda(S)=\Lambda^l\cap S$ in arity $l$. Given $l$ marked spaces and integer columns $v_i\in\Z^l$, set
+\[
+ F_i x=v_i\otimes x,\quad S_0=\bigoplus_j U_j,\quad S_i=S_{i-1}+F_i W,\quad
+ a_i=(\dim S_i-\dim S_{i-1})/N.
+\]
+For every sequence ending at $W^l$ require
+\[
+ \imr=\frac1N\sum_i\bits[\Lambda(S_i):\Lambda(S_{i-1})+F_i\Lambda]
+ \le \frac l2+\max_w\sum_{ji}w_{ji}\bits\frac{|v_{ji}|}{w_{ji}}=\B .     \tag{7}
+\]
+Weights are nonnegative with row sums $1/2$, column sums $a_i$, and support on nonzero entries. Omit terms of zero weight. All costs are in bits.
+
+\hd{Input from the earlier orbit bound}
+At $n=53{,}567$ use the following four labels in blocks of lengths $39{,}327$, $7{,}120$, $7{,}120$ with the indicated columns. Each block repeats its letter.
+\[
+             \begin{array}{ccc|rrr}
+              A&A&A&1&0&1\\
+              A&B&B&0&1&0\\
+              B&A&B&1&1&0\\
+              C&B&A&1&-1&0
+             \end{array}
+\]
+Apply a common letter permutation in the first block and independent $A,B$ swaps in the other two blocks. For ordinary tensor copies on \emph{any} local lattice, [S, Theorem 1] bounds the average cost of the 24 tests from below at each prime by the standard tensor lattice cost. The ordinary standard cost $C$ and budget $\B_0$ satisfy
+\[
+       5.26687643\le C\le 5.26687646,\qquad
+                   C-\B_0>0.00005049 .                                \tag{8}
+\]
+We use [S, Corollary 5] for these numerical bounds. Its certificate is independent of the new stability argument. The last two inputs are complementary in any model satisfying (1). Thus the tests still reach the full space, as detailed in Section 15.
+
+\partpage{09}{QUANTITATIVE RECONSTRUCTION}{How much is ordinary majority?}
+For a square in a binary frame put
+\[
+            \gamma=\mu(U_x\cap U_{x^{ij}}\cap U_{-x^i}\cap U_{-x^j}).
+\]
+Full symmetry makes this independent of all choices. This is the mass of one sign orientation of a checkerboard, alternating around that square. Write $\delta$ for the mass in any frame of rules other than translated majorities $f_z(x)=m(zx)$.
+
+\thm{Lemma 5}With $B=6\binom n2(D/4)(1+nD/2)$ one has $\delta\le B\gamma$.
+
+For a square count changing edges and changing diagonals. Their expected counts are $4p_1$ and $2p_2$, where $p_1=p_2$ by the tie calculation of [P, Section 1]. Edges minus twice diagonals gives $4$ on checkerboards, $-2$ on adjacent positive pairs and zero otherwise. Thus each square has probability $6\gamma$ of an even split. The union bound over the $\binom n2 D/4$ squares gives the mass $b$ of rules having any even split at most $6\binom n2(D/4)\gamma$.
+
+For an odd rule without an even split, [P, Lemma 3] gives at least $M=n\binom{n-1}r$ changing edges, with equality only at translated majority. The mean over all atoms is exactly $M$. The mass of no-split rules above the minimum is therefore at most $Mb$. This proves the lemma since $M\le nD/2$. \qed
+
+\hd{The extraction target}
+We will find a space $T\subset W$ identified with a direct sum of ordinary copies, such that
+\[
+                   U_w\cap T=U_w^0\otimes M'\qquad\text{for every }w .
+\]
+No compatible complement is assumed. With $\epsilon=\operatorname{codim}(T)/N$, we will prove
+\[
+                  \epsilon\le A\delta,\qquad A=1+(n+1)D^2 3^n.          \tag{9}
+\]
+Only the case $A\delta<1$ needs a nonzero $T$. This is a rational statement. A direct sum on rational subspaces need not split a lattice, which is the difficulty in using (8).
+
+
+\partpage{10}{COMMON COORDINATES}{Hamming balls with a controlled error}
+By symmetry each ordinary atom of a frame has dimension $d_0=(1-\delta)N/D$. For each ternary center $z$ form
+\[
+                        X_z=\bigcap_{d_H(z,w)\le r} U_w .
+\]
+Write $e=D\delta N$. We need three facts.
+\begin{enumerate}
+\item In a binary frame the spaces $X_z$ for its centers sum directly.
+\item Each $\dim X_z\ge d_0-e$.
+\item For three centers differing just at one site, the span of their three spaces has dimension at most $2d_0+e$.
+\end{enumerate}
+
+\emph{Directness.} Opposite labels partition the binary frame by their balls of radius $r$. Each $X_z$ belongs to one of the two complementary spaces. These cuts separate distinct centers. For distance greater than $r$ use the first center itself. At smaller positive distance flip $r$ positions of agreement from the first center. Applying the cuts to a vanishing sum isolates each term.
+
+\emph{Lower bound.} There are $D$ frames through $z$. In each, its ordinary atom lies in the intersection over the frame labels within $r$ of $z$. Take two frames differing in one alternative letter. In either frame, the intersection over the shared labels within $r$ contains just the ordinary atom at $z$ among ordinary atoms. Indeed if a competing center differs in $a$ of the other $2r$ sites, we can reach distance $a+\min(r,2r-a)$ on these sites alone, and add one if the fixed letter also differs.
+
+Thus the two atoms lie in a space of dimension at most $d_0+\delta N$. Intersect the atoms along a spanning tree of the frames, adding parents before children. Each new intersection loses at most $\delta N$ dimensions. Every word shares some frame with $z$. The resulting intersection lies in $X_z$, proving the bound.
+
+\emph{Three centers.} Choose a frame containing the first two. Intersect over labels within $r$ of both. These are within $r$ of the third as well. Their other sites range over the ball of radius $r-1$, with the free letter taking both choices. This isolates just those two ordinary atoms by the same distance calculation with one extra mismatch at the free site. All other contributions cost at most $\delta N$. \qed
+
+\partpage{11}{THE RECURSIVE STEP}{Making all edge equations agree}
+\thm{Theorem 6}The rational extraction (9) holds.
+
+\emph{Proof.} For each fixed suffix of length $n-h$ take all tables $(x_\alpha)$ on the first $h$ ternary sites, with each entry in its corresponding $X_z$, solving
+\[
+                         x_C=x_A+x_B
+\]
+along every free axis, with the other letters fixed. The table is determined by its all-$A$ entry, since any one zero on a line forces all three zeros by pairwise disjointness. Write $b_h$ for the minimum dimension of these solution spaces over suffixes. Section 10 gives $b_0\ge d_0-e$.
+
+To add an axis choose three such tables. Imposing the new equations amounts to killing their signed sum, a table still solving all old equations and taking values in
+\[
+                      Y_\alpha=X_{\alpha A}+X_{\alpha B}+X_{\alpha C}
+\]
+with the remaining suffix suppressed. Each $Y_\alpha$ has dimension at most $2d_0+e$. For two adjacent indices $\alpha,\beta$ we have
+\[
+                        \dim(Y_\alpha\cap Y_\beta)\le6e .
+\]
+Indeed their sum contains the four independent spaces using $A,B$ on the new axis, of total dimension at least $4(d_0-e)$ by Section 10.
+
+The space of these signed sums has dimension at most
+$2d_0+e+6e(3^h-1)/2$. Start at the all-$A$ index and extend a known value to both other values on an axis. The freedom on each line is bounded by the intersection of the other two spaces. Expanding one axis at a time uses $1+3+\cdots+3^{h-1}$ lines. Consequently
+\[
+           b_{h+1}\ge3b_h-2d_0-3^{h+1}e,\qquad
+           b_n\ge d_0-(n+1)3^n e .
+\]
+Use the full table space as $M'$. Evaluating on binary vertices gives injective copies of $M'$ summing directly, hence a subspace $T\simeq V\otimes M'$. All ternary evaluations are the corresponding tensor lines with this common factor by the edge equations. They generate the ordinary majority spaces inside $U_w$. The opposite label gives the complementary half inside $T$, proving equality on restriction. Counting dimensions gives (9). \qed
+
+\partpage{12}{THE ARITHMETIC STEP}{Finding one integral reference inside the copies}
+Assume (7). Work inside the nonzero extracted tensor space $T$ and let $L=\Lambda\cap T$. We show that $L$ contains a product lattice $L_*$ with
+\[
+               \bits[L:L_*]\le K N,\qquad K=6D^3 .                    \tag{10}
+\]
+This bound is independent of the copy count. We use only tests on two opposite inputs in this step.
+
+\hd{The cost of a projection}
+For a rational endomorphism $P$ of $T$ let $d_L(P)$ be the logarithm in bits of the index of $\{v\in L:Pv\in L\}$ in $L$. It is subadditive under composition. First require $Qv\in L$, then impose $Qv\in L\cap P^{-1}L$, which costs at most $d_L(P)$ additional bits.
+
+For the projection onto a marked space along its opposite, the domain just described consists of the sum of the two integral parts. Upstairs the test with these two rows and the single column $(1,1)^\mathsf T$ bounds the corresponding splitting cost by two bits per dimension by (7). The quotient is computed by the difference of the two rows. The global projection preserves $T$ since the restricted spaces are complementary. Hence the quotient downstairs injects into the global one. We use the loose bound $d_L(P)\le4N$.
+
+\hd{Generating matrix units}
+In any binary tensor frame, projection to one tensor vertex along all the others is the product of the $D/2$ majority projections having that vertex on the positive side. The balls separate the vertices. In the $A,B$ basis let $P_a,P_b$ select vertices $a,b$. Use another frame with first letter $C$ and second letter opposite $b$ at each site. Let $P_C$ select the all-$C$ vertex in this frame. The composition $P_a P_C P_b$ is the matrix unit $E_{ab}$, tensored with the identity on copies, since $b$ has coefficient one at the all-$C$ word and that word has coefficient one at $a$.
+
+Intersect $L$ with all $E_{ab}^{-1}L$ to obtain $L_*$. Its loss is at most $D^2(3D/2)4N$, as claimed. Products of matrix units are matrix units or zero, so $L_*$ is stable under all of them. The diagonal units split it and the off-diagonal ones identify the coordinate lattices. Thus $L_*=\Z^D\otimes B'$ in the chosen coordinates.
+
+
+\partpage{13}{COMPARING INDICES}{One step at one prime}
+Fix a prime $p$ and work over $\Z_p$, suppressing localization in the notation. Let $b_p$ be the sum of the three index valuations on a single standard copy. This is the same for all 24 tests because the standard lattice realizes all relabelings integrally. Thus $\sum_p b_p\bits p=DC$.
+
+Let $q=N\epsilon$. For integer $h\ge1$ put
+\[
+            L_h=L\cap p^{-h}L_*,\qquad r_h=\text{minimum number of generators of }L/L_h .
+\]
+Equivalently $r_h$ counts elementary divisor exponents of $L/L_*$ strictly above $h$. Inside $T$ recompute the spans $S_i^T$ from the four restricted inputs and the same columns. Use $L_h$ on $T$ and $\Lambda$ on $W$. Write $x_i$ and $y_i$ for the respective valuations of the step indices, before normalization.
+
+\thm{Lemma 7}For each of the three steps,
+\[
+                  y_i\ge x_i-(b_p+h)\big((4+i)q+5r_h\big).             \tag{11}
+\]
+
+\emph{Proof.} The small cokernel for the addition map
+\[
+      L_h(S_{i-1}^T)\oplus L_h\longrightarrow L_h(S_i^T),
+                   \qquad (a,z)\longmapsto a+F_i z
+\]
+is killed by $p^{b_p+h}$. Multiplication by $p^h$ puts the target in the product reference lattice. Another factor $p^{b_p}$ puts it in the image for that reference, by splitting into individual copies.
+
+Inclusion gives a map from the small cokernel to the ambient one. Its kernel is a subquotient of the ambient source modulo the small source. Indeed take the preimage of the small target in the ambient source and map it onto the kernel by addition followed by reduction.
+
+Replacing $L_h$ by $L$ gives a saturated intermediate source in the ambient one. The free rank left over is at most $(4+i)q$. The initial spans differ by at most $4q$, the preceding $i-1$ columns add at most $q$ each to the difference, and the source also has its last slot. The intermediate source modulo the small one embeds in $(L/L_h)^5$. Over a discrete valuation ring a subquotient needs no more generators than the original module, by lifting to a free presentation. The kernel thus has at most $(4+i)q+5r_h$ generators, each killed by $p^{b_p+h}$. Its length gives (11). \qed
+
+\partpage{14}{AVERAGING THE DEPTH}{A bound independent of multiplicity}
+Fix any positive integer $J$. At each $p$ with $b_p>0$ take the $J$ depths
+\[
+                    h_{p,j}=2^j b_p,\qquad 0\le j<J.
+\]
+We can discard primes with zero reference cost in a lower bound. Use the \emph{same} depth and lattice across all 24 paths at a fixed $p,j$. This lets us apply [S, Theorem 1] to $L_{h_{p,j}}$. The mean of $\sum_i x_i$ is at least $(\dim T/D)b_p$.
+
+Sum (11) over the three steps, average over paths and depths, weight by $\bits p$ and divide by $N$. The term from $(4+i)q$ costs at most $18\cdot 2^J DC\epsilon$ after summing over primes since $b_p+h_{p,j}\le 2^J b_p$.
+
+\hd{How much the large elementary divisors cost}
+If an exponent of $L/L_*$ equals $a$, it contributes only at depths $h_{p,j}<a$. The sum of those depths is less than $2a$ for $a>0$. Therefore, with $\ell_p$ denoting local length,
+\[
+ \sum_{j=0}^{J-1} h_{p,j}r_{h_{p,j}}\le 2\ell_p(L/L_*).
+\]
+Since $b_p+h_{p,j}\le2h_{p,j}$, the remaining error in the three steps after averaging is at most $60\ell_p(L/L_*)/J$ before weighting and normalization. By (10) its total cost is at most $60K/J$.
+
+\boxnote{For the average ambient cost we obtain
+\[
+            \overline{\imr}\ \ge\ (1-\epsilon)C
+                      -18\cdot2^J DC\epsilon-60K/J .                 \tag{12}
+\]
+No bound on the largest elementary divisor is needed.}
+
+For fixed witness length, the last term can be made small first, then the middle one by taking $\epsilon$ sufficiently small. The order matters. An estimate at a single fixed depth could charge a few very large exponents the entire allowance in (10).
+
+\partpage{15}{THE UNIFORM GAP}{A positive density of checkerboards}
+\thm{Theorem 8}At $n=53{,}567$ let $J=2^{25}D^3=2^{160726}$ and $\epsilon_*=2^{-J}/(2^{24}D)$. In any finite system with (1) and (7), every ordinary tensor subspace as in Section 9 has $\epsilon>\epsilon_*$. Under full symmetry,
+\[
+                        \gamma>\epsilon_* /(AB)>2^{-2^{160727}} .       \tag{13}
+\]
+
+\emph{Proof.} Suppose $\epsilon\le\epsilon_*$. First control the budget in each of the 24 tests. Let $q_j$ denote the quotient by $U_j$ and $J_0=P_4-P_3$ for the projections of $W=U_3\oplus U_4$. In the initial row quotients identify the last two slots with $W$ by the diagonal. The first column is an injective graph. Eliminating it leaves
+\[
+                 x\longmapsto(-q_1J_0x,q_2x),\qquad x\longmapsto(q_1x,0).
+\]
+These span both remaining quotients. The gains are $1,1-u,u$ for $u=\mu(U_2\cap J_0U_1)$. The projections preserve $T$, so the restricted second kernel is the intersection of the ambient one with $T$. Consequently $|u-u_0|\le\epsilon$ for the ordinary value $0.06514057\le u_0\le0.06514058$ from [S].
+
+Rows 1 and 2 of the allocation are forced to be $(1/2-u,0,u)$ and $(0,1/2,0)$. The last two rows can be averaged to $(1/4+u/2,1/4-u/2,0)$ by concavity. This gives
+\[
+                \B(u)=4+H_2(1/2-u)+\tfrac12 H_2(2u)
+\]
+for binary entropy $H_2$ in bits. Its derivative has magnitude below 10 on $[0.05,0.08]$ by $H_2'(t)=\bits((1-t)/t)$. Thus the budget increases by at most $10\epsilon$.
+
+Relative to the gap (8), equation (12) and this budget change together lose at most
+\[
+          (C+10)\epsilon+18\cdot2^J DC\epsilon+60K/J
+          \le \frac{20+108}{2^{24}}+\frac{360}{2^{25}}
+          =\frac{77}{4194304}<0.00002 .
+\]
+The average excess still exceeds $0.00003$, contradicting (7). Under symmetry, Lemma 5 and Theorem 6 give $\epsilon\le AB\gamma$ for the extracted $T$. Finally $AB\,2^{24}D$ has bit length $352{,}823<J$, which gives the coarser bound in (13). \qed
+
+
+\partpage{16}{WHAT HAS BEEN RECONSTRUCTED}{From a local measurement to an action}
+\thm{Corollary 9}At the witness length the following restrictions hold for any finite rational system with (1) and (7).
+\begin{enumerate}
+\item With full symmetry, at every site each of the three complex cycle eigenspaces has dimension greater than $2^{-2^{160727}}N$.
+\item Without any equivariance assumption, the mean of the fourfold intersection fraction of Section 9 over all binary frames and oriented squares is greater than $2^{-2^{160727}}$.
+\end{enumerate}
+
+For the first conclusion apply [P, Theorem 5] to a square using the given site. The three cyclic translates of its checkerboard space sum directly, providing at least $\gamma N$ vectors in each eigenspace by Fourier projection. For the second, symmetrize by Proposition 4. Intersections of corresponding direct sums are direct sums of the intersections. The orbit is transitive on the tests, so the symmetric fraction is precisely the original mean. Apply Theorem 8. \qed
+
+\hd{Two uses of the bound}
+A limit of finite exact solutions at this fixed length cannot have the same normalized fourfold ranks as the ordinary family on every square. This uses only finitely many measurements. It says nothing here about limits of families satisfying the pair constraints with vanishing errors.
+
+The construction in [S, Theorem 9] embeds an exact tensor family in a larger arithmetic model with approximate pair ranks. That recovery uses a small fraction of the dimension. The present argument concerns the other extreme, where an embedded family fills almost the entire space. In that regime the two-row tests control the product lattice cost, and the four-row gap survives.
+
+\boxnote{\textbf{The unresolved step.} The regular action of Section 7 has plenty of dimensions and all the necessary eigenvalues. One must still construct a seed satisfying every rank and index constraint, or find a further obstruction. Theorem 3 concerns a smaller action. Theorem 8 gives a necessary inequality on the seed. Neither decides general existence.}
+
+The next sections give a stronger reconstruction under a dimension cap, without a small-error hypothesis. Recovering a global theory of numbers or attributing one to the authors of an abc proof would require separate evidence.
+
+
+
+\partpage{17}{A STRONGER DIMENSION THEOREM}{Rigidity through ten thousand copies}
+\thm{Theorem 10}Let $n=53{,}567$. Suppose a finite rational system satisfies (1), has full symmetry and has $N\le10{,}000D$. Then its entire marked arrangement is isomorphic over $\Q$ to copies of the ordinary tensor family. In particular no full lattice on it satisfies (7).
+
+This bound uses neither the scalar action on copies of Theorem 3 nor the assumption of a small checkerboard fraction. We will prove the rational claim first and then invoke (8). The numerical cutoff is convenient. We have no claim of sharpness.
+
+\hd{Two actions that must be kept distinct}
+In a fixed frame let $F=\F_2^n$ be the group exchanging the two chosen letters at any set of sites. We now write words additively, with $x+\one$ the antipode. The group $F$ acts on the atoms by translating their rules. For a rule put
+\[
+                 H_f=\{u:f(x+u)=f(x)\ \text{for every }x\}.
+\]
+Call the rule free when $H_f=0$, and periodic otherwise. A free orbit costs at least $D$ dimensions. No $H_f$ contains $\one$ by oddness. The ternary cycles of Section 2 act on the whole representation and can change the chosen frame.
+
+\hd{A permutation fact}
+The alternating group $A_t$ acts trivially on any set of size less than $t$, for the large values $t\ge9$ used below. Indeed a homomorphism to a smaller symmetric group has a nontrivial kernel by order. Commute a nonidentity kernel element with a three-cycle whose support contains a moved point but misses its image. This gives a nonidentity kernel element $a$ moving at most six points. Commuting $a$ with a three-cycle on a point moved by $a$ and two fixed points gives a three-cycle in the kernel. Its conjugates generate $A_t$.
+
+Also, an $A_t$-invariant binary subspace containing a nonconstant vector contains every even vector. Add its translate under a three-cycle on three entries that are not all equal to obtain a weight-two vector, then use transitivity on pairs.
+
+\partpage{18}{FREE ORBITS}{Symmetry of the sign profile}
+There are at most $10{,}000$ free orbits under $F$. By Section 17 each is fixed as a set by $A_n$. On such an orbit choose a rule as origin. Each even permutation $\sigma$ acts in translation coordinates as $x\mapsto\sigma x+b_\sigma$, with $b_{\sigma\tau}=b_\sigma+\sigma b_\tau$.
+
+\hd{Choosing an origin}
+On the stabilizer of site 1 the first coordinate of $b$ is a homomorphism to $\F_2$, hence zero because the stabilizer is generated by three-cycles. Put $z_i=(b_\sigma)_i$ for any $\sigma$ sending 1 to $i$. The identity above gives independence of the choice and $z=\tau z+b_\tau$ for every $\tau$. Thus the rule at $z$ is fixed by $A_n$. Since $A_n$ acts transitively on each weight level, it has the form $f(x)=f_{|x|}$. We call this a centered rule. Oddness gives $f_{n-h}=-f_h$.
+
+\hd{A layer and its periods}
+Distinguish site $i$ and write $x=(a,t)$, $a=0,1$. A layer fixes the parity of $h=|t|$. The translations preserving each layer form a subgroup $L$ of index two in $F$. On the even layer the two values at $t$ are $(f_h,f_{h+1})$ for even $h=0,2,\ldots,n-1$. These pairs determine the entire profile.
+
+The group of periods of this layer inside $L$ has order at most two. If a period had nonconstant remaining coordinates, adding its translates under permutations of the remaining sites would give all even flips there. Each of the two site values would then be constant on this layer. The displayed pairs and oddness would force signed full parity, contradicting freeness. Thus periods are constant on the remaining sites. Of those four possibilities the antipode is forbidden, giving the assertion.
+
+\boxnote{The even layer is measured relative to the center. The odd layer misses the two endpoint values. We address that issue before using either layer to separate orbits.}
+
+\partpage{19}{CHANGING THE SITE LETTER}{Which other rules can agree on a layer?}
+Suppose another rule $g$ agrees with a centered free $f$ on its even layer. Then $H_g\cap L$ has order at most two, so $|H_g|\le4$. If $H_g$ were nontrivial, it would have at least $n$ distinct permutation translates. Otherwise $A_n$ would fix it by Section 17, impossible for such a small subspace missing $\one$. Each different period group costs a separate orbit of size at least $D/4$. But $nD/4>10{,}000D$. Therefore $g$ is free.
+
+Write $g$ as a centered profile translated by a vector $v$. Its coordinates off $i$ must all be equal. Indeed an ordinary transposition $\tau$ of two of those sites preserves the layer and fixes $f$, while $g$ is invariant under $x\mapsto\tau x+v+\tau v$. If the two translation bits differ this makes their simultaneous flip a period on the layer, contrary to Section 18. Complementing the center and negating its profile if needed leaves just two possibilities.
+\begin{itemize}
+\item With the same center the even layer forces $g=f$.
+\item With the center reversed only at $i$, the centered profile of $g$ must be $g'_h=f_{h\mathbin{\mathrm{xor}}1}$, exchanging positions $0,1$ then $2,3$ and so on. Indeed $g'_{h+1}=f_h$ and $g'_h=f_{h+1}$ at every even $h$.
+\end{itemize}
+
+\hd{A constraint supplied by the third letter}
+By [P, Lemma 4 and Proposition 8], inside a group of atoms agreeing on one layer, the total dimensions positive at $(0,t)$ and $(1,t)$ coincide for each $t$ on the other layer. In detail, the projections onto $U_{a t}$ along $U_{b,-t}$ for different letters $a,b$ commute with the original opposite-layer projections. Here $-t$ denotes the complementary word. They therefore preserve the group subspace. The restrictions of these projections split the group into the two intersections with their images and kernels. The two complementary dimensions at $t,-t$ sum to the group dimension. Using the third letter for $b$ and either original letter for $a$ proves the equality.
+
+\partpage{20}{THE FORCED PARTNER}{The central jump forces all jumps to be odd}
+At odd $h=r$ the centered rule has $f_r\ne f_{r+1}$ by oddness. Thus the dimension equality on the preceding page requires the second rule to occur. Its difference between the two site values must be opposite at $r$ and the two atom dimensions must agree. At every odd $h$ the same equality gives
+\[
+                   f_h-f_{h+1}+f_{h+2}-f_{h-1}=0.                     \tag{14}
+\]
+Here the second rule has values $g'_{h+1}=f_{h+2}$ and $g'_h=f_{h-1}$. Rearranging shows that $f_{h+2}-f_{h+1}=f_{h-1}-f_h$. At $h=r$ a nonzero jump from $f_r$ to $f_{r+1}$ forces both flanking jumps to vanish, since the entries are signs. Equation (14) then propagates the vanishing along the entire chain of even indices. We obtain
+\[
+                          f_{2j}=f_{2j+1}\qquad(0\le j\le r).
+\]
+Now the odd layer also has at most two periods in $L$. Otherwise, as in Section 18, the profile would be constant on odd positions $1,3,\ldots,n-2$ and separately on even positions $2,4,\ldots,n-1$. The equal pairs would make the whole profile constant, impossible by oddness. Consequently \emph{neither} layer of any translated free rule can agree with that of a periodic rule, by the period-count argument of Section 19.
+
+\hd{The highest coefficient}
+Write $\widehat f(S)=D^{-1}\sum_x f(x)(-1)^{\sum_{j\in S}x_j}$. For a centered rule, summation by parts gives
+\[
+ D\,\widehat f([n])=\sum_{h=0}^{n-1}(-1)^h\binom{n-1}h(f_h-f_{h+1}).
+\]
+All jumps are at odd indices. Their signs alternate and the central one occurs. Each side of the central term, read outwards, starts with opposite sign and has strictly decreasing magnitudes. Hence the absolute sum is at most $2\binom{n-1}r$, strictly less if either side is nonempty. Translation preserves the magnitude. Equality holds only for translated majority.
+
+
+\partpage{21}{A COMMON SUBSPACE}{The periodic part is independent of the frame}
+In any binary frame let $R$ be the sum of the atoms for periodic rules. We claim that $R$ is unchanged if one alternative letter changes at site $i$.
+
+All binary projections in the new frame preserve $R$. Indeed each commutes with the old projections on the opposite parity layer by [P, Lemma 4], so it preserves the blocks of atoms having the same data on that layer. Section 20 makes every such block entirely free or entirely periodic. This applies with either parity on the new projection.
+
+\hd{Recovering the rule dimensions from shared words}
+It follows that $R$ decomposes into intersections with the new atoms, by the commuting projections in the new frame. Use orientations making the shared letter at $i$ equal to zero. In both frames the dimensions inside $R$ for each prescribed sign pattern on the shared words are the same. For a set $B$ of shared words, the dimension
+\[
+                         \dim\left(R\cap\bigcap_{x\in B} U_x\right)
+\]
+is the sum of the dimensions of all patterns positive on $B$. Inclusion-exclusion recovers every exact pattern dimension, including negative conditions. Oddness determines the whole rule from this half of the words. Thus $R$ has zero component in free atoms of the new frame. Reversing the roles gives equality of the periodic subspaces.
+
+Changing one site at a time connects the frames. Hence $R$ is $G$-invariant. The restricted spaces $U_w\cap R$ have complementary opposites, and their binary projections are the restrictions of the original ones.
+
+\hd{What full ternary support would cost}
+If $R$ has a character of the ternary cycles with support $n$, then $R$ contains the regular representation of $F$ over $\C$. Indeed translate a nonzero vector in that character space by all binary flips. They invert the cycles at exactly the flipped positions, so the translates belong to distinct character spaces. The flips permute this independent family regularly.
+
+We will exclude this possibility using just the multiplicities of binary characters near the middle. A binary character indexed by $S$ means the sign $(-1)^{\sum_{j\in S}x_j}$ on $F$. In its regular representation every character occurs once.
+
+\partpage{22}{COUNTING PERIODIC RULES}{Which binary characters can occur?}
+Let $l=26{,}534$, and take $l\le |S|=k\le n-l$. Write $m_k$ for the multiplicity in $R$ of any given binary character indexed by a $k$-set. It is constant on that level by symmetry. Suppose $0<m_k<l$.
+
+Decompose $R$ by translation orbits $\Omega$ of periodic rules, each contributing the direct sum of its atoms. The character at $S$ occurs in fewer than $l$ of these orbits, so $A_S\times A_{S^c}$ fixes each such orbit by Section 17. Here $A_S$ denotes the alternating group on the indicated sites. Fix one orbit with period subgroup $H$. Let $B=H^\perp$ in $\F_2^n$ for the standard binary pairing. The orbit has $2^{\dim B}$ rules. Its subspace contains every character in the coset $S+B$, identifying sets with binary vectors. Indeed a nonzero component in one atom of an eigenvector has $H$-character $S|_H$. Translating that component over $F/H$ with the signs of any extending character produces a nonzero eigenvector, by directness of the atoms.
+
+\hd{A distinct coset or orbit for every set}
+Consider the pair $(\Omega,S+B)$. The stabilizer of this pair preserves $S$ as a set. Otherwise it contains both $A_S\times A_{S^c}$ and its conjugate for another $k$-set. Together these contain $A_n$. To see this, the four blocks from the two partitions form a connected family under overlap since the partitions differ and $n$ is odd. Alternating groups on overlapping blocks of size at least three generate the alternating group on the union. Indeed a three-cycle through a common point and two new points can be conjugated to replace the common point, and multiplying by an inverse gives a cycle through two old points and one new one. Such cycles adjoin the new points one by one.
+
+This would put every $k$-set in $S+B$, so $B$ contains every even vector by taking differences. It also contains an odd vector since $\one\notin H=B^\perp$. This contradicts periodicity. Thus the translates cost at least $\binom nk 2^{\dim B}$ dimensions. Distinct orbits are independent, and different cosets within one orbit are disjoint.\par\smallskip
+For clarity, this last count takes the orbit of the pair under all site permutations. Its stabilizer is contained in $S_k\times S_{n-k}$, so it has at least $\binom nk$ translates. Each pair accounts for $2^{\dim B}$ independent character directions, even if the original rule has atom dimension greater than one.
+
+\partpage{23}{THE SPECTRAL BUDGET}{Too little mass for a regular representation}
+In this band $2^{26}\binom nl>10{,}000D$, so Section 22 gives $\dim B<26$. Invariance under $A_S\times A_{S^c}$ then implies every vector of $B$ is constant on each block. Otherwise a three-cycle would produce by subtraction all even vectors on that block. Every Walsh frequency of the rule belongs to $B$ by $H$-invariance. Therefore the rule depends on just the two block parities. Antipodes reverse exactly one of these. An odd sign rule on these two bits is a signed character of the odd-sized block or of all sites.
+
+\hd{An integer certificate}
+Let $I=[l,n-l]\cap\Z$ and $W_j=\sum_{|S|=j}\widehat m(S)^2$. The same expansion as Section 2 gives $\E_f\widehat f(S)^2=\widehat m(S)^2$ for every $S$. The program \texttt{rigidity.py} certifies
+\[
+   D^{-1}\sum_{j\in I}\binom nj>0.96,\qquad
+             W_n+\sum_{j\in I}W_j<53\cdot10^{-6}.                     \tag{15}
+\]
+The signed characters just identified put all their spectral mass on these levels. Thus the total dimension of their atoms is at most $53\cdot10^{-6}N$.
+
+If $R$ contained a regular representation, $m_k\ge1$ on all levels. Those with $m_k\ge l$ account for at most $N/l$ different characters. Each remaining character of the band requires a dimension in the sum of the signed character atoms by Section 22. Distinct eigencharacters require independent dimensions. This is impossible since
+\[
+               0.96D-N/l>0.53D\ge53\cdot10^{-6}N .
+\]
+
+\hd{Finishing Theorem 10}
+Thus $R$ has no full ternary support. A support size from $r+1$ to $n-1$ already costs $nD/2>N$ by Section 3. The projection calculation (2) on $R$ therefore gives $\widehat f([n])=0$ for every periodic atom. Every free atom satisfies the majority upper bound of Section 20. The mean square must attain that nonzero bound squared, so all atoms are free translated majorities. Now [P, Theorem 2] identifies the entire arrangement. Equation (8) excludes (7). \qed
+
+\partpage{24}{REPRODUCING THE CUTOFF}{Exact arithmetic for the dimension bound}
+For $j=2a+1$ the level weights used in (15) are
+\[
+         W_j=\binom nj\left(\frac{2\binom{2r}r}{D}
+                           \frac{\binom ra}{\binom{2r}{2a}}\right)^2 .
+                                                                    \tag{16}
+\]
+Even levels vanish by oddness. To prove (16), choose one of the $j$ distinguished bits and take the half difference of majority in that bit. This is the indicator that the remaining $2r$ signs tie. Conditional on a tie, their products on sets of size $2a$ have common mean $(-1)^a\binom ra/\binom{2r}{2a}$ by the coefficient of $z^{2a}$ in $(1+z)^r(1-z)^r$. Multiplying by the tie probability gives the coefficient.
+
+\hd{Rounding and margins}
+The certificate computes binomial coefficients by integer recurrences. Each $W_j$ is rounded upwards separately to a multiple of $10^{-16}$ and the mass of the band is rounded down at the end. It gives
+\[
+  \Prb(\operatorname{Bin}(n,1/2)\in I)\ge0.9692543004884080,\qquad
+  W_n+\sum_{j\in I}W_j\le0.0000528566504163 .
+\]
+The inequalities (15) leave room for both roundings. The script also checks (16) by direct signed sums through 25 sites and enumerates the possible symmetric profiles at lengths $3,7,11,15,19,23$ subject to (14).
+
+\hd{Where a larger model could differ}
+The proof uses the dimension cap in three places. It keeps the free translation orbits symmetric up to a choice of origin, separates them from orbits with nontrivial periods, and bounds the supply of periodic atoms in the central band. In particular (15) only accounts for periodic orbits on levels with multiplicity below $l$. Large multiplicities can invalidate the counting argument.
+
+\boxnote{Combining (3), (8) and Theorem 10, any exact finite symmetric arithmetic solution at the witness length must have
+\[
+                  N\ge (10{,}000+1/512)\,2^{53{,}567}.
+\]
+There is no upper bound on $N$ in the original question.}
+
+\partpage{25}{REPRODUCIBILITY}{Finite checks and dependencies}
+The four Python programs and JSON transcripts are in the \href{\repo/action-geometry/source}{source directory}. They test finite instances and constants. The universal statements depend on the proofs.
+
+\hd{Cube and representation calculations}
+\texttt{checks.py} verifies the highest parity coefficient through 15 sites at odd lengths starting at three. It checks the face estimate for all odd rules at three and five sites, respectively $2^4$ and $2^{16}$ rules. It also checks the exponents and rational error bound in Section 15.
+
+\texttt{sectors.py} enumerates all one-copy level lists of Section 6. The columns count the half-dimensional lists, those passing the central test, and those passing both the central and exact neighbor tests.
+\[
+\begin{array}{c|rrr}
+ n&\text{half dimension}&\text{central}&\text{both}\\\hline
+ 3&9&9&2\\
+ 5&39&27&2\\
+ 7&129&81&2\\
+ 9&243&243&2
+\end{array}
+\]
+At three and five sites the full opposite map is also checked directly. At five sites only six half-dimensional lists give full opposite rank. The central test is necessary and can be weaker.
+
+\hd{Integral calculations}
+\texttt{lattices.py} uses Hermite and Smith forms for a two-dimensional enlargement with a mixed lattice, at prime two. It checks three steps at three depths on 24 paths at three sites and one at five, giving 225 comparisons. These examples test (11) locally. They are not proposed solutions of the pair equations.
+
+\hd{References and proof dependencies}
+{\small
+\textbf{[P] MathSlop.} \href{https://github.com/jacobalansussman/mathslop/tree/a6422c3a5570befe8c413576af4324c41bfe2501/papers/abc-reconstruction/pair-geometry}{When pair ranks force majority}. Theorems 2 and 5, Lemmas 3 and 4, Proposition 8. The qualitative rigidity and the cube boundary argument are used here.
+
+\textbf{[S] MathSlop.} \href{https://github.com/jacobalansussman/mathslop/tree/19fb258219e089ad32571f874abc11a019cefdfa/papers/abc-reconstruction/integral-symmetry}{Symmetry and the choice of lattice}. Theorem 1, Corollary 5 and the numerical certificate in Section 18. These are prior research drafts.
+
+\textbf{[O] Ryan O'Donnell.} \href{https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf}{Analysis of Boolean Functions}, Chapter 5, for background on the Fourier spectrum of majority.
+}
+\end{document}

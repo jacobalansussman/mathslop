@@ -1,0 +1,35 @@
+{
+  "flags": [
+    {
+      "n": 3,
+      "half_rank": 9,
+      "central_test": 9,
+      "neighbor_survivors": 2,
+      "full_opposite_rank": 2
+    },
+    {
+      "n": 5,
+      "half_rank": 39,
+      "central_test": 27,
+      "neighbor_survivors": 2,
+      "full_opposite_rank": 6
+    },
+    {
+      "n": 7,
+      "half_rank": 129,
+      "central_test": 81,
+      "neighbor_survivors": 2
+    },
+    {
+      "n": 9,
+      "half_rank": 243,
+      "central_test": 243,
+      "neighbor_survivors": 2
+    }
+  ],
+  "wedges": [
+    3,
+    5,
+    7
+  ]
+}

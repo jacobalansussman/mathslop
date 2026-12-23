@@ -7,6 +7,8 @@ MathSlop · 23 December 2026 · AI-assisted research draft for review
 
 Can we preserve the exact normalized pair intersection ranks of the tensor majority family, keep full symmetry, and satisfy the finite arithmetic inequality in [the previous note](../integral-symmetry/)? This paper narrows the possibilities. **The unrestricted problem remains open.**
 
+**[Follow-up on the symmetry action](../action-geometry/)** — At 53,567 sites the new draft proves rigidity through 10,000 times the ordinary tensor dimension, and a positive lower bound on the checkerboard fraction in a hypothetical arithmetic solution of arbitrary finite dimension.
+
 ## A local test of the whole representation
 
 Choose two letters at each site and denote the resulting binary labels by sign vectors. Write $x^i$ for flipping site $i$ and $-x$ for reversing all signs. The decisive extra measurement is

@@ -58,6 +58,12 @@ The ordinary lattice minimizes the average over 24 relabelings at every prime, e
 
 Under exact pair ranks and full symmetry, one fourfold intersection determines whether the rational arrangement is ordinary tensor majority up to copies. At the witness length this rules out the usual tensor action even with redesigned higher intersections. A binary parity construction realizes the exact pair ranks, but the third letter prevents it from extending. The draft also proves a one-eighth distance bound for signed parities. General actions remain open.
 
+## How much symmetry must act?
+
+[Dimension bounds and a uniform gap](action-geometry/) · [PDF](action-geometry/Actions.pdf) · [Dimension certificate](action-geometry/source/rigidity.py) · [All checks](action-geometry/source/)
+
+At 53,567 sites, Theorem 10 in this draft forces the ordinary rational tensor arrangement up to copies under full symmetry and exact pair ranks through 10,000 times its dimension. The earlier arithmetic obstruction rules out every common lattice in that range. Without a dimension cap, Theorem 8 gives a uniform positive lower bound on the checkerboard fraction required of any exact symmetric arithmetic solution. General existence remains open.
+
 ## Application to odd perfect numbers and learning
 
 [Where the prime factors go](cancellation/) · [PDF](cancellation/Prime-mergers.pdf) · [Exact checks](cancellation/source/checks.py)
