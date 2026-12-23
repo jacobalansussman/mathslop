@@ -1,0 +1,7 @@
+Local divisor-sum rows 140, regular nonsplit pure 31, normalized 11
+Normalized return tests 3360, exponent-two boundary excluded
+Order chain 5 -> 3221 -> 2789387, final valuations 2 and 1
+Pell recurrence 500 steps, prime-base split and nonsplit examples verified
+Disjoint length charges 41370
+Account endpoints, Theorem 1 806736, Theorem 2 117649, conditional bound 1394981
+All finite checks passed.

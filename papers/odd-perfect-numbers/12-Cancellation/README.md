@@ -1,6 +1,6 @@
 # Simultaneous prime cancellation and square numerators
 
-[Odd perfect numbers](../README.md) · [Through DR15](Odd-perfect-cancellation-2026-12-22-DR15.zip) · [PS16 ZIP](P11-public-2026-12-22-PS16.zip) · [JR17 ZIP](P11-public-2026-12-22-JR17.zip) · [DC18 ZIP](Dyadic-public-2026-12-22-DC18.zip) · [LS19 ZIP](Leaf-public-2026-12-22-LS19.zip) · [ES20 ZIP](Euler-public-2026-12-22-ES20.zip) · [UL21 ZIP](Layers-public-2026-12-22-UL21.zip) · [RC22 ZIP](Reciprocity-public-2026-12-22-RC22.zip) · [FC23 ZIP](Fermat-public-2026-12-22-FC23.zip) · [SC24 ZIP](Capacity-public-2026-12-22-SC24.zip) · [CN25 ZIP](Network-public-2026-12-22-CN25.zip) · [FR26 ZIP](Returns-public-2026-12-22-FR26.zip) · [FS27 ZIP](Finiteness-public-2026-12-22-FS27.zip) · [FM28 ZIP](Fermat-packets-public-2026-12-22-FM28.zip) · [FM29 ZIP](Fermat-canonical-public-2026-12-22-FM29.zip) · [FM30 ZIP](Fermat-mergers-public-2026-12-22-FM30.zip) · [FM31 ZIP](Canonical-core-public-2026-12-22-FM31.zip) · [FM32 ZIP](Fermat-type-separation-public-2026-12-22-FM32.zip) · [FM33 ZIP](Exact-cut-denominators-public-2026-12-23-FM33.zip) · [FM34 ZIP](Collision-signatures-public-2026-12-23-FM34.zip) · [FM35 ZIP](Odd-collision-DAG-public-2026-12-23-FM35.zip) · [FM36 ZIP](Pell-terminal-congruence-blindness-public-2026-12-23-FM36.zip) · [FM37 ZIP](Nagell-collapse-prime-index-terminal-public-2026-12-23-FM37.zip) · [FM38 ZIP](Half-index-square-bridge-public-2026-12-23-FM38.zip) · [FM39 ZIP](Pell-shift-tensor-public-2026-12-23-FM39.zip) · [FM40 ZIP](Cofactor-contraction-public-2026-12-23-FM40.zip) · [FM41 ZIP](Reciprocal-cycle-capacity-public-2026-12-23-FM41.zip) · [FM42 ZIP](Pell-chain-reciprocity-public-2026-12-23-FM42.zip) · [FM43 ZIP](Exponential-port-cut-public-2026-12-23-FM43.zip) · [FM44 ZIP](Cyclotomic-fanout-barrier-public-2026-12-23-FM44.zip) · [FM45 ZIP](Square-cut-public-2026-12-23-FM45.zip) · [FM46 ZIP](Two-sided-square-charges-public-2026-12-23-FM46.zip) · [FM47 ZIP](Two-step-returns-public-2026-12-23-FM47.zip) · [ASN1 ZIP](Square-numerators-public-2026-12-23-ASN1.zip) · [FM48 ZIP](Two-reciprocal-returns-public-2026-12-23-FM48.zip)
+[Odd perfect numbers](../README.md) · [Through DR15](Odd-perfect-cancellation-2026-12-22-DR15.zip) · [PS16 ZIP](P11-public-2026-12-22-PS16.zip) · [JR17 ZIP](P11-public-2026-12-22-JR17.zip) · [DC18 ZIP](Dyadic-public-2026-12-22-DC18.zip) · [LS19 ZIP](Leaf-public-2026-12-22-LS19.zip) · [ES20 ZIP](Euler-public-2026-12-22-ES20.zip) · [UL21 ZIP](Layers-public-2026-12-22-UL21.zip) · [RC22 ZIP](Reciprocity-public-2026-12-22-RC22.zip) · [FC23 ZIP](Fermat-public-2026-12-22-FC23.zip) · [SC24 ZIP](Capacity-public-2026-12-22-SC24.zip) · [CN25 ZIP](Network-public-2026-12-22-CN25.zip) · [FR26 ZIP](Returns-public-2026-12-22-FR26.zip) · [FS27 ZIP](Finiteness-public-2026-12-22-FS27.zip) · [FM28 ZIP](Fermat-packets-public-2026-12-22-FM28.zip) · [FM29 ZIP](Fermat-canonical-public-2026-12-22-FM29.zip) · [FM30 ZIP](Fermat-mergers-public-2026-12-22-FM30.zip) · [FM31 ZIP](Canonical-core-public-2026-12-22-FM31.zip) · [FM32 ZIP](Fermat-type-separation-public-2026-12-22-FM32.zip) · [FM33 ZIP](Exact-cut-denominators-public-2026-12-23-FM33.zip) · [FM34 ZIP](Collision-signatures-public-2026-12-23-FM34.zip) · [FM35 ZIP](Odd-collision-DAG-public-2026-12-23-FM35.zip) · [FM36 ZIP](Pell-terminal-congruence-blindness-public-2026-12-23-FM36.zip) · [FM37 ZIP](Nagell-collapse-prime-index-terminal-public-2026-12-23-FM37.zip) · [FM38 ZIP](Half-index-square-bridge-public-2026-12-23-FM38.zip) · [FM39 ZIP](Pell-shift-tensor-public-2026-12-23-FM39.zip) · [FM40 ZIP](Cofactor-contraction-public-2026-12-23-FM40.zip) · [FM41 ZIP](Reciprocal-cycle-capacity-public-2026-12-23-FM41.zip) · [FM42 ZIP](Pell-chain-reciprocity-public-2026-12-23-FM42.zip) · [FM43 ZIP](Exponential-port-cut-public-2026-12-23-FM43.zip) · [FM44 ZIP](Cyclotomic-fanout-barrier-public-2026-12-23-FM44.zip) · [FM45 ZIP](Square-cut-public-2026-12-23-FM45.zip) · [FM46 ZIP](Two-sided-square-charges-public-2026-12-23-FM46.zip) · [FM47 ZIP](Two-step-returns-public-2026-12-23-FM47.zip) · [ASN1 ZIP](Square-numerators-public-2026-12-23-ASN1.zip) · [FM48 ZIP](Two-reciprocal-returns-public-2026-12-23-FM48.zip) · [ASN2 ZIP](Exponent-concentration-public-2026-12-23-ASN2.zip)
 
 These AI-assisted research drafts study the simultaneous exponent equations of a hypothetical odd perfect number. **The existence problem and the square-numerator conjecture remain open.** No priority claim or formal verification is implied. The public edition omits correspondence and internal review records.
 
@@ -80,6 +80,8 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 
 [FM48](Two-reciprocal-returns-2026-12-23-FM48.md) allows two reciprocal choices per row. Bounding just the number of omitted links gives an effective bound on odd perfect numbers, with only Euclid–Euler pairs possible at zero omissions. On the remaining paths, exact squares occur only within four edges of an end. The unrestricted omission count remains open.
 
+[ASN2](Exponent-concentration-2026-12-23-ASN2.md) bounds the sum of regular exponents outside at most $r+2$ primes by $6\Delta+4s$, where $s$ counts one-way edges and $r$ is the FM48 omission count. It also proves $\omega(N)\le19\Delta+3+5R$ with $R=o(E)$ for the two-step chains in Section 4. The sharper $11\Delta+3$ bound depends on a separate cyclotomic hypothesis. The square-numerator cutoff remains open.
+
 ## Notes and programs
 
 | Research draft | Check | Archived log |
@@ -139,6 +141,7 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 | [Two-step returns and perfect numbers (FM47)](Two-step-returns-2026-12-23-FM47.md) | [Python](verify_FM47_20261223.py) | [Output](Two-step-returns-2026-12-23-FM47.log) |
 | [Higher exponents and square numerators (ASN1)](Square-numerators-2026-12-23-ASN1.md) | [Python](verify_ASN1_20261223.py) | [Output](Square-numerators-2026-12-23-ASN1.log) |
 | [Two reciprocal returns and effective finiteness (FM48)](Two-reciprocal-returns-2026-12-23-FM48.md) | [Python](verify_FM48_20261223.py) | [Output](Two-reciprocal-returns-2026-12-23-FM48.log) |
+| [Exponent concentration and cancellation (ASN2)](Exponent-concentration-2026-12-23-ASN2.md) | [Python](verify_ASN2_20261223.py) | [Output](Exponent-concentration-2026-12-23-ASN2.log) |
 
 ## Reproduction
 
@@ -181,6 +184,7 @@ python3 -B verify_FM46_20261223.py
 python3 -B verify_FM47_20261223.py
 python3 -B verify_ASN1_20261223.py
 python3 -B verify_FM48_20261223.py
+python3 -B verify_ASN2_20261223.py
 ```
 
 The DR15 edition recorded successful runs of its 20 Python programs. The separate PS16, JR17, DC18, LS19, ES20, UL21, RC22, FC23, SC24, CN25, FR26, FS27, FM28, FM29, FM30, FM31, FM32, FM33, FM34, FM35, FM36, FM37, FM38, FM39, FM40, FM41, FM42, FM43, FM44, FM45, FM46, FM47 and FM48 checkers also passed. The checks cover algebra, examples and bounded computations. The mathematical proofs and external classifications require separate review.
@@ -190,3 +194,5 @@ For SN3 see [Section 5](Square-numerators-and-Euler-returns-2026-12-21-SN3.md#5-
 
 
 ASN1 uses Python 3.11 or later with SymPy 1.14 and assertions enabled. Its recorded run closes all three restricted exponent families. The coverage argument is in Section 4 of the note.
+
+ASN2 uses Python 3.11 or later with assertions enabled and the standard library. The checks cover local arithmetic and finite ranges of the counting inequalities. Section 6 states its extra hypothesis separately.
