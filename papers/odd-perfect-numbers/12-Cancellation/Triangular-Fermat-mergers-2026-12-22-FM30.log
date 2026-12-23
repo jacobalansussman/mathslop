@@ -1,0 +1,5 @@
+ordered Fermat pairs 10 reverse pairs with extra roots 9
+polynomial lifts 1000 LTE lifts 12000
+Fermat subsets 31 largest reciprocal staircase 0.201968413941
+exact example G_5(151)=5*104670301; v_3 identity=1
+PASS finite checks only. No OPN existence or formal verification claim.
