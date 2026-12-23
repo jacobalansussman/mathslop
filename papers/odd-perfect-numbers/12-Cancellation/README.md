@@ -84,6 +84,8 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 
 [FM49](One-way-links-2026-12-23-FM49.md) proves that every odd perfect number would require a one-way link from the Euler prime or one of its targets, with no degree restriction. It bounds the number of such links using the Euler exponent. When that exponent is one, the residual after all reciprocal credits is at least $2\log_2(Q+1)$ for Euler prime $Q$. General finiteness remains open.
 
+[How many cycles must an odd perfect number have?](prime-graph/) gives uniform path bounds of 19 with reciprocal internal links and 27 with arbitrary directions after excluding 3, on regular degree-two vertices. It derives $\omega(N)\le141c$ for undirected cycle rank $c$, $\omega(N)\le40r+10$ with the FM48 omission count, and a version for reduced square numerators. [PDF](prime-graph/Prime-graph.pdf) · [ZIP](prime-graph/Prime-graph-checks.zip)
+
 ## Notes and programs
 
 | Research draft | Check | Archived log |
@@ -145,6 +147,7 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 | [Two reciprocal returns and effective finiteness (FM48)](Two-reciprocal-returns-2026-12-23-FM48.md) | [Python](verify_FM48_20261223.py) | [Output](Two-reciprocal-returns-2026-12-23-FM48.log) |
 | [Exponent concentration and cancellation (ASN2)](Exponent-concentration-2026-12-23-ASN2.md) | [Python](verify_ASN2_20261223.py) | [Output](Exponent-concentration-2026-12-23-ASN2.log) |
 | [One-way prime links at arbitrary degree (FM49)](One-way-links-2026-12-23-FM49.md) | [Python](verify_FM49_20261223.py) | [Output](One-way-links-2026-12-23-FM49.log) |
+| [Cycle rank and uniform path bounds](prime-graph/) | [Python](prime-graph/verify.py) | [Output](prime-graph/checks.log) |
 
 ## Reproduction
 
@@ -189,6 +192,7 @@ python3 -B verify_ASN1_20261223.py
 python3 -B verify_FM48_20261223.py
 python3 -B verify_ASN2_20261223.py
 python3 -B verify_FM49_20261223.py
+python3 -B prime-graph/verify.py
 ```
 
 The DR15 edition recorded successful runs of its 20 Python programs. The separate PS16, JR17, DC18, LS19, ES20, UL21, RC22, FC23, SC24, CN25, FR26, FS27, FM28, FM29, FM30, FM31, FM32, FM33, FM34, FM35, FM36, FM37, FM38, FM39, FM40, FM41, FM42, FM43, FM44, FM45, FM46, FM47, FM48 and FM49 checkers also passed. The checks cover algebra, examples and bounded computations. The mathematical proofs and external classifications require separate review.

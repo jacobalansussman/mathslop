@@ -1,0 +1,9 @@
+Symbolic checks passed for (4), (6), (8) and the two leaf expansions.
+Independent residue lifts for (4) = 863
+Padé congruences and rejected top-digit perturbations = 1192 each
+Checked exponent pairs = 24848, one-way size tests = 174
+Surviving orientation words by length 1..14 = [4, 6, 8, 10, 12, 14, 14, 12, 10, 8, 6, 4, 2, 0]
+One-way windows surviving the preliminary exit and square tests = 6
+Degree and cycle budgets = 320400, omission budgets = 20000
+At a leaf 3^2 attached to a degree-three 13^8, the remaining two neighbors must absorb at least 5 powers of 13 in their lengths.
+All checks passed. The general proof remains a mathematical draft.

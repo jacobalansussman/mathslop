@@ -1,0 +1,285 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=0.98in,bottom=0.98in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{153455}
+\definecolor{teal}{HTML}{006A64}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={How many cycles must an odd perfect number have?},pdfauthor={MathSlop research project}}
+\linespread{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markright{\sffamily\small\color{teal} MATHSLOP\quad /\quad ODD PERFECT NUMBERS\qquad\qquad\color{ink}PRIME GRAPHS}
+\newcommand{\pg}[2]{\newpage{\color{ink}\sffamily\Large\bfseries #1\quad #2\par}\vspace{2pt}\hrule\vspace{5pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\boxeq}[1]{\[\color{ink}\boxed{\displaystyle\quad #1\quad}\]}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\sffamily\bfseries MATHSLOP\quad /\quad ODD PERFECT NUMBERS\hfill 23 DECEMBER 2026}\par
+\vspace{10pt}
+{\fontsize{25}{29}\selectfont\bfseries\color{ink} How many cycles must an\\ odd perfect number have?\par}
+\vspace{4pt}
+{\large\sffamily Divisor sums, two neighboring primes and a uniform path bound\par}
+{\small AI-assisted mathematical draft for independent review\quad $\cdot$\quad Jacob A. Sussman's MathSlop project}
+\medskip\hrule\medskip
+Suppose $N$ is odd and $\sigma(N)=2N$. Draw one vertex per distinct prime of $N$. Join $p$ and $q$ if either supplies the other in the divisor sum of its exact prime power. Count a mutual pair only once, and ignore multiplicities when counting edges. Write $k=\omega(N)$ and $c=|E|-k+1$ for the number of independent cycles of this connected simple graph.
+
+\sub{The main bound}
+\boxeq{k\le 141c.}
+Thus any given cycle rank allows only finitely many odd perfect numbers. Nielsen's bound [4] gives $N<2^{4^{141c}}$. In particular the excess of distinct undirected adjacencies above a spanning tree must grow linearly with the support. We have made no attempt to optimize the constant.
+
+A second bound answers the two-choice question of FM48 [1]. Let $r$ count the omitted directed links when each prime keeps at most two outgoing links that have a reverse. Even if the reverse is omitted, the original arithmetic still uses it. For every such choice,
+\boxeq{k\le 40r+10,\qquad N<2^{4^{40r+10}}.}
+
+\sub{Where the bounds come from}
+A string of regular degree-two vertices with reciprocal internal edges has at most 19 vertices. Allowing one-way edges gives 27 after setting aside the prime 3. The main step keeps the same neighbors in two different residue calculations. It turns a lifted rational power into a small positive multiple of a fifth power. An independent spacing argument then rules out two consecutive small bases of the required type. Finally, leaves can hide branching in the cycle count. Their own divisor sums force extra divisors of neighboring exponent lengths, recovering that cost.
+
+Pages 2--7 prove the path bounds. Pages 8--9 count cycles. Page 10 treats the two-choice and square-numerator versions. Page 11 gives checks and references. These are necessary conditions. Neither the existence question nor unrestricted finiteness follows. There is no claim of formal verification or priority.
+
+\pg{1}{The graph and its arithmetic}
+For $p\mid N$ put $a_p=v_p(N)$, $n_p=a_p+1$, $G_n(X)=1+X+\dots+X^{n-1}$, $S_p=G_{n_p}(p)$ and $I_p=S_p/p^{a_p}$. A directed link $p\to q$ records $h_{pq}=v_q(S_p)>0$ at an odd prime. All such $q$ divide $N$, and
+\[
+ \sum_p h_{pq}=a_q,\qquad \prod_p I_p=2. \tag{1}
+\]
+Here and below $I(M)=\sigma(M)/M$. There are no loops. Each prime receives and sends at least one odd link. Indeed there is exactly one exponent $\alpha$ odd, at $Q$, because $v_2(\sigma(N))=1$. Pairing consecutive terms gives $Q\equiv\alpha\equiv1\pmod4$, so $S_Q/2>1$. All other primes are called regular.
+
+The directed graph is strongly connected. Otherwise a source component has no incoming links and its exact component product $M$ divides $\sigma(M)$ by (1). But $1<I(M)<2$ for any nontrivial proper product of components. The undirected degree $d_p$ counts distinct neighbors, including one-way neighbors. The cycle rank is that of the undirected graph. Equivalently, adding each of the $c$ extra edges to one spanning tree gives a basis of cycles over $\mathbb F_2$.
+
+\sub{Three elementary consequences of the orders}
+By Bang--Zsigmondy [2], each divisor $j>1$ of a regular length $n_p$ provides a prime of order $j$ for $p$. These primes divide $S_p$ and are distinct. For $Q$ the same applies to $j>2$ since $4\nmid n_Q$ and the exceptional pair $(2,6)$ has base 2. An odd factor of $(Q+1)/2$ supplies order 2. Thus with $\tau$ the divisor count,
+\[
+ d_p\ge\#\{q:p\to q\}\ge\tau(n_p)-1. \tag{2}
+\]
+For a regular row with at most two distinct outputs its length is an odd prime or the square of one. With one output it is prime. If $n_p=\ell^2$, then $p\not\equiv1\pmod\ell$ since otherwise $\ell$ adds a third target to the two order primes. In particular, if such a row sends at least two units to $x$, then $x\nmid n_p$. Indeed $x\mid n_p$ would require $p\equiv1\pmod x$, and at length $x$ the valuation is just one.
+
+\sub{The split at a reciprocal pair of neighbors}
+Let $x$ be regular of degree two, with both links reciprocal and both neighbors regular of degree at most two. Incoming payments split as $(1,a_x-1)$ up to order. If each paid at least two, each neighbor $p$ would satisfy $p^{n_p}=1\bmod x^2$ with $x\nmid n_p$. Their powers could only multiply to an element of order prime to $x$. Yet their product with the outgoing multiplicities is $S_x\equiv1+x\bmod x^2$, of order $x$. This proves the split.
+
+\pg{2}{Alternating lengths and orientation}
+Consider a path of distinct regular vertices of degree two with reciprocal internal edges. Its endpoints may have additional links only to their other neighbors. Distance is measured in edges to the nearer end. We refine the trimming in [1, Section 3] and include the details because the endpoints matter.
+
+At distance at least one, the split on page 2 holds. At distance at least two, the length is prime. Otherwise $n_x=\ell^2$ and $G_\ell(x),G_\ell(x^\ell)$ are coprime. A common prime would divide $\ell$ by reduction modulo the first factor, contrary to page 2. Each factor is a power $p^u$ of one neighbor and is 1 modulo $x$. The split at $p$ gives $u=1$ or $n_p-2$, coprime to $n_p$. Since $p^{n_p}\equiv1\pmod x$, this forces $p\equiv1\pmod x$. Both neighbors would then pay just once by page 2, inconsistent with $a_x=\ell^2-1$.
+
+At distance at least three the two neighboring lengths agree. In $S_x=p^u q^v$ the two factors are inverse modulo $x$, and their orders equal those of $p,q$ by the split. The orders divide the respective prime lengths. If both are one then $a_x=2$ as before, yet $pq>x^2+x+1$ since both exceed $x$ by at least two. Thus the two orders equal the same prime length, say $L$, and $x\equiv1\pmod{2L}$.
+
+Trim three positions at either end. If at least three remain, their lengths alternate, and the two values differ. Otherwise three consecutive retained vertices have one length $L$ and all three are 1 modulo $L$. The middle would have to send to $L$, distinct from either neighbor. Write $A>B\ge2$ for the two even exponents. The neighbor just outside either end of the trimmed interval also has the required alternating exponent by the preceding argument.
+
+\sub{When both exponents exceed two}
+Call a vertex left-fed or right-fed according to which neighbor supplies $a_x-1$. Adjacent right-fed then left-fed vertices $x,y$ of exponents $a,e$ are impossible. Each sends its larger payment to the other. As each row has another factor at least 3, we have $2x^{a-1}<y^e$ and $2y^{e-1}<x^a$. But
+\[
+ 0<\frac{x^{a+1}+y^{e+1}-1}{x^{a-1}y^{e-1}}
+  <\frac{x^2}{y^{e-1}}+\frac{y^2}{x^{a-1}}<1.
+\]
+The fraction is integral by the two divisibilities, and the last step uses $y^{e-1}>(2x^{a-1})^{3/4}>2x^2$ and its reverse. Hence the trimmed interval is a left-fed block followed by a right-fed block, either possibly empty. We can reflect the latter for local arguments.
+
+\pg{3}{Lifting a quotient of the same neighbors}
+Suppose that at $x$ of exponent $a\ge4$ the neighbors $w,y$ both have exponent $b$, and
+\[
+ S_x=w y^{b-1},\qquad x^{a-1}\mid S_w,\qquad x\mid S_y,\qquad x\equiv1\pmod{2(b+1)}.
+ \tag{3}
+\]
+This is the local equation when $x$ and the next vertex are left-fed and the preceding vertex has the unit incoming payment from $x$. We will specify the block boundary carefully below. Put $d=b-1$. All rational congruences use denominators prime to $x$.
+
+First, $T=y^{b+1}\equiv1\pmod x$ and
+$T^d(1-x)^{b+1}\equiv1\pmod{x^{a-1}}$ since $w^{b+1}\equiv1$ there. The lift through $x^3$ is
+\[
+ d^2T\equiv d^2+(b^2-1)x+b(b+1)x^2\pmod{x^3}.\tag{4}
+\]
+Expansion verifies this, and uniqueness follows from $x\nmid d$. In particular, if $x>(b+2)^2$ the displayed representative lies strictly between $d^2x^2$ and $x^3$, so $T>x^2$.
+
+\sub{Keep the quotient as well}
+Put $R=w/y^2$. Then $R\equiv1\pmod x$ and
+\[
+ R^d=w^{b+1}/S_x^2\equiv(1-x)^2\pmod{x^{a-1}}. \tag{5}
+\]
+The key is that the numerator of $R$ is the actual other neighbor. For $j=1,2$ define
+\begin{align*}
+ P_1(X)&=(d+2)X-2d,\\
+ P_2(X)&=(d+1)(d+2)X^2-6d(d+1)X+6d^2,
+\end{align*}
+and $Q_j$ by replacing $+2,+1$ in the parentheses with $-2,-1$. For $2j+1\le a-1$,
+\[
+ \boxed{\quad x^{2j+1}\mid P_j(x)y^2-Q_j(x)w.\quad}\tag{6}
+\]
+Indeed $P_j^d-(1-X)^2Q_j^d$ vanishes through degree $2j$ by the binomial theorem. Equivalently $P_j/Q_j$ is the diagonal Pad\'e approximation to $(1-X)^{2/d}$. The constant terms are units at $x$ and the unique root reducing to 1 in (5) gives (6). For $d\ge5$ and $x>2(d+2)$, $P_j(x)>Q_j(x)>0$ by substitution. The differences in (6) are even.
+
+\sub{Why precision five helps}
+When $y<x$, $w<x$ and $y^2>w$, the test with $j=2$ traps a positive even multiple of $x^5$ below $(d+1)(d+2)x^4$. The length parameter $d$ can grow. Page 5 turns the resulting quadratic bound on $x$ into a contradiction using the next row.
+\sub{A boundary detail}
+At a switch, the previous vertex need not take one unit from $x$. In the forbidden block on page 5 the first vertex $x$ is left-fed. Its predecessor is either also left-fed, or lies just outside the trimmed interval. In the latter case its own split holds, but may be reversed. Page 5 explains exactly how to ensure (3).
+\pg{4}{Excluding seven oriented positions}
+Suppose $A>B\ge4$ and seven consecutive left-fed vertices have bases
+\[
+ x,\ y,\ z,\ t,\ u,\ v,\ f\qquad\text{with exponents}\qquad A,B,A,B,A,B,A .
+\]
+The predecessor $w$ of $x$ has exponent $B$ and the split. It cannot take $B-1$ units from $x$ by the adjacent-pair argument on page 3, which only needs the two degrees and exponents. Hence (3) applies at $x$ and each of the next five centers. All low bases are 1 modulo $2(A+1)$.
+
+\sub{Comparing adjacent bases}
+We have $x<y^{(B+1)/2}$ by (4), also immediate for $x\le(B+2)^2$ since $y>2(A+1)$. Now $x z^{A-1}=S_y>y^B$ and $y t^{B-1}=S_z>z^A$, so
+\[
+ z>y^{(B-1)/(2(A-1))},\qquad t^{B-1}>z^{A-2(A-1)/(B-1)}. \tag{7}
+\]
+The exponent on $z$ is increasing in $A$. At $A=B+2$ it is $B-4/(B-1)$. It is at least $B-1$ for $B\ge6$ or $B=4,A\ge10$. Thus $z<t$, and by shifting two places $u<v$. Always $u<t^{B/(A-1)}$ since $zu^{A-1}=S_t<2t^B$ and $z>2$. Also $z\equiv u^2\pmod t$ by (5), so $z<t$ implies $u^2>t$ as $z$ is prime. This forces $A\le2B$.
+
+For $B=4$ the only remaining case is $A=6$, since $A+1$ is prime. Here (7) gives $z<t^{9/8}$, hence $u^2>t^{23/20}>z$ from $zu^5>t^4$. By (6) with $j=1$, $2t^3\le P_1(t)u^2-Q_1(t)z<7t^{1+8/5}$. But $t\equiv1\pmod{14}$ is prime, so $t\ge29$ and $2t^{2/5}>7$.
+
+\sub{A common interval too short for two primes}
+For $B\ge6$, (6) at $t$ gives $2t^5\le P_2(t)u^2-Q_2(t)z<A(A+1)t^4$. Likewise at $v$. Thus $t,v<M=A(A+1)/2$. Write $D=(A-1)(B-1)$. Eliminating the intermediate bases gives
+\[
+ D\log(v/t)=\log(t/y)+\log(I_z I_t)+(A-1)\log(I_t I_u). \tag{8}
+\]
+To verify (8), divide the consecutive row identities to obtain \[ (u/z)^{A-1}=(t/y) I_z I_t,\qquad (v/t)^{B-1}=(u/z)I_t I_u.\] Also $(t/y)^{B-1}=(z/x) I_y I_z> y^{-(B+1)/2}$, so $y<t^{10/3}$. It follows that $-(7/3)\log t<\log(t/y)<\log t$. Since $I_z I_t I_u\le2$, the right side of (8) lies between $-(7/3)\log M$ and $\log M+A\log2$. Yet the absolute left side is at least $4D/A$ by spacing. This is impossible as shown on page 6.
+
+\pg{5}{Spacing, exact squares and the bound 19}
+All logs here are natural. Since $A\ge10$ and $B\ge A/2$, we have
+\[
+ \frac{4D}{A}\ge 2A-6+4/A>\max\{(7/3)\log M,\ \log M+A\log 2\}.
+\]
+Indeed $M<A^2$, $\log10<5/2$ and $\log2<7/10$. With $M$ replaced by $A^2$ the right-hand terms have derivatives at most $14/30$ and $9/10$, respectively, for $A\ge10$. The spacing used on page 5 is $|\log(v/t)|\ge |v-t|/M\ge2(A+1)/M$. This completes the seven-position exclusion for higher exponents.
+
+A left-fed block can therefore contain at most six positions if it starts high, seven if it starts low. The same applies from the right after reflection. Two blocks of length seven would meet at consecutive low positions, impossible by alternation. At most 13 positions remain after trimming, hence at most 19 originally.
+
+\sub{The square case from FM48, with the shorter trim}
+If $B=2$ and four or more positions remain, there is an internal square $y$ with neighbors $x,z$ of exponent $A$. Their other neighbors have exponent two and the split by page 3. The square cannot pay $A-1$ to both. Otherwise $(xz)^{A-1}=G_3(y)$ and $(xz)^{A+1}\equiv1\pmod y$, forcing $xz\equiv1\pmod y$ although $1<xz<y$.
+
+If $y$ pays one to $x$, then (3) applies with $b=2$. By (4),
+$y^3\equiv1+3x+6x^2\pmod{x^3}$. Here $x\ge7$ and the representative is even and between zero and $x^3$. Consequently $y>x$. Paying one to both sides would give $y>x,z$ and $G_3(y)=xz$, impossible. Reflect so that
+\[
+ y>x,\qquad y^2+y+1=xz^{A-1},\qquad z^2\equiv x\pmod y,
+\]
+where the congruence uses $z^{A+1}\equiv1\pmod y$. Then $d=(z^2-x)/y$ is a positive even integer since $x<y$ and $z^2\ne x$. Thus $z^2>2y$, so $xz^3<2y^2<z^4/2$, giving $x<z/2$. Also $y>z$ by the row equation, hence $d<z$. But
+\[
+ z^2\mid d^2(y^2+y+1)\equiv x^2-xd+d^2\pmod{z^2},
+ \qquad 0<x^2-xd+d^2\le\max(x^2,d^2)<z^2 .
+\]
+This contradiction proves the 19-vertex bound in all cases. It also shows that a square cannot occupy an interior position of the alternating interval.
+
+\pg{6}{Allowing one-way edges}
+Now consider a path of regular degree-two vertices, all different from 3. We show that a one-way arrow $p\to v$ along the path cannot have four further vertices $z,t,b,g$ beyond $v$ in its direction. Either orientation of the path is allowed.
+
+The only output of $v$ is $z$. If $z$ does not pay $v$, start instead with $v\to z$. Then $t$ must pay $z$, for otherwise $S_v=z^{a_z}$, impossible by the square case of Nagell--Ljunggren [3] since $v\ne3$. Thus after at most one shift we have a one-way arrival at $v$ followed by $v\leftrightarrow z$, with $t,b$ still available. The pair $v,z$ must have an exit by strong connectivity, so $z\to t$. Also $t\to z$, again because $S_v$ cannot be a square.
+
+Write $S_v=z^s$ and $n=n_v$, an odd prime. The split at $z$ gives $s=1$ or $n_z-2$, coprime to $n_z$. Thus $z^s\equiv z^{n_z}\equiv1\pmod v$ forces $z\equiv1\pmod v$, $n_z=v$ and $h_{zv}=1$ by page 2. Hence
+\[
+ z\ge2v+1,\qquad G_v(z)=v t^j,\qquad j\ge n_t-2.
+\]
+The set $\{v,z,t\}$ needs an exit, so $t\to b$. Thus $t$ either takes its whole exponent from $z$ or has the split using $b$. As $t^j\equiv1/v\pmod z$ and $\ord_z(v)=n$ by (2) and the single output, $n\mid n_t$. Also $t\equiv1\pmod v$ by its order for $z$.
+
+\sub{If $s=1$}
+Then $t$ sends $v-2\ge3$ units to $z$. Thus $t^{n_t}\equiv1\pmod{z^2}$ and $(1+z)^{n_t}\equiv v^{n_t}\pmod{z^2}$ by the row of $z$. Since $v^n=1+(v-1)z$ and $n_t=n$ or $n^2$, cancellation gives $n\equiv v-1\pmod z$. This is impossible by parity and $n,v-1<z$.
+
+\sub{If $s=v-2$}
+We must have $n\ge v+2$ since $(2v+1)^{v-2}>G_v(v)$ for $v\ge5$ (use $2^{v-2}>v^2/(v-1)$). Now
+\[
+ (2+1/v)^{n-2}\le(t/v)^{n-2}
+ <2v^{(n-1)/(v-2)}.
+\]
+Indeed substitute $z^{v-2}=G_n(v)$ into $t^j=G_v(z)/v$. More explicitly,\[ (t/v)^{n-2}\le I_z I_v^{(v-1)/(v-2)} v^{(n-1)/(v-2)}.\]The factor involving the two abundancies is bounded by $(11/10)(5/4)^{4/3}<2$. For $v=5$ this fails already at $n=7$ since $(11/5)^5>50$, and $5^{1/3}<11/5$. For $v\ge7$, $v^{1/(v-2)}<3/2$ by monotonicity, and $2^{n-2}>2(3/2)^{n-1}$ for $n\ge9$. This excludes the arrow. Removing four vertices at each end now leaves only reciprocal internal edges, giving $19+8=27$.
+\pg{7}{Why leaves cannot cancel all the branching}
+Let $L$ count regular leaves (degree one). At a vertex $q$ write $t_q$ for its number of regular leaf neighbors. Let
+\[
+ H=\sum_q(d_q-2)_+,\qquad e=\mathbf1_{\{d_Q=1\}} .
+\]
+The central estimate is $H\ge 2L$. The subtle case is a degree-three vertex with a single leaf, whose contribution to $H$ is only one.
+
+\sub{Each leaf uses a square in a neighboring length}
+As in ASN2 [5], if $x$ is a regular leaf attached to $y$, then
+$S_x=y^s$, $x^{a_x}\mid S_y$ and $v_x(y^s-1)=1$. For $f=\ord_x(y)$ we have $f\mid s,n_y$, and $v_x(y^f-1)=1$. Odd-prime lifting gives $a_x\le 1+v_x(n_y)$. Here we use the elementary rule $v_p(U^j-1)=v_p(U-1)+v_p(j)$ for odd $p\mid U-1$, obtained by binomial expansion. If $a_x=2$, Theorem NL(ii) [3] forces $s=1$, so $y\equiv1\pmod x$ and $a_x=v_x(n_y)$ by lifting again. Thus always
+\[
+ x^2\mid n_y,\qquad d_y\ge 3^{t_y}-1. \tag{9}
+\]
+In fact $d_y\ge3$ for any such neighbor. The only possibility at degree two is $n_y=x^2$. Then $f=1$ and $x$ itself occurs in addition to primes of orders $x,x^2$.
+
+\sub{The exceptional branch}
+Let $Y$ be the degree-three vertices $y$ with $t_y=1$. For $y\in Y$ and its regular leaf $x$, (2) and (9) leave just $x^2,x^3$ as lengths. Both imply $f=1$ and hence $v_x(n_y)=a_x$, which excludes $x^3$. Thus $a_x=2$, $y=x^2+x+1$ and $a_y=x^2-1$. The other two neighbors $u,v$ have orders $x,x^2$ for $y$, respectively. Factoring $S_y$ gives
+\[
+ G_x(y)=x u^h,\qquad G_x(y^x)=x v^j .
+\]
+Indeed both factors have exactly one $x$, and their gcd divides $x$. For $q=u,v$ put $b=h,j$ respectively. Modulo $y$, $q^b$ equals $1/x$ of order three. Also
+\[
+ x^3(q^{3b}-1)\equiv
+ \begin{cases}(4-x)y & (q=u),\\(1-x)y &(q=v)\end{cases}
+ \pmod{y^2},
+\]
+since $x^3=1+(x-1)y$. The coefficients are nonzero modulo $y$. If $q$ pays $y$, then $3\mid n_q$ and $v_y(S_q)\le1+v_y(n_q)$ by lifting at the order of $q$. The leaf sends just one unit. Thus these two neighbors must pay a large extra amount through their lengths.
+
+\pg{8}{Counting independent cycles}
+For every $q$ let $V_q$ sum $v_y(n_q)$ over $y\in Y$ with $q\to y$ and $q$ different from the leaf of $y$. By the column equation on page 8,
+\[
+ \sum_q V_q\ge\sum_{y\in Y}(x_y^2-4)\ge5|Y|, \tag{10}
+\]
+where $x_y$ is the leaf at $y$. If $V_q>0$, then $3\mid n_q$ and at least one prime $y\ge13$ in $Y$ divides $n_q$. Consequently $q\notin Y$. For every $q\notin Y$,
+\[
+ (d_q-2)_+\ge 2t_q+V_q.\tag{11}
+\]
+For $V_q=0$ this follows from (9) for $t_q\ge2$, and from $d_q\ge4$ for $t_q=1$. For $V_q>0$ and $t_q=0$, (2) gives $d_q\ge 2(1+V_q)-1$ using the separate factor 3. For both positive, $d_q\ge3^{t_q}(1+V_q)-1$ since no branch in $Y$ is a leaf. These estimates imply (11). Summation, including the unit contributions of $Y$, gives
+\[
+ H\ge 2(L-|Y|)+5|Y|+|Y|=2L+4|Y|.
+\]
+This removes the apparent deficit of the degree-three vertices without counting any length valuation twice.
+
+\sub{A local example}
+If $3^2$ is a leaf at a degree-three $13^8$, the two other neighbors are fixed by
+\[
+ G_3(13)=3\cdot61,\qquad G_3(13^3)=3\cdot1{,}609{,}669.
+\]
+The 3 supplies only one of the eight copies of 13. Thus the two other lengths together must contain at least five factors of 13. This is a local implication, with no claim that this pattern occurs in a perfect number.
+\sub{Suppress the remaining paths}
+The degree sum gives $R=H-L=2c-2+e$. Thus $R\ge0$, $c\ge1$, $H\le2R$ and $L\le R$. Remove all vertices of degree other than two, together with $Q$ and 3 if present. We remove at most
+\[
+ H+L+e+2\le 3R+e+2\le6c
+\]
+vertices. The remaining components are paths, possibly singletons. A residual cycle would be a whole connected component, impossible since $Q$ was removed. Each path consumes two incidences at removed vertices, counting both ends even when they meet the same vertex.
+
+All branch degrees together sum to at most $3H$. At least $L$ incidences already go directly to regular leaves by (9) and its degree-three refinement. The Euler leaf adds at most $e$ incidences, and the extra removed degree-two vertices add at most four. The path count is at most
+\[
+ (3H-L+e+4)/2=(2H+R+e+4)/2\le(5R+e+4)/2\le5c .
+\]
+Page 7 bounds each path by 27. We obtain $k\le6c+27\cdot5c=141c$ as claimed. Equivalently, the graph must have at least $k-1+\lceil k/141\rceil$ distinct undirected edges.
+
+\pg{9}{Two choices and the square-numerator problem}
+Let $s$ count one-way arrows, $d'_p$ count reciprocal neighbors and $J=\sum_p(d'_p-2)_+$. The minimum two-choice omission count of FM48 is $s+J$, since both orientations may be selected independently.
+
+Mark $Q$, both endpoints of each one-way arrow, and every vertex with $d'_p>2$. Let $b$ be the number marked. Then $b\le1+2s+J$. Each unmarked vertex has only reciprocal neighbors and degree at most two. A regular leaf attaches directly to a marked vertex by page 8. The remaining unmarked components are paths of degree-two vertices. Each uses two incidences at the marks and has at most 19 vertices by page 6. A single regular leaf uses one incidence and costs just one vertex. Consequently
+\[
+ k\le b+\tfrac{19}{2}\sum_{p\ \mathrm{marked}} d'_p
+ \le20 b+\tfrac{19}{2}J.
+\]
+If $\alpha=1$, $Q$ has only one incoming unit, so $d'_Q\le1$ and the last bound improves by $19/2$. If $\alpha>1$, then (2) gives at least three outputs at $Q$, so it was already marked and $b\le2s+J$. Rounding down in the first case gives $k\le40(s+J)+10\le40r+10$ in both cases. This yields an explicit support bound in place of the recurrence in [1]. For the product $K_2$ in [1], $K_2\ge 2\cdot 3^r$ also gives $\log_3(K_2/2)\ge(k-10)/40$.
+
+\sub{A version with a nonzero boundary}
+Let $m$ be odd with $I(m)=\sigma(m)/m=2U/D\le 2$ in lowest terms, $U$ odd. This includes the square-numerator setting [6]. Compute $s,J$ on the internal graph, using only primes dividing $m$. Write $\Omega$ for prime factors counted with multiplicity. Then
+\boxeq{\omega(m)\le20\big(1+2(s+J)+\Omega(U)+\omega(D)\big).}
+Indeed, also mark the internal primes dividing $UD$ and sources supplying any odd prime outside $m$. The latter cost at most $\Omega(U_{\rm out})$, where $U_{\rm out}$ is the part supported outside $m$. Thus $b\le1+2s+J+\Omega(U)+\omega(D)$. The unmarked rows and columns are exact, so the reciprocal path proof applies. It uses only local rows and columns and $I_z I_t I_u\le 2$ in the spacing step.
+
+No unmarked component can be closed, since its product would equal its own divisor sum. A leaf cannot attach to another unmarked vertex by the local argument on page 8. Thus the same incidence count proves the formula. For $4/3<I(m)<2$ one has $D<3U/2$. This controls the support with bounded $U$ and bounded internal omissions. It does not force $U$ above the smallest regular component.
+
+\pg{10}{What was transferred and how to check it}
+The reconstruction project [7] studies when changing the way one observes a fixed object forces compatible answers. The operation here is concrete. Keep the two adjacent primes in the same exact equation. First observe $y^{b+1}$, then change to the quotient $w/y^2$ that cancels the unknown high power. At the next low base the output of the preceding row is an input again. The polynomial relations test this quotient modulo the third and fifth powers of the middle prime. Reversing the order of a path preserves those data only when the direction of its larger payment is reversed with it.
+
+The second use of compatibility is independent of the path calculation. A leaf appears both as the base of a divisor sum and as a factor of the next length. At a degree-three branch, the two other bases must account for the same missing valuation at the next precision. Equation (11) sums the resulting obligations over all the branches at once. Neither argument assumes a reconstruction theorem, an abc estimate or an unpublished theory.
+
+\sub{Reproduction and scope}
+The companion \href{https://github.com/jacobalansussman/mathslop/tree/main/papers/odd-perfect-numbers/12-Cancellation/prime-graph}{directory} contains the source, a Python checker and its recorded output. The checker verifies the polynomial identities with symbolic parameters, tests residue lifts and arithmetic inequalities, enumerates the orientation patterns, and checks the counting formulas on finite ranges. These tests do not verify the entire proof. The uniform inferences are given in the text.
+
+The estimates leave room for graphs with linearly many cycles and unbounded branching. The next problem is to bound the number of edges beyond a spanning tree from above using the exact powers required on overlapping cycles. Bounding just the number of one-way arrows still leaves the excess reciprocal degrees $J$ uncontrolled.
+
+\sub{Sources and prior drafts}
+[1] MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/80c03cf76094e982e3dd873ac0d0bc250a92a735/papers/odd-perfect-numbers/12-Cancellation/Two-reciprocal-returns-2026-12-23-FM48.md}{FM48, Two reciprocal returns per prime}, Sections 2--5. The split, alternation, reflection and square argument originate there.
+
+[2] Bang--Zsigmondy theorem, \href{https://mathworld.wolfram.com/ZsigmondyTheorem.html}{statement and exceptions}. The application here uses positive integer bases and second base 1.
+
+[3] Y. Bugeaud and P. Mih\u{a}ilescu, \href{https://journals.msp.org/mscand/article/download/659/658}{On the Nagell--Ljunggren equation}, Math. Scand. 101 (2007), 177--183, Theorem NL(i),(ii).
+
+[4] P. P. Nielsen, \href{https://mathdept.byu.edu/~pace/BestBound_web.pdf}{Odd perfect numbers, Diophantine equations, and upper bounds}, abstract and introduction.
+
+[5] MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/12-Cancellation/Exponent-concentration-2026-12-23-ASN2.md}{ASN2, Section 2} (leaf argument) and \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/12-Cancellation/One-way-links-2026-12-23-FM49.md}{FM49} (one-way arrows).
+
+[6] MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/12-Cancellation/Square-numerators-2026-12-23-ASN1.md}{ASN1, How large must the higher exponents be if a square numerator is too small?}
+
+[7] MathSlop, \href{https://github.com/jacobalansussman/mathslop/tree/main/papers/abc-reconstruction/action-geometry}{How much symmetry must act?}, finite representation models.
+\end{document}
