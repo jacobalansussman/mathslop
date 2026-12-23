@@ -1,0 +1,7 @@
+index tests, full power bounds, cases with base too small: 348 356 8
+named examples passed; other returns, forced layers, silent rows: 16 15 1
+squarefree systems (including named replay), shared columns: 71 1
+joint system: all three pairs feasible and full triple infeasible
+weighted tree tests, zero residue cases: 93861 11162
+order partitions, cases with J=1: 4269 1544
+All finite checks passed. No general proof is machine certified.
