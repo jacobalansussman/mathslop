@@ -1,0 +1,200 @@
+{
+  "cases": 135,
+  "strict": 24,
+  "sample": [
+    {
+      "D": 4,
+      "p": 2,
+      "d": [
+        0,
+        1,
+        1
+      ],
+      "full_source": 12,
+      "passing": 3,
+      "elementary_span": 2
+    },
+    {
+      "D": 4,
+      "p": 2,
+      "d": [
+        0,
+        1,
+        2
+      ],
+      "full_source": 12,
+      "passing": 3,
+      "elementary_span": 2
+    },
+    {
+      "D": 4,
+      "p": 3,
+      "d": [
+        0,
+        1
+      ],
+      "full_source": 12,
+      "passing": 3,
+      "elementary_span": 3
+    },
+    {
+      "D": 4,
+      "p": 3,
+      "d": [
+        0,
+        1
+      ],
+      "full_source": 12,
+      "passing": 3,
+      "elementary_span": 3
+    },
+    {
+      "D": 5,
+      "p": 2,
+      "d": [
+        0,
+        1,
+        1
+      ],
+      "full_source": 19,
+      "passing": 4,
+      "elementary_span": 2
+    },
+    {
+      "D": 5,
+      "p": 2,
+      "d": [
+        0,
+        1,
+        2
+      ],
+      "full_source": 19,
+      "passing": 4,
+      "elementary_span": 2
+    },
+    {
+      "D": 5,
+      "p": 3,
+      "d": [
+        0,
+        1
+      ],
+      "full_source": 19,
+      "passing": 3,
+      "elementary_span": 3
+    },
+    {
+      "D": 5,
+      "p": 3,
+      "d": [
+        0,
+        1
+      ],
+      "full_source": 19,
+      "passing": 3,
+      "elementary_span": 3
+    },
+    {
+      "D": 10,
+      "p": 2,
+      "d": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "full_source": 139,
+      "passing": 6,
+      "elementary_span": 2
+    },
+    {
+      "D": 10,
+      "p": 2,
+      "d": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "full_source": 139,
+      "passing": 4,
+      "elementary_span": 2
+    },
+    {
+      "D": 10,
+      "p": 3,
+      "d": [
+        0,
+        1,
+        1
+      ],
+      "full_source": 139,
+      "passing": 5,
+      "elementary_span": 3
+    },
+    {
+      "D": 10,
+      "p": 3,
+      "d": [
+        0,
+        1,
+        2
+      ],
+      "full_source": 139,
+      "passing": 5,
+      "elementary_span": 3
+    }
+  ],
+  "lifts": [
+    {
+      "j": 0,
+      "m": 1,
+      "terms": {
+        "()": 1
+      }
+    },
+    {
+      "j": 1,
+      "m": 1,
+      "terms": {
+        "(1,)": 1
+      }
+    },
+    {
+      "j": 2,
+      "m": 1,
+      "terms": {
+        "(2,)": 4,
+        "(3,)": 18,
+        "(4,)": 18,
+        "(2, 2)": -3
+      }
+    },
+    {
+      "j": 3,
+      "m": 3,
+      "terms": {
+        "(3,)": 408,
+        "(2,)": 54,
+        "(4,)": 792,
+        "(5,)": 450,
+        "(1, 1, 1, 2)": -6,
+        "(1, 2, 2)": -3
+      }
+    },
+    {
+      "j": 4,
+      "m": 6,
+      "terms": {
+        "(4,)": 6
+      }
+    },
+    {
+      "j": 5,
+      "m": 6,
+      "terms": {
+        "(5,)": 6
+      }
+    }
+  ]
+}

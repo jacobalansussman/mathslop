@@ -7,6 +7,8 @@ MathSlop · 23 December 2026 · AI-assisted research draft for review
 
 Can the global height in the public abc argument force ordinary arithmetic differentiation in the [polynomial digit models](../digit-jets/)? **The finite height law can measure the loss. It allows the loss to be positive.** The paper also shows exactly how many low-cost integral tests would rule out a delay.
 
+**Follow-up** · [Pascal interpolation and Witt digits](../pascal/) extracts an integral basis from the division lemma, determines when a symmetric representative passes every local test and gives a quantitative criterion for repeated inputs.
+
 ## A graph records divisibility
 
 Allow a nondecreasing extra Frobenius exponent $d_{p,i}$ on digit $i$ at prime $p$, with $d_{p,0}=0$. A positive exponent can erase a derivative while preserving arithmetic on perfect fields. We couple the primes by requiring the same integer-valued polynomial to meet the degree bound at every prime.

@@ -1,0 +1,436 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.02in,bottom=0.91in,left=1in,right=1in,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr,microtype,hyperref}
+\newcommand{\urw}{/usr/share/fonts/opentype/urw-base35/}
+\setmainfont{P052}[Path=\urw,Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setsansfont{NimbusSans}[Path=\urw,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{sea}{HTML}{755018}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{muted}{HTML}{516377}
+\definecolor{tint}{HTML}{F9EFDE}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Pascal interpolation and Witt digits},pdfauthor={MathSlop research notes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea} MATHSLOP\quad / \quad ARITHMETIC GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}ABC RECONSTRUCTION\quad 12}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Research draft\enspace $\cdot$\enspace 23 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{ink}Pascal interpolation and Witt digits\qquad\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8.0pt plus 0.4pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\baselinestretch}{1.14}
+\newcommand{\partpage}[3]{\newpage\phantomsection\pdfbookmark[1]{#3}{s#1}
+{\sffamily\bfseries\color{sea}\small #1\quad / \quad #2\par}\vspace{2pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #3\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\thm}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\Z}{\mathbf Z}\newcommand{\F}{\mathbf F}\newcommand{\Q}{\mathbf Q}
+
+\newcommand{\R}{\mathbf R}\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathbf A}\newcommand{\G}{\mathbf G}
+\newcommand{\D}{\mathcal D}\newcommand{\T}{\mathcal T}
+\newcommand{\I}{\mathcal I}\newcommand{\B}{\mathcal B}
+\newcommand{\cF}{\mathcal F}\newcommand{\cR}{\mathcal R}
+\newcommand{\bits}{\log_2}\newcommand{\id}{\mathrm{id}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\wt}{\operatorname{wt}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Dist}{\operatorname{Dist}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\repo}{https://github.com/jacobalansussman/mathslop/tree/main/papers/abc-reconstruction}
+\newcommand{\srcroot}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\begin{document}\color{ink}
+
+
+{\sffamily\bfseries\small\color{sea}ARITHMETIC INFORMATION\quad / \quad SYMMETRIC FUNCTIONS\par}
+\vspace{7pt}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont Pascal interpolation and Witt digits\par}
+{\sffamily\large\color{muted}When does an integral basis survive a change of coordinates?\par}
+\vspace{8pt}
+
+The division step of a public abc proof uses a polynomial inverse computed by Pascal recursion. Its coefficients contain a full basis of integer-valued polynomials. This gives a concrete source of the integral tests sought in \href{\repo/height-tests}{\emph{What the height can see}} [H]. The delicate step is reading the answers from the digits of an input.
+
+\boxnote{\textbf{A sharp separation.} Every digit tower considered here admits polynomial coefficients satisfying Pascal's rule for adding one. Impose just one more identity, for $p$ identical variable inputs at prime $p$. With linear first coefficient, it holds through degree $p^i$ exactly when the first $i+1$ digits are ordinary. No upper bound on the degrees of the coefficient polynomials is assumed.}
+
+\hd{What else can be recovered}
+The least Frobenius power needed on the first coefficient recovers the whole delay profile, even when unbounded. Independently, keeping the factors of the inverse as separate variables and discarding complete root-of-unity cycles produces the ordinary Witt coordinates. The principle of keeping every invariant polynomial is an additional choice of geometry.
+
+A matrix rank estimate gives a version of the repetition test with errors. A global lifting theorem identifies exactly which integer tests have a single symmetric representative admitting local polynomial readings at every prime. Without local projection, demanding the same invariant formula everywhere gives a much smaller lattice, even for ordinary digits.
+
+\hd{Status}
+The results apply to explicit polynomial towers. We identify the step taken from the public interpolation argument and the extra compatibility conditions our construction uses. We have no identification with a private theory of numbers.
+
+\vfill
+{\sffamily\small\color{muted}MathSlop research draft\quad / \quad AI-assisted, for review\par
+\href{\repo/pascal}{Paper, source guide and checks}\qquad \href{\repo}{ABC reconstruction series}\par}
+
+\partpage{01}{THE PUBLIC INPUT}{A constant value and a varying order}
+We use Luke Sernau's rewrite [S] of the Alp\"oge--Anonymous--Claude proofs. In its division argument, interpolating $y$ at $\tau$ to order $n$ means finding a polynomial $P$ over $\Z$ with $P-y$ in the $n$th power of the ideal of the centre after extension of scalars. The bounds include total degree and coefficient size.
+
+\hd{What the value alone supplies}
+Over $\Q$ the base case \texttt{smallInterpolantsAbove\_rat} uses constant polynomials for integers. At a common centre every interpolant, reduced to its jet of order below $n$, has the single constant component $y$. These jets span at most one dimension over the coefficient field. Taking products of constant jets leaves them constant.
+
+\hd{Where the extra parameter enters}
+The lemma \texttt{exists\_pow\_dvd\_one\_sub\_mul\_pow} constructs $b$ with
+\[
+              (1-Y)^n b\equiv 1 \pmod{Y^r} .                          \tag{1}
+\]
+Take an indeterminate $Y$ and $n,r\ge1$. The truncated inverse is unique and is
+\[
+              b_{n,r}(Y)=\sum_{j=0}^{r-1}C_j(n)Y^j,
+                  \qquad C_j(N)=\binom{N+j-1}{j}.                   \tag{2}
+\]
+Expand $(1+Y+Y^2+\cdots)^n$ and count weak compositions. A different representative solving (1) has the same coefficients below $r$.
+
+\hd{The change of variable in our question}
+The interpolation variable is $Y$. The input of our arithmetic test is the \emph{order} $n$, or the exponent $r$ in Section 2. The polynomial family $C_j$ emerges by comparing a collection of problems. This distinction is important when applying a bound proved at one fixed set of height scales.
+
+\boxnote{We analyze the public algebraic subroutine. Its use at a particular height scale does not by itself provide a family of operators indexed by a variable digit in a ring scheme.}
+
+\partpage{02}{THE INTEGRAL BASIS}{One order or one denominator at a time}
+Let $\I_D=\Int(\Z)_{\le D}$ be the lattice of rational polynomials of degree at most $D$ taking integer values on all integers. Put $B_j(N)=\binom Nj$. Successive forward differences at zero show that $B_0,\ldots,B_D$ are an integral basis.
+
+\thm{Theorem 1}The coefficient functions of (2), with $r=D+1$, give an integral basis of $\I_D$. The same statement holds with $n=D+1$ fixed and $r$ varying if we retain the complementary inverse.
+
+\emph{Proof.} $C_0=1$ and, for $j\ge1$, Vandermonde gives
+\[
+                 C_j(N)=\sum_{a=1}^j\binom{j-1}{j-a}B_a(N).
+\]
+The change of basis is triangular with diagonal one. The determinant of values on any $D+1$ consecutive positive integers is one with rows and columns in increasing order. Indeed, shifting $N$ by a fixed integer is another triangular basis change with the same diagonal.
+
+Interchanging the two orders gives the exact identity
+\[
+       (1-Y)^n b_{n,r}(Y)+Y^r b_{r,n}(1-Y)=1.                         \tag{3}
+\]
+The difference from one has degree below $n+r$ and vanishes to orders $r,n$ at $0,1$ respectively. Thus the coefficient of $(1-Y)^j$ in the complementary quotient is $C_j(r)$ for $j<n$. These coefficients give the same basis. \qed
+
+\hd{Why the determinant matters}
+At input size $D$ this yields $D+1$ independent tests with determinant one in Newton coordinates. Every minor ideal of the full basis contains a unit. The cost in [H] would therefore be zero at every rank if these tests respected the local degree constraints. Large entries in individual columns do not affect that determinant.
+
+\boxnote{Equation (3) concerns the exact inverse before coefficient reduction. Replacing $b$ by a general lift modulo $Y^r$ changes the complementary quotient. We use the unique representative of degree below $r$.}
+
+\partpage{03}{AFTER DIVISION}{The output still contains a basis}
+Use \texttt{allowsDivision\_pow} with $P=1$, a coordinate $X$ at $1/q$, $q\ge2$, and $Y=qX$. Write $R$ for the coefficientwise least nonnegative remainder of $b_{n,r}(qX)$ modulo $q^r$. Its output is
+\[
+            f_{q,n,r}(X)=\frac{1-R(X)(1-qX)^n}{q^r}.                  \tag{4}
+\]
+It is integral by (1) and agrees with $q^{-r}$ to order $n$. Replacing the inverse in [S] by our representative gives the same $R$, since a multiple of $(qX)^r$ disappears. Its $j$th coefficient for $j<r$ satisfies
+\[
+            [X^j]R/q^j\equiv C_j(n)\pmod{q^{r-j}} .
+\]
+Here the division applies to the extracted integer coefficient.
+
+\thm{Theorem 2}The full polynomial outputs in (4) for $r=1$ and $q=2,3$ give every $B_j(n)$ by fixed integral linear combinations of their $j$th coefficients for $j\ge1$. Supply $B_0=1$ separately.
+
+For $r=1$ we have $R=1$ and
+\[
+              [X^j]f_{q,n,1}=(-q)^{j-1}B_j(n)\qquad (j\ge1).
+\]
+The two multipliers are coprime. Apply B\'ezout for each $j$. \qed
+
+For instance at $n=4$ the coefficients of $X^2$ are $-12,-18$. Their difference is $6=\binom42$. Each individual output also has degree $n$ and coefficients of magnitude at most $(1+q)^n/q\le q^{2n}$, within the elementary division bound.
+
+\hd{Which bound survives?}
+The determinant in Section 2 is exact. We do not bound the height of all intermediate B\'ezout maps by the constants of the later fraction theorem. Nor do the flat Taylor jets alone determine these raw coefficients if arbitrary higher-degree additions in the vanishing ideal are permitted. The calculation uses the displayed division construction.
+
+
+\partpage{04}{THE LOCAL QUESTION}{A tower and a truncated series}
+Fix $p$ and write $k=\F_p$. Use the digit models of [D], specified by
+\[
+          0=d_0\le d_1\le\cdots,\qquad Q_d(X)_i=X_i^{p^{d_i}}.
+\]
+Here $X$ denotes ordinary $p$-typical Witt coordinates and $y=Q_d(X)$ the coordinates of the target $R_d$. Its ring laws come from ordinary ones by raising the $i$th formula to the power $p^{d_i}$ and replacing $X_j^{p^{d_j}}$ by $y_j$. This works since only $j\le i$ occur. The comparison is an isomorphism on perfect-field points.
+
+Write $[a]=(a,0,\ldots)$. In characteristic $p$, multiplication by $p$ on ordinary Witt vectors shifts the coordinates right and raises them to $p$th powers [R]. Hence
+\[
+          p^i[a]=(0,\ldots,0,a^{p^{i+d_i}},0,\ldots)\quad\text{in }R_d,   \tag{5}
+\]
+with the nonzero slot at $i$. This is a polynomial identity in $a$.
+
+\hd{Lifting an integer sequence}
+For an output cutoff $D\ge1$, use $b=1+\lfloor\log_p D\rfloor$ digits. Consider polynomial functions $H_j$ in these $b$ coordinates such that
+\[
+ H(y,T)=1+\sum_{j=1}^D H_j(y)T^j,\qquad H(0,T)=1,\qquad
+ H(y+1,T)=(1-T)^{-1}H(y,T).                                          \tag{6}
+\]
+All identities are taken modulo $T^{D+1}$. Require $H_1(y)=y_0^{p^s}$ for a nonnegative integer $s$. The ordinary linear normalization is $s=0$. All choices agree on $k$-points. Equation (6) gives $H(n,T)=(1-T)^{-n}$ on integers as required by (2).
+
+\boxnote{Our extra test asks whether $H(py,T)=H(y,T)^p$ as a polynomial identity. It compares repetition of a variable input in the digit ring with multiplication of the corresponding inverse series. No addition law for two unrelated variable inputs is required.}
+
+\partpage{05}{THE MAIN RESULT}{Repetition detects the exact delay}
+\thm{Theorem 3}Through output degree $D$, a polynomial family satisfying (6), $H_1=y_0^{p^s}$ and
+\[
+                    H(py,T)=H(y,T)^p                                  \tag{7}
+\]
+exists exactly when $d_{b-1}\le s$. When it exists, it can even be chosen to satisfy $H(y+z,T)=H(y,T)H(z,T)$. Thus the smallest $s$ that works at $D=p^i$ is $d_i$.
+
+\hd{Necessity}
+Iterating (7) and taking the coefficient of $T^{p^i}$ for $p^i\le D$ gives
+\[
+              H_{p^i}(p^i[a])=a^{p^{s+i}} .                           \tag{8}
+\]
+By (5) the left side is a polynomial in $a^{p^{i+d_i}}$. All its monomial exponents are multiples of $p^{i+d_i}$, forcing $s\ge d_i$. This only needs the identities (8) on the single curve of Teichm\"uller inputs. Equality on the prime field would lose the comparison.
+
+\hd{Sufficiency, given the ordinary series}
+Section 6 constructs a polynomial series $H^0$ for ordinary Witt vectors, with the full addition law, $H^0_1=X_0$ and $H^0(1,T)=(1-T)^{-1}$. If $s\ge d_{b-1}$, put
+\[
+           H(y,T)= H^0\big((y_i^{p^{s-d_i}})_{i<b},T\big).
+\]
+Composing the inner map with $Q_d$ gives coordinatewise Frobenius to power $s$, an additive map on ordinary Witt vectors over $k$. Polynomial pullback by $Q_d$ is injective in any number of arguments, so the inner map is additive and takes one to one. This proves sufficiency. \qed
+
+\boxnote{If $j$ is the first positive delay, the first impossible cutoff with linear normalization is exactly $p^j$. This test recovers arbitrarily large later delays by increasing $s$. It does not require an asymptotic estimate.}
+
+\partpage{06}{AN EXPLICIT CONSTRUCTION}{The ordinary series at every prime}
+Work over $\Z_{(p)}[X_0,X_1,\ldots]$ and give $X_i$ weight $p^i$. For $k\ge0$ set $g_k=\sum_{i=0}^k p^i X_i^{p^{k-i}}$, the ordinary Witt ghost. Put
+\[
+       H^0(X,T)=\exp\!\left(\sum_{m\ge1}g_{v_p(m)}\frac{T^m}{m}\right).
+                                                                        \tag{9}
+\]
+The exponential is initially over $\Q$. This is a particular choice of big Witt coordinates that repeats the $p$-power ghosts on all indices with the same valuation.
+
+\thm{Lemma 4}In the factorization $H^0=\prod_{m\ge1}(1-A_mT^m)^{-1}$, the $A_m$ are $p$-integral, have weight at most $m$, and $A_{p^i}=X_i$.
+
+\emph{Proof.} The logarithmic derivative gives $G_m:=g_{v_p(m)}=\sum_{d\mid m}d A_d^{m/d}$. Solve recursively for $A_m$. This proves the weight claim by induction and the assertion at $p$-powers by the ghost formula. Only division by $p$ needs checking.
+
+Let $\sigma$ replace each $X_i$ by $X_i^p$, fixing the coefficients. If $k=v_p(m)>0$, then $G_m-\sigma G_{m/p}=p^k X_k$. For $d\mid m/p$ one has $A_d^p\equiv\sigma A_d\bmod p$ by induction. Raising both sides to $m/(pd)$ improves the congruence to modulus $p^{k-v_p(d)}$, since each $p$th power gains at least one power of $p$ by the binomial theorem. After multiplication by $d$ this gives modulus $p^k$. The remaining proper divisors of $m$ are multiples of $p^k$. Thus the numerator for $A_m$ is divisible by $p^k$. \qed
+
+The ghosts add under Witt addition. Equation (9) therefore turns addition into multiplication, first over $\Q$ and then by reduction. At $1=[1]$ all ghosts are one, giving $(1-T)^{-1}$. Through degree $D$ only the first $b$ coordinates occur. This completes Theorem 3.
+
+\partpage{07}{THE COUNTEREXAMPLE}{Adding one never suffices}
+\thm{Theorem 5}For every delay profile there is a compatible polynomial series satisfying (6) with $H_1=y_0$ through all output degrees. Each coefficient $H_j$ uses at most $1+\lfloor\log_p j\rfloor$ digits for $j\ge1$.
+
+\emph{Proof.} Start with $H_0=1$, $H_1=y_0$. At step $j\ge2$ take $b=1+\lfloor\log_p j\rfloor$ and $M=p^b$. Let $\sigma f(y)=f(y+1)$. Then $\sigma^M=1$. We need
+\[
+                (\sigma-1)H_j=g,\qquad g=\sigma H_{j-1}.
+\]
+The sum $\operatorname{Tr}g=\sum_{t=0}^{M-1}\sigma^t g$ vanishes. Indeed it is the coefficient at $T^{j-1}$ in the previously determined series times
+\[
+               \sum_{t=1}^M(1-T)^{-t}=\frac{T^{M-1}}{1-T^M},
+\]
+and $j<M$. The trace has a polynomial preimage of one, namely $u=(-1)^b\prod_{i<b}y_i^{p-1}$. Sum first over translations by multiples of $p^{b-1}$. These add each element of $k$ once to the last coordinate, leaving the lower ones fixed. Use $\sum_{c\in k}(Y+c)^{p-1}=-1$ and proceed down the digits.
+
+Put $S_t=\sum_{a=0}^{t-1}\sigma^a g$. Since $S_M=0$ and $\sigma S_t=S_{t+1}-g$, the polynomial $-\sum_{t=0}^{M-1}\sigma^t(u)S_t$ has difference $g$. Subtract its value at zero. Previous coefficients pull back unchanged under truncation. \qed
+
+\hd{Two binary digits}
+For $d_1=1$, addition of one sends $(x,y)$ to $(x+1,y+x^2)$. The first three coefficients $x,\ y+x^3,\ xy+x^3$ satisfy (6) through degree three. Yet doubling gives $(0,x^4)$, so (7) at degree two asks for $x^4=x^2$. The discrepancy is invisible on bits. Taking $x=t$ with $t^3=0$ exposes it.
+
+
+\partpage{08}{HIGHER SYMMETRY}{Keeping the factors separate}
+What happens if the $n$ copies of the linear factor in (1) can vary independently? For a finite list $A=(a_1,\ldots,a_n)$ compute
+\[
+     H_A(T)=\prod_{a\in A}(1-aT)^{-1}=\sum_{j\ge0}h_j(A)T^j,
+ \qquad H_A(-T)^{-1}=\sum_{j\ge0}e_j(A)T^j .
+\]
+This is ordinary multiplication of the one-factor inverse, truncated at any desired degree. Order of assembly is irrelevant. Setting every entry to one gives $C_j(n)$ and $B_j(n)$ respectively. Concatenating two lists multiplies their series. Forming the list of all pairwise products multiplies their power sums.
+
+\hd{The integral symmetric ring}
+Use stable symmetric polynomials, compatible with adjoining zeros. In bounded degree their ring is described by $\Lambda=\Z[e_1,e_2,\ldots]$, with $\deg e_j=j$, by the fundamental theorem of symmetric polynomials. Define $w_m$ by
+\[
+                  H_A(T)=\prod_{m\ge1}(1-w_m(A)T^m)^{-1}.
+\]
+The coefficient at $T^m$ gives $w_m=h_m$ plus a polynomial in earlier $h_j$. As the $h_j$ also freely generate by inversion, the $w_m$ are independent integral generators of degrees $m$. The logarithmic derivative gives the classical identity [BW]
+\[
+             \psi_m(A):=\sum_{a\in A}a^m=\sum_{d\mid m}d w_d(A)^{m/d}.   \tag{10}
+\]
+This is the big Witt construction. We use it to compare symmetric computations with the digit models.
+
+\hd{A canonical arithmetic operation}
+Let $\Psi_p$ replace every letter $a$ by $a^p$. The maps commute. Modulo $p$, $\Psi_p f=f^p$, so $(\Psi_p f-f^p)/p$ belongs to $\Lambda$ for every integral $f$. On lists of ones it gives the integer Fermat quotient. In particular $(\Psi_p e_1-e_1^p)/p=w_p$. Arithmetic differentiation is available on the ring of symmetric operations itself.
+
+\partpage{09}{WHICH OBSERVABLES SURVIVE?}{Deleting complete cycles}
+Over $\bar k$ allow insertion of the list $(a,\zeta a,\ldots,\zeta^{\ell-1}a)$ for any prime $\ell\ne p$, $\zeta$ primitive of order $\ell$, and arbitrary $a$. This multiplies $H_A$ by $(1-a^\ell T^\ell)^{-1}$. In any tower of Section 4 the sum of the corresponding Teichm\"uller elements is zero, by the geometric series identity since $1-[\zeta]$ is a unit.
+
+\thm{Theorem 6}The ring of stable symmetric polynomials over $k$ unchanged by all these insertions as polynomial identities is
+\[
+                           k[w_1,w_p,w_{p^2},\ldots].                  \tag{11}
+\]
+For observations through degree $D$, it suffices to test the primes $\ell\le D$, $\ell\ne p$.
+
+\emph{Proof.} Work with series modulo $T^{D+1}$. Any series with constant one occurs as $H_A$ to this precision over $\bar k$, by factoring its truncated reciprocal. Each factor $(1-cT^m)^{-1}$ with $m$ not a power of $p$ can be generated by allowed insertions. Take a prime $\ell\ne p$ dividing $m$, factor $1-cU^{m/\ell}$ into linear factors over $\bar k$, and put $U=T^\ell$.
+
+Multiplication by such a factor leaves the $w_{p^i}$ unchanged. To see this integrally, apply (10) over a torsion-free universal ring. The factor contributes zero to all power sums at indices $p^i$. Recursively cancelling the integers $p^i$ proves equality of these coordinates before reduction. Conversely an invariant has identical values on a series and on the subproduct retaining only the $p$-power factors. Since all coordinates vary freely over an infinite field, this proves (11). \qed
+
+\boxnote{The proof selects every symmetric polynomial constant under these relations. Pointwise agreement of two digit towers alone does not require every such polynomial to be a coordinate function in both towers.}
+
+\partpage{10}{GEOMETRY OF THE INPUTS}{A test with the minimum number of letters}
+Let $b=1+\lfloor\log_p D\rfloor$. By (10) the first $b$ primary coordinates $X_i=w_{p^i}(A)$ are the Witt coordinates of $\sum_{a\in A}[a]$. One can verify this over an integral polynomial ring by adding ghosts, then reduce. Pairwise multiplication of lists likewise induces ordinary Witt multiplication on these coordinates.
+
+Thus the observable algebra supplied by the target $R_d$ on presentations is
+\[
+       k[X_0,X_1^{p^{d_1}},\ldots,X_{b-1}^{p^{d_{b-1}}}]
+                           \ \subseteq\ k[X_0,\ldots,X_{b-1}].         \tag{12}
+\]
+Equality holds exactly for ordinary digits through this depth. It also suffices that the left algebra be closed under taking polynomial $p$th roots in the right algebra, by taking successive roots of the displayed generators. Any ring of all polynomials invariant under point identifications on the lists has this closure property, since Frobenius on a field is injective.
+
+\hd{How many independent inputs?}
+Take exactly $b$ letters $a_1,\ldots,a_b$. Differentiate (10) at $m=p^i$ over $\Z$ and cancel $p^i$ before reducing. With $d$ here denoting a differential,
+\[
+      \sum_{j=1}^{b}a_j^{p^i-1}d a_j
+                 =\sum_{k=0}^{i} X_k^{p^{i-k}-1}d X_k .
+\]
+The triangular matrix on the right has unit diagonal. The Jacobian determinant is therefore $\det(a_j^{p^i-1})_{0\le i<b,1\le j\le b}$. Distinct permutations give distinct monomials, so it is nonzero in every characteristic. This is the Moore determinant after division by $\prod_j a_j$.
+
+Consequently $b$ letters already suffice for a dominant, generically separable presentation of the $b$ ordinary coordinates. Fewer cannot be dominant by dimension. Under (12) exactly the rows with $d_i>0$ acquire zero derivative. The generic rank drops to the number of undelayed digits.
+
+\partpage{11}{ALL PRIMES AT ONCE}{One symmetric representative}
+Write $\Lambda_{\le D}$ for the degree cut. Let $E:\Lambda_{\le D}\to\I_D$ send a symmetric function to its value on $N$ ones as a polynomial in $N$. It is split surjective because $E(e_j)=B_j$, including $e_0=1$.
+
+\hd{A local reading that preserves those values}
+At each prime define $\Pi_p:\Lambda\to\Z_{(p)}[X_0,X_1,\ldots]$ by sending $h_j$ to $[T^j]H^0$ of (9). Lemma 4 gives integrality at $p$, preservation of the upper degree bound and $\Pi_p(w_{p^i})=X_i$. This is the choice that sends $\psi_m$ to $g_{v_p(m)}$. In particular, the prime-to-$p$ part of an index does not change its ghost.
+
+For any nonnegative integer $N$, evaluating the output on the ordinary Witt sum $N[1]$ gives exactly $E(f)(N)$. Indeed every ghost on this sum equals $N$, so (9) becomes $(1-T)^{-N}$ in characteristic zero. The same evaluation holds after reduction, where the digits are read to any depth with $p^b>D$.
+
+\hd{The simultaneous condition}
+A symmetric representative $f$ passes at $p$ when
+\[
+     \overline{\Pi_p(f)}\ \in\
+                 k[X_i^{p^{d_{p,i}}}:p^i\le D].                        \tag{13}
+\]
+This is polynomial descent before evaluating on field points. It is automatic for $p>D$. Let $M_D$ be the lattice passing at every prime.
+
+For comparison let $L_D\subseteq\I_D$ consist of polynomials whose values modulo every $p$ admit a polynomial in the target digits $y_i$ of weight at most $D$, where $y_i$ has weight $p^{i+d_{p,i}}$. This is the lattice of [H].
+
+\thm{Theorem 7}One has $E(M_D)=L_D$. A single integral symmetric representative suffices whenever all the local value tests pass.
+
+
+\partpage{12}{PROOF OF THEOREM 7}{Correcting a representative without changing its value}
+If (13) holds then replacing $X_i^{p^{d_{p,i}}}$ by $y_i$ preserves the numerical weight of each monomial. Section 11 gives the required values. This proves $E(M_D)\subseteq L_D$.
+
+For the converse, fix $g\in L_D$ and take the integral lift $f_0$ obtained by replacing $B_j$ by $e_j$ in its Newton expansion. At a prime $p\le D$ choose a polynomial $P_p(y)$ of allowed weight giving $g$ on digit points. In characteristic $p$ define
+\[
+                 f_p=P_p\big((w_{p^i}^{\,p^{d_{p,i}}})_i\big)
+                               \quad\text{in }\Lambda_{\le D}\otimes k.
+\]
+It satisfies (13) because $\Pi_p$ fixes the primary coordinates. Its diagonal agrees with $g$ modulo $p$ at every integer point, hence in $\I_D/p\I_D$ by triangular evaluation at $0,\ldots,D$. Thus $f_p-\bar f_0$ belongs to the kernel of $E$ modulo $p$.
+
+Since $E$ splits integrally, that kernel is the reduction of $\ker E$. Apply the Chinese remainder theorem in a basis of the free abelian group $\ker E$ for all primes $p\le D$. There is one correction $v\in\ker E$ with all the desired residues. Now $f_0+v$ is the required lift. \qed
+
+\hd{An example where the correction matters}
+Take $D=4$, $p=2$, $d=(0,1,1,\ldots)$, ordinary elsewhere. Since $w_2=-e_2$, the elementary lift $e_2$ reads as $-X_1$ and fails (13). Yet $B_2$ passes. A working lift is
+\[
+                             e_2^2-6e_3-6e_4.
+\]
+It reads as $X_1^2$ at two and its diagonal is $B_2$ by counting ordered pairs of two-element subsets by the size of their union.
+
+\boxnote{The same proof works with any collection of local polynomial readings fixing the primary coordinates, preserving the upper weight bound and agreeing on lists of ones modulo $p$. The normalization (9) proves such a collection exists.}
+
+\partpage{13}{THE COST OF PRODUCTION}{Exactly which tests are cheap?}
+For $a=\sum a_i p^i$, $0\le a_i<p$, put $b_p(a)=\sum a_i p^{i+d_{p,i}}$ and $h_p=\#\{a:b_p(a)\le D\}$. We recall the short calculation from [D, H]. On $b$ digits with $p^b>D$, the polynomial functions of permitted weight have dimension $h_p$, by reducing $y_i^p=y_i$. The space is stable under adding one since the sum laws are homogeneous for the digit weights before one argument is fixed.
+
+On integer points the forward difference sends $B_j$ to $B_{j-1}$ and kills $B_0$. The functions $B_0,\ldots,B_{p^b-1}$ form one Jordan block by triangular evaluation and periodicity modulo $p$. Thus the only invariant subspace of dimension $h_p$ is the first $h_p$ basis vectors. Combining this with Theorem 7 gives
+\[
+       E(M_D)=\bigoplus_{a=0}^D m_a\Z B_a,\qquad
+       m_a=\prod_{p:\,h_p\le a}p .                                    \tag{14}
+\]
+The log gcd of the $r$-minors of this inclusion, $1\le r\le D+1$, is $\sum_p(r-h_p)_+\log p$ as the $m_a$ form a divisibility chain. This is the graph cost of [H]. It charges the outputs. It places no bound on the size of a particular correction in $\ker E$.
+
+\hd{What would happen without the local reading?}
+Suppose the same $f\in\Lambda_{\le D}$ itself had to be invariant as in (11) modulo every prime, without the map $\Pi_p$. For $p>D$ the only generator in range is $w_1=e_1$. Consequently every coefficient of a monomial involving any other $w_j$ is divisible by infinitely many primes and is zero. Only $\Z[e_1]_{\le D}$ survives. Conversely these polynomials work.
+
+On the diagonal this gives $\Z[N]_{\le D}$, of index $\prod_{j=0}^D j!$ in $\I_D$, by leading coefficients. Even the ordinary model needs care about which local observables are compared.
+
+
+\partpage{14}{APPROXIMATE OPERATORS}{How much rank can hide a missing root?}
+Passing from scalar coefficients to operators introduces a real complication. A matrix with polynomial entries can have an eigenvalue that is a missing $p$th root. The dimension of that eigenspace has a sharp bound.
+
+\thm{Theorem 8}Let $t$ be an indeterminate, $q=p^d$ and $K=k(t^q)$. For matrices $A,B$ of the same shape over $K$, with $\rank B=r$, one has
+\[
+           \rank_{k(t)}(A-tB)\ \ge\ r-\lfloor r/q\rfloor .             \tag{15}
+\]
+The bound is sharp, including for polynomial matrices with $B=I_r$.
+
+\emph{Proof.} Restrict to rows and columns giving an invertible $r$-minor of $B$, and multiply by its inverse to obtain $C-tI_r$. The minimal polynomial of $t$ over $K$ has degree $q$, since $1,t,\ldots,t^{q-1}$ are independent by clearing denominators and sorting exponents modulo $q$. Thus if $t$ occurs as an eigenvalue, its factor over $K$ is $Z^q-t^q$.
+
+For precision about geometric multiplicity, use the invariant factors of $C$ over $K$. Each companion block contributes at most one dimension to the kernel over $k(t)$, and only when its polynomial is divisible by $Z^q-t^q$. Such a block uses at least $q$ dimensions. Conversely take $\lfloor r/q\rfloor$ companion blocks of $Z^q-t^q$ with a zero matrix on the remaining dimensions. \qed
+
+\hd{Sampling instead of generic rank}
+Suppose $B$ is constant and $A=A_0(t^q)$ with $A_0$ polynomial of degree at most $M$. Let $h$ be the generic rank and $L=\max(1,qM)$. On a finite nonempty set $S$ of distinct elements of $\bar k$,
+\[
+       \frac1{|S|}\sum_{t\in S}\rank(A_0(t^q)-tB)
+                             \ge h(1-L/|S|).                         \tag{16}
+\]
+A nonzero $h$-minor has degree at most $hL$. At a sample of rank $u$ its vanishing order is at least $h-u$, by constant row operations making at least $h-u$ rows zero there. Sum the orders of zeros. This also explains why tiny fields may fail to detect a generic obstruction.
+
+\partpage{15}{RECURSIVE ERROR CONTROL}{A rank threshold for repeated inputs}
+Here is a finite test for an operator realization of (7). Let $V$ have dimension $R$ over $k$ and fix a matrix $N$. At stage $i$ let $U_i(a)$ be a matrix in the polynomial coordinate of $p^i[a]$ from (5), so its entries lie in $k[a^{p^{i+d_i}}]$. Ranks below are over $k(a)$. Set
+\[
+ \epsilon_*=\frac{\rank(U_0-(I-aN))}{R},\qquad
+ \epsilon_i=\frac{\rank(U_{i+1}-U_i^p)}{R}.
+\]
+We use the reciprocal of the inverse series, whose one-letter model is $I-aN$. Here $U_i^p$ denotes the product of $p$ copies of the matrix.
+
+\thm{Theorem 9}For every $j\ge1$, writing $r_j=\rank N^{p^j}$,
+\[
+  p^j\epsilon_*+\sum_{i=0}^{j-1}p^{j-1-i}\epsilon_i
+        \ \ge\ \frac{r_j-\lfloor r_j/p^{d_j}\rfloor}{R}.              \tag{17}
+\]
+Indeed $\rank(A^p-B^p)\le p\,\rank(A-B)$ by the telescoping expansion with one difference in each term. Iteration bounds the rank distance from $U_j$ to $(I-aN)^{p^j}=I-a^{p^j}N^{p^j}$ by the left side after normalization. For the reverse estimate take $t=a^{p^j}$, $A=I-U_j$ and $B=N^{p^j}$ in (15). Field extension preserves rank. \qed
+
+\hd{An explicit margin}
+Let $N$ be multiplication by $T$ on $k[T]/T^L$ with $L\ge2p^j$. Then $r_j=L-p^j\ge L/2$. If $d_j>0$, the right side of (17) is at least $(1-1/p)/2\ge1/4$. A weighted error strictly below one quarter therefore certifies $d_j=0$. Direct sums preserve this bound. A single coefficient comparison with $B=I$ in (15) has the larger threshold $1-1/p$.
+
+\boxnote{This estimate assumes polynomial dependence through the candidate digit, a reference operator with long nonzero powers and the specified rank errors. Weak control of how operators move a filtration has not been shown to supply these hypotheses.}
+
+\partpage{16}{FROM OPERATORS TO SUBSPACES}{A bound that requires no choice of basis}
+Filtration arguments often control subspaces without identifying their operators. The following variant removes the need to choose a matrix carrying one subspace to another. Work in $V=k(t)^m$, and compare $G$ with a subspace $U$ defined over $k(t^p)$, extended to $k(t)$. Write
+\[
+       d(G,U)=\dim G+\dim U-2\dim(G\cap U).
+\]
+For $v\in G$ let $\partial G(v)$ be the class of the coordinatewise derivative $v'$ in $V/G$. The Leibniz rule makes this map $k(t)$-linear.
+
+\thm{Theorem 10}The tangent rank is a lower bound for the distance,
+\[
+                         \rank(\partial G)\le d(G,U).                 \tag{18}
+\]
+Indeed $U$ has a basis of derivative-zero vectors, so $v'\in U$ for $v\in U$. The image of $G\cap U$ under $\partial G$ is therefore contained in $(G+U)/G$. Its dimension is at most $\dim U-\dim(G\cap U)$. The rest of the domain contributes at most $\dim G-\dim(G\cap U)$. Add the two bounds. \qed
+
+\hd{A graph compared with any subspace}
+For $G$ the graph of $A+tB$ with constant matrices, $\partial G$ has rank $\rank B$, by identifying the quotient via $(x,y)\mapsto y-(A+tB)x$. Even when $U$ is allowed to be any subspace defined over $k(t^p)$, its distance is at least $\rank B$. For even $R$, $G$ the graph of $tI_R$ and $U=L\oplus L$ with $L$ a constant half-dimensional plane attain equality.
+
+\hd{Application to a repeated input}
+At depth $j$ take $t=a^{p^j}$ as the independent parameter. If there is a delay, every rational family of subspaces expressed in the delayed digit is defined over $k(t^p)$. Compare it with the graph of $I-tN^{p^j}$ on the length-$L$ shift of Section 15. For $L\ge2p^j$, (18) forces distance at least $L/2$. With equal dimensions $L$, one-sided missing dimension is at least $L/4$.
+
+The same proof applies step by step to finite flags, with nonnegative weights on both sides. These are rational families in a fixed finite ambient space. Passing to a limit requires a lower bound on normalized tangent ranks.
+\partpage{17}{RETURN TO THE HEIGHT PROBLEM}{What has been produced?}
+In [H] a cost $o(r)$ for a fixed positive margin above half the available one-variable rank forces ordinary digits. We can now describe three different routes from interpolation to that conclusion.
+
+\hd{Full invariant polynomials}
+Under the convention that every symmetric polynomial invariant under the cycle relations is retained, Sections 9--10 give exactly the ordinary coordinates. Section 11 makes all $e_j$ admissible in this model. The basis of Sections 2--3 has full rank with determinant one and (14) gives zero cost.
+
+\hd{A single repeated input}
+Instead ask for a polynomial lift of the inverse recursion with the usual linear term and compatibility with $p$-fold repetition at every prime and degree. Theorem 3 forces the same ordinary geometry, without assuming a degree bound on those lifts. Concretely, the coefficient of $T^{p^i}$ for $p^i$ copies of a letter $a$ is $a^{p^i}$. The delayed coordinate records only $a^{p^{i+d_i}}$. Equation (8) asks for a polynomial recovery of the former.
+
+\hd{What the public subroutine guarantees}
+The public inverse is computed on integer indices. Even its polynomial shift law (6) on varying inputs leaves all profiles possible by Theorem 5. The argument in [S] also uses Witt translations, graded operators, estimates with errors and interpolation of filtrations. These additional hypotheses have not been converted here into the exact variable-input law (7). The coefficient of a formal parameter and the order of a jet in the published geometry are distinct quantities.
+
+\boxnote{The next comparison is to extract (8) from the operators that translate digit filtrations. For a shift of length at least $2p^i$, a weighted operator error below one quarter suffices. Section 16 also permits a comparison of subspaces alone.}
+
+The ordinary tower admits the polynomial operation $\delta(x)=(F(x)-x^p)/p$ from depth $n+1$ to $n$ over perfect fields, as explained in [D]. The tower conclusion is conditional on the stated compatibility. The integer quotient itself is elementary.
+
+\partpage{18}{REFERENCES AND COMPUTATIONS}{Scope of verification}
+{\small
+\textbf{[S]} Luke Sernau, \href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16}{\emph{abc-lean}}, a rewrite of Alp\"oge--Anonymous--Claude. See \href{\srcroot/WittVanishing/Interpolant/Defs.lean\#L35-L41}{the interpolant definition},
+\href{\srcroot/WittVanishing/Interpolant/Subrings.lean\#L80-L89}{the rational case},
+\href{\srcroot/WittVanishing/Interpolant/Fractions.lean\#L34-L51}{Pascal recursion} and
+\href{\srcroot/WittVanishing/Interpolant/Fractions.lean\#L77-L105}{division by a power}.
+The \href{\repo/pascal/Sources.md}{source guide} distinguishes the public statements from our tests.
+
+\textbf{[BW]} J. Borger and B. Wieland, \href{https://maths-people.anu.edu.au/~borger/papers/03/lambda.pdf}{\emph{Plethystic algebra}}, Section 2.11, especially (2.11.1) for the symmetric-function generators. Equation (10) and the Witt interpretation belong to classical theory.
+
+\textbf{[R]} J. Rabinoff, \href{https://arxiv.org/abs/1409.7445}{\emph{The Theory of Witt Vectors}}, Sections 2, 5 and 7 on Witt laws, Frobenius and the relationship between big and $p$-typical Witt vectors. Formula (9) specifies our normalization directly by ghosts.
+
+\textbf{[D, H]} MathSlop drafts \href{\repo/digit-jets}{\emph{When do digits force derivatives?}} and \href{\repo/height-tests}{\emph{What the height can see}}. The present arguments use their explicit family. Classification of more general towers is not required.
+}
+\hd{Exact checks}
+\texttt{division.py} runs 756 cases of the truncated and complementary inverses, coefficient reduction, Hermite jets and bounds. It checks both basis determinants through selected degrees up to 24.
+
+\texttt{symmetry.py} computes invariant dimensions from 60 systems of cycle equations. It verifies the ordinary repetition polynomials up to degree 16 at four primes and constructs the delayed binary example by the trace recursion.
+
+\texttt{descent.py} tests 135 local systems by modular ranks. In 24 cases the full symmetric ring gives more admissible diagonal functions than the span of the individual elementary functions. It constructs simultaneous lifts with multipliers $1,1,1,3,6,6$ for delays at two and three through degree five.
+
+\texttt{operators.py} checks 28 sharp companion examples, 84 further matrix pencils, 135 sample bounds, 24 truncated shifts and 108 subspace comparisons by exact arithmetic.
+
+\boxnote{The \href{\repo/pascal/source}{programs and outputs} check finite instances. This research draft has not been independently reviewed or verified in Lean. No priority claim or reconstruction of an unpublished definition is intended.}
+\end{document}

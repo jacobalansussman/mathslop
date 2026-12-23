@@ -76,6 +76,12 @@ This draft classifies polynomial towers with one affine coordinate per digit. Mo
 
 The finite adelic height measures the digit index through graphs of integral pairings. Its inequality allows a positive limiting loss. The follow-up proves exactly what ranks of low-cost tests would force ordinary arithmetic differentiation, and recovers every bounded sequence of extra Frobenius powers from two asymptotic terms of the permutation-invariant ranks. The comparison with the actual digit points remains open.
 
+## Pascal interpolation and Witt digits
+
+[Integral interpolation](pascal/) · [PDF](pascal/Pascal.pdf) · [Lean source guide](pascal/Sources.md) · [Reproducible checks](pascal/source/)
+
+The elementary division argument yields a full integral basis as interpolation order varies. Every delayed digit tower can obey Pascal’s rule for adding one. Compatibility with repeating a variable input at its prime determines the delay at each depth. The draft also gives a simultaneous lifting theorem for symmetric functions and rank thresholds for approximate operators and subspaces. The exact comparison with the published filtration operators remains open.
+
 ## Application to odd perfect numbers and learning
 
 [Where the prime factors go](cancellation/) · [PDF](cancellation/Prime-mergers.pdf) · [Exact checks](cancellation/source/checks.py)
