@@ -1,0 +1,18 @@
+Fermat identities levels 0..12; ordered congruences 78
+known-Fermat subsets 32
+canonical examples 2
+denominator thresholds (k,digits(L),digits(min D),min D if short)
+1 1 1 1
+2 2 1 1
+3 3 1 1
+4 5 1 1
+5 10 1 1
+6 20 2 13
+7 39 8 32405084
+8 78 21 -
+9 155 47 -
+10 309 98 -
+11 617 201 -
+12 1234 406 -
+prime-power abundancy monotonicity checked
+PASS finite checks only. No OPN existence or formal verification claim.

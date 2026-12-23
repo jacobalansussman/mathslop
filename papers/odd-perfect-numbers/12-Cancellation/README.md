@@ -1,6 +1,6 @@
 # Simultaneous prime cancellation and square numerators
 
-[Odd perfect numbers](../README.md) · [Through DR15](Odd-perfect-cancellation-2026-12-22-DR15.zip) · [PS16 ZIP](P11-public-2026-12-22-PS16.zip) · [JR17 ZIP](P11-public-2026-12-22-JR17.zip) · [DC18 ZIP](Dyadic-public-2026-12-22-DC18.zip) · [LS19 ZIP](Leaf-public-2026-12-22-LS19.zip) · [ES20 ZIP](Euler-public-2026-12-22-ES20.zip) · [UL21 ZIP](Layers-public-2026-12-22-UL21.zip) · [RC22 ZIP](Reciprocity-public-2026-12-22-RC22.zip) · [FC23 ZIP](Fermat-public-2026-12-22-FC23.zip) · [SC24 ZIP](Capacity-public-2026-12-22-SC24.zip) · [CN25 ZIP](Network-public-2026-12-22-CN25.zip) · [FR26 ZIP](Returns-public-2026-12-22-FR26.zip) · [FS27 ZIP](Finiteness-public-2026-12-22-FS27.zip) · [FM28 ZIP](Fermat-packets-public-2026-12-22-FM28.zip) · [FM29 ZIP](Fermat-canonical-public-2026-12-22-FM29.zip) · [FM30 ZIP](Fermat-mergers-public-2026-12-22-FM30.zip) · [FM31 ZIP](Canonical-core-public-2026-12-22-FM31.zip)
+[Odd perfect numbers](../README.md) · [Through DR15](Odd-perfect-cancellation-2026-12-22-DR15.zip) · [PS16 ZIP](P11-public-2026-12-22-PS16.zip) · [JR17 ZIP](P11-public-2026-12-22-JR17.zip) · [DC18 ZIP](Dyadic-public-2026-12-22-DC18.zip) · [LS19 ZIP](Leaf-public-2026-12-22-LS19.zip) · [ES20 ZIP](Euler-public-2026-12-22-ES20.zip) · [UL21 ZIP](Layers-public-2026-12-22-UL21.zip) · [RC22 ZIP](Reciprocity-public-2026-12-22-RC22.zip) · [FC23 ZIP](Fermat-public-2026-12-22-FC23.zip) · [SC24 ZIP](Capacity-public-2026-12-22-SC24.zip) · [CN25 ZIP](Network-public-2026-12-22-CN25.zip) · [FR26 ZIP](Returns-public-2026-12-22-FR26.zip) · [FS27 ZIP](Finiteness-public-2026-12-22-FS27.zip) · [FM28 ZIP](Fermat-packets-public-2026-12-22-FM28.zip) · [FM29 ZIP](Fermat-canonical-public-2026-12-22-FM29.zip) · [FM30 ZIP](Fermat-mergers-public-2026-12-22-FM30.zip) · [FM31 ZIP](Canonical-core-public-2026-12-22-FM31.zip) · [FM32 ZIP](Fermat-type-separation-public-2026-12-22-FM32.zip)
 
 These AI-assisted research drafts study the simultaneous exponent equations of a hypothetical odd perfect number. **The existence problem and the square-numerator conjecture remain open.** No priority claim or formal verification is implied. The public edition omits correspondence and internal review records.
 
@@ -41,6 +41,8 @@ For this equation, put $a=(t-1)/2$. DR15 splits a fixed valuation between the in
 [FM30](Triangular-Fermat-mergers-2026-12-22-FM30.md) supplies such a local merger invariant. If canonical labels \(f_1<\cdots<f_k\) share a target, then the \(i\)-th source satisfies \(2\prod_{j\le i}f_j\mid x_i-1\), with exact smaller-label valuations. The entire merger block has reciprocal source mass below \(1/4\), uniformly in its cardinality and prime sizes. The number and downstream interaction of merger blocks remain uncontrolled.
 
 [FM31](Canonical-core-abundancy-2026-12-22-FM31.md) globalizes the canonical side. Regardless of the number, sizes or merger pattern of the canonical Fermat labels, their combined abundancy is below \(4/3\). The complementary noncanonical core must therefore have abundancy above \(3/2\) and reciprocal prime mass above \(\log(3/2)\). Controlling that core by regular defect or slack is the remaining gap.
+
+[FM32](Fermat-type-separation-2026-12-22-FM32.md) proves that canonical Fermat labels cannot reappear as canonical source or target primes. Sharedness forces their squares to remain in the cofactor \(N_C\). Applying the stated deficient-number denominator theorem gives \(2^{2^k}-1\le10^{16}D(N_C)^3\) for \(k\) canonical labels, a double-exponential denominator cost. The denominator theorem is an explicit dependency.
 
 The conductance estimate assumes a cut inequality. LP2 uses an external height assumption, and JR40 distinguishes a preprint-dependent conclusion from its classical argument. EQ8, ES10 and EQ11 use external elliptic-curve data. See each draft for precise dependencies and ranges. Later drafts may narrow open cases in earlier ones.
 
@@ -85,6 +87,7 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 | [Canonical Fermat suppliers (FM29)](Canonical-Fermat-suppliers-2026-12-22-FM29.md) | [Python](verify_FM29_20261222.py) | [Output](Canonical-Fermat-suppliers-2026-12-22-FM29.log) |
 | [Triangular Fermat mergers (FM30)](Triangular-Fermat-mergers-2026-12-22-FM30.md) | [Python](verify_FM30_20261222.py) | [Output](Triangular-Fermat-mergers-2026-12-22-FM30.log) |
 | [Canonical-core abundancy separation (FM31)](Canonical-core-abundancy-2026-12-22-FM31.md) | [Python](verify_FM31_20261222.py) | [Output](Canonical-core-abundancy-2026-12-22-FM31.log) |
+| [Fermat-type separation and cofactor denominator (FM32)](Fermat-type-separation-2026-12-22-FM32.md) | [Python](verify_FM32_20261222.py) | [Output](Fermat-type-separation-2026-12-22-FM32.log) |
 
 ## Reproduction
 
@@ -109,8 +112,9 @@ python3 -B verify_FM28_20261222.py
 python3 -B verify_FM29_20261222.py
 python3 -B verify_FM30_20261222.py
 python3 -B verify_FM31_20261222.py
+python3 -B verify_FM32_20261222.py
 ```
 
-The DR15 edition recorded successful runs of its 20 Python programs. The separate PS16, JR17, DC18, LS19, ES20, UL21, RC22, FC23, SC24, CN25, FR26, FS27, FM28, FM29, FM30 and FM31 checkers also passed. The checks cover algebra, examples and bounded computations. The mathematical proofs and external classifications require separate review.
+The DR15 edition recorded successful runs of its 20 Python programs. The separate PS16, JR17, DC18, LS19, ES20, UL21, RC22, FC23, SC24, CN25, FR26, FS27, FM28, FM29, FM30, FM31 and FM32 checkers also passed. The checks cover algebra, examples and bounded computations. The mathematical proofs and external classifications require separate review.
 
 For SN3 see [Section 5](Square-numerators-and-Euler-returns-2026-12-21-SN3.md#5-finite-check-up-to-a-billion) for build commands and dependencies. The [scanner](scan_square_20261221_SN3.cpp) and [GMP audit](audit_square_20261221_SN3.cpp) agreed at the rerun limit of 250,000. The larger runs in the [scan log](scan_sn3.log) and [audit log](audit_sn3.log) are historical. The DR15 ZIP contains the drafts, code and archived output. The parent archive's SHA256SUMS covers the distributed files.
