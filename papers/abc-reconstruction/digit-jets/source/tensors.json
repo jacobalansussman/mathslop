@@ -1,0 +1,393 @@
+[
+  {
+    "p": 2,
+    "offsets_extended_by_last": [
+      0
+    ],
+    "initial_allowed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "inverse_euler_verified_through": 512,
+    "ranks": [
+      {
+        "m": 1,
+        "labeled": 2,
+        "symmetric": 2
+      },
+      {
+        "m": 2,
+        "labeled": 6,
+        "symmetric": 4
+      },
+      {
+        "m": 3,
+        "labeled": 20,
+        "symmetric": 7
+      },
+      {
+        "m": 4,
+        "labeled": 70,
+        "symmetric": 12
+      },
+      {
+        "m": 8,
+        "labeled": 12870,
+        "symmetric": 67
+      },
+      {
+        "m": 16,
+        "labeled": 601080390,
+        "symmetric": 915
+      },
+      {
+        "m": 32,
+        "labeled": 1832624140942590534,
+        "symmetric": 43820
+      },
+      {
+        "m": 64,
+        "labeled": 23951146041928082866135587776380551750,
+        "symmetric": 12308139
+      }
+    ],
+    "symmetric_512": 82193685156810899406864
+  },
+  {
+    "p": 2,
+    "offsets_extended_by_last": [
+      0,
+      1
+    ],
+    "initial_allowed": [
+      1,
+      4,
+      5,
+      8,
+      9,
+      12,
+      13,
+      16,
+      17,
+      20,
+      21,
+      24
+    ],
+    "inverse_euler_verified_through": 512,
+    "ranks": [
+      {
+        "m": 1,
+        "labeled": 2,
+        "symmetric": 2
+      },
+      {
+        "m": 2,
+        "labeled": 4,
+        "symmetric": 3
+      },
+      {
+        "m": 3,
+        "labeled": 8,
+        "symmetric": 4
+      },
+      {
+        "m": 4,
+        "labeled": 20,
+        "symmetric": 6
+      },
+      {
+        "m": 8,
+        "labeled": 1596,
+        "symmetric": 20
+      },
+      {
+        "m": 16,
+        "labeled": 8492316,
+        "symmetric": 127
+      },
+      {
+        "m": 32,
+        "labeled": 364668266307356,
+        "symmetric": 1948
+      },
+      {
+        "m": 64,
+        "labeled": 934206663557371857028483596060,
+        "symmetric": 103831
+      }
+    ],
+    "symmetric_512": 15414091821962141
+  },
+  {
+    "p": 2,
+    "offsets_extended_by_last": [
+      0,
+      0,
+      1
+    ],
+    "initial_allowed": [
+      1,
+      2,
+      3,
+      8,
+      9,
+      10,
+      11,
+      16,
+      17,
+      18,
+      19,
+      24
+    ],
+    "inverse_euler_verified_through": 512,
+    "ranks": [
+      {
+        "m": 1,
+        "labeled": 2,
+        "symmetric": 2
+      },
+      {
+        "m": 2,
+        "labeled": 6,
+        "symmetric": 4
+      },
+      {
+        "m": 3,
+        "labeled": 20,
+        "symmetric": 7
+      },
+      {
+        "m": 4,
+        "labeled": 66,
+        "symmetric": 11
+      },
+      {
+        "m": 8,
+        "labeled": 8946,
+        "symmetric": 42
+      },
+      {
+        "m": 16,
+        "labeled": 210406722,
+        "symmetric": 317
+      },
+      {
+        "m": 32,
+        "labeled": 169381684090217346,
+        "symmetric": 5752
+      },
+      {
+        "m": 64,
+        "labeled": 161918654633803107599763507538383746,
+        "symmetric": 364462
+      }
+    ],
+    "symmetric_512": 91582976050672974
+  },
+  {
+    "p": 2,
+    "offsets_extended_by_last": [
+      0,
+      1,
+      2
+    ],
+    "initial_allowed": [
+      1,
+      4,
+      5,
+      16,
+      17,
+      20,
+      21,
+      32,
+      33,
+      36,
+      37,
+      48
+    ],
+    "inverse_euler_verified_through": 512,
+    "ranks": [
+      {
+        "m": 1,
+        "labeled": 2,
+        "symmetric": 2
+      },
+      {
+        "m": 2,
+        "labeled": 4,
+        "symmetric": 3
+      },
+      {
+        "m": 3,
+        "labeled": 8,
+        "symmetric": 4
+      },
+      {
+        "m": 4,
+        "labeled": 20,
+        "symmetric": 6
+      },
+      {
+        "m": 8,
+        "labeled": 1588,
+        "symmetric": 19
+      },
+      {
+        "m": 16,
+        "labeled": 7218676,
+        "symmetric": 82
+      },
+      {
+        "m": 32,
+        "labeled": 218108225103508,
+        "symmetric": 668
+      },
+      {
+        "m": 64,
+        "labeled": 271173996646727155780817192980,
+        "symmetric": 12985
+      }
+    ],
+    "symmetric_512": 1618227737928
+  },
+  {
+    "p": 3,
+    "offsets_extended_by_last": [
+      0,
+      1
+    ],
+    "initial_allowed": [
+      1,
+      2,
+      9,
+      10,
+      11,
+      18,
+      19,
+      20,
+      27,
+      28,
+      29,
+      36
+    ],
+    "inverse_euler_verified_through": 512,
+    "ranks": [
+      {
+        "m": 1,
+        "labeled": 2,
+        "symmetric": 2
+      },
+      {
+        "m": 2,
+        "labeled": 6,
+        "symmetric": 4
+      },
+      {
+        "m": 3,
+        "labeled": 17,
+        "symmetric": 6
+      },
+      {
+        "m": 4,
+        "labeled": 50,
+        "symmetric": 9
+      },
+      {
+        "m": 8,
+        "labeled": 3834,
+        "symmetric": 25
+      },
+      {
+        "m": 16,
+        "labeled": 26836506,
+        "symmetric": 129
+      },
+      {
+        "m": 32,
+        "labeled": 2981204881870842,
+        "symmetric": 1317
+      },
+      {
+        "m": 64,
+        "labeled": 51367742415978443797974766679610,
+        "symmetric": 37447
+      }
+    ],
+    "symmetric_512": 67332846074182
+  },
+  {
+    "p": 5,
+    "offsets_extended_by_last": [
+      0,
+      1
+    ],
+    "initial_allowed": [
+      1,
+      2,
+      3,
+      4,
+      25,
+      26,
+      27,
+      28,
+      29,
+      50,
+      51,
+      52
+    ],
+    "inverse_euler_verified_through": 512,
+    "ranks": [
+      {
+        "m": 1,
+        "labeled": 2,
+        "symmetric": 2
+      },
+      {
+        "m": 2,
+        "labeled": 6,
+        "symmetric": 4
+      },
+      {
+        "m": 3,
+        "labeled": 20,
+        "symmetric": 7
+      },
+      {
+        "m": 4,
+        "labeled": 70,
+        "symmetric": 12
+      },
+      {
+        "m": 8,
+        "labeled": 11550,
+        "symmetric": 53
+      },
+      {
+        "m": 16,
+        "labeled": 401418110,
+        "symmetric": 359
+      },
+      {
+        "m": 32,
+        "labeled": 639392603509912830,
+        "symmetric": 3498
+      },
+      {
+        "m": 64,
+        "labeled": 2194976539123676343527234479733746750,
+        "symmetric": 71029
+      }
+    ],
+    "symmetric_512": 3023064290408
+  }
+]

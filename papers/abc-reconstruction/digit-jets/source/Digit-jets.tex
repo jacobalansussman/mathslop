@@ -1,0 +1,487 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.02in,bottom=0.91in,left=1in,right=1in,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr,microtype,hyperref}
+\newcommand{\urw}{/usr/share/fonts/opentype/urw-base35/}
+\setmainfont{P052}[Path=\urw,Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setsansfont{NimbusSans}[Path=\urw,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{sea}{HTML}{00695C}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{muted}{HTML}{516377}
+\definecolor{tint}{HTML}{E5F4F0}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={When do digits force derivatives?},pdfauthor={MathSlop research notes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea} MATHSLOP\quad / \quad ARITHMETIC GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}ABC RECONSTRUCTION\quad 10}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Research draft\enspace $\cdot$\enspace 23 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{ink}When do digits force derivatives?\qquad\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.2pt plus 0.4pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\baselinestretch}{1.12}
+\newcommand{\partpage}[3]{\newpage\phantomsection\pdfbookmark[1]{#3}{s#1}
+{\sffamily\bfseries\color{sea}\small #1\quad / \quad #2\par}\vspace{2pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #3\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\thm}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\Z}{\mathbf Z}\newcommand{\F}{\mathbf F}\newcommand{\Q}{\mathbf Q}
+
+\newcommand{\R}{\mathbf R}\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathbf A}\newcommand{\G}{\mathbf G}
+\newcommand{\D}{\mathcal D}\newcommand{\T}{\mathcal T}
+\newcommand{\I}{\mathcal I}\newcommand{\B}{\mathcal B}
+\newcommand{\cF}{\mathcal F}\newcommand{\cR}{\mathcal R}
+\newcommand{\bits}{\log_2}\newcommand{\id}{\mathrm{id}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\wt}{\operatorname{wt}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Dist}{\operatorname{Dist}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\repo}{https://github.com/jacobalansussman/mathslop/tree/main/papers/abc-reconstruction}
+\newcommand{\srcroot}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\begin{document}\color{ink}
+
+
+{\sffamily\bfseries\small\color{sea}ARITHMETIC INFORMATION\quad / \quad WITT VECTORS AND TENSOR POWERS\par}
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{26}{31}\selectfont When do digits force derivatives?\par}
+{\sffamily\large\color{muted}Polynomial models, an all-primes index and the jets of a shear\par}
+\vspace{8pt}
+
+Suppose we know how to add and multiply at every prime, to every precision. Can we recover the derivative information needed to study a varying number? Even testing on every finite residue field leaves a choice. This paper describes that choice and shows how to detect it.
+
+\boxnote{\textbf{Main result.} In the class of polynomial ring towers in Section 1, ordinary Witt arithmetic is forced if the cost of respecting every local degree bound is sublinear in the number of integer-valued polynomial coefficients. If this fails, the limiting loss is at least \textbf{half a bit per coefficient}. The constant is sharp.}
+
+\hd{What is measured}
+At each new precision the polynomial realization may apply additional Frobenius powers to a digit. These are bijections on perfect fields. An infinitesimal perturbation can be erased by the same operations. We classify all the possibilities in our class, including the ones missed by tests on field points.
+
+\hd{What the geometry recovers}
+An intersection of two centered filtrations in repeated tensor powers recovers the growth of digit weights. Separately, the homogeneous parts of a single addition operation generate all local distribution operators. Their iterated powers record when ordinary Witt differentiation survives. Even after forgetting all tensor factor labels, symmetric ranks recover every digit weight.
+
+\hd{Scope}
+We give proofs for review and exact finite checks. Our global index and tensor experiment are proposed tests. Whether the height and limit constructions in the published abc proofs imply such a test on an independently reconstructed tower is open here. We make no identification with an unpublished definition of absolute shtukas.
+
+\vfill
+{\small\sffamily\color{muted}MathSlop\enspace / \enspace AI-assisted research draft for Jacob A. Sussman's project\\
+\href{\repo/digit-jets}{Paper, source and reproducible checks}\par}
+
+\partpage{01}{THE QUESTION}{Which information is available?}
+Fix a prime $p$ and write $k=\F_p$. A tower consists of commutative unital ring schemes $R_n$ over $k$, $n\ge1$. This means the sum, product, negative and constants are given by polynomials satisfying the ring identities over every $k$-algebra. Assume
+\begin{enumerate}
+\item As spaces $R_n=\A^n_k$, with zero at the origin. The maps $R_{n+1}\to R_n$ forget the last coordinate and are unital ring maps.
+\item $R_1$ is the ordinary affine line with its usual ring operations.
+\item $R_n(k)$ has characteristic $p^n$. Thus the map from $\Z/p^n\Z$ carrying $1$ to $1$ is a bijection by cardinality.
+\end{enumerate}
+A tower isomorphism must be polynomial with polynomial inverse, commute with truncations and fix $R_1$. We impose no weights or Witt addition formulas. Requiring one affine coordinate per digit is a substantial hypothesis. In particular, abstract systems of measured subspaces need not have such coordinates.
+
+\hd{Three distinct questions}
+\textbf{Values.} The arithmetic of $\Z_p$ already determines the operator
+\[
+                          \delta_p(a)=(a-a^p)/p .
+\]
+For a lift of residue Frobenius that is a unital endomorphism of $\Z_p$, the lift must be the identity. It fixes integers and preserves each ideal $p^j\Z_p$. Computing $\delta_p$ to precision $n$ uses precision $n+1$.
+
+\textbf{Families.} Does this operation extend to a polynomial map between successive levels realizing $(F(x)-x^p)/p$ over perfect fields, where $F$ raises each coordinate to the $p$-th power?
+
+\textbf{Jets.} Can the coefficients of small changes in a variable be recovered by composing simpler operations? These coefficients are Hasse derivatives in a local chart. They are different from $\delta_p$. A usual additive Leibniz derivation on the integers vanishes, since it kills $1$.
+
+Sections 2--6 settle the first two questions within the model. Sections 7--11 give global and tensor criteria. Sections 12--15 tackle jets. Sections 16--18 establish robustness and symmetric tensor criteria.
+
+\partpage{02}{CLASSIFICATION}{How Frobenius powers classify the towers}
+Let $W_n$ denote length $n$ ordinary $p$-typical Witt vectors in Witt coordinates, beginning with coordinate zero. We use the standard Witt polynomials and the uniqueness of the complete discrete valuation ring with uniformizer $p$ and prescribed perfect residue field [K, H]. The classification below concerns the polynomial models over $k$ before restricting to perfect fields.
+
+\thm{Theorem 1}The towers of Section 1, up to isomorphism, are indexed exactly by nondecreasing sequences of nonnegative integers
+\[
+                        0=d_0\le d_1\le d_2\le\cdots .
+\]
+There are coordinates in which
+\[
+  Q_d:W_n\longrightarrow R_n,\qquad (x_i)_i\longmapsto (x_i^{p^{d_i}})_i          \tag{1}
+\]
+is a ring map for every $n$. All such towers give naturally isomorphic arithmetic on perfect fields. Two different sequences give inequivalent polynomial towers.
+
+\hd{Existence for every sequence}
+For an ordinary Witt operation with coordinate polynomial $P_i$, only entries at levels $j\le i$ occur. Substitute $Y_j^{p^{d_i-d_j}}$ for each such entry, in each input. Constants are over $k$. This defines the desired operation on the $Y$ coordinates. The resulting identities follow after (1), whose pullback on polynomial algebras is injective. Over any perfect field (1) is bijective. At $k$ the map is literally the identity on digit tuples.
+
+\hd{A useful formula}
+Set $e_i=i+d_i$, $w_i=p^{e_i}$ and $r_i=e_{i+1}-e_i\ge1$. In these coordinates
+\[
+              (pY)_0=0,\qquad (pY)_{i+1}=Y_i^{p^{r_i}} .                 \tag{2}
+\]
+Here $pY$ means $p$-fold addition. This follows from the usual Witt shift in characteristic $p$ and (1). Multiplication by the Teichm\"uller element $[a]=(a,0,\ldots)$ sends $Y_i$ to $a^{w_i}Y_i$. Thus the scaling exponents are intrinsic once we prove that the multiplicative lift and these coordinates have the claimed form.
+
+\partpage{03}{PROOF OF THEOREM 1}{Recovering the layers from the ring operations}
+Write $I_j=\ker(R_n\to R_j)$ with $I_0=R_n$, $I_n=0$. The layers $I_j/I_{j+1}$ are additive lines. Indeed the coordinate $j$ of a sum is
+\[
+                  X_j+Y_j+C_j(X_{<j},Y_{<j}) .
+\]
+For fixed formal $Y$, translation is an automorphism with polynomial inverse, triangular with respect to the projections. In coordinate $j$ it has degree one in $X_j$, since the degrees of the map and its inverse on that coordinate multiply to one over the polynomial ring in the parameters. The leading coefficient is a unit of that ring, hence a constant, equal to one at $Y=0$. Use commutativity for $Y_j$.
+
+Consequently $pI_j\subseteq I_{j+1}$. The induced map on adjacent layers is a nonzero additive polynomial $\psi_j$. On $k$-points, $p^j\cdot 1$ generates layer $j$, and its image $p^{j+1}\cdot1$ generates the next one. Rescale each layer to make the first generator equal to $1$ in its coordinate.
+
+\hd{The action of the first digit}
+On geometric points $I_j=p^j R_n$. Each $\psi_j$ is surjective over $\bar k$, so any element of $I_{j+1}$ can be matched by $p$ times an element of $I_j$, then corrected one higher layer at a time. It follows that $I_aI_b\subseteq I_{\min(a+b,n)}$ as a polynomial identity by density.
+
+Multiplication on layer $j$ therefore factors through the residue scalar $a$. For $a\ne0$ it is a polynomial automorphism of the additive line, so it acts by a scalar $\lambda_j(a)$. Density gives this form for all $a$. The scalar is a unital additive and multiplicative polynomial, hence $a^{p^{e_j}}$ for some $e_j\ge0$. Indeed multiplicativity leaves one monomial with coefficient one, and additivity forces its exponent to be a power of $p$ by the binomial theorem.
+
+Equivariance gives $\psi_j(a^{p^{e_j}}t)=a^{p^{e_{j+1}}}\psi_j(t)$. Since $\psi_j(1)=1$, the polynomial is a pure power as in (2) on the layers. Its derivative is zero since the differential of $p$-fold addition at zero is $p$ times the identity. Hence $e_{j+1}>e_j$, and $e_0=0$. The integers $d_j=e_j-j$ are intrinsic.
+
+
+\partpage{04}{FROM POINTS TO POLYNOMIALS}{Why the perfect-field identification extends}
+Over $K=\bar k$ let $A=\varprojlim R_n(K)$. The adjacent layer maps are bijective, because they are nonzero Frobenius powers. Thus the first nonzero layer of $px$ is exactly one beyond that of $x\ne0$. Successive correction as on the preceding page, now by completeness, gives $I_j(A)=p^jA$. An element with nonzero residue is a unit by a geometric series. Thus $A$ is a complete unramified discrete valuation ring with residue $K$. Witt uniqueness [K] identifies it with $W(K)$, fixing $K$ on residues and carrying $p$ to $p$.
+
+\hd{The multiplicative section is polynomial}
+The polynomial map $x\mapsto x^p$ on $R_n$ has zero derivative everywhere. All $p$ partial differentials of the symmetric $p$-fold product agree on the diagonal, and their sum is zero in the tangent space. Over $k$ each coordinate is therefore a polynomial in $p$-th powers. Iterating $n$ times, the coordinates of $(t,0,\ldots,0)^{p^n}$ are polynomials in $t^{p^n}$. Write the resulting map as $s_n(t^{p^n})$.
+
+Over $K$, any lift of $t$ differs from its Teichm\"uller lift by a multiple of $p$. Raising two congruent lifts to the $p$-th power increases the precision of agreement by at least one, by binomial expansion. Thus $s_n$ agrees on $K$ with the multiplicative section. All its identities, including truncation compatibility, hold as polynomial identities.
+
+\hd{Coordinates adapted to scaling}
+For an original normalized coordinate $X_j$, take
+\[
+                        Z_j(X)=[a^{w_j}]\, X_j(s_n(a)X).
+\]
+Here square brackets extract a coefficient. Changing $X_j$ by $b$ at fixed lower coordinates changes the rightmost coordinate expression by $a^{w_j}b$, by Section 3. Therefore $Z_j=X_j+$ a polynomial in lower coordinates. Multiplicativity gives $Z_j(s_n(t)X)=t^{w_j} Z_j(X)$, by replacing $a$ by $at$. This triangular change is invertible and compatible with truncations.
+
+\partpage{05}{THE NORMAL FORM}{Rebuilding every coordinate axis}
+In the new $Z$ coordinates write $c_{ij}=Z_j(p^i\cdot1)$, zero for $j<i$ and one for $j=i$. Define a polynomial curve $b_i$ by
+\[
+        Z_j(b_i(u))=
+        \begin{cases}
+        0&j<i,\\
+        c_{ij} u^{p^{e_j-e_i}}&j\ge i .
+        \end{cases}
+\]
+By Section 4 it agrees over $K$ with $p^i s_n(u^{1/p^{e_i}})$. All roots in this proof are taken only on perfect-field points.
+
+The map $(y_0,\ldots,y_{n-1})\mapsto\sum_i b_i(y_i)$ is an invertible triangular polynomial change of coordinates by the additive layer formula. In ordinary Witt coordinates a point over $K$ is
+\[
+                        \sum_i p^i [x_i^{1/p^i}] .
+\]
+Under the perfect-field identification this maps to $\sum_i b_i(x_i^{p^{d_i}})$. This proves (1) over $K$, hence polynomially by density. The constructions commute with truncation. Section 3 distinguishes the sequences by the scalar actions on their successive layers, completing Theorem 1. \qed
+
+\hd{How much uniqueness?}
+Any ring automorphism respecting the projections and residue is the identity. On $K$-points it fixes the multiplicative section by its limit construction and therefore every digit expansion. Density finishes the argument. More generally the residue-preserving map from one tower with sequence $d$ to another with sequence $d'$ exists exactly when $d_i\le d_i'$ for all $i$. Indeed its values over $K$ force the coordinate powers $p^{d_i'-d_i}$, and a negative exponent difference would require a polynomial inverse to Frobenius.
+
+\boxnote{The ordinary Witt tower maps uniquely to every tower here. All these comparison maps are invertible on perfect fields. Only the constant zero sequence gives a polynomial inverse back to the ordinary tower.}
+
+\partpage{06}{ARITHMETIC DIFFERENTIATION}{A sharp test with a small perturbation}
+At the edge $i\to i+1$, call $d_{i+1}-d_i$ the extra Frobenius exponent. On $B_m=\F_q[t]/(t^m)$ with $q$ a power of $p$, the log base $q$ of the size of the image of $t B_m$ under the adjacent layer map is
+\[
+                              \left\lfloor\frac{m-1}{p^{r_i}}\right\rfloor .
+\]
+Indeed distinct powers surviving the substitution $t\mapsto t^{p^{r_i}}$ have independent coefficients. Already $m=p+1$ detects whether the extra exponent vanishes. This is the first possible response in this particular test.
+
+\thm{Theorem 2}The following conditions are equivalent.
+\begin{enumerate}
+\item The tower is ordinary Witt up to polynomial isomorphism.
+\item On every adjacent pair of layers, $p$-fold addition carries $t$ to a nonzero element over $k[t]/(t^{p+1})$.
+\item The perfect-field operation $\delta(x)=(F(x)-x^p)/p$ on the inverse limit is realized by polynomial maps $R_{n+1}\to R_n$ for every $n$.
+\end{enumerate}
+
+The first equivalence follows from (2). For necessity in the third condition, take $x$ with only coordinate $i+1$ nonzero, equal to $u$. On perfect points $x^p$ vanishes through that coordinate since $p(i+1)\ge i+2$. Thus $z=\delta(x)$ satisfies $z_i^{p^{r_i}}=u^p$. This forces $r_i=1$ for a polynomial solution.
+
+For sufficiency write $x=[a]+V(y)$ in ordinary Witt coordinates, where Verschiebung $V$ prepends zero. On perfect fields $FV=p$ and $V(y)^j=p^{j-1}V(y^j)$ [H]. Expansion yields
+\[
+ \delta(x)=y-\sum_{j=1}^p \frac{\binom pj p^{j-1}}p\,
+                      [a]^{p-j} V(y^j) .
+\]
+The coefficients are integers, including at $p=2$. This is polynomial at the stated precisions and unique by density. It satisfies the $p$-derivation identities on the tower by the same density argument [K]. \qed
+
+\partpage{07}{THE GLOBAL TEST}{Integer-valued polynomial experiments}
+Choose a tower for each prime $p$, with sequences $d_{p,i}$ and weights $w_{p,i}=p^{i+d_{p,i}}$. At first the choices are independent. We couple them by using the \emph{same} rational polynomial at every prime.
+
+Let $\I_D=\{f\in\Q[X]:\deg f\le D,\ f(\Z)\subseteq\Z\}$. Its integral basis is $B_a(X)=\binom Xa$, $0\le a\le D$, by successive differences at zero [C]. For $p^n>D$, reducing values modulo $p$ gives a function on $R_n(k)=\Z/p^n\Z$. Indeed $B_a(X+p^n)\equiv B_a(X)$ for $a<p^n$, by Vandermonde's identity.
+
+Write $\cF_{p,D}$ for the space of functions on these points represented by polynomials in the normalized coordinates of Section 5 of weighted degree at most $D$. This weight is the character exponent under multiplication by the multiplicative section. Extra coordinates at larger $n$ have weight greater than $D$. Define the full sublattice
+\[
+ L_D=\{f\in\I_D:f\bmod p\in\cF_{p,D}\text{ for every prime }p\},
+                  \qquad H_D=\bits[\I_D:L_D].
+\]
+For $p>D$ the zeroth digit alone suffices. Each of the finitely many other primes imposes just a linear constraint modulo $p$, so the index is finite.
+
+\hd{What this test requires}
+Local values must be expressible within the same degree budget as the integer experiment. The index counts the cosets lost when this is imposed simultaneously, with no choice of basis in the global lattice. It is defined by the local geometric degrees. This is an additional measurement beyond the values of sums and products.
+
+\boxnote{The next result computes the loss exactly. In particular, allowing a vanishing number of lost bits per coefficient, even along a subsequence of degrees tending to infinity, already forces the polynomial arithmetic derivative at every prime.}
+
+
+\partpage{08}{ONE PRIME AT A TIME}{Translation fixes the filtered subspaces}
+For $a=\sum_i a_i p^i$, $0\le a_i<p$, set
+\[
+                 b_p(a)=\sum_i a_i w_{p,i},\qquad
+                 h_p(D)=\#\{a\ge0:b_p(a)\le D\}.
+\]
+The function $b_p$ is strictly increasing. Each successive weight is at least $p$ times the preceding one, so the total of all smaller weights with digits $p-1$ is strictly less than the next weight. Also $b_p(a)\ge a$.
+
+\thm{Lemma 3}At any $p^n>D$ the space $\cF_{p,D}$ has basis $B_0,\ldots,B_{h_p(D)-1}$ reduced modulo $p$ as functions.
+
+\emph{Proof.} The reduced monomials in the digit coordinates with each exponent below $p$ form a basis of all functions by interpolation. Reduction by $Y_i^p=Y_i$ only lowers weights. Thus the dimension is $h_p(D)$.
+
+Addition is homogeneous under simultaneous scaling by $s_n(t)$ by distributivity. Substituting a fixed second summand cannot raise the weighted degree in the first one. Thus translation by $1$ preserves $\cF_{p,D}$. On functions of the cyclic group of order $p^n$, the forward difference $\Delta f(X)=f(X+1)-f(X)$ consists of one nilpotent Jordan block. Indeed $B_0,\ldots,B_{p^n-1}$ form a triangular evaluation matrix with unit diagonal, and $\Delta B_a=B_{a-1}$ for $a>0$, with $\Delta B_0=0$.
+
+A stable subspace is an initial segment. Take a vector whose largest occupied basis index is maximal and apply successive differences. The resulting triangular list spans the entire segment. Its dimension gives the assertion. \qed
+
+\hd{What values alone determine}
+Even the tower with extra Frobenius powers has the same unindexed chain of subspaces. The first degree at which a particular subspace occurs can change. For example, the test $B_{p^j}$ first fits at $w_{p,j}$, and it records the ordinary base-$p$ digit at position $j$ by comparing coefficients in $(1+T)^X$ modulo $p$ for nonnegative representatives.
+
+\partpage{09}{THE ALL-PRIMES FORMULA}{The cost of postponing a digit}
+\thm{Theorem 4}Let $d_{p,\infty}=\sup_i d_{p,i}$ and take $p^{-\infty}=0$. Then
+\[
+ \begin{aligned}
+ H_D &= \sum_{p\le D}(D+1-h_p(D))\bits p ,\\
+ \lim_{D\to\infty}\frac{H_D}{D+1}
+       &=\sum_p (1-p^{-d_{p,\infty}})\bits p .                         \end{aligned}\tag{3}
+\]
+The second equality holds also when the sum diverges.
+
+\emph{Proof.} Write $f=\sum_{a=0}^D c_a B_a$. By Lemma 3, the only restrictions are $p\mid c_a$ for $a\ge h_p(D)$. Consequently an integral basis of $L_D$ is
+\[
+                        B_a\prod_{p:\ h_p(D)\le a}p ,\qquad 0\le a\le D .
+\]
+These independent divisibilities give the first equality.
+
+If $d_{p,\infty}=s<\infty$, then $b_p(a)=p^s a+O_p(1)$, since only finitely many low digits differ from this rule. If the supremum is infinite, for every $s$ we still have $b_p(a)\ge p^s a-O_{p,s}(1)$. Inverting the increasing sequence shows that $h_p(D)/(D+1)\to p^{-d_{p,\infty}}$. Unaffected primes contribute identically zero. If infinitely many primes are affected, every finite subsum bounds the lower limit from below, and each such prime costs at least half a bit. This proves (3). \qed
+
+\boxnote{\textbf{Sharp alternative.} Either $H_D=0$ at every degree, or its limiting cost per coefficient is at least $1/2$ bit. The first case is equivalent to Theorem 2 at every prime. Equality in the lower bound is attained by a single increment at $2$ at any positive position, with no other increments.}
+
+Moreover $v_p([\I_D:L_D])=D+1-h_p(D)$ recovers the entire sequence $h_p(D)$, hence every $w_{p,i}$ from the first $D$ with $h_p(D)>p^i$.
+
+\partpage{10}{AN EXAMPLE AND A LIMIT}{What perfect-field points cannot distinguish}
+At $p=2$ and length two let $x=(a,b)$, $y=(c,d)$. In ordinary Witt coordinates the second entry of $x+y$ is $b+d+ac$. With $d_1=1$ it is $b+d+a^2c^2$. In the respective products the second entries are
+\[
+                 a^2d+c^2b,\qquad a^4d+c^4b .
+\]
+Both structures have the same operations over $\F_2$. Over every perfect extension the comparison $(a,b)\mapsto(a,b^2)$ is a natural ring isomorphism on points. Extend the second sequence by $d_i=1$ for $i\ge1$ and leave every odd prime ordinary. All integer residues, precision changes, and recombinations by the Chinese remainder theorem agree.
+
+Over $\F_2[t]/(t^3)$ doubling $(t,0)$ yields $(0,t^2)$ in the ordinary model and zero in the other. Likewise the value of $\delta$ on $(0,b)$ in the second model would require a square root. More ordinary precision cannot decide between these two models.
+
+\hd{A simultaneous index of 108}
+Now make the same one-step change at both $2$ and $3$. At $D=5$ the weights begin $(1,4,8)$ and $(1,9)$, respectively. Thus $h_2(5)=4$ and $h_3(5)=3$. The integral basis multipliers of Section 9 are
+\[
+                              1,\ 1,\ 1,\ 3,\ 6,\ 6 .
+\]
+The index is $108$. Direct evaluation and differencing modulo both primes accepts $432$ of the $6^6=46{,}656$ possible coefficient tuples modulo six.
+
+\hd{Finite tests have a horizon}
+If the first extra exponent at $p$ occurs in position $j$, all budgets $D<p^j$ miss it. At $D=p^j$ the test $B_{p^j}$ first fails. A late change can therefore evade any fixed initial segment of tests, yet cause exactly the same limiting penalty as an early change. This distinguishes asymptotic rigidity from finite certification without a bound on the first change.
+
+\partpage{11}{RECURSIVE TENSOR POWERS}{Recovering degrees from Gaussian ranks}
+There is a second way to measure the exponents. Fix a prime and depth $n\ge2$. On the reduced monomial basis of functions use the two degrees
+\[
+             U=\sum_{i<n-1}w_i A_i,\qquad T=\sum_{i<n}w_i A_i ,
+\]
+where $A_i$ are the exponents. Thus $U$ allows the last digit freely. In the $m$-fold tensor power add each degree over the factors and keep the basis elements at or below its mean. Let $J_{n,m}$ be the normalized dimension of the intersection of these two subspaces. The construction is invariant under factor permutations and can be iterated by convolution of degree counts.
+
+\thm{Theorem 5}Writing $S_j=\sum_{i<j}w_i^2$,
+\[
+               J_n=\lim_{m\to\infty}J_{n,m}
+                   =\tfrac14+\frac1{2\pi}\arcsin\sqrt{S_{n-1}/S_n}.     \tag{4}
+\]
+In particular, these limits at all depths recover all the exponents.
+
+Indeed for a uniform basis element the $A_i$ are independent uniform digits of variance $(p^2-1)/12$. The covariance of the two degrees is their common digit variance times $S_{n-1}$, and their correlation is $\rho=\sqrt{S_{n-1}/S_n}$. The bivariate central limit theorem applies. The boundary has limiting probability zero. In an isotropic normal plane the two half-planes have inward normals making angle $\arccos\rho$, giving the displayed angular fraction. Since $S_1=1$, the correlations successively determine $S_n$ and $w_{n-1}$. \qed
+
+\hd{A sharp comparison at a single depth}
+We have $S_{n-1}/w_{n-1}^2\le\sum_{j=1}^{n-1}p^{-2j}$ by Section 3. Equality holds precisely when every adjacent exponent through this depth is minimal. Thus the ordinary model uniquely maximizes (4) through depth $n$. Each individual centered cut tends to one half for \emph{every} tower. The joint rank retains what those separate limits lose.
+
+This is our tensor construction on functions. Identifying its cuts with the filtrations of the public Lean proof would be an additional theorem.
+
+
+\partpage{12}{HIGHER SYMMETRY}{Reading a variable shear from one map}
+Fix $p,n$ and work in the coordinates of Section 5. Write $E_i(t)$ for the vector with just digit $i$ equal to $t$. In this part use \emph{polynomial identities}, without imposing $t^p=t$. The shear with parameter $z\in R_n$ acts on polynomials in two digit vectors by
+\[
+                 (T_z f)(X,V)=f(X+zV,V),\qquad T_zT_y=T_{z+y}.
+\]
+Set $D_{i,m}=[t^m]T_{E_i(t)}$ for $m\ge0$. These coefficient operators commute. Each $D_{i,0}$ is the identity. In particular $D_{0,1}$ is a derivation by the coefficient rule for products.
+
+\hd{Only one shear and a grading}
+The operators $D_{0,m}$ are read from $T_1$ by grading the $V$ variables alone with weights $w_j$. On an input of $V$-weight $b$, take the output part of $V$-weight $b+m$. Indeed substituting $[t]V$ for $V$ in $T_1 f$ gives $t^b f(X+[t]V,V)$. This coefficient extraction uses the symbolic grading. Over $k$-points powers of a scalar alone could alias.
+
+\thm{Lemma 6}For $m>0$ and $g_i=d_{i+1}-d_i$, ordinary operator composition gives
+\[
+ D_{i,m}^{\,p}=
+ \begin{cases}
+ D_{i+1,m/p^{g_i}} & i+1<n,\quad p^{g_i}\mid m,\\
+ 0 &\text{otherwise}.
+ \end{cases}                                                         \tag{5}
+\]
+Indeed $(\sum_m D_{i,m}t^m)^p=\sum_m D_{i,m}^{\,p}t^{pm}$ by commutation in characteristic $p$. The left side is $T_{pE_i(t)}$. Formula (2) and coefficient comparison give (5). \qed
+
+In the ordinary tower $D_{0,1}^{\,p^i}=D_{i,1}$ for every $i<n$. This is nonzero, as seen on the coordinate $X_i$ at $X=0$, $V=1$. At the first extra exponent the chain becomes zero. Thus nonvanishing of $D_{0,1}^{p^{n-1}}$ at each depth $n$ is another equivalent condition in Theorem 2.
+
+\partpage{13}{ALL ORDERS}{An exact presentation of the operators}
+Let $U_r=D_{0,p^r}$ and $h_r=\#\{i<n:d_i\le r\}$, where $r\ge0$. Iteration of (5) gives the full chain
+\[
+             U_r^{\,p^i}=D_{i,p^{r-d_i}}\quad(i<h_r),
+                         \qquad U_r^{\,p^{h_r}}=0.                    \tag{6}
+\]
+Each extra exponent moves a required derivative to a higher initial coefficient. For example the first derivative on digit $i$ is always accessible as $U_{d_i}^{p^i}$.
+
+\thm{Theorem 7}The algebra generated by the $U_r$ is
+\[
+                   k[u_0,u_1,\ldots]/(u_r^{p^{h_r}}:r\ge0),
+                              \qquad u_r\mapsto U_r .                 \tag{7}
+\]
+It recovers \emph{all} operator coefficients $[z^\alpha]T_z$, with finite expressions for each coefficient.
+
+\hd{The two degrees in the proof}
+Use the distribution $L_\alpha$ on parameter polynomials extracting the coefficient of $z^\alpha$ at zero. Its order is $|\alpha|=\sum_i\alpha_i$ and its weight is $\sum_i w_i\alpha_i$. Multiplication of distributions means applying the two coefficient tests in $z,y$ to a polynomial of $z+y$, using the tower sum. This is convolution. It is associative and commutative. The weight adds by homogeneity.
+
+These distributions act faithfully by $L_\alpha\mapsto [z^\alpha]T_z$. The group law makes this an algebra map. Evaluating on $f(X,V)=g(X)$ at $X=0,V=1$ returns $[z^\alpha]g(z)$, proving faithfulness. The one-axis distributions $L_{m\mathbf e_i}$ act by $D_{i,m}$.
+
+The highest order part of a convolution is calculated with coordinatewise ordinary addition. Each nonlinear term of a sum coordinate has ordinary degree at least two, so its use can only lower the possible degree of an input monomial contributing to the given coefficient. This distinction between order and weight is essential when $p$ divides factorials.
+
+\partpage{14}{TRIANGULARITY}{Why no derivative is missing}
+For a multi-index $\alpha$, write $\alpha_i=\sum_s a_{i,s}p^s$ in base $p$, with $0\le a_{i,s}<p$. Consider
+\[
+              B_\alpha=\prod_{i,s}\big(U_{s+d_i}^{\,p^i}\big)^{a_{i,s}}
+                         =\prod_{i,s} D_{i,p^s}^{\,a_{i,s}} .
+\]
+By Section 13 its distribution is
+\[
+        \left(\prod_{i,s} a_{i,s}!\right)L_\alpha+
+           \sum_{\substack{|\beta|<|\alpha|\\
+                     \wt(\beta)=\wt(\alpha)}} c_{\alpha\beta}L_\beta . \tag{8}
+\]
+For the leading coefficient, the multinomial expansion in each coordinate distributes $\alpha_i$ among labeled slots asking for powers $p^s$. In characteristic $p$ the expansion factors into powers of sums of $p^s$-th powers. There are fewer than $p$ requests at each place. The lowest digits must fill their matching slots, and then each higher digit does the same. The number of assignments modulo $p$ is the displayed product of factorials, a unit.
+
+Thus the $B_\alpha$ form a basis by triangularity on each finite weight space. They also run exactly once through the surviving monomials on the right side of (7). Indeed in the exponent of $U_r$ its digit in position $i<h_r$ is $a_{i,r-d_i}$. There are no further relations. This proves Theorem 7. \qed
+
+\hd{What recursion buys}
+A lone ordinary derivation cannot detect $p$-th powers of functions. The further generators $U_r$ measure the missing coefficients. Repeated composition moves these measurements from one precision to the next with the exact loss in (5). Tensoring parameter spaces gives the same construction in several independent directions, since coefficient extraction, composition and the sum law factor over products.
+
+\boxnote{Every tower in the classification permits complete jet recovery with all the $U_r$. The condition for ordinary Witt differentiation is stronger. It asks that the very first infinitesimal direction reach every digit under repeated $p$-th powers.}
+
+\partpage{15}{A FINITE VANISHING TEST}{From the shear to a jet at a point}
+Fix a scalar linear functional $\lambda$ on the polynomial space in $X,V$, an input $f$, and form the polynomial $G(z)=\lambda(T_z f)$. Work over $k$ or extend scalars to a field. At a point $z_0$ and for $s\ge1$ we obtain
+\[
+  G\in\mathcal M_{z_0}^{\,s}
+   \quad\Longleftrightarrow\quad
+  \lambda\big(T_{z_0} B_\alpha f\big)=0\quad\text{for every }|\alpha|<s,
+                                                                        \tag{9}
+\]
+where $\mathcal M_{z_0}$ is the ideal of the point. Indeed translation by $z_0$ in the tower is a polynomial automorphism. It carries the test of multiplicity to the origin. There, (8) exchanges the coefficient tests of ordinary order below $s$ with the displayed operator tests by an invertible triangular matrix.
+
+This gives the full local jet. Coefficients are taken in the translated coordinates $z_0+y$ for the tower law. Ordinary Hasse derivatives use coordinatewise translation. One can convert between the two by polynomial substitution using the inverse chart. The vanishing order is unchanged.
+
+\hd{An example at two binary digits}
+For ordinary Witt addition at $p=2$, specialize $V=1$. Translation by $[t]$ gives
+\[
+                         (x_0+t,\ x_1+x_0t).
+\]
+Thus $D_{0,1}x_1=x_0$ and $D_{0,1}^2x_1=1$. With the extra exponent in Section 10 the second coordinate is $x_1+x_0^2t^2$. Then $D_{0,1}x_1=0$ and $D_{0,2}x_1=x_0^2$, so $D_{0,2}^2x_1=1$. Both calculations happen in polynomial rings. Evaluation just at $0,1$ would conflate $t$ and $t^2$.
+
+\hd{What (9) does not supply}
+The tests in (9) require exact annihilation. No estimate here makes a small height imply annihilation, or converts approximate containment into exact vanishing. Those are separate tasks in the arithmetic applications.
+
+
+\partpage{16}{A ROBUST TEST}{One intersection distinguishes each jump}
+Section 11 recovers the weights using every prefix. In fact, at a given edge the current jump can be read even if the earlier data have been discarded. Put
+\[
+           L_n=\tan(2\pi(J_n-1/4))=\frac{\sqrt{S_{n-1}}}{w_{n-1}},
+              \qquad c_p=(1-p^{-2})^{-1/2}.
+\]
+If $r=e_{n-1}-e_{n-2}$, then
+\[
+                         p^{-r}\le L_n<c_p\,p^{-r}.                   \tag{10}
+\]
+Indeed $w_{n-2}^2\le S_{n-1}< c_p^2 w_{n-2}^2$. Since $c_p<p$, the possible intervals are disjoint. In particular all ordinary edges have $L_n\ge 1/p$ and all edges with an extra exponent have $L_n<c_p/p^2$. A threshold halfway between the corresponding two angular bounds for $J_n$ works with absolute error strictly below
+\[
+                \frac{\arctan(1/p)-\arctan(c_p/p^2)}{4\pi}.
+\]
+The tolerance depends on the prime and is uniform in the depth. It concerns an estimate of the limiting intersection. No rate of convergence in the tensor multiplicity is assumed.
+
+\hd{Two binary digits}
+The two systems of Section 10 have squared correlations $1/5$ and $1/17$. Counting the joint lower cuts on repeated copies gives the following normalized ranks, rounded to six decimals.
+\[
+ \begin{array}{r|cc}
+ \text{copies}&(1,2)&(1,4)\\\hline
+ 1&0.250000&0.250000\\
+ 9&0.315689&0.272110\\
+ 51&0.322409&0.286594\\
+ 201&0.323443&0.288398\\
+ \infty&0.323792&0.288990
+ \end{array}
+\]
+For each finite row, convolve the two digit counts independently and take the indicated pair of half-space cuts. No simulation is used. Even the single-copy joint statistic misses this example.
+
+
+\partpage{17}{TENSOR AMPLIFICATION}{How a single missing test propagates}
+Take $m$ input variables and allow total degree $m$. The product binomials
+$\prod_{j=1}^m B_{a_j}(X_j)$ with $\sum_j a_j\le m$ are an integral basis for the integer-valued tests by repeated differencing. Write $N_m=\binom{2m}m$ for the count. At $p$, choose $p^n>m$. Tensor the filtrations of Section 8 with \emph{sum} of degrees. The local subspace at budget $m$ has basis those product binomials with
+\[
+                         \sum_{j=1}^m b_p(a_j)\le m .
+\]
+Indeed this tensor filtration is the sum over allocations of the degree budget to the individual variables. Lemma 3 gives an adapted basis for each allocation. Write $H_{p,m}$ for the number passing the test.
+
+\thm{Theorem 8}At an affected prime the retained fraction is exponentially small. In fact, with $Z_p=\sum_{a\ge0}2^{-b_p(a)}$,
+\[
+               \frac{H_{p,m}}{N_m}\le(2m+1)(Z_p/2)^m ,
+                           \qquad Z_p<2 .
+\]
+The strict inequality follows from $b_p(a)\ge a$ with some strict increase. Each admissible tuple contributes at least $2^{-m}$ in the expansion of $Z_p^m$, and the largest binomial coefficient in row $2m$ is at least $4^m/(2m+1)$. \qed
+
+Thus it suffices that each prime retain a fraction $\exp(-o(m))$ along an unbounded subsequence. This argument only needs an adapted filtration with entry costs at least $a$ and the tensor sum rule. It does not need Frobenius powers to give the strict loss.
+
+\hd{The simultaneous lattice}
+The index in bits divided by $N_m$, imposing these conditions on the same global polynomial, is $\sum_{p\le m}(1-H_{p,m}/N_m)\bits p$ by the diagonal argument of Section 9. Its limit is $\sum_{p:\ d_{p,\infty}>0}\bits p$, possibly infinite. Affected primes contribute their full logarithms in the limit, irrespective of the location of the first extra exponent.
+
+\partpage{18}{HIGHER SYMMETRY}{Forgetting every factor label}
+Keep only tests invariant under permutations of the $m$ inputs in Section 17. Orbit sums of product binomials form a basis over $\Z$ and after reduction modulo any prime. This follows by equating coefficients on an orbit and never requires division by $m!$.
+
+Write $P_{p,m}$ for the passing rank and $P_m$ for the unrestricted symmetric rank. The unordered positive indices of a product give a partition with part costs $b_p(a)$, $a\ge1$. The number of parts is automatically at most $m$. Zero indices fill unused slots. Consequently, setting $P_{p,0}=1$,
+\[
+             \sum_{m\ge0}P_{p,m}z^m=
+             \frac{1}{1-z}\prod_{a\ge1}\frac{1}{1-z^{b_p(a)}} .       \tag{11}
+\]
+
+\thm{Theorem 9}The ranks $P_{p,m}$ determine every exponent at $p$ even without the factor labels. Moreover,
+\[
+        \lim_{m\to\infty}\frac{\log P_{p,m}}{\log P_m}
+                         =p^{-d_{p,\infty}/2}.
+\]
+
+For inversion multiply (11) by $1-z$. The first positive power with nonzero coefficient identifies the smallest remaining cost. Remove its factor and repeat. Since $b_p$ is strictly increasing this recovers the list in order and hence the weights $b_p(p^j)$.
+
+For the limit, Hardy--Ramanujan [P] gives $\log P_m\sim\pi\sqrt{2m/3}$, since the cumulative partition count differs from the last count by a factor at most $m+1$. Put $c=p^{d_{p,\infty}}$. If $c<\infty$, $b_p(a)\le ca$ gives $P_{p,m}\ge P_{\lfloor m/c\rfloor}$. For any $0<c'<c$ (arbitrary finite positive $c'$ if $c=\infty$), all sufficiently large parts satisfy $b_p(a)\ge c'a$. The finitely many smaller part types admit only polynomially many multiplicity choices. The remaining partitions number at most $P_{\lfloor m/c'\rfloor}$. Taking logarithms proves the limit. \qed
+
+At $m=64$ the ordinary symmetric rank is $12{,}308{,}139$. With a single extra exponent at the second binary digit it drops to $103{,}831$. The symmetric fraction tends to zero at any affected prime, so the same all-primes limit in Section 17 holds with the symmetric ranks.
+
+\partpage{19}{RETURN TO THE PROOF}{What would connect this to abc?}
+Our starting point was the use of digit filtrations on the pairs $(X+zV,V)$ in the readable Lean development [L]. We work in an ordinary polynomial ring with a grading. The published argument also needs normalized ranks, a lift to a height space and a quantitative near-containment assertion. The roles can be separated quite precisely.
+
+\hd{What the finite calculation explains}
+The symbolic action of the multiplicative section on $V$ separates the contributions to the unit shear by their degrees. Equation (5) turns composition of those coefficients into a test of the next precision. Equation (8) recovers the distributions acting on the parameter $z$ with their order and weight.
+
+In particular, the coordinate weight $p^j$ used in the Witt vanishing argument of [L] agrees with the minimal scaling character in Section 3. Within our class a bound of $p^j$ on this character forces equality. This accounts for the choice if that bound can be established independently. Reading the bound from an already chosen Witt model would be circular as a reconstruction argument.
+
+\hd{What the finite calculation still needs}
+The public construction uses limits of weighted filtrations and local lattices. To apply our tests to a proposed reconstruction, first identify polynomial digit coordinates and the scalar action on them. Then show either that the cost in (3) is sublinear or that the two relevant cuts have the required joint ranks in (10). Matching a Gaussian marginal at each precision is insufficient.
+
+The index in (3) is a covolume ratio on integer-valued polynomials. It has not been identified with the Arakelov-type height of [L]. Nor does our formal jet calculation give an inequality for the height of a fraction or a vanishing chain from a small error. Those would require estimates in the actual lifted geometry.
+
+\boxnote{A concrete next test is to realize the two prefix degree cuts of Section 11 within the same measured object, respecting the shear and the torus action. A verified lower bound for their joint rank above the delayed range at every edge would decide the polynomial tower once the comparison is in place.}
+
+\partpage{20}{REPRODUCIBILITY}{Checks and dependencies}
+\texttt{information.py} tests 717 coordinate monomials in 24 profiles by literal forward differencing, the 46,656 simultaneous coefficient tests in Section 10, late changes at $2$, and the finite tensor ranks in Section 16.
+
+\texttt{jets.py} builds the Witt sum, product and $p$-fold addition by integer ghost polynomials, applies (1), and checks 1,883 prime-field input pairs at seven profiles. It computes 54 power identities and 369 triangular basis rows by expanding the sum and multiplying coefficient functionals. It checks 1,088 symbolic shear coefficients with a variable direction. It also tests the binary example over $\F_4$ and four truncated polynomial rings. These finite checks leave the general arguments for review. See the \href{\repo/digit-jets/source}{programs and JSON outputs}.
+
+\texttt{tensors.py} counts the labeled and symmetric tests by separate recurrences and recovers the costs through degree 512 in six profiles. It compares small instances with direct enumeration.
+
+\hd{Background and attribution}
+{\small
+\textbf{[K] K. S. Kedlaya.} \href{https://kskedlaya.org/math201a-win10/math201a.pdf}{Notes for Math 201A, Theorem 6.5}, for Witt uniqueness over a perfect field. See also \href{https://kskedlaya.org/prismatic/sec_delta-rings.html}{the notes on $\delta$-rings} and \href{https://kskedlaya.org/prismatic/sec_Witt.html}{Witt vectors}.
+
+\textbf{[H] L. Hesselholt.} \href{https://math.uchicago.edu/~drinfeld/Seminar-2019/Witt_vectors/Hesselholt\%20on\%20Witt\%20vectors.pdf}{Lecture notes on Witt vectors}. We use standard formulas for Witt polynomials, Verschiebung, Frobenius and the Teichm\"uller section.
+
+\textbf{[C] J.-L. Chabert.} \href{https://www.lamfa.u-picardie.fr/chabert/graz.survey.pdf}{Integer-Valued Polynomials: Looking for Regular Bases}. For finite difference degree see \href{https://arxiv.org/abs/2103.16467}{U. Schauz} and \href{https://arxiv.org/abs/2201.02763}{P. L. Clark and U. Schauz}.
+
+\textbf{[P] NIST Digital Library of Mathematical Functions.} \href{https://dlmf.nist.gov/27.14}{Section 27.14, equation 8}, the Hardy--Ramanujan partition asymptotic.
+
+\textbf{[L] L. Sernau.} \href{\srcroot/WittVanishing/Main.lean}{Witt vanishing overview}, especially parts C and D and the coordinate conventions. See also \href{\srcroot/Lift/FullNorm/Main.lean}{the lift}, \href{\srcroot/Model/Adelic/Main.lean}{the adelic model} and \href{\srcroot/WittVanishing/FractionHeight/Basic.lean}{the fraction height estimate}. These are links to the readable development of the Alp\"oge--Anonymous--Claude proofs. The comparison in Section 19 is our interpretation.
+
+\textbf{Further context.} \href{https://arxiv.org/abs/0808.0688}{Buium, Ralph and Simanca} study arithmetic differential operators on $\Z_p$. \href{https://arxiv.org/abs/0805.0256}{Buium and Simanca} study several primes with additional commutation laws. \href{https://arxiv.org/abs/1603.03271}{Boyarchenko and Rapinchuk} use perfectization for algebraic rings. Our coupling across primes is the lattice in Section 7. No priority claim is made for the structural or distribution arguments.}
+\end{document}

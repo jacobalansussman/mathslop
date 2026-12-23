@@ -64,6 +64,12 @@ Under exact pair ranks and full symmetry, one fourfold intersection determines w
 
 At 53,567 sites, Theorem 10 in this draft forces the ordinary rational tensor arrangement up to copies under full symmetry and exact pair ranks through 10,000 times its dimension. The earlier arithmetic obstruction rules out every common lattice in that range. Without a dimension cap, Theorem 8 gives a uniform positive lower bound on the checkerboard fraction required of any exact symmetric arithmetic solution. General existence remains open.
 
+## When do digits force derivatives?
+
+[Polynomial digit towers and arithmetic information](digit-jets/) · [PDF](digit-jets/Digit-jets.pdf) · [Source and checks](digit-jets/source/)
+
+This draft classifies polynomial towers with one affine coordinate per digit. Models indistinguishable on ordinary residues can differ on infinitesimal inputs. A sublinear loss in a common degree test on integer-valued polynomials forces ordinary Witt differentiation in this class. Repeated tensor ranks detect the difference even with the factor labels removed. The comparison with the height space of the published proof remains open.
+
 ## Application to odd perfect numbers and learning
 
 [Where the prime factors go](cancellation/) · [PDF](cancellation/Prime-mergers.pdf) · [Exact checks](cancellation/source/checks.py)

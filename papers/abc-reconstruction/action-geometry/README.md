@@ -5,6 +5,8 @@ MathSlop · 23 December 2026 · AI-assisted mathematical draft for review
 
 [26-page paper](Actions.pdf) · [TeX](source/Actions.tex) · [Dimension certificate](source/rigidity.py) · [Results](source/rigidity.json) · [All programs](source/)
 
+**[Follow-up on arithmetic differentiation](../digit-jets/)** — The next paper studies the polynomial arithmetic of digits directly. It classifies the ambiguity left by ordinary residues and gives an all-primes degree test and tensor rank criteria for recovering Witt differentiation.
+
 ## The reconstruction in a bounded range
 
 Take the $n$-site family of half-dimensional spaces labeled by three letters per site. Prescribe the normalized pair intersection dimensions of ordinary tensor majority. Require a rational linear action realizing all independent letter permutations and all permutations of the sites.

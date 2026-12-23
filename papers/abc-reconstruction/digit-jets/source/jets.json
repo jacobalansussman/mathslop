@@ -1,0 +1,182 @@
+{
+  "dual": [
+    {
+      "p": 2,
+      "offsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weights": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "cut": 12,
+      "ring_pairs": 256,
+      "p_power_identities": 10,
+      "triangular_rows": 94
+    },
+    {
+      "p": 2,
+      "offsets": [
+        0,
+        0,
+        1
+      ],
+      "weights": [
+        1,
+        2,
+        8
+      ],
+      "cut": 14,
+      "ring_pairs": 64,
+      "p_power_identities": 10,
+      "triangular_rows": 80
+    },
+    {
+      "p": 2,
+      "offsets": [
+        0,
+        1,
+        1
+      ],
+      "weights": [
+        1,
+        4,
+        8
+      ],
+      "cut": 16,
+      "ring_pairs": 64,
+      "p_power_identities": 11,
+      "triangular_rows": 61
+    },
+    {
+      "p": 2,
+      "offsets": [
+        0,
+        1,
+        2
+      ],
+      "weights": [
+        1,
+        4,
+        16
+      ],
+      "cut": 16,
+      "ring_pairs": 64,
+      "p_power_identities": 10,
+      "triangular_rows": 46
+    },
+    {
+      "p": 3,
+      "offsets": [
+        0,
+        0,
+        0
+      ],
+      "weights": [
+        1,
+        3,
+        9
+      ],
+      "cut": 12,
+      "ring_pairs": 729,
+      "p_power_identities": 5,
+      "triangular_rows": 40
+    },
+    {
+      "p": 3,
+      "offsets": [
+        0,
+        1
+      ],
+      "weights": [
+        1,
+        9
+      ],
+      "cut": 18,
+      "ring_pairs": 81,
+      "p_power_identities": 6,
+      "triangular_rows": 30
+    },
+    {
+      "p": 5,
+      "offsets": [
+        0,
+        0
+      ],
+      "weights": [
+        1,
+        5
+      ],
+      "cut": 10,
+      "ring_pairs": 625,
+      "p_power_identities": 2,
+      "triangular_rows": 18
+    }
+  ],
+  "shears": [
+    {
+      "extra_exponent": 0,
+      "symbolic_shear_tests": 192
+    },
+    {
+      "extra_exponent": 1,
+      "symbolic_shear_tests": 320
+    },
+    {
+      "extra_exponent": 2,
+      "symbolic_shear_tests": 576
+    }
+  ],
+  "thickenings": [
+    {
+      "algebra": "F4",
+      "points": 16,
+      "image": 16,
+      "p_times_t": [
+        3,
+        2
+      ]
+    },
+    {
+      "algebra": "F2[t]/t^2",
+      "points": 16,
+      "image": 8,
+      "p_times_t": [
+        0,
+        0
+      ]
+    },
+    {
+      "algebra": "F2[t]/t^3",
+      "points": 64,
+      "image": 32,
+      "p_times_t": [
+        4,
+        0
+      ]
+    },
+    {
+      "algebra": "F2[t]/t^4",
+      "points": 256,
+      "image": 64,
+      "p_times_t": [
+        4,
+        0
+      ]
+    },
+    {
+      "algebra": "F2[t]/t^5",
+      "points": 1024,
+      "image": 256,
+      "p_times_t": [
+        4,
+        16
+      ]
+    }
+  ]
+}
