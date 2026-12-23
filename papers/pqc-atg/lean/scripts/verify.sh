@@ -48,6 +48,10 @@ for f in \
   PQCATG/LocalIslandObstruction.lean \
   PQCATG/CollinearityWagnerBarrier.lean \
   PQCATG/SoftIslandBSGBarrier.lean \
+  PQCATG/RelationalIslandAndLift.lean \
+  PQCATG/ZKHashRelationalAudit.lean \
+  PQCATG/PostTVLAAndHNPSieve.lean \
+  PQCATG/SymbolicSearchAndProofPairing.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -218,6 +222,26 @@ import PQCATG
 #print axioms PQCATG.SoftIslandBSGBarrier.shifted_island_zero_direct_closure_and_spillover
 #print axioms PQCATG.SoftIslandBSGBarrier.additive_energy_cauchy_schwarz_lb
 #print axioms PQCATG.SoftIslandBSGBarrier.soft_island_convolution_bounds
+#print axioms PQCATG.RelationalIslandAndLift.two_point_small_slope_wrap_free_exact
+#print axioms PQCATG.RelationalIslandAndLift.dual_intercept_collinearity_iff
+#print axioms PQCATG.RelationalIslandAndLift.small_slope_dual_hash_sqrt_lb
+#print axioms PQCATG.RelationalIslandAndLift.glv_cm_cube_root_x_orbit
+#print axioms PQCATG.RelationalIslandAndLift.simultaneous_xedni_mod_p_rigidity
+#print axioms PQCATG.ZKHashRelationalAudit.poseidon_partial_round_linear_subspace_invariant
+#print axioms PQCATG.ZKHashRelationalAudit.poseidon_two_partial_rounds_deg_collapse
+#print axioms PQCATG.ZKHashRelationalAudit.poseidon_sbox_cubic_differential_quad
+#print axioms PQCATG.ZKHashRelationalAudit.mimc_r_round_degree_bound
+#print axioms PQCATG.ZKHashRelationalAudit.zk_poseidon_round_security_thresholds
+#print axioms PQCATG.PostTVLAAndHNPSieve.whitened_inner_product_scale_invariant
+#print axioms PQCATG.PostTVLAAndHNPSieve.bivariate_xor_checkerboard_marginals_tvla_zero
+#print axioms PQCATG.PostTVLAAndHNPSieve.calibrated_relu_multi_trace_logodds_monotone
+#print axioms PQCATG.PostTVLAAndHNPSieve.hnp_whitened_target_norm_bound
+#print axioms PQCATG.PostTVLAAndHNPSieve.bridge26_post_tvla_audit_summary
+#print axioms PQCATG.SymbolicSearchAndProofPairing.resolution_pivot_elimination_sound
+#print axioms PQCATG.SymbolicSearchAndProofPairing.resolution_width_strict_drop_of_overlap
+#print axioms PQCATG.SymbolicSearchAndProofPairing.unit_contradiction_derives_false
+#print axioms PQCATG.SymbolicSearchAndProofPairing.evolutionary_elitism_monotone
+#print axioms PQCATG.SymbolicSearchAndProofPairing.symbolic_grammar_search_space_bound
 EOF
 lake env lean "$TMP_AX"
 

@@ -36,6 +36,10 @@ import bridge20_relational_branch_learning
 import bridge21_local_island_and_contrastive_audit
 import bridge22_collinearity_and_wagner_ecdlp_audit
 import bridge23_soft_island_loss_and_bsg_audit
+import bridge24_2pt_slope_island_and_lift
+import bridge25_zk_hash_relational_audit
+import bridge26_post_tvla_and_hnp_sieve
+import bridge27_symbolic_search_and_proof_pairing
 
 
 def main():
@@ -75,7 +79,11 @@ def main():
     bridge21_local_island_and_contrastive_audit.main()
     bridge22_collinearity_and_wagner_ecdlp_audit.main()
     bridge23_soft_island_loss_and_bsg_audit.main()
-    print("\nALL 36 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-23) PASSED.")
+    bridge24_2pt_slope_island_and_lift.main()
+    bridge25_zk_hash_relational_audit.main()
+    bridge26_post_tvla_and_hnp_sieve.main()
+    bridge27_symbolic_search_and_proof_pairing.main()
+    print("\nALL 40 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-27) PASSED.")
 
 
 if __name__ == "__main__":

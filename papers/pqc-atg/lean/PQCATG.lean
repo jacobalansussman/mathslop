@@ -33,6 +33,10 @@ public import PQCATG.RelationalBranchLearning
 public import PQCATG.LocalIslandObstruction
 public import PQCATG.CollinearityWagnerBarrier
 public import PQCATG.SoftIslandBSGBarrier
+public import PQCATG.RelationalIslandAndLift
+public import PQCATG.ZKHashRelationalAudit
+public import PQCATG.PostTVLAAndHNPSieve
+public import PQCATG.SymbolicSearchAndProofPairing
 
 @[expose] public section
 

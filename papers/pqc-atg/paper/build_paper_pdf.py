@@ -28,7 +28,7 @@ c.setTitle("Machine-Verified Algebraic, Side-Channel, and Representation-Geometr
 c.setAuthor("Jacob A. Sussman | mathslop")
 
 page = 0
-TOTAL_PAGES = 13
+TOTAL_PAGES = 14
 y = 0
 
 
@@ -130,9 +130,9 @@ start("01 / Overview & Verification Standard",
 
 par("<b>Author:</b> Jacob A. Sussman (AI-assisted research draft, <font name='Courier'>mathslop/papers/pqc-atg</font>). "
     "All core theorems are kernel-verified in Lean 4 (<font name='Courier'>v4.37.1</font>, Mathlib <font name='Courier'>58f6e1ab</font>) "
-    "across <b>33 submodules + root export (5,921 lines, 160 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
+    "across <b>37 submodules + root export (6,292 lines, 180 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
     "zero custom axioms, strict <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, and fresh replay via "
-    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 36 Python 3.9+ stdlib experiments (+ compiled C99 NIST-I bench) pass.",
+    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 40 Python 3.9+ stdlib experiments (+ compiled C99 NIST-I bench) pass.",
     sz=10.3, lead=13.8, gap=8)
 
 par("<b>Honest Security Verdict.</b> None of the active NIST Round 2/3 public-key parameter sets we audited "
@@ -154,9 +154,9 @@ table([
     ["3. Kummer Side-Channel", "SQIsign2D, FESTA (live C/Rust)",
      "H4 covariance, deg-8/16 break (K=2), &amp; Molien+S4 collapse (495&rarr;85&rarr;69, breaking K=8 diag in 68 pts!); mult-free K=6/15 C bench.",
      "5 modules (24 thms)"],
-    ["4. DL-SCA, Functor &amp; Relational Frontiers", "TVLA, Frontiers A-C, Soft Islands/BSG",
-     "5th-order TVLA bypass, Neural+LLL ECDSA break, functor/SQ walls, pigeonhole fails, S-pair/sieve ML, 3D-LLL/BSG spillover &amp; Wagner wall.",
-     "13 modules (67 thms)"],
+    ["4. DL-SCA, ZK Hashes &amp; Relational ML", "TVLA, Poseidon, HNP, FunSearch, SAT",
+     "5th-order TVLA &amp; 2D XOR breaks, 10/10 ECDSA HNP sieve, ZK Poseidon +23.1% S-pair &amp; 2.4x BSG, +95.5% proof-pairing &amp; 2-pt slope wall.",
+     "17 modules (87 thms)"],
     ["5. Optimal Rep., ECC &amp; High-Dim Theta", "secp256k1, P-256, Semaev, Dim-g",
      "EC phase diagram (&alpha;*=3/2), K-curve &amp; 1-pt C_d collapse, Kummer ladder, Semaev/Welch grokking audit, dim-g 2^C(g,2) theta erasure.",
      "8 modules (38 thms)"],
@@ -612,16 +612,56 @@ table([
 ], [144, 138, 136, 88], font_sz=7.1, pad=2.6)
 end()
 
-# ================= PAGE 13: COMPLETE VERIFICATION MANIFEST =================
-start("13 / Verification Manifest",
-      "Complete Lean 4 Kernel Audit (160 Theorems, 36 Python Experiments)")
+# ================= PAGE 13: 2-POINT ISLANDS & PRACTICAL TRANSFERS (BRIDGES 24-27) =================
+start("13 / Surviving Cracks & Practical Transfers",
+      "2-Point Slope Islands, ZK Hashes, Post-TVLA, FunSearch & Proof Pairing (Bridges 24-27)")
+
+par("<b>Bridge 24: 100%-Wrap-Free 2-Point Small-Slope Island vs. T &ge; &radic;p Wall (<font name='Courier'>RelationalIslandAndLift.lean</font>).</b> "
+    "Unlike every 1-point island, pairs (P, Q) with small secant slope &lambda; &le; B<sub>&lambda;</sub> (B<sub>&lambda;</sub>&sup2; &lt; p) form an "
+    "<b>exact 100%-wrap-free 2-point sticky island</b> (<font name='Courier'>two_point_small_slope_wrap_free_exact</font>; verified 183/183, 2,691/2,691, "
+    "and <b>22,287/22,287 = 100.0% wrap-free</b> across p=967, 4159, 16879!). Dual-intercept hashing (<font name='Courier'>dual_intercept_collinearity_iff</font>) "
+    "finds pairs <b>15.7&times; faster than M&sup2;/2</b>, yet we prove p &le; B<sub>&lambda;</sub>M&sup2; forces total work T = B<sub>&lambda;</sub>M &ge; &radic;p "
+    "(<font name='Courier'>small_slope_dual_hash_sqrt_lb</font>), alongside GLV C<sub>3</sub> 3-orbits (200/200) and O(p<sup>1.93</sup>) direct Z-lift blowup.",
+    shade=True, sz=8.6, lead=11.6)
+
+par("<b>Bridge 25: ZK-Friendly Poseidon/MiMC Subspace-Island &amp; Relational Groebner Audit (<font name='Courier'>ZKHashRelationalAudit.lean</font>).</b> "
+    "Proving Poseidon partial rounds collapse to exact degree-1 affine-linear subspace islands (<font name='Courier'>poseidon_partial_round_linear_subspace_invariant</font>), "
+    "we verify the exact F<sub>101</sub> degree ladder (Full: 3, 9, 27, 81, 99 vs. Partial-only: 1, 3, 9, 27, 81 &mdash; 1 full round behind!). "
+    "Our Bridge 23 BSG spillover detector catches 1 partial round at <b>2.40&times;</b> (vs. 4 full rounds <b>0.94&times;</b>), and our relational S-pair scorer "
+    "cuts ZK Poseidon CICO poly-adds <b>+66.5% vs FIFO &amp; +23.1% vs Classical Normal</b> (1694.7 &rarr; 738.7 &rarr; 567.8)!", sz=8.6, lead=11.6)
+
+par("<b>Bridge 26: Post-TVLA Dual-Chip Hardware Auditor &amp; 32-Bit ECDSA HNP Whitened Sieve (<font name='Courier'>PostTVLAAndHNPSieve.lean</font>).</b> "
+    "Proving exact scale-invariance of covariance whitening (<font name='Courier'>whitened_inner_product_scale_invariant</font>), 2D XOR checkerboard "
+    "1D-TVLA blindness (<font name='Courier'>bivariate_xor_checkerboard_marginals_tvla_zero</font>), and isotropic HNP norm &le; d, our auditor breaks "
+    "BOTH Chip A (5th-order TVLA-blind comb, |t|=2.06) and Chip B (2D dual-rail XOR, |t|=1.74) at <b>95.8% / 99.8% 1-trace &amp; 100.0% 10-trace</b>, "
+    "and recovers <b>10/10 real 32-bit biased-nonce ECDSA secret keys d</b> in &lt;0.85% of pairs (vs. Raw Cosine 0/10, Random 0/10)!",
+    shade=True, sz=8.6, lead=11.6)
+
+par("<b>Bridge 27: FunSearch Evolutionary Symbolic Search &amp; +95.5% Relational Proof-Pairing (<font name='Courier'>SymbolicSearchAndProofPairing.lean</font>).</b> "
+    "Proving resolution soundness (<font name='Courier'>resolution_pivot_elimination_sound</font>), exact overlap width-drop (<font name='Courier'>resolution_width_strict_drop_of_overlap</font>), "
+    "and elitist monotonicity (<font name='Courier'>evolutionary_elitism_monotone</font>), FunSearch automatically discovers hidden <font name='Courier'>psi_padic</font> "
+    "among 7 distractors (1.12&times;&rarr;<b>3.68&times;</b>) while 360 evolved formulas on E(F<sub>967</sub>) stay at 1.17&times;. On 25 overlapping-core UNSAT proof pools, "
+    "Relational-ML solves <b>25/25 in 18.0 avg steps (+95.5% speedup</b> vs. BOTH FIFO 0/25 &amp; Classical Shortest 0/25)!", sz=8.6, lead=11.6)
+
+table([
+    ["Bridge / Domain (24-27)", "Practical Win / Positive Control", "Honest Boundary / Target Result", "Lean 4 Module"],
+    ["24. 2-Pt Small-Slope &amp; Lift", "22,287/22,287 = 100.0% wrap-free; 15.7x hash", "Dual-hash still hits T >= sqrt(p); O(p^1.93) lift", "RelationalIslandAndLift"],
+    ["25. ZK Poseidon / MiMC Hash", "BSG catches partial rd 2.40x; S-pair +23.1% vs Norm", "4 full rounds mix to 0.94x (deg 81/100)", "ZKHashRelationalAudit"],
+    ["26. Post-TVLA &amp; 32-bit HNP", "Both TVLA-blind chips 100% (10-tr); 10/10 ECDSA d!", "Raw Cosine 0/10, Random 0/10 on anisotropic HNP", "PostTVLAAndHNPSieve"],
+    ["27. FunSearch &amp; Proof-Pairing", "Finds psi_padic 3.68x; UNSAT 25/25 (18 steps, +95.5%)", "360 evolved E(F_967) formulas stay at 1.17x noise", "SymbolicSearchAndProofPairing"],
+], [110, 148, 134, 114], font_sz=6.9, pad=2.5)
+end()
+
+# ================= PAGE 14: COMPLETE VERIFICATION MANIFEST =================
+start("14 / Verification Manifest",
+      "Complete Lean 4 Kernel Audit (180 Theorems, 40 Python Experiments)")
 
 par("Every theorem in this paper is machine-verified under <font name='Courier'>papers/pqc-atg/lean/</font> via "
     "<font name='Courier'>scripts/verify.sh</font> (full transcript in <font name='Courier'>verification.log</font>): "
     "<b>0 errors, 0 warnings</b> under <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, "
     "<b>0 cheat tokens</b>, <font name='Courier'>#print axioms</font> strictly within "
     "<font name='Courier'>[propext, Classical.choice, Quot.sound]</font>, and <font name='Courier'>lake env leanchecker --verbose --fresh PQCATG</font> exit 0.",
-    sz=8.1, lead=10.4, gap=3)
+    sz=7.8, lead=10.0, gap=2)
 
 table([
     ["Lean 4 Submodule (PQCATG.*)", "Lines", "Thms", "Core Verified Content"],
@@ -658,12 +698,16 @@ table([
     ["LocalIslandObstruction.lean", "120", "5", "Real Kazhdan |Phi|<=eps, NFS core, L(L+1)/2 island, deg-4 wrap"],
     ["CollinearityWagnerBarrier.lean", "120", "5", "Rank-3 Veronese f3, 3-way recovery, Wagner closure, M^2 > sqrt(n)"],
     ["SoftIslandBSGBarrier.lean", "164", "5", "1/4<1/3 proj wall, div-free add, 0%-closure BSG, E(F) >= |F|^4/n"],
-    ["PQCATG.lean (root) — TOTAL", "5,921", "160", "34 files (all <= 300 lines), leanchecker --verbose --fresh exit 0"],
-], [156, 36, 32, 282], font_sz=5.5, pad=1.4)
+    ["RelationalIslandAndLift.lean", "96", "5", "100% wrap-free 2-pt slope island, dual hash T >= sqrt(p), GLV C3"],
+    ["ZKHashRelationalAudit.lean", "84", "5", "Poseidon partial linear island, 2-rd deg collapse, cubic diff, 3^r"],
+    ["PostTVLAAndHNPSieve.lean", "105", "5", "Whitened scale invariance, 2D XOR TVLA-0, isotropic HNP norm <= d"],
+    ["SymbolicSearchAndProofPairing.lean", "82", "5", "Resolution soundness, overlap width drop, elitist FunSearch mono"],
+    ["PQCATG.lean (root) — TOTAL", "6,292", "180", "38 files (all <= 300 lines), leanchecker --verbose --fresh exit 0"],
+], [156, 36, 32, 282], font_sz=5.1, pad=1.05)
 
-par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~70s, Python 3.9+ stdlib + clang -O3, "
-    "36 scripts with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib). "
-    "Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.", shade=True, sz=7.7, lead=9.8)
+par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~75s, Python 3.9+ stdlib + clang -O3, "
+    "40 scripts with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib). "
+    "Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.", shade=True, sz=7.5, lead=9.5)
 end()
 
 c.save()
