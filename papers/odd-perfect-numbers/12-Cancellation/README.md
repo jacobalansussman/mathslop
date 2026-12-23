@@ -102,6 +102,8 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 
 [FM52](Shared-prime-paths-2026-12-23-FM52.md) bounds chains of shared prime payments by applying the quantitative Subspace Theorem twice. With a fixed bound on one-way arrows, the mixed 2 and 4 finiteness result now permits one additional regular exponent equal to an arbitrary prime minus one. The general bound includes length divisor counts and a possible cost at 5.
 
+[Two steps from an odd perfect number (AD1)](arithmetic-dynamics/Two-steps.pdf) counts which deletions shrink twice under the divisor-sum Collatz map. For regular exponents 2 and 4, the draft gives $\omega(N)\le 2+12d$, where $d$ is the binary rank of the regular prime valuation matrix. The rank can still grow. [TeX, Python and output](arithmetic-dynamics/Two-steps-checks.zip)
+
 ## Notes and programs
 
 | Research draft | Check | Archived log |
@@ -172,6 +174,7 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 | [Shared prime payments on paths (FM52)](Shared-prime-paths-2026-12-23-FM52.md) | [Python](verify_FM52_20261223.py) | [Output](Shared-prime-paths-2026-12-23-FM52.log) |
 | [Overlapping cycles in the prime graph](cycle-overlap/) | [Python](cycle-overlap/verify.py) · [C++](cycle-overlap/lengths.cpp) | [Python output](cycle-overlap/checks.log) · [C++ output](cycle-overlap/lengths.log) |
 | [High valuations and a one-unit deficit](high-returns/) | [Python](high-returns/verify.py) · [Columns](high-returns/columns.cpp) · [Lifts](high-returns/lifts.cpp) | [Census](high-returns/checks.log) · [Columns](high-returns/columns.log) · [Lifts](high-returns/lifts.log) |
+| [Two steps from an odd perfect number (AD1)](arithmetic-dynamics/Two-steps.pdf) | [Python in the ZIP](arithmetic-dynamics/Two-steps-checks.zip) | checks.log in the ZIP |
 
 ## Reproduction
 
