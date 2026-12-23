@@ -79,6 +79,10 @@ for f in \
   PQCATG/IsogenyGraphSmoothness.lean \
   PQCATG/HigherGenusWeilDescent.lean \
   PQCATG/ConcreteSecp256k1Benchmark.lean \
+  PQCATG/ShamirPrimeLeakageCFTVLA.lean \
+  PQCATG/FrobergDegreeFallUOV.lean \
+  PQCATG/FaestPotluckSRAMFault.lean \
+  PQCATG/BitcoinP521AndTensorRank.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -404,6 +408,26 @@ import PQCATG
 #print axioms PQCATG.ConcreteSecp256k1Benchmark.fwht_d9_l2_cache_footprint_2mb
 #print axioms PQCATG.ConcreteSecp256k1Benchmark.a2_37_point_antipodal_pairs
 #print axioms PQCATG.ConcreteSecp256k1Benchmark.secp256k1_c99_end_to_end_verdict
+#print axioms PQCATG.ShamirPrimeLeakageCFTVLA.shamir_t3_linear_lagrange_exact
+#print axioms PQCATG.ShamirPrimeLeakageCFTVLA.shamir_t3_n5_quadratic_relation_exact
+#print axioms PQCATG.ShamirPrimeLeakageCFTVLA.half_circle_decay_upper_bound_064
+#print axioms PQCATG.ShamirPrimeLeakageCFTVLA.quadratic_vs_linear_threshold_dichotomy
+#print axioms PQCATG.ShamirPrimeLeakageCFTVLA.small_hardware_vs_galactic_bound_and_cftvla_witness
+#print axioms PQCATG.FrobergDegreeFallUOV.froberg_quadratic_series_coeffs
+#print axioms PQCATG.FrobergDegreeFallUOV.weak_froberg_oil_excess_strict
+#print axioms PQCATG.FrobergDegreeFallUOV.uov_pke_bilinear_map_preserves_rank_one
+#print axioms PQCATG.FrobergDegreeFallUOV.no_early_degree_fall_floor_mono
+#print axioms PQCATG.FrobergDegreeFallUOV.bridge56_hilbert_and_mayo_uov_witness
+#print axioms PQCATG.FaestPotluckSRAMFault.faest_presignature_reuse_key_recovery
+#print axioms PQCATG.FaestPotluckSRAMFault.faest_single_fault_differential_leak
+#print axioms PQCATG.FaestPotluckSRAMFault.faest_potluck_offline_online_conservation
+#print axioms PQCATG.FaestPotluckSRAMFault.ggm_depth_capacity_bound
+#print axioms PQCATG.FaestPotluckSRAMFault.bridge57_faest_potluck_sram_fault_witness
+#print axioms PQCATG.BitcoinP521AndTensorRank.hurwitz_d4_gram_det_and_density
+#print axioms PQCATG.BitcoinP521AndTensorRank.p521_noncm_4d_beats_rho_with_full_crt
+#print axioms PQCATG.BitcoinP521AndTensorRank.bitcoin_tripwire_optout_security_collapse
+#print axioms PQCATG.BitcoinP521AndTensorRank.rank1_three_tensor_vanish_and_bias_identity
+#print axioms PQCATG.BitcoinP521AndTensorRank.p384_p521_noncm_4d_vs_secp256k1_2d_witness
 EOF
 lake env lean "$TMP_AX"
 

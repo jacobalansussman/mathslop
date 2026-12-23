@@ -1,7 +1,74 @@
 === 1. Lake build ===
-✔ [4271/4275] Built PQCATG.ConcreteSecp256k1Benchmark (931ms)
-✔ [4273/4275] Built PQCATG (1.4s)
-Build completed successfully (4275 jobs).
+✔ [4075/4118] Built PQCATG.SemaevSymmetrization (1.8s)
+✔ [4076/4118] Built PQCATG.MEDSAlteqFiltration (3.6s)
+✔ [4091/4134] Built PQCATG.DualCutWidthDuality (4.3s)
+✔ [4133/4178] Built PQCATG.QuaternionCoveringBarriers (5.9s)
+✔ [4135/4178] Built PQCATG.EndBitLeakageDuality (5.5s)
+✔ [4151/4283] Built PQCATG.LinearScheduleCompression (3.0s)
+✔ [4154/4283] Built PQCATG.ExteriorOperators (5.8s)
+✔ [4155/4283] Built PQCATG.MomentLeakageAmbiguity (2.6s)
+✔ [4156/4283] Built PQCATG.BlindKummerIsogeny (8.8s)
+✔ [4157/4283] Built PQCATG.OptimalRepMetatheory (2.0s)
+✔ [4158/4283] Built PQCATG.HigherDimThetaMasking (2.8s)
+✔ [4159/4283] Built PQCATG.Secp256k1GLVMask (2.9s)
+✔ [4160/4283] Built PQCATG.UOVCrossCutAttack (9.2s)
+✔ [4161/4283] Built PQCATG.EllipticCurvePhaseDiagram (5.1s)
+✔ [4162/4283] Built PQCATG.NoisyDLSCACollapse (3.3s)
+✔ [4163/4283] Built PQCATG.EllipticCurveStorageBarrier (5.6s)
+✔ [4164/4283] Built PQCATG.GeometricSQBarrier (2.5s)
+✔ [4165/4283] Built PQCATG.NoSyntheticSideChannel (2.7s)
+✔ [4166/4283] Built PQCATG.RelationalBranchLearning (2.0s)
+✔ [4167/4283] Built PQCATG.ECDSALatticeNeuralSCA (2.9s)
+✔ [4168/4283] Built PQCATG.MomentAttackBypass (3.8s)
+✔ [4169/4283] Built PQCATG.CollinearityWagnerBarrier (2.5s)
+✔ [4170/4283] Built PQCATG.LocalIslandObstruction (2.8s)
+✔ [4171/4283] Built PQCATG.ZKHashRelationalAudit (1.6s)
+✔ [4172/4283] Built PQCATG.SymbolicSearchAndProofPairing (1.5s)
+✔ [4173/4283] Built PQCATG.PostTVLAAndHNPSieve (2.2s)
+✔ [4174/4283] Built PQCATG.LyapunovBranchMetatheory (1.8s)
+✔ [4175/4283] Built PQCATG.SoftIslandBSGBarrier (2.8s)
+✔ [4176/4283] Built PQCATG.MPCitHTranscriptSchedules (2.0s)
+✔ [4177/4283] Built PQCATG.CFTVLACertification (3.2s)
+✔ [4178/4283] Built PQCATG.LHalf2PrecisionFloor (2.6s)
+✔ [4179/4283] Built PQCATG.SQIsignHD4DMasking (4.0s)
+✔ [4180/4283] Built PQCATG.P25WindowAndTwists (2.9s)
+✔ [4181/4283] Built PQCATG.WHTEntanglementBarrier (2.1s)
+✔ [4182/4283] Built PQCATG.LHalf2BatchedMultitarget (2.3s)
+✔ [4183/4283] Built PQCATG.CMRankMultiplierBarrier (2.2s)
+✔ [4184/4283] Built PQCATG.PfaffianDiffusionBarrier (3.3s)
+✔ [4185/4283] Built PQCATG.StabilizerMagicBarrier (2.1s)
+✔ [4186/4283] Built PQCATG.HybridQuantumLHalf2 (2.2s)
+✔ [4187/4283] Built PQCATG.PadeContinuationAndCMC2 (2.1s)
+✔ [4188/4283] Built PQCATG.QuadraticNormAndSlice (2.4s)
+✔ [4189/4283] Built PQCATG.SignProblemMCBarrier (2.1s)
+✔ [4190/4283] Built PQCATG.L2BallVsCubeBarrier (2.6s)
+✔ [4191/4283] Built PQCATG.ConcreteSecp256k1Budget (1.9s)
+✔ [4192/4283] Built PQCATG.Secp256k1SexticTwists (2.7s)
+✔ [4193/4283] Built PQCATG.CoppersmithSemaevGLV (2.8s)
+✔ [4194/4283] Built PQCATG.BitcoinFp12CRTHarvest (2.2s)
+✔ [4195/4283] Built PQCATG.CubicMetaplecticBarrier (2.1s)
+✔ [4196/4283] Built PQCATG.SerreTatePadicAndAGPWidth (1.8s)
+✔ [4197/4283] Built PQCATG.PadeTightContinuation (1.8s)
+✔ [4244/4283] Built PQCATG.IsogenyGraphSmoothness (1.0s)
+✔ [4246/4283] Built PQCATG.EisensteinShellSparsity (2.7s)
+✔ [4249/4283] Built PQCATG.ConcreteSecp256k1Benchmark (1.8s)
+✔ [4251/4283] Built PQCATG.HigherGenusWeilDescent (2.3s)
+✔ [4252/4283] Built PQCATG.FaestPotluckSRAMFault (2.3s)
+✔ [4254/4283] Built PQCATG.FrobergDegreeFallUOV (2.6s)
+✔ [4257/4283] Built PQCATG.ShamirPrimeLeakageCFTVLA (2.7s)
+✔ [4259/4283] Built PQCATG.BitcoinP521AndTensorRank (2.4s)
+✔ [4261/4283] Built PQCATG.RelationalIslandAndLift (1.9s)
+✔ [4263/4283] Built PQCATG.ECCKummerAndGroupLaw (3.5s)
+✔ [4265/4283] Built PQCATG.SemaevCompatibilityBarrier (1.4s)
+✔ [4267/4283] Built PQCATG.ExteriorCartanSyzygies (6.0s)
+✔ [4269/4283] Built PQCATG.KummerSymplecticDefense (5.8s)
+✔ [4271/4283] Built PQCATG.QRUOVCompanionSplit (1.5s)
+✔ [4273/4283] Built PQCATG.OilPluckerSoundness (3.1s)
+✔ [4275/4283] Built PQCATG.UnionKummerAttack (2.9s)
+✔ [4277/4283] Built PQCATG.DividedPowerWedge (1.8s)
+✔ [4279/4283] Built PQCATG.SQIsignSp4Masking (21s)
+✔ [4281/4283] Built PQCATG (1.0s)
+Build completed successfully (4283 jobs).
 === 2. Zero-cheat token scan ===
 ZERO cheat tokens found.
 === 3. Strict -DautoImplicit=false -DwarningAsError=true ===
@@ -69,6 +136,10 @@ ZERO cheat tokens found.
   Checking PQCATG/IsogenyGraphSmoothness.lean ...
   Checking PQCATG/HigherGenusWeilDescent.lean ...
   Checking PQCATG/ConcreteSecp256k1Benchmark.lean ...
+  Checking PQCATG/ShamirPrimeLeakageCFTVLA.lean ...
+  Checking PQCATG/FrobergDegreeFallUOV.lean ...
+  Checking PQCATG/FaestPotluckSRAMFault.lean ...
+  Checking PQCATG/BitcoinP521AndTensorRank.lean ...
   Checking PQCATG.lean ...
 === 4. #print axioms audit ===
 'PQCATG.BlindKummerIsogeny.kummer_blind_v4_sign_scale_invariant' depends on axioms: [propext,
@@ -646,6 +717,38 @@ ZERO cheat tokens found.
 'PQCATG.ConcreteSecp256k1Benchmark.fwht_d9_l2_cache_footprint_2mb' depends on axioms: [propext]
 'PQCATG.ConcreteSecp256k1Benchmark.a2_37_point_antipodal_pairs' does not depend on any axioms
 'PQCATG.ConcreteSecp256k1Benchmark.secp256k1_c99_end_to_end_verdict' does not depend on any axioms
+'PQCATG.ShamirPrimeLeakageCFTVLA.shamir_t3_linear_lagrange_exact' depends on axioms: [propext]
+'PQCATG.ShamirPrimeLeakageCFTVLA.shamir_t3_n5_quadratic_relation_exact' depends on axioms: [propext]
+'PQCATG.ShamirPrimeLeakageCFTVLA.half_circle_decay_upper_bound_064' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.ShamirPrimeLeakageCFTVLA.quadratic_vs_linear_threshold_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.ShamirPrimeLeakageCFTVLA.small_hardware_vs_galactic_bound_and_cftvla_witness' depends on axioms: [propext]
+'PQCATG.FrobergDegreeFallUOV.froberg_quadratic_series_coeffs' depends on axioms: [propext, Quot.sound]
+'PQCATG.FrobergDegreeFallUOV.weak_froberg_oil_excess_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.FrobergDegreeFallUOV.uov_pke_bilinear_map_preserves_rank_one' depends on axioms: [propext, Quot.sound]
+'PQCATG.FrobergDegreeFallUOV.no_early_degree_fall_floor_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.FrobergDegreeFallUOV.bridge56_hilbert_and_mayo_uov_witness' depends on axioms: [propext]
+'PQCATG.FaestPotluckSRAMFault.faest_presignature_reuse_key_recovery' depends on axioms: [propext, Quot.sound]
+'PQCATG.FaestPotluckSRAMFault.faest_single_fault_differential_leak' depends on axioms: [propext]
+'PQCATG.FaestPotluckSRAMFault.faest_potluck_offline_online_conservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.FaestPotluckSRAMFault.ggm_depth_capacity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.FaestPotluckSRAMFault.bridge57_faest_potluck_sram_fault_witness' depends on axioms: [propext]
+'PQCATG.BitcoinP521AndTensorRank.hurwitz_d4_gram_det_and_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.BitcoinP521AndTensorRank.p521_noncm_4d_beats_rho_with_full_crt' does not depend on any axioms
+'PQCATG.BitcoinP521AndTensorRank.bitcoin_tripwire_optout_security_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.BitcoinP521AndTensorRank.rank1_three_tensor_vanish_and_bias_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.BitcoinP521AndTensorRank.p384_p521_noncm_4d_vs_secp256k1_2d_witness' does not depend on any axioms
 === 5. Fresh independent kernel replay (leanchecker) ===
 replaying PQCATG with --fresh
 === ALL VERIFICATION CHECKS PASSED ===

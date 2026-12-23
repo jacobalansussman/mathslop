@@ -64,6 +64,10 @@ public import PQCATG.PadeTightContinuation
 public import PQCATG.IsogenyGraphSmoothness
 public import PQCATG.HigherGenusWeilDescent
 public import PQCATG.ConcreteSecp256k1Benchmark
+public import PQCATG.ShamirPrimeLeakageCFTVLA
+public import PQCATG.FrobergDegreeFallUOV
+public import PQCATG.FaestPotluckSRAMFault
+public import PQCATG.BitcoinP521AndTensorRank
 
 @[expose] public section
 

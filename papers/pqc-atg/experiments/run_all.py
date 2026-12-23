@@ -67,6 +67,10 @@ import bridge51_pade_tight_continuation_budget
 import bridge52_isogeny_graph_smoothness_audit
 import bridge53_higher_genus_weil_descent_audit
 import bridge54_secp256k1_concrete_c_benchmark
+import bridge55_shamir_prime_leakage_cftvla
+import bridge56_froberg_degree_fall_uov_minrank
+import bridge57_faest_potluck_sram_and_fault_audit
+import bridge58_bitcoin_p521_4d_lhalf2_and_tensor_rank
 
 
 def main():
@@ -137,7 +141,11 @@ def main():
     bridge52_isogeny_graph_smoothness_audit.main()
     bridge53_higher_genus_weil_descent_audit.main()
     bridge54_secp256k1_concrete_c_benchmark.main()
-    print("\nALL 67 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-54) PASSED.")
+    bridge55_shamir_prime_leakage_cftvla.main()
+    bridge56_froberg_degree_fall_uov_minrank.main()
+    bridge57_faest_potluck_sram_and_fault_audit.main()
+    bridge58_bitcoin_p521_4d_lhalf2_and_tensor_rank.main()
+    print("\nALL 71 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-58) PASSED.")
 
 
 if __name__ == "__main__":
