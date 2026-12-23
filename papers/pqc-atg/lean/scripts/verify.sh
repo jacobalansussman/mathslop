@@ -47,6 +47,7 @@ for f in \
   PQCATG/RelationalBranchLearning.lean \
   PQCATG/LocalIslandObstruction.lean \
   PQCATG/CollinearityWagnerBarrier.lean \
+  PQCATG/SoftIslandBSGBarrier.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -212,6 +213,11 @@ import PQCATG
 #print axioms PQCATG.CollinearityWagnerBarrier.wagner_zn_centered_window_closure
 #print axioms PQCATG.CollinearityWagnerBarrier.three_way_batch_sub_sqrt_threshold
 #print axioms PQCATG.CollinearityWagnerBarrier.three_way_naive_pair_cost_exceeds_sqrt
+#print axioms PQCATG.SoftIslandBSGBarrier.projective_lift_exponent_collision
+#print axioms PQCATG.SoftIslandBSGBarrier.projective_weierstrass_add_matches_affine
+#print axioms PQCATG.SoftIslandBSGBarrier.shifted_island_zero_direct_closure_and_spillover
+#print axioms PQCATG.SoftIslandBSGBarrier.additive_energy_cauchy_schwarz_lb
+#print axioms PQCATG.SoftIslandBSGBarrier.soft_island_convolution_bounds
 EOF
 lake env lean "$TMP_AX"
 

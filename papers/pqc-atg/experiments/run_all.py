@@ -35,6 +35,7 @@ import bridge19_geometric_embedding_metal_detector
 import bridge20_relational_branch_learning
 import bridge21_local_island_and_contrastive_audit
 import bridge22_collinearity_and_wagner_ecdlp_audit
+import bridge23_soft_island_loss_and_bsg_audit
 
 
 def main():
@@ -73,7 +74,8 @@ def main():
     bridge20_relational_branch_learning.main()
     bridge21_local_island_and_contrastive_audit.main()
     bridge22_collinearity_and_wagner_ecdlp_audit.main()
-    print("\nALL 35 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-22) PASSED.")
+    bridge23_soft_island_loss_and_bsg_audit.main()
+    print("\nALL 36 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-23) PASSED.")
 
 
 if __name__ == "__main__":

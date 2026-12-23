@@ -32,6 +32,7 @@ public import PQCATG.GeometricSQBarrier
 public import PQCATG.RelationalBranchLearning
 public import PQCATG.LocalIslandObstruction
 public import PQCATG.CollinearityWagnerBarrier
+public import PQCATG.SoftIslandBSGBarrier
 
 @[expose] public section
 
