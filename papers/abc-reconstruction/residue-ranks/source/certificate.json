@@ -1,0 +1,39 @@
+[
+  {
+    "blocks": [
+      49151,
+      8192,
+      8192
+    ],
+    "length": 65535,
+    "cutoff": 1401,
+    "prime_limit": 397,
+    "prime_excluded": 3,
+    "primes_used": 77,
+    "rank_cost_lower_bits": "5.41050645",
+    "rank_numerator_sum_weighted": "494216502888308738516952980967008519206445233892",
+    "denominator": "91343852333181432387730302044767688728495783936",
+    "third_gain_below": "0.07",
+    "budget_below": "5.3"
+  },
+  {
+    "blocks": [
+      499999,
+      250000,
+      250000
+    ],
+    "length": 999999,
+    "cutoff": 3201,
+    "prime_limit": 1201,
+    "prime_excluded": 3,
+    "primes_used": 195,
+    "rank_cost_lower_bits": "12.37691420",
+    "rank_numerator_sum_weighted": "1130555023051456281322142393418482114932901309402",
+    "denominator": "91343852333181432387730302044767688728495783936",
+    "cross_agreement_floors_of_interval_ends": [
+      "0.33333314",
+      "0.33355100"
+    ],
+    "half_weight_cost_lower_bits": "6.18845710"
+  }
+]

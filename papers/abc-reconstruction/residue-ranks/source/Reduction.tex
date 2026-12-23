@@ -1,0 +1,499 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.91in,left=1in,right=1in,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr,microtype,hyperref}
+\newcommand{\urw}{/usr/share/fonts/opentype/urw-base35/}
+\setmainfont{P052}[Path=\urw,Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setsansfont{NimbusSans}[Path=\urw,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{sea}{HTML}{683D82}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{muted}{HTML}{516377}
+\definecolor{tint}{HTML}{F3EDF7}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={What survives reduction},pdfauthor={MathSlop research notes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea} MATHSLOP\quad / \quad ARITHMETIC GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}ABC RECONSTRUCTION\quad 06}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Research draft\enspace $\cdot$\enspace 23 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{ink}What survives reduction\qquad\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.2pt plus 0.4pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\baselinestretch}{1.085}
+\newcommand{\partpage}[3]{\newpage\phantomsection\pdfbookmark[1]{#3}{s#1}
+{\sffamily\bfseries\color{sea}\small #1\quad / \quad #2\par}\vspace{2pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #3\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\thm}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\Z}{\mathbf Z}\newcommand{\F}{\mathbf F}\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathcal C}\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}\newcommand{\N}{\mathcal N}
+\newcommand{\rel}{\operatorname{rel}}\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\red}{\operatorname{red}}\newcommand{\Real}{\operatorname{real}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\src}[1]{\textcolor{muted}{\small [L#1]}}
+\newcommand{\repo}{https://github.com/jacobalansussman/mathslop/tree/main/papers/abc-reconstruction}
+\newcommand{\R}{\mathbf R}\newcommand{\E}{\mathbb E}
+\newcommand{\VP}{\mathcal V}\newcommand{\one}{\mathbf1}
+\newcommand{\Vol}{\operatorname{vol}}\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\op}{\mathrm{op}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Gr}{\operatorname{Gr}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\ATG}{\textsc{atg}}
+\newcommand{\bits}{\log_2}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\imr}{\mathcal I}
+\newcommand{\Loss}{\mathcal L}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\bk}{\mathcal K}
+\begin{document}\color{ink}
+{\sffamily\bfseries\small\color{sea}ARITHMETIC COMPATIBILITY OF GAUSSIAN STEPS\par}
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{29}{34}\selectfont What survives reduction\par}
+{\sffamily\large\color{muted}Four subspaces, one integral lattice and a finite set of primes\par}
+\vspace{5pt}
+
+Which part of the arithmetic geometry behind the public abc development excludes the four-space example of [K]? We derive a necessary inequality involving only ranks over the generic field and residue fields. It can be tested without computing any higher prime powers.
+
+\boxnote{\thm{Main result}At $65{,}535$ tensor factors, reductions at primes through $397$ already require more than $5.4105$ bits per dimension. The allocation allows less than $5.3$. The failure persists even when we require exact independent Gaussian laws for every pair of filtrations, in a separate measured example.}
+
+\hd{Where compatibility enters}
+Frobenius preserves every relevant residue rank in our examples. The obstruction comes from comparing several reductions with a \emph{single} allocation. The public proof supplies this control through a joint inequality for shifted column functionals. Section 1 identifies the precise dependency.
+
+For proportional block lengths, first reductions recover the full leading term of the index. Moreover, a finite set of primes chosen once suffices to witness failure for all sufficiently large lengths. This second assertion needs a different argument, since the main term travels out to larger primes.
+
+\hd{A repair with a price}
+We exhibit a common replacement lattice preserving the full rational arrangement and restoring the row inequality for every column sequence on these inputs. This changes the integral data and some residue ranks. If all independent line permutations at the tensor sites must be preserved, no such repair exists, even with arbitrary identical copies.
+
+\hd{Scope}
+These are results about finite and measured tests motivated by the published axioms. The examples do not satisfy the full arithmetic framework. This draft does not reconstruct a private discovery process, prove abc or challenge its upstream proofs. The new arguments have not been formalized in Lean.
+
+\vfill
+{\small\sffamily\color{muted}MathSlop \enspace / \enspace AI-assisted research draft for Jacob A. Sussman's project\\
+\href{\repo/residue-ranks}{Source guide, integer certificates and verification programs}\par}
+
+\partpage{01}{SOURCE TRACE}{The joint estimate precedes Frobenius descent}
+We use the notation (A1)--(A6) of Ulam.AI [U, Definition 5.2] as a guide to the readable Lean release [L]. The terminology in that release is editorial. A global space $W$ has normalized dimension one. Its distinguished filtrations supply the allowed step subspaces. Distinguish three operations.
+
+\hd{1. One budget across places}
+The field \texttt{primeDefectBound} of \texttt{ArithmeticGaussianGeometry} [L1, lines 44--51] bounds a sum over primes and successive column images by a row allocation. It is part of the structure. To see how it is obtained for a constructed object, follow the proof in the other direction.
+
+In [L2, lines 173--181], \texttt{PrimeDefectAxioms.star} takes a filtered column system $s$, a finite prime set $P$ and an error tolerance. It provides a subgradient of a common functional $J$ in the shift variables and an allocation $w$ with those column totals. In natural logarithms its estimate has the form
+\[
+       \sum_{p\in P}(\ln p)\big(J(s)-\Delta_p(s)\big)
+                   \le \operatorname{budget}(s,w)+\varepsilon .
+\]
+The allocation may depend on $P$ and the error tolerance. It is already shared by all primes in $P$.
+
+\hd{2. Passing to steps}
+{}[L3, lines 107--174] bounds a truncated local loss by that functional difference and a vanishing error. It invokes \texttt{star} at line 149, then controls column totals with the subgradient. [L4, lines 17--37] uses compactness and the truncation limit to get the bound over all primes. [L5, line 55] installs this result in the constructed geometry. Our reading stops at the shifted estimate as input to this passage. We do not independently reprove its upstream construction.
+
+\hd{3. What the reductions remember}
+{}[L1, lines 52--63] compares a loss in image rank after reduction with the local lattice loss. The Frobenius rank condition of [U, Definition 5.3] compares a residue matrix with its coefficientwise Frobenius twist. This test is automatic on subspaces defined over the prime field. It is logically distinct from the estimate across places.
+
+\boxnote{We use the product inequality (A5) together with the comparison of images (A6) and the realizations (A4). The source trace explains why a common budget is available. The next argument extracts a test from those properties alone.}
+
+\partpage{02}{A NECESSARY TEST}{Compare prefixes before local saturation}
+Take $l$ steps $U_j$ of dimensions $u_j$. Put $S_0=\bigoplus_j U_j$, and form $S_i=S_{i-1}+v_iW$ with integer columns $v_i$ until the span is full. Let $a_i=\dim S_i-\dim S_{i-1}$. Use base-two logs below and $\eta(x)=-x\bits x$, $\eta(0)=0$. Define
+\[
+ \B=\max_w\left(\sum_j\eta(u_j)+
+       \sum_{ji}\big(w_{ji}\bits|v_{ji}|+\eta(w_{ji})\big)\right).
+\]
+Here $w$ is nonnegative, supported on nonzero entries, with row totals $1-u_j$ and column totals $a_i$. Omit zero terms. This includes the entropy of the initial diagonal columns. All terms are nonnegative.
+
+At a prime $p$ let $R_i=\red_p S_i$. Form $T_0=R_0$ and $T_i=T_{i-1}+\bar v_i W_p$ in the residue space. The $T_i$ are the direct computations from the reduced inputs. Define the observable prefix loss
+\[
+           e_{p,i}=\dim S_i-\dim T_i.
+\]
+\thm{Theorem 1}For each finite set of primes $P$ one necessarily has
+\[
+               \sum_{p\in P}(\bits p)\max_i e_{p,i}\le\B .             \tag{1}
+\]
+\emph{Proof.} Apply (A6) to $S_{i-1}\oplus W$ and the integer map $[I\ v_i]$. Direct sums, rank preservation and (A4) give $T_i\subseteq R_{i-1}+\bar v_iW_p\subseteq R_i$ inductively. The codimension of the intermediate space in $R_i$ is at most the local charge
+\[
+       c_{p,i}=\rel(\operatorname{sp}_p S_i,
+                      \operatorname{sp}_p S_{i-1}+v_i o_p).
+\]
+Here $\operatorname{sp}_p W=o_p$. Indeed its pure image has full rank modulo the first cut. Adding that cut fills $o_p$, hence so does adding each deeper cut by iteration, and closedness gives equality. The residue top is full by rank.
+
+Adding the same subspace to two nested spaces cannot increase their rank difference by modularity. Thus $0\le e_{p,i}\le e_{p,i-1}+c_{p,i}$. Start at zero, take the maximum and apply (A5). \qed
+
+The maximizing prefix may depend on $p$. In the example below one prefix works for all primes. Ranks alone need not certify sufficiency. The one-column map $p^k$ on a line loses one rank modulo $p$ for every $k>0$, while the local charge is $k$.
+
+
+\partpage{03}{THE FOUR INPUTS}{From a matrix prefix to subset inclusion}
+Recall the example in [K, Sections 1--4]. On $V=(\Q^2)^{\otimes n}$ use the tensor lattice, $D=2^n$ and dimensions divided by $D$, with odd $n=m+b+c$. Write $A,B,C$ for the lines generated by $e_1,e_2,e_1+e_2$. Each row specifies a word constant in three blocks. Its space is spanned by tensors forced onto the prescribed lines in more than half the slots. An adapted tensor basis gives rank $1/2$ and a primitive integral basis.
+\[
+\begin{array}{c|ccc|rrr}
+ &m&b&c&v_1&v_2&v_3\\\hline
+ 1&A&A&A&1&0&0\\
+ 2&A&B&B&0&1&0\\
+ 3&B&A&B&1&1&1\\
+ 4&C&B&A&1&-1&1
+\end{array}
+\]
+Split the control blocks $b,c$ into individual $A,B$ words with signed imbalances $y,z$ (number of $A$ minus number of $B$). Uniform words give independent simple walks. Put $M=m+1$ and let brackets clip integers to $[0,M]$. In the data lattice $E$ write $A_t$ for the span with fewer than $t$ copies of $B$ in the $A,B$ basis, $B_t$ for the rest. The same low span $A_t$ results with $C$ replacing $B$ by triangularity. Write $C_t$ for at least $t$ copies of $C$. The four inputs on a summand are
+\[
+ A_H,\quad A_{M-H},\quad B_L,\quad C_{M-L},\qquad
+ H=[(M+y+z)/2],\quad L=[(M-y+z)/2].
+\]
+The last two are complementary in the $B,C$ basis. Call them $B',C'$ with projections $P_B,P_C$. Put $J=P_C-P_B$, $J^2=1$. Identify the last two initial quotients together with $E$ using the diagonal map. In the resulting three slots the added columns are
+\[
+           (q_1x,0,x),\qquad (0,q_2x,Jx),\qquad (0,0,x),
+\]
+where $q_1,q_2$ are the first two quotient maps. The first graph splits off, leaving $(-q_1Jx,q_2x)$. Its cokernel is $E/(A_H+JA_{M-H})$ by eliminating $q_2$. The last column completes the span integrally. Thus only the second step contributes an index. Its torsion is exactly the torsion of the second prefix cokernel.
+
+\partpage{04}{THE INTEGRAL MAP}{What a loss of one rank measures}
+Set $h=\min(H,M-H)$, $P=A_h$, $Q=A_{M-h}$, so $P\subseteq Q$. Applying $J$ if needed, the second cokernel becomes the cokernel of
+\[
+             2R,\qquad R=\pi P_B|_P:P\longrightarrow E/Q,             \tag{2}
+\]
+since $J=1-2P_B$ and $\pi$ is the quotient map. The two modules in (2) have equal rank. If $L\ge M-h$, then $P+C'=E$ and $P_B(P)=B'$ projects primitively modulo $Q$. If $L\le h$, use $-P_C$ instead. For $h=0$ there is no contribution.
+
+Otherwise $h<L<M-h$ and $yz>0$. Changing both signs swaps $L$ with $M-L$. The unimodular change $A\mapsto-A$, $B\mapsto C$ exchanges $B,C$, preserving the $A$ flag and negating the projected map up to basis changes. Take $y,z>0$. Then $2h=m+1-y-z$, $L=h+z$. Lifting along $B'\to E/Q$ and then along $P_B$ identifies $\coker R$ with
+\[
+           E/(C'+P+(B'\cap Q)).
+\]
+Use the $A,C$ basis for the quotient by $C'+P$ and the $A,B$ basis for $B'\cap Q$. Expanding $B=C-A$ gives, up to signs, the square matrix
+\[
+ Z_{T,S}=\one_{\{T\subseteq S\}},\quad
+ h\le |T|<h+y,\qquad h+z\le |S|<h+z+y .                          \tag{3}
+\]
+It has full rational rank by [K, Section 5]. Exchanging $y,z$ leaves $\coker R$ unchanged up to isomorphism, by the same exchange of $B,C$. We may take $y\le z$.
+
+\hd{What survives in characteristic p}
+For odd $p$ the unnormalized rank drop in the second prefix on this summand equals $\dim_{\F_p}\ker Z$ by Smith form. For $p=2$ it equals $\rank_\Q R$ directly from (2). In particular each drop counts the number of positive Smith exponents. The full index counts their sum.
+
+\thm{Example}For $m=3$, $y=z=1$, (3) is singleton-versus-pair inclusion with determinant of absolute value two. Map $R$ has rank one, so $2R$ has a single factor of absolute value four. Its first residue layer records one of the two bits.
+
+\partpage{05}{INTEGRAL CHAINS}{The rank of one lowering operator}
+Let $V_s$ denote the space with basis all size-$s$ subsets of $[m]$. The divided lowering operator $D^{[r]}:V_{s+r}\to V_s$ sums all size-$s$ subsets of its argument. Set out-of-range maps to zero. Direct counting gives
+\[
+       D^{[a]}D^{[b]}=\binom{a+b}a D^{[a+b]} .                        \tag{4}
+\]
+This identity survives reduction even when ordinary factorials vanish. Matrix (3) consists of these operators for all pairs of its column and row levels.
+
+\thm{Rank lemma}Suppose $m/2\le s\le s+r\le m$. Put $a=m-s-r$ and $b_j=\binom mj-\binom m{j-1}$, with $\binom m{-1}=0$. Then
+\[
+    \rank_{\F_p} D^{[r]}=\sum_{0\le j\le a}
+                   b_j\,\one_{\{p\nmid\binom{a+r-j}{r}\}} .            \tag{5}
+\]
+This is the classical inclusion rank formula [W]. Complement the sets to obtain inclusion upward from level $a$ to level $a+r\le m/2$. Use the integral basis at level $s'$ consisting of sums of all supersets of a fixed label $\{r_1<\cdots<r_j\}$ with $r_i\ge 2i$ and $j\le\min(s',m-s')$.
+
+For completeness, split the rows according to membership of $m$ below or at the middle. Labels omitting $m$ project to a basis on the first part by induction, since when $2s'=m$ a full-size label must contain $m$. Labels containing $m$ give the preceding level basis on the second part. Above the middle use complementation and triangular inclusion-exclusion on sublabels. This proves unimodularity from the level-zero case. Subtracting consecutive level sizes gives $b_j$ labels of size $j$. Counting intermediate sets gives the scalar in (5) on each label, proving the formula. \qed
+
+\hd{Two digit rules}
+For $q=p^e$ and $0\le r<q$, coefficient comparison in $(1+x)^q=1+x^q$ over $\F_p$ gives
+\[
+        \binom{Aq+B}{dq+r}\equiv\binom Ad\binom Br\pmod p
+                    \qquad(0\le B<q).                               \tag{6}
+\]
+Iterating gives Lucas' rule [D]. Thus (5) counts exactly the labels for which adding $r$ to $a-j$ in base $p$ produces no carry.
+
+
+\partpage{06}{A MODULAR KERNEL}{Cancel two digits in succession}
+Write $y=lp+u$, $z=kp+v$, $0\le u,v<p$, with $0<y\le z$ in (3). For this section assume $k+l<p$. For each integer
+\[
+     \max(0,u-v)\le i<\min(u,p-v)
+\]
+put $t=u-1-i$, $s=h+z+lp+i$, $r=p-v-i+t$. Then $0\le t<r$, $r+i<p$, $s\ge m/2$ and $s+r=h+(k+l+1)p+t$.
+
+\thm{Kernel construction}The nullity of (3) over $\F_p$ is at least the sum over these $i$ of the ranks in (5) for $D^{[r]}:V_{s+r}\to V_s$. Omit $s+r>m$.
+
+\emph{Proof.} For $x\in V_{s+r}$ place in input level $s-j-dp$ the vector
+\[
+         C_j E_d D^{[r+j+dp]}x,\qquad 0\le j\le i,\quad 0\le d\le l .
+\]
+These levels are distinct and lie in the column interval. Choose coefficients over $\F_p$ with $C_0=E_0=1$ as follows. Take
+\[
+  \sum_{d=0}^l E_d\binom Xd=\prod_{\nu=1}^l\left(1-\frac X{k+\nu}\right),
+  \qquad
+  \sum_{j=0}^i C_j\binom X{r+j}
+    =\binom Xr\prod_{\nu=1}^i\frac{X-(p-\nu)}{r-(p-\nu)} .             \tag{7}
+\]
+Both expansions exist. The binomial polynomials through degree $l$ form a basis, and after division by $\binom Xr$ the second basis has consecutive degrees $0$ through $i$. Evaluation at $0,r$ respectively gives the stated constants.
+
+At row $h+w$, put $N=s+r-h-w$. By (4) the output is $D^{[N]}x$ times the sum of $C_j E_d\binom N{r+j+dp}$. By (6) it factors as (7) evaluated at $\lfloor N/p\rfloor$ and $N\bmod p$. If $w\bmod p\le t$ the low digit is below $r$. For residues $t+1$ through $u-1$ it is one of $p-1,\ldots,p-i$. Otherwise $w$ lies in one of the $l$ complete blocks and the high digit lies in $k+1,\ldots,k+l$. All outputs vanish.
+
+The highest level is $s$ with value $D^{[r]}x$. For each $i$ restrict $x$ to a complement of its kernel. Distinct highest levels make all the resulting subspaces independent by triangularity. \qed
+
+\partpage{07}{COUNTING THE KERNEL}{A determinant contribution becomes a rank}
+For $q\ge2$ and $d\ge0$ let
+\[
+ \begin{split}
+ \chi_q(g,y,z)&=\left\lfloor\frac{g+y+z}q\right\rfloor+
+  \left\lfloor\frac gq\right\rfloor-\left\lfloor\frac{g+y}q\right\rfloor-
+  \left\lfloor\frac{g+z}q\right\rfloor,\\
+ M_q(d;y,z)&=\sum_{g=0}^{d-1}\chi_q(g,y,z),\qquad
+ L_q=\sum_{j<h} b_j M_q(h-j;y,z).
+ \end{split}
+\]
+The determinant formula [K, (6)], after telescoping the box product, is the product over $j<h$ of
+$\prod_{g=0}^{h-j-1}(g+y+z)!\,g!/((g+y)!(g+z)!)$ raised to $b_j$. Legendre's formula therefore gives $v_p(\det Z)=\sum_{e\ge1} L_{p^e}$.
+
+\thm{Theorem 2}For $k+l<p$ as in Section 6 we have
+\[
+             L_p\le\dim_{\F_p}\ker Z\le \sum_{e\ge1}L_{p^e}.           \tag{8}
+\]
+The upper bound is Smith form. For the lower bound the starting level after taking complements in (5) is $a=h+v-p+i$. Writing $d=h-j$, the conditions $j\le a$ and no carry are equivalent to
+\[
+        \lambda p-v-i\le d\le\lambda p-u+i
+                   \quad\text{for some integer }\lambda\ge1.          \tag{9}
+\]
+Indeed $a-j=d+v-p+i$ must have residue at most $p-1-r$.
+
+For a fixed $d$, the number of $i$ in Section 6 satisfying (9) is $M_p(d;y,z)$. To check this, put $w=d\bmod p$ and $x_+=\max(x,0)$. The two descriptions both give
+\[
+     (w+u+v-p)_+-(w+u-p)_+-(w+v-p)_++(w+u+v-2p)_+
+                  -(u+v-p)_+ .
+\]
+For the floor sum, discard complete periods and count the crossings of $p$ and $2p$ in the remaining prefix. For (9), at $w>0$ count the integers from $\max(0,u-v,p-v-w,w+u-p)$ up to but excluding $\min(u,p-v)$. To see the equality explicitly, put $U=\min(u,v)$ and $V=\max(u,v)$ and subtract $(u-v)_+$ from the index. The count becomes
+\[
+       \big(\min(U,p-V)-\max(0,p-V-w,w+U-p)\big)_+ .
+\]
+It increases by one from zero, stays level and then falls by one, with breakpoints at $\max(0,p-U-V),p-V,p-U,\min(p,2p-U-V)$, as in the floor expression. At $w=0$ both counts vanish. The same prefix argument gives $M_q\ge0$ for every $q$, since translating a prefix can only increase its overlap with a terminal interval modulo $q$. Now sum (5) over $i$. \qed
+
+
+\partpage{08}{ASYMPTOTIC RECOVERY}{How much do the higher powers add?}
+Let $\imr$ be the full base-two logarithm of the second saturation index divided by $D$. Let $\Loss=\sum_p(\bits p)e_{p,2}$ be the weighted first reduction loss. The sum is finite at each $n$. For a control summand outside the nontrivial case take $L_q=0$. Otherwise use the absolute controls as in Section 4. Define $d_q=\E_{Y,Z}(L_q/2^m)$ for uniform control words with imbalances $Y,Z$.
+
+\thm{Theorem 3}For this family
+\[
+                    0\le\imr-\Loss=O(n^{1/4}).                       \tag{10}
+\]
+In particular with three positive limiting block proportions, $\Loss/\sqrt n$ and $\imr/\sqrt n$ have the same positive limit.
+
+\emph{Proof.} Write $\rho$ for the control average of $\rank_\Q R/2^m$. The explicit doubling in (2) contributes exactly $\rho$ bits to both costs at $2$. The rest of $\imr$ is $\sum_{p,e\ge1}(\bits p)d_{p^e}$, with $p$ prime. Summation by parts in $L_q$ using the definition of $b_j$ gives, for a further independent walk $X$ of length $m$,
+\[
+ d_q=2\E\left[\one_{\{Y,Z>0,\ X>Y+Z\}}
+                  \chi_q((X-1-Y-Z)/2,Y,Z)\right].
+\]
+The difference of floors is at most one and vanishes if $X+Y+Z<2q$ on this event. Thus $0\le d_q\le 2\exp(-2q^2/n)$ by the exponential bound for sums of signs. Likewise on each summand $0\le L_q/2^m\le1$.
+
+The total weight of powers $p^e\le x$ with $e\ge2$ is $O(\sqrt x)$ by $\sum_{p\le x}\ln p=O(x)$ and summing over $e$. Splitting at $\sqrt n$ and then into doubling intervals bounds the higher-power contribution by $O(n^{1/4})$. For odd $p$, (8) captures $L_p$ except possibly when $|Y|+|Z|\ge p^2$. The missed weight is at most
+\[
+        \E\sum_{p\le\sqrt{|Y|+|Z|}}\bits p=O(n^{1/4})
+\]
+by the same prime estimate and Cauchy--Schwarz. The missing $d_2$ costs at most one. This proves (10). The positive limit follows from [K, Section 7]. \qed
+
+\partpage{09}{FIXED PRIMES}{A kernel that persists under replication}
+A growing sum over primes could in principle escape every fixed finite set. We now show that this does not happen to the entire loss. Assume $(m,b,c)/n$ approaches a triple of strictly positive numbers.
+
+\thm{Theorem 4}There exists $C>0$ depending only on these proportions such that for each fixed prime $p\ge17$,
+\[
+                      \liminf_{n\to\infty} e_{p,2}\ge C/p.            \tag{11}
+\]
+Consequently one fixed finite set of primes witnesses (1)'s failure for all sufficiently large odd lengths in this sequence.
+
+\emph{Proof.} Let $q$ be the largest power of $p$ at most $\sqrt m$, so $R_0=\sqrt m/q\in[1,p)$. For a fixed $p$, take $m$ large enough that $q\ge p$. Use positive controls
+\[
+ \begin{array}{ll}
+ y=lq+u,& 0\le l\le\lfloor R_0/8\rfloor,\quad q/8\le u\le q/4,\\
+ z=kq+v,& \lfloor R_0/2\rfloor\le k\le\lfloor5R_0/8\rfloor,
+                    \quad 5q/8\le v\le11q/16 .
+ \end{array}
+\]
+These satisfy $k+l<p$, $y+z=O(\sqrt m)$ and $z-y\ge c_1\sqrt m$ for an absolute $c_1>0$. For the last inequality use $k-l\ge0$ when $R_0<4$ and $k-l\ge3R_0/8-1$ otherwise. Each row lists at least a constant times $R_0 q$ endpoints of the required parity for large $q$. For the second row the number of possible $k$ is at least $R_0/8$. By Stirling's formula each admissible endpoint has probability at least a constant times $1/\sqrt m$. Hence the joint event has probability bounded below independently of $p$.
+
+Set $r=\lceil3p/4\rceil(q/p)$. For $0\le i<q/8$ use the highest column $s=h+z+lq+i$ and place
+\[
+           E_d D^{[r+dq]}x\quad\text{at level }s-dq,\quad
+                  0\le d\le l,\qquad x\in V_{s+r},
+\]
+where $E_d$ are the first coefficients of (7). All these columns are allowed. The larger digit $q$ provides many leading levels simultaneously.
+
+\partpage{10}{PROOF OF THEOREM 4}{Why the lower bound is uniform in the prime}
+For an output level $h+w$, put $N=r+s-h-w$. By (4) and (6) the coefficient of $D^{[N]}x$ is
+\[
+       \binom{N\bmod q}r\prod_{\nu=1}^l
+                \left(1-\frac{\lfloor N/q\rfloor}{k+\nu}\right).
+\]
+The distances $s-h-w$ run from $kq+v+i-u+1$ to $(k+l)q+v+i$. At both ends their residues lie in $[q-r,q)$ since $v-u\ge3q/8$ and $v+i<q$. Whenever the residue is in this interval adding $r$ wraps around, making the low binomial zero. On all remaining distances the quotient after adding $r$ lies in $k+1,\ldots,k+l$. Those are the roots of the product. Thus we again have independent kernel contributions with different highest levels.
+
+\hd{Counting the leading ranks}
+Write $a=m-s-r$. The bounds on $z-y$ and $r$ give
+\[
+             m/2-C_2\sqrt m\ \le\ a\ \le\ m/2-c_2\sqrt m
+\]
+with positive absolute constants for all large $m$. Take in (5) the labels with
+\[
+            a-j=b'q+w',\quad 0\le b'<\lfloor R_0\rfloor,
+                       \qquad 0\le w'<q/8 .
+\]
+Here $r$ occupies only the highest digit below $q$ and $r+q/8<q$ for $p\ge17$. There is no carry. These give at least a constant times $\sqrt m$ distinct values of $j$. They remain at distances between two positive multiples of $\sqrt m$ below the middle. Hence
+\[
+               b_j=\binom mj\frac{m-2j+1}{m-j+1}
+                           \ge c_3\,2^m/m
+\]
+by Stirling, uniformly in these labels. Each leading level therefore contributes at least $c_4\,2^m/\sqrt m$. There are at least $q/8$ levels. Average over the control event and use $q/\sqrt m>1/p$ to prove (11).
+
+For this three-column family $\B\le5.5$ by Section 11. Since $\sum_p(\bits p)/p$ diverges, choose a finite set with $C\sum_{p\in P}(\bits p)/p>5.5$ and use the finite sum of the lower limits. \qed
+
+The finite set in this argument can be very large. The explicit cutoffs on the next page certify particular lengths and need not work on the entire sequence.
+
+
+\partpage{11}{FINITE CERTIFICATES}{A failure using only first reductions}
+We use odd $m$ and equal even control lengths $b=c$. For the original three columns the gains are $(1,1-\delta,\delta)$, where
+\[
+ \delta=\Prb(|Y+Z|<X\le |Y|+|Z|),\qquad
+ \rho=\Prb(X>|Y|+|Z|).
+\]
+Indeed $\dim P$ in (2) is the number of data words with $X>|y+z|$ and the rank of $R$ counts $X>|y|+|z|$ by the outside cases and full rank of (3). Their difference is the dimension left for the last column. Rows 1 and 2 have only one available extra column each. Averaging rows 3 and 4 increases or preserves entropy, giving each weights $(1/4,1/4-\delta/2,\delta/2)$. Thus $\B=5+H_2(2\delta)/2\le5.5$ with binary entropy $H_2$.
+
+\hd{An integer formula for the certificate}
+Let $P_m(d)=2^{-m}\binom m{(m-d)/2}$ on the walk lattice, zero elsewhere. For $y\le z$ positive, $k+l<p$, put $a=k+l$ as in Section 6. Summing $b_j$ on each interval (9) telescopes and yields
+\[
+ \frac{L_p}{2^m}=\sum_{t=|u-v|+1,\ \mathrm{step}\ 2}^{\min(u+v,2p-u-v)-1}
+     \sum_{\lambda\ge1}\left[P_m((a+2\lambda)p-t)-P_m((a+2\lambda)p+t)\right].
+\]
+Indeed $t=v-u+2i+1$ and $m=2h+y+z-1$. Every bracket is nonnegative. The two signs and permutations supply multiplicity four for $y<z$ and two for $y=z$.
+
+\thm{Certificate 1}Take $m=49151$ and $b=c=8192$. The 77 primes through 397 other than 3 give $\sum(\bits p)e_{p,2}>5.41050$, including the term $\rho$ at two. The certificate gives $\delta<0.07$, whence $\B<5.3$ since $50^{50}<2^{30}7^7 43^{43}$ implies $H_2(7/50)<3/5$.
+
+\thm{Certificate 2}For $m=499999$ and $b=c=250000$ the primes from 5 through 1201 already give a lower bound greater than $12.37691420$. Here we keep only $y,z<p$ at each prime. The next two sections use this margin to impose exact Gaussian pair laws.
+
+\partpage{12}{PAIRWISE GAUSSIAN LAWS}{An exact test at every real threshold}
+We construct four filtrations on a measured family of rational spaces. Their rank is the integral of ordinary dimension divided by the fibre dimension. Use the same measure after reduction. At every pair of thresholds and in all fields, the intersection ranks will be the joint tails of \emph{independent} standard Gaussians. We specify only four filtrations, without positing an entire action or partition-path system.
+
+\hd{Choose four spaces of rank one half}
+Give half the mass to the input tuple of Certificate 2. For two words at distance $d$, take at each site a common basis adapted to their letters. Both steps are coordinate. Their sign correlation (four times the normalized intersection minus one) equals
+\[
+          2\Prb(|X_{n-d}|>|X'_d|)-1,
+\]
+where the independent walks count matching and differing sites. This holds integrally and over every field. The signs in the basis are those of $X_{n-d}\pm X'_d$, with no ties.
+
+For $m=2b-1$, the first pair has correlation zero. Compare two independent absolute walks of length $2b-1$, adding one final sign to the second. Strict comparisons persist since a nonzero gap is at least two. Ties split equally since both walks are odd. The last pair is complementary and has correlation $-1$. Each of the four cross pairs has correlation $-a$, where
+\[
+        a=1-2\Prb(|X_b|>|X'_{3b-1}|),\qquad 0<a<1/2 .
+\]
+The last interval follows from the certified agreement probability between $0.3333$ and $0.3336$.
+
+Give the other half of the mass to coordinate lines with signs $\sigma_1,\sigma_2,\sigma_3,\sigma_4$. Take $\sigma_1,\sigma_2$ independent fair signs and $\sigma_3=\sigma_4$ with conditional mean $a(\sigma_1+\sigma_2)$. This is possible since $2a<1$. A positive sign selects the whole line and a negative sign selects zero. The correlations are $0,1,a$ for the same three classes of pairs. Thus in the mixture every rank is $1/2$ and every pair intersection has rank $1/4$.
+
+\boxnote{An intersection rank of $1/4$ is enough here because every pair has a common coordinate basis in each fibre. The chosen basis can depend on the pair. No joint coordinate assumption is made.}
+
+\partpage{13}{THE SEPARATION}{Pairwise laws leave a joint arithmetic gap}
+For each row take an independent standard normal magnitude $M_j=|G_j|$, independent also of the preceding mixture. With $U_j$ the selected space and $V$ the fibre, define the decreasing step
+\[
+          F_j(t)=
+      \begin{cases}
+          V & t\le -M_j,\\
+          U_j & -M_j<t\le M_j,\\
+          0 & t>M_j .
+      \end{cases}
+\]
+In a coordinate basis for any pair, a random basis index has a pair of independent fair signs in the mixture. The corresponding thresholds are the signed magnitudes. Consequently for all $s,t$ and $i\ne j$,
+\[
+        \dim\big(F_i(s)\cap F_j(t)\big)=\Prb(G_i\ge s)\Prb(G_j\ge t).
+\]
+This equality and the one-row tails hold in characteristic zero and after reduction at every prime. All reduced subspaces are defined over the prime field fibrewise, so Frobenius twisting any residue matrix preserves its image rank.
+
+\hd{Failure at the zero cuts}
+Take the three columns from Section 3 and append $e_3$. The four columns span $\Q^4$, ensuring fullness even on the auxiliary coordinate fibres. Prefix losses add under the mixture and the auxiliary losses are nonnegative. Thus the weighted second prefix loss exceeds $6.18845710$ bits using only the primes of Certificate 2.
+
+The available extra columns in the four rows number $1,1,4,3$ respectively. All nonzero entries have absolute value one. Even ignoring column constraints, a row of remaining mass $1/2$ on $s$ slots has entropy at most $\tfrac12\bits(2s)$. Including the initial diagonal gives
+\[
+                   \B\le 4.5+\tfrac12\bits 6<5.8 .
+\]
+This violates (1) by more than $0.3884$ bits. The measured computation uses just the four zero cuts, which agree almost surely with the initial mixture.
+
+\hd{What the example omits}
+If the four inputs were assigned disjoint supports with (A2), iterated independence would give fourfold intersection rank $1/16$. The actual rank is $(1+2a)/16$. The original half contributes zero since rows 3 and 4 are complementary, and the other half gives this value by conditioning on $\sigma_1=\sigma_2=1$. Thus interpreting the labels as disjoint would already fail (A2). The example separates the stated pairwise tests from the product bound.
+
+
+\partpage{14}{INTEGRAL COMPATIBILITY}{When a common basis exists on a summand}
+Let $E=B'\oplus C'$ be free of finite rank over $\Z$ or a discrete valuation ring. Take primitive $P\subseteq Q\subseteq E$. Suppose the two projections of each of $P,Q$ onto $B',C'$ are primitive. These hypotheses hold in Section 4 since $A_t+B'$ and $A_t+C'$ are coordinate sums in their respective bases. Call an image primitive when its cokernel is torsion-free.
+
+\thm{Theorem 5}The image of $R=\pi P_B|_P$ in $E/Q$ is primitive if and only if the arrangement splits integrally into coordinate lines and planes. On each plane $B',C'$ are the axes, and each of $P,Q$ is zero, the diagonal or the full plane, respecting nesting. Over a field the decomposition always exists.
+
+\emph{Proof.} Write $B_0=Q\cap B'$, $C_0=Q\cap C'$ and $B_1=P_B Q$, $C_1=P_C Q$. Then
+\[
+ M=Q/(B_0\oplus C_0)\simeq B_1/B_0\simeq C_1/C_0.
+\]
+Projection gives both isomorphisms by the kernel description. The copy $B_1/B_0$ in $E/Q$ is primitive since $Q+B_1=B_1\oplus C_1$ is primitive. The image of $P$ in $M$ identifies with $\im R$ in that copy. Hence it is primitive exactly when $\im R$ is primitive in $E/Q$.
+
+Choose a basis of $M$ beginning with a basis of this image. Lift the first vectors through $P$ and the rest through $Q$. The two projections extend bases of $B_0,C_0$ to bases of $B_1,C_1$, respectively. Each pair of projections now gives a plane with diagonal in $Q$ and either the same diagonal or zero in $P$. Split off unused coordinates outside $B_1,C_1$.
+
+It remains to handle $P_0=P\cap(B_0\oplus C_0)$. Its projections are primitive, since for instance $P_B P_0=P_B P\cap B_0$ by the isomorphism above. Apply the same graph decomposition to this single subspace inside $B_0\oplus C_0$. Here $Q$ fills every plane. This gives the claimed blocks. Conversely on each listed block the projected image is zero or primitive, proving necessity. \qed
+
+\boxnote{In the original summands, at odd primes the second prefix drop detects exactly failure of this integral decomposition. At two one must first remove the explicit factor of two in (2).}
+
+\partpage{15}{A CHANGE OF LATTICE}{Keeping the full rational arrangement}
+Apply Theorem 5 over $\Q$ on every control summand. Use the resulting bases to define a single new lattice in $V$. Retain the original rational subspaces and take their intersections with the new lattice. This preserves every rational matrix-image rank. It is a genuine change of integral structure whenever the original decomposition fails. Any two such full lattices agree locally outside finitely many primes.
+
+\thm{Theorem 6}In this lattice the full index inequality holds for every row tuple drawn from the four inputs, including repetitions, and every integer column computation reaching full span. The same conclusion holds for the measured filtrations of Section 13 with the corresponding fibrewise change of lattice. If the original summands already pass the primitivity test of Theorem 5, the original lattice suffices.
+
+\emph{Proof.} Declare the chosen basis orthonormal. Write $H$ for log covolume in bits of the saturated lattice of a subspace. On a plane only the diagonal costs anything, at half a bit. Consequently a space of dimension fraction $u$ of the indicated form has
+\[
+               H(U)/D\le \tfrac12\min(u,1-u)\le\tfrac12 H_2(u).
+\]
+All kernel heights are nonnegative by integral exterior coordinates. The sufficient condition in [F, Theorem 6] now applies. For clarity, the recursive formula for the index of adjoining a column $v_i$ is
+\[
+       \bits I_i=H(S_{i-1})-H(S_i)-H(K_i)+\bits J_i,
+\]
+where $K_i$ is the kernel modulo the preceding span and $J_i$ the projected Jacobian off that kernel. The formula follows by extending an integral kernel basis and taking volumes. After summing, the initial heights are the only positive height terms. As in [F, Sections 10--11], row rescaling and Hadamard bound $\sum_i\bits J_i/D$ by the maximum log weight plus half the conditional column entropy. At its optimizer the gap to the full budget is at least $\sum_j H_2(u_j)/2$ by grouping entropy by rows.
+
+For the mixture the only other steps are full or zero. For any fixed list of cuts there are finitely many configurations. Average their allocations and use concavity of entropy to get the assertion for integrated ranks and losses. \qed
+
+\hd{What has changed}
+For the three-column computation, $R$ now has only unit nonzero Smith factors. The full normalized index cost drops to exactly $\rho$, coming from the explicit two in (2). The rational arrangement is identical. The new lattice changes some residue ranks and need not respect further tensor operations.
+
+\partpage{16}{SYMMETRY RIGIDITY}{Why identical copies cannot fix the lattice}
+There is a natural price for the repair. Consider the group $G$ generated independently at each tensor position by the integral matrices
+\[
+          U=\begin{pmatrix}0&-1\\1&-1\end{pmatrix},\qquad
+          T=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+They cycle and transpose the three unoriented lines. This is a symmetry of the family of all majority words. We impose it as an extra test on the lattice. We do not identify it with the renaming action in [L].
+
+\thm{Theorem 7}Take any number $d\ge1$ of identical copies of the rational arrangement and let $G$ act on $V\otimes\Q^d$ through the first factor. At every $p\ne3$, every $G$-stable full local lattice has the form
+\[
+                      \Z_p^{D}\otimes_{\Z_p} N_p
+\]
+in the original tensor coordinates, for some full lattice $N_p\subset\Q_p^d$. Thus every normalized residue rank and local index for the copied arrangement is unchanged at those primes. No such integral structure can satisfy the product bound on the tuple of Certificate 1.
+
+\emph{Proof.} Flatten the four $2$-by-$2$ matrices $I,U,T,UT$ in row order. Their determinant has absolute value three. Hence for $p\ne3$ their $\Z_p$-span is the whole matrix ring. Taking independent products at the $n$ sites gives every matrix unit $E_{ij}$ on the original $D$ tensor coordinates in the linear span of $G$.
+
+Let $\Lambda_p$ be stable. The diagonal units split it into its $D$ coordinate lattices in $\Q_p^d$. Applying $E_{ij}$ and $E_{ji}$ shows these are identical. Use their common basis on the multiplicity space. The four input lattices, their rational image saturations and their reductions now decompose into $d$ copies of the original calculation. Dimensions and lengths scale by $d$, cancelled by normalization. The budget is unchanged. Certificate 1 excludes $3$, so altering it cannot help. \qed
+
+\boxnote{The obstruction is to preserving this full factor action on a common lattice. Theorem 6 retains every rational relation among the selected inputs. Theorem 7 explains why a lattice adapted to those relations must give up some of the larger symmetry.}
+
+Allowing a different action on multiplicities, changing the rational family, or working with an abstract measured local model poses separate questions. The rigidity proof only concerns the indicated integral representations.
+
+
+\partpage{17}{AUDIT}{Reproducing the bounds}
+Use Python 3.10 or newer with assertions enabled. The two scripts in the \href{\repo/residue-ranks/source}{source directory} use integers and require only the standard library. Compare their standard output with the same-stem JSON files.
+\begin{quote}
+\ttfamily\small
+python3 -B certificate.py\\
+python3 -B checks.py
+\end{quote}
+
+\hd{Numerical enclosures}
+The certificate rounds each walk mass down at denominator $2^{48}$, using exact binomial recurrence. For a positive difference of two masses subtract one extra unit and take the positive part. Each omitted term in Section 11 is nonnegative. The cutoff is $1401$ for the first case and $3201$ for the second. Both endpoints of a difference must be within the cutoff. For fixed $p,a$ the program stores prefix sums over $t$ to evaluate a whole range by subtraction. It rounds $\bits p$ down at denominator $4096$ using the bit length of $p^{4096}$.
+
+For probability upper bounds the discarded mass is one minus the product of the retained masses, including both tails and rounding. This is added to the lower sum for $\delta$ or the pair agreement probability before making the comparisons. Decimal output is rounded down after the integer comparisons.
+
+\hd{Cross-checks}
+The checks use elimination on 216 raw incidence matrices with specified primes, including eight strict lower bounds. They test 1,273 choices of highest level in (7) across 10,942 output rows, check 45,450 further rows at the scales of Section 9, and compare 3,579 telescoped sums against the original floor expressions. These computations sample the formulas. The general results rely on the proofs above.
+
+\hd{Sources and prior work}
+{\small
+\textbf{[U]} Ulam.AI, \href{https://www.ulam.ai/archive/shtukas-over-spec-z.pdf}{\emph{Shtukas over Spec Z}}, Sections 4--6 and 15.
+\textbf{[L]} Alpöge, Anonymous and Claude, project 13, \href{https://math.mit.edu/~drew/alpoge-anon-claude/}{readable Lean edition and verification report}. See the accompanying \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/abc-reconstruction/residue-ranks/Sources.md}{pinned line guide} for [L1]--[L5].
+
+\textbf{[K]} MathSlop, \href{\repo/kernel-obstruction}{\emph{Four spaces break the bound}}, Sections 2--8.
+\textbf{[F]} MathSlop, \href{\repo/adelic-geometry}{\emph{One height across all primes}}, Sections 9--11.
+
+\textbf{[W]} For the classical inclusion matrix method see \href{https://arxiv.org/abs/0709.3144}{\emph{Inclusion Matrices and Chains}} and the Bier basis in \href{https://doi.org/10.1007/s10801-017-0791-1}{\emph{Resilience of ranks of higher inclusion matrices}}, Theorem 8.
+\textbf{[D]} See \href{https://arxiv.org/abs/1409.3820}{the survey of Lucas' theorem} for the digit formula.\par}
+\end{document}

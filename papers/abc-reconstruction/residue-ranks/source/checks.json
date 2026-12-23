@@ -1,0 +1,8 @@
+{
+  "raw_matrices": 216,
+  "strict_lower_bounds": 8,
+  "pascal_pivots": 1273,
+  "pascal_rows": 10942,
+  "higher_power_rows": 45450,
+  "endpoint_formula": 3579
+}

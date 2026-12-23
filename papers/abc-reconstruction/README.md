@@ -40,6 +40,12 @@ The next draft characterizes when local direct summands come from one rational p
 
 The unrestricted extension beyond 327 factors fails in the finite majority model. At most three distinct majority spaces work at every odd length. Four suffice for failure at 55,001 factors. The minimum number of positions using all three letters needed for failure grows on the order of the square root of the length. The first failing odd length remains open.
 
+## What survives reduction
+
+[Residue ranks and integral compatibility](residue-ranks/) · [PDF](residue-ranks/Reduction.pdf) · [Lean source guide](residue-ranks/Sources.md) · [Integer certificates](residue-ranks/source/certificate.py)
+
+The first reductions at 77 primes already exclude the 65,535-factor example. Exact independent Gaussian pair laws and Frobenius invariance can coexist with failure of the joint arithmetic estimate. Adapting the integral lattice restores the inequality on the four chosen inputs. A separate rigidity theorem explains which factor symmetries prevent that repair in the tensor model.
+
 ## Application to odd perfect numbers and learning
 
 [Where the prime factors go](cancellation/) · [PDF](cancellation/Prime-mergers.pdf) · [Exact checks](cancellation/source/checks.py)
