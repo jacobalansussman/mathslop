@@ -1,0 +1,7 @@
+FM38 half-index square-bridge checks: PASS
+half-index identities/gcd checks: 1000
+eligible prime-index valuation checks through 5000: 159
+sqrt-height ratios at m=1999: x=0.681250038633, z=0.896575472168
+prime-index pairs without a factor <100000 in either coordinate: 32 of 159
+uncovered indices: [277, 457, 541, 577, 661, 937, 1117, 1129, 1297, 1381, 1657, 1777, 1861, 2029, 2161, 2341, 2377, 2389, 2689, 2917, 3049, 3061, 3109, 3169, 3457, 3469, 3541, 3697, 4549, 4597, 4657, 4789]
+scope: finite exact checks; no formal verification or OPN claim
