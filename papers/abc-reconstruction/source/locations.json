@@ -1,0 +1,299 @@
+[
+  {
+    "repo": "AndrewVSutherland/alpoge-anon-claude",
+    "rev": "91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14",
+    "path": "projects/13-abc-number-fields/src/P/Framework/SubmoduleSystems/MeasuredSystems/SystemsOfSubmodules.lean",
+    "line": 13,
+    "needle": "structure SubmoduleSystem",
+    "claim": "Admissible subspaces, matrix images and preimages",
+    "blob": "cf23c287222ef74b060eff608e7c47187c0dbc27"
+  },
+  {
+    "repo": "AndrewVSutherland/alpoge-anon-claude",
+    "rev": "91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14",
+    "path": "projects/13-abc-number-fields/src/P/Framework/SubmoduleSystems/MeasuredSystems/MeasuredSubmoduleSystem.lean",
+    "line": 18,
+    "needle": "rel_map :",
+    "claim": "Relative dimension under a matrix",
+    "blob": "f6460d8d7d554703fe822e475d36ed8800dc8898"
+  },
+  {
+    "repo": "AndrewVSutherland/alpoge-anon-claude",
+    "rev": "91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14",
+    "path": "projects/13-abc-number-fields/src/P/Framework/SubmoduleSystems/MeasuredSystems/FiniteMassSubmoduleSystemSub.lean",
+    "line": 22,
+    "needle": "theorem rank_sup_add_rank_inf",
+    "claim": "Modular rank, strict monotonicity and the rank metric",
+    "blob": "50211b9f575d84d8ece0f49de90920fd40ff989a"
+  },
+  {
+    "repo": "AndrewVSutherland/alpoge-anon-claude",
+    "rev": "91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14",
+    "path": "projects/13-abc-number-fields/src/P/Framework/GaussianModelRealization/GaussianModels/GaussianGeometry.lean",
+    "line": 23,
+    "needle": "structure GaussianGeometry",
+    "claim": "Gaussian filtration data and rank one normalization",
+    "blob": "2a2200eb5e08065a2ec613b735f8cf301bfef2dd"
+  },
+  {
+    "repo": "AndrewVSutherland/alpoge-anon-claude",
+    "rev": "91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14",
+    "path": "projects/13-abc-number-fields/src/P/Framework/GaussianModels/StepRankIntegrals/ArithmeticGaussianGeometry.lean",
+    "line": 26,
+    "needle": "structure ArithmeticGaussianGeometry",
+    "claim": "Global model, places, prime defect and reduction",
+    "blob": "2cc59addd4bfb3ada1e51050e24bd4600a1b2f95"
+  },
+  {
+    "repo": "AndrewVSutherland/alpoge-anon-claude",
+    "rev": "91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14",
+    "path": "projects/13-abc-number-fields/src/P/Framework/GaussianModels/StepRankIntegrals/ArithmeticGaussianGeometry.lean",
+    "line": 58,
+    "needle": "red_directSum :",
+    "claim": "Reduction commutes with direct sums",
+    "blob": "2cc59addd4bfb3ada1e51050e24bd4600a1b2f95"
+  },
+  {
+    "repo": "AndrewVSutherland/alpoge-anon-claude",
+    "rev": "91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14",
+    "path": "projects/13-abc-number-fields/src/P/AbcPolynomialMethod/AllDegreesAbc/ScalarColumnImage.lean",
+    "line": 22,
+    "needle": "def PrimesMatrixCondition",
+    "claim": "Frobenius acts on every entry of the testing matrix",
+    "blob": "cecf32d35db51ecf3e74e3982a029f3726d88bac"
+  },
+  {
+    "repo": "AndrewVSutherland/alpoge-anon-claude",
+    "rev": "91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14",
+    "path": "projects/13-abc-number-fields/src/P/GaussianGeometryMethod/AllDegreesFormSteps/SchemeBranchSmoothCurveIntegralData.lean",
+    "line": 57,
+    "needle": "theorem transferHeightTransfer",
+    "claim": "A height transfer consumes existence of a model with the symmetry",
+    "blob": "e6b01521054d34b9402b8e07f5778674854d850a"
+  },
+  {
+    "repo": "AndrewVSutherland/alpoge-anon-claude",
+    "rev": "91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14",
+    "path": "projects/13-abc-number-fields/src/P/NumberFieldAbc/NumberFieldGaussianGeometry/LinLtOrGe.lean",
+    "line": 22,
+    "needle": "theorem boundedDegreeResRed_2",
+    "claim": "Application to the bounded-degree calculation",
+    "blob": "2657c8b5cc355e82a39e8afed0da998a8035654e"
+  },
+  {
+    "repo": "AndrewVSutherland/alpoge-anon-claude",
+    "rev": "91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14",
+    "path": "projects/11-abc-roth-subspace-class-groups/src/Statements/AbcInequalityRationalsProved.lean",
+    "line": 16,
+    "needle": "theorem AbcInequalityRationalsProof.theoremProved",
+    "claim": "Separate rational endpoint of project 11",
+    "blob": "2c89ebaffac0f59b33291afd6d6219f4cef53f25"
+  },
+  {
+    "repo": "AndrewVSutherland/alpoge-anon-claude",
+    "rev": "91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14",
+    "path": "projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod/AbcOverRationals/RationalAbcTheorem.lean",
+    "line": 35,
+    "needle": "theorem abcInequalityRationals",
+    "claim": "Assembly for the rational inequality",
+    "blob": "8660759994ddf59dac5be9476ea7d6e25637e4c6"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Seed/Main.lean",
+    "line": 116,
+    "needle": "theorem hasNonTreeFunctional",
+    "claim": "Non-tree wire metric",
+    "blob": "8022616a73f5cf2a9b8df1010061312ce08728ed"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Model/Geodesic/Main.lean",
+    "line": 133,
+    "needle": "theorem exists_obeysLiouville",
+    "claim": "Geodesic functional and Liouville bound",
+    "blob": "aa062e99337535bca98fbf61dfd436cc6723c86c"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Model/Gaussian/Main.lean",
+    "line": 134,
+    "needle": "theorem LocalLogVolumeFamily.nonempty",
+    "claim": "Local log volumes",
+    "blob": "022a08bbd2d702de5033b4f5660cab322a13ba58"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Model/Adelic/Defs.lean",
+    "line": 52,
+    "needle": "structure AdelicModel",
+    "claim": "Lattices and the three height laws",
+    "blob": "e0d617df2596025294078d3ff1f53dca724eaff9"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Model/Adelic/Main.lean",
+    "line": 83,
+    "needle": "theorem AdelicModel.nonempty",
+    "claim": "Existence over number fields",
+    "blob": "3fa51d91a70f6031f9899b9ad20d094fca2ccb76"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/ModP/SpectralMeasure/Main.lean",
+    "line": 105,
+    "needle": "theorem exists_spectralMeasure",
+    "claim": "A spectral measure for digit weights",
+    "blob": "c07c4e82beddc816e365632fd2e15393d3662891"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Lift/FullNorm/Main.lean",
+    "line": 476,
+    "needle": "theorem HasFullNorm.reduce_digitPoint",
+    "claim": "Reduction of the lifted point at full norm",
+    "blob": "4905284f979479daa791f36ccc79f4a1121e0afc"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/WittVanishing/Main.lean",
+    "line": 166,
+    "needle": "theorem Atlas.exists_vanishingChain",
+    "claim": "Passage to characteristic p",
+    "blob": "e19487b936329faa356306781265f42539f3faaa"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Vojta/Abc/Chart.lean",
+    "line": 54,
+    "needle": "structure Chart",
+    "claim": "Permitted centres and integer exponents",
+    "blob": "c2ff188a1104b82751a4c9c5adb443ad25a55147"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Vojta/Abc/Chart.lean",
+    "line": 98,
+    "needle": "def poleExponent",
+    "claim": "Denominator in a chart",
+    "blob": "c2ff188a1104b82751a4c9c5adb443ad25a55147"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Vojta/Abc/WittVanishingOnLine.lean",
+    "line": 88,
+    "needle": "structure ImitatesDifferential",
+    "claim": "Valuation test in the two-coordinate obstruction",
+    "blob": "db3dfd92c87d259bc21dd501b2cbe527e8acda26"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Vojta/Abc/WittVanishingOnLine.lean",
+    "line": 637,
+    "needle": "theorem mul_absLogHeight₁_lt_mul_logRadical_add",
+    "claim": "Conversion of differential cost to a radical bound",
+    "blob": "db3dfd92c87d259bc21dd501b2cbe527e8acda26"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Vojta/Abc/SlopeTwo.lean",
+    "line": 160,
+    "needle": "theorem exists_cubic",
+    "claim": "Two-centre support restrictions",
+    "blob": "ad6d16f2a59c5919236c909ff560a55340f631cd"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Vojta/Abc/AuxiliaryPolynomial.lean",
+    "line": 92,
+    "needle": "theorem exists_isAuxiliary_two_pow",
+    "claim": "Growing depth with a bounded weight surplus",
+    "blob": "50b5eac1dd330be1306a3d41eb997fbdcbcf5e91"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Vojta/Abc/SlopeOne.lean",
+    "line": 174,
+    "needle": "theorem abc_inequality_slope_one",
+    "claim": "Explicit slope-one theorem",
+    "blob": "bf2489a4c4de1a6bea2f4fce921dc434f3388647"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/Theorems/Abc.lean",
+    "line": 38,
+    "needle": "theorem abc_finite",
+    "claim": "Classical finiteness statement",
+    "blob": "b7d50af946e210d077649c5c89e03879bf61d4c8"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Zeta/CastelnuovoSeveri.lean",
+    "line": 111,
+    "needle": "theorem exists_castelnuovoSeveri",
+    "claim": "Prime correlation inequality",
+    "blob": "d715a4e527846c935b31a8eec0752024905ec5a8"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Vojta/TangentVectors/Main.lean",
+    "line": 291,
+    "needle": "theorem hasBoundedHeightRelation_or_hasShortFamily ",
+    "claim": "Short tangent alternative",
+    "blob": "28176c2307e259d4a8008f1218126536510f2c4e"
+  },
+  {
+    "repo": "lsernau/abc-lean",
+    "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "path": "src/New/Vojta/Derivations/Main.lean",
+    "line": 146,
+    "needle": "theorem exists_arithmeticDerivations",
+    "claim": "Bounded relations and tangent vectors",
+    "blob": "33b9457f6f7bfa86c4fe3145360259172d432de7"
+  },
+  {
+    "repo": "openai/math",
+    "rev": "d8a83e95f2784780115951f4e26343f0de305676",
+    "path": "lean/OAI/NumberTheory/ABC/Main.lean",
+    "line": 63,
+    "needle": "theorem abc ",
+    "claim": "Classical abc endpoint",
+    "blob": "fe9a60fa35e0bef290d18abef6be023a296c2cd2"
+  },
+  {
+    "repo": "openai/math",
+    "rev": "d8a83e95f2784780115951f4e26343f0de305676",
+    "path": "preprints/The-abc-conjecture-December-11-2026/build/main.tex",
+    "line": 703,
+    "needle": "\\section{A finite obstruction",
+    "claim": "Integral probes, Witt coordinates and jets",
+    "blob": "c6e8f56d4b1fc5666b332365ca69c2824d4130ac"
+  },
+  {
+    "repo": "openai/math",
+    "rev": "d8a83e95f2784780115951f4e26343f0de305676",
+    "path": "preprints/The-abc-conjecture-December-11-2026/build/main.tex",
+    "line": 3412,
+    "needle": "\\section{Arithmetic tensor geometry}",
+    "claim": "Arithmetic tensor geometry in the direct route",
+    "blob": "c6e8f56d4b1fc5666b332365ca69c2824d4130ac"
+  }
+]
