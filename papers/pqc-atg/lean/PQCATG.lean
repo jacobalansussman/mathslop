@@ -55,6 +55,10 @@ public import PQCATG.L2BallVsCubeBarrier
 public import PQCATG.SignProblemMCBarrier
 public import PQCATG.Secp256k1SexticTwists
 public import PQCATG.CoppersmithSemaevGLV
+public import PQCATG.ConcreteSecp256k1Budget
+public import PQCATG.BitcoinFp12CRTHarvest
+public import PQCATG.CubicMetaplecticBarrier
+public import PQCATG.SerreTatePadicAndAGPWidth
 
 @[expose] public section
 

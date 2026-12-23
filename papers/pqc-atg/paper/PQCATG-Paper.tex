@@ -27,7 +27,7 @@
 \maketitle
 
 \begin{abstract}
-We present a unified, machine-verified study of algebraic cryptanalysis, side-channel masking boundaries, and representation-geometric storage barriers across NIST Round 2/3 post-quantum signature candidates (\textbf{MAYO}, \textbf{UOV}, \textbf{SNOVA}, \textbf{QR-UOV}, \textbf{MEDS}, \textbf{ALTEQ}, \textbf{SQIsign2D / SQIsignHD / FESTA}, \textbf{FAEST / MQOM / SDitH}), ZK-friendly algebraic hashes (\textbf{Poseidon / Poseidon2 / Anemoi / Griffin / MiMC}), and elliptic-curve discrete logarithms (\textbf{ECDLP / secp256k1}). Every core theorem is formalized in Lean~4 (\texttt{v4.37.1}, Mathlib \texttt{58f6e1ab}) across 55 submodules plus root export (8,272 lines, every module $\le 300$ lines, 270 audited headline theorems) with zero \texttt{sorry}, zero custom axioms, strict \texttt{-DautoImplicit=false -DwarningAsError=true}, and independent fresh kernel replay via \texttt{leanchecker --verbose --fresh PQCATG}. Fifty-eight Python standard-library experiments (plus a compiled C99 NIST-I \texttt{fp2} benchmark) reproduce every finite-field, Hilbert-series, side-channel, CF-TVLA, 4D \texttt{SQIsignHD}, DL-SCA neural-HNP, ZK-hash, Lyapunov proof-pairing, MPCitH DP, $O(p^{2/5}\log p)$ wrap-free triple, and $L_\ell[1/2, 2]$ 4-island classical / 38-qubit hybrid test.
+We present a unified, machine-verified study of algebraic cryptanalysis, side-channel masking boundaries, and representation-geometric storage barriers across NIST Round 2/3 post-quantum signature candidates (\textbf{MAYO}, \textbf{UOV}, \textbf{SNOVA}, \textbf{QR-UOV}, \textbf{MEDS}, \textbf{ALTEQ}, \textbf{SQIsign2D / SQIsignHD / FESTA}, \textbf{FAEST / MQOM / SDitH}), ZK-friendly algebraic hashes (\textbf{Poseidon / Poseidon2 / Anemoi / Griffin / MiMC}), and elliptic-curve discrete logarithms (\textbf{ECDLP / secp256k1}). Every core theorem is formalized in Lean~4 (\texttt{v4.37.1}, Mathlib \texttt{58f6e1ab}) across 59 submodules plus root export (8,609 lines, every module $\le 300$ lines, 290 audited headline theorems) with zero \texttt{sorry}, zero custom axioms, strict \texttt{-DautoImplicit=false -DwarningAsError=true}, and independent fresh kernel replay via \texttt{leanchecker --verbose --fresh PQCATG}. Sixty-two Python standard-library experiments (plus a compiled C99 NIST-I \texttt{fp2} benchmark) reproduce every finite-field, Hilbert-series, side-channel, CF-TVLA, 4D \texttt{SQIsignHD}, DL-SCA neural-HNP, ZK-hash, Lyapunov proof-pairing, MPCitH DP, $O(p^{2/5}\log p)$ wrap-free triple, and $L_\ell[1/2, 2]$ concrete 2D CM / $\mathbb{F}_{p^{16}}$ CRT / cubic metaplectic / Serre--Tate $p$-adic test.
 
 \medskip
 \noindent\textbf{Honest security verdict.} None of the active NIST Round 2/3 public-key parameter sets (MAYO-1/2/3/5, QR-UOV, odd-prime SNOVA Round 3, generic MEDS, generic ALTEQ $n \ge 13$, unmasked SQIsign2D/FESTA) are broken by our results. Instead, applying the bidirectional compression--compatibility--impossibility framework ($L \le C^* \le U$), we establish sharp, kernel-verified boundaries separating what fails from what holds:
@@ -45,12 +45,12 @@ We present a unified, machine-verified study of algebraic cryptanalysis, side-ch
 Modern post-quantum cryptanalysis and side-channel hardening increasingly rely on delicate multilinear identities---exterior-algebra wedge syzygies, characteristic-2 divided powers, level-2 genus-2 Riemann theta transformations, matrix-space filtrations, and information-theoretic cut dualities---where subtle sign, characteristic, or caching errors can invalidate an entire security claim. In this work we apply three families of algebraic and representation-geometric tools developed in the \texttt{mathslop} program (\texttt{recursive-atg}, \texttt{endbit}, and \texttt{geometry-of-representations}) to active NIST PQC signature candidates and elliptic-curve cryptography, certifying every algebraic theorem inside the Lean~4 kernel.
 
 \paragraph{Zero-cheat formal verification standard.}
-All 55 submodules under \texttt{papers/pqc-atg/lean/PQCATG/} satisfy:
+All 59 submodules under \texttt{papers/pqc-atg/lean/PQCATG/} satisfy:
 \begin{enumerate}
-  \item Every module is $\le 300$ lines (8,272 lines total across 56 files including \texttt{PQCATG.lean}).
+  \item Every module is $\le 300$ lines (8,609 lines total across 60 files including \texttt{PQCATG.lean}).
   \item Zero \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_by}, or \texttt{native\_decide}.
-  \item Clean compilation under \texttt{lean -DautoImplicit=false -DwarningAsError=true} on all 56 files.
-  \item \texttt{\#print axioms} on all 270 headline theorems depends exclusively on standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} (or subsets).
+  \item Clean compilation under \texttt{lean -DautoImplicit=false -DwarningAsError=true} on all 60 files.
+  \item \texttt{\#print axioms} on all 290 headline theorems depends exclusively on standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} (or subsets).
   \item Full independent kernel replay via \texttt{lake env leanchecker --verbose --fresh PQCATG} exits~0.
 \end{enumerate}
 
@@ -235,10 +235,14 @@ Connecting \texttt{mathslop}'s neural-network / transformer parallels directly t
   \item \textbf{Classical Steelman \#2: 4th Classical Simulation Barrier — Exponential Monte Carlo Sign Problem (\texttt{SignProblemMCBarrier}, \texttt{bridge43}):} Positive Gaussian sums have $\Xi = 1.000$, while real \texttt{secp256k1} EC-WHT sums hit $\Xi = 6.03 \to 77.23$ ($\Xi^2 = 5{,}965 = 1.46 \times 2^{12}$; live $M=256$ MC at $r=8$ still $279\%$ error) — closing all FOUR classical simulation walls (Pfaffian + MPS + Stabilizer + Sign Problem)!
   \item \textbf{Classical Steelman \#5: Real 256-Bit Bitcoin \texttt{secp256k1} 6-Twist CRT Audit (\texttt{Secp256k1SexticTwists}, \texttt{bridge44}):} Factors all six actual 256-bit Bitcoin \texttt{secp256k1} sextic twists ($4p = t^2 + 3s^2$, $\sum N_i = 6(p+1)$), harvesting $29.86$ free CRT bits in $\mathbb{F}_{p^2}$ and $84.68/256$ bits across all 6 twists ($[7, 13, 199, 3319, 10903, 18979, 22639, 109903] \equiv 1 \pmod 3$), still $171$ bits short of $256$.
   \item \textbf{Classical Steelmen \#3 \& \#6: Coppersmith $1/2^{m-2} < 1/(m-1)$ Semaev Wall \& $C_3$ GLV Covariance (\texttt{CoppersmithSemaevGLV}, \texttt{bridge45}):} Proves $m-1 < 2^{m-2}$ for ALL $m \ge 4$ (exponential Coppersmith collision $1/4<1/3, 1/8<1/4, \dots$; $50/50$ exact Vieta 4-point parabolas verified), exact diagonal $C_3$ covariance $f_3(\omega x_1, \omega x_2, \omega x_3) = \omega f_3$ ($200/200$), and explicit counterexample breaking individual $u_i = x_i^3$ ($200/200$, degree $4 \to 12$).
+  \item \textbf{Path 1A: Exact Concrete \texttt{secp256k1} Bit-Budget Stack (\texttt{ConcreteSecp256k1Budget}, \texttt{bridge46}):} Stacks 2D CM ($k=2$), Eisenstein $A_2$ hex packing ($-0.2075d$, area$^2 = 3/4 < 1$), 6-fold global CM ($-2.58$ bits), and Pad\'e $[5/5]$/FP4 ($c_{\mathrm{prec}}=8$), cutting \texttt{secp256k1} from $159.94 \to 136.79$ bits ($-23.15$ bits) while proving even the unachievable $c_{\mathrm{prec}}=0$ floor stays $128.79 > 128$ ($+2.08$ bits above GLV Pollard's rho $126.71$). Classical crossover drops to $n^* = 265/299/338$ bits (beating P-384 by $-22.20$ bits and P-521 by $-62.06$ bits!).
+  \item \textbf{Path 1B: Real Bitcoin \texttt{secp256k1} Degree-16 Cyclotomic CRT Harvest (\texttt{BitcoinFp12CRTHarvest}, \texttt{bridge47}):} Extends real Bitcoin \texttt{secp256k1} Frobenius cyclotomic norms $C_k = \Phi_k(\alpha)\Phi_k(\bar\alpha)$ up to $k=16$ ($\sum \varphi(k)=80$), proving $\#E(\mathbb{F}_{p^4}) = \#E(\mathbb{F}_{p^2}) \cdot C_4$ and discovering that Bitcoin crosses $256$ full bits of smooth $r \equiv 1 \pmod 3$ auxiliary torsion ($\le 500{,}000$) at exact degree $D^* = 14$ ($265.27$ bits; $293.75$ by deg~16), with $\gcd(n, C_k)=1$ (zero direct Pohlig--Hellman leak, yet tiny $\mathbb{F}_{p^{14}}$ CRT basis!).
+  \item \textbf{Path 2A: Cubic ($k=3$) \& Higher-Degree Metaplectic Kernel Barrier (\texttt{CubicMetaplecticBarrier}, \texttt{bridge48}):} Proves $(k(n/d)+\beta d)^2 \ge 4k\beta n$ (locking $\alpha=1/2$ and worsening the constant by $\sqrt{k/2}$), verifying exact cubic Gauss sums $|g_3(p)| = \sqrt{p}$ ($4.34 \times 10^{-16}$), slow algebraic Airy tails $|\xi|^{-1/4}$ vs.\ Gaussian $e^{-\pi\xi^2}$, and a $+31.94$-bit cubic penalty on \texttt{secp256k1} ($133.24 \to 165.18$) — proving $k=2$ is uniquely optimal!
+  \item \textbf{Path 2B: Canonical Serre--Tate $p$-Adic Lift Obstruction \& AGP Width Discovery (\texttt{SerreTatePadicAndAGPWidth}, \texttt{bridge49}):} Verifies Smart's anomalous attack ($42/42 = 100\%$ on $\mathbb{F}_{43}$) alongside the universal non-anomalous Mazur--Tate zero-leak theorem $\ell \cdot P_{\mathrm{can}} = 0 \implies L(\ell \cdot (k P_{\mathrm{can}} + \varepsilon)) = L(\ell \cdot \varepsilon)$ ($50/50$ exact zero leak on $y^2=x^3+7 \pmod{67^3}$, $\ell=79$), plus AGP Note 2/3 rank separation: Eisenstein $A_2$ shell matrix collapses to rank $1/6$ ($6\times$) while ECDLP $x(kP)$ hits full Hankel rank $20/20$!
 \end{enumerate}
 
 \section{Complete Lean 4 Verification Manifest}
-Table~\ref{tab:manifest} lists all 55 verified submodules in \texttt{PQCATG} (plus \texttt{PQCATG.lean}, 67 lines), totaling 8,272 lines and 270 audited headline theorems.
+Table~\ref{tab:manifest} lists all 59 verified submodules in \texttt{PQCATG} (plus \texttt{PQCATG.lean}, 71 lines), totaling 8,609 lines and 290 audited headline theorems.
 
 \begin{table}[h]
 \centering
@@ -302,9 +306,13 @@ Lean 4 Module & Lines & Headline Verified Theorems (Count) \\
 \texttt{SignProblemMCBarrier.lean} & 95 & Pos $\Xi=1$, triangle $\Xi\ge 1$, MC var, $\Omega(2^r)$, 4-island witness (5) \\
 \texttt{Secp256k1SexticTwists.lean} & 90 & 6-twist sum $6(p+1)$, $\mathbb{F}_{p^2}$ prod, parity, 8 BTC primes, 84.7/256 (5) \\
 \texttt{CoppersmithSemaevGLV.lean} & 119 & $m-1<2^{m-2}$, $1/2^{m-2}<1/(m-1)$, diag $C_3$, indiv break, Vieta 4pt (5) \\
+\texttt{ConcreteSecp256k1Budget.lean} & 90 & $A_2$ area$^2=3/4$, GLV rho $126.71$, stack $-23.15$b, $c_p=0>128$, $n^*=265$ (5) \\
+\texttt{BitcoinFp12CRTHarvest.lean} & 77 & Frob $t_3$, deg-4 $C_4$ factor, $\sum\varphi=80$, 19 BTC primes, $D^*=14>256$ (5) \\
+\texttt{CubicMetaplecticBarrier.lean} & 83 & Deg-$k$ AM--GM $4k\beta n$, $\sqrt{k/2}$ worse, $k=2$ opt, Weyl, $+31.9$b cubic (5) \\
+\texttt{SerreTatePadicAndAGPWidth.lean} & 83 & Smart recovery, $\ell P_{\mathrm{can}}=0$ 0-leak, gcd, $A_2$ rank 1, 20/20 Hankel (5) \\
 \bottomrule
 \end{tabular}
-\caption{Complete verified \texttt{PQCATG} Lean 4 suite (55 submodules + 67-line root = 8,272 lines; 270 audited theorems; \texttt{leanchecker --verbose --fresh PQCATG} exit~0).}
+\caption{Complete verified \texttt{PQCATG} Lean 4 suite (59 submodules + 71-line root = 8,609 lines; 290 audited theorems; \texttt{leanchecker --verbose --fresh PQCATG} exit~0).}
 \label{tab:manifest}
 \end{table}
 

@@ -1,7 +1,10 @@
 === 1. Lake build ===
-✔ [4253/4257] Built PQCATG.Secp256k1SexticTwists (1.6s)
-✔ [4255/4257] Built PQCATG (1.4s)
-Build completed successfully (4257 jobs).
+✔ [4255/4265] Built PQCATG.ConcreteSecp256k1Budget (1.0s)
+✔ [4257/4265] Built PQCATG.SerreTatePadicAndAGPWidth (1.0s)
+✔ [4259/4265] Built PQCATG.BitcoinFp12CRTHarvest (1.2s)
+✔ [4261/4265] Built PQCATG.CubicMetaplecticBarrier (1.3s)
+✔ [4263/4265] Built PQCATG (1.2s)
+Build completed successfully (4265 jobs).
 === 2. Zero-cheat token scan ===
 ZERO cheat tokens found.
 === 3. Strict -DautoImplicit=false -DwarningAsError=true ===
@@ -60,6 +63,10 @@ ZERO cheat tokens found.
   Checking PQCATG/SignProblemMCBarrier.lean ...
   Checking PQCATG/Secp256k1SexticTwists.lean ...
   Checking PQCATG/CoppersmithSemaevGLV.lean ...
+  Checking PQCATG/ConcreteSecp256k1Budget.lean ...
+  Checking PQCATG/BitcoinFp12CRTHarvest.lean ...
+  Checking PQCATG/CubicMetaplecticBarrier.lean ...
+  Checking PQCATG/SerreTatePadicAndAGPWidth.lean ...
   Checking PQCATG.lean ...
 === 4. #print axioms audit ===
 'PQCATG.BlindKummerIsogeny.kummer_blind_v4_sign_scale_invariant' depends on axioms: [propext,
@@ -576,6 +583,32 @@ ZERO cheat tokens found.
 'PQCATG.CoppersmithSemaevGLV.secp256k1_semaev_f3_diagonal_c3_covariant' depends on axioms: [propext, Quot.sound]
 'PQCATG.CoppersmithSemaevGLV.secp256k1_semaev_f3_individual_c3_breaks' depends on axioms: [propext]
 'PQCATG.CoppersmithSemaevGLV.parabola_vieta_four_root_sum' depends on axioms: [propext, Quot.sound]
+'PQCATG.ConcreteSecp256k1Budget.eisenstein_a2_area_strict_lt_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.ConcreteSecp256k1Budget.glv_rho_target_below_128' does not depend on any axioms
+'PQCATG.ConcreteSecp256k1Budget.concrete_2d_cm_stack_monotonic' does not depend on any axioms
+'PQCATG.ConcreteSecp256k1Budget.zero_cost_oracle_floor_beats_rho' does not depend on any axioms
+'PQCATG.ConcreteSecp256k1Budget.classical_crossover_window_witness' does not depend on any axioms
+'PQCATG.BitcoinFp12CRTHarvest.frobenius_trace_deg2_deg3' depends on axioms: [propext, Quot.sound]
+'PQCATG.BitcoinFp12CRTHarvest.cyclotomic_deg4_order_factorization' depends on axioms: [propext, Quot.sound]
+'PQCATG.BitcoinFp12CRTHarvest.cyclotomic_totient_sums_exact' does not depend on any axioms
+'PQCATG.BitcoinFp12CRTHarvest.bitcoin_fp16_new_primes_one_mod_three' does not depend on any axioms
+'PQCATG.BitcoinFp12CRTHarvest.bitcoin_fp14_crosses_256_bits' does not depend on any axioms
+'PQCATG.CubicMetaplecticBarrier.degree_k_am_gm_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.CubicMetaplecticBarrier.higher_degree_worsens_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.CubicMetaplecticBarrier.quadratic_minimal_among_ge_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.CubicMetaplecticBarrier.weyl_exponent_degrades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.CubicMetaplecticBarrier.cubic_vs_quadratic_secp256k1_witness' does not depend on any axioms
+'PQCATG.SerreTatePadicAndAGPWidth.anomalous_padic_log_recovers_k' depends on axioms: [propext]
+'PQCATG.SerreTatePadicAndAGPWidth.serre_tate_torsion_lift_zero_leak' depends on axioms: [propext]
+'PQCATG.SerreTatePadicAndAGPWidth.anomalous_vs_nonanomalous_gcd' does not depend on any axioms
+'PQCATG.SerreTatePadicAndAGPWidth.eisenstein_a2_sixfold_minors_vanish' depends on axioms: [propext]
+'PQCATG.SerreTatePadicAndAGPWidth.serre_tate_and_agp_separation_witness' does not depend on any axioms
 === 5. Fresh independent kernel replay (leanchecker) ===
 replaying PQCATG with --fresh
 === ALL VERIFICATION CHECKS PASSED ===

@@ -70,6 +70,10 @@ for f in \
   PQCATG/SignProblemMCBarrier.lean \
   PQCATG/Secp256k1SexticTwists.lean \
   PQCATG/CoppersmithSemaevGLV.lean \
+  PQCATG/ConcreteSecp256k1Budget.lean \
+  PQCATG/BitcoinFp12CRTHarvest.lean \
+  PQCATG/CubicMetaplecticBarrier.lean \
+  PQCATG/SerreTatePadicAndAGPWidth.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -350,6 +354,26 @@ import PQCATG
 #print axioms PQCATG.CoppersmithSemaevGLV.secp256k1_semaev_f3_diagonal_c3_covariant
 #print axioms PQCATG.CoppersmithSemaevGLV.secp256k1_semaev_f3_individual_c3_breaks
 #print axioms PQCATG.CoppersmithSemaevGLV.parabola_vieta_four_root_sum
+#print axioms PQCATG.ConcreteSecp256k1Budget.eisenstein_a2_area_strict_lt_square
+#print axioms PQCATG.ConcreteSecp256k1Budget.glv_rho_target_below_128
+#print axioms PQCATG.ConcreteSecp256k1Budget.concrete_2d_cm_stack_monotonic
+#print axioms PQCATG.ConcreteSecp256k1Budget.zero_cost_oracle_floor_beats_rho
+#print axioms PQCATG.ConcreteSecp256k1Budget.classical_crossover_window_witness
+#print axioms PQCATG.BitcoinFp12CRTHarvest.frobenius_trace_deg2_deg3
+#print axioms PQCATG.BitcoinFp12CRTHarvest.cyclotomic_deg4_order_factorization
+#print axioms PQCATG.BitcoinFp12CRTHarvest.cyclotomic_totient_sums_exact
+#print axioms PQCATG.BitcoinFp12CRTHarvest.bitcoin_fp16_new_primes_one_mod_three
+#print axioms PQCATG.BitcoinFp12CRTHarvest.bitcoin_fp14_crosses_256_bits
+#print axioms PQCATG.CubicMetaplecticBarrier.degree_k_am_gm_lower_bound
+#print axioms PQCATG.CubicMetaplecticBarrier.higher_degree_worsens_constant
+#print axioms PQCATG.CubicMetaplecticBarrier.quadratic_minimal_among_ge_two
+#print axioms PQCATG.CubicMetaplecticBarrier.weyl_exponent_degrades
+#print axioms PQCATG.CubicMetaplecticBarrier.cubic_vs_quadratic_secp256k1_witness
+#print axioms PQCATG.SerreTatePadicAndAGPWidth.anomalous_padic_log_recovers_k
+#print axioms PQCATG.SerreTatePadicAndAGPWidth.serre_tate_torsion_lift_zero_leak
+#print axioms PQCATG.SerreTatePadicAndAGPWidth.anomalous_vs_nonanomalous_gcd
+#print axioms PQCATG.SerreTatePadicAndAGPWidth.eisenstein_a2_sixfold_minors_vanish
+#print axioms PQCATG.SerreTatePadicAndAGPWidth.serre_tate_and_agp_separation_witness
 EOF
 lake env lean "$TMP_AX"
 

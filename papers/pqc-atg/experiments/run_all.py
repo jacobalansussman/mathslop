@@ -58,6 +58,10 @@ import bridge42_l2_ball_vs_cube_audit
 import bridge43_sign_problem_monte_carlo_barrier
 import bridge44_secp256k1_real_twist_crt_audit
 import bridge45_coppersmith_f4_and_glv_semaev
+import bridge46_concrete_secp256k1_bit_budget
+import bridge47_bitcoin_secp256k1_fp12_crt
+import bridge48_cubic_metaplectic_weyl_audit
+import bridge49_serre_tate_padic_and_agp_width
 
 
 def main():
@@ -119,7 +123,11 @@ def main():
     bridge43_sign_problem_monte_carlo_barrier.main()
     bridge44_secp256k1_real_twist_crt_audit.main()
     bridge45_coppersmith_f4_and_glv_semaev.main()
-    print("\nALL 58 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-45) PASSED.")
+    bridge46_concrete_secp256k1_bit_budget.main()
+    bridge47_bitcoin_secp256k1_fp12_crt.main()
+    bridge48_cubic_metaplectic_weyl_audit.main()
+    bridge49_serre_tate_padic_and_agp_width.main()
+    print("\nALL 62 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-49) PASSED.")
 
 
 if __name__ == "__main__":
