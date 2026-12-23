@@ -1,0 +1,7 @@
+Euler pairs Q <= 200000: 21888, odd order 2863, t >= 2 among odd 183, min d-3t 6
+Full reciprocal cofactor examples: 467
+Factored local divisor sums: 174, high regular nonsplit 28
+Rational intervals: roots, frame, gains at 3, height constants and 4/5 threshold passed
+Exponent-account endpoints: 123200, denominator clipping tests 9399
+Branching recurrence: 10 levels, 2047 vertices passed
+All finite checks passed.
