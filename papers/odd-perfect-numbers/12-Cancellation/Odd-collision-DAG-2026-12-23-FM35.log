@@ -1,0 +1,7 @@
+FM35 odd-collision DAG checks: PASS
+2-adic row congruences: 2988
+odd-exponent lifting cases: 49900
+joint fan-in LCM identities: 200
+finite exact cycle stress tests: 50000
+verified rows: sigma(13^2)=3*61 and sigma(11^4)=5*3221
+scope: exact finite algebra; no realizability, formal, or OPN claim
