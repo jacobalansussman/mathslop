@@ -1,0 +1,355 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.94in,right=0.94in,top=1.01in,bottom=0.96in,headheight=15pt,headsep=17pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\usepackage{libertine,newtxmath}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182B3D}
+\definecolor{teal}{HTML}{006D66}
+\definecolor{rust}{HTML}{9B4319}
+\definecolor{wash}{HTML}{E7F5F1}
+\definecolor{shade}{HTML}{516374}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={How can a learner find the right tests?},pdfauthor={MathSlop | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{teal}\footnotesize MATHSLOP\quad / \quad ANALYTIC GEOMETRY OF PROOFS}
+\fancyhead[R]{\sffamily\color{shade}\footnotesize RESEARCH NOTE \enspace 02}
+\fancyfoot[L]{\sffamily\footnotesize\color{shade}AI-assisted draft for review\quad / \quad 22 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parskip}{5.8pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.115}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\titlepageof}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}%
+{\sffamily\bfseries\small\color{rust}#1\par}\vspace{2pt}%
+{\color{ink}\bfseries\fontsize{24}{27}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{teal}\sffamily\bfseries\large #1\par}\nopagebreak}
+\newcommand{\call}[1]{\par\vspace{3pt}{\setlength{\fboxsep}{9pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}#1}}}\par\vspace{2pt}}
+\newcommand{\lbl}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\fin}{\unskip\nobreak\hfill$\square$}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\begin{document}\color{ink}
+\titlepageof{01 \quad / \quad DISCOVERY COMPLEXITY}{How can a learner find the right tests?}
+In Note 1 we handed a decoder a list of experiments. With 464 answers it could predict all $2^{255}$ outcomes on a binary tree of height eight. Whoever picked that list already knew where an informative change would be visible. How much mathematical work was hidden in the choice of questions?
+
+\call{\lbl{Result.} There is a family of hidden local laws for which five simultaneous changes suffice at every height. A learner can discover equivalent laws from final answers alone in $\Theta(H)$ queries. Commit to a single batch and the cost becomes $\Theta(2^{H-3})$. Even the exponential rate at each fixed number of feedback rounds can be determined.}
+
+\sub{Three ways to hide a law}
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Target family & One batch & Fully adaptive\\
+\midrule
+Unknown exceptional leaf & $2^{H-1}-1$ & $2^{H-1}-1$\\
+Unknown address and one interaction & $2^{H-3}$ & $\Theta(H)$\\
+Unknown address and varying maps & $\Theta(2^{H-3})$ & $\Theta(H)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table gives worst-case deterministic exact query costs for $H\ge6$. The first row permits even unrestricted queries. The other two permit at most five changes from the all-zero input. Height measures the length of an address. The explicit tree has $2^H-1$ binary sites. The exponential cost in height is linear in that site count.
+
+\sub{The idea}
+An exceptional leaf gives the same answer to every unsuccessful guess. In the other families, a one-site experiment can tell us whether a proposed \emph{prefix} is right, even though it reveals nothing about the five-site interaction itself. A succession of these experiments locates a place to test that interaction. Linear algebra then recovers all the effects of a join, including effects never queried in isolation.
+
+The proofs below are for finite tree observables. The learner knows the tree, the allowed changes and a shared width bound. It must produce a program giving the right answer everywhere. The adaptive search gets no internal states, counterexamples or list of useful positions. No neural network was trained.
+
+\titlepageof{02 \quad / \quad THE SPACE OF STRATEGIES}{Which question should come next?}
+Let $\mathcal C$ be a finite set of distinct answer functions, $Q$ the allowed inputs and $Y$ the finite answer alphabet. A transcript leaves some set $V$ of possible functions. To each query attach a binary array on \emph{pairs} of possibilities,
+\[
+ T(q,f,g)={\bf1}\{f(q)\ne g(q)\}.
+\]
+A single batch must cover every distinct pair. With feedback we need only cover pairs surviving the answers so far. For $V_{S,a}=\{f\in V:f|_S=a\}$ the exact cost with $r$ batches obeys
+\[
+ D_r(V)=\min_{S\subseteq Q}\left(|S|+
+     \max_{a:V_{S,a}\ne\varnothing} D_{r-1}(V_{S,a})\right).
+\]
+Singletons cost zero and $D_0(V)=\infty$ for $|V|>1$. Any strategy has a first batch and a continuation for each answer. Conversely, attach optimal continuations to a minimizing batch. This proves the recursion, including the option to skip a batch.
+
+\sub{A query criterion with unlimited computation}
+Suppose $|\mathcal C|\ge2$. Define the worst fraction one can guarantee to eliminate,
+\[
+ \gamma=\min_{\substack{V\subseteq\mathcal C\\ |V|\ge2}}\ 
+     \max_{q\in Q}\left(1-\frac{\max_y|V_{\{q\},y}|}{|V|}\right).
+\]
+If $\gamma=0$, two different functions agree on all legal inputs. Otherwise the fully adaptive worst-case exact cost $D$ satisfies the classical splitting bounds [2], here with a general answer alphabet,
+\[
+ \max\{\log_{|Y|}|\mathcal C|,\,1/(2\gamma)\}\ \le D
+ \ \le\ \lceil\ln|\mathcal C|/\gamma\rceil.
+\]
+Each greedy step multiplies the remaining size by at most $1-\gamma$. For the lower bound, fix a minimizing $V$ and answer each question by its most common answer in that \emph{original} set. After $k$ questions at least $|V|(1-k\gamma)$ members survive. Fewer than $1/(2\gamma)$ questions leave at least two. Counting decision tree leaves gives the other bound. \fin
+
+With polynomial description length, polynomial query cost is thus equivalent to inverse-polynomial splitting or better. Computing a good split can still be expensive. Our constructive result avoids listing $V$. We use symmetry on the array $T$ to prove a lower bound and recursion on cheap experiments to construct the learner.
+
+\titlepageof{03 \quad / \quad A CONTROL}{A perfect clue can be hard to find}
+A word $w$ is a set of sites switched on in a complete ordered binary tree. Sites are strings over $L,R$ of length less than $H$. Its root is $\epsilon$. A subtree of height one is a single site. The cost of one experiment is one query and its radius is $|w|$.
+
+At each nonleaf, the local bit $b$ selects a bilinear map over $\F$ on its two child messages. Each height has its own two maps, shared across all positions. Leaf messages depend only on the local bit. The root gives the observable. Width means the number of binary \emph{linear coordinates} in a message.
+
+\sub{Proposition 1. A width-two obstruction}
+Choose a secret leaf $p$ among $N=2^{H-1}$ leaves. Return one precisely on $w=\{p\}$. One positive example identifies the function among these $N$ possibilities. Any query excludes at most one possibility on its negative branch. Thus even adaptive deterministic discovery costs exactly $N-1$, by trying all but one leaf.
+
+For an implementation, pass $(z,t)=(1-b,b)$ at the leaves. The next direction of the secret address designates a child $c$ at each height and the other child $o$. Use
+\[
+ z=(1-b)z_L z_R,\qquad t=(1-b)t_c z_o .
+\]
+Read $t$ at the root. By induction $z$ detects the empty word and $t$ detects the single designated leaf within the subtree. The maps are shared even at positions the global address never visits.
+
+\sub{The obstruction survives a tight rank constraint}
+For $H\ge3$ this target has exact determining radius \textbf{four} among all shared width-two competitors. At every proper height, the empty word and local designated singleton give the coordinate basis. To read $t$ use the position on the selected path with zero outside. To read $z$ use a position off the path and switch on just the global designated leaf outside. These two tests give full rank. Testing all joins costs at most $1+1+1+1$ switches. Page 4 gives the inversion argument.
+
+For necessity, at height two only, add $b\,t_Lt_R$ to $z$ at every copy. A change requires all three sites of a block. To affect the final $t$ this changed block must be off the selected path and the selected leaf must also be on. Those four changes suffice. Thus low width, tight rank and small radius can all coexist with expensive discovery. \fin
+
+\titlepageof{04 \quad / \quad RECURSIVE INTERPOLATION}{How the learner certifies a local law}
+At a cut of height $h$, put a partial word on each row and an outside experiment on each column. An experiment specifies a position for the hole, settings outside it and one output bit. The entry is that bit after insertion. All positions at this height share the same rows. Each column is linear in the hidden message because the hole occurs once. The matrix factors through the message space.
+
+\call{\lbl{Lemma 2.} Suppose the width cap is $k$ at an internal cut. If the learner finds $k$ row words and $k$ outside tests whose observed square matrix $P$ is invertible, the selected words form a message basis. For any word whose test row is $v$, its coordinates in that basis are $vP^{-1}$.}
+
+Indeed $P$ factors as the matrix of selected messages times the matrix of selected functionals. Both factors must be invertible. The same calculation applies to \emph{every} competing model of width at most $k$ consistent with these entries. At height one use the two literal leaf choices as formal basis elements. Measure both local bits on all ordered pairs of preceding basis words. Inverting each observed row gives the table of the bilinear map in the new bases. At the root use the final answers directly. Bilinearity proves correctness on arbitrary words by induction. \fin
+
+\sub{Why the search can use cheap rows recursively}
+Given the full column rank above, scan the join rows by increasing number of switches. Keep a row exactly when it adds a dimension. For every threshold $a$ the retained words of cost at most $a$ span all messages of cost at most $a$.
+
+For the induction, expand each child word in previously retained words no more expensive than that child. Expand the join by bilinearity. Each term is among the tested candidates and costs at most the original word. Greedy elimination preserves the span at each threshold. This proves the claim starting with the two literal leaves. The learner never has to try every cheap word.
+
+\sub{A sufficient discovery condition}
+If a procedure locates at most $m$ outside settings per height in $S$ probes, their tests have full rank on these candidates and every join with its tests fits the radius, the learner uses at most $S+2H k^2\max(1,m)$ queries for $k\ge2$. A read returns all goal bits. Failure to find a pivot leaves this search unresolved. The observations alone cannot certify the promised global width cap.
+
+\call{\lbl{A reusable criterion.} If a top-down search retains at most $w$ positions per depth and full-rank tests occur among their extensions by $t$ steps with at most $c$ outside assignments each, take $m\le cw2^t$. Bounded $w,t,c,k$ and linear scouting cost give linear query cost. The next three pages verify these conditions from explicit rules.}
+
+\titlepageof{05 \quad / \quad THE HIDDEN LAWS}{A family with many genuine degrees of freedom}
+Use the two-rule example from Note 1 [1] as a starting point. Represent four-bit vectors by integers, low bit first. Addition is XOR. Each child below the leaves is the constant 8. Bit 3 of $B_b(x,y)$ is $x_3y_3$. Its three low bits are bilinear forms. Bit $4i+j$ of each mask is the coefficient of $x_i y_j$.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Local bit $b$ & Output 0 & Output 1 & Output 2\\
+\midrule
+0 & 7665 & 27904 & 65043\\
+1 & 4320 & 63496 & 11873\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the root report only the low two bits. Every actual state before the readout has top bit one. Differences of two such states lie in the low three coordinates.
+
+\sub{What can change}
+Take $H\ge5$ and $d=H-3$. The broad family $\mathcal B_H$ allows all the following choices simultaneously.
+
+\textbf{1. Orientations.} At each height from $H$ through 2, independently choose which physical child supplies the first argument. Write the choices from top to bottom as a word $o$ of length $H-1$. Its first $d$ letters form $\theta$. Canonical paths refer to argument order, so a canonical left step follows the corresponding letter of $o$.
+
+\textbf{2. A hidden interaction.} At height three add $s\,x_2 y_2\cdot 7$ to $B_1$, where $s\in\F$ and $7$ denotes a vector. Either child needs two switches to set bit 2 at height two. The local bit supplies a fifth switch.
+
+\textbf{3. Independent tables.} At every height $4\le h<H$, add to $B_1$ any vector of three low-bit bilinear forms vanishing at $(10,10)$. Each form has 16 coefficients and one independent linear restriction. This leaves 45 free bits per height. The root may also apply any invertible linear map to the two output bits.
+
+The smaller family $\mathcal A_H$ varies only $\theta$ and $s$. Its last two orientations are $LL$, its extra forms vanish and its readout is unchanged. The general adaptive learner receives none of these tables or orientations. The batch constructions later use the family description.
+
+\titlepageof{06 \quad / \quad THE FIRST RECURSION}{A single change can locate a useful path}
+The default state is 12 at height one and 10 at every height at least two. A solitary switch at the root of any subtree of height at least three changes 10 to 8. The perturbations respect this calculation. Through an unchanged ancestor, differences travel by $L(u)=B_0(u,10)$ or $R(u)=B_0(10,u)$ in canonical order. The masks on page 5 give
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$u$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+$L(u)$ & 0 & 4 & 0 & 4 & 3 & 7 & 3 & 7\\
+$R(u)$ & 0 & 0 & 7 & 7 & 7 & 7 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Lemma 3. Prefix test}
+For a physical path $w$ of length $1\le j\le d$, a single switch at $w$ changes the goal exactly when $w$ agrees with $\theta$ on the first $j-1$ letters and differs on the last.
+
+Indeed the initial difference is 2. The first upward step must be $R$, producing 7. All later steps must be $L$ since $L(7)=7$ and $R(7)=0$. A surviving 7 changes the low bits, even after any invertible readout. \fin
+
+\call{\lbl{An experiment.} Suppose the hidden address begins $RLL$. A switch at $L$ changes the answer, so the first letter is $R$. A switch at $RR$ changes it again, locating $RL$. A switch at $RLR$ then locates $RLL$. Flipping the last letter of a proposed prefix turns a singleton experiment into a yes-or-no prefix test.}
+
+\sub{What the adaptive code actually does}
+Start at the empty prefix. Keep a candidate $p$ if either singleton at $pL$ or $pR$ changes the baseline. Try both children of each retained prefix at the next depth. The lemma leaves exactly one survivor at every tested depth. The code only needs prefixes through length $H-4$ and does not assume which singleton should respond.
+
+At depth $j\ge2$, try all four extensions by two letters of the retained prefix of length $j-2$. Use zero outside the hole. At depth one, try both positions with both values of the root bit. This constructs four settings per height. The remaining issue is whether they expose all four coordinates.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, font=\sffamily\small]
+\foreach \i/\a/\b/\c in {1/R/L/RR,2/RL/RR/RLR,3/RLL/RLR/RLLL,4/RLLR/RLLL/RLLRL}{
+ \pgfmathsetmacro{\x}{3*\i}
+ \pgfmathsetmacro{\prev}{3*\i-3}
+ \draw[teal,thick] (\prev,0) -- (\x,0);
+ \draw[shade!65] (\prev,0) -- (\x,-0.84);
+}
+\foreach \i/\a/\b/\c in {1/R/L/RR,2/RL/RR/RLR,3/RLL/RLR/RLLL,4/RLLR/RLLL/RLLRL}{
+ \pgfmathsetmacro{\x}{3*\i}
+ \node[text=shade,fill=white] at (\x,-0.84) {\b};
+ \node[text=teal,fill=wash,inner sep=4pt] at (\x,0) {\bfseries\a};
+ \node[text=ink,font=\sffamily\footnotesize] at (\x,0.48) {test \c};
+}
+\node[fill=white] at (0,0) {start};
+\end{tikzpicture}
+
+{\small\color{shade}First four decisions in the transcript. Each labeled singleton changes the goal from 3 to 2.\\The green prefix survives. Neither test on the gray prefix changes the goal.}
+\end{center}
+
+\titlepageof{07 \quad / \quad THE SECOND RECURSION}{Four visible directions suffice}
+\sub{Theorem 4. Adaptive discovery}
+For every member of $\mathcal B_H$, the strategy on pages 4 and 6 recovers an equivalent shared program within radius five using at most
+\[
+ 1+4(H-4)+4\cdot8+4\cdot32(H-3)+32
+\]
+queries. The exact determining radius of every such target among all shared width-four competitors is five.
+
+\textbf{Columns.} At depth $j$ the four settings include the following canonical tests. Take both low bits on $L^j$, the first on $L^{j-1}R$, and the first on $L^{j-2}RL$ if $j\ge2$. At $j=1$ take the second bit on $L$ with the root switched on for the fourth test. Before a readout change the masks of these functionals are
+\[
+ (4,12,14,5)\quad(j\text{ odd}),\qquad
+ (1,9,14,5)\quad(j\text{ even}).
+\]
+For verification, a step pulls mask $v$ to the mask with bits $v\cdot B_b(e_i,10)$ on the left or $v\cdot B_b(10,e_i)$ on the right. Repeated zero left steps take $(1,2)$ to $(4,12)$ and then alternate with $(1,9)$. The indicated last steps give 14 and 5. Each list has rank four. Reading both bits per setting preserves the span under the output change.
+
+\textbf{Rows.} At height two the words $\varnothing,\{R\},\{\epsilon,L\},\{\epsilon,R\}$ give $10,9,12,14$. At height $h\ge3$, take
+\[
+ \varnothing,\quad\{\epsilon\},\quad\{L^{h-2}R\},\quad\{L^{h-3}RR\}.
+\]
+They give $10,8,z_h,13$ with $z_h=14$ for odd $h$ and 9 otherwise. Direct substitution gives the base cases. A left step above height three fixes 13 and exchanges 9 and 14. The changes on page 5 leave these words unaffected. Both lists have rank four.
+
+Page 4 now guarantees bases of cost at most two at height two and one above it. At height three the two children and the join can cost five, with free outside tests. At greater heights even a root toggle costs at most four in total. The query bound counts scouting, height two, heights three through $H-1$, then the root. Switching $s$ is invisible below radius five and detectable at five by page 8. \fin
+
+\sub{Cost of the representation}
+The returned program has a constant number of entries per height. With sparse input paths, writing $O(H)$ probes of length $O(H)$ costs $O(H^2)$ symbols. Elimination has constant matrix size here. A dense input or a teacher that evaluates the entire tree can still require work proportional to $2^H$. Query bounds exclude teacher computation.
+
+\titlepageof{08 \quad / \quad SYMMETRY OF THE QUESTIONS}{One experiment can cover just one address}
+Pair each law with the one obtained by changing $s$ alone. A distinguishing query needs both children of a height-three block to have bit 2 set and the block root on. At radius five all switches must therefore lie within a single such block at some physical address $p$. The difference 7 survives to the root exactly if $p=\theta$, by page 6.
+
+Conversely, use canonical local paths
+\[
+ \{\epsilon,L,LR,R,RL\}
+\]
+inside the correct block. The two child values are 14 and 12, so changing $s$ changes the answer. With hidden bottom orientations translate the paths accordingly. This completes the radius argument for the broad family.
+
+\sub{Theorem 5. Exact single-batch cost for $\mathcal A_H$}
+For $d\ge3$ the deterministic cost is exactly $2^d$. Under worst-case error at most $\delta<1/2$, a randomized batch needs at least $(1-2\delta)2^d$ queries.
+
+In the pair array on page 2, flipping physical directions at any subset of the first $d$ levels permutes the address pairs transitively and relabels the queries. Each query covers at most one such pair. A fixed list must cover all of them. With randomization a missed pair gives identical data for its two members for the same random seed. Thus each pair must be covered with probability at least $1-2\delta$. Sum over addresses.
+
+\textbf{Matching upper bound.} Issue the displayed experiment at every $p$. In the smaller family the baseline is 2. Within the block the difference from the default 10 is $4\oplus 7s$, since $B_1(14,12)=14$. Left steps exchange 3 and 4. A right step sends either to 7 and a second right kills it. Therefore the addresses with a changed answer are
+\[
+ \{p:\operatorname{dist}(p,\theta)=1\}
+ \ \cup\ \{\theta:(d\bmod 2)\oplus s=1\}.
+\]
+Here distance counts mismatched letters. In every coordinate precisely one neighbor disagrees with the center. For $d\ge3$ the coordinatewise majority recovers $\theta$, and the number of changed answers reveals $s$. \fin
+
+With full feedback the smaller family needs at most $d+1$ queries by the prefix test followed by the correct block experiment. There are $2^{d+1}$ distinct functions and only four possible answers per query, giving a linear lower bound.
+
+\titlepageof{09 \quad / \quad FEEDBACK ROUNDS}{How to learn many levels in one batch}
+\call{\lbl{Theorem 6.} Put $d=H-3$ and $1\le r\le d$. For the broad family $\mathcal B_H$ there is a deterministic $r$-batch strategy using $O(r\,2^{\lceil d/r\rceil})$ queries of radius at most five. The implied constant is absolute.}
+
+Partition the first $d$ letters into consecutive blocks ending at $a_i=\lfloor id/r\rfloor$, $0\le i\le r$. In batch $i$, the true prefix of length $a_{i-1}$ is known. Test every extension to length $a_i$ using Lemma 3 and include the baseline in the first batch. Exactly one extension succeeds. We must also collect the tables. Simply guessing all remaining orientations for every level would introduce an unnecessary factor of $H$.
+
+\sub{Use short words where a long address would hurt}
+For $4\le h<H-2$ replace the row words on page 7 by
+\[
+ \varnothing,\quad\{\epsilon\},\quad\{R\},\quad\{L,R\}.
+\]
+The two child states are 10 by default and 8 when switched at their roots. The four row messages are $10,8,13,12$ and span. These representatives use only the top two levels of the subtree. For the other heights retain page 7's bases, including the literal choices at height one.
+
+For each height test its own representatives as well as all joins of the preceding representatives against the page 7 settings. The bases need not be nested. Lemma 2 directly expresses each join in the new basis. Both children cost at most two. The only nonzero outside setting is at depth one, where the child representatives at height $H-2$ cost at most one. Thus all probes are legal.
+
+\sub{Schedule by depth}
+For depth $3\le j\le d$ send the tests in the batch with $a_{i-1}<j\le a_i$. Each path reaches depth at most $j+3$, even at the bottom. Send every relabeling compatible with the known prefix. There are at most $2^{j+3-a_{i-1}}$ choices, a geometric sum over the block. Send depths $0,1,2,d+1$ in the last batch. Only $\lceil d/r\rceil+2$ letters are then unknown. Each depth has constantly many canonical experiments.
+
+After all replies, try the four bottom orientation pairs. At least one gives full pivots throughout. Any that does yields a correct program by Lemma 2, after restoring physical child order. This proves the claim. \fin
+
+\titlepageof{10 \quad / \quad A LIMIT ON ALL STRATEGIES}{How far can one answer see?}
+The lower bound allows arbitrary queries of radius five, unlimited computation and randomization. We restrict only the target to $\mathcal A_H$. Draw its address $\theta$ and bit $s$ independently and uniformly. The following argument bounds the information a whole parallel batch might expose.
+
+\sub{Lemma 7. A cut that hides the suffix}
+Suppose the first $k$ letters of the address have been exposed. Look at the next $t$ letters, with $k+t<d$. In one query consider every switched site of depth at least $k+t$. Compare the corresponding segment of its physical path with these $t$ letters. If every such segment has at least ten mismatches, the answer depends only on the first $k+t$ letters and is independent of $s$.
+
+\textbf{Proof.} Replace the states at the cut of depth $k+t$ by the default 10, one at a time. A block without switches already has this state. For a changed block, choose a switched site in it and follow the path upward across the segment. The difference has top bit zero throughout. Mark a step if its own bit is on or if its sibling subtree contains a switch. The different marks need distinct switches outside the chosen block. At most four steps are marked.
+
+Removing those steps leaves at most five runs, containing at least six mismatches in total. In one run there are two canonical right steps. The first sends any difference to 0 or 7. Left steps fix both values and the second right step kills them. Hence replacing the entire block cannot affect the answer. This holds even after other blocks have been replaced. The tree above the cut now uses only the exposed orientations. \fin
+
+\sub{Reveal as few extra letters as necessary}
+In each batch of $q$ queries, expose new random letters until the lemma applies to every query or all $d$ letters have been exposed. In the latter case also reveal $s$ to the simulator. The learner sees only its actual answers. This is a stopping rule based entirely on exposed letters. The unexposed suffix remains uniform given the simulation history, including the learner's coins.
+
+Let $\Delta$ be the number of newly exposed letters. If $\Delta>t$, at least one of at most $5q$ paths has at most nine mismatches in its next $t$ letters. Conditionally on the history before this batch,
+\[
+ \Pr(\Delta>t)\le 5q\,2^{-t}V_t,\qquad
+ V_t=\sum_{\ell=0}^{9}\binom t\ell .
+\]
+Terms beyond $t$ are zero. When $t$ reaches the remaining length the event is empty.
+
+\titlepageof{11 \quad / \quad THE PRICE OF ADAPTATION}{A sharp exponential rate}
+\sub{Theorem 8. Lower bound with feedback}
+Let $b=\lfloor d/r\rfloor-1$ for $1\le r\le d$. Any $r$-batch strategy that returns the entire function with worst-case error at most $\delta<1/2$ must use a worst-case number $Q$ of radius-five queries satisfying
+\[
+ Q\ \ge\ \frac{(1-2\delta)\,r\,2^b}{100\,V_b}.
+\]
+This holds for both families, even when the smaller family's description is supplied.
+
+\textbf{Proof.} Sum the tail bound on page 10 from $t=b$ onward. Vandermonde's identity and $\sum_{u\ge0}2^{-u}\binom u j=2$ give
+\[
+ \sum_{t\ge b}2^{-t}V_t
+ =2^{1-b}\sum_{a=0}^9(10-a)\binom b a
+ \ \le\ 20\,2^{-b}V_b.
+\]
+Thus the conditional expected excess $\mathbb E[(\Delta-b)_+]$ is at most $100q\,2^{-b}V_b$. Summing over batches costs at most $100Q\,2^{-b}V_b$, even with adaptive batch sizes. On reaching the end the total excess is at least $d-rb\ge r$. Otherwise the fair bit $s$ is still hidden and changes the function. Success with probability at least $1-\delta$ therefore requires reaching the end with probability at least $1-2\delta$. Comparing the two expectations proves the bound. \fin
+
+\sub{Consequences for a fixed error below one half}
+Write $Q_r$ for the optimal cost. Theorems 6 and 8 give, for fixed $r$,
+\[
+ \lim_{H\to\infty}\frac{\log_2 Q_r}{H-3}=\frac1r.
+\]
+For variable $r$, polynomial cost in $H$ is possible exactly when $r=\Omega(H/\log H)$. Linear cost is possible exactly when $r=\Omega(H)$. Indeed $V_b=O((b+1)^9)$, so if $d/r$ grows without bound, the lower bound divided by $H$ grows without bound along that subsequence. Extra batches beyond $d$ can be left empty. For the smaller family, each fixing of the coins can succeed on at most $4^Q$ targets out of $2^{d+1}$, giving $\Omega(H)$ at any number of rounds.
+
+\call{\lbl{What is still open.} For one batch the broad cost is $\Theta(2^d)$ by pages 8--9. For intermediate rounds a polynomial factor in $d/r$ separates the bounds. The limiting exponent does not determine the exact finite cost.}
+
+\titlepageof{12 \quad / \quad A CHECK ON THE LEARNER}{Did the learner really recover the law?}
+\sub{Many different laws have the same singleton signals}
+Fix the orientations, interaction and output map. Vary the 45 free coefficients per interior level on page 5. These $2^{45(H-4)}$ choices give distinct functions.
+
+Take the lowest differing level $h$. Actual child states from the common lower levels span all four coordinates by page 7. A nonzero bilinear difference is nonzero on some pair of these actual states. Switch the join on. The resulting difference is visible in one of the full-rank outside settings of page 7. All ancestors use bit zero except possibly the root, where the maps agree. Thus differences in higher tables cannot cancel this witness. \fin
+
+This gives a deterministic lower bound of $\lceil45(H-4)/2\rceil$ queries, even without a radius limit. Each reply has just two bits. Under worst-case error $\delta$, at most $4^Q$ targets can be correct for any fixed coins, so $4^Q\ge(1-\delta)2^{45(H-4)}$. All these functions agree on every singleton. As a check, at height eight we toggled each of the 180 free coefficients individually in the canonical model. The 255 singleton answers stayed fixed while the Note 1 observations separated all 180 changes.
+
+\sub{Exhaustive comparison on each tested instance}
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$H$ & Cases per suite & Minimum & Median & Maximum & Old list misses\\
+\midrule
+5 & 32 & 212 & 244 & 244 & 1 of 4\\
+6 & 64 & 296 & 354 & 356 & 5 of 8\\
+7 & 128 & 380 & 452 & 468 & 13 of 16\\
+8 & 256 & 464 & 552 & 580 & 29 of 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+One suite covers every orientation and both values of $s$ with unchanged tables. A second repeats the sweep with one seeded choice of perturbations and readout per case. The query summaries coincide. The last column separately counts addresses in $\mathcal A_H$ where the fixed Note 1 list fails to distinguish the two values of $s$.
+
+For each instance, form all reachable pairs of original and decoded states on the same word. Combine every ordered pair of child pairs under each common local bit. The sum of multiplicities at height eight is $2^{255}$ and every final pair agrees. One seeded case at height 64 also passed, using 6,428 queries and presence of pairs without large counts. This checks particular programs exactly. The family-wide results rely on the proofs.
+
+\lbl{Replay.} The stored height-eight transcript uses 15 scouting probes and 537 further queries. Only 16 have weight five. The decoder reruns the decision process from the observed goals and checks that it selects the same 552 words in order. It never reads a hidden state to choose an experiment.
+
+\titlepageof{13 \quad / \quad IMPLICATIONS AND SOURCES}{What the learning pillar adds}
+\lbl{Representation.} A message summarizes a partial derivation by its effect on future answers. An invertible change of hidden coordinates can preserve all answers. The learner recovers local laws in its own coordinates. Exact recovery of named internal parameters needs an additional identifiability argument.
+
+\lbl{Compatibility.} Tests of different positions can all probe one operation when the operations are shared. Their order matters. In the upper bound we transport entire experiments under a common relabeling. In the lower bound the same relabeling acts on \emph{pairs of candidate laws and the tests separating them}. This is the higher-order symmetry used here. A transcript breaks that symmetry by identifying a prefix.
+
+\lbl{Learning.} The recursive ATG step first treats the remaining experiments as a mathematical object, with a separation array and a decision recursion on page 2. It then exploits two small structures in the example. Top-down search finds a useful location. Bottom-up elimination finds a basis of cheap partial derivations. Each gives the other a job that can be verified with final answers.
+
+\sub{Limits and the next experiment}
+A learned attention policy could propose positions and contexts. Rank tests could verify its choices under a structural promise. A useful comparison would hold the number of final-answer queries and feedback rounds fixed, then measure the fraction of new laws for which each policy obtains full pivots. The current experiments use deterministic search. They establish no claim about gradient training or transformer depth.
+
+A substantive next test is a calculus with shared witnesses. Prove an interface bound from the typing rules, prove which outside substitutions are legal, and look for short tests exposing the missing directions. The spike on page 3 shows why a rank theorem alone cannot finish this step. The methods also require exact answers. They do not address noisy responses or arbitrary proof search.
+
+\sub{Reading and reproduction}
+{\small
+[1] MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/a6a216f51a73acdfc2b3ab5f2cbda721311b29ca/papers/analytic-geometry-of-proofs/Proof-continuation.pdf}{\emph{What can one proof tell us about the others?}} Note 1, pp.\ 7--11. The original masks, bases and fixed probe list.
+
+[2] R. Servedio and S. Gortler, \href{https://www1.cs.columbia.edu/~rocco/Public/SG_041291_2.pdf}{\emph{Equivalences and Separations Between Quantum and Classical Learnability}}, Section 3. Classical splitting bounds provide context for page 2.
+
+[3] I. Marušić and J. Worrell, \href{https://jmlr.csail.mit.edu/papers/v16/marusic15a.html}{\emph{Complexity of Equivalence and Learning for Multiplicity Tree Automata}} (2015). Related Hankel learning with equivalence queries and counterexamples.
+
+[4] MathSlop, Geometry of Learning, \href{https://github.com/jacobalansussman/mathslop/blob/abec7f457a3785c348f6f7b4288f6d6df1cebe77/papers/geometry-of-learning/Interactions.pdf}{\emph{Which interactions should a learner measure?}} and \href{https://github.com/jacobalansussman/mathslop/blob/abec7f457a3785c348f6f7b4288f6d6df1cebe77/papers/geometry-of-learning/Couplings.pdf}{\emph{When constraints interact}}. Related score-based discovery and identifiability questions.
+
+Run \file{python3 -O reproduce.py} in the source folder. The proofs are research drafts for independent review. No claim of priority or formal verification is intended.\par}
+\end{document}

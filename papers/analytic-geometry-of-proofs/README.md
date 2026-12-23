@@ -6,6 +6,26 @@ This research track studies unique continuation for a specified proof observable
 
 [Research goal](../../RESEARCH-GOAL.md) · [Representation series](../geometry-of-representations/) · [Recursive ATG](../recursive-atg/) · [Project index](../../README.md)
 
+## Note 2 · How can a learner find the right tests?
+
+[Paper](Discovery.pdf) · [Learner](search/learner.py) · [Reproduction guide](search/) · [Source ZIP](Discovery-checks.zip) · [Recorded experiment](search/transcript.json)
+
+**22 December 2026** · AI-assisted research draft for independent review. The exact-learning and rank methods have established precedents cited in the paper. The following bounds concern the specified tree families.
+
+A teacher can hand over an informative list of tests. How many queries does the learner need to **find** one? We hid the child order independently at each height of Note 1's example, added a five-site interaction and allowed 45 free coefficients at each of $H-4$ levels. The adaptive learner sees the tree shape, a shared linear width bound and the final two-bit answer to each experiment. It searches for useful positions from the top and builds a basis of partial words from the bottom. Full-rank observations certify a program that gives the right answer on every input under the width promise.
+
+| Model of discovery | Worst-case exact query cost for the varying tables |
+| --- | --- |
+| One batch | $\Theta(2^{H-3})$ |
+| Fixed number $r$ of feedback rounds | $2^{(H-3)/r+o(H)}$ |
+| Fully adaptive | $\Theta(H)$ |
+
+Each query changes at most five sites from the all-zero input. Height $H$ is logarithmic in the number of sites. Theorem 8 also bounds randomized strategies with bounded error. A separate width-two example has a one-query teaching certificate within its family yet requires $2^{H-1}-1$ queries in the worst case even with full feedback.
+
+In the height-eight experiment the old list missed 29 of 32 hidden addresses when asked to distinguish the extra interaction. The new learner used 464 to 580 queries across two suites of 256 cases each. The [recorded run](search/replay.py) reconstructs its tests from the answers in order. See [the results](search/results.json) for larger heights and the finite checks.
+
+The width cap still needs a justification from a proof calculus. Proving that a learner can find a representation under a promise leaves open how it could establish the promise or respond to noisy answers.
+
 ## Note 1 · What can one proof tell us about the others?
 
 [Paper](Proof-continuation.pdf) · [Source and reproduction guide](source/) · [Complete source ZIP](Proof-continuation-checks.zip) · [Loop certificate](source/cycle.json) · [Decoder](source/decode.py)
@@ -38,12 +58,12 @@ At height eight, 464 selected observations suffice. A simple cycle of 498 one-bi
 
 - **Representation** measures the number of independent effects a partial derivation can have on future judgments.
 - **Compatibility** determines which tests can be combined. An example with typed implications rejects mismatched joins and distinguishes radius five from six.
-- **Learning** accounts for the observations needed to identify a compatible representation. Discovering the useful observations without a template remains open.
+- **Learning** accounts for the observations needed to identify a compatible representation. Note 2 gives sufficient conditions for finding the observations without a supplied template.
 
 ### Next questions
 
 1. Can a proof calculus with shared witnesses supply a provable rank bound without enumerating the proof space?
-2. When can a learner find low-cost tests on its own, with a counterexample if a candidate summary fails?
+2. Can a learner use counterexamples to refine its width estimate when the initial rank promise fails?
 3. Which rule systems support continuation from every center, and how stable is reconstruction with partial observations?
 4. How do the radius and query count change for shared proof graphs with repeated uses of the same lemma?
 

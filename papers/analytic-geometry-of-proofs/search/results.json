@@ -1,0 +1,167 @@
+{
+  "seed": 1821729,
+  "controls": {
+    "minimum_spike_change": 4,
+    "spike_heights": [
+      3,
+      40
+    ],
+    "free_bit_directions": 180
+  },
+  "baseline": 464,
+  "paired_checks": {
+    "5": {
+      "reference": {
+        "cases": 32,
+        "minimum": 212,
+        "median": 244.0,
+        "maximum": 244
+      },
+      "varied": {
+        "cases": 32,
+        "minimum": 212,
+        "median": 244.0,
+        "maximum": 244
+      }
+    },
+    "6": {
+      "reference": {
+        "cases": 64,
+        "minimum": 296,
+        "median": 354.0,
+        "maximum": 356
+      },
+      "varied": {
+        "cases": 64,
+        "minimum": 296,
+        "median": 354.0,
+        "maximum": 356
+      }
+    },
+    "7": {
+      "reference": {
+        "cases": 128,
+        "minimum": 380,
+        "median": 452.0,
+        "maximum": 468
+      },
+      "varied": {
+        "cases": 128,
+        "minimum": 380,
+        "median": 452.0,
+        "maximum": 468
+      }
+    },
+    "8": {
+      "reference": {
+        "cases": 256,
+        "minimum": 464,
+        "median": 552.0,
+        "maximum": 580
+      },
+      "varied": {
+        "cases": 256,
+        "minimum": 464,
+        "median": 552.0,
+        "maximum": 580
+      }
+    }
+  },
+  "large": {
+    "12": 1000,
+    "16": 1388,
+    "24": 2316,
+    "32": 2984,
+    "64": 6428
+  },
+  "fixed_plan": {
+    "5": {
+      "note1_queries": 212,
+      "pairs": 4,
+      "visible": [
+        "LL",
+        "LR",
+        "RL"
+      ],
+      "exact_batch_verified": false
+    },
+    "6": {
+      "note1_queries": 296,
+      "pairs": 8,
+      "visible": [
+        "LLL",
+        "LLR",
+        "LRL"
+      ],
+      "exact_batch_verified": true
+    },
+    "7": {
+      "note1_queries": 380,
+      "pairs": 16,
+      "visible": [
+        "LLLL",
+        "LLLR",
+        "LLRL"
+      ],
+      "exact_batch_verified": true
+    },
+    "8": {
+      "note1_queries": 464,
+      "pairs": 32,
+      "visible": [
+        "LLLLL",
+        "LLLLR",
+        "LLLRL"
+      ],
+      "exact_batch_verified": true
+    },
+    "9": {
+      "note1_queries": 548,
+      "pairs": 64,
+      "visible": [
+        "LLLLLL",
+        "LLLLLR",
+        "LLLLRL"
+      ],
+      "exact_batch_verified": true
+    },
+    "10": {
+      "note1_queries": 632,
+      "pairs": 128,
+      "visible": [
+        "LLLLLLL",
+        "LLLLLLR",
+        "LLLLLRL"
+      ],
+      "exact_batch_verified": true
+    }
+  },
+  "transcript_queries": 552,
+  "batches": {
+    "1": [
+      4744
+    ],
+    "2": [
+      5,
+      2297
+    ],
+    "3": [
+      3,
+      180,
+      1231
+    ],
+    "4": [
+      3,
+      2,
+      180,
+      1229
+    ],
+    "5": [
+      3,
+      2,
+      180,
+      204,
+      623
+    ]
+  }
+}

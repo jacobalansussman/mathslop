@@ -126,7 +126,9 @@ For nonlinear training, record which directions the current parameters can suppl
 
 [Note 1](papers/analytic-geometry-of-proofs/Proof-continuation.pdf) gives the exact determining radius on trees with independent multilinear maps and a local criterion for continuation from every center when all rank bounds are tight. With rules shared across positions, pool tests of the same operation in different contexts. In the 255-choice experiment of Representation Note 12, the radius at the zero assignment falls from eight to five when rules of the same height must agree. A [single loop](papers/analytic-geometry-of-proofs/source/cycle.json) visits all 464 required observations in 498 one-bit moves. The [decoder](papers/analytic-geometry-of-proofs/source/) can then recover any final answer. Relaxing the shared linear dimension from four to five raises the necessary radius to 255.
 
-The next target is to certify these rank limits from the inference rules themselves, especially when two branches depend on a common witness. Separately measure the cost of discovering the required observations. Prediction of an observable and discovery of a checked proof remain distinct tasks.
+[Note 2](papers/analytic-geometry-of-proofs/Discovery.pdf) studies how to find the observations. A [learner](papers/analytic-geometry-of-proofs/search/) can discover unknown shared local laws for a family of height-$H$ trees using $\Theta(H)$ adaptive queries, each changing at most five sites. Fixing every query in advance costs $\Theta(2^{H-3})$. A smaller width-two family remains hard even with feedback. The difference lies in whether early answers can guide the next experiment.
+
+The next target is to certify these rank limits from the inference rules themselves, especially when two branches depend on a common witness. Measure how the cost of discovery changes when a witness is reused or the rank bound is unknown. Prediction of an observable and discovery of a checked proof remain distinct tasks.
 
 ## The four-color test
 
