@@ -1,0 +1,10 @@
+cap 256
+M roots tested Fermat_tests retained C order_tests compatible
+53 12 3060 220 12 42 0 0
+11299 276 70380 2834 73 770 0 0
+11969 26 6630 534 8 4 0 0
+2657 82 20910 1624 57 53 0 0
+31153 70 17850 1502 36 105 0 0
+39563 280 71400 2924 59 18 0 0
+40759 6794 1732470 70116 1703 9240 4 0
+All seven bounded small-return configurations excluded.

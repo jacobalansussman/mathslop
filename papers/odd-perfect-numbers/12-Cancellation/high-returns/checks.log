@@ -1,0 +1,37 @@
+Euler primes of the required form through 1000000: 4347
+Odd prime order M: 36
+witness Q=53113 p=7639277 ord_y(p)=13278
+witness Q=54217 p=503 ord_y(p)=4518
+witness Q=63913 p=6886519 ord_y(p)=5326
+witness Q=172681 p=2879 ord_y(p)=7195
+witness Q=268153 p=12312647 ord_y(p)=67038
+witness Q=343081 p=1907 ord_y(p)=85770
+witness Q=369913 p=1860194971 ord_y(p)=46239
+witness Q=662281 p=32869133009 ord_y(p)=82785
+witness Q=743881 p=5318743 ord_y(p)=61990
+witness Q=764857 p=21247 ord_y(p)=31869
+witness Q=789673 p=1223055131 ord_y(p)=98709
+witness Q=882697 p=28583976779 ord_y(p)=73558
+Census: [('odd composite', 8), ('order multiple of four', 6), ('prefix search', 7), ('self length', 3), ('witness', 12)]
+extra order 15 y=3181 prefixes=408 congruent=2 hits=0
+direct Q=6361 ell=3 through=51 congruent=0 hits=0
+direct Q=6361 ell=5 through=51 congruent=3 hits=0
+direct Q=6361 ell=53 through=51 congruent=25 hits=0
+direct Q=271177 ell=3 through=4 congruent=0 hits=0
+direct Q=271177 ell=11299 through=4 congruent=1 hits=0
+direct Q=287257 ell=3 through=4 congruent=0 hits=0
+direct Q=287257 ell=11969 through=4 congruent=2 hits=0
+extra order 15 y=159421 prefixes=21240 congruent=2 hits=0
+direct Q=318841 ell=3 through=4 congruent=0 hits=0
+direct Q=318841 ell=5 through=4 congruent=0 hits=0
+direct Q=318841 ell=2657 through=4 congruent=3 hits=0
+direct Q=747673 ell=3 through=4 congruent=0 hits=0
+direct Q=747673 ell=31153 through=4 congruent=3 hits=0
+direct Q=949513 ell=3 through=4 congruent=0 hits=0
+direct Q=949513 ell=39563 through=4 congruent=0 hits=0
+direct Q=978217 ell=3 through=4 congruent=0 hits=0
+direct Q=978217 ell=40759 through=4 congruent=1 hits=0
+Full prefix count required: 4474896636
+Full log congruent prefixes: 68510
+Both C++ logs passed the structural checks.
+Python checks passed.

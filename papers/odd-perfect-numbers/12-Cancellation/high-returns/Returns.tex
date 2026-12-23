@@ -1,0 +1,273 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=0.98in,bottom=0.98in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{153455}
+\definecolor{teal}{HTML}{006A64}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={High valuations and a one-unit deficit in seven odd perfect number cases},pdfauthor={MathSlop research project}}
+\linespread{1.06}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markright{\sffamily\small\color{teal} MATHSLOP\quad /\quad ODD PERFECT NUMBERS\qquad\qquad\color{ink}HIGH RETURNS}
+\newcommand{\pg}[2]{\newpage{\color{ink}\sffamily\Large\bfseries #1\quad #2\par}\vspace{2pt}\hrule\vspace{5pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\boxeq}[1]{\[\color{ink}\boxed{\displaystyle\quad #1\quad}\]}
+\raggedbottom
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\vv}{\operatorname{v}}
+\newcommand{\ms}[2]{\href{https://github.com/jacobalansussman/mathslop/tree/main/papers/#1}{#2}}
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\sffamily\bfseries MATHSLOP\quad /\quad ODD PERFECT NUMBERS\hfill 23 DECEMBER 2026}\par
+\vspace{10pt}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink} High valuations and a one-unit deficit\\ in seven odd perfect number cases\par}
+\vspace{5pt}
+{\large\sffamily A joint bound on the returns to one prime\par}
+{\small AI-assisted proof draft for independent review \quad $\cdot$ \quad Jacob A. Sussman's MathSlop project}
+\medskip\hrule\medskip
+Suppose $N$ is odd and $\sigma(N)=2N$. Write $p^{a_p}\parallel N$ for its exact prime powers, $n_p=a_p+1$ for their lengths, and $S_p=1+p+\cdots+p^{a_p}$. Draw $p\to q$ if the odd prime $q$ divides $S_p$. A one-way arrow has no reverse. Let $Q$ be the unique prime of odd exponent.
+
+\sub{Theorem 1 \quad An exclusion through one million}
+If every $n_p$ is prime and exactly one arrow is one-way, then
+\boxeq{Q>10^6.}
+This bound concerns the Euler prime alone. It leaves open the cases with more one-way arrows or composite lengths.
+
+\sub{Where the contradiction occurs}
+The earlier overlap study [1] left seven inputs under these hypotheses. For each one, $y=(Q+1)/2$ and $M=\ord_Q(y)$ are primes. The exponent of $y$ must be $M-1$. Exactly one copy comes from $Q$. Every other supplier must divide the same integer
+\[
+ R=\frac{1+y+\cdots+y^{M-1}}{QM}<y^{M-2}.
+\]
+We bound the total number of copies of $y$ these suppliers can provide. The finite calculation excludes every possible supplier $p$ with $p<y^{\vv_y(S_p)}$. It follows that
+\boxeq{M-2=\sum_{p\mid R,\ p\ {\rm prime}}\vv_y(S_p)\ \le\ M-3.}
+
+Pages 2--6 prove the theorem, including the finite reduction to seven inputs. Page 7 gives a local consequence with composite lengths allowed. Pages 8--9 study the original high valuations at $M$. Page 10 records checks and dependencies. No general nonexistence or finiteness result is claimed.
+
+\pg{1}{The unique one-way arrow}
+Set $G_n(X)=1+X+\cdots+X^{n-1}$. For odd $q$, unique factorization in $\prod_{p\mid N}S_p=2N$ gives
+\[
+ \sum_{p\mid N,\ p\ {\rm prime}}\vv_q(S_p)=a_q,\qquad
+ \sum_{p\mid N,\ p\ {\rm prime}}\vv_2(S_p)=1, \tag{1}
+\]
+taking $a_q=0$ off the support. We call the first sum the column at $q$. All odd prime outputs lie in the support. Exactly one length is even. Under Theorem 1 it equals two, so $S_Q=Q+1$, $a_Q=1$, and $Q\equiv1\pmod4$. Other primes are called regular.
+
+\sub{The Euler prime has just one neighbor}
+Let $y$ be the sole supplier of $Q$. It contributes a single copy. If $Q$ did not supply $y$, then $y\to Q$ and any arrow out of $Q$ would both be one-way. There is such an arrow since $(Q+1)/2$ is odd and greater than one. Thus $y\mid Q+1$.
+
+Now $S_y\equiv1\pmod y$, but the single factor $Q$ is $-1$ modulo $y$. Every regular output $p$ returning to $y$ has odd order modulo $y$, since $y\mid S_p$ implies $p^{n_p}\equiv1\pmod y$. A product of odd-order elements in the group modulo $y$ has odd order. Hence some $z$ in $S_y$ has even order and cannot return. This spends the only one-way arrow. In particular the only output of $Q$ is $y$. Therefore
+\[
+ Q=2y^a-1,\quad a\ge1,\qquad M=n_y=\ord_Q(y). \tag{2}
+\]
+Indeed $Q>y$, so the order is nontrivial and divides the prime $n_y$. We have $M\mid Q-1$ and $M\ne y$.
+
+\sub{The finite starting set}
+The program \texttt{verify.py} sieves through one million. For each odd prime $y\le500000$ it enumerates all powers $y^a$ with $2y^a-1\le10^6$ and keeps prime values $Q$. There are $4347$ such pairs. Just $36$ have odd prime order $M$. In all $36$, the program checks
+\[
+ a=1,\qquad M\ge5,\qquad 2M\mid y-1,\qquad
+ \vv_M(G_M(y))=\vv_Q(G_M(y))=1. \tag{3}
+\]
+These are observations in the finite range. In particular we have not assumed that $(Q+1)/2$ is always prime. The order calculation starts at $Q-1$ and removes prime factors while the corresponding power of $y$ is still one.
+
+\pg{2}{From 36 inputs to seven}
+Write $d=\ord_y(M)$. The base $M$ is in the support by (3), and it is regular since $M<y<Q$. If $d$ is odd, $M$ must return because the unique one-way target has even order. Here $d>1$. Eight inputs have odd composite $d$, which cannot divide the prime $n_M$. In three more $d$ is prime and the computation gives $d=M$, forcing $n_M=M$.
+
+\sub{Why length $M$ at $M$ fails}
+In those three cases all outputs $p$ of $M$ return. They have $\ord_p(M)=M$, since order one would imply $p\mid n_M=M$, whereas $S_M\equiv1\pmod M$. Thus $p\equiv1\pmod{2M}$. Its return to $M$ forces $n_p=M$ and supplies just one copy, by expanding $G_M(p)$ at $p=1$ modulo $M^2$. The column needs $M-1$ copies and all its suppliers return. Even allowing one extra input, $(2M+1)^{M-2}>G_M(M)$ rules this out. The checker compares the integers for these three values.
+
+\sub{Even order}
+Now $z=M$. Since $M$ and $Q$ each occur once in $S_y$, their product must have odd order modulo $y$. This excludes the six inputs with $4\mid d$, since multiplying $M$ by $-1$ leaves its square unchanged. For twelve further inputs the following prime $p\ne M,Q$ divides $S_y$ and has order modulo $y$ greater than one and either even or composite. Such a $p$ cannot return. These witnesses were drawn from the FM50 computation [2] and are verified directly.
+
+\begin{center}\small
+\begin{tabular}{r r r@{\qquad}r r r}
+$Q$ & $p$ & $\ord_y(p)$ & $Q$ & $p$ & $\ord_y(p)$\\\hline
+53113&7639277&13278 & 369913&1860194971&46239\\
+54217&503&4518 & 662281&32869133009&82785\\
+63913&6886519&5326 & 743881&5318743&61990\\
+172681&2879&7195 & 764857&21247&31869\\
+268153&12312647&67038 & 789673&1223055131&98709\\
+343081&1907&85770 & 882697&28583976779&73558
+\end{tabular}
+\end{center}
+
+Thus $36-8-3-6-12=7$. The seven have $d\equiv2\pmod4$ and appear in the table on page 6. All further claims for these inputs use the exact cofactor $R=G_M(y)/(QM)$. Neither $M$ nor $Q$ divides it.
+
+\pg{3}{Compare every return with its own size}
+For each remaining input $Q$, define $\RR$ to be the set of distinct prime factors of $R$. All $p\in\RR$ have $\ord_p(y)=M$, since order one would require $p=M$. Hence
+\[
+ p\equiv1\pmod{2M}.\tag{4}
+\]
+Every such $p$ must return to $y$. Conversely, there is no other supplier of $y$ besides $Q$ and these primes. An additional supplier would give a second one-way arrow. The contribution from $Q+1=2y$ is one and the contribution from $M$ is zero, so
+\[
+ \sum_{p\in\RR} h_p=M-2,\qquad h_p=\vv_y(S_p).\tag{5}
+\]
+
+\sub{A valuation determined by one residue}
+If $p\equiv1\pmod y$, primality of $n_p$ forces $n_p=y$ and $h_p=1$, by the binomial expansion. In particular $p>y^{h_p}$. Otherwise $e=\ord_y(p)>1$ divides $n_p$ and must equal this odd prime. Therefore
+\[
+ e\mid y-1,\qquad h_p=\vv_y(p^e-1).\tag{6}
+\]
+These are valuations of the return $p\to y$. The multiplicity of $p$ in $S_y$ is a different integer and is not used in (6).
+
+\sub{The joint constraint}
+For $Q=2y-1$ and the present values of $M,y$,
+\[
+ \prod_{p\in\RR}p\le R=\frac{y^M-1}{(y-1)QM}<y^{M-2}, \tag{7}
+\]
+because $(y-1)(2y-1)M>y^2$. If $p\ge y^{h_p}$ for all suppliers in $\RR$, (7) gives the integer bound $\sum h_p\le M-3$, contradicting (5).
+
+Consequently at least one $p$ is smaller than $y^{h_p}$. For that $p$, (6) applies. The integer $p$ is then the \emph{least positive representative} of a nonidentity $e$-th root of unity modulo $y^{h_p}$. This replaces a search through divisors of $R$ by a finite search over orders and precisions. One can always take $h=\min(h_p,M-2)$, since $p\le R<y^{M-2}$. Thus the same test would catch even a return exceeding the whole column.
+
+\pg{4}{One lift supplies every precision}
+\sub{Finite test}
+For each odd prime $e\mid y-1$ and each $1\le h\le B=M-2$, enumerate the integers
+\[
+ 1<u<y^h,\qquad u^e\equiv1\pmod{y^h},\qquad u\not\equiv1\pmod y.
+\]
+Keep $u\equiv1\pmod{2M}$. Test whether $u\mid R$. If no divisor is found, page 4 gives the desired upper bound. There is no primality filter on $u$, so a composite false positive could only leave a case unresolved.
+
+\sub{Why the list is exhaustive}
+The multiplicative group modulo $y$ is cyclic. There are $e-1$ nonidentity $e$-th roots. Each has a unique lift through every higher precision. Indeed, replacing $x$ by $x+t y^h$ changes $x^e-1$ modulo $y^{h+1}$ by $e x^{e-1}t y^h$, with coefficient a unit modulo $y$. Thus the next digit $t$ is unique.
+
+The program constructs a generator of the order-$e$ subgroup at precision $B$ and runs through its powers with exponents $1,\ldots,e-1$. To double precision from $k$ to $j=\min(2k,B)$, put $E=x^e-1$ and take
+\[
+ x'=x(1-E/e)\pmod{y^j}.
+\]
+Division by $e$ is modular. The binomial expansion gives $(x')^e\equiv1\pmod{y^j}$ because $E^2$ vanishes at this precision. The code checks the top power and the distinct reductions modulo $y$. Thus these powers give every root at each lower precision too.
+
+\sub{Reading the same root at different depths}
+Write one top representative as $\sum_{i=0}^{B-1}u_i y^i$, $0\le u_i<y$. Its least representative at depth $h$ is the sum over $i<h$. By (3) this is congruent to $\sum_{i<h}u_i$ modulo $2M$. A running digit sum tests (4) in one pass. Only successful prefixes require division into $R$.
+
+For an implementation check, \texttt{verify.py} starts from all roots modulo $y$ and solves one digit at a time using the derivative. It checks all depths for $Q=6361$ and the first four for each of the other inputs. The complete computation uses \texttt{columns.cpp}.
+
+\pg{5}{Results of the exhaustive search}
+For each row, the number of prefixes is exactly
+\[
+ (M-2)\sum_{e\mid y-1,\ e\ {\rm odd\ prime}}(e-1).
+\]
+The column headed \emph{kept} counts prefixes satisfying (4). The last column counts those dividing $R$. The log reports counts separately by order. A prefix is counted at each depth at which it appears.
+
+\begin{center}\small
+\begin{tabular}{r r r r r r}
+$Q$ & $y$ & $M$ & prefixes & kept & divisors\\\hline
+6361 & 3181 & 53 & 2958 & 28 & 0\\
+271177 & 135589 & 11299 & 127656100 & 5698 & 0\\
+287257 & 143629 & 11969 & 143244990 & 6014 & 0\\
+318841 & 159421 & 2657 & 7067610 & 1319 & 0\\
+747673 & 373837 & 31153 & 970478254 & 15421 & 0\\
+949513 & 474757 & 39563 & 1565191404 & 19611 & 0\\
+978217 & 489109 & 40759 & 1661255320 & 20419 & 0\\
+\hline
+&&Total & 4474896636 & 68510 & 0
+\end{tabular}
+\end{center}
+
+\sub{The contradictory upper bound}
+The last column is zero in all seven rows. In particular for each $p\in\RR$ with prime return length we have $p\ge y^{h_p}$. This gives
+\[
+ y^{\sum_{p\in\RR}h_p}\ \le\ \prod_{p\in\RR}p\ \le\ R\ <\ y^{M-2}.
+\]
+The sum of integer valuations is at most $M-3$, while (5) requires $M-2$. This proves Theorem 1. The comparison counts each supplier once even when it appears with multiplicity in $R$. Repeated factors only decrease the product of distinct primes relative to $R$.
+
+\sub{How to read the first row}
+At $Q=6361$, $y=3181$ has length $53$. It needs $52$ copies of itself in the incoming divisor sums. One comes from $6362$. The remaining $51$ have to come from primes dividing $G_{53}(3181)/(53\cdot6361)$. Tests at the $51$ depths for orders $3,5,53$ give $2958$ prefixes. Of these, $28$ pass the congruence and none divides the cofactor. Thus the combined supply is at most $50$.
+
+The proof needs no upper bound on $N$, on the number of its distinct prime factors, or on the length at the base $M$. The auxiliary calculation on pages 8--9 can be omitted entirely when verifying Theorem 1.
+
+\pg{6}{What changes with composite lengths}
+\sub{Proposition 2 \quad A forced composite length}
+Fix any of the seven triples $(Q,y,M)$ on page 6. Keep the odd perfect number hypothesis, Euler exponent one, exactly one one-way arrow, and $n_y=M$. Allow arbitrary lengths at the other regular primes. Then some $p\mid R$ has
+\[
+ \boxed{\quad n_p\ \text{divisible by one of}\quad
+ 3M,\ 5M,\ 3y,\ 5y,\ My,\ y^2.\quad} \tag{8}
+\]
+In particular $n_p$ must be composite and at least $3M$. This conclusion is local to the stated triples and assumes the length at $y$ is fixed.
+
+\sub{Proof}
+The prime $y$ divides $Q+1=2y$, and $Q$ and $M$ each occur once in $S_y$. The even order of $M$ modulo $y$ still forces the one-way arrow $y\to M$ because all regular lengths are odd. Equations (4), (5) and (7) still hold. Take a supplier $p<y^{h_p}$ as before.
+
+If $d=\ord_y(p)=1$, then $h_p=\vv_y(n_p)$ by lifting the exponent. As $p>y$, this gives $y^2\mid n_p$. Otherwise $d\mid n_p$ and
+\[
+ h_p=\vv_y(p^d-1)+\vv_y(n_p),
+\]
+since $y\nmid d$. Both lifting formulas follow by expanding $(1+u)^y$ for $y\mid u$, which raises the valuation by one, and observing that powering by a unit modulo $y$ preserves the valuation of the difference from one.
+
+The odd part of $y-1$ is either $3M$ or $15M$. If $y\mid n_p$, at least one of $3y,5y,My$ divides $n_p$. If $y\nmid n_p$, the search on page 6 rules out every prime $d>1$. Every composite divisor of the odd part contains $3M$ or $5M$ with the sole possible exception $d=15$.
+
+For $y=3181$ and $159421$ the Python checker also lifts all eight roots of exact order $15$ at every precision. The derivative is again a unit. Among $408+21240$ prefixes there are four satisfying (4) and none dividing $R$. This rules out the exception and proves (8).
+
+If $n_y$ itself is allowed to change, the cofactor and the valuation budget both change. Proposition 2 makes no assertion in that case.
+
+\pg{7}{A separate bound at the high-valuation target}
+The original question in [1] concerned the base $M$, whose unknown length is denoted by $H$. We give the separate local calculation here. It explains how an interaction between different suppliers leads to the simpler test at $y$. It is not needed for the finite exclusion.
+
+\sub{A local configuration}
+Take any of the seven values of $M$ and any prime $H>50000$. Suppose each distinct prime $p$ dividing $G_H(M)$ returns to $M$ with odd prime length $n_p$. Write
+\[
+ t_p=\vv_M(G_{n_p}(p))>0,\qquad \sum_{p\mid G_H(M)}t_p=H-2,
+\]
+where all sums and products below run over distinct prime factors. Assume at least two such primes are $1$ modulo $M$.
+
+\sub{Proposition 3}
+Under these local hypotheses, there is a $p$ with
+\boxeq{p<M^{t_p}\qquad\text{and}\qquad t_p\ge257.}
+Every output has $\ord_p(M)=H$, since order one would require $p=H$ and $H\mid M-1$. Thus $p\equiv1\pmod{2H}$. Each of the two specified primes is $1$ modulo $2HM$ and returns just once since $n_p=M$. Each contributes a factor greater than $2H$ in
+\[
+ \prod_p\frac{p}{M^{t_p}}\ \le\ \frac{G_H(M)}{M^{H-2}}\ < M+2. \tag{9}
+\]
+To compensate, some other factor must be less than one.
+
+\sub{Why these assumptions arose}
+In the earlier seven cases the one-way input from $y$ supplies one copy of $M$. If $H>50000$, the remaining $H-2$ come from reciprocal neighbors. For the two large factors in (9), observe that $M$ divides the order of $R\equiv-1/M\pmod y$. Indeed $d=\ord_y(M)$ has $d/2$ odd and divisible by $M$ in every row. Some $r\mid R$ therefore has $n_r=M$. It is $1$ modulo $M$ and supplies $M$.
+
+Here we use the original prime-length hypotheses. Now $y$ has order $M$ modulo $r$ and occurs in $S_r$ with exponent in $[1,M-1]$. Since $S_r\equiv1\pmod r$ and every output returns, a second output $x$ must have order $M$ modulo $r$. Its length is $M$, so $x\ne M$ as $H\ne M$. Thus $x\equiv1\pmod M$ by $x\mid S_r$, and it too supplies $M$. Both $r$ and $x$ receive back from $M$.
+
+\pg{8}{The common order test}
+Suppose every $p<M^{t_p}$ in (9) has $t_p\le256$. As $p>100000>M$, we have $t_p\ge2$. Its order $e$ modulo $M$ is a nontrivial odd prime dividing $M-1$ and $t_p=\vv_M(p^e-1)$. We enumerate the same roots as on page 5 by raising units to $M^{256}(M-1)/e$ and taking powers of a nontrivial result modulo $M^{257}$ so that the first omitted digit tests exactness. The code checks the order and distinct reductions. A zero digit in position $t_p$ would lift the same integer one precision further.
+
+Keep odd integers $p>100000$ coprime to all primes through $1000$, with $2^{p-1}\equiv1\pmod p$. Discard $p\equiv3\pmod4$ if $M\equiv3\pmod4$. Indeed odd order in both directions implies both Legendre symbols are one, by Euler's criterion, so quadratic reciprocity excludes this pair. These are necessary filters. No surviving integer is presumed prime.
+
+\sub{A symmetric test for partners}
+Let $A$ be the set of retained values. For each $p\in A$ compute
+\[
+ D_p=\gcd\left(p-1,\prod_{q\in A,\ q\ne p}(q-1)\right).
+\]
+Remove all prime factors at most $50000$, with multiplicity, unless the remainder is already at most $50000$. Call the result $D'_p$. Two actual suppliers in $A$ would share the same prime $H>50000$ dividing both predecessors, so each would pass $D'_p>50000$ and $M^{D'_p}\equiv1\pmod p$. A product tree computes the complementary products without assuming pairwise coprimality.
+
+\begin{center}\small
+\begin{tabular}{r r r r r r}
+$M$ & tested & $|A|$ & $C$ & $D'_p>50000$ & pass\\\hline
+53 & 3060 & 12 & 42 & 0 & 0\\
+11299 & 70380 & 73 & 770 & 0 & 0\\
+11969 & 6630 & 8 & 4 & 0 & 0\\
+2657 & 20910 & 57 & 53 & 0 & 0\\
+31153 & 17850 & 36 & 105 & 0 & 0\\
+39563 & 71400 & 59 & 18 & 0 & 0\\
+40759 & 1732470 & 1703 & 9240 & 4 & 0\\
+\end{tabular}
+\end{center}
+
+Here $C=\max_{p\in A}\lceil M^{t_p}/p\rceil$ using the tested depth for each candidate. The common order test leaves room for at most one actual supplier in $A$. Even one cannot offset the two large factors since $C(M+2)<100000^2$ in each row. This contradicts (9) and proves Proposition 3. Neither this test nor its cap restricts the range of $H$ above $50000$.
+
+\pg{9}{Interpretation and reproduction}
+\sub{What the recursion contributed}
+A prime on a reciprocal edge is observed twice. Its size contributes to an outgoing product, and its valuation contributes to a single incoming column. Comparing those two observations simultaneously gives (7) and (9). At $M$ the shared prime order $H$ makes pairs of possible returns testable by a symmetric product. At $y$ the required column sum bounds all relevant precisions.
+
+The computation respects two symmetries. Changing a generator permutes the nonidentity roots of a given prime order. Permuting the other suppliers leaves the complementary product for each fixed supplier unchanged. The recursion is reduction of those same roots through all precisions. This follows the compatibility questions in the MathSlop representation and digit studies [4]. The proof uses elementary arithmetic and explicit finite checks. It requires no conjectural arithmetic tensor geometry results.
+
+\sub{Reproducibility}
+The accompanying directory contains the source, logs and an archive. Run \texttt{verify.py} for the census, witness checks, direct low-precision comparison and extra order-$15$ test. Run the programs built from \texttt{columns.cpp} for Theorem 1 and \texttt{lifts.cpp} for Proposition 3. Running \texttt{verify.py --logs} also verifies that each required row and expected number of prefixes was reported and compares the totals for the small example. The README gives compilation commands for a 64-bit build with GMP.
+
+The large enumeration is computer-assisted. The Python cross-check does not independently replay all large depths. No Lean certification, claim of priority or unconditional solution of the odd perfect number problem is asserted.
+
+\sub{Project references}
+[1] MathSlop, \ms{odd-perfect-numbers/12-Cancellation/cycle-overlap}{Overlapping cycles in the prime graph of an odd perfect number}. Earlier exclusion of $679033$ and motivation for the high-valuation calculation.
+
+[2] MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/12-Cancellation/One-arrow-sieve-2026-12-23-FM50.md}{FM50, One-way prime links and a sieve for reciprocal returns}. Source of the witness pool. The present census rechecks the inputs under the prime-length hypothesis.
+
+[3] MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/12-Cancellation/Shared-targets-2026-12-23-ASN4.md}{ASN4, Shared primes in divisor sums}. Background on the forced cofactor and the role of composite lengths.
+
+[4] MathSlop, \ms{recursive-atg}{Recursive ATG} and \ms{abc-reconstruction/pascal}{Pascal interpolation and Witt digits}. Methodological context only.
+\end{document}

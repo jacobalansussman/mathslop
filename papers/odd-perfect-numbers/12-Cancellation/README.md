@@ -96,6 +96,8 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 
 [FM51](Mixed-branching-2026-12-23-FM51.md) bounds the support by 760 plus 612 times the combined count of one-way arrows, regular exponents at least six and distinct lower-exponent regular neighbors returning to those larger rows. With all regular exponents 2 or 4 this gives effective finiteness at bounded one-way count, with all reciprocal links retained. Unrestricted finiteness remains open.
 
+[High valuations and a one-unit deficit](high-returns/) excludes all seven remaining inputs in the overlap study. Under the same assumptions of one one-way link and prime lengths throughout, the Euler prime exceeds one million. With arbitrary return lengths but the specified length at $y$, a supplier must have composite length at least $3M$. [PDF](high-returns/Returns.pdf) · [ZIP](high-returns/Returns-checks.zip)
+
 ## Notes and programs
 
 | Research draft | Check | Archived log |
@@ -163,6 +165,7 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 | [Shared targets and December prior art (ASN4)](Shared-targets-2026-12-23-ASN4.md) | [Python](verify_ASN4_20261223.py) | [Output](Shared-targets-2026-12-23-ASN4.log) |
 | [Mixed branching and the Euler row (FM51)](Mixed-branching-2026-12-23-FM51.md) | [Python](verify_FM51_20261223.py) | [Output](Mixed-branching-2026-12-23-FM51.log) |
 | [Overlapping cycles in the prime graph](cycle-overlap/) | [Python](cycle-overlap/verify.py) · [C++](cycle-overlap/lengths.cpp) | [Python output](cycle-overlap/checks.log) · [C++ output](cycle-overlap/lengths.log) |
+| [High valuations and a one-unit deficit](high-returns/) | [Python](high-returns/verify.py) · [Columns](high-returns/columns.cpp) · [Lifts](high-returns/lifts.cpp) | [Census](high-returns/checks.log) · [Columns](high-returns/columns.log) · [Lifts](high-returns/lifts.log) |
 
 ## Reproduction
 
@@ -208,6 +211,7 @@ python3 -B verify_FM48_20261223.py
 python3 -B verify_ASN2_20261223.py
 python3 -B verify_FM49_20261223.py
 python3 -B prime-graph/verify.py
+python3 -B high-returns/verify.py --logs
 python3 -B cycle-overlap/verify.py
 g++ -O3 -std=c++17 -pthread cycle-overlap/lengths.cpp -lgmpxx -lgmp -o /tmp/overlap-lengths
 /tmp/overlap-lengths
@@ -236,3 +240,5 @@ FM50 uses Python 3.9 or later with assertions enabled and the standard library. 
 ASN4 uses Python 3.9 or later with assertions enabled and the standard library. Its checks cover arithmetic inputs, rational bounds on constants and small examples of column counts. See the note for the two separate comparison hypotheses.
 
 FM51 uses Python 3.9 or later, standard library only, with assertions enabled. Its tests cover finite order layers, lifted residues, size estimates and incidence counts. The general bounds are proved separately in the note.
+
+[High returns](high-returns/) includes the full C++17 reproduction commands for GMP and OpenMP. The Python check uses the standard library and verifies the census and selected lifts. Replaying all 4,474,896,636 prefixes requires the separate columns program.
