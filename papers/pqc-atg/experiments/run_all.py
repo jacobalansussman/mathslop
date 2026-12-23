@@ -66,6 +66,7 @@ import bridge50_eisenstein_shell_sparsity_audit
 import bridge51_pade_tight_continuation_budget
 import bridge52_isogeny_graph_smoothness_audit
 import bridge53_higher_genus_weil_descent_audit
+import bridge54_secp256k1_concrete_c_benchmark
 
 
 def main():
@@ -135,7 +136,8 @@ def main():
     bridge51_pade_tight_continuation_budget.main()
     bridge52_isogeny_graph_smoothness_audit.main()
     bridge53_higher_genus_weil_descent_audit.main()
-    print("\nALL 66 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-53) PASSED.")
+    bridge54_secp256k1_concrete_c_benchmark.main()
+    print("\nALL 67 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-54) PASSED.")
 
 
 if __name__ == "__main__":

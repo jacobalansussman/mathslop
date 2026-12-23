@@ -27,7 +27,7 @@
 \maketitle
 
 \begin{abstract}
-We present a unified, machine-verified study of algebraic cryptanalysis, side-channel masking boundaries, and representation-geometric storage barriers across NIST Round 2/3 post-quantum signature candidates (\textbf{MAYO}, \textbf{UOV}, \textbf{SNOVA}, \textbf{QR-UOV}, \textbf{MEDS}, \textbf{ALTEQ}, \textbf{SQIsign2D / SQIsignHD / FESTA}, \textbf{FAEST / MQOM / SDitH}), ZK-friendly algebraic hashes (\textbf{Poseidon / Poseidon2 / Anemoi / Griffin / MiMC}), and elliptic-curve discrete logarithms (\textbf{ECDLP / secp256k1}). Every core theorem is formalized in Lean~4 (\texttt{v4.37.1}, Mathlib \texttt{58f6e1ab}) across 63 submodules plus root export (8,985 lines, every module $\le 300$ lines, 310 audited headline theorems) with zero \texttt{sorry}, zero custom axioms, strict \texttt{-DautoImplicit=false -DwarningAsError=true}, and independent fresh kernel replay via \texttt{leanchecker --verbose --fresh PQCATG}. Sixty-six Python standard-library experiments (plus a compiled C99 NIST-I \texttt{fp2} benchmark) reproduce every finite-field, Hilbert-series, side-channel, CF-TVLA, 4D \texttt{SQIsignHD}, DL-SCA neural-HNP, ZK-hash, Lyapunov proof-pairing, MPCitH DP, $O(p^{2/5}\log p)$ wrap-free triple, and $L_\ell[1/2, 2]$ Eisenstein sparsity / self-dual $A_2$ disk / CM isogeny volcano / prime-field Weil-descent test.
+We present a unified, machine-verified study of algebraic cryptanalysis, side-channel masking boundaries, and representation-geometric storage barriers across NIST Round 2/3 post-quantum signature candidates (\textbf{MAYO}, \textbf{UOV}, \textbf{SNOVA}, \textbf{QR-UOV}, \textbf{MEDS}, \textbf{ALTEQ}, \textbf{SQIsign2D / SQIsignHD / FESTA}, \textbf{FAEST / MQOM / SDitH}), ZK-friendly algebraic hashes (\textbf{Poseidon / Poseidon2 / Anemoi / Griffin / MiMC}), and elliptic-curve discrete logarithms (\textbf{ECDLP / secp256k1}). Every core theorem is formalized in Lean~4 (\texttt{v4.37.1}, Mathlib \texttt{58f6e1ab}) across 64 submodules plus root export (9,070 lines, every module $\le 300$ lines, 315 audited headline theorems) with zero \texttt{sorry}, zero custom axioms, strict \texttt{-DautoImplicit=false -DwarningAsError=true}, and independent fresh kernel replay via \texttt{leanchecker --verbose --fresh PQCATG}. Sixty-seven Python standard-library experiments (plus two compiled C99 benchmarks: NIST-I \texttt{fp2} and 256-bit \texttt{secp256k1} vs.\ FP64 $L_\ell[1/2,2]$) reproduce every test.
 
 \medskip
 \noindent\textbf{Honest security verdict.} None of the active NIST Round 2/3 public-key parameter sets (MAYO-1/2/3/5, QR-UOV, odd-prime SNOVA Round 3, generic MEDS, generic ALTEQ $n \ge 13$, unmasked SQIsign2D/FESTA) are broken by our results. Instead, applying the bidirectional compression--compatibility--impossibility framework ($L \le C^* \le U$), we establish sharp, kernel-verified boundaries separating what fails from what holds:
@@ -45,12 +45,12 @@ We present a unified, machine-verified study of algebraic cryptanalysis, side-ch
 Modern post-quantum cryptanalysis and side-channel hardening increasingly rely on delicate multilinear identities---exterior-algebra wedge syzygies, characteristic-2 divided powers, level-2 genus-2 Riemann theta transformations, matrix-space filtrations, and information-theoretic cut dualities---where subtle sign, characteristic, or caching errors can invalidate an entire security claim. In this work we apply three families of algebraic and representation-geometric tools developed in the \texttt{mathslop} program (\texttt{recursive-atg}, \texttt{endbit}, and \texttt{geometry-of-representations}) to active NIST PQC signature candidates and elliptic-curve cryptography, certifying every algebraic theorem inside the Lean~4 kernel.
 
 \paragraph{Zero-cheat formal verification standard.}
-All 63 submodules under \texttt{papers/pqc-atg/lean/PQCATG/} satisfy:
+All 64 submodules under \texttt{papers/pqc-atg/lean/PQCATG/} satisfy:
 \begin{enumerate}
-  \item Every module is $\le 300$ lines (8,985 lines total across 64 files including \texttt{PQCATG.lean}).
+  \item Every module is $\le 300$ lines (9,070 lines total across 65 files including \texttt{PQCATG.lean}).
   \item Zero \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_by}, or \texttt{native\_decide}.
-  \item Clean compilation under \texttt{lean -DautoImplicit=false -DwarningAsError=true} on all 64 files.
-  \item \texttt{\#print axioms} on all 310 headline theorems depends exclusively on standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} (or subsets).
+  \item Clean compilation under \texttt{lean -DautoImplicit=false -DwarningAsError=true} on all 65 files.
+  \item \texttt{\#print axioms} on all 315 headline theorems depends exclusively on standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} (or subsets).
   \item Full independent kernel replay via \texttt{lake env leanchecker --verbose --fresh PQCATG} exits~0.
 \end{enumerate}
 
@@ -243,10 +243,11 @@ Connecting \texttt{mathslop}'s neural-network / transformer parallels directly t
   \item \textbf{Needle \#1B: Exact Self-Dual $A_2$ Gaussian Disk \& Zero-Double-Count \texttt{secp256k1} Break-Even (\texttt{PadeTightContinuation}, \texttt{bridge51}):} Proves exact $A_2$ Poisson self-dual fixed point $3\tau_*^2 = 4$ (live duality $\mathrm{rel\_err} = 1.91 \times 10^{-16}$) and exact disk count $1+6+6+6+12+6 = 37 < 65$ achieving $< 2^{-57}$ error (boosted for free by empty shells $Q=10,11$). Combined with Bridge~50 (zero double-counting!), \texttt{secp256k1} drops to $120.04$ ($c_p=0$), $126.04 < 126.71$ ($c_p=6$), and $128.04$ ($c_p=8$, break-even $c_{\mathrm{prec}}^* = 6.67$ bits; new crossover $n^* = 229 / 247 / 261 / 300$!).
   \item \textbf{Needle \#2A: CM Isogeny-Volcano \& Endomorphism-Ring $\deg = 2$ Lock (\texttt{IsogenyGraphSmoothness}, \texttt{bridge52}):} Proves every $\mathbb{Z}[\omega]$ endomorphism obeys $\alpha^2 - (2a-b)\alpha + (a^2-ab+b^2)=0$, volcano descent strictly shrinks $\mathcal{O}_q$ ($|\mathrm{disc}| = 3q^2 \ge 12 > 3$) without raising degree, and 2D covering $3\max N(\alpha) < n$ locks norms at $\Theta(n)$ ($254.4$b vs.\ NFS $54.6$b).
   \item \textbf{Needle \#2B: Genus-2 Cover $y^2 = x^6 + 7$ \& Prime-Field ($m=1$) Weil-Descent Wall (\texttt{HigherGenusWeilDescent}, \texttt{bridge53}):} Proves exact cover $(x,y)\mapsto(x^2,y)$ ($100\%$ across $p=67,331,967$), universal prime-field Gaudry floor $2-2/g \ge 1 > 1/2$, universal smoothness-balance floor $g/(g+1) \ge 2/3 > 1/2$ ($\ge 171$ bits on \texttt{secp256k1}!), and $m=4$ GHS positive control $3/8 < 1/2$; large-genus Enge--Gaudry explodes to $1{,}167.1$ bits!
+  \item \textbf{Real Compiled C99 Hardware Benchmark \& Complete End-to-End Classical \texttt{secp256k1} Verdict (\texttt{ConcreteSecp256k1Benchmark}, \texttt{bridge54}):} Compares Montgomery-batched ($B=64$) 256-bit \texttt{secp256k1} Pollard's rho ($184.8$--$224.1\text{ ns/step}$) against real $2^{18}$ ($2\text{ MB}$ L2) FP64 FWHT + 37-point self-dual $A_2$ disk + Pad\'e $[5/5]$ ($10.8\text{ ns}$ 1-coord / $76.7\text{ ns}$ full 9-coord, $\Delta_{\mathrm{hw}} = -4.10/-1.27\text{ bits}$). Direct single-run hits $118.53$--$118.77 < 126.71$; 37-prime / BTC $\mathbb{F}_{p^{14}}$ $O(\log r)$ CRT hits a dead heat ($126.66$--$126.90 \approx 126.71$); brute 1D-slice CRT stays $131.29$--$131.54$ (rho wins by $+4.8$b on Bitcoin); while NIST P-384 ($164.07 < 190.71$, $-26.6$b) and P-521 ($193.17 < 259.21$, $-66.0$b) are decisively beaten EVEN with brute 1D-slice CRT!
 \end{enumerate}
 
 \section{Complete Lean 4 Verification Manifest}
-Table~\ref{tab:manifest} lists all 63 verified submodules in \texttt{PQCATG} (plus \texttt{PQCATG.lean}, 75 lines), totaling 8,985 lines and 310 audited headline theorems.
+Table~\ref{tab:manifest} lists all 64 verified submodules in \texttt{PQCATG} (plus \texttt{PQCATG.lean}, 76 lines), totaling 9,070 lines and 315 audited headline theorems.
 
 \begin{table}[h]
 \centering
@@ -318,9 +319,10 @@ Lean 4 Module & Lines & Headline Verified Theorems (Count) \\
 \texttt{PadeTightContinuation.lean} & 89 & $3\tau_*^2=4$, $A_2$ disk $37<65$, $c_p^*=6.67$b, $n^*=229/247/261$ (5) \\
 \texttt{IsogenyGraphSmoothness.lean} & 84 & Deg-2 charpoly, 5 norms, $3q^2>3$ descent, $3N<n$, vs.\ NFS (5) \\
 \texttt{HigherGenusWeilDescent.lean} & 86 & $y^2=x^6+7$ cover, $2-2/g\ge 1$, $g/(g+1)\ge 2/3$, $m=4$ GHS, 1167b (5) \\
+\texttt{ConcreteSecp256k1Benchmark.lean} & 84 & Solinas $2^{256}$, Mont-64 $37\times$, $2\text{ MB}$ L2, $37=1+2\cdot 18$, C99 verdict (5) \\
 \bottomrule
 \end{tabular}
-\caption{Complete verified \texttt{PQCATG} Lean 4 suite (63 submodules + 75-line root = 8,985 lines; 310 audited theorems; \texttt{leanchecker --verbose --fresh PQCATG} exit~0).}
+\caption{Complete verified \texttt{PQCATG} Lean 4 suite (64 submodules + 76-line root = 9,070 lines; 315 audited theorems; \texttt{leanchecker --verbose --fresh PQCATG} exit~0).}
 \label{tab:manifest}
 \end{table}
 

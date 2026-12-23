@@ -78,6 +78,7 @@ for f in \
   PQCATG/PadeTightContinuation.lean \
   PQCATG/IsogenyGraphSmoothness.lean \
   PQCATG/HigherGenusWeilDescent.lean \
+  PQCATG/ConcreteSecp256k1Benchmark.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -398,6 +399,11 @@ import PQCATG
 #print axioms PQCATG.HigherGenusWeilDescent.prime_field_smoothness_floor_ge_two_thirds
 #print axioms PQCATG.HigherGenusWeilDescent.extension_field_ghs_beats_rho
 #print axioms PQCATG.HigherGenusWeilDescent.prime_field_higher_genus_256_witness
+#print axioms PQCATG.ConcreteSecp256k1Benchmark.secp256k1_solinas_reduction_exact
+#print axioms PQCATG.ConcreteSecp256k1Benchmark.montgomery_batch_inversion_saves_ops
+#print axioms PQCATG.ConcreteSecp256k1Benchmark.fwht_d9_l2_cache_footprint_2mb
+#print axioms PQCATG.ConcreteSecp256k1Benchmark.a2_37_point_antipodal_pairs
+#print axioms PQCATG.ConcreteSecp256k1Benchmark.secp256k1_c99_end_to_end_verdict
 EOF
 lake env lean "$TMP_AX"
 

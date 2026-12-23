@@ -63,6 +63,7 @@ public import PQCATG.EisensteinShellSparsity
 public import PQCATG.PadeTightContinuation
 public import PQCATG.IsogenyGraphSmoothness
 public import PQCATG.HigherGenusWeilDescent
+public import PQCATG.ConcreteSecp256k1Benchmark
 
 @[expose] public section
 
