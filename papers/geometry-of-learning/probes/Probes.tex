@@ -1,0 +1,449 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{graphicx}
+\usepackage[letterpaper,left=0.93in,right=0.93in,top=0.99in,bottom=0.94in,headheight=16pt,headsep=21pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,mathpazo,fancyhdr,xcolor}
+\usepackage[scaled=0.91]{helvet}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which measurements reveal hidden interactions?},pdfauthor={Research draft for Jacob A. Sussman}}
+\definecolor{ink}{HTML}{142B45}
+\definecolor{teal}{HTML}{106863}
+\definecolor{tint}{HTML}{E5F4F1}
+\definecolor{muted}{HTML}{486174}
+\definecolor{amber}{HTML}{A34B20}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\footnotesize\color{teal} GEOMETRY OF OPTIMAL REPRESENTATIONS}
+\rhead{\sffamily\footnotesize\color{muted}LEARNING\quad /\quad 22 DEC 2026}
+\lfoot{\sffamily\footnotesize\color{muted}Research draft for independent review}
+\rfoot{\sffamily\bfseries\footnotesize\color{teal}LEARNING 06\qquad \thepage\ /\ 17}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{teal}\small #1}\par\vspace{-2pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\addvspace{5pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength\parskip{4pt}#1\end{minipage}}\par\endgroup\addvspace{4pt}}
+\newcommand{\cclass}[1]{\mathsf{#1}}
+\newcommand{\EQP}{\cclass{EQP}}\newcommand{\BQP}{\cclass{BQP}}\newcommand{\UP}{\cclass{UP}}
+\newcommand{\coUP}{\cclass{coUP}}\newcommand{\NP}{\cclass{NP}}\newcommand{\Pc}{\cclass{P}}
+\newcommand{\F}{\mathbb F}\newcommand{\B}{\{0,1\}}
+\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\diag}{diag}
+\newcommand{\qed}{\hfill\ensuremath{\square}}
+\newcommand{\avg}{\mathbb E}
+\raggedbottom
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Cor}{\operatorname{Cor}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\xf}{\mathcal X}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Rad}{\operatorname{rad}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\bit}{\mathsf{EndBit}}
+\newcommand{\wt}{\operatorname{wt}}
+\linespread{1.12}\begin{document}\color{ink}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\fig}[1]{\begin{center}\includegraphics[width=\linewidth]{#1.pdf}\end{center}}
+\newcommand{\taut}{\mathsf{TAUT}}
+\newcommand{\RP}{\mathsf{RP}}
+\newcommand{\ZPP}{\mathsf{ZPP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\Esc}{\mathsf{Escape}}
+\newcommand{\Trap}{\mathsf{Trap}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Pp}{\mathsf{P/poly}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert_\infty}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Mark}{\mathcal M}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\sg}{\{-1,1\}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\pos}{\mathbb R_{\ge0}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\bphi}{\Phi}
+\newcommand{\act}{\varphi}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ang}[1]{\left\langle #1 \right\rangle}
+\newcommand{\coef}[1]{\left[#1\right]}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\av}{\mathbb E}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\gain}{\operatorname{gain}}
+{\sffamily\bfseries\color{teal}\small THE GEOMETRY OF LEARNING\quad /\quad RESEARCH NOTE 6}\par
+\vspace{8pt}
+{\sffamily\bfseries\fontsize{24}{26}\selectfont Which measurements reveal\\hidden interactions?\par}
+\vspace{6pt}
+{\large\color{muted}Learning where to look when every reading can be wrong}\par
+
+A learner can miss a relationship forever if it is allowed to try only three input values at a time. A fourth value can restore all the missing information. But two values too close together can make the fourth practically useless. How should the learner choose?
+
+\panel{\lead{Main result.} For products of two powers of simple row sums, a single fixed set of four values suffices whenever unrestricted inputs identify all pair coefficients, uniformly in dimension. For rows of size at least three, even adaptively changing three values per query cannot guarantee this. We give a constructive proof and a separate recovery guarantee under bounded noise.}
+
+\fig{measure}
+{\small\color{muted}Left, the rank of each centered block for four-coordinate rows at power eight. Right, a synthetic search with 12,889 readings, including a further reading to identify the power. The final fit involved 2,605 possible pairs.}\par
+
+\subh{How to read this note}
+Pages 2--6 establish the input threshold. Pages 7--11 give stable local measurements, a search and a finite certificate. Pages 12--16 treat uncertainty in the response law, worst-case noise and experiments. Page 17 lists the limitations and related work.
+
+{\small\color{muted}AI-assisted MathSlop research draft for Jacob A. Sussman. Mathematical proofs and reproducible computational checks for independent review. No priority claim or formal verification.}
+\newpage
+\sect{02\quad /\quad MODEL}{Learning the measurement rule}
+An input is $x\in[-1,1]^n$. A row $A$ is a set of $k$ distinct indices. Write
+\[
+ L_A(x)=\frac1k\sum_{i\in A}x_i,\qquad
+ f(x)=\sum_{A\le B}\theta_{AB} L_A(x)^pL_B(x)^p,\qquad
+ y(x)=f(x)+e_x,\quad |e_x|\le\delta .
+\]
+The order on rows just avoids double counting. A pair can repeat a row. All coefficients are real and may have either sign. In the sparse problem, at most $s$ are nonzero, each of magnitude at least $\beta>0$. The sensor may choose its error separately on each call. No independence or averaging of the errors is assumed.
+
+A probe using $m$ levels assigns at most $m$ distinct real numbers to the coordinates. An alphabet is a finite set of such numbers. A fixed alphabet works for every input dimension if all coefficient lists are identifiable on its Cartesian powers. Until page 12 take $k$ and the positive integer $p$ as known, except when comparing candidate powers.
+
+\subh{How this relates to the earlier learner}
+Note 5 [1] used unnormalized sums on a half cube. On its pure pair slice set $x=2z$ and divide the corrected signal by $(k/2)^{2p}$. This yields the model above with the same coefficients. All error figures in this paper refer to the normalized signal. A known baseline is assumed removed.
+
+\subh{Three uses of the same geometry}
+\lead{Necessary information.} A coefficient can be identified only if some legal measurement distinguishes it from all nuisance combinations. Alternating symmetries construct directions every limited probe misses.
+
+\lead{Local construction.} Centering a response in each coordinate reveals what depends on the entire group. Its smallest singular value measures the weakest such signal.
+
+\lead{Compatibility.} Many groups overlap. A common input value on the outside coordinates lets us read one coefficient in the presence of those overlaps. We also apply the same test recursively to groups of candidate coordinates to decide where to measure next.
+
+The learner receives a class of candidate features and a query interface. The choice of probe values, relevant coordinates, response power and weights can then be inferred by different parts of the procedure. An unrestricted representation search would require additional assumptions.
+\newpage
+\sect{03\quad /\quad NECESSITY}{A symmetry that defeats every three-value probe}
+\panel{\lead{Theorem 1.} Let $k\ge3$. Uniformly over $n$, all coefficients are identifiable for unrestricted real probes exactly when $2p\ge3k$. In this range a fixed four-value alphabet suffices. For any $p$, allowing at most three values on each probe fails in some dimension, even if those values change adaptively.}
+
+\subh{Two types of alternating block}
+Each coordinate of a pair belongs to $A$ alone, $B$ alone, both or neither. A block of three coordinates receives the roles $A$ alone, $B$ alone and neither. A block of four receives all four roles. Each block contributes respectively one or two coordinates to each row.
+
+For odd $k$ take $h=1$ four-block. For even $k$ take $h=2$ four-blocks. Add $k-2h$ three-blocks. Sum the resulting products over all role permutations within each block with the product of their signs. Row exchange gives sign $(-1)^{k-h}=1$. The two permutations producing each unordered pair have the same sign. Dividing by two gives a nonzero formal coefficient list with entries $\pm1$.
+
+As a polynomial in inputs the sum alternates within each block. Transposing two equal input coordinates negates the sum without changing its value. Every probe with at most three values has such a repetition in a four-block. Hence the positive and negative sublists agree on \emph{all} these probes. Identical replies along the entire transcript defeat an adaptive learner, including one that randomizes its probes.
+
+\subh{The degree obstruction}
+The polynomial is divisible by all within-block coordinate differences. These are pairwise nonassociate linear factors and their product has degree
+\[
+                     6h+3(k-2h)=3k .
+\]
+If $2p<3k$ the polynomial vanishes on the whole cube. This reproves the obstruction of Note 5. For the converse, we will recover the coefficients using four values clustered around a nonzero baseline.
+
+{\small\color{muted}This is a uniform statement over input dimensions. A small specified family can require fewer levels. The proof uses $3k-2h$ vertices. The two sublists can share any additional common terms.}
+\newpage
+\sect{04\quad /\quad SUFFICIENCY}{What four values let us extract}
+Fix a union $U=A\cup B$ of size $u$. Put $I=A\cap B$, $\ell=|I|$, $P=A\setminus I$, $Q=B\setminus I$ and $a=|P|=|Q|=k-\ell$. Thus $u=k+a$. Process unions from larger to smaller. Remove already identified contributions. Differences using every coordinate of $U$ annihilate any remaining terms missing a vertex. Only the exact union survives.
+
+Take $x_i=b+z_i$ for $i\in U$, with $b=1/2$. For the proof drop the common normalization factor $k^{-2p}$. Write $S=s+t$ in auxiliary variables. The linear forms associated to a candidate have differential symbols
+\[
+ v_i=s\ (i\in P),\quad v_i=t\ (i\in Q),\quad
+ v_i=S\ (i\in I).
+\]
+For a multi-index $\alpha$ on $U$ and $d=|\alpha|\le2p$ the derivative at $z=0$ is
+\[
+ (p!)^2\,\frac{(kb)^{2p-d}}{(2p-d)!}\,
+       [s^pt^p]\, S^{2p-d}\prod_{i\in U}v_i^{\alpha_i}.
+\]
+Indeed differentiate the exponential generating function
+$\exp(kbS+\sum_{i\in U}v_i z_i)$ and take the indicated coefficient. The prefactor is known and nonzero.
+
+\panel{\lead{Rule for the inverse.} We can use any homogeneous test of degree $2p$ in formal $S,v_i$ whose degree in every $v_i$ lies between one and three in each monomial. Expand the test and divide each derivative by its own prefactor. This implements its central coefficient on every candidate.}
+
+Why do these derivatives suffice for a finite alphabet? Use the points $b,b+h,b+2h,b+3h$. Normalized forward differences of orders one through three converge to the respective derivatives as $h$ tends to zero. Their tensor products retain the full-support cancellation. Once the derivative matrix has full column rank, some minor stays nonzero for small positive $h$. There are only $k+1$ possible union sizes. A common $h$ therefore works for every dimension. Decreasing dyadic steps and checking the finite local ranks gives a terminating construction. This argument does not guarantee good conditioning.
+\newpage
+\sect{05\quad /\quad THE INVERSE}{Recover overlaps and splits from short derivatives}
+Assume $2p\ge3k$. For each possible intersection $I$, mark its two complementary halves with signs $\epsilon_i=+1$ on $P$ and $-1$ on $Q$. For even $J\subset U\setminus I$, the sign product $\epsilon_J$ is independent of which half is called positive. We recover the sums of coefficients times $\epsilon_J$ for each $I$ by increasing even size $j=|J|\le a$.
+
+Fix a target $I_0$ and $J\subseteq U\setminus I_0$. For every $W\subseteq I_0$ put $w=|W|$ and form
+\[
+ H_{W,J}=\left(\prod_{i\in U}v_i\right)
+  \left(\prod_{i\in W}v_i(S-v_i)\right)
+  \left(\prod_{i\in J}(2v_i-S)\right)S^{2p-u-2w-j}.
+\]
+This fits the rule on page 4 since $u+2\ell+a=3k$ and $J,W$ are disjoint.
+
+\lead{Evaluate the test.} It vanishes if $W$ meets the actual intersection $I$. Otherwise write $J'=J\setminus I$, $d=|J'|$. On this candidate the test gives
+\[
+   (st)^{a+w} S^{2(p-a-w)-d}(s-t)^d\,\epsilon_{J'} .
+\]
+Its central coefficient vanishes for odd $d$ by symmetry. For $d=2h$ it is a nonzero constant times $\epsilon_{J'}$. Indeed for $c=p-a-w\ge h$ the constant is
+\[
+ [x^c](1+x)^{2c-2h}(1-x)^{2h}
+ =\frac{(-1)^h2^{2c}}{2\pi}\int_0^{2\pi}
+ \cos^{2c-2h}(\theta/2)\sin^{2h}(\theta/2)\,\dd\theta .
+\]
+This identity follows by Fourier coefficient extraction on the circle.
+
+\lead{Recurse.} Contributions with $d<j$ are zero or known from earlier sizes, for every $I$. Subtract them. Divide by the nonzero constant for $d=j$ separately for each $W$. Sum with signs $(-1)^w$. The multiplier on a remaining intersection is $\sum_{W\subseteq I_0\setminus I}(-1)^{|W|}$, selecting exactly $I=I_0$.
+
+For a target half $P_0$ sum the recovered moments over even $J\subseteq P_0$ and multiply by $2^{1-a}$. For $a>0$ this is the indicator that the signs agree throughout $P_0$, selecting its unordered split. For $a=0$ the empty moment is already the answer. This proves Theorem 1.\qed
+\newpage
+\sect{06\quad /\quad HIGHER ORDERS}{Count the patterns across all inputs}
+Let $\Phi(x)=(L_A(x)^p)_A$. A stronger instrument returns a scalar
+\[
+ F\left(\lambda_1\Phi(x^{(1)})+\cdots+\lambda_c\Phi(x^{(c)})\right)
+\]
+with free inputs and weights. Each vertex carries the tuple $(x_i^{(1)},\ldots,x_i^{(c)})$. Count the distinct tuples in a single query. This differs from receiving $c$ separate output scores.
+
+\panel{\lead{Theorem 2.} For $r\ge3$, $k$ a positive multiple of $2^{r-1}$ and $2p\ge3k$, the minimum worst-case number of distinct tuples per query for identifying all order-$r$ homogeneous polynomials $F$ in every dimension is $2^r$. The upper bound uses $\ceil{r/2}$ streams.}
+
+\lead{Lower bound.} Use $k/2^{r-1}$ disjoint blocks with all $2^r$ binary memberships of $r$ named rows once per block. Alternate independently over role permutations. Every row has $k$ vertices. Interchanging two row names exchanges $2^{r-2}$ pairs of patterns per block, an even number. Thus the $r!$ copies of each unordered product have the same sign. The formal list is nonzero. With fewer than $2^r$ tuples some two vertices in a block are indistinguishable, so alternation kills every such measurement.
+
+\lead{Upper bound.} Write $F$ via its symmetric $r$-linear form. Pair up the slots, leaving a singleton if needed. Interpolate in the $\lambda$ variables to extract the coefficient with exponent two on each paired stream and one on the singleton. Up to a known multinomial factor this evaluates the form with each pair of slots receiving the same input.
+
+By Theorem 1, the four-level vectors $\Phi(x)^{\otimes2}$ span the symmetric square. A singleton needs only two values, zero and one. Taking an alternating difference on a $k$-set isolates its row, with nonzero factor equal to the number of onto maps from $p$ positions to $k$ labels divided by $k^p$. Independent spanning in each slot group determines the whole form. At most $4^{\lfloor r/2\rfloor}2^{r\bmod 2}=2^r$ tuples are used.\qed
+
+{\small\color{muted}This counts patterns within a probe, not the number of queries. The lower bound permits arbitrarily many streams. The row size in this matching family increases with order.}
+\newpage
+\sect{07\quad /\quad LOCALITY}{Read a pair without subtracting larger groups}
+The previous note found maximal unions, estimated their coefficients and subtracted them. Repeated subtraction can propagate errors. A different measurement treats all outside coordinates alike.
+
+\panel{\lead{Theorem 3.} For fixed $k,p$ with $2p\ge3k$, every specified pair coefficient has a finite linear estimator on the cube with worst-case error at most $C_{k,p}\delta$. The constant and query count are independent of $n$, the number of other terms and their weights. This construction may use more than four levels.}
+
+For target union $U$, set every input to $b$ and then add offsets $z_i$ inside $U$. An arbitrary row restricts to $kb+\sum_{i\in A\cap U}z_i$ before normalization. Regard the restricted subsets as the new row labels. Use the derivative rule on page 4, allowing any positive derivative orders of total at most $2p$. Missing a vertex kills the column. For columns covering $U$, each $v_i$ is $s,t$ or $S$ as before. The actual intersection size can be smaller than the target size $\ell=2k-u$.
+
+\subh{Distinct rows}
+Take target intersection $I_0$ and $a=k-\ell>0$. For even nonempty $J\subseteq U\setminus I_0$, $|J|\le a$, pick $j\in J$ and put $T=v_j(S-v_j)$. Use
+\[
+ \left(\prod_U v_i\right)(S-v_j)
+ \prod_{i\in I_0}\big(T-v_i(S-v_i)\big)
+ \prod_{i\in J\setminus\{j\}}(2v_i-S)
+\]
+padded by $S$ to degree $2p$. For $J=\varnothing$ choose any $j$ outside $I_0$ and omit the last product. The cost before padding is $u+2\ell+\max(1,|J|)\le3k$.
+
+The reference $j$ must be a singleton for survival, so $T=st$. Every target intersection vertex must be shared. Since the restricted row sizes are at most $k$, this forces both sizes to be $k$ and the intersection to equal $I_0$. For nonempty $J$, expand $S-v_j=(S-\epsilon_j(s-t))/2$. Only the second part contributes to the central coefficient by parity. For the empty set only the first contributes. The nonzero moments on page 5 recover the split.
+\newpage
+\sect{08\quad /\quad THE DIAGONAL}{When the same constraint appears twice}
+Here $u=k$. In the restricted columns let $D$ be the set of vertices belonging to exactly one row. Work by descending $m=|D|$ from $k$ to zero. For a target $D_0$ of size $m$ and even $J\subseteq D_0$ use
+\[
+       \left(\prod_{i\in U}v_i\right)
+       \left(\prod_{i\in D_0}(S-v_i)\right)
+       \left(\prod_{i\in J}(2v_i-S)\right)
+                       S^{2p-k-m-|J|}.
+\]
+The exponent is nonnegative by $2p\ge3k$. This kills all columns except $D\supseteq D_0$. Cancel the larger ones using already constructed linear functionals. For $D=D_0$ the result is
+\[
+               (st)^m S^{2(p-m)-|J|}(s-t)^{|J|}\epsilon_J .
+\]
+The central coefficient is nonzero up to the sign product. Even sign characters distinguish all sign strings up to global reversal. Indeed summing all even character products on two strings gives $2^{m-1}$ when they agree up to reversal and zero otherwise for $m>0$. At $m=0$ the unique column is the desired diagonal.
+
+\subh{Why this gives a noise bound}
+Every cancellation above is internal to a dictionary on at most $2k$ coordinates. The derivatives are linear functionals on a fixed finite-dimensional polynomial space. Interpolation on a grid of $2p+1$ distinct offsets per variable inside the cube implements them by a finite linear combination of readings. If its weights are $w$, the error is at most $\|w\|_1\delta$. Maximize this norm over finitely many local types. No earlier inverse on a larger ambient set enters the bound. This proves Theorem 3.\qed
+
+\panel{\lead{What this does and does not buy.} The constant can be large. The theorem removes dependence on the ambient dimension for reading a specified pair. It does not tell the learner which of the possible pairs to read. We turn to that search next.}
+\newpage
+\sect{09\quad /\quad DISCOVERY UNDER NOISE}{Ask whether groups matter together}
+On a finite alphabet $\calX$ of size $m\ge3$ use uniform product measure. For a union $U$ let $P_U=\prod_{i\in U}(1-\av_i)$ where $\av_i$ averages coordinate $i$. Applied to a function of $U$, this orthogonal projection retains only its dependence on all vertices together. Let $M_U$ have the projected pair functions for exact union $U$ as columns, with output norm given by root mean square on the grid. Define
+\[
+ \lambda_u=\min_{\|v\|_2=1}\|M_Uv\|_2,\qquad
+ g=\min_{k\le u\le2k}2^{-u/2}\lambda_u .
+\]
+By symmetry only the size $u$ matters. An inclusion-maximal active union has projected norm at least $\beta\lambda_u$, even after fixing all its outside inputs. Every other union misses a vertex of $U$.
+
+\subh{A direct test for disjoint sets}
+For $d$ disjoint nonempty buckets $B_1,\ldots,B_d$, test whether some active union intersects every bucket. For each vertex independently draw an ordered pair of distinct uniform values. Outside the buckets keep the first value. Across the $2^d$ choices of one of the two inputs for each bucket, measure the alternating contrast
+\[
+        C=2^{-d}\sum_{\omega\in\{0,1\}^d}(-1)^{|\omega|}f(x^\omega).
+\]
+Report a hit if the observed magnitude exceeds $\delta$. Contrast error is at most $\delta$. If no union hits all buckets then $C=0$, so there are no false positives.
+
+\panel{\lead{Lemma 4.} If $\beta g>2\delta$, a true hit is detected in one trial with probability at least $[m(m-1)]^{-2k}$. This bound holds against arbitrary bounded errors.}
+
+\lead{Proof.} Choose a maximal active union $U$ hitting the buckets. Condition on all samples outside $U$. Project the contrast onto dependence on every random pair inside $U$. Terms missing a vertex vanish. On the full centered component each bucket meeting $h$ vertices of $U$ multiplies squared norm by
+\[
+                      \frac{1-(-1/(m-1))^h}{2}.
+\]
+The calculation and probability bound follow on the next page.
+\newpage
+\sect{10\quad /\quad RECURSIVE SEARCH}{From a contrast to a list of candidates}
+For a centered function on one coordinate the conditional average at the second letter given the first is $-1/(m-1)$ times the value at the first. On a tensor product of $h$ centered functions this factor multiplies. Thus the two evaluations on a bucket are isometries with cross inner product equal to $(-1/(m-1))^h$ times the original inner product. Taking half their difference proves the formula on page 9 by linearity. Vertices outside the buckets retain their norm.
+
+Each factor is at least $2^{-h}$ for $m\ge3$. The projected contrast has norm at least $2^{-u/2}\beta\lambda_u$ and the actual contrast has at least that norm. At least one assignment of the ordered pairs on $U$ therefore gives $|C|>2\delta$. Its probability is at least $[m(m-1)]^{-u}$, even after the conditioning. This proves Lemma 4.\qed
+
+\subh{A search that never needs to subtract}
+Bisect the coordinates by a balanced binary tree. A state is a nonempty collection of at most $q=2k$ disjoint tree nodes. Start with the root. Test the state using Lemma 4. Drop it on failure. Otherwise split its first nonsingleton node in a fixed order and try three continuations requiring the left child, the right child, or both. Keep the other nodes unchanged. Discard states exceeding $q$. At singleton leaves output the set if its size is at least $k$.
+
+\panel{\lead{Theorem 5.} With probability at least $1-\eta$ this search returns all subsets of size at least $k$ of the active unions. For a nonzero $s$-sparse signal take
+\[
+ H=1+3s\,2^q(1+q\ceil{\log_2 n}),\quad
+ T=\ceil{[m(m-1)]^q\log(H/\eta)}
+\]
+trials per test at most. There are at most $2^qHT$ readings.}
+
+\lead{Proof.} A positive state has a witness subset containing one vertex in each node, inside one active union. Each such subset determines a unique path when at each split we follow its occupied children. A positive state lies on one of these paths. Each path has length at most $q\ceil{\log_2 n}$. This bounds tests by $H$. Fresh trials and a union bound over first failures suffice. Every desired subset follows an all-positive path.\qed
+
+{\small\color{muted}The constants in this bound are enormous. The shorter experiment on page 14 uses a different stopping rule. Its test count does not inherit this probability guarantee.}
+\newpage
+\sect{11\quad /\quad A FINITE CERTIFICATE}{Choosing four values before seeing the task}
+Take $k=4$ and an unknown power from $\{6,8,10\}$. We supplied twelve candidate alphabets. The controller simulates the local columns at each power and scores an alphabet by its worst $g$ on page 9. The numerical search zeroes an entire block score if the smallest Gram eigenvalue is at most $10^{-12}$ of the largest. This convention flags unstable designs and does not prove singularity. The largest rounded score selects the first of two reflected sets,
+\[
+                            \calX=\{-1,-3/4,0,1\}.
+\]
+Only the selected design needs a rigorous lower bound. For these four values an exact check gives $g>4.9\cdot10^{-8}$ simultaneously at all three powers.
+
+\subh{A second certificate for reading the coefficients}
+For $U$ of size $u$ vary the coordinates in $U$ and a common outside value $b$ independently on the selected alphabet. Include every unordered pair of restricted rows $C,D\subseteq U$ with sizes at most four and $C\cup D=U$. Use the columns
+\[
+    P_U\left[
+     \left(\frac{\sum_{i\in C}x_i+(4-|C|)b}4\right)^p
+     \left(\frac{\sum_{i\in D}x_i+(4-|D|)b}4\right)^p\right].
+\]
+The projection does not center $b$. A complete pair of four-sets is its own column. All incomplete pairs collect nuisance coefficients. Terms missing a vertex disappear.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Union size & 4&5&6&7&8\\\midrule
+Exact union, complete pairs & 1&10&45&70&35\\
+Including restricted pairs & 41&90&130&105&35\\\bottomrule
+\end{tabular}
+\end{center}
+
+For the enlarged design $M$ let $G=M^*M$ using the uniform mean square over all assignments. For a complete target $j$ we verified in all 15 blocks
+\[
+            G\succ(3.9\cdot10^{-7})^2I,\qquad G\succ10^{-12}e_je_j^\top .
+\]
+All targets within the block are equivalent under permutations. Consequently $\|Mv\|_2\ge10^{-6}|v_j|$. The readout $MG^{-1}e_j$ has root mean square at most $10^6$ by the second inequality. Its mean inner product with the observations recovers the coefficient with error at most $10^6\delta$ by Cauchy--Schwarz.
+\newpage
+\sect{12\quad /\quad UNKNOWN RESPONSE LAW}{Choose the next reading to separate powers}
+Suppose an observation $y$ comes from a point $x$ with a strong response. A second measurement $y'$ at $tx$, $0<t<1$, obeys
+\[
+                 |y'-t^{2p}y|\le (1+t^{2p})\delta.
+\]
+This gives a test based only on measured values. Choose $t$ to maximize the smallest pairwise separation of the candidate scaling factors. For powers $6,8,10$ the smaller adjacent gap is $t^{16}(1-t^4)$, maximized at $t^4=4/5$. It gives $\gamma=0.08192$. Thus $\gamma|y|>4\delta$ leaves exactly one feasible power. This scaled reading changes the alphabet while retaining four levels.
+
+\panel{\lead{Theorem 6.} In the normalized model with $k=4$, $p\in\{6,8,10\}$ unknown, $|\theta_{AB}|\ge1$ on the support and $\delta\le2^{-26}$, a learner can identify every active pair and estimate every weight to within $10^6\delta<0.015$ with probability at least $1-\eta$. For a nonzero signal it also identifies $p$. No integer assumption is required.}
+
+\lead{Proof.} The first bound on page 11 exceeds $2\delta$. Use Theorem 5 and condition on successful coverage. On each returned union measure the full local grid with a common outside value. This costs at most $4^{u+1}$ readings per union, with at most $s2^8$ unions. The input choices here do not depend on $p$.
+
+If there is a nonzero coefficient, one local grid has noiseless peak at least $10^{-6}$ by the projected norm bound on page 11. The maximum observed magnitude is at least $10^{-6}-\delta$, sufficient for the scaled test. Select the power and apply the readout of page 11 to all complete pairs. Threshold absolute estimates at $1/2$. Unlisted pairs are zero. If the search returns no unions the signal is zero on the success event, and the power need not be identified.\qed
+
+\subh{How the exact finite checks work}
+Scale the grid columns to integers. At each centering step multiply the result by four. Relabeling the vertices gives Gram rows from representatives. After clearing positive denominators we test each claimed strict inequality on a symmetric integer matrix $A$. Floating point suggests a rounded eigenbasis $B$. The programs check $B^\top A B$ by exact integer arithmetic for strict diagonal dominance with positive diagonal. This proves positive definiteness and makes $B$ invertible. The numerical choice of basis cannot create a false certificate.
+\newpage
+\sect{13\quad /\quad NOISE OBSTRUCTIONS}{Four levels can still hide a difference}
+Use $k=4,p=8$ and two blocks of four as on page 3. There are $4!^2/2=288$ unordered products with signs. Split them into two positive unit-weight systems of 144 terms each. On a fixed four-letter alphabet the difference vanishes if either block repeats a letter. In every remaining probe each block is a permutation of the alphabet. All such differences have the same magnitude $d$ by alternation.
+
+\panel{\lead{Exact two-system threshold.} For the selected alphabet,
+\[
+          d=\frac{1232037135}{8796093022208}.
+\]
+If $\delta\ge d/2\approx7.00332\cdot10^{-5}$, reply with the midpoint of the two possible values at every probe. No number of adaptive observations on this fixed grid can distinguish the systems. If $\delta<d/2$, one probe using every letter on each block separates these two known alternatives.}
+
+\fig{gaps}
+{\small\color{muted}Left, the same two-system noise threshold for the alphabet $\{-1,-1+2^{-j},0,1\}$. The dashed line is $2^{-26}$. Right, choosing a scale to distinguish powers. The vertical line maximizes the smaller gap.}
+
+\subh{Why the margin collapses}
+Each block contributes a Vandermonde factor. As two letters converge with gap $\varepsilon$, the distinguishing signal in this example is $O(\varepsilon^2)$, since the remaining polynomial is bounded on the cube. Four distinct letters can therefore be inadequate at a fixed noise level.
+
+This lower bound concerns the one fixed alphabet. Theorem 6 also permits a rescaled query. The lower and upper results do not give an exact universal noise threshold for that broader interface.
+\newpage
+\sect{14\quad /\quad THE LARGE EXPERIMENT}{Recovering seven effects from noisy answers}
+Reuse the seven pair locations from Note 5 on 256 vertices. Replace the integer weights by
+\[
+        \sqrt{29},\ -\sqrt{29},\ -\sqrt5,\ \sqrt{43},\
+          -\sqrt{11},\ \sqrt{31},\ -\sqrt2 .
+\]
+The first two share an eight-vertex union. There are no individual terms. The learner knows $k=4$, the three candidate powers, the coefficient floor and the noise budget. It receives no support list or true power. The sensor adds deterministic signed errors of magnitude $0.99\cdot 2^{-26}$ using a periodic pattern independent of the chosen point.
+
+\subh{A shorter search for this experiment}
+Start with the selected alphabet. Bisect the coordinate set using one-bucket contrasts. Among the 14 vertices that survive, test all 91 pairs of vertices as two singleton buckets. Use up to 24 trials per test in batches of four. The observed threshold is $1.001\delta$ to allow a small numerical guard. A true active union forms a clique in the graph of coordinate pairs if all relevant tests succeed. Retain row pairs whose unions are cliques. This gives an overestimate when several smaller groups jointly form a clique.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Stage & Readings & Output\\\midrule
+119 one-bucket tests & 2,792 & 14 vertices\\
+91 two-bucket tests & 5,296 & 43 edges\\
+Rescale strongest observed point & 1 & $p=8$\\
+Fit weights on fresh random inputs & 4,800 & 2,605 candidates\\\midrule
+Total & 12,889 & 7 active pairs\\\bottomrule
+\end{tabular}
+\end{center}
+
+The controller searched the scales $j/128$, $1\le j\le127$, and chose $121/128$. For the strongest observed value, about $-3.291$, the two wrong powers missed the next observation by about $0.338$ and $0.270$. The correct power missed by about $2.08\cdot10^{-8}$, inside its allowed interval.
+
+\panel{\lead{Result.} From 15,276,233,586,481,120 possible pairs the learner recovered precisely the seven planted pairs. The maximum absolute error over all fitted coefficients was about $0.000268$. Ground truth was used afterward to check the vertices, edges and weights.}
+
+Offline scoring and computation are excluded from the reading count. The capped search and random fit were tested empirically. Theorem 6 uses a larger guaranteed procedure.
+\newpage
+\sect{15\quad /\quad CHECKS AND STRESS TESTS}{What the shorter run established}
+Let $X$ denote the final uncentered design on the retained columns, $L$ the computed linear inverse and $\widehat\theta=Ly$. If coverage and power are correct and $R=\|LX-I\|_\infty<1$ in the maximum row-sum norm, then
+\[
+ \|\widehat\theta-\theta\|_\infty
+ \le\frac{R\|\widehat\theta\|_\infty+\delta\|L\|_\infty}{1-R}.
+\]
+Indeed expand the error as $(LX-I)\theta+Le$, bound $\|\theta\|_\infty$ by the observed norm plus the error and rearrange. The observed inverse norm was about $299{,}700$. The numerical diagnostic with extra allowances for rounding was about $0.0241$. It is conditional on coverage. Only the separate block checks on pages 11--12 used exact integer arithmetic for the matrix certificates.
+
+\fig{errors}
+{\small\color{muted}Left, repeated synthetic tasks with 64 coordinates. Right, the seven active weight errors in the large example, computed from coefficients rounded to nine decimal places. The reported worst error includes the inactive candidates too.}
+
+\subh{A separate series}
+We ran 12 tasks per possible power. Each had six hidden vertices, two opposite weights on the same maximal union, and two further active coefficients for each of union sizes four, five and six. The final fit used 800 fresh inputs for 120 candidate coefficients. The learner recovered all 36 powers and all 288 active coefficients' locations. Over 4,320 decisions there were no false inclusions or omissions.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Power & Total readings per task & Worst error & Largest diagnostic\\\midrule
+6 & 1,745--2,193 & $0.0000710$ & $0.000937$\\
+8 & 1,801--2,249 & $0.0002072$ & $0.003095$\\
+10 & 1,913--2,249 & $0.0008367$ & $0.009037$\\\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\sect{16\quad /\quad OPTIMAL MEASUREMENT}{When adaptation cannot help}
+There is also a useful exact benchmark. Fix a \emph{known} dictionary and a finite menu of probe rows $v(x)^\top$. Let $V$ stack them. Seek a scalar target $a^\top\theta$ for arbitrary real $\theta$ with bounded errors. No sparsity or separation assumption is imposed here. Allow any number of queries.
+
+\panel{\lead{Proposition 7.} For $\delta>0$, the optimal worst-case absolute error of deterministic procedures, including adaptive ones, is
+\[
+ \delta\min_{V^\top w=a}\|w\|_1
+       =\delta\sup_{\|Vh\|_\infty\le1}a^\top h .
+\]
+If the constraint on $w$ is infeasible, the error is unbounded.}
+
+\lead{Proof.} Linear programming duality gives the equality. The left side is attainable by the weighted observations. For each feasible $h$ the two coefficient choices $\pm\delta h$ can both give all-zero answers, even under repeated queries. Their target values differ by $2\delta|a^\top h|$. A kernel direction with nonzero target proves the infeasible case.\qed
+
+Thus the same optimization produces an estimator and a hard direction. Under a query budget one must also choose a subset of rows. With an unknown power, different observations can change which design is appropriate. The proposition makes no optimality claim in those cases.
+
+\subh{An error aimed at a particular readout}
+In a separate test we supplied the five-coordinate union of the nested effect $-\sqrt{11}$ and the correct power. The other six effects remained present. Varying the five inputs and a common outside value used $4^6=4096$ measurements. The outside effects changed some readings by as much as $9.53$.
+
+For the centered least-squares readout, the absolute sum of the effective weights was approximately 1,322. We added $\delta$ times the sign of each weight to its corresponding reading. This produced error $1.97\cdot10^{-5}$, agreeing with $\delta\|w\|_1$ to the reported precision. This choice attacks the particular readout. The experiment does not prove it minimizes the absolute sum.
+
+{\small\color{muted}The duality here is standard optimal recovery reasoning [4]. Its role is to separate measurement design from the ability to find a useful design under uncertainty.}
+\newpage
+\sect{17\quad /\quad SCOPE AND SOURCES}{What remains to be learned}
+\subh{What the results establish}
+For the specified pair dictionary, the degree obstruction and the minimum number of input levels match. For higher interactions, the joint pattern count matches on an infinite family with a stronger instrument. The common outside input gives a coefficient readout independent of ambient dimension. In a four-coordinate example the entire pipeline can tolerate bounded noise and select its response power.
+
+The model needs a supplied family of local responses. The selector compares a finite list of possible alphabets, with no claim that its winner is globally best. A different alphabet may give better conditioning on a particular task. The proofs do not imply that generic gradient training discovers a useful representation, or that learning a response solves the optimization problem it scores.
+
+\subh{A specific open problem}
+The discovery guarantee uses a very loose lower bound on the probability of seeing a contrast. For a maximal union of eight vertices over four letters it only guarantees $12^{-8}$ per trial. The experiment often stopped after one batch. Can one design contrasts whose probability of clearing the noise floor is certified from a small number of calibration examples? A useful answer would lower the search cost while retaining protection against cancellations by unknown overlapping terms.
+
+\subh{Context and references}
+{\small
+[1] MathSlop, Geometry of Learning. \href{https://github.com/jacobalansussman/mathslop/blob/geometry-of-learning/papers/geometry-of-learning/Couplings.pdf}{\emph{When constraints interact}}, Note 5. The underlying pair dictionary, alternating blocks, degree threshold, and sparse instance used here.\par
+[2] H. Tyagi and J. Vyb\'iral. \href{https://arxiv.org/abs/1801.08499}{\emph{Learning general sparse additive models from point queries in high dimensions}}, 2018, revised 2019. Related work on randomized point queries for discovering coordinate interactions. Here several distinct products can have exactly the same union.\par
+[3] N. H. Bshouty and H. Mazzawi. \href{https://arxiv.org/abs/1001.0405}{\emph{Optimal Query Complexity for Reconstructing Hypergraphs}}, 2010. Recovery from queries summing induced edge weights. The present observations are powers of row sums with signed products and bounded errors.\par
+[4] M. Ettehad and S. Foucart. \href{https://arxiv.org/abs/2004.00192}{\emph{Instances of Computational Optimal Recovery: Dealing with Observation Errors}}, 2020. Context for worst-case estimation with inaccurate data.\par}
+
+{\small\color{muted}The archive includes seven programs, their outputs, figure sources and the mathematical source. Finite numerical checks and proofs serve different roles. A literature priority assessment and independent formal verification are outside this draft.}
+\end{document}

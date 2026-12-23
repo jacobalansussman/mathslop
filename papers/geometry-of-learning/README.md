@@ -1,5 +1,15 @@
 # The Geometry of Learning
 
+## Which measurements reveal hidden interactions?
+
+MathSlop, Learning Note 6, 22 December 2026. AI-assisted draft for review.
+
+For products of powers of equal-size row sums with at least three distinct vertices per row, the learner needs four input values per measurement in the worst case. Three can fail forever. Four well-chosen values suffice whenever unrestricted probes identify every coefficient in all dimensions. Pages 3–6 prove the threshold and extend the counting argument to higher orders. Pages 7–12 give a local readout, a recursive search and noise guarantees.
+
+The controller compares 12 candidate alphabets, then identifies a hidden response power and seven real-valued effects in 12,889 noisy readings on a synthetic task. The fast run uses a shorter stopping rule than the proof. The paper reports the worst-case assumptions, exact integer matrix checks, 36 additional tasks and a two-system ambiguity threshold.
+
+[Paper](Probes.pdf) · [Archive with figures](Probes-checks.zip) · [Source and reproduction instructions](probes/) · [Research agenda](../../RESEARCH-GOAL.md)
+
 ## When constraints interact
 
 MathSlop, Learning Note 5, 22 December 2026. AI-assisted draft for review.

@@ -1,0 +1,16 @@
+{
+  "inputs": 4096,
+  "column": 80,
+  "union": [
+    33,
+    54,
+    55,
+    93,
+    111
+  ],
+  "effect": -3.317,
+  "interference": 9.53,
+  "dual_norm": 1322.0,
+  "error": 1.97e-05,
+  "predicted": 1.97e-05
+}
