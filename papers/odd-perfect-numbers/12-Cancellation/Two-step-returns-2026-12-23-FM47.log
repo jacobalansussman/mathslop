@@ -1,0 +1,7 @@
+prime rows, target powers, triangle examples, pure powers: 781 2078 1958 39
+weight-one rows in range: [(2, 1), (2, 2), (2, 4), (2, 6), (2, 12), (2, 16), (2, 18), (3, 1), (7, 1), (31, 1), (127, 1)]
+complete prime exponents, composites, interval pairs incl. 1931, relaxed pairs: 17 9 1 10827
+0.72758 < c_star < 0.72759 (rational enclosure)
+maps, compatible supports per map summed, mixed cut checks: 256 52960 85856
+exponent-one inequalities: 1036
+All finite tests passed. Synthetic graphs need not be arithmetically realizable.
