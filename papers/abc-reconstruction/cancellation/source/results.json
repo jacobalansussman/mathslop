@@ -1,0 +1,55 @@
+{
+  "margins": {
+    "two_suppliers": "77/80",
+    "three_and_large": "121/160",
+    "two_returns": "33/40",
+    "mixed_large": "21/32",
+    "mixed_five": "77/80"
+  },
+  "small_cases": {
+    "gcd_degree_sequences_mod_11": [
+      [
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        8,
+        7,
+        6,
+        4,
+        3,
+        2,
+        1,
+        0
+      ]
+    ],
+    "residues_checked": 641,
+    "target": 155,
+    "roots": []
+  },
+  "arithmetic": {
+    "pell_substitutions": 366,
+    "eliminations": 8832
+  },
+  "counting": {
+    "abstract_ledgers": 189414
+  },
+  "ranks": {
+    "binary_outputs": 64,
+    "ordered_pairs": 4096
+  }
+}
