@@ -45,6 +45,10 @@ import bridge29_sqisignhd_4d_sp8_masking
 import bridge30_lyapunov_theory_and_zk_hashes
 import bridge31_mpcit_streaming_transcript_dp
 import bridge32_p25_ysort_and_secp256k1_twists
+import bridge33_lhalf2_fp8_precision_floor
+import bridge34_lhalf2_pfaffian_diffusion_barrier
+import bridge35_lhalf2_wht_entanglement_audit
+import bridge36_lhalf2_batched_multitarget
 
 
 def main():
@@ -93,7 +97,11 @@ def main():
     bridge30_lyapunov_theory_and_zk_hashes.main()
     bridge31_mpcit_streaming_transcript_dp.main()
     bridge32_p25_ysort_and_secp256k1_twists.main()
-    print("\nALL 45 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-32) PASSED.")
+    bridge33_lhalf2_fp8_precision_floor.main()
+    bridge34_lhalf2_pfaffian_diffusion_barrier.main()
+    bridge35_lhalf2_wht_entanglement_audit.main()
+    bridge36_lhalf2_batched_multitarget.main()
+    print("\nALL 49 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-36) PASSED.")
 
 
 if __name__ == "__main__":

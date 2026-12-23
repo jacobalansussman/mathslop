@@ -42,6 +42,10 @@ public import PQCATG.SQIsignHD4DMasking
 public import PQCATG.LyapunovBranchMetatheory
 public import PQCATG.MPCitHTranscriptSchedules
 public import PQCATG.P25WindowAndTwists
+public import PQCATG.LHalf2PrecisionFloor
+public import PQCATG.PfaffianDiffusionBarrier
+public import PQCATG.WHTEntanglementBarrier
+public import PQCATG.LHalf2BatchedMultitarget
 
 @[expose] public section
 

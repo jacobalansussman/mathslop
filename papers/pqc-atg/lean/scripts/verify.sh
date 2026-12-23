@@ -57,6 +57,10 @@ for f in \
   PQCATG/LyapunovBranchMetatheory.lean \
   PQCATG/MPCitHTranscriptSchedules.lean \
   PQCATG/P25WindowAndTwists.lean \
+  PQCATG/LHalf2PrecisionFloor.lean \
+  PQCATG/PfaffianDiffusionBarrier.lean \
+  PQCATG/WHTEntanglementBarrier.lean \
+  PQCATG/LHalf2BatchedMultitarget.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -272,6 +276,26 @@ import PQCATG
 #print axioms PQCATG.P25WindowAndTwists.secp256k1_mu6_quotient_linearizes_curve
 #print axioms PQCATG.P25WindowAndTwists.secp256k1_twist_D2_rational_point_and_iso
 #print axioms PQCATG.P25WindowAndTwists.parabola_wrap_free_forces_z_factorization
+#print axioms PQCATG.LHalf2PrecisionFloor.biased_estimator_mse_decomp
+#print axioms PQCATG.LHalf2PrecisionFloor.dithered_zero_bias_average_error_shrinks
+#print axioms PQCATG.LHalf2PrecisionFloor.zero_lat_256_oracle_fragility_gap
+#print axioms PQCATG.LHalf2PrecisionFloor.fwht_rank_s_256_beats_zero_cprec_barrier
+#print axioms PQCATG.LHalf2PrecisionFloor.elliptic_theta_zero_scale_invariance
+#print axioms PQCATG.PfaffianDiffusionBarrier.poisson_uncertainty_product_exact
+#print axioms PQCATG.PfaffianDiffusionBarrier.poisson_no_simultaneous_continuous_and_discrete
+#print axioms PQCATG.PfaffianDiffusionBarrier.poisson_primal_dual_volume_conservation
+#print axioms PQCATG.PfaffianDiffusionBarrier.pfaffian_ode_subset_count_exact
+#print axioms PQCATG.PfaffianDiffusionBarrier.self_dual_temperature_is_unique
+#print axioms PQCATG.WHTEntanglementBarrier.separable_tensor_gram_rank_one
+#print axioms PQCATG.WHTEntanglementBarrier.wht_parseval_preserves_norm_sq
+#print axioms PQCATG.WHTEntanglementBarrier.mps_storage_vs_dense_crossover
+#print axioms PQCATG.WHTEntanglementBarrier.schmidt_effective_rank_from_flat_spectrum
+#print axioms PQCATG.WHTEntanglementBarrier.bridge35_volume_law_scaling_witness
+#print axioms PQCATG.LHalf2BatchedMultitarget.single_sum_bilinear_pretrain_factorization
+#print axioms PQCATG.LHalf2BatchedMultitarget.amortized_per_key_cost_strict_lb
+#print axioms PQCATG.LHalf2BatchedMultitarget.multitarget_rho_widens_gap_when_online_exceeds_rho
+#print axioms PQCATG.LHalf2BatchedMultitarget.pretrain_crossover_exact_formula
+#print axioms PQCATG.LHalf2BatchedMultitarget.bridge36_multitarget_bit_audit_witness
 EOF
 lake env lean "$TMP_AX"
 

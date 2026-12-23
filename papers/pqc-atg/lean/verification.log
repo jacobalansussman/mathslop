@@ -1,7 +1,8 @@
 === 1. Lake build ===
-✔ [4227/4231] Built PQCATG.CFTVLACertification (2.1s)
-✔ [4229/4231] Built PQCATG (1.6s)
-Build completed successfully (4231 jobs).
+✔ [4233/4239] Built PQCATG.LHalf2PrecisionFloor (1.4s)
+✔ [4235/4239] Built PQCATG.PfaffianDiffusionBarrier (2.1s)
+✔ [4237/4239] Built PQCATG (1.3s)
+Build completed successfully (4239 jobs).
 === 2. Zero-cheat token scan ===
 ZERO cheat tokens found.
 === 3. Strict -DautoImplicit=false -DwarningAsError=true ===
@@ -47,6 +48,10 @@ ZERO cheat tokens found.
   Checking PQCATG/LyapunovBranchMetatheory.lean ...
   Checking PQCATG/MPCitHTranscriptSchedules.lean ...
   Checking PQCATG/P25WindowAndTwists.lean ...
+  Checking PQCATG/LHalf2PrecisionFloor.lean ...
+  Checking PQCATG/PfaffianDiffusionBarrier.lean ...
+  Checking PQCATG/WHTEntanglementBarrier.lean ...
+  Checking PQCATG/LHalf2BatchedMultitarget.lean ...
   Checking PQCATG.lean ...
 === 4. #print axioms audit ===
 'PQCATG.BlindKummerIsogeny.kummer_blind_v4_sign_scale_invariant' depends on axioms: [propext,
@@ -422,6 +427,56 @@ ZERO cheat tokens found.
 'PQCATG.P25WindowAndTwists.secp256k1_mu6_quotient_linearizes_curve' depends on axioms: [propext, Quot.sound]
 'PQCATG.P25WindowAndTwists.secp256k1_twist_D2_rational_point_and_iso' depends on axioms: [propext, Quot.sound]
 'PQCATG.P25WindowAndTwists.parabola_wrap_free_forces_z_factorization' depends on axioms: [propext, Quot.sound]
+'PQCATG.LHalf2PrecisionFloor.biased_estimator_mse_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.LHalf2PrecisionFloor.dithered_zero_bias_average_error_shrinks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.LHalf2PrecisionFloor.zero_lat_256_oracle_fragility_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.LHalf2PrecisionFloor.fwht_rank_s_256_beats_zero_cprec_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.LHalf2PrecisionFloor.elliptic_theta_zero_scale_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.PfaffianDiffusionBarrier.poisson_uncertainty_product_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.PfaffianDiffusionBarrier.poisson_no_simultaneous_continuous_and_discrete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.PfaffianDiffusionBarrier.poisson_primal_dual_volume_conservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.PfaffianDiffusionBarrier.pfaffian_ode_subset_count_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.PfaffianDiffusionBarrier.self_dual_temperature_is_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.WHTEntanglementBarrier.separable_tensor_gram_rank_one' depends on axioms: [propext]
+'PQCATG.WHTEntanglementBarrier.wht_parseval_preserves_norm_sq' depends on axioms: [propext, Quot.sound]
+'PQCATG.WHTEntanglementBarrier.mps_storage_vs_dense_crossover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.WHTEntanglementBarrier.schmidt_effective_rank_from_flat_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.WHTEntanglementBarrier.bridge35_volume_law_scaling_witness' depends on axioms: [propext]
+'PQCATG.LHalf2BatchedMultitarget.single_sum_bilinear_pretrain_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.LHalf2BatchedMultitarget.amortized_per_key_cost_strict_lb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.LHalf2BatchedMultitarget.multitarget_rho_widens_gap_when_online_exceeds_rho' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.LHalf2BatchedMultitarget.pretrain_crossover_exact_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.LHalf2BatchedMultitarget.bridge36_multitarget_bit_audit_witness' does not depend on any axioms
 === 5. Fresh independent kernel replay (leanchecker) ===
 replaying PQCATG with --fresh
 === ALL VERIFICATION CHECKS PASSED ===

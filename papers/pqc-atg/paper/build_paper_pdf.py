@@ -28,7 +28,7 @@ c.setTitle("Machine-Verified Algebraic, Side-Channel, and Representation-Geometr
 c.setAuthor("Jacob A. Sussman | mathslop")
 
 page = 0
-TOTAL_PAGES = 16
+TOTAL_PAGES = 17
 y = 0
 
 
@@ -130,9 +130,9 @@ start("01 / Overview & Verification Standard",
 
 par("<b>Author:</b> Jacob A. Sussman (AI-assisted research draft, <font name='Courier'>mathslop/papers/pqc-atg</font>). "
     "All core theorems are kernel-verified in Lean 4 (<font name='Courier'>v4.37.1</font>, Mathlib <font name='Courier'>58f6e1ab</font>) "
-    "across <b>42 submodules + root export (6,991 lines, 205 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
+    "across <b>46 submodules + root export (7,399 lines, 225 audited theorems)</b> with zero <font name='Courier'>sorry</font>, "
     "zero custom axioms, strict <font name='Courier'>-DautoImplicit=false -DwarningAsError=true</font>, and fresh replay via "
-    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 45 Python 3.9+ stdlib experiments (+ compiled C99 NIST-I bench) pass.",
+    "<font name='Courier'>leanchecker --verbose --fresh PQCATG</font>. All 49 Python 3.9+ stdlib experiments (+ compiled C99 NIST-I bench) pass.",
     sz=10.3, lead=13.8, gap=8)
 
 par("<b>Honest Security Verdict.</b> None of the active NIST Round 2/3 public-key parameter sets we audited "
@@ -157,9 +157,9 @@ table([
     ["4. DL-SCA, ZK Hashes &amp; Relational ML", "CF-TVLA, Poseidon2/Anemoi, HNP, SAT",
      "Universal CF-TVLA all-NN cap, 10/10 ECDSA HNP sieve, Poseidon2/Anemoi/Griffin audit, decoy-immune Lyapunov theorem (+95.5% SAT).",
      "19 modules (97 thms)"],
-    ["5. Optimal Rep., ECC &amp; MPCitH/Dim-g", "secp256k1, MPCitH DP, p^(2/5) &amp; Twists",
-     "EC phase diagram (&alpha;*=3/2), K-curve/C_d collapse, 52.5% MPCitH SRAM DP, O(p^(2/5)) wrap-free triples vs. p^(2/3) wall &amp; twist D=2.",
-     "10 modules (48 thms)"],
+    ["5. Optimal Rep., ECC &amp; L[1/2,2] Walls", "secp256k1, L[1/2,2], MPCitH, Twists",
+     "EC phase (&alpha;*=3/2), 52.5% MPCitH DP, O(p^(2/5)) triples vs p^(2/3), &amp; 4 neural-steelman audits of L[1/2,2] (FP8, ODE, Page 96.9%, batch).",
+     "14 modules (68 thms)"],
 ], [106, 108, 212, 80], font_sz=8.2)
 
 par("<b>Literature Attribution.</b> Characteristic-2 exterior/wedge attacks and divided-power / Schur-Macaulay extensions on UOV, MAYO, SNOVA, "
@@ -697,9 +697,56 @@ table([
 ], [84, 186, 126, 110], font_sz=6.8, pad=2.3)
 end()
 
-# ================= PAGE 15: COMPLETE VERIFICATION MANIFEST (PART I) =================
-start("15 / Verification Manifest (Part I)",
-      "Complete Lean 4 Kernel Audit — Modules 1-24 (205 Theorems, 45 Experiments)")
+# ================= PAGE 15: L[1/2, 2] ECC NEURAL-NET STEELMAN SUITE (BRIDGES 33-36) =================
+start("15 / L[1/2, 2] ECC Neural-Net Steelman Audit",
+      "Attacking Our Subexponential L[1/2, 2] Engine: FP8, Pfaffian ODE, WHT Chaos & Batching (Bridges 33-36)")
+
+par("Aiming four neural-net &amp; optimal-representation steelmen directly at the exact remaining walls inside our "
+    "December 2026 subexponential <b>L<sub><i>l</i></sub>[1/2, 2]</b> ECDLP engine (<font name='Courier'>ec-dlog-lhalf2-lean</font>, "
+    "<font name='Courier'>ec-dlog-palomar</font>, <font name='Courier'>complex-orthant-ode</font>) yields four sharp, machine-verified findings:",
+    sz=8.6, lead=11.4, gap=5)
+
+par("<b>Bridge 33 (Steelman #1 — FP8 Precision Floor vs. Real FWHT Barrier, <font name='Courier'>LHalf2PrecisionFloor.lean</font>).</b> "
+    "On secp256k1's exact Eisenstein CM period &tau;=exp(i&pi;/3), M=16 shifted stochastic FP4 probes crush random quantization noise "
+    "to exact zero-hyperplane recovery (<b>|err|=0.032 &rarr; 0.000000</b>), proving our idealized oracle floor "
+    "zeroLatLogCost(256, 11)=<b>128.009</b> IS fragile (drops to <b>119.01 / 110.01 &lt; 128</b> if c<sub>prec</sub>=18 halves or vanishes!). "
+    "However, deterministic tail bias (R=0: 3.82e-2) cannot be averaged away (<font name='Courier'>biased_estimator_mse_decomp</font>), AND "
+    "with real rank-s FWHT doubling (+3d+log<sub>2</sub>(3d)), EVEN c<sub>prec</sub>=0 stays at <b>141.94 &gt; 128</b> "
+    "(<font name='Courier'>fwht_rank_s_256_beats_zero_cprec_barrier</font>, 159.94 with c<sub>prec</sub>=18)!", shade=True, sz=8.4, lead=11.2, gap=5)
+
+par("<b>Bridge 34 (Steelman #2 — Pfaffian-ODE Diffusion Annealing vs. Poisson Uncertainty, <font name='Courier'>PfaffianDiffusionBarrier.lean</font>).</b> "
+    "Sweeping temperature &sigma; in [0.20, 2.00] on our exact 2D Plackett/Schlafli Pfaffian ODE vs. the discrete orthant theta sum proves "
+    "<b>NO grokking temperature &sigma;* exists</b>: the exact Poisson Uncertainty Product (&pi;&sigma;&sup2;)(&pi;/&sigma;&sup2;)=&pi;&sup2; "
+    "(<font name='Courier'>poisson_no_simultaneous_continuous_and_discrete</font>) forces a sharp dichotomy. At &sigma;=0.20, Euler-Maclaurin ODE error "
+    "is <b>1.14%</b> yet dual zero-locus visibility is <b>7.77e-35</b> (blind!); by the unique self-dual point &sigma;=1.00 (dual signal 4.32%), "
+    "raw ODE error already hits <b>78.3%</b> (97.6% at &sigma;=2.00)!", sz=8.4, lead=11.2, gap=5)
+
+par("<b>Bridge 35 (Steelman #3 — SVD / Tensor-Train WHT Volume-Law Entanglement, <font name='Courier'>WHTEntanglementBarrier.lean</font>).</b> "
+    "Exact Hermitian Jacobi SVD across balanced bipartitions of real secp256k1 (E(F<sub>967</sub>)) EC-coupled WHT doubling states (r=4, 6, 8): "
+    "positive controls fire cleanly (Separable Gaussian: <b>&chi;=1, S=0.000</b>; Rank-2 TT: <b>&chi;&le;2, S&le;0.13</b>), while real EC-WHT doubling "
+    "climbs <b>S/S<sub>max</sub> = 0.408 &rarr; 0.698 &rarr; 0.794</b> (<b>96.9% of Haar-random Page entropy 0.820</b> at r=8!), with effective bond "
+    "dimension doubling every +2 bits (1.76 &rarr; 4.27 &rarr; <b>9.04</b>, &chi;<sub>99</sub>=<b>13/16</b>). Thus MPS/Tensor-Train/LoRA cannot beat 2<sup>r</sup> RAM "
+    "(<font name='Courier'>mps_storage_vs_dense_crossover</font>)!", shade=True, sz=8.4, lead=11.2, gap=5)
+
+par("<b>Bridge 36 (Steelman #4 — Pretrain-Once Batched Multi-Target L[1/2, 2] vs. Multi-Target Rho, <font name='Courier'>LHalf2BatchedMultitarget.lean</font>).</b> "
+    "Factoring our secp256k1 CM E&sup2; single sum into curve-only pretraining P<sub>tbl</sub> + batched matrix multiply P<sub>tbl</sub><sup>T</sup>Q<sub>tbl</sub> "
+    "recovers <b>12/12</b> keys on y&sup2;=x&sup3;+7 mod 331 (<b>&minus;45.8%</b> net builds, <font name='Courier'>single_sum_bilinear_pretrain_factorization</font>). "
+    "At K=2<sup>20</sup> keys, multi-target Pollard's rho ALSO drops by &radic;K (128&rarr;118 bits), widening its lead on secp256k1 (<b>118.0 vs. 158.94</b>) "
+    "and P-384 (182.0 vs. 192.77), while batched L[1/2, 2] <b>CRUSHES</b> multi-target rho on <b>P-521 (223.28 vs. 250.5)</b>, 768-bit (&minus;103.8 bits), "
+    "and <b>1024-bit (311.65 vs. 502.0, &minus;190.4 bits)</b>!", sz=8.4, lead=11.2, gap=5)
+
+table([
+    ["L[1/2,2] Steelman (33-36)", "Neural / Compression Attack Tested", "Empirical &amp; Kernel-Verified Verdict", "Lean 4 Module"],
+    ["33. FP8 Precision Floor", "Shifted FP4/FP8 avg on CM theta_1", "Breaks oracle 128.01->110.01; real FWHT 141.94>128!", "LHalf2PrecisionFloor"],
+    ["34. Pfaffian ODE Diffusion", "Anneal sigma on complex-orthant-ode", "Poisson (pi*s^2)(pi/s^2)=pi^2: 1.14%/1e-35 vs 78.3%", "PfaffianDiffusionBarrier"],
+    ["35. Tensor-Train WHT SVD", "MPS/LoRA compression of 2^r doubling", "Volume-law chaos: S/Smax=0.794 (96.9% Page!), 13/16", "WHTEntanglementBarrier"],
+    ["36. Pretrain-Once Batch", "Curve-only P_tbl + K=2^20 multi-target", "12/12 (-45.8%); Rho wins 256/384; L[1/2,2] crushes 521+", "LHalf2BatchedMultitarget"],
+], [98, 128, 174, 106], font_sz=6.7, pad=2.3)
+end()
+
+# ================= PAGE 16: COMPLETE VERIFICATION MANIFEST (PART I) =================
+start("16 / Verification Manifest (Part I)",
+      "Complete Lean 4 Kernel Audit — Modules 1-24 (225 Theorems, 49 Experiments)")
 
 par("Every theorem in this paper is machine-verified under <font name='Courier'>papers/pqc-atg/lean/</font> via "
     "<font name='Courier'>scripts/verify.sh</font> (full transcript in <font name='Courier'>verification.log</font>): "
@@ -737,12 +784,12 @@ table([
 ], [156, 36, 32, 282], font_sz=7.0, pad=2.5)
 end()
 
-# ================= PAGE 16: COMPLETE VERIFICATION MANIFEST (PART II) =================
-start("16 / Verification Manifest (Part II)",
-      "Complete Lean 4 Kernel Audit — Modules 25-42 & Reproducibility")
+# ================= PAGE 17: COMPLETE VERIFICATION MANIFEST (PART II) =================
+start("17 / Verification Manifest (Part II)",
+      "Complete Lean 4 Kernel Audit — Modules 25-46 & Reproducibility")
 
 table([
-    ["Lean 4 Submodule (PQCATG.* — Modules 25-42 + Root)", "Lines", "Thms", "Core Verified Content"],
+    ["Lean 4 Submodule (PQCATG.* — Modules 25-46 + Root)", "Lines", "Thms", "Core Verified Content"],
     ["NoisyDLSCACollapse.lean", "129", "5", "3-share TVLA-0, single-rail d! leak, (1+v)^d-1 SNR decay"],
     ["MomentAttackBypass.lean", "121", "5", "5th-order TVLA bypass (TV=1), 8-ReLU comb, noise invariance"],
     ["ECDSALatticeNeuralSCA.lean", "132", "5", "ECDSA-HNP lattice containment, norm bound, Bernoulli filter"],
@@ -761,13 +808,17 @@ table([
     ["LyapunovBranchMetatheory.lean", "111", "5", "Universal &lt;= Phi_0 termination, decoy immunity, Anemoi/Poseidon2/Griffin"],
     ["MPCitHTranscriptSchedules.lean", "100", "5", "Store-All UB, VOLE sum, GGM 2^d-1 tree, 52.5% witness, phase gap"],
     ["P25WindowAndTwists.lean", "148", "5", "y-window wrap-free, p^(2/3)&gt;sqrt(p) wall, E/mu_6, twist D=2, parabola"],
-    ["PQCATG.lean (root, 54 lines) — TOTAL", "6,991", "205", "43 files (all &lt;= 300 lines), leanchecker --verbose --fresh exit 0"],
-], [156, 36, 32, 282], font_sz=7.2, pad=2.8)
+    ["LHalf2PrecisionFloor.lean", "90", "5", "Bias-variance floor, 1/M zero collapse, oracle gap, FWHT &gt; 140"],
+    ["PfaffianDiffusionBarrier.lean", "110", "5", "Poisson (pi*s^2)(pi/s^2)=pi^2, no-grokking, vol, 2^(d-1), s=1"],
+    ["WHTEntanglementBarrier.lean", "99", "5", "Rank-1 separable, WHT Parseval, MPS &gt; 2^(2k), flat rank, Page 96.9%"],
+    ["LHalf2BatchedMultitarget.lean", "105", "5", "Bilinear 1+K&lt;2K, online floor, multi-rho dominance, K*, bit audit"],
+    ["PQCATG.lean (root, 58 lines) — TOTAL", "7,399", "225", "47 files (all &lt;= 300 lines), leanchecker --verbose --fresh exit 0"],
+], [156, 36, 32, 282], font_sz=6.8, pad=2.3)
 
-par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~80s, Python 3.9+ stdlib + clang -O3, "
-    "<b>45 scripts</b> with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib, "
-    "<b>43 Lean files, 6,991 lines, 205 audited theorems</b>). Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.",
-    shade=True, sz=8.4, lead=11.2)
+par("<b>Reproducibility.</b> Run <font name='Courier'>python3 papers/pqc-atg/experiments/run_all.py</font> (~75s, Python 3.9+ stdlib + clang -O3, "
+    "<b>49 scripts</b> with assertions) and <font name='Courier'>bash papers/pqc-atg/lean/scripts/verify.sh</font> (Lean v4.37.1 + Mathlib, "
+    "<b>47 Lean files, 7,399 lines, 225 audited theorems</b>). Maintained strictly inside <font name='Courier'>papers/pqc-atg/</font>.",
+    shade=True, sz=8.2, lead=10.8)
 end()
 
 c.save()
