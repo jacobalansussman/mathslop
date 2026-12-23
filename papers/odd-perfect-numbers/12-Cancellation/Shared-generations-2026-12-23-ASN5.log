@@ -1,0 +1,17 @@
+Checked 48 weighted signature counts by enumeration.
+Illustrative t = 4, E = 1000000 u = 16 g <= 108275
+Illustrative t = 4, E = 1000000000000 u = 512 g <= 3842874346
+Illustrative t = 4, E = 10000000000000000000000000 u = 524288 g <= 38937334813801284417
+Low rows on primes 7..3499, verified order-one product lifts 109
+Local assignments by (selected targets, other targets) [((1, 0), 109), ((1, 1), 4), ((2, 0), 99), ((2, 1), 1), ((3, 0), 29), ((3, 1), 1), ((4, 0), 1)]
+101 -> 491 forces one-way outputs to [191, 603791] when both exponents are four.
+131 -> 61 forces one-way outputs to [21491] when both exponents are four.
+First-residue tests 1232 possible extra-prime explanations 25 layers explained solely by extras 4
+Checked divisor coverage for 22490 length and overlap profiles.
+Cyclic hypothesis, lower exponent 256 degree 2 alpha = 1/9 rate < 239/250
+Cyclic hypothesis, lower exponent 1024 degree 4 alpha = 1/17 rate < 123/125
+Cyclic hypothesis, lower exponent 4096 degree 4 alpha = 1/13 rate < 241/250
+Cyclic hypothesis, lower exponent 65536 degree 8 alpha = 1/17 rate < 39/40
+Convex interpolation checked through exponent 70.
+100 exact transfer iterations and three exact column-clipping examples passed.
+All finite checks passed.
