@@ -1,0 +1,9 @@
+exact-square CRT fan-out examples
+k=1 targets=(7,) source=67 progression_step=0
+k=2 targets=(7, 13) source=1562089 progression_step=2
+k=3 targets=(7, 13, 19) source=59634649603 progression_step=11
+k=4 targets=(7, 13, 19, 31) source=13257907358908559 progression_step=86
+k=5 targets=(7, 13, 19, 31, 37) source=503734080535887554063 progression_step=64
+label-encoded targets=(5, 7, 11, 13) source=20021 exponent=25050024
+valuation-formula instances checked: 151
+finite checks only; general existence uses classical Hensel/CRT/Dirichlet/LTE
