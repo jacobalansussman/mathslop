@@ -1,0 +1,8 @@
+184153: two distinct suppliers for capacity one
+6361: return to 53 required and length at 53 prime to 53
+exact factor vs index tests: 623
+square norm fibers: 1034 quartic sign comparisons: 7885
+alpha = 1 through 1000000 initial: 368 results: [('Euler overpayment', 7), ('later even order', 25), ('open', 8), ('two exceptions', 7), ('wrong layer or order', 321)]
+unresolved (Q,y,s,d): [(6361, 3181, 1, 53), (271177, 135589, 1, 11299), (287257, 143629, 1, 11969), (318841, 159421, 1, 2657), (679033, 339517, 1, 9431), (747673, 373837, 1, 31153), (949513, 474757, 1, 39563), (978217, 489109, 1, 40759)]
+alpha > 1 through 100000000 class 1 mod 8: 1439970 odd order: 239953 short residue hits: 0
+Finite checks passed. No general proof is machine certified.
