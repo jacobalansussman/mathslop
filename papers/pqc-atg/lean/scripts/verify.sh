@@ -65,6 +65,11 @@ for f in \
   PQCATG/StabilizerMagicBarrier.lean \
   PQCATG/HybridQuantumLHalf2.lean \
   PQCATG/PadeContinuationAndCMC2.lean \
+  PQCATG/QuadraticNormAndSlice.lean \
+  PQCATG/L2BallVsCubeBarrier.lean \
+  PQCATG/SignProblemMCBarrier.lean \
+  PQCATG/Secp256k1SexticTwists.lean \
+  PQCATG/CoppersmithSemaevGLV.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -320,6 +325,31 @@ import PQCATG
 #print axioms PQCATG.PadeContinuationAndCMC2.pade_rational_reproduces_simple_pole_exact
 #print axioms PQCATG.PadeContinuationAndCMC2.geometric_continuation_error_decay
 #print axioms PQCATG.PadeContinuationAndCMC2.analytic_geometry_width_budget_saving
+#print axioms PQCATG.QuadraticNormAndSlice.projective_1d_slice_beats_2d_grid
+#print axioms PQCATG.QuadraticNormAndSlice.eisenstein_norm_quad_max_bound
+#print axioms PQCATG.QuadraticNormAndSlice.eisenstein_norm_nonneg
+#print axioms PQCATG.QuadraticNormAndSlice.alpha1_would_break_128_witness
+#print axioms PQCATG.QuadraticNormAndSlice.alpha2_quadratic_norm_beats_128_witness
+#print axioms PQCATG.L2BallVsCubeBarrier.l2_ball_contained_in_linf_cube
+#print axioms PQCATG.L2BallVsCubeBarrier.scaled_ball_exponent_cancels_stirling_d
+#print axioms PQCATG.L2BallVsCubeBarrier.chi2_scaled_ball_strictly_larger_than_cube
+#print axioms PQCATG.L2BallVsCubeBarrier.ball_volume_4d_strict_lt_cube
+#print axioms PQCATG.L2BallVsCubeBarrier.bridge42_lattice_count_witness
+#print axioms PQCATG.SignProblemMCBarrier.positive_weights_sign_ratio_eq_one
+#print axioms PQCATG.SignProblemMCBarrier.sign_problem_ratio_ge_one
+#print axioms PQCATG.SignProblemMCBarrier.mc_importance_sampling_variance_formula
+#print axioms PQCATG.SignProblemMCBarrier.exponential_sign_problem_forces_2r_samples
+#print axioms PQCATG.SignProblemMCBarrier.four_island_classical_simulation_barrier_witness
+#print axioms PQCATG.Secp256k1SexticTwists.sextic_twists_sum_eq_six_p_plus_one
+#print axioms PQCATG.Secp256k1SexticTwists.quad_twist_fp2_order_product
+#print axioms PQCATG.Secp256k1SexticTwists.eisenstein_frobenius_norm_identity
+#print axioms PQCATG.Secp256k1SexticTwists.secp256k1_real_twist_small_factors_div
+#print axioms PQCATG.Secp256k1SexticTwists.secp256k1_twist_crt_shortfall_witness
+#print axioms PQCATG.CoppersmithSemaevGLV.coppersmith_semaev_degree_exceeds_m_minus_one
+#print axioms PQCATG.CoppersmithSemaevGLV.coppersmith_bound_strictly_below_matrix_need
+#print axioms PQCATG.CoppersmithSemaevGLV.secp256k1_semaev_f3_diagonal_c3_covariant
+#print axioms PQCATG.CoppersmithSemaevGLV.secp256k1_semaev_f3_individual_c3_breaks
+#print axioms PQCATG.CoppersmithSemaevGLV.parabola_vieta_four_root_sum
 EOF
 lake env lean "$TMP_AX"
 

@@ -1,10 +1,7 @@
 === 1. Lake build ===
-✔ [4237/4247] Built PQCATG.CMRankMultiplierBarrier (1.4s)
-✔ [4239/4247] Built PQCATG.StabilizerMagicBarrier (1.4s)
-✔ [4241/4247] Built PQCATG.PadeContinuationAndCMC2 (1.4s)
-✔ [4243/4247] Built PQCATG.HybridQuantumLHalf2 (1.5s)
-✔ [4245/4247] Built PQCATG (1.1s)
-Build completed successfully (4247 jobs).
+✔ [4253/4257] Built PQCATG.Secp256k1SexticTwists (1.6s)
+✔ [4255/4257] Built PQCATG (1.4s)
+Build completed successfully (4257 jobs).
 === 2. Zero-cheat token scan ===
 ZERO cheat tokens found.
 === 3. Strict -DautoImplicit=false -DwarningAsError=true ===
@@ -58,6 +55,11 @@ ZERO cheat tokens found.
   Checking PQCATG/StabilizerMagicBarrier.lean ...
   Checking PQCATG/HybridQuantumLHalf2.lean ...
   Checking PQCATG/PadeContinuationAndCMC2.lean ...
+  Checking PQCATG/QuadraticNormAndSlice.lean ...
+  Checking PQCATG/L2BallVsCubeBarrier.lean ...
+  Checking PQCATG/SignProblemMCBarrier.lean ...
+  Checking PQCATG/Secp256k1SexticTwists.lean ...
+  Checking PQCATG/CoppersmithSemaevGLV.lean ...
   Checking PQCATG.lean ...
 === 4. #print axioms audit ===
 'PQCATG.BlindKummerIsogeny.kummer_blind_v4_sign_scale_invariant' depends on axioms: [propext,
@@ -529,6 +531,51 @@ ZERO cheat tokens found.
  Classical.choice,
  Quot.sound]
 'PQCATG.PadeContinuationAndCMC2.analytic_geometry_width_budget_saving' does not depend on any axioms
+'PQCATG.QuadraticNormAndSlice.projective_1d_slice_beats_2d_grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.QuadraticNormAndSlice.eisenstein_norm_quad_max_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.QuadraticNormAndSlice.eisenstein_norm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.QuadraticNormAndSlice.alpha1_would_break_128_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.QuadraticNormAndSlice.alpha2_quadratic_norm_beats_128_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.L2BallVsCubeBarrier.l2_ball_contained_in_linf_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.L2BallVsCubeBarrier.scaled_ball_exponent_cancels_stirling_d' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.L2BallVsCubeBarrier.chi2_scaled_ball_strictly_larger_than_cube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.L2BallVsCubeBarrier.ball_volume_4d_strict_lt_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.L2BallVsCubeBarrier.bridge42_lattice_count_witness' depends on axioms: [propext]
+'PQCATG.SignProblemMCBarrier.positive_weights_sign_ratio_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.SignProblemMCBarrier.sign_problem_ratio_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PQCATG.SignProblemMCBarrier.mc_importance_sampling_variance_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.SignProblemMCBarrier.exponential_sign_problem_forces_2r_samples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.SignProblemMCBarrier.four_island_classical_simulation_barrier_witness' depends on axioms: [propext]
+'PQCATG.Secp256k1SexticTwists.sextic_twists_sum_eq_six_p_plus_one' depends on axioms: [propext]
+'PQCATG.Secp256k1SexticTwists.quad_twist_fp2_order_product' depends on axioms: [propext, Quot.sound]
+'PQCATG.Secp256k1SexticTwists.eisenstein_frobenius_norm_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.Secp256k1SexticTwists.secp256k1_real_twist_small_factors_div' does not depend on any axioms
+'PQCATG.Secp256k1SexticTwists.secp256k1_twist_crt_shortfall_witness' does not depend on any axioms
+'PQCATG.CoppersmithSemaevGLV.coppersmith_semaev_degree_exceeds_m_minus_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.CoppersmithSemaevGLV.coppersmith_bound_strictly_below_matrix_need' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PQCATG.CoppersmithSemaevGLV.secp256k1_semaev_f3_diagonal_c3_covariant' depends on axioms: [propext, Quot.sound]
+'PQCATG.CoppersmithSemaevGLV.secp256k1_semaev_f3_individual_c3_breaks' depends on axioms: [propext]
+'PQCATG.CoppersmithSemaevGLV.parabola_vieta_four_root_sum' depends on axioms: [propext, Quot.sound]
 === 5. Fresh independent kernel replay (leanchecker) ===
 replaying PQCATG with --fresh
 === ALL VERIFICATION CHECKS PASSED ===

@@ -50,6 +50,11 @@ public import PQCATG.CMRankMultiplierBarrier
 public import PQCATG.StabilizerMagicBarrier
 public import PQCATG.HybridQuantumLHalf2
 public import PQCATG.PadeContinuationAndCMC2
+public import PQCATG.QuadraticNormAndSlice
+public import PQCATG.L2BallVsCubeBarrier
+public import PQCATG.SignProblemMCBarrier
+public import PQCATG.Secp256k1SexticTwists
+public import PQCATG.CoppersmithSemaevGLV
 
 @[expose] public section
 

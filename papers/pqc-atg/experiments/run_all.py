@@ -53,6 +53,11 @@ import bridge37_cm_rank_multiplier_floor
 import bridge38_stabilizer_magic_trinity
 import bridge39_hybrid_quantum_lhalf2_pareto
 import bridge40_pade_continuation_and_cm_c2
+import bridge41_quadratic_norm_and_1d_slice
+import bridge42_l2_ball_vs_cube_audit
+import bridge43_sign_problem_monte_carlo_barrier
+import bridge44_secp256k1_real_twist_crt_audit
+import bridge45_coppersmith_f4_and_glv_semaev
 
 
 def main():
@@ -109,7 +114,12 @@ def main():
     bridge38_stabilizer_magic_trinity.main()
     bridge39_hybrid_quantum_lhalf2_pareto.main()
     bridge40_pade_continuation_and_cm_c2.main()
-    print("\nALL 53 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-40) PASSED.")
+    bridge41_quadratic_norm_and_1d_slice.main()
+    bridge42_l2_ball_vs_cube_audit.main()
+    bridge43_sign_problem_monte_carlo_barrier.main()
+    bridge44_secp256k1_real_twist_crt_audit.main()
+    bridge45_coppersmith_f4_and_glv_semaev.main()
+    print("\nALL 58 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-45) PASSED.")
 
 
 if __name__ == "__main__":
