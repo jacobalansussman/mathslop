@@ -1,0 +1,10 @@
+ell=3: eligible=4785, reciprocal=2, square-back=0, pairs=[(3, 13), (13, 61)]
+ell=5: eligible=2388, reciprocal=5, square-back=0, pairs=[(5, 11), (5, 71), (11, 3221), (61, 131), (101, 491)]
+ell=7: eligible=1594, reciprocal=2, square-back=0, pairs=[(7, 29), (7, 4733)]
+ell=11: eligible=946, reciprocal=2, square-back=0, pairs=[(11, 15797), (67, 89)]
+ell=13: eligible=799, reciprocal=2, square-back=0, pairs=[(13, 53), (599, 45137)]
+ell=17: eligible=604, reciprocal=2, square-back=0, pairs=[(17, 10949), (443, 953)]
+ell=19: eligible=526, reciprocal=1, square-back=0, pairs=[(7867, 19381)]
+checked odd prime labels through 19 and primes below 100000
+reciprocal pairs found: 16; square-back pairs found: 0
+finite experiment only; label-three all-size theorem proved separately
