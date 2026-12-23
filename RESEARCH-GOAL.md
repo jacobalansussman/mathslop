@@ -128,7 +128,9 @@ For nonlinear training, record which directions the current parameters can suppl
 
 [Note 2](papers/analytic-geometry-of-proofs/Discovery.pdf) studies how to find the observations. A [learner](papers/analytic-geometry-of-proofs/search/) can discover unknown shared local laws for a family of height-$H$ trees using $\Theta(H)$ adaptive queries, each changing at most five sites. Fixing every query in advance costs $\Theta(2^{H-3})$. A smaller width-two family remains hard even with feedback. The difference lies in whether early answers can guide the next experiment.
 
-The next target is to certify these rank limits from the inference rules themselves, especially when two branches depend on a common witness. Measure how the cost of discovery changes when a witness is reused or the rank bound is unknown. Prediction of an observable and discovery of a checked proof remain distinct tasks.
+[Note 3](papers/analytic-geometry-of-proofs/Assumptions.pdf) gives an exact duality for shared bilinear tree laws over the binary field. Given a downward-closed budget on possible width profiles, ask for precisely the inputs whose distinct subtree counts fit the budget. The answers determine all minimum widths, including their allocation, and every listed input is necessary in the worst case. A [counterexample learner](papers/analytic-geometry-of-proofs/model/) can instead start without any ceiling. Each failed check supplies a new rank witness. A successful global check supplies the upper bound.
+
+The next target is to certify rank limits or construct a counterexample checker from the inference rules themselves, especially when two branches depend on a common witness. Include the cost of locating a legal distinguishing context. Prediction of an observable and discovery of a checked proof remain distinct tasks.
 
 ## The four-color test
 

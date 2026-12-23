@@ -1,0 +1,380 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.94in,right=0.94in,top=1.01in,bottom=0.96in,headheight=15pt,headsep=17pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\usepackage{libertine,newtxmath}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182B3D}
+\definecolor{teal}{HTML}{006D66}
+\definecolor{rust}{HTML}{9B4319}
+\definecolor{wash}{HTML}{E7F5F1}
+\definecolor{shade}{HTML}{516374}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Can a learner discover its own assumptions?},pdfauthor={MathSlop | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{teal}\footnotesize MATHSLOP\quad / \quad ANALYTIC GEOMETRY OF PROOFS}
+\fancyhead[R]{\sffamily\color{shade}\footnotesize RESEARCH NOTE \enspace 03}
+\fancyfoot[L]{\sffamily\footnotesize\color{shade}AI-assisted draft for review\quad / \quad 22 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parskip}{5.8pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.115}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\titlepageof}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}%
+{\sffamily\bfseries\small\color{rust}#1\par}\vspace{2pt}%
+{\color{ink}\bfseries\fontsize{24}{27}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{teal}\sffamily\bfseries\large #1\par}\nopagebreak}
+\newcommand{\call}[1]{\par\vspace{3pt}{\setlength{\fboxsep}{9pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}#1}}}\par\vspace{2pt}}
+\newcommand{\lbl}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\fin}{\unskip\nobreak\hfill$\square$}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\begin{document}\color{ink}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\rr}{\mathbf r}
+\titlepageof{01 \quad / \quad STRUCTURAL DISCOVERY}{Can a learner discover its own assumptions?}
+In Note 2 we told the learner that four coordinates would suffice. It found a program that used four. Suppose we take away that information. Can it work out how much state it needs, at which levels, and when it has learned enough to stop?
+
+\call{\lbl{Main result.} For shared binary tree laws there is a precise duality. The budget that limits the number of independent effects in the unknown law also tells us which inputs must be tested. Count the distinct subtrees at each height of an input. Test it exactly when those counts fit the budget.}
+
+\sub{What the learner knows}
+An experiment assigns a bit to each site of a complete ordered binary tree. The learner receives only the final answer, a fixed number of bits. Local programs use binary linear coordinates and bilinear joins shared at each height. The learner is asked for an equivalent program and its minimum possible dimensions. We study exact answers. Experiments here may change any number of sites.
+
+\begin{center}
+\begin{tabular}{@{}p{0.33\linewidth}p{0.60\linewidth}@{}}
+\toprule
+Available evidence & What can be established\\
+\midrule
+A budget on possible widths & A fixed list suffices to recover all actual widths. Every test on the list is necessary in the worst case.\\[3pt]
+Only a total budget & The learner also discovers the allocation across heights. It need not pay for all individual maxima at once.\\[3pt]
+No budget, final answers only & In the worst case every input must be read, even just to learn the minimum dimensions.\\[3pt]
+No budget, a checker that returns mistakes & Each counterexample forces one new independent coordinate. A final successful check closes the argument.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The distinction is observable. In the height-eight example a single changed answer can force six levels to grow. There are exactly 1,792 places to hide such a one-input change while keeping every width at most five. Even a fully adaptive learner must check them all on the unchanged system to rule out those alternatives using point queries.
+
+This is a finite model of proof observables. It does not infer arbitrary axioms, establish a hidden implementation's syntax or discover proofs of unrestricted theorems.
+
+\titlepageof{02 \quad / \quad WHAT COUNTS AS STRUCTURE}{The law and the experiment}
+Take height $H\ge2$ with $2^H-1$ sites. Height one means a leaf. A word is a complete labeling. For induction we allow leaves from any finite alphabet $A$. All internal sites still carry one bit. Write $F(w)\in\F^p$, with $p\ge1$. All linear algebra below is over $\F$.
+
+\sub{How much a law must remember}
+At a proper height $h$, build the pooled matrix $M_h(F)$. Rows are possible labeled height-$h$ subtrees. A column specifies an occurrence at that height, all labels outside it and an output bit. An entry is the output bit after insertion. Define
+\[
+ r_h(F)=\rk M_h(F),\qquad \rr(F)=(r_1,\ldots,r_{H-1}).
+\]
+The same partial word can be tried at many positions. We keep the positions distinct in the columns. The two children of a join have an order.
+
+\lbl{Lemma 1.} These ranks are simultaneously the smallest linear message widths in a height-shared representation. Each leaf symbol has a vector. At an internal site its bit selects one of two bilinear maps of the child vectors. The final map gives the answer.
+
+\textbf{Proof.} Any such representation factors the matrix through its messages. For the converse take each word's full row as its message. A row relation holds in every context, hence after attaching any fixed sibling on either side with either local bit. Thus the join descends to both quotient spaces, one argument at a time. It is bilinear and independent of the position. This constructs the desired maps in chosen bases. The all-zero function may use zero-dimensional messages. \fin
+
+\sub{How much an experiment must vary}
+Let $D_h(w)$ be the set of distinct height-$h$ subwords of $w$, ignoring position and retaining the entire ordered labeled subtree. Put
+\[
+ d_h(w)=|D_h(w)|,\qquad \dd(w)=(d_1,\ldots,d_{H-1}).
+\]
+A budget $\D$ is a nonempty downward-closed set of nonnegative integer profiles. If it allows a profile then it allows every componentwise smaller one. Individual ceilings, a bound on the sum or a list of alternative ceilings all work. Define
+\[
+ \mathcal C_{\D}=\{F:\rr(F)\in\D\},\qquad
+ \W_{\D}=\{w:\dd(w)\in\D\}.
+\]
+The ranks describe the unknown law. Distinct subwords can be counted before the first answer arrives.
+
+\titlepageof{03 \quad / \quad EXACT DUALITY}{The cheapest universal experiment list}
+\call{\lbl{Theorem 2.} On $\mathcal C_{\D}$, answers on $\W_{\D}$ determine the entire function and its minimum width profile. Every universally determining list contains $\W_{\D}$. The deterministic worst-case query cost, adaptive or fixed, equals $|\W_{\D}|$, even if the goal is only to recover the profile.}
+
+\sub{Necessity follows from a single exceptional input}
+Let $\delta_w$ be the function that is zero except for a one in the first output bit at $w$. At height $h$ each nonzero column in its pooled matrix is a unit vector indexed by a subword of $w$. Every distinct subword occurs. Therefore
+\[
+                         \rr(\delta_w)=\dd(w).
+\]
+For each $w\in\W_\D$, both zero and $\delta_w$ are allowed and their profiles differ. Follow the branch where every answer is zero. Omitting even one such word leaves an unresolved pair. This proves necessity, also against adaptive strategies. With worst-case error at most $\eta<1/2$, the expected query count on zero is at least $(1-2\eta)|\W_\D|$. Couple the two runs on the same coins. Unless $w$ is asked, they give the same guess. Sum the resulting inclusion probabilities. \fin
+
+\sub{Why sufficiency takes work}
+A familiar first idea is to compare two proposed laws by taking their difference. Its ranks can add. That gives a test list with larger widths. To recover the exact budget we exploit the family of possible bases of a binary vector space.
+
+Take the smallest nontrivial example. Three candidate leaf symbols have messages $a,b,c$ in a space of dimension two. The symbols $a,b$ form a basis. The other two possible basis tests already encode the coordinates of $c$.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Is $(c,b)$ a basis? & Is $(a,c)$ a basis? & Message of $c$\\
+\midrule
+No & No & $0$\\
+Yes & No & $a$\\
+No & Yes & $b$\\
+Yes & Yes & $a+b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+How can we know whether a set really is a basis if the only tests available use that set itself? The next page resolves this apparent circularity.
+
+\titlepageof{04 \quad / \quad HIGHER-ORDER SYMMETRY}{Testing a basis from inside itself}
+Let $U\subseteq A$ be a nonempty set of permitted leaf symbols. Write $F|_U$ for the restriction in which \emph{every} leaf must use $U$. All internal bits remain free. Restriction can only decrease each pooled rank.
+
+\sub{Lemma 3. A spanning restriction preserves every rank}
+If the leaf messages of $U$ span the minimum leaf space of $F$, then
+\[
+                    \rr(F|_U)=\rr(F).
+\]
+Indeed every leaf message is a combination of those in $U$. Expand each leaf inside a partial word. By multilinearity its row is a combination of rows using only $U$ inside. Independently expand all leaves in any context. Each column becomes a combination of columns using only $U$ outside. The entire matrix at every height factors through its restricted submatrix, proving equality. \fin
+
+Consequently if the true leaf rank is $s>0$, then
+\[
+ s=\max\{|U|:r_1(F|_U)=|U|\},
+\]
+and the maximizers are precisely the leaf bases. Every genuine basis passes by Lemma 3. A set with full restricted rank must already have independent messages before restriction. If there is no passing set, the rank is zero and $F$ vanishes.
+
+\sub{Lemma 4. Basis exchanges recover the coordinates}
+Fix an ordered maximizing set $B=(b_1,\ldots,b_s)$. For each $x$ outside $B$, use $B_i(x)=(B\setminus\{b_i\})\cup\{x\}$. Its $i$th coordinate in this basis is
+\[
+             \lambda_i(x)={\bf1}\{r_1(F|_{B_i(x)})=s\}.
+\]
+The exchange has nonzero determinant precisely when the coefficient of $b_i$ is nonzero, and the only nonzero scalar here is one. The previous lemma tests the exchange using the restricted law. \fin
+
+\call{\lbl{What is invariant?} Changing the hidden coordinates changes the entries of the local maps. It preserves the entire family of bases. That family, the bases of a binary matroid, lets us reconstruct all coordinates relative to any one basis. This uses classical binary representation theory [3]. The recursive step is to learn the basis tests by restricting the same learning problem.}
+
+The field matters. Over $\mathbb F_3$ a rank-one two-leaf product with leaf values $(1,1)$ or $(1,-1)$ gives identical answers on equal pairs but differs on mixed pairs. Both root settings can use the same product.
+
+\titlepageof{05 \quad / \quad RECURSIVE ATG}{Proving sufficiency one height at a time}
+\sub{Step 1. Compress a layer into a new alphabet}
+At height $H=1$ the width profile is empty and every allowed word is read directly. For $H>1$, on a fixed bottom alphabet $U$, treat each parent of two leaves as one new symbol from
+\[
+                    A'=\{0,1\}\times U\times U .
+\]
+This is a reversible relabeling of complete words. The remaining ranks and distinct-subword counts are precisely the old ones starting at height two. The lower sites of distinct parent occurrences can be set independently.
+
+\sub{Step 2. A rectangular budget}
+Suppose $r_h\le k_h$. The zero case is immediate if any ceiling vanishes. For each nonempty $U$ of size at most $k_1$, use Step 1 and induction with ceilings $(k_2,\ldots,k_{H-1})$ to recover $F|_U$. Every query has at most $k_1$ leaf symbols and satisfies the remaining ceilings. If the number of leaves is at most $k_1$, we can collapse the whole alphabet immediately. Otherwise Lemmas 3--4 recover the leaf rank, one basis $B$ and the coordinates of all letters. Expand in $B$ and evaluate via $F|_B$. This proves rectangular sufficiency.
+
+\sub{Step 3. An arbitrary downward-closed budget}
+Suppose $F,G\in\mathcal C_\D$ agree on $\W_\D$. Exchange their names if needed so $s=r_1(F)\le r_1(G)$. The case $s=0$ follows directly from Step 2 as explained below. For $s>0$ choose a true leaf basis $B$ of $F$. Both restricted, collapsed laws have upper profiles in
+\[
+              \D_s=\{v:(s,v)\in\D\}.
+\]
+Induction on height proves $F|_B=G|_B$. All its required tests use at most $s$ symbols and fit $\D$. Lemma 3 now gives $r_h(F)=r_h(F|_B)=r_h(G|_B)\le r_h(G)$ at every higher level. Thus \emph{both} laws fit the single rectangle bounded by $\rr(G)$. Step 2 proves equality there since its entire list lies in $\W_\D$. If $F=0$, the same rectangle argument applies directly. This completes Theorem 2. \fin
+
+For an explicit list of possible ceilings, run the rectangular learner on each, caching queries. Retain a model within its proposed ceilings that agrees on the whole union. At least one passes. Theorem 2 forces every passing model to compute the same function. Minimize by Lemma 1.
+
+\lbl{Implementation detail.} To undo a collapse, give each symbol $x$ the list of parent messages for $(b,x,y)$ and $(b,y,x)$ over both bits and every sibling $y$. Linear relations on these lists are exactly the relations surviving every parent context by Lemma 1. Eliminate dependent lists and record the parent table in the resulting basis.
+
+\titlepageof{06 \quad / \quad A SMALL WORKED EXAMPLE}{Learning where the capacity belongs}
+A height-four binary tree has fifteen sites. Its proper heights have eight, four and two occurrences. Suppose the learner knows only that one of two allocations is sufficient. In both cases two coordinates are available at the leaves. One further level can use two and the other can use one.
+\[
+               k=(2,1,2),\qquad \ell=(2,2,1).
+\]
+For $k$, the four blocks of height two must all coincide. Choose their common three bits in eight ways. The three bits above them are unconstrained. This gives $8\cdot 8=64$ tests.
+
+For $\ell$, the two height-three blocks must coincide. Each has seven bits and can contain at most two different height-two blocks. The root is free. This gives $128\cdot2=256$ tests.
+
+The intersection repeats a common height-two block and a common bit at height three. The root is free. This gives $8\cdot 2\cdot 2=32$ tests. Theorem 2 proves the optimum for the union is exactly $64+256-32=288$.
+\begin{center}
+\begin{tikzpicture}[x=0.96cm,y=0.8cm,font=\sffamily\small]
+\foreach \y/\title/\n/\wid in {2/All inputs/{32,768}/9.25,1/Both maxima/{3,200}/7.18,0/Allocation unknown/288/5.04}{
+ \node[anchor=east] at (0,\y) {\title};
+ \fill[wash] (0.14,\y-.19) rectangle (9.39,\y+.19);
+ \fill[teal] (0.14,\y-.19) rectangle (\wid+.14,\y+.19);
+ \node[anchor=west,text=ink] at (9.5,\y) {\bfseries \n};
+}
+\end{tikzpicture}
+
+{\small\color{shade}Bar length is proportional to the logarithm of the number of distinct experiments.}
+\end{center}
+
+\sub{A distinction about symmetry}
+The two budgets each imply a family of restrictions for the whole experiment. Replacing both by their coordinatewise maximum $(2,2,2)$ allows additional combinations of subtrees. It increases the exact query cost more than elevenfold. This is the same compatibility issue that motivated the representation series. Information about how the capacities fit together has measurable value.
+
+The code tests all 288 exceptional-input alternatives in this example and twelve additional machines. The theorem applies to every allowed answer function, including ones with many nonzero entries.
+
+\titlepageof{07 \quad / \quad COUNTING EXPERIMENTS}{The price of a loose ceiling}
+For a common ceiling $K$, let $N_h(j)$ count sets of exactly $j$ distinct height-$h$ subwords whose lower levels collectively meet the same ceiling. Keep only feasible indices $1\le j\le\min(K,2^{H-h})$. For binary labels start with $N_1(j)=\binom{2}{j}$.
+
+A set of $j$ child types gives $2j^2$ possible parent types, two choices of bit and an ordered pair of children. A set of $\ell$ parent types must use all $j$ child types to have that exact lower support. Inclusion-exclusion gives
+\[
+ T_{j\ell}=\sum_{a=0}^j(-1)^{j-a}\binom ja\binom{2a^2}{\ell},\qquad
+ N_{h+1}(\ell)=\sum_j N_h(j)T_{j\ell}.
+\]
+The count of complete words is $N_H(1)$. Each parent set has one exact child set, so nothing is counted twice. Individual ceilings just change which indices we retain.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$H$ & $K=1$ & $K=2$ & $K=3$\\
+\midrule
+3 & 8 & 128 & 128\\
+4 & 16 & 3,200 & 19,328\\
+5 & 32 & 83,456 & 11,437,568\\
+6 & 64 & 2,183,168 & 7,461,060,608\\
+8 & 256 & 1,494,646,784 & 3,194,959,339,225,088\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Growth and the hidden cost of generality}
+For fixed $K$ the count is at most exponential in height and hence polynomial in the number of sites. Already at $K=2$ the transfer matrix is $\left(\begin{smallmatrix}2&1\\4&26\end{smallmatrix}\right)$. Its dominant eigenvalue is $14+\sqrt{148}$, giving growth of that order to the power $H$ by diagonalization. In contrast, with no width limit the list contains all $2^{2^H-1}$ words.
+
+The learner in Note 2 used hundreds of probes at height eight. It exploited a very special family with informative singleton tests. The counts here protect against \emph{all} laws fitting a rank budget. They show how expensive it can be to discard the additional structure. Theorem 2 optimizes the number of exact probes. Running time, query length and the cost of answering them are separate resources.
+
+\titlepageof{08 \quad / \quad A TEST OF THE OLD ASSUMPTION}{What can just one wrong answer hide?}
+Consider the height-$H$ reference law $F$ from Note 2, $H\ge5$. Use the original child order and readout. A state is a four-bit vector denoted by an integer. Leaves join constants 8. Output bit 3 of the selected map $B_b(x,y)$ is $x_3 y_3$. For each lower bit, the coefficient of $x_i y_j$ is bit $4i+j$ of its mask.
+\[
+ \begin{array}{c|rrr}
+ b & 0\text{th output} & 1\text{st output} & 2\text{nd output}\\ \hline
+ 0 &7665&27904&65043\\
+ 1 &4320&63496&11873
+ \end{array}
+\]
+Return the low two bits at the root. The ranks from height one upward are $(2,4,\ldots,4)$ by Note 2, Theorem 4 and its displayed bases [1]. Change the first output bit at just one input $w$, obtaining $G=F+\delta_w$.
+
+\sub{Lemma 5. Exact rank increase}
+Let $S_h$ be the column space of $M_h(F)$. For all proper heights,
+\[
+ r_h(G)-r_h(F)=\dim\big\langle e_u+S_h:u\in D_h(w)\big\rangle
+ = |D_h(w)|-r_h(F)+\rk M_h(F)[D_h(w)^c,:].
+\]
+Here $e_u$ is the unit vector on row $u$. The last expression follows by projecting $S_h$ onto rows outside $D_h(w)$ and applying rank-nullity.
+
+\textbf{Why the old columns survive.} Enumerating all 128 height-three words gives the following multiplicities.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+State & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15\\
+Multiplicity & 25 & 13 & 36 & 5 & 14 & 14 & 15 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+An affected column fixes everything outside its hole according to $w$. The opposite half of the tree contains a height-three block. Replace that block by a different word with the same state. This leaves the entire original column unchanged and prevents the exceptional input. Thus every old column still occurs in $G$. Subtract it from the affected column to isolate $e_u$. Each occurring $u$ is obtained and there are no other changes. \fin
+
+\titlepageof{09 \quad / \quad A SHARP OBSTRUCTION}{Exactly how many places can hide a change?}
+\call{\lbl{Theorem 6.} Every one-input change on page 8 raises the minimum width above four. Exactly $7\cdot2^H$ inputs yield a law whose largest width is five. At $H=8$ there are 1,792 such inputs.}
+
+\textbf{Above height two.} At any $h\ge3$, each word has at least four other representatives with the same state. Replace one of its height-three blocks. Every column is constant on equal-state classes. Hence no nonzero vector supported on at most two rows belongs to $S_h$. The first distinct exceptional subword increases rank by one and a second forces at least two. By Lemma 5 the width-five condition requires and suffices at these heights that all height-three blocks be identical and every level above them carry a uniform bit. The root is a single site. This gives $2^{H-3}$ options above the common block.
+
+\textbf{Height two.} The eight words give states $10,9,10,10,10,14,12,8$ in preorder binary order. Height-two messages span four dimensions and all four are observable. Modulo $S_2$, the eight unit vectors fall into these classes.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+State of row & Class of its unit vector & Count\\
+\midrule
+9 & Zero & 1\\
+8, 12, 14 & One common nonzero class & 3\\
+10 & Four distinct other nonzero classes & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the four 10 rows have equal entries in every column. On the five distinct state values the only relation is $8\oplus10\oplus12\oplus14=0$. The table follows by testing membership of each unit vector and each pair sum in that space.
+
+The two ordered children must span at most one dimension in the quotient. There are $15$ pairs involving the zero class and $3^2+4$ same-class nonzero pairs. The common block root contributes two choices. Height one has just two rows. Thus the count is $28\cdot2\cdot2^{H-3}$. \fin
+
+On the original target every exact learner distinguishing width four from five must ask all these words. If the only contenders are the reference and its listed one-input changes, that list also suffices. For unrestricted alternatives every single word is necessary. At the zero center the all-ones word prevents certification at any radius below $2^H-1$.
+
+\titlepageof{10 \quad / \quad DISCOVERING A FAILED ASSUMPTION}{Protect the questions that teach the rule}
+What if the learner also has to discover the original law? Keep the broad family $\mathcal B_H$ of Note 2 [1]. Child order can vary by height, a height-three interaction can be present, interior tables can vary in 45 coefficients per level, and the two output bits can undergo an invertible linear transformation. The learner knows the family description, with none of those choices supplied.
+
+\call{\lbl{Corollary 7.} Let the target be an unknown member of $\mathcal B_H$, possibly changed in the first output bit on one input. Assume the resulting law has width at most five. Deciding whether four coordinates suffice, and recovering the entire law, costs between $7\cdot2^H$ and $7\cdot2^H+O(H)$ final-answer queries in the worst case.}
+
+\textbf{Why the count persists.} The original rank-four bases in Note 2 remain valid for the family. Height-two labels can permute. The optional interaction adds the vector 7 at height three when the local bit and both child bits of index 2 are set. With that change the earlier state counts in order become $24,13,35,5,14,15,15,7$. Each is still at least five. Higher maps preserve equality of replaced states. Lemma 5 and Theorem 6 therefore apply, with the hidden ordering reflected in the classes of height-two words. The reference gives the lower bound.
+
+\textbf{Step 1. Obtain clean answers.} Simulate Note 2's adaptive learner, which asks only words of weight at most five. Whenever the height-three blocks differ, the query is safe by Theorem 6. Otherwise find a wholly zero height-two block. At least eight such positions exist and at most five are occupied. Change its local root bit. The default child states are both 12 and $B_0(12,12)=B_1(12,12)=10$. The original law gives exactly the same answer after this change. The new word now has unequal height-three blocks and cannot be exceptional.
+
+\textbf{Step 2. Reconstruct the danger set.} From the learned program compute all eight height-two messages. Their coordinates may have changed, but the ranks in Lemma 5 are unchanged. Enumerate the 28 compatible ordered pairs, both common block roots and every uniform upper choice. Query and compare with the recovered law. A disagreement identifies the single change. Otherwise the law is the original. \fin
+
+At height eight the reference runs required 463 distinct protected queries and 1,792 checks, including when the all-zero input itself was exceptional. This procedure uses the one-exception promise. It makes no guarantee for multiple changes.
+
+\titlepageof{11 \quad / \quad NO SUPPLIED CEILING}{Let a counterexample force the next coordinate}
+There is another source of structural evidence. A checker receives a proposed program and either confirms equality on all inputs or returns any complete input on which it fails. This is the exact-learning model with membership and equivalence queries. Related weighted-tree learning methods appear in [2]. We give a direct height-by-height version that can be audited by its rank increments.
+
+\call{\lbl{Theorem 8.} With this checker and exact final-answer queries, one can start at zero with no supplied ranks, recover the minimum program, and use precisely $\sum_{h=1}^{H-1} r_h(F)$ failed checks in the procedure below, followed by one successful check. This is a count for this procedure, with no assertion that every check is necessary.}
+
+\sub{Build a proposal}
+At each proper height maintain equally many row words $U_h$ and actual column tests $V_h$, with an invertible observed matrix $P_h=M_h[U_h,V_h]$. Empty matrices are allowed. For any word $x$ at that height, set
+\[
+ c_h(x)=M_h[x,V_h]P_h^{-1},\qquad c_H(w)=F(w).
+\]
+The first quantity is the provisional coordinate vector. The second is the true final answer. All can be obtained by querying complete words. For leaves use $c_1$ directly. In the proposed program, the table entry for child basis indices $i,j$ and bit $b$ at height $h$ is
+\[
+               T_{h,b}(e_i,e_j)=c_h(b\,U_{h-1,i}\,U_{h-1,j}).
+\]
+Extend bilinearly. Let $\widehat c$ denote the resulting program's predictions.
+
+\sub{Follow the discrepancy}
+At the root of a counterexample, $c_H\ne\widehat c_H$. At a discrepant word $w=bxy$ of height $h$, obtain $a=c_{h-1}(x)$ and $c=c_{h-1}(y)$. Compare $c_h(w)$ with $T_{h,b}(a,c)$. If these are equal, some child's predicted coordinates must differ from its provisional coordinates. Descend into such a child. At a leaf the two agree by construction, so before reaching one, a local discrepancy must occur.
+
+At that point the question becomes concrete. Which actual context detects a direction the learner discarded? The calculation on page 12 gives one without searching over arbitrary contexts.
+
+\titlepageof{12 \quad / \quad A LOCAL RANK WITNESS}{Turning a mistake into an invertible minor}
+At the first local discrepancy multiply by $P_h$ to undo the coordinate conversion, or take the discrepant output directly at the root. Select a disagreeing bit. It corresponds to an actual outside test. Incorporate the fixed join bit into that test and call its scalar response to the inserted children $L(x,y)$. Write $u_i$ for the current child representatives. Over $\F$ we have
+\[
+ 0\ne L(x,y)+\sum_{i,j}a_i c_j L(u_i,u_j)
+ =\underbrace{L(x,y)+\sum_i a_i L(u_i,y)}_{A}
+ +\sum_i a_i\underbrace{\left[L(u_i,y)+\sum_j c_j L(u_i,u_j)\right]}_{B_i}.
+\]
+If $A$ is nonzero, the new row is $x$ and the new test fixes the right child to $y$. Otherwise choose an $i$ with $a_i B_i\ne0$, add the row $y$, and fix the left child to $u_i$. In either case call the new row $z$ and the new test $v$. Both belong to height $h-1$.
+
+\sub{Why the new direction is real}
+Suppress that height index. The discrepancy is exactly the Schur complement
+\[
+             M[z,v]+M[z,V]P^{-1}M[U,v]\ne0.
+\]
+The enlarged square minor therefore has full rank. Add one row and one column there, keep all earlier witnesses and rebuild the proposal. A bad prediction has produced a verifiable lower bound on the true width at a specific level.
+
+Each failed check increases the sum of the witnessed ranks by one. That sum cannot exceed the sum of the true ranks. Conversely a correct proposal factors every pooled matrix through the corresponding witnessed dimension, so equality is necessary at every height. This proves termination and the exact count in Theorem 8. \fin
+
+\sub{Accounting for the checker}
+If $R=\max(1,\max_h r_h)$ and $s=\sum_h r_h$, a direct implementation uses $O((s+1)HR^3)$ membership queries by rebuilding the tables and descending at most $H$ levels per failure, for fixed output size. Caching improves this bound in the examples. The checker calls are additional. A correct final verdict is a substantive upper bound. An arbitrary set of successful tests cannot replace it.
+
+\titlepageof{13 \quad / \quad INDEPENDENT CHECKS}{What the programs actually did}
+\sub{How the laboratory checker works}
+The laboratory holds a reference program that the learner cannot inspect. To compare two programs, carry pairs of messages produced on the \emph{same} word. Start with the two leaf choices. Keep a linear basis of reachable pairs with one witness word for each basis element. At the next level combine both local bits and every ordered pair of retained witnesses. The combined transition is bilinear, so the resulting pairs span all pairs reachable at that height. Retain another basis and continue.
+
+At the root the programs agree everywhere exactly when all generated answer pairs are equal. Otherwise an actual word attaining a disagreement can be returned. This explains both the power and the cost of the checker. The basis construction is polynomial in the message dimensions and height with shared representations of the witnesses. The code uses explicit strings and pays for their length.
+
+\sub{No ceiling supplied to the learner}
+At height eight the first example has $2^{255}$ possible inputs. Each other row changes the first output bit on exactly one input. A final successful checker call follows the failures shown.
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Change & Learned minimum profile & Failures & Point queries\\
+\midrule
+None & $(2,4,4,4,4,4,4)$ & 26 & 620\\
+All sites on & $(2,5,5,5,5,5,5)$ & 32 & 1,186\\
+Repeated block & $(2,6,5,5,5,5,5)$ & 33 & 1,313\\
+Only the final leaf on & $(2,5,6,6,6,6,6)$ & 37 & 1,838\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third input repeats the height-three preorder word $0111000$ with alternating uniform levels above it. Query counts depend on the checker's choice of counterexample. The failure counts in this algorithm depend only on the recovered ranks.
+
+\sub{Cross-checks}
+A separate computation propagates reachable spaces upward and observable functionals downward. It agrees with the learned dimensions. It evaluated all 4,096 exceptional words with a common height-three block and uniform higher levels. Of these, 64 leave height two at four, 1,728 increase it to five and 2,304 increase it to six. All have width five from height three onward. The first two groups give 1,792. The argument on page 9 excludes every other location.
+
+\lbl{A short check of the lower bounds.} For the all-ones change, \file{check\_pivots.py} independently rebuilds every logged minor using 108 distinct input values. This verifies all 32 rank increases. The successful equivalence check supplies the upper bound.
+
+\titlepageof{14 \quad / \quad SCOPE AND REPRODUCTION}{What a learner can establish for itself}
+\lbl{From positive evidence.} An invertible observed minor certifies that a proposed width is too small. This certificate can be checked independently by replaying its entries. The feedback procedure constructs one new direction for each failed prediction.
+
+\lbl{From exhaustive coverage inside a model.} A downward-closed budget can admit many incompatible ways to allocate capacity. Theorem 2 uses the possible bases as the next objects of study. One restriction preserves a whole profile. Comparing two laws on that restriction puts them inside a common rectangular budget. The bound can therefore be learned level by level from a weaker global assumption.
+
+\lbl{From a checker.} Remove even the budget and the checker supplies the negative evidence that no discrepancy remains. If the only interface is point evaluation, a candidate law and a change at an unobserved word can be indistinguishable. A short description need not make its own completeness cheap to verify.
+
+\sub{What remains open for the research program}
+The setting fixes the tree and the locations of replaceable subderivations. A calculus with a reused witness may violate that independence. A useful next step is a checker for such a calculus that either validates a proposed interface or produces a legal context witnessing a missing dependency. Its cost should include finding the context. Another question is how to replace exact rank tests by reliable tests with noisy outputs. A trained policy could propose experiments, but its guesses alone would give no upper certificate.
+
+\sub{Sources and reproducibility}
+{\small
+[1] MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/a6a216f51a73acdfc2b3ab5f2cbda721311b29ca/papers/analytic-geometry-of-proofs/Proof-continuation.pdf}{\emph{What can one proof tell us about the others?}} and \href{https://github.com/jacobalansussman/mathslop/blob/ed4844a8bb3e981004c7ed43a80f48ea999e1143/papers/analytic-geometry-of-proofs/Discovery.pdf}{\emph{How can a learner find the right tests?}} Notes 1--2 in this series. The second supplies the reference family and its adaptive procedure.
+
+[2] I. Marušić and J. Worrell, \href{https://jmlr.csail.mit.edu/papers/v16/marusic15a.html}{\emph{Complexity of Equivalence and Learning for Multiplicity Tree Automata}} (2015). Background on active learning using Hankel rank, membership queries, equivalence queries and compressed counterexamples.
+
+[3] J.-C. Fournier, \href{https://doi.org/10.1017/CBO9781107325715.004}{\emph{Binary Matroids}}, in \emph{Combinatorial Geometries} (1987). Background on binary representations. The basis-exchange calculation used here is given on page 4.
+
+[4] A. Falcó, W. Hackbusch and A. Nouy, \href{https://arxiv.org/abs/1810.01262}{\emph{Tree-based tensor formats}}. Related minimal subspaces and recursive ranks.
+
+In the source folder run \file{python3 -O audit.py}, \file{python3 -O check\_pivots.py} and \file{python3 -O repair.py}. These check finite cases. The proofs are research drafts for independent review. No claim of priority, machine-checked proof or neural training result is made.\par}
+\end{document}

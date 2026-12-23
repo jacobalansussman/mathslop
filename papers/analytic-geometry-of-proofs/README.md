@@ -6,6 +6,27 @@ This research track studies unique continuation for a specified proof observable
 
 [Research goal](../../RESEARCH-GOAL.md) · [Representation series](../geometry-of-representations/) · [Recursive ATG](../recursive-atg/) · [Project index](../../README.md)
 
+## Note 3 · Can a learner discover its own assumptions?
+
+[Paper](Assumptions.pdf) · [Source and reproduction guide](model/) · [Source ZIP](Assumptions-checks.zip) · [Rank witnesses](model/pivots.json)
+
+**22 December 2026** · AI-assisted research draft for independent review. This note studies ordered binary trees, exact final answers and shared bilinear rules over the binary field. Experiments may change any number of sites.
+
+### The budget tells us which experiments matter
+
+The width at a given height is the number of independent linear coordinates needed to preserve everything the rest of the tree can observe. Give the learner a list of allowed width profiles, with any smaller profile also permitted. The list can specify a total budget without saying how to allocate it.
+
+**Theorem 2** gives a fixed optimal experiment list. Count the distinct labeled subtrees at every proper height of each input. Read an input precisely when its counts fit the same budget. The [recursive learner](model/structure.py) can recover all minimum widths and an equivalent program from these answers. On the all-zero law, omitting any required word leaves a hidden one-input change possible. Feedback alone cannot reduce the deterministic worst-case count for this class.
+
+At height four, allowing either $(2,1,2)$ or $(2,2,1)$ costs exactly 288 observations. Replacing them with $(2,2,2)$ costs 3,200. The full input space has 32,768 words.
+
+### Two ways to test a structural assumption
+
+- **Point queries with an outer promise.** Exactly 1,792 one-input changes in the height-eight reference can raise its width from four to five while staying within that ceiling. A [protected learner](model/repair.py) handles an unknown member of Note 2's broad family with at most one such change. The height-eight reference runs used 2,255 queries.
+- **Counterexamples without a supplied ceiling.** A [second learner](model/feedback.py) starts with no coordinates and converts each failed prediction returned by a checker into an invertible minor. The original height-eight example took 26 failed checks and 620 point queries. Changing the all-ones answer took 32 failed checks and 1,186 point queries. Each run also needs one successful global check. A [short audit](model/check_pivots.py) verifies the 32 lower bounds from 108 distinct inputs.
+
+The second interface gives the learner evidence that no prediction error remains. The laboratory checker has the reference program. With only point queries and no structural budget, every input may be necessary even to determine the widths. The next target is to derive a budget or a suitable checker from a proof calculus with shared witnesses.
+
 ## Note 2 · How can a learner find the right tests?
 
 [Paper](Discovery.pdf) · [Learner](search/learner.py) · [Reproduction guide](search/) · [Source ZIP](Discovery-checks.zip) · [Recorded experiment](search/transcript.json)
@@ -24,7 +45,7 @@ Each query changes at most five sites from the all-zero input. Height $H$ is log
 
 In the height-eight experiment the old list missed 29 of 32 hidden addresses when asked to distinguish the extra interaction. The new learner used 464 to 580 queries across two suites of 256 cases each. The [recorded run](search/replay.py) reconstructs its tests from the answers in order. See [the results](search/results.json) for larger heights and the finite checks.
 
-The width cap still needs a justification from a proof calculus. Proving that a learner can find a representation under a promise leaves open how it could establish the promise or respond to noisy answers.
+Note 3 examines what evidence can replace the tight width cap. Noisy answers and derivations with shared witnesses remain open directions.
 
 ## Note 1 · What can one proof tell us about the others?
 

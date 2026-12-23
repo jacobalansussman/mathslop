@@ -1,0 +1,216 @@
+{
+  "sizes": {
+    "2": [
+      4,
+      8,
+      8,
+      8,
+      8
+    ],
+    "3": [
+      8,
+      128,
+      128,
+      128,
+      128
+    ],
+    "4": [
+      16,
+      3200,
+      19328,
+      32768,
+      32768
+    ],
+    "5": [
+      32,
+      83456,
+      11437568,
+      408240128,
+      1311408128
+    ],
+    "6": [
+      64,
+      2183168,
+      7461060608,
+      9808105177088,
+      1311172038361088
+    ],
+    "7": [
+      128,
+      57122816,
+      4882166325248,
+      239102169184206848,
+      1580893535887554510848
+    ],
+    "8": [
+      256,
+      1494646784,
+      3194959339225088,
+      5830279028197774327808,
+      1910284088924848472151031808
+    ]
+  },
+  "sweep": {
+    "height4": {
+      "1": 6,
+      "2": 6,
+      "3": 6,
+      "4": 2
+    },
+    "height5_parity": {
+      "queries": 83456,
+      "splits": 29,
+      "subproblems": 1794
+    }
+  },
+  "budget": {
+    "profiles": [
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        1
+      ]
+    ],
+    "possible": 288,
+    "dense_trials": 12
+  },
+  "feedback": [
+    {
+      "height": 5,
+      "case": "base",
+      "widths": [
+        2,
+        4,
+        4,
+        4
+      ],
+      "failures": 14,
+      "membership": 248
+    },
+    {
+      "height": 5,
+      "case": "all ones",
+      "widths": [
+        2,
+        5,
+        5,
+        5
+      ],
+      "failures": 17,
+      "membership": 474
+    },
+    {
+      "height": 5,
+      "case": "repeated block",
+      "widths": [
+        2,
+        6,
+        5,
+        5
+      ],
+      "failures": 18,
+      "membership": 586
+    },
+    {
+      "height": 5,
+      "case": "last bit",
+      "widths": [
+        2,
+        5,
+        6,
+        6
+      ],
+      "failures": 19,
+      "membership": 637
+    },
+    {
+      "height": 8,
+      "case": "base",
+      "widths": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "failures": 26,
+      "membership": 620
+    },
+    {
+      "height": 8,
+      "case": "all ones",
+      "widths": [
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "failures": 32,
+      "membership": 1186
+    },
+    {
+      "height": 8,
+      "case": "repeated block",
+      "widths": [
+        2,
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "failures": 33,
+      "membership": 1313
+    },
+    {
+      "height": 8,
+      "case": "last bit",
+      "widths": [
+        2,
+        5,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "failures": 37,
+      "membership": 1838
+    }
+  ],
+  "exceptions": {
+    "height3_states": {
+      "10": 36,
+      "13": 14,
+      "14": 15,
+      "12": 14,
+      "8": 25,
+      "9": 13,
+      "11": 5,
+      "15": 6
+    },
+    "height2_pair_increments": {
+      "1": 27,
+      "2": 36,
+      "0": 1
+    },
+    "height8_uniform_block_cases": 4096,
+    "height2_ranks": {
+      "5": 1728,
+      "6": 2304,
+      "4": 64
+    },
+    "width_five": 1792
+  }
+}
