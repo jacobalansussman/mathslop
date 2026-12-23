@@ -90,6 +90,8 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 
 [FM50](One-arrow-sieve-2026-12-23-FM50.md) investigates the case of just one one-way link. The checks leave eight Euler primes through one million for exponent one and none through one hundred million for higher exponents. At any fixed number of one-way links, a quadratic and quartic sieve bounds the sum of reciprocal Euler primes and the contribution of regular rows with a small prime divisor of their length. Finiteness is open.
 
+[Overlapping cycles in the prime graph](cycle-overlap/) bounds cycle rank by grouping reciprocal links according to multiplicative order. With exactly one one-way link and every $a_p+1$ prime, a reciprocal cycle is forced. Under those same hypotheses, $Q=679033$ is excluded and the seven other FM50 inputs each require a specific exponent of at least 50,000 and a return divisible by a prime cube. [PDF](cycle-overlap/Overlap.pdf) · [ZIP](cycle-overlap/Overlap-checks.zip)
+
 ## Notes and programs
 
 | Research draft | Check | Archived log |
@@ -154,6 +156,7 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 | [Cycle rank and uniform path bounds](prime-graph/) | [Python](prime-graph/verify.py) | [Output](prime-graph/checks.log) |
 | [Exceptional primes and one-way payments (ASN3)](Exceptional-prime-payments-2026-12-23-ASN3.md) | [Python](verify_ASN3_20261223.py) | [Output](Exceptional-prime-payments-2026-12-23-ASN3.log) |
 | [One-way links and a sieve for returns (FM50)](One-arrow-sieve-2026-12-23-FM50.md) | [Python](verify_FM50_20261223.py) | [Output](One-arrow-sieve-2026-12-23-FM50.log) |
+| [Overlapping cycles in the prime graph](cycle-overlap/) | [Python](cycle-overlap/verify.py) · [C++](cycle-overlap/lengths.cpp) | [Python output](cycle-overlap/checks.log) · [C++ output](cycle-overlap/lengths.log) |
 
 ## Reproduction
 
@@ -199,6 +202,9 @@ python3 -B verify_FM48_20261223.py
 python3 -B verify_ASN2_20261223.py
 python3 -B verify_FM49_20261223.py
 python3 -B prime-graph/verify.py
+python3 -B cycle-overlap/verify.py
+g++ -O3 -std=c++17 -pthread cycle-overlap/lengths.cpp -lgmpxx -lgmp -o /tmp/overlap-lengths
+/tmp/overlap-lengths
 python3 -B verify_ASN3_20261223.py
 python3 -B verify_FM50_20261223.py
 ```
@@ -216,3 +222,5 @@ ASN2 uses Python 3.11 or later with assertions enabled and the standard library.
 ASN3 uses Python 3.11 or later with assertions enabled and the standard library. The checks cover the Euler return, local sums, count bounds and rational intervals. Sections 3 and 4–6 identify distinct external inputs.
 
 FM50 uses Python 3.9 or later with assertions enabled and the standard library. Its finite checks reproduced the recorded output. The sieve estimates require the separate argument in the note.
+
+[Cycle overlap](cycle-overlap/) uses Python with SymPy and a separate C++17 check with GMP. The full run tests 35,924 gcds. The Python check independently covers odd prime lengths through 1,000.

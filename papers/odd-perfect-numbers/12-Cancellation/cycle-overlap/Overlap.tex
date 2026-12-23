@@ -1,0 +1,285 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=0.98in,bottom=0.98in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{153455}
+\definecolor{teal}{HTML}{006A64}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Overlapping cycles in the prime graph of an odd perfect number},pdfauthor={MathSlop research project}}
+\linespread{1.06}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markright{\sffamily\small\color{teal} MATHSLOP\quad /\quad ODD PERFECT NUMBERS\qquad\qquad\color{ink}CYCLE OVERLAP}
+\newcommand{\pg}[2]{\newpage{\color{ink}\sffamily\Large\bfseries #1\quad #2\par}\vspace{2pt}\hrule\vspace{5pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\boxeq}[1]{\[\color{ink}\boxed{\displaystyle\quad #1\quad}\]}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\sffamily\bfseries MATHSLOP\quad /\quad ODD PERFECT NUMBERS\hfill 23 DECEMBER 2026}\par
+\vspace{10pt}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink} Overlapping cycles in the prime graph\\ of an odd perfect number\par}
+\vspace{5pt}
+{\large\sffamily Counting shared returns by multiplicative order\par}
+{\small AI-assisted proof draft for independent review \quad $\cdot$ \quad Jacob A. Sussman's MathSlop project}
+\medskip\hrule\medskip
+Suppose $N$ is odd and $\sigma(N)=2N$. For each exact component $p^{a_p}$ write $n_p=a_p+1$ and call it the length at $p$. Draw $p\to q$ if the odd prime $q$ divides $\sigma(p^{a_p})$. A reciprocal pair has both arrows. Let $s$ count the arrows without a reverse, $k=\omega(N)$ and $c$ be the number of independent cycles after we forget direction and merge reciprocal pairs.
+
+\sub{What the upper bound measures}
+Separate reciprocal arrows by the prime divisors of their multiplicative orders. Inside each layer distinguish a prime acting as supplier from the same prime acting as recipient. Let $\beta$ be the sum of the resulting bipartite cycle ranks. Page 2 specifies the convention for order one. The graph approach builds on work on reciprocal pairs [3].
+
+Pages 2--4 give an identity and a general upper bound. The cleanest consequence concerns $s=1$ with \emph{all} $n_p$ prime, including the Euler length two. In this regime
+\boxeq{c\le\beta+2,\qquad \beta\ge1.}
+The second inequality requires a separate argument. At least one alternating cycle must survive inside a single prime-length layer. Its projection contains a cycle made entirely of reciprocal pairs. This excludes every configuration in the stated regime whose reciprocal graph is a forest. If one also uses the preceding project bound $k\le141c$ [1], then $\beta\ge\lceil k/141\rceil-2$ in the same regime.
+
+\sub{What remains}
+The unrestricted estimate still permits linearly many cycles. Its right side includes repeated prime labels, one-way arrows and losses at composite lengths. We do not prove nonexistence or general finiteness. No claim of formal verification or priority is made.
+
+Pages 5--7 prove the restricted exclusion. Under these same assumptions, pages 8--10 rule out $Q=679033$ among the eight Euler primes listed in [2]. Each of the other seven forces $\beta_M\ge4$ in a specific layer and an exponent of at least $50000$ at its label $M$, with some return divisible by $M^3$. Page 11 gives a family illustrating the importance of the exact columns. Page 12 describes verification.
+
+\pg{1}{Two roles for every prime}
+Put $G_n(X)=1+X+\dots+X^{n-1}$, $S_p=G_{n_p}(p)$ and $h_{pq}=v_q(S_p)$. Unique factorization gives
+\[
+ \sum_p h_{pq}=a_q\quad(q\text{ odd}),\qquad \sum_p v_2(S_p)=1. \tag{1}
+\]
+Thus all odd targets lie in the support. Exactly one exponent is odd, say $\alpha$ at $Q$. Pairing successive terms gives $Q\equiv\alpha\equiv1\pmod4$. All other vertices are called regular. The digraph is strongly connected. Otherwise a source component would have its product of exact powers dividing its own divisor sum by (1), though every nonempty proper product has abundancy strictly between one and two. For $T$ reciprocal pairs,
+\[
+ c=T+s-k+1.
+\]
+
+\sub{One graph per prime label}
+Let $\mathcal L$ be the set of primes dividing some $n_p$, and $L=|\mathcal L|$. For $\ell\in\mathcal L$ form a simple bipartite graph $B_\ell$.
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item On the left take all suppliers $p$ with $\ell\mid n_p$, including isolated ones.
+\item For each reciprocal arrow $p\to q$, put $d_{pq}=\ord_q(p)$. If $d_{pq}>1$, draw the edge from left $p$ to right $q$ in every layer $\ell\mid d_{pq}$. For $d_{pq}=1$, use only the layer $\ell=q$. Indeed $p\equiv1\pmod q$ then implies $q\mid n_p$.
+\item On the right retain only vertices incident to at least one such edge. A left and a right copy of the same prime are distinct.
+\end{itemize}
+
+Let $m_\ell,t_\ell,e_\ell,\kappa_\ell$ count left vertices, right vertices, edges and connected components. The cycle rank is $\beta_\ell=e_\ell-m_\ell-t_\ell+\kappa_\ell$. Sum $\beta_\ell,\kappa_\ell$ to get $\beta,\kappa$. A four-cycle means two different suppliers have both of two targets in common in this layer. Three shared targets give three such four-cycles but only two independent ones on those five vertices. This distinction persists for large overlaps.
+
+An alternating cycle projects to a closed walk with no immediate backtrack, since each consecutive pair on the same side is distinct. Such a walk in a simple graph contains a cycle. Several projected cycles can be dependent. We use no assumption that their projections are independent.
+
+\pg{2}{An exact count and an arithmetic upper bound}
+Let $U$ be the total number of right vertices of degree one, counting each layer separately. Let $J$ sum $(\deg-2)_+$ over the right vertices. Define
+\[
+ D=\sum_p(\omega(n_p)-1),\qquad
+ X=\sum_{p\to q\ \mathrm{reciprocal}}(\omega(d_{pq})-1)_+ .
+\]
+Here $\omega(1)=0$. The correction $X$ removes extra copies of a directed link. We have $\sum m_\ell=k+D$, $\sum e_\ell=2T+X$ and $2\sum t_\ell=\sum e_\ell+U-J$. Substitution proves
+\[\color{ink}\boxed{\displaystyle\quad c=1+s+\beta+D-\kappa+\tfrac12(U-J-X).\quad}\tag{2}\]
+
+\sub{Paying for the right leaves}
+For each support prime $q$ let $W_q$ count distinct $\ell\in\mathcal L$ dividing at least one $\ord_q(r)$ for a one-way arrow $q\to r$. At $q=Q$ also allow $\ord_Q(2)$ in this union. Put $W=\sum W_q$. Define $C$ to count reciprocal arrows $p\to q$ with
+\[
+ d_{pq}>1,\qquad d_{pq}\mid h_{qp},\qquad p\nmid n_q. \tag{3}
+\]
+These conditions refer to both orientations. Page 4 gives the proof of the key estimate
+\[
+ U\le L+W+X+C.
+\]
+As $\kappa\ge L$, we obtain the general bound
+\[\color{ink}\boxed{\displaystyle\quad c\le1+s+\beta+D+\tfrac12(W+C-L-J).\quad}\tag{4}\]
+
+The charge $C$ occurs only at composite source lengths. Indeed $h_{qp}\le a_p=n_p-1$ and $d_{pq}\mid n_p$. Writing $i_p$ for the number of suppliers of $p$ and $b_p$ for the least prime factor of $n_p$, we also have
+\[
+ C\le\sum_{n_p\ {\rm composite}}\left\lfloor\frac{a_p-i_p}{b_p-1}\right\rfloor .
+\]
+Each counted arrow uses at least $b_p-1$ extra units in column $p$ beyond one per supplier. There is no bound here on those extra units in general.
+
+\pg{3}{Why a single supplier needs a witness}
+Fix a right leaf $q$ in layer $\ell$, with sole left neighbor $p$. For $q=\ell$ allow one charge per label, giving at most $L$. Otherwise $\ell\mid d_{pq}$. If the pair $(q,\ell)$ occurs in the union defining $W_q$, charge it there once. Assume neither payment is available.
+
+For every $j>1$ dividing $n_q$, the cyclotomic polynomial $\Phi_j$ has constant term one. Hence
+\[
+ \prod_{r\mid\Phi_j(q),\ r\ {\rm prime}} r^{v_r(\Phi_j(q))}\equiv1\pmod q .
+\]
+Every factor other than $p$ has order prime to $\ell$ modulo $q$. For a reciprocal neighbor $r$ with $\ell\mid\ord_q(r)$ there would be another edge in this layer. A one-way output or the prime 2 would have been counted in $W_q$. Thus, writing $b=v_\ell(d_{pq})$,
+\[
+ \ell^b\mid v_p(\Phi_j(q))\qquad\text{for every such }j. \tag{5}
+\]
+This uses the subgroup of elements of order prime to $\ell$ in the multiplicative group modulo $q$. In particular $\ell^b\mid h_{qp}$.
+
+\sub{Why splitting the row matters}
+If $p\mid n_q$ let $f=\ord_p(q)$, so $f\mid n_q$ and $p\nmid f$. Then $\Phi_{fp}(q)$ occurs and has $p$-valuation exactly one. To see this, $G_p(q^f)$ has valuation one by binomial expansion and factors as $\prod_{r\mid f}\Phi_{rp}(q)$. For $r<f$ dividing $f$, $f\nmid rp$, so $p$ cannot divide $q^{rp}-1$. This also covers $f=1$. The unit valuation violates (5). Thus $p\nmid n_q$.
+
+For any fixed reciprocal arrow with $d_{pq}>1$ put $b'=\omega(d_{pq})$. Its first $b'-1$ remaining leaf charges fit in $X$. If all $b'$ labels need payment, (5) gives $d_{pq}\mid h_{qp}$, so the last charge fits in $C$. This proves (4).
+
+\sub{A check from the opposite end}
+A reciprocal pair cannot disappear at both ends in all factors. Suppose at every factor of $S_q$ the contribution of $p$ is 1 modulo $q$, and conversely. If $d_{pq}=1$ then $q\mid n_p$, so the same unit-valuation argument forces $\ord_p(q)=1$, impossible in both directions. Otherwise both orders exceed one and $p\nmid n_q$, $q\nmid n_p$. Lifting gives $v_q(p^{d_{pq}}-1)=h_{pq}$. As $d_{pq}\mid h_{qp}$, we get $p^{h_{qp}}>q^{h_{pq}}$. Interchanging the two primes contradicts this.
+
+\pg{4}{One one-way link and prime lengths}
+Assume henceforth through page 10 that $s=1$ and every $n_p$ is prime. Thus $n_Q=2$ and all other lengths are odd primes. Every reciprocal arrow lies in exactly one layer, that of its source. In particular $C=D=X=0$.
+
+\sub{The arrow must start at the neighbor of $Q$}
+The sole supplier $y$ of $Q$ must receive from $Q$. Otherwise $y\to Q$ and an arrow leaving $Q$ would both be one-way. Since $y\mid Q+1$, $Q\equiv-1\pmod y$. The exponent of $Q$ in $S_y$ is one. The other outputs in $S_y\equiv1\pmod y$ cannot all return, since regular returning primes have odd order modulo $y$. This forces the one-way arrow $y\to z$. Consequently
+\[
+ Q=2y^a-1,\qquad a\ge1,\qquad M=n_y,\qquad Z=n_z. \tag{6}
+\]
+Here $Q$ has no other neighbor. Put $b_p$ for the reciprocal degree on the rest of these pages. As $Q>y$, $\ord_Q(y)=M$, so $M\mid y^a-1$ and $M\ne y$. We have $M\ge5$. Indeed $Q\le G_M(y)$ forces $a<M-1$. For $M=3$ this gives $a=1$ and $Q\mid 4G_3(y)\equiv7\pmod Q$, impossible for $Q\equiv1\pmod4$. Since $y$ still needs a supplier beyond $Q$, $b_y\ge2$.
+
+Each regular $p$ has $b_p\ge2$ except possibly $z$. A remaining vertex with a single neighbor $r$ would have $S_p=r^j$ and $p^{a_p}\mid S_r$. Since $r$ has prime length and $0<j\le n_r-1$, $r^j\equiv r^{n_r}\equiv1\pmod p$ implies $r\equiv1\pmod p$. Thus $n_r=p$ and $v_p(S_r)=1$, a contradiction. We have $b_z\ge1$ since $z$ has an output.
+
+\sub{The count in this regime}
+A right leaf of layer $\ell$ must be among $Q,y,\ell$ by page 4. The right copy of $Q$ occurs only in layer $M$. Thus $U\le 2L+1$, and (2) gives $c\le\beta+2$ by integrality. The following pages prove that $\beta=0$ itself is impossible. All uses of a forest below are under that temporary assumption.
+
+\sub{A local rule}
+If $p\ne y,Q$ has $b_p=2$ with neighbors $r,t$, they have the same length. The two powers in $S_p$ are inverses modulo $p$. Each exponent is between one and the neighbor's length minus one. Thus the orders are unchanged by powering. Either the common order equals both prime lengths or both neighbors are 1 modulo $p$ and have length $p$.
+
+\pg{5}{How the forests would have to fit together}
+In a layer indexed by an odd prime $B\ne M$, suppose all its left vertices have reciprocal degree at least two and that the layer is a forest. Its only possible leaves are right $y$ and right $B$. It follows that the layer, if present, is one path with exactly these endpoints. Indeed each component would have at least two leaves and any degree above two would require more. In particular $B$ itself must be in the support. By the local rule on page 5, moving along the path from right $y$ shows that \emph{every} right vertex has length $M$. Thus all neighbors of vertices of length $B$ along reciprocal edges have length $M$.
+
+\sub{Edges within one length}
+For any odd prime $\ell$, consider the ordinary undirected graph of reciprocal pairs whose two endpoints both have length $\ell$. A cycle here would lift to a cycle in $B_\ell$ (go around twice for an odd cycle). Hence it is a forest. A vertex of degree one in this induced graph gives a right leaf in $B_\ell$. The only possibilities are the prime $\ell$ itself and $y$ if $\ell=M$. In particular there are no such edges for $\ell\ne M$.
+
+The base $M$ cannot itself have length $M$. Suppose it does. Since $M\ne y$, every output of $M$ returns. For each output $p$, the order of $M$ modulo $p$ is $M$ (order one would force $p=M$). Thus $p\equiv1\pmod M$ and the reverse link has length $M$ and supplies just one unit. The only possible additional input is $y\to M$ if $z=M$. It too supplies one unit since $M\mid G_M(y)$ forces $y\equiv1\pmod M$. In both cases at least $M-2$ distinct outputs would be necessary. This is impossible since
+\[
+ (2M+1)^{M-2}>G_M(M),\qquad M\ge5.
+\]
+For example $2^{M-2}>M^2/(M-1)$ holds at five and persists by induction. This size argument does not require the forest assumption. Returning to the forest, only $y$ could be a leaf of the subgraph induced by length $M$, so it too is edgeless.
+
+\sub{A necessary exceptional vertex}
+If $b_z\ge2$, every odd layer other than $M$ satisfies the path conclusion above. All reciprocal edges therefore join length $M$ to a different length, including the edge to $Q$. The layer $B_M$ then contains a copy of the entire reciprocal graph, with length $M$ on the left and the other vertices on the right. Only $Q$ can be a leaf and there are no isolated vertices. Such a finite graph cannot be a forest. We conclude $b_z=1$.
+
+\pg{6}{The last leaf forces incompatible lifts}
+Let $t$ be the only reciprocal neighbor of $z$. Write $G_Z(z)=t^j$. As on page 5, $t\equiv1\pmod z$, $n_t=z$ and $t$ pays one unit to $z$. We now show
+\[
+ Z<z,\qquad z\ge5,\qquad b_t=2. \tag{7}
+\]
+
+If $Z=M$, then $z$ cannot equal $M$ by page 6. The arrow $y\to z$ gives $z\equiv1\pmod M$. In the layer of label $z$ every left vertex has degree at least two since its label differs from $Z$. The path conclusion gives $b_t=2$.
+
+Suppose $Z\ne M$. We cannot have $z=Z$, since $z,t$ would form a reciprocal pair within length $Z$ contrary to page 6. If $z\ne M$ also, the path conclusion in the layer labeled $z$ would give its right vertex $z$ length $M$, contradicting $Z\ne M$. Thus $z=M$. It receives one unit from $y$ and one from $t$, giving $Z=3$. In $B_M$ all left degrees are at least two. Right $y$ is absent since no reciprocal pair has both lengths $M$. Hence only right $Q$ and $M$ can be leaves. As before this forest must be one path, giving $b_t=2$. This proves (7).
+
+\sub{Reusing the return to $t$}
+Let $u$ be the other reciprocal neighbor of $t$. Both neighbors have length $Z$ by the local rule. The two contributions to $t$ split as $1,z-2$. Indeed, if both were at least two, then $z^Z$ and $u^Z$ would both be 1 modulo $t^2$. The row $S_t$ is a product of powers of $z,u$, yet $S_t\equiv1+t\pmod{t^2}$ has order $t>Z$. Here $t$ is different from $y,Q,z$ and the only one-way link is $y\to z$.
+
+The larger possibility $j=z-2$ is excluded by $t\ge2z+1$ and $G_Z(z)<(2z+1)^{z-2}$. Thus $j=1$. For some $i>0$ we have
+\[
+ t=G_Z(z),\qquad G_z(t)=z u^i,\qquad t^{z-2}\mid G_Z(u).
+\]
+Raise the middle identity to power $Z$ and reduce modulo $t^2$. Since $u^Z\equiv1\pmod{t^2}$, we obtain
+\[
+ 1+Zt\equiv z^Z=1+(z-1)t\pmod{t^2}.
+\]
+This forces $Z\equiv z-1\pmod t$. Both values lie between zero and $t$, but one is odd and the other even. The contradiction proves $\beta\ge1$. The proof is independent of the earlier estimate $k\le141c$.
+
+\pg{7}{An exclusion and seven forced triangles}
+We apply the prime-length and single-arrow hypotheses to the eight values listed in FM50 [2] for $Q\le10^6$ with $\alpha=1$. We use the list as input and make no assumption that the search was exhaustive. Here $(Q+1)/2$ is prime, so it must be $y$ in (6), with $a=1$. In each row $M=\ord_Q(y)$ is a prime dividing $y-1$. Hence $M$ occurs exactly once in $S_y$.
+
+\begin{center}\small
+\begin{tabular}{r r r l l}
+$Q$ & $y$ & $M$ & $\ord_y(M)$ & consequence\\ \hline
+6361 & 3181 & 53 & $2\cdot3\cdot5\cdot M$ & $\beta_M\ge4$\\
+271177 & 135589 & 11299 & $2\cdot3\cdot M$ & $\beta_M\ge4$\\
+287257 & 143629 & 11969 & $2\cdot3\cdot M$ & $\beta_M\ge4$\\
+318841 & 159421 & 2657 & $2\cdot3\cdot5\cdot M$ & $\beta_M\ge4$\\
+679033 & 339517 & 9431 & $M$ & excluded\\
+747673 & 373837 & 31153 & $2\cdot3\cdot M$ & $\beta_M\ge4$\\
+949513 & 474757 & 39563 & $2\cdot3\cdot M$ & $\beta_M\ge4$\\
+978217 & 489109 & 40759 & $2\cdot3\cdot M$ & $\beta_M\ge4$
+\end{tabular}
+\end{center}
+
+\sub{Why the fifth row fails}
+The order of the unique one-way target $z$ modulo $y$ must be even, to cancel the contribution of $Q\equiv-1\pmod y$ in $S_y$. Thus in the fifth row $M\ne z$ and $M$ must return to $y$. The order $\ord_y(M)=M$ divides the prime $n_M$, forcing $n_M=M$. The size argument on page 6 excludes this equality independently of any forest hypothesis.
+
+\sub{The other seven rows}
+Here $M$ cannot return to $y$ because its order is even and its length is odd. Thus $z=M$. Write $H=n_M$, so $H\ne M$ by page 6. Put $w=\ord_y(M)/2$, an odd squarefree integer in these rows. The residual product
+\[
+ R=G_M(y)/(Q M)\equiv-1/M\pmod y
+\]
+has order $w$ modulo $y$, since $M^w\equiv-1$ and $w$ is odd. Every prime $r$ of $R$ returns to $y$, hence has order one or the prime $n_r$ modulo $y$. Each prime divisor of $w$ must occur as some such order, since the order of a product divides the least common multiple of the orders.
+
+In particular $M\mid w$ gives an $r$ of length $M$. As $r\ne M$ divides $G_M(y)$, $\ord_r(y)=M$ and $r\equiv1\pmod M$. Thus $r$ sends to $M$, which must send back. We have forced the triangle
+\[
+ y\leftrightarrow r\leftrightarrow M,\qquad y\to M,\qquad
+ r\mid\gcd(R,G_H(M)).
+ \tag{8}
+\]
+This is a simultaneous constraint on the same prime $r$ in two different rows.
+
+\pg{8}{Counting the overlaps at the shared target}
+In the seven cases of (8), let $F$ be the component of $y$ in the undirected reciprocal graph induced by length $M$. Write $V=|F|$ for the number of vertices and $t$ for the degree of $y$ in $F$. By (8), $t\ge1$. Every $x\in F$ receives from a vertex of length $M$, so $x\equiv1\pmod M$ since $x\ne M$. Every $x\ne y$ in $F$ sends to $M$ and receives back. At $x$ the return from $M$ has order $H$, since $x>M$. The return from its neighbor in $F$ has order $M$. The right-leaf test on page 5 requires a second neighbor of each length. Indeed $x$ is neither $Q$ nor $y$, and differs from both labels since they divide $x-1$.
+
+Hence each $x\ne y$ in $F$ has degree at least two in $F$ and $b_x\ge4$. We get $V\ge3$, with $t=2$ if $V=3$. Also $b_y\ge t+\omega(w)$ by counting $Q$ and the other $\omega(w)-1$ orders on page 8. In $B_M$ all left degrees are at least two since $n_z=H\ne M$. Right $M$ has at least $V-1$ neighbors. Only right $Q$ and, if $t=1$, right $y$ can be leaves. Summing degrees minus two on both sides gives
+\[
+ 2\beta_M\ge 2+(t+\omega(w)-2)+2(V-1)-1-{\bf1}_{t=1}\ge7.
+\]
+Here $\kappa_M\ge1$ and $\omega(w)\ge2$. This proves $\beta_M\ge4$.
+
+\sub{How much valuation must be repeated?}
+The companion C++ program tests all $5132$ odd primes $H\le50000$ for each of the seven pairs $(y,M)$. All $35924$ exact gcds in (8) are one, forcing $H>50000$. For example, removing $Q$ in the definition of $R$ matters because $Q=271177$ itself divides $G_M(M)$ in the second row. The Python program separately checks all $H\le1000$ in this range.
+
+As $H>M$, every prime output $p$ of $M$ has $\ord_p(M)=H$. All return. The next page bounds the number of distinct outputs by exploiting their spacing. Combined with (1), it shows that even two units per reciprocal return would be insufficient. Some such $p$ must satisfy $M^3\mid S_p$, with $n_p$ a prime divisor of $M-1$.
+
+\pg{9}{An upper bound on distinct suppliers}
+Here is a useful bound for any prime length $H>50000$ at an odd prime $M\le40759$. Write $b=\omega(G_H(M))$. We prove
+\boxeq{b\le (H-3)/2.}
+This part requires no perfect number. The output primes have order $H$ since the only possible prime of order one is $H$ and $H\nmid M-1$. List them as $p_i=1+2Hj_i$ with $j_i$ increasing positive integers. In every block of $105=3\cdot5\cdot7$ successive indices $j$, exactly $48$ choices keep $1+2Hj$ coprime to $105$, by the Chinese remainder theorem. Thus
+\[
+ j_i\ge105\lfloor(i-1)/48\rfloor+1>\tfrac{105}{48}(i-48).
+\]
+Suppose $b\ge(H-1)/2$. Retain the outputs with $49\le i\le(H-1)/2$, a total of $m=(H-97)/2\ge499H/1000$. By the factorial estimate $m!>(m/3)^m$ (integrate $\log x$ from $1$ to $m$), we obtain
+\[
+ G_H(M)>\left(\frac{210H}{48}\right)^m m!
+ >\left(\frac{210Hm}{144}\right)^m
+ > (1800000000)^{499H/1000}>40759^H .
+\]
+The last comparison uses the integer inequality $1800000000^{499}>40759^{1000}$. This contradicts $G_H(M)<M^H$. The bound follows since $H$ is odd.
+
+\sub{A consequence for each of the seven rows}
+Here $b=b_M$ as every output returns. The one-way arrow $y\to M$ contributes exactly one unit to a column of size $H-1$. Therefore
+\[
+ \sum_{p\leftrightarrow M}(h_{pM}-1)=H-2-b_M\ge(H-1)/2\ge25000.
+\]
+In particular $H-2>2b_M$, forcing at least one return of valuation three or higher. In fact the $V-1$ members of $F$ other than $y$ each supply just one unit, so
+\[
+ \sum_{p\leftrightarrow M}(h_{pM}-2)_+\ge H-2-2b_M+(V-1)\ge V\ge3.
+\]
+Any supplier $p$ with $h_{pM}\ge2$ must have prime length $\ell=\ord_M(p)$ dividing $M-1$, since order one would force $n_p=M$ and just one unit. This $\ell$ needs a second supplier by the right-leaf test at $M$. The argument gives no upper bound of two on individual valuations. This is where the proposed contradiction stops for the seven rows.
+
+\pg{10}{Why one missing column matters}
+Here is a limit of the method using actual prime powers. For each $m\ge2$ there are deficient odd integers $A$ with Euler base 5 and $m$ regular bases, with all of the following properties.
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item The graph restricted to those $m+1$ bases is complete after forgetting direction. The directed graph on them is strongly connected.
+\item Every regular column has its exact required valuation. The reduced denominator of $\sigma(A)/A$ is a power of 5.
+\item The cycle rank is $m(m-1)/2$, although the reciprocal graph is just a star.
+\end{itemize}
+The construction allows odd factors outside the selected support and leaves the column at 5 short. Both are material exceptions to (1).
+
+\sub{Construction}
+Fix $B>10m$. Choose primes $p_i>B$ successively, each larger than all previously formed regular sums, such that
+\[
+ p_i\equiv3\pmod4,\qquad p_i\equiv1\pmod5,\qquad
+ p_i\equiv1+p_j\pmod{p_j^2}\quad(j<i).
+\]
+This uses the Chinese remainder theorem and Dirichlet's theorem [4]. Quadratic reciprocity makes 5 a square modulo $p_i$. Hence $d_i=\ord_{p_i}(5)$ is odd. Put $w_i=v_{p_i}(5^{d_i}-1)$. Choose an odd length $n_i$ divisible exactly once by 5 and each earlier $p_j$, with $a_i=n_i-1>w_i+m+2$. Multiply their squarefree product by a sufficiently large odd factor coprime to it.
+
+By lifting, row $i$ pays one each to 5 and the earlier bases, and nothing to later bases. Set $b_i=a_i-(m-i)-w_i>0$. Take $n_*$ for the Euler row to be twice the least common multiple of all $d_i$ and $p_i^{b_i}$, optionally multiplied by a large odd integer prime to every $p_i$. Each $d_j\mid p_j-1$ has $p_i$-valuation at most one by construction. Thus $v_{p_i}(n_*)=b_i$. Lifting gives $v_{p_i}(G_{n_*}(5))=w_i+b_i$, exactly the missing amount.
+
+Take $A=5^{n_*-1}\prod_i p_i^{a_i}$ with $n_*-1>m$. Its abundancy is below $(5/4)\exp(m/(B-1))<2$. The Euler row supplies one factor 2, and the shortfall at 5 is $n_*-1-m$. These examples show why exact regular columns alone cannot give a small universal cycle bound.
+
+\pg{11}{Interpretation and verification}
+The question from the reconstruction project [5] is which observations remain consistent when the same object plays different roles. In this application each prime occurs as both a supplier and a recipient. Changing the direction of observation exchanges those roles. We first retain the same return in every cyclotomic factor on page 4, then put the supplier and recipient in separate copies of each graph on page 2. Passing to the cycle space over $\mathbb F_2$ removes dependence on a choice of cycle basis. The terms $X$ and $\kappa$ in (2) account for repeated arrows and disconnected layers.
+
+The useful upper bound is (4). Together with the preceding draft [1], a contradiction would follow if its right side were always strictly below $k/141$. No such estimate is obtained. In the prime-length, single-arrow regime the remaining quantitative target is to control $\beta$, including repeated occurrences of the same prime label around many different cycles. The forced cycles on pages 7--9 show why an argument that simply declares all layers acyclic would need additional arithmetic input.
+
+\sub{Checks}
+The Python program checks the rank identity on abstract incidence systems, tests the opposite-end observation on genuine reciprocal prime-power pairs, verifies the numerical residues in the table and constructs a small example for page 11 using symbolic lengths. It also enumerates small abstract configurations in the forest argument. The C++ program establishes the finite gcd computation on page 9. The tests are finite aids to review. The table uses only a list of inputs from [2]. No assertion depends on a general arithmetic tensor geometry conjecture or on a purported reconstruction of an unpublished theory.
+
+\sub{References}
+[1] MathSlop, \href{https://github.com/jacobalansussman/mathslop/tree/main/papers/odd-perfect-numbers/12-Cancellation/prime-graph}{How many cycles must an odd perfect number have?} (2026). The estimate $k\le141c$ is used solely to compare bounds.
+
+[2] MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/12-Cancellation/One-arrow-sieve-2026-12-23-FM50.md}{FM50, One-way prime links and a sieve for reciprocal returns} and \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/12-Cancellation/One-way-links-2026-12-23-FM49.md}{FM49}. The one-link setup and the factor-by-factor order test build on these drafts.
+
+[3] S. Bibby, P. Vyncke and J. Zelinsky, \href{https://arxiv.org/abs/1908.09420}{On the third largest prime divisor of an odd perfect number}. Background on reciprocal divisor-sum pairs.
+
+[4] MIT 18.785, \href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf}{Dirichlet's theorem on arithmetic progressions}, Theorem 18.1.
+
+[5] MathSlop, \href{https://github.com/jacobalansussman/mathslop/tree/main/papers/abc-reconstruction/action-geometry}{How much symmetry must act?} and \href{https://github.com/jacobalansussman/mathslop/tree/main/papers/recursive-atg}{Recursive ATG}. Methodological context.
+\end{document}

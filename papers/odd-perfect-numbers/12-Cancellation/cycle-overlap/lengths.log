@@ -1,0 +1,9 @@
+Odd primes through 50000 = 5132
+Q=6361 M=53 all gcds 1
+Q=271177 M=11299 all gcds 1
+Q=287257 M=11969 all gcds 1
+Q=318841 M=2657 all gcds 1
+Q=747673 M=31153 all gcds 1
+Q=949513 M=39563 all gcds 1
+Q=978217 M=40759 all gcds 1
+Passed 35924 exact gcd checks.

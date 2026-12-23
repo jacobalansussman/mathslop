@@ -1,0 +1,18 @@
+Rank identity: 4000 synthetic systems and K(2,3) checked by binary elimination.
+Reciprocal pairs: 554 length assignments, 290 unit-valuation checks.
+Whole-row silence reversed by cyclotomic splitting: 8 orientations.
+Path lemma: 26269 small bipartite graphs, 15 forests satisfying the leaf rules.
+Incompatible final lifts: 990 prime pairs with 3 <= Z < z < 200.
+Spacing bound: all coprime classes mod 105 and integer size checks passed.
+Q=6361 y=3181 M=53 ord_y(M)=1590 | even order, gcd checks through 1000 passed
+Q=271177 y=135589 M=11299 ord_y(M)=67794 | even order, gcd checks through 1000 passed
+Q=287257 y=143629 M=11969 ord_y(M)=71814 | even order, gcd checks through 1000 passed
+Q=318841 y=159421 M=2657 ord_y(M)=79710 | even order, gcd checks through 1000 passed
+Q=679033 y=339517 M=9431 ord_y(M)=9431 | odd order equal to M
+Q=747673 y=373837 M=31153 ord_y(M)=186918 | even order, gcd checks through 1000 passed
+Q=949513 y=474757 M=39563 ord_y(M)=237378 | even order, gcd checks through 1000 passed
+Q=978217 y=489109 M=40759 ord_y(M)=244554 | even order, gcd checks through 1000 passed
+Independent gcd checks: 1169. See lengths.cpp for the range through 50000.
+Short column example: p=[71, 2131, 43877291], n=[45, 3195, 6808545], d=[5, 1065, 21938645], b=[41, 3192, 6808543].
+All 3 regular columns exact by lifting, cycle rank 3.
+All finite Python checks passed. No formal proof is claimed.
