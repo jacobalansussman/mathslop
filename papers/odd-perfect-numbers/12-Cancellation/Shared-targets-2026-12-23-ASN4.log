@@ -1,0 +1,16 @@
+n >= 11 coefficient lower bound (rounded down) 1156136 / 10000000
+n >= 53 coefficient lower bound (rounded down) 1370078 / 10000000
+Rational bounds on local gain, derivative, logarithms and 550 passed.
+Q y d ord_y(d) ord_y((y-1)/d) sp((y-1)/d) k with conditional product > 10^k
+6361 3181 53 1590 795 15 17
+271177 135589 11299 67794 33897 3 7935
+287257 143629 11969 71814 35907 3 8447
+318841 159421 2657 79710 39855 15 1884
+679033 339517 9431 9431 18862 1 7137
+747673 373837 31153 186918 93459 3 23774
+949513 474757 39563 237378 118689 3 30758
+978217 489109 40759 244554 122277 3 31760
+Verified all eight arithmetic inputs and the 7 + 1 order split.
+Small prime-layer tests 16
+Lift subtraction and overlapping prime layers tested on 35 rows.
+All finite checks passed.
