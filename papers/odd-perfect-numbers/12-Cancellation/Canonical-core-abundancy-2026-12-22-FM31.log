@@ -1,0 +1,5 @@
+rational ceiling 352/265 < 4/3; decimal 1.328301886792
+known-Fermat subsets 32 largest 1.323658721357
+support thresholds no-3: 3; no-3,5: 5
+finite odd-prime supports 5811
+PASS finite checks only. No OPN existence or formal verification claim.
