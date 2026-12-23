@@ -1,0 +1,9 @@
+geometric rows, two-factor rows: 141 57
+odd-exponent order factorizations: 147
+joint residue tests, split exponents: 7708 429
+orientation words, two-step identities: 65534 5130
+lifted local roots, rejected perturbations: 902 1804
+quadratic form tests, congruent triples, two-exponent path bound: 28409 785 11
+suffix constants, dyadic scales: 1990 116
+rational prefix checks on deficient examples: 51352
+All finite tests passed. Local and synthetic tests do not certify the theorem.
