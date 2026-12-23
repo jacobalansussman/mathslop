@@ -1,0 +1,6 @@
+checked k=1..2000, n=6k, m=12k+1
+sample rows (m, gcd--, gcd-+, gcd transitional, gcd++shift):
+(13, 2340, 5042, 8733, 1351)
+(25, 6322680, 13623482, 23596563, 3650401)
+(37, 17083879020, 36810643322, 63757904493, 9863382151)
+all exact identities and gcd assertions passed

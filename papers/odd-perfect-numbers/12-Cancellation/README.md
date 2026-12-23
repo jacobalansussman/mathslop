@@ -1,6 +1,6 @@
 # Simultaneous prime cancellation and square numerators
 
-[Odd perfect numbers](../README.md) · [Through DR15](Odd-perfect-cancellation-2026-12-22-DR15.zip) · [PS16 ZIP](P11-public-2026-12-22-PS16.zip) · [JR17 ZIP](P11-public-2026-12-22-JR17.zip) · [DC18 ZIP](Dyadic-public-2026-12-22-DC18.zip) · [LS19 ZIP](Leaf-public-2026-12-22-LS19.zip) · [ES20 ZIP](Euler-public-2026-12-22-ES20.zip) · [UL21 ZIP](Layers-public-2026-12-22-UL21.zip) · [RC22 ZIP](Reciprocity-public-2026-12-22-RC22.zip) · [FC23 ZIP](Fermat-public-2026-12-22-FC23.zip) · [SC24 ZIP](Capacity-public-2026-12-22-SC24.zip) · [CN25 ZIP](Network-public-2026-12-22-CN25.zip) · [FR26 ZIP](Returns-public-2026-12-22-FR26.zip) · [FS27 ZIP](Finiteness-public-2026-12-22-FS27.zip) · [FM28 ZIP](Fermat-packets-public-2026-12-22-FM28.zip) · [FM29 ZIP](Fermat-canonical-public-2026-12-22-FM29.zip) · [FM30 ZIP](Fermat-mergers-public-2026-12-22-FM30.zip) · [FM31 ZIP](Canonical-core-public-2026-12-22-FM31.zip) · [FM32 ZIP](Fermat-type-separation-public-2026-12-22-FM32.zip) · [FM33 ZIP](Exact-cut-denominators-public-2026-12-23-FM33.zip) · [FM34 ZIP](Collision-signatures-public-2026-12-23-FM34.zip) · [FM35 ZIP](Odd-collision-DAG-public-2026-12-23-FM35.zip) · [FM36 ZIP](Pell-terminal-congruence-blindness-public-2026-12-23-FM36.zip) · [FM37 ZIP](Nagell-collapse-prime-index-terminal-public-2026-12-23-FM37.zip) · [FM38 ZIP](Half-index-square-bridge-public-2026-12-23-FM38.zip)
+[Odd perfect numbers](../README.md) · [Through DR15](Odd-perfect-cancellation-2026-12-22-DR15.zip) · [PS16 ZIP](P11-public-2026-12-22-PS16.zip) · [JR17 ZIP](P11-public-2026-12-22-JR17.zip) · [DC18 ZIP](Dyadic-public-2026-12-22-DC18.zip) · [LS19 ZIP](Leaf-public-2026-12-22-LS19.zip) · [ES20 ZIP](Euler-public-2026-12-22-ES20.zip) · [UL21 ZIP](Layers-public-2026-12-22-UL21.zip) · [RC22 ZIP](Reciprocity-public-2026-12-22-RC22.zip) · [FC23 ZIP](Fermat-public-2026-12-22-FC23.zip) · [SC24 ZIP](Capacity-public-2026-12-22-SC24.zip) · [CN25 ZIP](Network-public-2026-12-22-CN25.zip) · [FR26 ZIP](Returns-public-2026-12-22-FR26.zip) · [FS27 ZIP](Finiteness-public-2026-12-22-FS27.zip) · [FM28 ZIP](Fermat-packets-public-2026-12-22-FM28.zip) · [FM29 ZIP](Fermat-canonical-public-2026-12-22-FM29.zip) · [FM30 ZIP](Fermat-mergers-public-2026-12-22-FM30.zip) · [FM31 ZIP](Canonical-core-public-2026-12-22-FM31.zip) · [FM32 ZIP](Fermat-type-separation-public-2026-12-22-FM32.zip) · [FM33 ZIP](Exact-cut-denominators-public-2026-12-23-FM33.zip) · [FM34 ZIP](Collision-signatures-public-2026-12-23-FM34.zip) · [FM35 ZIP](Odd-collision-DAG-public-2026-12-23-FM35.zip) · [FM36 ZIP](Pell-terminal-congruence-blindness-public-2026-12-23-FM36.zip) · [FM37 ZIP](Nagell-collapse-prime-index-terminal-public-2026-12-23-FM37.zip) · [FM38 ZIP](Half-index-square-bridge-public-2026-12-23-FM38.zip) · [FM39 ZIP](Pell-shift-tensor-public-2026-12-23-FM39.zip)
 
 These AI-assisted research drafts study the simultaneous exponent equations of a hypothetical odd perfect number. **The existence problem and the square-numerator conjecture remain open.** No priority claim or formal verification is implied. The public edition omits correspondence and internal review records.
 
@@ -56,6 +56,8 @@ For this equation, put $a=(t-1)/2$. DR15 splits a fixed valuation between the in
 
 [FM38](Half-index-square-bridge-2026-12-23-FM38.md) lifts the prime-index terminal to its half-index proof tree. For $m=2n+1$, it proves $x_m-1=3B_nA_{n+1}$ and $z_m-1=3B_nB_{n+1}$, hence $\gcd(x_m-1,z_m-1)=3B_n$ and $2z_m-x_m-1=3B_n^2$. At prime $p\equiv1\pmod{12}$ this gives an exact square quotient and equal full $p$-adic valuations. The shared predecessor-gap product is now exact, but simultaneous primality of the two product-plus-one forms remains open.
 
+[FM39](Pell-shift-tensor-2026-12-23-FM39.md) completes the four shifted half-index factorizations as an exact rank-one integer tensor. On the canonical progression, its four edge gcds are $3B_n,A_{n+1},B_{n+1},A_n$, all of square-root scale. This disproves the hoped-for bounded transverse gcd and shows that linear-shift/common-span tests alone cannot separate the Pell terminal; the remaining target is a nonlinear rank-one escape lemma using simultaneous central primality.
+
 The conductance estimate assumes a cut inequality. LP2 uses an external height assumption, and JR40 distinguishes a preprint-dependent conclusion from its classical argument. EQ8, ES10 and EQ11 use external elliptic-curve data. See each draft for precise dependencies and ranges. Later drafts may narrow open cases in earlier ones.
 
 ## Notes and programs
@@ -106,6 +108,7 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 | [Pell terminal and fixed-congruence blindness (FM36)](Pell-terminal-congruence-blindness-2026-12-23-FM36.md) | [Python](verify_FM36_20261223.py) | [Output](Pell-terminal-congruence-blindness-2026-12-23-FM36.log) |
 | [Nagell collapse and prime-index terminal (FM37)](Nagell-collapse-prime-index-terminal-2026-12-23-FM37.md) | [Python](verify_FM37_20261223.py) | [Output](Nagell-collapse-prime-index-terminal-2026-12-23-FM37.log) |
 | [Half-index square bridge (FM38)](Half-index-square-bridge-2026-12-23-FM38.md) | [Python](verify_FM38_20261223.py) | [Output](Half-index-square-bridge-2026-12-23-FM38.log) |
+| [Pell shift tensor (FM39)](Pell-shift-tensor-2026-12-23-FM39.md) | [Python](verify_FM39_20261223.py) | [Output](Shift-tensor-2026-12-23-FM39.log) |
 
 ## Reproduction
 
@@ -137,9 +140,10 @@ python3 -B verify_FM35_20261223.py
 python3 -B verify_FM36_20261223.py
 python3 -B verify_FM37_20261223.py
 python3 -B verify_FM38_20261223.py
+python3 -B verify_FM39_20261223.py
 ```
 
-The DR15 edition recorded successful runs of its 20 Python programs. The separate PS16, JR17, DC18, LS19, ES20, UL21, RC22, FC23, SC24, CN25, FR26, FS27, FM28, FM29, FM30, FM31, FM32, FM33, FM34, FM35, FM36, FM37 and FM38 checkers also passed. The checks cover algebra, examples and bounded computations. The mathematical proofs and external classifications require separate review.
+The DR15 edition recorded successful runs of its 20 Python programs. The separate PS16, JR17, DC18, LS19, ES20, UL21, RC22, FC23, SC24, CN25, FR26, FS27, FM28, FM29, FM30, FM31, FM32, FM33, FM34, FM35, FM36, FM37, FM38 and FM39 checkers also passed. The checks cover algebra, examples and bounded computations. The mathematical proofs and external classifications require separate review.
 
 For SN3 see [Section 5](Square-numerators-and-Euler-returns-2026-12-21-SN3.md#5-finite-check-up-to-a-billion) for build commands and dependencies. The [scanner](scan_square_20261221_SN3.cpp) and [GMP audit](audit_square_20261221_SN3.cpp) agreed at the rerun limit of 250,000. The larger runs in the [scan log](scan_sn3.log) and [audit log](audit_sn3.log) are historical. The DR15 ZIP contains the drafts, code and archived output. The parent archive's SHA256SUMS covers the distributed files.
 
