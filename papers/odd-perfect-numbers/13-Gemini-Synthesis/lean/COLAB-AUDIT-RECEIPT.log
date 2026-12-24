@@ -1,0 +1,39 @@
+# Colab Lean 4 v4.37.1 Final Audit Receipt (OddPerfect.Paper.PaperAudit)
+# Toolchain: leanprover/lean4:v4.37.1 | Mathlib: 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+# Build: lake build OddPerfect.Paper.PaperAudit -> EXIT 0 (6684 jobs)
+# Total PaperAudit headline theorems checked: 32
+
+OK  OddPerfect.Paper.V79Bridge.openai_explicit_abc_implies_ABC1001 : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.V79Bridge.odd_perfect_five_sixteenths_from_openai_abc : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.V79Bridge.prime_multiplier_transfer_from_openai_abc : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Digraph.opn_graph_cut_positive : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Digraph.tree_to_subgraph_collapse : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Digraph.directed_cheeger_q_harvesting : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Digraph.universal_M_bounded_depth1_identity : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Digraph.universal_M_bounded_exp_growth : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.CycleRank.deg2_path_oneway_monotone : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.CycleRank.deg2_leaf_path_all_reciprocal : [propext]
+OK  OddPerfect.Paper.CycleRank.prime_graph_73c_counting : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Cyclotomic3D.phi5_2star_lt_3xy : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Cyclotomic3D.phi7_2star_lt_3xy2 : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Cyclotomic3D.palindromic_cofactor_duality : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Cyclotomic3D.res_468_pos_mod2_kill : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Cyclotomic3D.res_468_neg_mod2_kill : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Cyclotomic3D.a38_610_no_sol_mod11 : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Cyclotomic3D.phiGeom_deriv_at_one_val : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Cyclotomic3D.M5_no_root_mod3 : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.SplitRow.mod420_impossible_count_eq_15 : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.SplitRow.large_Q_sum_formula : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.SplitRow.G3Nat_G5Nat_not_prime : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.SplitRow.mod41_pure_chains_empty : [propext]
+OK  OddPerfect.Paper.SplitRow.mod73_Q109_all_chains_terminate : [propext]
+OK  OddPerfect.Paper.SplitRow.branching_b_le_1_abundancy_contradiction : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Wall2.cut_leakage_pigeonhole : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Wall2.dual_local_min_law : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Wall2.forest_vertex_bound : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Wall2.compact_2tier_abundancy_gt_log2 : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Wall2.parseval_kakeya_collapse : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Wall2.complete_period_coset_count : [propext, Classical.choice, Quot.sound]
+OK  OddPerfect.Paper.Wall2.complete_period_blocks_count : [propext, Classical.choice, Quot.sound]
+
+ALL_32_HEADLINE_THEOREMS_AXIOM_CLEAN=True
