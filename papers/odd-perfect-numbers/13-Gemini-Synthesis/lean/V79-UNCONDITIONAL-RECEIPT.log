@@ -1,0 +1,33 @@
+# Single-Toolchain Zero-Hypothesis V79 + OpenAI `explicit_abc_bound` Verification Receipt
+
+- **Date**: 2026-12-24
+- **Toolchain**: `leanprover/lean4:v4.34.1`
+- **Mathlib Revision**: `d13f23b723b8a846827a245b89c10fc7d3f11612`
+- **Upstream `openai/math` Commit**: `25d68c071b4859f800ddbe07a3d51f37830104d2` (`https://github.com/openai/math.git`)
+- **Upstream Imported Target**: `OAI.NumberTheory.ABC.Effective.Main` (`568` transitive `OAI` files, ZERO non-Mathlib external deps)
+- **V79 Source**: `MultiplierTransferOddPerfectV79.lean` (`5,397` lines, unchanged from `jacobalansussman/MathSlop`)
+- **Integration Module**: `V79Unconditional/Main.lean` (`78` lines, ZERO remaining `hOAI` or `ABC1001` hypothesis)
+
+## Commands Executed on Colab Sandbox (`/content/work/oddperfect_v79_oai/single_build`)
+1. `lake update && lake exe cache get && nice -n 19 lake build OAI.NumberTheory.ABC.Effective.Main`
+   -> `Build completed successfully (9493 jobs).` (`EXIT 0`)
+2. `nice -n 19 lake build V79Unconditional.Main`
+   -> `Build completed successfully (9495 jobs).` (`EXIT 0`)
+3. `nice -n 19 lake env leanchecker V79Unconditional.Main`
+   -> `EXIT 0`
+
+## Verbatim Lean 4 `#check` and `#print axioms` Output
+```
+⚠ [9494/9495] Built V79Unconditional.MultiplierTransferOddPerfectV79 (179s)
+⚠ [9495/9495] Built V79Unconditional.Main (27s)
+info: V79Unconditional/Main.lean:70:0: oai_explicit_abc_discharges_ABC1001 : MultiplierTransfer.ABC1001
+info: V79Unconditional/Main.lean:71:0: odd_perfect_five_sixteenths_unconditional : ∃ K,
+  0 < K ∧ ∀ (N : ℕ), 0 < N → N % 2 = 1 → N.Perfect → ∀ (P : ℕ), Nat.Prime P → P ∣ N → P ^ 16 ≤ K * N ^ 5
+info: V79Unconditional/Main.lean:72:0: prime_multiplier_transfer_unconditional : MultiplierTransfer.PrimeMultiplierTransferTarget
+info: V79Unconditional/Main.lean:74:0: 'V79Unconditional.oai_explicit_abc_discharges_ABC1001' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: V79Unconditional/Main.lean:75:0: 'V79Unconditional.odd_perfect_five_sixteenths_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: V79Unconditional/Main.lean:76:0: 'V79Unconditional.prime_multiplier_transfer_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9495 jobs).
+=== V79_UNCONDITIONAL_BUILD_EXIT=0 ===
+=== V79_UNCONDITIONAL_LEANCHECKER_EXIT=0 ===
+```
