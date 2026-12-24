@@ -10,13 +10,16 @@ import OddPerfect.Paper.Wall2ExactBarriers
 import OddPerfect.Paper.CompositeFM48AndPigeonhole
 import OddPerfect.Paper.FM48TelescopingAndA42
 import OddPerfect.Paper.BGKReciprocalTransfer
+import OddPerfect.Paper.SplitRowPrimesCert
+import OddPerfect.Paper.Wall3AnchorAndLadder
+import OddPerfect.Paper.TheoremA43Universal2Adic
 
 /-!
-# Flagship Odd-Perfect-Number Paper — Complete 13-Module Lean 4 Kernel Audit
+# Flagship Odd-Perfect-Number Paper — Complete 16-Module Lean 4 Kernel Audit
 
-Imports all twelve modular paper kernel files (plus full 5,396-line MathSlop `V79` via
+Imports all fifteen modular paper kernel files (plus full 5,397-line MathSlop `V79` via
 `V79OpenAIABCBridge`), `#check`s every flagship theorem signature, and prints `#print axioms`
-for all 60 headline theorems to certify zero `sorry`, zero custom `axiom`s, and zero
+for all 71 headline theorems to certify zero `sorry`, zero custom `axiom`s, and zero
 `native_decide` / `Lean.ofReduceBool` axioms.
 -/
 
@@ -96,3 +99,20 @@ for all 60 headline theorems to certify zero `sorry`, zero custom `axiom`s, and 
 #print axioms OddPerfect.Paper.BGKTransfer.even_recipEdges_card
 #print axioms OddPerfect.Paper.BGKTransfer.unified_one_way_flow_concentration
 #print axioms OddPerfect.Paper.BGKTransfer.one_way_mass_lower_bound
+
+-- 9. Pure-Kernel Lucas-Pratt Primality Engine & 19 Split-Row Primes (up to 917,087,137)
+#print axioms OddPerfect.Paper.SplitRowPrimes.lucas_pratt_prime
+#print axioms OddPerfect.Paper.SplitRowPrimes.all_19_bsplit_pure_row_primes
+
+-- 10. Wall 3 Shell-Cut Flux Quantization (incl. #121 Ballast Patch) & Anchored Flat-Core Growth
+#print axioms OddPerfect.Paper.Wall3AnchorLadder.shell_cut_flux_quantization
+#print axioms OddPerfect.Paper.Wall3AnchorLadder.shell_cut_flux_quantization_ballast
+#print axioms OddPerfect.Paper.Wall3AnchorLadder.drifting_ladder_quadratic_size_bound
+#print axioms OddPerfect.Paper.Wall3AnchorLadder.anchor_flat_core_exp_growth
+
+-- 11. Theorem A43 Universal 2-Adic, Frobenius-Trace, & F4-Unit Core (ALL odd primes ell >= 5!)
+#print axioms OddPerfect.Paper.TheoremA43.a43_case3_denom_clear
+#print axioms OddPerfect.Paper.TheoremA43.a43_case4_denom_clear
+#print axioms OddPerfect.Paper.TheoremA43.a43_case3_frobenius_trace_zero
+#print axioms OddPerfect.Paper.TheoremA43.a43_case3_one_add_w_trace_ne_zero
+#print axioms OddPerfect.Paper.TheoremA43.a43_case4b_f4_unit_kill

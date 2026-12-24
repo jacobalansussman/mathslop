@@ -1,5 +1,5 @@
-=== COLAB TIER-A LEAN 4 VERIFICATION RECEIPT (PHASE 3: 13-MODULE KERNEL) ===
-Date (UTC): 2026-12-24T01:43:11Z
+=== COLAB TIER-A LEAN 4 VERIFICATION RECEIPT (PHASE 4: 17-FILE KERNEL) ===
+Date (UTC): 2026-12-24T01:56:36Z
 Lean version: Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Mathlib rev: 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
 Build command: lake build OddPerfect.Paper.PaperAudit
@@ -15,14 +15,17 @@ leanchecker exit: 0
    283 OddPerfect/Paper/Cyclotomic3DObstructions.lean
    250 OddPerfect/Paper/FM48TelescopingAndA42.lean
   5397 OddPerfect/Paper/MultiplierTransferOddPerfectV79.lean
-    98 OddPerfect/Paper/PaperAudit.lean
+   118 OddPerfect/Paper/PaperAudit.lean
    361 OddPerfect/Paper/PrimeGraphJ1Patch.lean
    274 OddPerfect/Paper/SplitRowAndMod420.lean
    252 OddPerfect/Paper/SplitRowCert.lean
+   304 OddPerfect/Paper/SplitRowPrimesCert.lean
+   218 OddPerfect/Paper/TheoremA43Universal2Adic.lean
    624 OddPerfect/Paper/UniversalDigraphEngine.lean
     88 OddPerfect/Paper/V79OpenAIABCBridge.lean
    280 OddPerfect/Paper/Wall2ExactBarriers.lean
-  8719 total
+   173 OddPerfect/Paper/Wall3AnchorAndLadder.lean
+  9434 total
 ebfb6b73b14146b724be47112c8de82b92eace56b959177091898c5050aa503f  OddPerfect/Paper/A19ResidueCore.lean
 6537fcff8576a54505f9d7d7663f96000b7ff1fc9e4555353e4642ac41731683  OddPerfect/Paper/BGKReciprocalTransfer.lean
 7785d64ed9dc2bb27d0446f5c46ea2d3729f857d5aa5e81b780b9567528bda5d  OddPerfect/Paper/CompositeFM48AndPigeonhole.lean
@@ -30,74 +33,88 @@ df64e581f7d6d56e2a7cb02185907e7e55e2aa3b420f8dd3e696dd4b4bcda4a7  OddPerfect/Pap
 f3ff06aa0716c8e95bbed388af35733e14917139f8890c44ba95167fe2bd609a  OddPerfect/Paper/Cyclotomic3DObstructions.lean
 b194d48260b4b350a79dda81ce2895627f82a4eb5898eff14148d0bf42a2e7ca  OddPerfect/Paper/FM48TelescopingAndA42.lean
 33b73689dd2d2f185c6bbc3be632543c359bfb5e27bff11136276d22e6ba32ce  OddPerfect/Paper/MultiplierTransferOddPerfectV79.lean
-df8f3a4777aace0c64fa1b014f6059fe289513ac0bc84369fa9f2e275b071955  OddPerfect/Paper/PaperAudit.lean
+ad25673b77e61380fc8818dccb518c68da814b2819397b83e27eb35db66b532d  OddPerfect/Paper/PaperAudit.lean
 c08679e021fad357511f4c02d6aacb061df6c513ffe386fdcb81db29ea450132  OddPerfect/Paper/PrimeGraphJ1Patch.lean
 376be7c1193e87d96d0284e753d881b22f9bb9879219eef66717242c0025db93  OddPerfect/Paper/SplitRowAndMod420.lean
 fa5d2b17652eae1ce09e8bbfba3211247e19577327305354182d11e472b94d90  OddPerfect/Paper/SplitRowCert.lean
+77f6bbdcd035a56e5caccda8438ec6db1f04ef6930b0383c694698e087abfa3f  OddPerfect/Paper/SplitRowPrimesCert.lean
+4c21533719302296de4c7b67fc54b503d4df63068e558011bef1f54e88b08f1d  OddPerfect/Paper/TheoremA43Universal2Adic.lean
 07512fa353a505347031e30ba97288aac7d6a1cf83263bbca83395fdf31fb8c9  OddPerfect/Paper/UniversalDigraphEngine.lean
 bb04c836e4b587da683bea9215dc1bf6518d84680957c1ad30a6e14e47353553  OddPerfect/Paper/V79OpenAIABCBridge.lean
 95a31f3f8ead02e755dfb4388248dc3646d17b821a99a9f5f007727635c8bfcf  OddPerfect/Paper/Wall2ExactBarriers.lean
+3a5ac88fa1f4bddd7255369df1afb7d199a888850f3876eb42982fe62ca162e8  OddPerfect/Paper/Wall3AnchorAndLadder.lean
 
 === #print axioms AUDIT (ALL PaperAudit HEADLINE THEOREMS + V79 = 0 NONSTANDARD) ===
-Summary: total_axiom_checks=318 (PaperAudit=61, other={'MultiplierTransferOddPerfectV79.lean': 254, 'V79OpenAIABCBridge.lean': 3}), nonstandard_axioms=0
-info: OddPerfect/Paper/PaperAudit.lean:24:0: 'OddPerfect.Paper.V79Bridge.openai_explicit_abc_implies_ABC1001' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:25:0: 'OddPerfect.Paper.V79Bridge.odd_perfect_five_sixteenths_from_openai_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:26:0: 'OddPerfect.Paper.V79Bridge.prime_multiplier_transfer_from_openai_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:29:0: 'OddPerfect.Paper.Digraph.opn_graph_cut_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:30:0: 'OddPerfect.Paper.Digraph.tree_to_subgraph_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:31:0: 'OddPerfect.Paper.Digraph.directed_cheeger_q_harvesting' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:32:0: 'OddPerfect.Paper.Digraph.universal_M_bounded_depth1_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:33:0: 'OddPerfect.Paper.Digraph.universal_M_bounded_exp_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:36:0: 'OddPerfect.Paper.CycleRank.deg2_path_oneway_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:37:0: 'OddPerfect.Paper.CycleRank.deg2_leaf_path_all_reciprocal' depends on axioms: [propext]
-info: OddPerfect/Paper/PaperAudit.lean:38:0: 'OddPerfect.Paper.CycleRank.prime_graph_73c_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:39:0: 'OddPerfect.Paper.PrimeGraphPatch.prime_graph_page6_j1_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:40:0: 'OddPerfect.Paper.PrimeGraphPatch.prime_graph_page6_j1_impossible_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:41:0: 'OddPerfect.Paper.PrimeGraphPatch.pade1_poly_dvd_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:42:0: 'OddPerfect.Paper.PrimeGraphPatch.pade2_poly_dvd_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:43:0: 'OddPerfect.Paper.PrimeGraphPatch.padeQ2_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:46:0: 'OddPerfect.Paper.SplitRow.mod420_impossible_count_eq_15' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:47:0: 'OddPerfect.Paper.SplitRow.large_Q_sum_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:48:0: 'OddPerfect.Paper.SplitRow.G3Nat_G5Nat_not_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:49:0: 'OddPerfect.Paper.SplitRow.mod41_pure_chains_empty' depends on axioms: [propext]
-info: OddPerfect/Paper/PaperAudit.lean:50:0: 'OddPerfect.Paper.SplitRow.mod73_Q109_all_chains_terminate' depends on axioms: [propext]
-info: OddPerfect/Paper/PaperAudit.lean:51:0: 'OddPerfect.Paper.SplitRow.branching_b_le_1_abundancy_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:52:0: 'OddPerfect.Paper.SplitRowCert.superquad_tail_prod_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:53:0: 'OddPerfect.Paper.SplitRowCert.RefuteTree.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:54:0: 'OddPerfect.Paper.SplitRowCert.b_le_2_core_ub_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:55:0: 'OddPerfect.Paper.SplitRowCert.b_le_2_core_lb_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:58:0: 'OddPerfect.Paper.Cyclotomic3D.phi5_2star_lt_3xy' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:59:0: 'OddPerfect.Paper.Cyclotomic3D.phi7_2star_lt_3xy2' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:60:0: 'OddPerfect.Paper.Cyclotomic3D.palindromic_cofactor_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:61:0: 'OddPerfect.Paper.Cyclotomic3D.res_468_pos_mod2_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:62:0: 'OddPerfect.Paper.Cyclotomic3D.res_468_neg_mod2_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:63:0: 'OddPerfect.Paper.Cyclotomic3D.a38_610_no_sol_mod11' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:64:0: 'OddPerfect.Paper.Cyclotomic3D.phiGeom_deriv_at_one_val' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:65:0: 'OddPerfect.Paper.Cyclotomic3D.M5_no_root_mod3' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:66:0: 'OddPerfect.Paper.A19Core.phiG_deriv_bezout' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:67:0: 'OddPerfect.Paper.A19Core.a19_sq_dvd_phiG_implies_dvd_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:68:0: 'OddPerfect.Paper.A19Core.a19_residue_inverse_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:69:0: 'OddPerfect.Paper.A19Core.a7_square_discriminant_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:70:0: 'OddPerfect.Paper.A19Core.a7_delta_not_square' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:73:0: 'OddPerfect.Paper.Wall2.cut_leakage_pigeonhole' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:74:0: 'OddPerfect.Paper.Wall2.dual_local_min_law' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:75:0: 'OddPerfect.Paper.Wall2.forest_vertex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:76:0: 'OddPerfect.Paper.Wall2.compact_2tier_abundancy_gt_log2' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:77:0: 'OddPerfect.Paper.Wall2.parseval_kakeya_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:78:0: 'OddPerfect.Paper.Wall2.complete_period_coset_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:79:0: 'OddPerfect.Paper.Wall2.complete_period_blocks_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:80:0: 'OddPerfect.Paper.CompositeFM48.wraparound_multiset_pigeonhole' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:81:0: 'OddPerfect.Paper.CompositeFM48.phi_sq_not_mth_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:82:0: 'OddPerfect.Paper.CompositeFM48.disc_k_not_square' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:85:0: 'OddPerfect.Paper.FM48AndA42.universal_crossing_heavy_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:86:0: 'OddPerfect.Paper.FM48AndA42.dyadic_linear_sum_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:87:0: 'OddPerfect.Paper.FM48AndA42.fm48_telescoping_base_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:88:0: 'OddPerfect.Paper.FM48AndA42.exact_telescoping_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:89:0: 'OddPerfect.Paper.FM48AndA42.a42_simultaneous_nonconst' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:90:0: 'OddPerfect.Paper.FM48AndA42.a42_unique_357_triple_le_11' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:93:0: 'OddPerfect.Paper.BGKTransfer.composite_geomSum_dvd_orderOf' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:94:0: 'OddPerfect.Paper.BGKTransfer.nth_roots_zmod_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:95:0: 'OddPerfect.Paper.BGKTransfer.edges_card_eq_recip_add_oneWay' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:96:0: 'OddPerfect.Paper.BGKTransfer.even_recipEdges_card' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:97:0: 'OddPerfect.Paper.BGKTransfer.unified_one_way_flow_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: OddPerfect/Paper/PaperAudit.lean:98:0: 'OddPerfect.Paper.BGKTransfer.one_way_mass_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Summary: total_axiom_checks=329 (PaperAudit=72, other={'MultiplierTransferOddPerfectV79.lean': 254, 'V79OpenAIABCBridge.lean': 3}), nonstandard_axioms=0
+info: OddPerfect/Paper/PaperAudit.lean:27:0: 'OddPerfect.Paper.V79Bridge.openai_explicit_abc_implies_ABC1001' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:28:0: 'OddPerfect.Paper.V79Bridge.odd_perfect_five_sixteenths_from_openai_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:29:0: 'OddPerfect.Paper.V79Bridge.prime_multiplier_transfer_from_openai_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:32:0: 'OddPerfect.Paper.Digraph.opn_graph_cut_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:33:0: 'OddPerfect.Paper.Digraph.tree_to_subgraph_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:34:0: 'OddPerfect.Paper.Digraph.directed_cheeger_q_harvesting' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:35:0: 'OddPerfect.Paper.Digraph.universal_M_bounded_depth1_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:36:0: 'OddPerfect.Paper.Digraph.universal_M_bounded_exp_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:39:0: 'OddPerfect.Paper.CycleRank.deg2_path_oneway_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:40:0: 'OddPerfect.Paper.CycleRank.deg2_leaf_path_all_reciprocal' depends on axioms: [propext]
+info: OddPerfect/Paper/PaperAudit.lean:41:0: 'OddPerfect.Paper.CycleRank.prime_graph_73c_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:42:0: 'OddPerfect.Paper.PrimeGraphPatch.prime_graph_page6_j1_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:43:0: 'OddPerfect.Paper.PrimeGraphPatch.prime_graph_page6_j1_impossible_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:44:0: 'OddPerfect.Paper.PrimeGraphPatch.pade1_poly_dvd_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:45:0: 'OddPerfect.Paper.PrimeGraphPatch.pade2_poly_dvd_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:46:0: 'OddPerfect.Paper.PrimeGraphPatch.padeQ2_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:49:0: 'OddPerfect.Paper.SplitRow.mod420_impossible_count_eq_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:50:0: 'OddPerfect.Paper.SplitRow.large_Q_sum_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:51:0: 'OddPerfect.Paper.SplitRow.G3Nat_G5Nat_not_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:52:0: 'OddPerfect.Paper.SplitRow.mod41_pure_chains_empty' depends on axioms: [propext]
+info: OddPerfect/Paper/PaperAudit.lean:53:0: 'OddPerfect.Paper.SplitRow.mod73_Q109_all_chains_terminate' depends on axioms: [propext]
+info: OddPerfect/Paper/PaperAudit.lean:54:0: 'OddPerfect.Paper.SplitRow.branching_b_le_1_abundancy_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:55:0: 'OddPerfect.Paper.SplitRowCert.superquad_tail_prod_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:56:0: 'OddPerfect.Paper.SplitRowCert.RefuteTree.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:57:0: 'OddPerfect.Paper.SplitRowCert.b_le_2_core_ub_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:58:0: 'OddPerfect.Paper.SplitRowCert.b_le_2_core_lb_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:61:0: 'OddPerfect.Paper.Cyclotomic3D.phi5_2star_lt_3xy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:62:0: 'OddPerfect.Paper.Cyclotomic3D.phi7_2star_lt_3xy2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:63:0: 'OddPerfect.Paper.Cyclotomic3D.palindromic_cofactor_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:64:0: 'OddPerfect.Paper.Cyclotomic3D.res_468_pos_mod2_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:65:0: 'OddPerfect.Paper.Cyclotomic3D.res_468_neg_mod2_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:66:0: 'OddPerfect.Paper.Cyclotomic3D.a38_610_no_sol_mod11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:67:0: 'OddPerfect.Paper.Cyclotomic3D.phiGeom_deriv_at_one_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:68:0: 'OddPerfect.Paper.Cyclotomic3D.M5_no_root_mod3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:69:0: 'OddPerfect.Paper.A19Core.phiG_deriv_bezout' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:70:0: 'OddPerfect.Paper.A19Core.a19_sq_dvd_phiG_implies_dvd_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:71:0: 'OddPerfect.Paper.A19Core.a19_residue_inverse_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:72:0: 'OddPerfect.Paper.A19Core.a7_square_discriminant_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:73:0: 'OddPerfect.Paper.A19Core.a7_delta_not_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:76:0: 'OddPerfect.Paper.Wall2.cut_leakage_pigeonhole' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:77:0: 'OddPerfect.Paper.Wall2.dual_local_min_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:78:0: 'OddPerfect.Paper.Wall2.forest_vertex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:79:0: 'OddPerfect.Paper.Wall2.compact_2tier_abundancy_gt_log2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:80:0: 'OddPerfect.Paper.Wall2.parseval_kakeya_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:81:0: 'OddPerfect.Paper.Wall2.complete_period_coset_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:82:0: 'OddPerfect.Paper.Wall2.complete_period_blocks_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:83:0: 'OddPerfect.Paper.CompositeFM48.wraparound_multiset_pigeonhole' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:84:0: 'OddPerfect.Paper.CompositeFM48.phi_sq_not_mth_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:85:0: 'OddPerfect.Paper.CompositeFM48.disc_k_not_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:88:0: 'OddPerfect.Paper.FM48AndA42.universal_crossing_heavy_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:89:0: 'OddPerfect.Paper.FM48AndA42.dyadic_linear_sum_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:90:0: 'OddPerfect.Paper.FM48AndA42.fm48_telescoping_base_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:91:0: 'OddPerfect.Paper.FM48AndA42.exact_telescoping_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:92:0: 'OddPerfect.Paper.FM48AndA42.a42_simultaneous_nonconst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:93:0: 'OddPerfect.Paper.FM48AndA42.a42_unique_357_triple_le_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:96:0: 'OddPerfect.Paper.BGKTransfer.composite_geomSum_dvd_orderOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:97:0: 'OddPerfect.Paper.BGKTransfer.nth_roots_zmod_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:98:0: 'OddPerfect.Paper.BGKTransfer.edges_card_eq_recip_add_oneWay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:99:0: 'OddPerfect.Paper.BGKTransfer.even_recipEdges_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:100:0: 'OddPerfect.Paper.BGKTransfer.unified_one_way_flow_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:101:0: 'OddPerfect.Paper.BGKTransfer.one_way_mass_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:104:0: 'OddPerfect.Paper.SplitRowPrimes.lucas_pratt_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:105:0: 'OddPerfect.Paper.SplitRowPrimes.all_19_bsplit_pure_row_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:108:0: 'OddPerfect.Paper.Wall3AnchorLadder.shell_cut_flux_quantization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:109:0: 'OddPerfect.Paper.Wall3AnchorLadder.shell_cut_flux_quantization_ballast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:110:0: 'OddPerfect.Paper.Wall3AnchorLadder.drifting_ladder_quadratic_size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:111:0: 'OddPerfect.Paper.Wall3AnchorLadder.anchor_flat_core_exp_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:114:0: 'OddPerfect.Paper.TheoremA43.a43_case3_denom_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:115:0: 'OddPerfect.Paper.TheoremA43.a43_case4_denom_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:116:0: 'OddPerfect.Paper.TheoremA43.a43_case3_frobenius_trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:117:0: 'OddPerfect.Paper.TheoremA43.a43_case3_one_add_w_trace_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddPerfect/Paper/PaperAudit.lean:118:0: 'OddPerfect.Paper.TheoremA43.a43_case4b_f4_unit_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
