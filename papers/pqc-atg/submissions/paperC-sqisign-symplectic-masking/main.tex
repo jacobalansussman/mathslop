@@ -24,21 +24,23 @@
 \newcommand{\Sym}{\mathrm{Sym}}
 \newcommand{\Kpoly}{\mathcal{K}}
 
-\title[Symplectic Frame Collapse in \texttt{SQIsign2D} and \texttt{SQIsignHD} Kummer Masking]{%
-Symplectic Frame Collapse in \texttt{SQIsign2D} and \texttt{SQIsignHD} Kummer Masking and Zero-Multiplication $\mathrm{Sp}_{2g}(\mathbb{F}_2)$ Shields}
+\title[Symplectic Frame Collapse and Partial-Hadamard Transformations]{%
+Symplectic Frame Collapse in \texttt{SQIsign2D} and \texttt{SQIsignHD} Kummer Masking and Multiplication-Free $\mathrm{Sp}_{2g}(\mathbb{F}_2)$ Partial-Hadamard Transformations}
 
 \author{Jacob Sussman}
-\date{December 23, 2026}
+\date{December 24, 2026}
 
 \subjclass[2020]{Primary 11T71, 14K25; Secondary 94A60, 68V20}
-\keywords{\texttt{SQIsign2D}, \texttt{SQIsignHD}, Kummer surface, level-2 theta coordinates, symplectic masking, Molien invariants, Lean~4}
+\keywords{\texttt{SQIsign2D}, \texttt{SQIsignHD}, Kummer surface, level-2 theta coordinates, symplectic frame collapse, partial Hadamard, Molien invariants, Lean~4}
 
 \begin{document}
 
 \begin{abstract}
-We establish sharp algebraic and combinatorial boundaries for coordinate-level power/EM masking of level-$2$ Riemann theta Kummer arithmetic in genus-$2$ (\texttt{SQIsign2D}, \texttt{FESTA}) and dimension-$4$ (\texttt{SQIsignHD}) isogeny signatures. We emphasize upfront that our audit finds \emph{no timing bug or vulnerability} in the unmasked reference code \texttt{SQIsign/the-sqisign} or \texttt{ThetaIsogenies/two-isogenies} today; rather, we characterize exactly which $\Sp_{2g}(\F_2)$ blinding strategies fail and which hold when embedded deployments add horizontal coordinate masking to iterated theta-doubling loops ($N \ge 128$ points per cached structure).
+We analyze algebraic elimination limits and coordinate-transformation costs for coordinate-level masking of level-$2$ Riemann theta Kummer arithmetic in genus-$2$ (\texttt{SQIsign2D}, \texttt{FESTA}) and dimension-$4$ (\texttt{SQIsignHD}) isogeny signatures. We emphasize upfront that our code audit finds \emph{no timing bug or vulnerability} in the unmasked reference implementations \texttt{SQIsign/the-sqisign} or \texttt{ThetaIsogenies/two-isogenies} today; rather, we establish explicit algebraic collapse mechanisms for several natural $\Sp_{2g}(\F_2)$ coordinate-blinding strategies over iterated theta-doubling loops ($N \ge 128$ points per cached structure), and we prove algebraic operator identities, monomial-space dimension counts, and operation-cost estimates for multiplication-free partial-Hadamard transformations.
 
-In dimension $g=2$, squaring the Gaudry quartic eliminates projective scaling, $(\pm 1)^4$ signs, and $V_4$ permutations, enabling $O(1)$ closed-form recovery of the dual $(2,2)$-isogeny theta-null squares $(A^2:B^2:C^2:D^2)$ from $10$ points; linear Hadamard covariance $\Kpoly(F',G',H',E'; H_4 P) = (256/C_0)\Kpoly(F,G,H,E; P)$ ($C_0 C_0' = 256$) breaks static $H_4$ blinding immediately. Per-call $\{I_4, H_4\}$ switching still fails on degree-$8$/$16$ union varieties ($14$ / $45$ points). Crucially, the $8$-frame multiplication-free diagonal subgroup $\langle D_1, D_2, D_3\rangle$ (naively $\binom{12}{4}=495 \gg 128$) suffers a two-stage collapse---abelian $V_4 \times \mathbb{Z}_2$ Molien invariance ($495 \to 85$) plus a universal $9$-term degree-$4$ $\PP^3$ syzygy $S_4(P_0,\dots,P_4)=0$ ($85 \to 69 < 128$)---breaking all $8$ frames in $68$ unlabeled points. By contrast, the non-abelian multiplication-free $6$-frame shield $\{I_4, H_4, H_x, H_y, D_1 H_4, D_2 H_4\}$ reaches Hilbert quotient dimension $195 > 128$ ($1{,}036$ sign-blind) at $+36.4\%$ overhead vs.\ unmasked ($+5.5\%$ over broken $K=2$; full $K=15$ coset $+45.4\%$) with zero extra \texttt{fp2\_\allowbreak mul} and Welch $t=-0.06$ (vs.\ $-30.99$ control) in a $256$-bit C99 benchmark. In $4$D \texttt{SQIsignHD}, diagonal $\Sp_8(\F_2)$ collapses $64\times$ on squared coordinates ($1{,}024 \to 16$), while four commuting multiplication-free partial-Hadamard involutions $H_0,\dots,H_3$ ($H_k^2=2I_{16}$, $H_{16}^2=16I_{16}$) form a $16$-frame shield reaching dimension $20{,}349 \gg 128$ at $<5\%$ ($1$-axis) and $<9\%$ ($2$-axis) cost. All $19$ algebraic and combinatorial theorems (including $7$ zero-custom-definition Challenge theorems) are verified in Lean~4 (\texttt{v4.37.1}) with zero \texttt{sorry}, zero custom axioms, and fresh \texttt{leanchecker} replay.
+In dimension $g=2$, squaring the Gaudry quartic eliminates projective scaling, $(\pm 1)^4$ signs, and $V_4$ permutations, enabling $O(1)$ closed-form recovery of the dual $(2,2)$-isogeny theta-null squares $(A^2:B^2:C^2:D^2)$ from $10$ points; linear Hadamard covariance $\Kpoly(F',G',H',E'; H_4 P) = (256/C_0)\Kpoly(F,G,H,E; P)$ ($C_0 C_0' = 256$) breaks static $H_4$ blinding immediately. Per-call $\{I_4, H_4\}$ switching still yields fixed degree-$8$/$16$ union varieties ($14$ / $45$ points). Crucially, the $8$-frame multiplication-free diagonal subgroup $\langle D_1, D_2, D_3\rangle$ (naively $\binom{12}{4}=495 \gg 128$) suffers a two-stage algebraic collapse---abelian $V_4 \times \mathbb{Z}_2$ Molien invariance ($495 \to 85$) plus a universal $9$-term degree-$4$ $\PP^3$ syzygy $S_4(P_0,\dots,P_4)=0$ ($85 \to 69 < 128$)---breaking all $8$ frames in $68$ unlabeled points. In arbitrary dimension $g \ge 1$, upper-triangular unipotent shears $\left(\begin{smallmatrix} I_g & S \\ 0 & I_g \end{smallmatrix}\right)$ lie in $\Sp_{2g}(\F_2)$ if and only if $S^\top = S$, and the diagonal map $S \mapsto \mathrm{diag}(S)$ onto $\F_2^g$ is surjective with exact cardinality factorization $2^{g(g+1)/2} = 2^g \cdot 2^{g(g-1)/2}$ ($64\times$ collapse from $1{,}024$ to $16$ at $g=4$). Conversely, multiplication-free single-axis partial-Hadamard operators satisfy $H_k^2 = 2I$ and $H_j H_k = H_k H_j$ in every dimension $g$ over any commutative ring $R$. In $g=2$, the non-abelian $6$-frame set $\{I_4, H_4, H_x, H_y, D_1 H_4, D_2 H_4\}$ has Hilbert quotient dimension $195 > 128$ ($1{,}036$ sign-blind) with $0$ extra \texttt{fp2\_\allowbreak mul}; in $g=4$, $\langle H_0, H_1, H_2, H_3\rangle$ gives $16$ frames with ambient union-variety monomial dimension $20{,}349 \gg 128$ at an \emph{estimated} add-equivalent cost of $<5\%$ ($1$-axis) and $<9\%$ ($2$-axis) with $0$ extra multiplications. These positive results establish algebraic identities, monomial dimension counts, and analytical cost estimates, not a formal side-channel security guarantee.
+
+In a compiled $256$-bit $\F_{p^2}$ C99 \emph{timing experiment} on $2$D theta doubling, measured execution-time overheads are $+36.4\%$ vs.\ unmasked for $K=6$ ($+5.5\%$ over $K=2$; $+45.4\%$ for $K=15$), and an interleaved timing test of the core doubling arithmetic yields Welch $t=-0.06$ (vs.\ $-30.99$ planted control); this experiment measures execution time only and does not evaluate or validate physical power or electromagnetic side-channel resistance. Finally, $22$ algebraic and combinatorial theorems across $5$ Lean~4 (\texttt{v4.37.1}) modules (including $7$ headline Challenge theorems) are verified with zero \texttt{sorry}, zero custom axioms, and fresh \texttt{leanchecker} replay; the formalization covers \emph{only} these algebraic and combinatorial statements, not the side-channel security interpretation, finite-field scripts, or C99 timing measurements.
 \end{abstract}
 
 \maketitle
@@ -50,12 +52,12 @@ Higher-dimensional isogeny-based cryptography has achieved major speedups by mov
 
 When cryptographic libraries move from timing-hardened desktop reference code to embedded microcontrollers or hardware accelerators, single-trace (horizontal) power and electromagnetic (EM) side channels become a primary concern. A natural defensive instinct is to apply cheap coordinate-level randomization---projective rescaling $\lambda \in K^\times$, random coordinate sign flips $(\pm 1)^{2^g}$, $2$-torsion $V_4$ permutations, a cached symplectic basis change $M \in \Sp_{2g}(\F_2)$, or a small per-step subset of multiplication-free symplectic matrices---so that intermediate coordinates look superficially randomized across doublings.
 
-This paper establishes the exact algebraic boundaries of such coordinate-blinding schemes. Our central finding is that naive intuitions from elliptic curves fail sharply on level-$2$ theta varieties:
+This paper investigates the algebraic elimination properties of such coordinate-blinding schemes and the algebraic and timing-cost properties of multiplication-free partial-Hadamard transformations. Our main results fall into four parts:
 \begin{enumerate}
   \item \textbf{Static and small-orbit collapse in $g=2$ (Sections~\ref{sec:blind}--\ref{sec:molien}).} Projective scaling, $(\pm 1)^4$ sign masks, $V_4$ swaps, and any \emph{static} Hadamard frame $H_4$ are broken in $10$ unlabeled points via exact $O(1)$ closed-form dual theta-null recovery. Switching freshly per call between $\{I_4, H_4\}$ still falls to a degree-$8$ union variety in $14$ points (and a $46$-monomial sign-blind degree-$16$ union in $45$ points).
   \item \textbf{The Molien--$S_4$ double collapse of diagonal $\Sp_4(\F_2)$ (Section~\ref{sec:molien}).} Even though the $8$-frame multiplication-free diagonal subgroup $\langle D_1, D_2, D_3\rangle$ exceeds the generic $K \ge 6$ threshold for a $128$-step doubling loop ($\binom{12}{4}=495 \gg 128$), its abelian action on the five $V_4$-invariant quartic generators $(P_0,\dots,P_4)$ triggers a Molien collapse $495 \to 85$, and a universal $9$-term degree-$4$ $\PP^3$ syzygy $S_4(P_0,\dots,P_4)=0$ strips $16$ further dimensions down to $69 < 128$---breaking all $8$ diagonal frames in $68$ unlabeled points.
-  \item \textbf{Zero-multiplication shields in $g=2$ and $g=4$ (Sections~\ref{sec:molien}--\ref{sec:bench}).} Breaking out of the abelian diagonal subgroup using multiplication-free partial Hadamards yields a $6$-frame non-abelian shield in $g=2$ (Hilbert quotient dimension $195 > 128$; $1{,}036$ sign-blind) and a $16$-frame commuting partial-Hadamard shield $\langle H_0, H_1, H_2, H_3\rangle$ in $g=4$ (union dimension $20{,}349 \gg 128$, overcoming the $64\times$ diagonal collapse $1{,}024 \to 16$ of $\Sp_8(\F_2)$). Both use \emph{zero} extra field multiplications.
-  \item \textbf{Constant-time C99 validation and Lean~4 machine verification (Sections~\ref{sec:bench}--\ref{sec:lean}).} A compiled $256$-bit NIST-I $\F_{p^2}$ C99 benchmark confirms $+36.4\%$ overhead for the safe $K=6$ shield ($+5.5\%$ over broken $K=2$; full $K=15$ coset $+45.4\%$) with Welch $t = -0.06$ on the core doubling arithmetic (vs.\ $-30.99$ planted control). All $19$ algebraic and combinatorial theorems across four Lean~4 modules (including $7$ zero-custom-definition Challenge theorems) are certified under Lean~\texttt{v4.37.1} and \texttt{leanchecker}.
+  \item \textbf{General-$g$ symplectic shear collapse and multiplication-free partial-Hadamard transformations (Sections~\ref{sec:molien}--\ref{sec:4d}).} For arbitrary dimension $g \ge 1$, we prove that upper-triangular shears $\left(\begin{smallmatrix} I_g & S \\ 0 & I_g \end{smallmatrix}\right)$ lie in $\Sp_{2g}(\F_2)$ iff $S^\top = S$ and that the diagonal projection onto $\F_2^g$ is surjective with exact cardinality factorization $2^{g(g+1)/2} = 2^g \cdot 2^{g(g-1)/2}$ ($64\times$ collapse $1{,}024 \to 16$ at $g=4$). By contrast, multiplication-free single-axis partial-Hadamard operators $H_k$ satisfy $H_k^2 = 2I$ and $H_j H_k = H_k H_j$ over any commutative ring $R$ in every dimension $g$. In $g=2$, the $6$-frame non-abelian set $\mathcal{F}_6$ has Hilbert quotient dimension $195 > 128$ ($1{,}036$ sign-blind) with $0$ extra multiplications; in $g=4$, $\langle H_0, H_1, H_2, H_3\rangle$ gives $16$ frames with union-variety monomial dimension $20{,}349 \gg 128$ at estimated add-equivalent cost $<5\%$ ($1$-axis) and $<9\%$ ($2$-axis). We emphasize that these positive results establish algebraic identities, monomial dimension counts, and cost estimates---not a comprehensive side-channel security guarantee.
+  \item \textbf{C99 execution-time experiment and Lean~4 algebraic formalization (Sections~\ref{sec:bench}--\ref{sec:lean}).} A compiled $256$-bit NIST-I $\F_{p^2}$ C99 \emph{timing experiment} measures execution-time overheads of $+36.4\%$ for $\mathcal{F}_6$ vs.\ unmasked ($+5.5\%$ over $K=2$; $+45.4\%$ for $K=15$) and reports Welch $t = -0.06$ on the core doubling arithmetic (vs.\ $-30.99$ planted control), measuring execution time only (not physical power/EM leakage). Independently, $22$ algebraic and combinatorial theorems across $5$ Lean~4 modules (including $7$ headline Challenge theorems) are machine-checked under Lean~\texttt{v4.37.1} and \texttt{leanchecker}; the formalization covers only the algebraic and combinatorial statements.
 \end{enumerate}
 
 \subsection{Live Reference Code Audit}
@@ -65,11 +67,11 @@ To anchor our parameter budgets in actual deployed code, we audited two primary 
 
 \begin{table}[htbp]
 \centering
-\caption{Live audit of reference level-$2$ theta implementations (December 22, 2026). Both repositories enforce constant-time execution and make no power/EM masking claims; the audit identifies the exact caching structure that future embedded masking must address.}
+\caption{Live audit of reference level-$2$ theta implementations (December 22, 2026). Both repositories enforce constant-time execution and make no power/EM masking claims; the audit identifies the exact caching structure that determines our single-loop sample budget $N=128$.}
 \label{tab:audit}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{1.85in}p{2.25in}p{1.55in}@{}}
+\begin{tabular}{@{}p{1.80in}p{2.25in}p{1.55in}@{}}
 \toprule
 Repository \& Location & Observed Implementation Behavior & Embedded Masking Implication \\
 \midrule
@@ -78,16 +80,16 @@ Repository \& Location & Observed Implementation Behavior & Embedded Masking Imp
 No timing bug; unmasked reference code (does not claim DPA/EMA masking today). \\[4pt]
 \texttt{SQIsign/the-sqisign}\newline \texttt{src/hd/ref/lvlx/}\newline \texttt{theta\_\allowbreak isogenies.c:150--168}\newline and \texttt{sign.c:329} &
 Caches one \texttt{theta\_\allowbreak structure\_\allowbreak t} (\texttt{step.codomain}) across \texttt{theta\_\allowbreak DBL\_\allowbreak iter} for $n/2 \approx 64$--$128$ consecutive doublings of \texttt{thetaQ1}, \texttt{thetaQ2} derived from \texttt{sk->secret\_\allowbreak ideal} ($128+$ points on one secret Kummer surface per signing call). &
-Caching a random $\Sp_4(\F_2)$ frame inside \texttt{theta\_\allowbreak structure\_\allowbreak t} collapses completely; frame switching must refresh per doubling across $K \ge 6$ non-abelian frames. \\[4pt]
+Caching a static $\Sp_4(\F_2)$ frame inside \texttt{theta\_\allowbreak structure\_\allowbreak t} collapses completely; exceeding the $N=128$ monomial threshold requires per-doubling switching across $K \ge 6$ non-abelian frames. \\[4pt]
 \texttt{ThetaIsogenies/two-isogenies}\newline \texttt{Theta-Rust/src/theta.rs:}\newline \texttt{174--217, 649--723} &
 Reuses a single cached \texttt{ThetaStructure} (\texttt{self.null\_\allowbreak point}) across doubling loops and \texttt{to\_\allowbreak hadamard} in the Rust $(2,2)$-isogeny engine. &
-Same per-doubling symplectic refresh requirement for masked \texttt{FESTA} or \texttt{SQIsign2D} deployments. \\
+Same per-doubling refresh requirement to avoid static or low-dimension union elimination in \texttt{FESTA} or \texttt{SQIsign2D}. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{remark}[Honest security posture]
-Neither \texttt{\small SQIsign/the-sqisign} nor \texttt{\small ThetaIsogenies/\allowbreak two-isogenies} has a timing side-channel flaw or broken public-key security claim; both explicitly target constant-time execution rather than hardware power/EM masking. The significance of \texttt{\small theta\_\allowbreak isogenies.c:150--168} and \texttt{\small sign.c:329} is architectural: because a single \texttt{\small theta\_\allowbreak DBL\_\allowbreak iter} invocation generates $N \ge 128$ intermediate projective points on one secret intermediate Kummer surface derived from \texttt{\small sk->secret\_\allowbreak ideal}, any hardware masking countermeasure that leaves an annihilating variety of dimension $< 128$ is vulnerable within a \emph{single} signing trace. Throughout Sections~\ref{sec:molien} and~\ref{sec:4d}, $N = 128$ serves as our concrete single-loop adversary sample budget.
+Neither \texttt{\small SQIsign/the-sqisign} nor \texttt{\small ThetaIsogenies/\allowbreak two-isogenies} has a timing side-channel flaw or broken public-key security claim; both explicitly target constant-time execution rather than hardware power/EM masking. The significance of \texttt{\small theta\_\allowbreak isogenies.c:150--168} and \texttt{\small sign.c:329} is architectural: because a single \texttt{\small theta\_\allowbreak DBL\_\allowbreak iter} invocation generates $N \ge 128$ intermediate projective points on one secret intermediate Kummer surface derived from \texttt{\small sk->secret\_\allowbreak ideal}, any coordinate-masking scheme that leaves a fixed annihilating variety of monomial dimension $< 128$ admits direct linear elimination within a \emph{single} signing trace. Throughout Sections~\ref{sec:molien} and~\ref{sec:4d}, $N = 128$ serves as our concrete single-loop adversary sample budget.
 \end{remark}
 
 \section{Blind Kummer Recovery and Static Hadamard Frame Failure}
@@ -99,7 +101,7 @@ Let $K$ be a field with $\mathrm{char}\,K \neq 2$. Following Gaudry~\cite{Gaudry
 
 Define the five $V_4$-invariant quartic forms on $x = (x_0, x_1, x_2, x_3) \in K^4$:
 \begin{align*}
-  S_4(x) &= x_0^4 + x_1^4 + x_2^4 + x_3^4, &
+  P_0(x) &= x_0^4 + x_1^4 + x_2^4 + x_3^4, &
   P_1(x) &= x_0^2 x_1^2 + x_2^2 x_3^2, \\
   P_2(x) &= x_0^2 x_2^2 + x_1^2 x_3^2, &
   P_3(x) &= x_0^2 x_3^2 + x_1^2 x_2^2, &
@@ -107,7 +109,7 @@ Define the five $V_4$-invariant quartic forms on $x = (x_0, x_1, x_2, x_3) \in K
 \end{align*}
 In these coordinates, the Gaudry Kummer equation takes the form
 \[
-  S_4(x) - F P_1(x) - G P_2(x) - H P_3(x) + 2E\, x_0 x_1 x_2 x_3 = 0.
+  P_0(x) - F P_1(x) - G P_2(x) - H P_3(x) + 2E\, x_0 x_1 x_2 x_3 = 0.
 \]
 Random coordinate sign masks $s \in \{\pm 1\}^4$ flip the sign of $x_0 x_1 x_2 x_3$ whenever $\prod_i s_i = -1$, defeating naive $5$-variable linear recovery. However, isolating $2E\,x_0x_1x_2x_3$ and squaring eliminates all signs identically.
 
@@ -115,7 +117,7 @@ Random coordinate sign masks $s \in \{\pm 1\}^4$ flip the sign of $x_0 x_1 x_2 x
 For constants $(F, G, H, E^2) \in K^4$ and $x \in K^4$, define the degree-$8$ polynomial
 \[
   R_{\mathrm{sq}}(F, G, H, E^2; x)
-  := \bigl(S_4(x) - F P_1(x) - G P_2(x) - H P_3(x)\bigr)^2 - 4 E^2 Q(x).
+  := \bigl(P_0(x) - F P_1(x) - G P_2(x) - H P_3(x)\bigr)^2 - 4 E^2 Q(x).
 \]
 \end{definition}
 
@@ -129,14 +131,14 @@ Over any commutative ring $R$, for all $(F, G, H, E^2) \in R^4$, every scalar $\
 \end{theorem}
 
 \begin{proof}
-Since $s_i^2 = 1$ implies $s_i^4 = 1$, we have $(\lambda s_i x_{\pi(i)})^2 = \lambda^2 x_{\pi(i)}^2$ and $(\lambda s_i x_{\pi(i)})^4 = \lambda^4 x_{\pi(i)}^4$ for each $i$, as well as $\bigl(\prod_i \lambda s_i x_{\pi(i)}\bigr)^2 = \lambda^8 Q(x)$ because $\pi$ is a bijection on $\{0,1,2,3\}$. Each of the four permutations in $V_4$ fixes $S_4$ and fixes each of the three G\"opel pairings $P_1, P_2, P_3$ individually (swapping the two summands in each pairing, or fixing them). Pulling $\lambda^4$ out of the squared quartic yields $\lambda^8$.
+Since $s_i^2 = 1$ implies $s_i^4 = 1$, we have $(\lambda s_i x_{\pi(i)})^2 = \lambda^2 x_{\pi(i)}^2$ and $(\lambda s_i x_{\pi(i)})^4 = \lambda^4 x_{\pi(i)}^4$ for each $i$, as well as $\bigl(\prod_i \lambda s_i x_{\pi(i)}\bigr)^2 = \lambda^8 Q(x)$ because $\pi$ is a bijection on $\{0,1,2,3\}$. Each of the four permutations in $V_4$ fixes $P_0$ and fixes each of the three G\"opel pairings $P_1, P_2, P_3$ individually (swapping the two summands in each pairing, or fixing them). Pulling $\lambda^4$ out of the squared quartic yields $\lambda^8$.
 \end{proof}
 
 Expanding $R_{\mathrm{sq}}(F,G,H,E^2; x) = 0$ yields a linear equation in the $11$ degree-$8$ monomials
 \[
-  S_4^2,\; S_4 P_1,\; S_4 P_2,\; S_4 P_3,\; P_1^2,\; P_1 P_2,\; P_1 P_3,\; P_2^2,\; P_2 P_3,\; P_3^2,\; Q,
+  P_0^2,\; P_0 P_1,\; P_0 P_2,\; P_0 P_3,\; P_1^2,\; P_1 P_2,\; P_1 P_3,\; P_2^2,\; P_2 P_3,\; P_3^2,\; Q,
 \]
-normalized by setting the coefficient of $S_4^2$ to $1$. Consequently, just $10$ generic leaked points---even with fresh independent projective scaling, arbitrary $(\pm 1)^4$ sign masks, and arbitrary $V_4$ permutations on every point---determine $(F, G, H, E^2)$ uniquely via a single $10 \times 11$ rank-$10$ linear solve.
+normalized by setting the coefficient of $P_0^2$ to $1$. Consequently, just $10$ generic leaked points---even with fresh independent projective scaling, arbitrary $(\pm 1)^4$ sign masks, and arbitrary $V_4$ permutations on every point---determine $(F, G, H, E^2)$ uniquely via a single $10 \times 11$ rank-$10$ linear solve.
 
 Once $(F,G,H)$ are recovered, no Gr\"obner basis or search is needed to extract the secret dual theta-null squares defining the $(2,2)$-isogeny step. Let $(s_0, s_1, s_2, s_3)$ denote the primal theta-null squares $(a^2, b^2, c^2, d^2)$, and let $(A, B, C, D)$ be their Hadamard duals:
 \begin{align*}
@@ -265,7 +267,7 @@ In finite-field experiments over $\F_{1019}$ (three random trials), static $H_4$
 \section{Per-Call 2-Frame Failure and the Molien--$S_4$ Double Collapse of Diagonal $\mathrm{Sp}_4(\mathbb{F}_2)$}
 \label{sec:molien}
 
-Corollary~\ref{cor:static-collapse} forces any viable coordinate masking to refresh the symplectic frame \emph{per doubling}. We now show that per-call refreshing is necessary but far from sufficient: both small frame sets ($K \le 5$) and larger \emph{abelian} subgroups ($K=8$ diagonal) collapse well below the $N=128$ sample budget of \texttt{theta\_\allowbreak DBL\_\allowbreak iter}.
+Corollary~\ref{cor:static-collapse} shows that avoiding static single-surface elimination requires refreshing the symplectic frame \emph{per doubling}. We now show that per-call refreshing is necessary but not sufficient to prevent low-degree union elimination: both small frame sets ($K \le 5$) and larger \emph{abelian} subgroups ($K=8$ diagonal) collapse well below the $N=128$ sample budget of \texttt{theta\_\allowbreak DBL\_\allowbreak iter}.
 
 \subsection{Per-Call 2-Frame Failure via Degree-8 and Degree-16 Union Varieties}
 
@@ -357,10 +359,12 @@ Even more remarkably, a second, purely geometric collapse occurs because $(P_0, 
 \label{thm:universal-S4}
 Over any commutative ring $R$ and for \emph{every} $(x,y,z,t) \in R^4$ (with no Kummer surface hypothesis), the five quartic generators $(P_0, P_1, P_2, P_3, P_4)$ satisfy the exact $9$-term degree-$4$ identity
 \begin{equation}
+\begin{aligned}
   S_4(P_0, P_1, P_2, P_3, P_4)
-  := 16 P_4^4 - 4(P_1^2 + P_2^2 + P_3^2) P_4^2
-     + (P_1^2 P_2^2 + P_1^2 P_3^2 + P_2^2 P_3^2)
+  &:= 16 P_4^4 - 4(P_1^2 + P_2^2 + P_3^2) P_4^2 \\
+  &\quad + (P_1^2 P_2^2 + P_1^2 P_3^2 + P_2^2 P_3^2)
      - P_0 P_1 P_2 P_3 + P_0^2 P_4^2 = 0.
+\end{aligned}
   \label{eq:S4-syzygy}
 \end{equation}
 \end{theorem}
@@ -394,9 +398,9 @@ We implemented the full $68$-point attack over $\F_{p^2}$ ($p = 1{,}000{,}003 \e
 \]
 for $E^2$ (whose at most $4$ roots are uniquely disambiguated via the reduced coefficient of $P_0^5 P_1 P_2 P_3$, simultaneously recovering $FGH$). All $3/3$ trials recovered exact $(F^2, G^2, H^2, E^2)$ and $FGH$ from $68$ points.
 
-\subsection{Non-Abelian Multiplication-Free $K=6$ and $K=15$ Shields}
+\subsection{Non-Abelian Multiplication-Free $K=6$ and $K=15$ Frame Sets}
 
-To escape the abelian Molien collapse without paying a single extra field multiplication, we adjoin two multiplication-free \emph{partial Hadamard} operators $H_x, H_y \in \Sp_4(\F_2)$:
+To leave the abelian diagonal subgroup without introducing field multiplications, we adjoin two multiplication-free \emph{partial Hadamard} operators $H_x, H_y \in \Sp_4(\F_2)$:
 \[
   H_x(x,y,z,t) := (x+z,\, y+t,\, x-z,\, y-t), \qquad
   H_y(x,y,z,t) := (x+y,\, x-y,\, z+t,\, z-t).
@@ -405,10 +409,10 @@ Each requires only $4$ field additions/subtractions and $0$ multiplications. Con
 \[
   \mathcal{F}_6 := \{I_4,\; H_4,\; H_x,\; H_y,\; D_1 H_4,\; D_2 H_4\} \subset \Sp_4(\F_2).
 \]
-Because $H_4, H_x, H_y$ mix coordinates linearly rather than acting diagonally, $\mathcal{F}_6$ generates no abelian sign-flip symmetry on $(P_0,\dots,P_4)$.
+Because $H_4, H_x, H_y$ mix coordinates linearly rather than acting diagonally, $\mathcal{F}_6$ does not induce the abelian sign-flip symmetry on $(P_0,\dots,P_4)$ responsible for Theorem~\ref{thm:diag-molien}.
 
-\begin{theorem}[Multiplication-free involutions and $K=6$ safety modulo $S_4$]
-\label{thm:6frame-safe}
+\begin{theorem}[Multiplication-free involutions and $K=6$ monomial dimension counts modulo $S_4$]
+\label{thm:6frame-dim}
 Over any commutative ring $R$:
 \begin{enumerate}
   \item $H_x$ and $H_y$ are exact multiplication-free projective involutions:
@@ -433,102 +437,146 @@ Over any commutative ring $R$:
 Part~(1) follows immediately from $(x+z)+(x-z) = 2x$ and $(x+z)-(x-z) = 2z$ (and symmetrically for $H_y$). For~(2), degree-$6$ multiples of the degree-$4$ syzygy $S_4$ correspond to degree-$2$ polynomials in $5$ variables, of which there are $\binom{2+4}{4} = \binom{6}{4} = 15$, leaving $210 - 15 = 195 > 128$. For sign-blind degree-$12$ polynomials with even exponent $e_4 = 2(6-j)$ ($0 \le j \le 6$), the remaining degree $2j$ is distributed among the four variables $(P_0, P_1, P_2, P_3)$ in $\binom{2j+3}{3}$ ways, summing to $455 + 286 + 165 + 84 + 35 + 10 + 1 = 1{,}036$.
 \end{proof}
 
-Extending $\mathcal{F}_6$ to the full $15$-coset multiplication-free orbit (combining $H_4, H_x, H_y$ with $D_1, D_2, D_3$; see Section~\ref{sec:bench}) pushes the ambient union dimension to $\binom{19}{4} = 3{,}876$. Table~\ref{tab:2d-modes} contrasts all five $2$D masking regimes against the $N=128$ budget.
+\begin{remark}[Scope of Theorem~\ref{thm:6frame-dim}]
+Theorem~\ref{thm:6frame-dim} establishes algebraic projective-involution identities and monomial-space dimension counts exceeding $N = 128$ (showing that full-basis degree-$6$ linear elimination in $\Sym^6(P_0,\dots,P_4)/(S_4)$, and full-basis ambient even-$P_4$ degree-$12$ linear elimination, are underdetermined from $128$ unlabeled points). It does \emph{not} constitute a formal side-channel security proof against physical power/EM leakage, frame-index distinguishers, or non-monomial algebraic attacks.
+\end{remark}
+
+Extending $\mathcal{F}_6$ to the $15$-element multiplication-free set (combining $H_4, H_x, H_y$ with $D_1, D_2, D_3$; see Section~\ref{sec:bench}) raises the ambient union monomial dimension to $\binom{19}{4} = 3{,}876$. Table~\ref{tab:2d-modes} compares all five $2$D frame regimes against the $N=128$ monomial-elimination threshold.
 
 \begin{table}[htbp]
 \centering
-\caption{Exact algebraic dimensions and single-loop security boundaries ($N=128$ points in \texttt{theta\_DBL\_iter}) across genus-$2$ $\Sp_4(\F_2)$ masking modes.}
+\caption{Algebraic monomial dimensions and single-loop ($N=128$) linear-elimination thresholds across genus-$2$ $\Sp_4(\F_2)$ frame sets. Entries marked ``Dim $>128$'' report only that the union-variety monomial count exceeds $128$ (with $0$ extra \texttt{fp2\_mul}), not a side-channel security guarantee.}
 \label{tab:2d-modes}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.8pt}
 \begin{tabular}{@{}lcccccl@{}}
 \toprule
-Masking Mode & Frames $K$ & Naive Dim & Reduced Dim & Sign-Blind Dim & Break Pts & Status ($N=128$) \\
+Frame Regime & $K$ & Naive Dim & Reduced Dim & Sign-Blind Dim & Elim.\ Pts & Monomial Threshold ($N=128$) \\
 \midrule
-Unmasked / Static $H_4$ & $1$ & $5$ & $5$ & $11$ & $5$--$10$ & \textbf{Broken} \\
-Per-call $\{I_4, H_4\}$ & $2$ & $15$ & $15$ & $46$ & $14$ / $45$ & \textbf{Broken} \\
+Unmasked / Static $H_4$ & $1$ & $5$ & $5$ & $11$ & $4$--$10$ & \textbf{Broken} ($<128$) \\
+Per-call $\{I_4, H_4\}$ & $2$ & $15$ & $15$ & $46$ & $14$ / $45$ & \textbf{Broken} ($<128$) \\
 Diagonal $\langle D_1, D_2, D_3\rangle$ & $8$ & $495$ & $69$ & $69$ & $68$ & \textbf{Broken} (Molien+$S_4$) \\
-Non-abelian $\mathcal{F}_6$ (mult-free) & $6$ & $210$ & $195$ & $1{,}036$ & $>128$ & \textbf{Safe} ($0$ \texttt{fp2\_\allowbreak mul}) \\
-Full mult-free $\Sp_4(\F_2)$ coset & $15$ & $3{,}876$ & $2{,}511$ & $>10^4$ & $\gg 128$ & \textbf{Safe} ($0$ \texttt{fp2\_\allowbreak mul}) \\
+Non-abelian $\mathcal{F}_6$ (mult-free) & $6$ & $210$ & $195$ & $1{,}036$ & --- & Dim $>128$ (count only) \\
+Full mult-free $\Sp_4(\F_2)$ coset & $15$ & $3{,}876$ & $2{,}511$ & $>10^4$ & --- & Dim $>128$ (count only) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Extension to 4D \texttt{SQIsignHD} and Zero-Multiplication $\mathrm{Sp}_8(\mathbb{F}_2)$ Shields}
+\section{General-Dimension $\mathrm{Sp}_{2g}(\mathbb{F}_2)$ Shear Collapse and Partial-Hadamard Transformations in 4D \texttt{SQIsignHD}}
 \label{sec:4d}
 
-Modern \texttt{SQIsignHD} implementations~\cite{SQIsignHD2024} operate on $4$-dimensional principally polarized abelian varieties using $2^4 = 16$ level-$2$ theta coordinates $\theta_a$ indexed by $a = (a_0, a_1, a_2, a_3) \in \{0,1\}^4$. We show that the diagonal symplectic collapse intensifies \emph{exponentially} with dimension $g$, while multiplication-free partial Hadamards scale effortlessly to form a $16$-frame zero-multiplication shield in $4$D.
+Modern \texttt{SQIsignHD} implementations~\cite{SQIsignHD2024} operate on $4$-dimensional principally polarized abelian varieties using $2^4 = 16$ level-$2$ theta coordinates $\theta_a$ indexed by $a = (a_0, a_1, a_2, a_3) \in \{0,1\}^4$. We now establish the general-dimension ($g \ge 1$) symplectic shear characterization and diagonal collapse theorem, specialize it to $g=4$, and prove general-dimension involution and commutativity identities for multiplication-free partial-Hadamard operators.
 
-\subsection{Exact $64\times$ Diagonal Collapse of $\mathrm{Sp}_8(\mathbb{F}_2)$ on Squared Coordinates}
+\subsection{Unipotent Symplectic Shears and General-Dimension Diagonal Collapse}
 
-In arbitrary dimension $g \ge 1$, the diagonal subgroup $\mathcal{D}_g \subset \Sp_{2g}(\F_2)$ consists of the upper-triangular symplectic matrices $\left(\begin{smallmatrix} I_g & B \\ 0 & I_g \end{smallmatrix}\right)$ parameterized by symmetric binary matrices $B \in \Sym_g(\F_2)$, of cardinality $|\mathcal{D}_g| = 2^{g(g+1)/2}$. On level-$2$ theta coordinates $\theta_a$ ($a \in \{0,1\}^g$), $B$ acts by the diagonal phase $i^{a^\top B a}$ ($i^2 = -1$). Splitting the quadratic form into diagonal and off-diagonal sums,
+For any dimension $g \in \mathbb{N}$, define over $\F_2$ the standard $2g \times 2g$ block symplectic form and upper-triangular unipotent shear associated to $S \in \mathrm{Mat}_{g \times g}(\F_2)$:
 \[
-  a^\top B a = \sum_{r=0}^{g-1} B_{rr} a_r + 2 \sum_{0 \le r < s < g} B_{rs} a_r a_s.
+  J_g := \begin{pmatrix} 0 & I_g \\ I_g & 0 \end{pmatrix}, \qquad
+  U_g(S) := \begin{pmatrix} I_g & S \\ 0 & I_g \end{pmatrix}.
 \]
-Squaring each theta coordinate---as occurs immediately in the first stage of every level-$2$ theta doubling formula and in every sign-blind invariant---raises the phase to $(i^{a^\top B a})^2$:
+In level-$2$ theta coordinates $\theta_a$ ($a \in \{0,1\}^g$), a symmetric binary shear matrix $S \in \Sym_g(\F_2)$ acts by the diagonal phase $i^{a^\top S a}$ ($i^2 = -1$). Splitting the quadratic form into diagonal and off-diagonal sums,
+\[
+  a^\top S a = \sum_{r=0}^{g-1} S_{rr} a_r + 2 \sum_{0 \le r < s < g} S_{rs} a_r a_s,
+\]
+squaring each theta coordinate---as occurs immediately in the first stage of every level-$2$ theta doubling formula and in every sign-blind invariant---raises the phase to $(i^{a^\top S a})^2$:
 \[
   \bigl(i^{b_d + 2 \cdot \mathrm{off}}\bigr)^2 = (i^2)^{b_d} (i^4)^{\mathrm{off}} = (-1)^{b_d},
 \]
-erasing all $\binom{g}{2}$ off-diagonal entries of $B$ identically!
+erasing all $\binom{g}{2}$ off-diagonal entries of $S$ identically. The exact group-theoretic structure and fiber cardinality of this collapse hold for every dimension $g$.
 
-\begin{theorem}[Exact $64\times$ diagonal collapse in $4$D \texttt{SQIsignHD}]
+\begin{theorem}[General-dimension $\Sp_{2g}(\F_2)$ shear characterization and diagonal collapse]
 \label{thm:4d-diag-collapse}
-In dimension $g=4$, the diagonal symplectic group $\mathcal{D}_4 \cong \Sym_4(\F_2)$ satisfies
-\[
-  |\mathcal{D}_4| = 2^{4 \cdot 5 / 2} = 1{,}024, \qquad
-  2^4 = 16, \qquad
-  2^{4 \cdot 3 / 2} = 64, \qquad
-  1{,}024 = 16 \times 64.
-\]
-Thus all $1{,}024$ diagonal $\Sp_8(\F_2)$ frames collapse by an exact factor of $64$ down to only $16$ distinct sign patterns on squared level-$2$ theta coordinates $\theta_a^2$ (and act completely trivially on fourth powers $\theta_a^4$).
-\end{theorem}
-
-\begin{proof}
-For $g=4$, $g(g+1)/2 = 10 = 4 + 6 = g + \binom{g}{2}$, so $2^{10} = 2^4 \cdot 2^6 = 16 \cdot 64 = 1{,}024$. Every matrix $B \in \Sym_4(\F_2)$ with identical diagonal $(B_{00}, B_{11}, B_{22}, B_{33})$ produces the identical sign vector $((-1)^{\sum_r B_{rr} a_r})_{a \in \{0,1\}^4}$ on $(\theta_a^2)$, giving $2^4 = 16$ distinct patterns each with kernel fiber $2^6 = 64$.
-\end{proof}
-
-Across dimensions $g = 1, 2, 3, 4$, the diagonal collapse ratio $2^{\binom{g}{2}}$ grows from $1\times$ ($g=1$) and $2\times$ ($g=2$: $8 \to 4$ on squares) to $8\times$ ($g=3$: $64 \to 8$) and $64\times$ ($g=4$: $1{,}024 \to 16$). Exhaustive enumeration of all $1{,}024$ symmetric $4 \times 4$ binary matrices over $\F_{1009}$ confirms exactly $16$ squared-theta patterns; moreover, any diagonal-invariant $4$D quartic relation $\sum_{a} c_a \theta_a^4 = 0$ holds with $100/100$ probability under uniform random $\mathcal{D}_4$ masking (100\% leakage) yet shatters to $0/100$ under per-call partial Hadamard switching.
-
-\subsection{Commuting 4D Partial-Hadamard Involutions and Overhead Bounds}
-
-Let $\mathcal{C}_4 := \{0,1\}^4$ index the $16$ level-$2$ theta coordinates of a $4$-dimensional abelian variety. For each axis $k \in \{0,1,2,3\}$ and $v : \mathcal{C}_4 \to R$ over any commutative ring $R$, define the single-axis butterfly operator $H_k$ (costing $16$ additions/subtractions and $0$ multiplications) by
-\[
-  (H_k v)(a) := \begin{cases}
-    v(a) + v(a \oplus e_k) & \text{if } a_k = 0, \\
-    v(a \oplus e_k) - v(a) & \text{if } a_k = 1,
-  \end{cases}
-\]
-where $e_k$ flips bit $k$. Define the full $16$-point Walsh--Hadamard transform $H_{16} := H_3 \circ H_2 \circ H_1 \circ H_0$.
-
-\begin{theorem}[Commuting $4$D partial-Hadamard involutions and $H_{16}$]
-\label{thm:4d-hadamards}
-Over any commutative ring $R$ and for every $v : \mathcal{C}_4 \to R$:
+For every dimension $g \in \mathbb{N}$:
 \begin{enumerate}
-  \item Each single-axis partial Hadamard is an exact multiplication-free projective involution:
+  \item \emph{(Symplectic shear characterization.)} For every matrix $S \in \mathrm{Mat}_{g \times g}(\F_2)$,
   \[
-    H_k(H_k(v)) = 2 \cdot v \qquad (k \in \{0, 1, 2, 3\}).
+    U_g(S)^\top J_g U_g(S) = J_g \iff S^\top = S.
   \]
-  \item All six pairs commute pointwise: $H_j(H_k(v)) = H_k(H_j(v))$ for all $0 \le j < k \le 3$. Consequently, $\langle H_0, H_1, H_2, H_3\rangle$ generates a $16$-element multiplication-free masking group in $\mathrm{PGL}_{16}(R)$ (within $\Sp_8(\F_2)$), and the full transform satisfies
-  \[
-    H_{16}(H_{16}(v)) = 16 \cdot v.
-  \]
+  \item \emph{(Exact cardinalities and surjective diagonal projection.)} Let $\Sym_g(\F_2) := \{S \in \mathrm{Mat}_{g \times g}(\F_2) : S^\top = S\}$ and $\Sym_g^0(\F_2) := \{S \in \Sym_g(\F_2) : \mathrm{diag}(S) = 0\}$. Then
+  \begin{align*}
+    |\Sym_g(\F_2)| &= 2^{g(g+1)/2}, &
+    |\Sym_g^0(\F_2)| &= 2^{g(g-1)/2}, \\
+    |\Sym_g(\F_2)| &= |\F_2^g| \cdot |\Sym_g^0(\F_2)|,
+  \end{align*}
+  and the diagonal projection $\mathrm{diag} : \Sym_g(\F_2) \to \F_2^g$, $S \mapsto (S_{00}, \dots, S_{g-1,g-1})$, is surjective.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-For~(1), if $a_k = 0$, then $(H_k(H_k v))(a) = (v(a) + v(a \oplus e_k)) + (v(a) - v(a \oplus e_k)) = 2 v(a)$; if $a_k = 1$, then $(v(a \oplus e_k) + v(a)) - (v(a \oplus e_k) - v(a)) = 2 v(a)$. For~(2), since $H_j$ and $H_k$ ($j \neq k$) act on disjoint coordinate axes, expanding both compositions on the four bit states $(a_j, a_k) \in \{0,1\}^2$ yields the identical signed sum over $\{a,\, a \oplus e_j,\, a \oplus e_k,\, a \oplus e_j \oplus e_k\}$. Applying pairwise commutativity to $H_{16}^2 = H_3 H_2 H_1 H_0 H_3 H_2 H_1 H_0$ groups identical factors into $H_3^2 H_2^2 H_1^2 H_0^2 = 2^4 I_{16} = 16 I_{16}$.
+For~(1), block matrix multiplication over $\F_2$ yields
+\[
+  U_g(S)^\top J_g U_g(S)
+  = \begin{pmatrix} I_g & 0 \\ S^\top & I_g \end{pmatrix}
+    \begin{pmatrix} 0 & I_g \\ I_g & 0 \end{pmatrix}
+    \begin{pmatrix} I_g & S \\ 0 & I_g \end{pmatrix}
+  = \begin{pmatrix} 0 & I_g \\ I_g & S + S^\top \end{pmatrix},
+\]
+which equals $J_g$ if and only if $S + S^\top = 0$. Over $\F_2$, $a + b = 0 \iff b = a$, so $S + S^\top = 0 \iff S^\top = S$.
+
+For~(2), restricting a symmetric matrix to its upper triangle $\{(r,s) \in \{0,\dots,g-1\}^2 : r \le s\}$ gives a bijection $\Sym_g(\F_2) \simeq (\{r \le s\} \to \F_2)$, and restricting a zero-diagonal symmetric matrix to its strictly upper triangle $\{r < s\}$ gives a bijection $\Sym_g^0(\F_2) \simeq (\{r < s\} \to \F_2)$. Partitioning $\{0,\dots,g-1\}^2$ into $\{r < s\}$, $\{r = s\}$, and $\{s < r\}$ yields $2|\{r < s\}| + g = g^2$ and $|\{r \le s\}| = |\{r < s\}| + g$, hence $|\{r < s\}| = g(g-1)/2$ and $|\{r \le s\}| = g(g+1)/2$, establishing the two cardinality formulas and their product factorization with $|\F_2^g| = 2^g$. Finally, for any $d \in \F_2^g$, the diagonal matrix $\mathrm{diag}(d)$ is symmetric and maps to $d$, proving surjectivity.
 \end{proof}
 
-\begin{proposition}[$4$D union-variety thresholds and zero-multiplication cost bounds]
-\label{prop:4d-thresholds}
-Consider a $4$D invariant space with $m = 6$ generators over an $N = 128$-step doubling loop, and let a $4$D level-$2$ theta doubling cost $32$ multiplications/squarings (at $10$ add-equivalent units each) plus $64$ additions, totaling $32 \cdot 10 + 64 = 384$ add-equivalent units. Then:
+\begin{corollary}[Exact $64\times$ diagonal collapse in $4$D \texttt{SQIsignHD}]
+\label{cor:4d-diag-collapse}
+Specializing Theorem~\ref{thm:4d-diag-collapse} to $g = 4$ gives
+\[
+  |\Sym_4(\F_2)| = 2^{4 \cdot 5 / 2} = 1{,}024, \quad
+  |\F_2^4| = 2^4 = 16, \quad
+  |\Sym_4^0(\F_2)| = 2^{4 \cdot 3 / 2} = 64, \quad
+  1{,}024 = 16 \times 64.
+\]
+Thus all $1{,}024$ unipotent diagonal $\Sp_8(\F_2)$ shears collapse by an exact factor of $64$ onto $16$ distinct sign patterns on squared level-$2$ theta coordinates $\theta_a^2$ (and act completely trivially on fourth powers $\theta_a^4$).
+\end{corollary}
+
+Across dimensions $g = 1, 2, 3, 4$, the diagonal collapse ratio $2^{g(g-1)/2}$ grows from $1\times$ ($g=1$) and $2\times$ ($g=2$: $8 \to 4$ on squares) to $8\times$ ($g=3$: $64 \to 8$) and $64\times$ ($g=4$: $1{,}024 \to 16$). Exhaustive enumeration of all $1{,}024$ symmetric $4 \times 4$ binary matrices over $\F_{1009}$ confirms exactly $16$ squared-theta patterns; moreover, any diagonal-invariant $4$D quartic relation $\sum_{a} c_a \theta_a^4 = 0$ holds with $100/100$ probability under uniform random $\mathcal{D}_4$ masking yet vanishes $0/100$ times under per-call partial-Hadamard switching.
+
+\subsection{General-Dimension Partial-Hadamard Involutions and 4D Cost Estimates}
+
+For any dimension $g \in \mathbb{N}$ and any commutative ring $R$, let $\mathcal{C}_g := \{0,1\}^g$ index the $2^g$ level-$2$ theta coordinates. For each axis $k \in \{0,\dots,g-1\}$ and vector $v : \mathcal{C}_g \to R$, define the multiplication-free single-axis partial-Hadamard butterfly $H_k$ (costing $2^g$ additions/subtractions and $0$ multiplications) by
+\[
+  (H_k v)(x) := \begin{cases}
+    v(x[k \mapsto 0]) + v(x[k \mapsto 1]) & \text{if } x_k = 0, \\
+    v(x[k \mapsto 0]) - v(x[k \mapsto 1]) & \text{if } x_k = 1,
+  \end{cases}
+\]
+where $x[k \mapsto b]$ updates coordinate $k$ of $x$ to $b$. At $g=4$, define the full $16$-point Walsh--Hadamard transform $H_{16} := H_3 \circ H_2 \circ H_1 \circ H_0$.
+
+\begin{theorem}[General-dimension commuting partial-Hadamard involutions]
+\label{thm:4d-hadamards}
+For every dimension $g \in \mathbb{N}$, every commutative ring $R$, all axes $j, k \in \{0,\dots,g-1\}$, and every vector $v : \mathcal{C}_g \to R$:
 \begin{enumerate}
-  \item The $K$-frame union-variety monomial dimension $\binom{K + 5}{5}$ exhibits a sharp threshold between $K = 4$ and $K = 5$, while the $16$-frame group $\langle H_0, H_1, H_2, H_3\rangle$ exceeds $N = 128$ by over $158\times$:
+  \item Each single-axis partial Hadamard is an exact multiplication-free projective involution:
+  \[
+    H_k(H_k(v)) = 2 \cdot v.
+  \]
+  \item All pairs commute pointwise across all $g$ axes:
+  \[
+    H_j(H_k(v)) = H_k(H_j(v)).
+  \]
+  \item In particular, for $g = 4$, the full $16$-point transform satisfies $H_{16}(H_{16}(v)) = 16 \cdot v$ over every commutative ring $R$. Moreover, whenever $2 \in R^\times$ and $R \neq 0$ (in particular, over any field $K$ with $\mathrm{char}\,K \neq 2$), $H_0, H_1, H_2, H_3$ are invertible and generate a $16$-element commuting multiplication-free subgroup in $\mathrm{PGL}_{16}(R)$ (within the projective representation of $\Sp_8(\F_2)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), if $x_k = 0$, then $x[k \mapsto 0] = x$ and
+\[
+  (H_k(H_k v))(x)
+  = \bigl(v(x) + v(x[k \mapsto 1])\bigr) + \bigl(v(x) - v(x[k \mapsto 1])\bigr)
+  = 2 v(x);
+\]
+if $x_k = 1$, then $x[k \mapsto 1] = x$ and $(v(x[k \mapsto 0]) + v(x)) - (v(x[k \mapsto 0]) - v(x)) = 2 v(x)$. For~(2), the case $j = k$ is trivial; for $j \neq k$, updating coordinates $j$ and $k$ commutes, so expanding both compositions on the four states $(x_j, x_k) \in \{0,1\}^2$ produces the identical signed sum over $\{x[j \mapsto b_1, k \mapsto b_2] : b_1, b_2 \in \{0,1\}\}$. For~(3), applying pairwise commutativity at $g = 4$ groups identical factors in $H_{16}^2 = H_3 H_2 H_1 H_0 H_3 H_2 H_1 H_0$ into $H_3^2 H_2^2 H_1^2 H_0^2 = 2^4 I_{16} = 16 I_{16}$ over every commutative ring $R$. When $2 \in R^\times$ and $R \neq 0$, each $H_k$ is invertible with inverse $2^{-1} H_k$, and for each subset $S \subseteq \{0,1,2,3\}$ the image $(\prod_{k \in S} H_k)(e_0)$ of the standard basis vector $e_0$ is supported precisely on $\{x \in \{0,1\}^4 : x_j = 0\ \forall j \notin S\}$ with nonzero entries $\pm 1$, so the $16$ products have pairwise distinct supports and are pairwise projectively distinct in $\mathrm{PGL}_{16}(R)$.
+\end{proof}
+
+\begin{proposition}[$4$D union-variety monomial counts and analytical add-equivalent cost estimates]
+\label{prop:4d-thresholds}
+Consider a $4$D invariant space with $m = 6$ generators over an $N = 128$-step doubling loop, and model one $4$D level-$2$ theta doubling by an analytical operation count of $32$ multiplications/squarings (weighted at $10$ add-equivalent units each) plus $64$ additions, totaling $32 \cdot 10 + 64 = 384$ add-equivalent units. Then:
+\begin{enumerate}
+  \item \emph{(Combinatorial monomial counts.)} The ambient $K$-frame union-variety monomial dimension $\binom{K + 5}{5}$ crosses $N = 128$ between $K = 4$ and $K = 5$, while $K = 16$ exceeds $N = 128$ by over $158\times$:
   \[
     \binom{9}{5} = 126 < 128 < 252 = \binom{10}{5}, \qquad
     \binom{21}{5} = 20{,}349.
   \]
-  \item Single-axis switching $H_k$ ($+16$ additions, $0$ multiplications) adds $16/384 \approx 4.2\% < 5\%$ overhead, and two-axis switching $H_a H_b$ ($+32$ additions, $0$ multiplications) adds $32/384 \approx 8.3\% < 9\%$ overhead.
+  \item \emph{(Analytical operation-cost estimates.)} Under this $384$-unit add-equivalent model, single-axis switching $H_k$ ($+16$ additions, $0$ multiplications) has estimated cost $16/384 \approx 4.2\% < 5\%$, and two-axis switching $H_a H_b$ ($+32$ additions, $0$ multiplications) has estimated cost $32/384 \approx 8.3\% < 9\%$.
 \end{enumerate}
 \end{proposition}
 
@@ -536,109 +584,113 @@ Consider a $4$D invariant space with $m = 6$ generators over an $N = 128$-step d
 Direct arithmetic: $\binom{9}{5} = 126 < 128 < 252 = \binom{10}{5}$, $\binom{21}{5} = 20{,}349$, $32 \cdot 10 + 64 = 384$, $16 \cdot 100 = 1{,}600 < 1{,}920 = 5 \cdot 384$, and $32 \cdot 100 = 3{,}200 < 3{,}456 = 9 \cdot 384$.
 \end{proof}
 
-Table~\ref{tab:4d-summary} summarizes the $4$D $\Sp_8(\F_2)$ boundaries. Unlike $g=2$, where $H_4$ alone yields only $2$ frames and non-abelian compositions $D_j H_4$ are needed to reach $K=6$, in $g=4$ the four orthogonal partial-Hadamard axes $H_0, H_1, H_2, H_3$ already provide $2^4 = 16$ distinct coordinate-mixing frames without touching diagonal $i$-rotations at all.
+\begin{remark}[Scope of Theorem~\ref{thm:4d-hadamards} and Proposition~\ref{prop:4d-thresholds}]
+Theorem~\ref{thm:4d-hadamards} and Proposition~\ref{prop:4d-thresholds} establish algebraic involution/commutativity identities, combinatorial monomial-space dimension counts, and analytical add-equivalent operation-cost estimates (distinct from the measured $2$D C99 execution times of Section~\ref{sec:bench}). They do not provide a formal side-channel security proof.
+\end{remark}
+
+Table~\ref{tab:4d-summary} summarizes the $4$D $\Sp_8(\F_2)$ shear collapse alongside the partial-Hadamard monomial counts and analytical cost estimates.
 
 \begin{table}[htbp]
 \centering
-\caption{Dimension-$4$ \texttt{SQIsignHD} $\Sp_8(\F_2)$ masking collapse vs.\ zero-multiplication partial-Hadamard shields ($m=6$ invariant generators, $N=128$ doublings).}
+\caption{Dimension-$4$ \texttt{SQIsignHD} $\Sp_8(\F_2)$ shear collapse vs.\ multiplication-free partial-Hadamard monomial counts and \emph{estimated} add-equivalent costs ($m=6$ invariant generators, $N=128$ doublings; algebraic counts and cost estimates only, not a security proof).}
 \label{tab:4d-summary}
 \scriptsize
 \renewcommand{\arraystretch}{1.35}
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.8pt}
 \begin{tabular}{@{}lccccl@{}}
 \toprule
-4D Masking Regime & Frames $K$ & Union Dim & Extra \texttt{fp2\_\allowbreak mul} & Cost & Verdict ($N=128$) \\
+4D Frame Regime & $K$ & Union Dim & Extra Mul & Est.\ Cost & Threshold ($N=128$) \\
 \midrule
-Diagonal $\Sym_4(\F_2)$ (on $\theta_a^2$) & $1{,}024 \to 16$ & $64\times$ collapse & $0$ & negligible & \textbf{Broken} ($100\%$ quartic leak) \\
+Diagonal $\Sym_4(\F_2)$ ($\theta_a^2$) & $1{,}024 \to 16$ & $64\times$ collapse & $0$ & negligible & \textbf{Broken} ($100\%$ leak) \\
 $4$-frame subset of $\langle H_k\rangle$ & $4$ & $\binom{9}{5} = 126$ & $0$ & $+4.2\%$ & \textbf{Broken} ($126 < 128$) \\
-$5$-frame subset of $\langle H_k\rangle$ & $5$ & $\binom{10}{5} = 252$ & $0$ & $+4.2\%$--$8.3\%$ & \textbf{Safe} ($252 > 128$) \\
-Full $16$-frame $\langle H_0, H_1, H_2, H_3\rangle$ & $16$ & $\binom{21}{5} = 20{,}349$ & $0$ & $<5\%$ / $<9\%$ & \textbf{Safe} ($158\times$ margin) \\
+$5$-frame subset of $\langle H_k\rangle$ & $5$ & $\binom{10}{5} = 252$ & $0$ & $+4.2$--$8.3\%$ & Dim $>128$ (count only) \\
+$16$-frame $\langle H_0,\dots,H_3\rangle$ & $16$ & $\binom{21}{5} = 20{,}349$ & $0$ & $<5\%$ / $<9\%$ & Dim $>128$ ($158\times$; count only) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Constant-Time C99 Benchmark and Side-Channel Validation}
+\section{C99 Execution-Time Benchmark and Core-Arithmetic Timing Experiment}
 \label{sec:bench}
 
-To evaluate the real-world cost of per-doubling $\Sp_4(\F_2)$ masking at NIST Level~I prime width, we implemented a standalone C99 benchmark (\texttt{sqisign\_\allowbreak sp4\_\allowbreak bench.c}) targeting a $256$-bit prime $p = 5 \cdot 2^{248} - 1 \equiv 3 \pmod 4$ represented in $4 \times 64$-bit Montgomery limbs ($\F_{p^2} = \F_p[i]$, $i^2 = -1$).
+To measure the concrete execution-time overhead of per-doubling $\Sp_4(\F_2)$ frame transformations at NIST Level~I prime width---distinct from the analytical operation-cost estimates of Section~\ref{sec:4d}---we implemented a standalone C99 timing benchmark (\texttt{sqisign\_\allowbreak sp4\_\allowbreak bench.c}) targeting a $256$-bit prime $p = 5 \cdot 2^{248} - 1 \equiv 3 \pmod 4$ represented in $4 \times 64$-bit Montgomery limbs ($\F_{p^2} = \F_p[i]$, $i^2 = -1$). We emphasize that this section reports an \emph{execution-time experiment} only: it measures wall-clock runtime overhead and core-arithmetic timing variation, and does \emph{not} capture or validate physical power or electromagnetic side-channel traces.
 
-\subsection{Arithmetic Architecture and Measured Overheads}
+\subsection{Arithmetic Architecture and Measured Execution-Time Overheads}
 
 The core prime-field layer implements branchless constant-time addition, subtraction, negation, conditional subtraction of $p$ (matching \texttt{fp\_\allowbreak generic.c} in \texttt{SQIsign/the-sqisign}), and $4$-limb CIOS Montgomery multiplication. Over $\F_{p^2}$, \texttt{fp2\_\allowbreak mul} uses Karatsuba ($3$ \texttt{fp\_\allowbreak mul}) and \texttt{fp2\_\allowbreak sqr} uses $(a+b)(a-b) + 2abi$ ($2$ \texttt{fp\_\allowbreak mul}). One \texttt{SQIsign2D} doubling step (\texttt{theta\_\allowbreak dbl\_\allowbreak core}) performs $8$ \texttt{fp2\_\allowbreak sqr}, $6$ \texttt{fp2\_\allowbreak mul} (three dual-null and three primal-null constants normalized to $x=1$), and two $H_4$ butterflies. Multiplication-free $i$-rotations (\texttt{fp2\_\allowbreak mul\_\allowbreak i}, \texttt{fp2\_\allowbreak mul\_\allowbreak neg\_\allowbreak i}) execute solely by swapping limbs and negating.
 
-All five masking modes run $4{,}000$ repetitions of a $128$-step \texttt{theta\_\allowbreak DBL\_\allowbreak iter} loop ($512{,}000$ theta doublings per mode, compiled with \texttt{clang -O3 -Wall -Wextra -Werror}), unmasking the previous frame before \texttt{theta\_\allowbreak dbl\_\allowbreak core} and re-masking the output into a fresh random frame afterward. For Mode~4 ($K=15$), the $15$ multiplication-free frames are
+All five frame modes run $4{,}000$ repetitions of a $128$-step \texttt{theta\_\allowbreak DBL\_\allowbreak iter} loop ($512{,}000$ theta doublings per mode, compiled with \texttt{clang -O3 -Wall -Wextra -Werror}), unmasking the previous frame before \texttt{theta\_\allowbreak dbl\_\allowbreak core} and re-masking the output into a fresh random frame afterward. For Mode~4 ($K=15$), the $15$ multiplication-free frames are
 \begin{align*}
   &I_4,\; H_4,\; H_x,\; H_y,\; D_1 H_4,\; D_2 H_4,\; D_1 H_x,\; D_2 H_y, \\
   &D_3 H_4,\; D_1 D_2 H_4,\; D_1 D_3 H_4,\; D_2 D_3 H_4,\; H_4 D_1 H_4,\; H_4 D_2 H_4,\; H_4 D_3 H_4,
 \end{align*}
-whose first $6$ entries form $\mathcal{F}_6$ (Mode~3). After canonicalizing back to the primal frame, every mode is checked for exact projective equality against the unmasked baseline via cross-products $x_1 y_2 = y_1 x_2$, $x_1 z_2 = z_1 x_2$, $x_1 t_2 = t_1 x_2$. Table~\ref{tab:c-bench} reports the reference benchmark numbers.
+whose first $6$ entries form $\mathcal{F}_6$ (Mode~3). After canonicalizing back to the primal frame, every mode is checked for exact projective equality against the unmasked baseline via cross-products $x_1 y_2 = y_1 x_2$, $x_1 z_2 = z_1 x_2$, $x_1 t_2 = t_1 x_2$. Table~\ref{tab:c-bench} reports the measured execution-time overheads alongside the algebraic monomial dimensions from Section~\ref{sec:molien}.
 
 \begin{table}[htbp]
 \centering
-\caption{Compiled $256$-bit NIST-I $\F_{p^2}$ C99 benchmark across a $128$-step \texttt{theta\_DBL\_iter} loop ($512{,}000$ doublings per mode, $0$ extra \texttt{fp2\_mul} in all masked modes, exact projective equivalence verified).}
+\caption{Compiled $256$-bit NIST-I $\F_{p^2}$ C99 execution-time benchmark across a $128$-step \texttt{theta\_DBL\_iter} loop ($512{,}000$ doublings per mode, $0$ extra \texttt{fp2\_mul} in all masked modes, exact projective equivalence verified). Columns 3--4 report measured execution-time overheads; the final column reports algebraic monomial counts from Section~\ref{sec:molien} only (not a power/EM security validation).}
 \label{tab:c-bench}
 \scriptsize
-\setlength{\tabcolsep}{2.8pt}
+\setlength{\tabcolsep}{2.6pt}
 \begin{tabular}{@{}lccccl@{}}
 \toprule
-Mode & $K$ & vs.\ Unmasked & vs.\ $K=2$ & \texttt{proj\_\allowbreak eq} & Security ($N=128$) \\
+Mode & $K$ & vs.\ Unmasked & vs.\ $K=2$ & \texttt{proj\_\allowbreak eq} & Monomial Dim ($N=128$) \\
 \midrule
-Mode 0: Unmasked baseline & $1$ & $+0.0\%$ & --- & \texttt{OK} & \textbf{Broken} ($5$--$9$ pts) \\
+Mode 0: Unmasked baseline & $1$ & $+0.0\%$ & --- & \texttt{OK} & \textbf{Broken} ($4$--$10$ pts) \\
 Mode 1: Per-call $\{I_4, H_4\}$ & $2$ & $+29.3\%$ & $+0.0\%$ & \texttt{OK} & \textbf{Broken} ($14$ / $45$ pts) \\
 Mode 2: Diagonal $\langle D_1, D_2, D_3\rangle$ & $8$ & $+1.8\%$ & $-21.3\%$ & \texttt{OK} & \textbf{Broken} ($68$ pts, Molien+$S_4$) \\
-Mode 3: Non-abelian $\mathcal{F}_6 + (\pm 1)^4$ & $6$ & $\mathbf{+36.4\%}$ & $\mathbf{+5.5\%}$ & \texttt{OK} & \textbf{Safe} ($195$ / $1{,}036$) \\
-Mode 4: Full mult-free $\Sp_4(\F_2) + (\pm 1)^4$ & $15$ & $\mathbf{+45.4\%}$ & $+12.5\%$ & \texttt{OK} & \textbf{Safe} ($3{,}876$) \\
+Mode 3: Non-abelian $\mathcal{F}_6 + (\pm 1)^4$ & $6$ & $\mathbf{+36.4\%}$ & $\mathbf{+5.5\%}$ & \texttt{OK} & Dim $195$ / $1{,}036$ ($>128$) \\
+Mode 4: Mult-free $\Sp_4(\F_2) + (\pm 1)^4$ & $15$ & $\mathbf{+45.4\%}$ & $+12.5\%$ & \texttt{OK} & Dim $3{,}876$ ($>128$) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The central engineering takeaway is visible immediately in Table~\ref{tab:c-bench}: once an embedded implementation already pays the unmask/re-mask butterfly cost of per-call $K=2$ $\{I_4, H_4\}$ switching (which fails in $14$--$45$ points), upgrading to the algebraically safe non-abelian $K=6$ shield $\mathcal{F}_6$ costs only $+5.5\%$ incremental runtime ($+36.4\%$ vs.\ unmasked), and upgrading to the full $15$-coset orbit costs $+45.4\%$ vs.\ unmasked---all with zero extra $\F_{p^2}$ multiplications.
+The central engineering observation in Table~\ref{tab:c-bench} is that once an implementation pays the unmask/re-mask butterfly runtime cost of per-call $K=2$ $\{I_4, H_4\}$ switching (which collapses in $14$--$45$ points), moving to the non-abelian $K=6$ frame set $\mathcal{F}_6$ (whose reduced monomial dimension exceeds $N=128$) adds only $+5.5\%$ incremental measured execution time ($+36.4\%$ vs.\ unmasked), and moving to the $15$-element set adds $+45.4\%$ vs.\ unmasked---all with zero extra $\F_{p^2}$ multiplications.
 
-\subsection{Static Taint Audit and Welch $t$-Test Constant-Time Validation}
+\subsection{Static Control-Flow Audit and Core-Arithmetic Timing Experiment}
 \label{subsec:ct-audit}
 
-To verify that our C99 core arithmetic introduces no timing leaks, we subjected \texttt{sqisign\_\allowbreak sp4\_\allowbreak bench.c} to both static control-flow auditing and an interleaved fixed-vs.-random Welch $t$-test timing harness (following the TVLA / \texttt{dudect} methodology~\cite{TVLA2011}):
+To check whether the core C99 doubling arithmetic introduces data-dependent execution-time variations, we subjected \texttt{sqisign\_\allowbreak sp4\_\allowbreak bench.c} to static control-flow inspection and an interleaved fixed-vs.-random Welch $t$-test \emph{timing} harness (adapting the Welch $t$-test statistic of~\cite{TVLA2011} strictly to execution time rather than power/EM traces):
 \begin{enumerate}
-  \item \textbf{Static audit (16 core secret-arithmetic functions):} Automated inspection of \texttt{fp\_\allowbreak csub\_\allowbreak p}, \texttt{fp\_\allowbreak add}, \texttt{fp\_\allowbreak sub}, \texttt{fp\_\allowbreak neg}, \texttt{fp\_\allowbreak mul}, \texttt{fp2\_\allowbreak add}, \texttt{fp2\_\allowbreak sub}, \texttt{fp2\_\allowbreak neg}, \texttt{fp2\_\allowbreak mul\_\allowbreak i}, \texttt{fp2\_\allowbreak mul\_\allowbreak neg\_\allowbreak i}, \texttt{fp2\_\allowbreak mul}, \texttt{fp2\_\allowbreak sqr}, \texttt{apply\_\allowbreak H4}, \texttt{apply\_\allowbreak Hx}, \texttt{apply\_\allowbreak Hy}, and \texttt{theta\_\allowbreak dbl\_\allowbreak core} confirms $0$ secret-dependent branches, $0$ secret-indexed lookup tables, $0$ division/modulo instructions, and $0$ floating-point operations.
-  \item \textbf{Live interleaved timing test ($N = 1{,}600$ trials):} Running $16$ consecutive calls of \texttt{theta\_\allowbreak dbl\_\allowbreak core} on randomly interleaved Class-0 (all-zero fixed point) vs.\ Reference (uniform random $\F_{p^2}^4$ point) inputs, applying $16$-neighbor local median detrending and $90\%$ trimming, yields a Welch $t$-statistic of
+  \item \textbf{Static control-flow audit (16 core secret-arithmetic functions):} Automated inspection of \texttt{fp\_\allowbreak csub\_\allowbreak p}, \texttt{fp\_\allowbreak add}, \texttt{fp\_\allowbreak sub}, \texttt{fp\_\allowbreak neg}, \texttt{fp\_\allowbreak mul}, \texttt{fp2\_\allowbreak add}, \texttt{fp2\_\allowbreak sub}, \texttt{fp2\_\allowbreak neg}, \texttt{fp2\_\allowbreak mul\_\allowbreak i}, \texttt{fp2\_\allowbreak mul\_\allowbreak neg\_\allowbreak i}, \texttt{fp2\_\allowbreak mul}, \texttt{fp2\_\allowbreak sqr}, \texttt{apply\_\allowbreak H4}, \texttt{apply\_\allowbreak Hx}, \texttt{apply\_\allowbreak Hy}, and \texttt{theta\_\allowbreak dbl\_\allowbreak core} confirms $0$ secret-dependent branches, $0$ secret-indexed lookup tables, $0$ division/modulo instructions, and $0$ floating-point operations.
+  \item \textbf{Core-arithmetic interleaved timing test ($N = 1{,}600$ trials):} Measuring execution time over $16$ consecutive calls of \texttt{theta\_\allowbreak dbl\_\allowbreak core} on randomly interleaved Class-0 (all-zero fixed point) vs.\ Reference (uniform random $\F_{p^2}^4$ point) inputs, applying $16$-neighbor local median detrending and $90\%$ trimming, yields a Welch $t$-statistic of
   \[
-    t_{\mathrm{core}} = -0.06 \quad (|t| < 4.5,\;\text{PASS}),
+    t_{\mathrm{core}} = -0.06 \quad (|t| < 4.5,\;\text{no timing difference detected}),
   \]
-  calibrated against a positive timing control (a planted $1$-bit secret-dependent loop in the same harness) that fails decisively at
+  calibrated against a positive timing control (a planted $1$-bit secret-dependent loop in the same timing harness) that triggers decisively at
   \[
-    t_{\mathrm{ctrl}} = -30.99 \quad (|t| \gg 4.5,\;\text{DIFFERS}).
+    t_{\mathrm{ctrl}} = -30.99 \quad (|t| \gg 4.5,\;\text{timing difference detected}).
   \]
 \end{enumerate}
 
-\begin{remark}[Production hardening of the mask dispatcher]
-Our static audit explicitly flags the benchmark's \emph{ephemeral random frame dispatcher} (\texttt{apply\_\allowbreak signs}, \texttt{apply\_\allowbreak frame\_\allowbreak fwd}, \texttt{apply\_\allowbreak frame\_\allowbreak inv}, and \texttt{r \% 6}, \texttt{r \% 15} in \texttt{run\_\allowbreak mode}) as containing data-dependent branches and modulo reductions on the random mask index \texttt{frame\_\allowbreak id}. While \texttt{frame\_\allowbreak id} is fresh ephemeral randomness independent of the secret key, leaking \texttt{frame\_\allowbreak id} through timing would allow an adversary to partition leaked traces by frame and collapse a $K$-frame union back to $K=1$. Production embedded implementations must therefore lower frame selection to rejection-free sampling (e.g., $K=8$ non-abelian frames or masked bit-selection) and constant-time \texttt{fp2\_\allowbreak select} multiplexers, so that neither the secret point nor the active frame index induces branch or timing variations.
+\begin{remark}[Scope of the timing experiment and production hardening of the mask dispatcher]
+The Welch $t$-test above measures execution time of \texttt{theta\_\allowbreak dbl\_\allowbreak core} only; it does not evaluate power or electromagnetic leakage. Moreover, our static audit explicitly flags the benchmark's \emph{ephemeral random frame dispatcher} (\texttt{apply\_\allowbreak signs}, \texttt{apply\_\allowbreak frame\_\allowbreak fwd}, \texttt{apply\_\allowbreak frame\_\allowbreak inv}, and \texttt{r \% 6}, \texttt{r \% 15} in \texttt{run\_\allowbreak mode}) as containing data-dependent branches and modulo reductions on the random mask index \texttt{frame\_\allowbreak id}. While \texttt{frame\_\allowbreak id} is fresh ephemeral randomness independent of the secret key, leaking \texttt{frame\_\allowbreak id} through timing or power traces would allow an adversary to partition leaked points by frame and collapse a $K$-frame union back to $K=1$. Any production deployment must therefore lower frame selection to rejection-free sampling (e.g., $K=8$ non-abelian frames or masked bit-selection) and constant-time \texttt{fp2\_\allowbreak select} multiplexers, and undergo dedicated physical power/EM evaluation on target hardware.
 \end{remark}
 
 \section{Lean 4 Formalization and Verification Manifest}
 \label{sec:lean}
 
-Every algebraic identity, invariance law, involution, universal syzygy, and combinatorial threshold in Sections~\ref{sec:blind}--\ref{sec:4d} is machine-verified in the standalone Lean~4 repository~\cite{Sussman2026Lean}
+The algebraic identities, invariance laws, universal syzygy, general-dimension $\Sp_{2g}(\F_2)$ shear and partial-Hadamard theorems, and combinatorial arithmetic counts in Sections~\ref{sec:blind}--\ref{sec:4d} are machine-verified in the standalone Lean~4 repository~\cite{Sussman2026Lean}
 \begin{center}
   \url{https://github.com/jacobalansussman/sqisign-symplectic-masking}
 \end{center}
-pinned to Lean~\texttt{v4.37.1} and Mathlib commit \texttt{58f6e1ab} (full SHA pinned in \texttt{lakefile.toml}). The formalization comprises $4$ library modules containing $19$ proved theorems, together with a top-level \texttt{SQIsignMasking} export certifying $7$ standalone \emph{Challenge} theorems whose types contain \emph{zero custom definitions} (verified mechanically against \texttt{Challenge.lean} via \texttt{Compare.lean} and \texttt{comparator.json}).
+pinned to Lean~\texttt{v4.37.1} and Mathlib commit \texttt{58f6e1ab} (full SHA pinned in \texttt{lakefile.toml}). \textbf{Formalization scope:} the Lean~4 package certifies \emph{only} these $22$ algebraic and combinatorial theorems across $5$ library modules; it does \emph{not} formalize the side-channel security interpretation, power/EM leakage models, finite-field linear-algebra attack scripts, or C99 timing measurements of Section~\ref{sec:bench}.
 
-All library modules satisfy strict zero-cheat verification:
+The top-level \texttt{SQIsignMasking} module exports $7$ headline \emph{Challenge} theorems specified in \texttt{Challenge.lean} and configured for Palomar Comparator via \texttt{comparator.json}, with axiom auditing and fresh kernel replay via \texttt{Compare.lean}: four zero-custom-definition algebraic Kummer theorems (\textbf{\#1}--\textbf{\#4}) and three general-dimension symplectic-shear and partial-Hadamard theorems (\textbf{\#5}--\textbf{\#7}) defined identically in \texttt{Challenge.lean} and \texttt{SQIsignMasking} using standard Mathlib \texttt{Matrix.fromBlocks}, \texttt{ZMod 2}, \texttt{Fintype.card}, and \texttt{Function.update}. All library modules satisfy strict zero-cheat verification (reproducible end-to-end via \texttt{scripts/verify.sh}):
 \begin{enumerate}
   \item Zero \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_\allowbreak by}, or \texttt{native\_\allowbreak decide} across all implementation modules (the sole \texttt{sorry} placeholders reside strictly in the unproved specification file \texttt{Challenge.lean}).
   \item Clean compilation under \texttt{\small lake env lean} with strict flags \texttt{\small -DautoImplicit=false} and \texttt{\small -DwarningAsError=true}.
-  \item \texttt{\#print axioms} on all theorems uses only standard Lean kernel axioms \texttt{[propext, Classical.choice, Quot.sound]} (or empty subsets for pure \texttt{ring}/\texttt{decide} proofs).
+  \item \texttt{\#print axioms} in \texttt{Compare.lean} on all $7$ Challenge theorems uses only standard Lean kernel axioms \texttt{[propext, Classical.choice, Quot.sound]} (or subsets thereof), and an automated Lean metaprogram in \texttt{scripts/verify.sh} checks exact structural \texttt{Expr} equality via \texttt{Lean.importModules} between \texttt{Challenge} and \texttt{SQIsignMasking} on all $7$ theorem types and $3$ helper definitions.
   \item Independent fresh kernel replay via \texttt{lake env leanchecker --verbose --fresh Compare} exits $0$.
 \end{enumerate}
 
-Table~\ref{tab:lean-manifest} maps each theorem of this manuscript to its exact Lean~4 module, theorem identifier, and Challenge interface status.
+Table~\ref{tab:lean-manifest} maps each algebraic or combinatorial theorem of this manuscript to its exact Lean~4 module, theorem identifier, and Challenge interface status.
 
 \begin{table}[htbp]
 \centering
-\caption{Lean~4 formalization manifest (\texttt{v4.37.1}, Mathlib \texttt{58f6e1ab}): $4$ library modules, $19$ proved theorems, including all $7$ zero-custom-definition Challenge theorems in \texttt{SQIsignMasking}.}
+\caption{Lean~4 formalization manifest (\texttt{v4.37.1}, Mathlib \texttt{58f6e1ab}): $5$ library modules, $22$ proved algebraic/combinatorial theorems, including all $7$ headline Challenge theorems in \texttt{SQIsignMasking}.}
 \label{tab:lean-manifest}
 \scriptsize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lllc@{}}
 \toprule
 Manuscript Result & Module & Lean Theorem Identifier & Challenge \\
@@ -657,13 +709,17 @@ Theorem~\ref{thm:diag-molien}(1) & \texttt{SQIsignSp4Masking} & \texttt{diag\_\a
 Theorem~\ref{thm:diag-molien}(2) & \texttt{SQIsignSp4Masking} & \texttt{diag\_\allowbreak sp4\_\allowbreak 8frame\_\allowbreak molien\_\allowbreak symmetry} & --- \\
 Theorem~\ref{thm:diag-molien}(2) & \texttt{SQIsignSp4Masking} & \texttt{diag\_\allowbreak sp4\_\allowbreak 8frame\_\allowbreak union\_\allowbreak vanishes} & --- \\
 Theorem~\ref{thm:universal-S4} & \texttt{SQIsignSp4Masking} & \texttt{universal\_\allowbreak p3\_\allowbreak kummer\_\allowbreak syzygy\_\allowbreak S4} (\texttt{\_\allowbreak inline}) & \textbf{\#4} \\
-Theorem~\ref{thm:double-collapse} & \texttt{SQIsignSp4Masking} & \texttt{diag\_\allowbreak sp4\_\allowbreak double\_\allowbreak collapse\_\allowbreak 69\_\allowbreak lt\_\allowbreak 128} & \textbf{\#5} \\
-Theorem~\ref{thm:6frame-safe} & \texttt{SQIsignSp4Masking} & \texttt{hadamard\_\allowbreak partial\_\allowbreak involution\_\allowbreak and\_\allowbreak 6frame\_\allowbreak safe} & --- \\
+Theorem~\ref{thm:double-collapse} & \texttt{SQIsignSp4Masking} & \texttt{diag\_\allowbreak sp4\_\allowbreak double\_\allowbreak collapse\_\allowbreak 69\_\allowbreak lt\_\allowbreak 128} & --- \\
+Theorem~\ref{thm:6frame-dim} & \texttt{SQIsignSp4Masking} & \texttt{hadamard\_\allowbreak partial\_\allowbreak involution\_\allowbreak and\_\allowbreak 6frame\_\allowbreak dim} & --- \\
 \addlinespace[3pt]
-Theorem~\ref{thm:4d-diag-collapse} & \texttt{SQIsignHD4DMasking} & \texttt{sp8\_\allowbreak diag\_\allowbreak order\_\allowbreak 1024\_\allowbreak collapses\_\allowbreak to\_\allowbreak 16} & \textbf{\#6} \\
-Theorem~\ref{thm:4d-hadamards}(1) & \texttt{SQIsignHD4DMasking} & \texttt{partial\_\allowbreak hadamard\_\allowbreak 4d\_\allowbreak involutions} & --- \\
-Theorem~\ref{thm:4d-hadamards}(2) & \texttt{SQIsignHD4DMasking} & \texttt{partial\_\allowbreak hadamard\_\allowbreak 4d\_\allowbreak commute\_\allowbreak and\_\allowbreak h16} & --- \\
-Proposition~\ref{prop:4d-thresholds}(1) & \texttt{SQIsignHD4DMasking} & \texttt{sqisignhd\_\allowbreak 4d\_\allowbreak kframe\_\allowbreak union\_\allowbreak thresholds} & \textbf{\#7} \\
+Theorem~\ref{thm:4d-diag-collapse}(1) & \texttt{SymplecticShearCollapse} & \texttt{symplectic\_\allowbreak shear\_\allowbreak iff\_\allowbreak symmetric} & \textbf{\#5} \\
+Theorem~\ref{thm:4d-diag-collapse}(2) & \texttt{SymplecticShearCollapse} & \texttt{symplectic\_\allowbreak shear\_\allowbreak diag\_\allowbreak collapse} & \textbf{\#6} \\
+Theorem~\ref{thm:4d-hadamards}(1)--(2) & \texttt{SymplecticShearCollapse} & \texttt{partial\_\allowbreak hadamard\_\allowbreak involution\_\allowbreak commute} & \textbf{\#7} \\
+\addlinespace[3pt]
+Corollary~\ref{cor:4d-diag-collapse} & \texttt{SQIsignHD4DMasking} & \texttt{sp8\_\allowbreak diag\_\allowbreak order\_\allowbreak 1024\_\allowbreak collapses\_\allowbreak to\_\allowbreak 16} & --- \\
+Theorem~\ref{thm:4d-hadamards}(3) & \texttt{SQIsignHD4DMasking} & \texttt{partial\_\allowbreak hadamard\_\allowbreak 4d\_\allowbreak involutions} & --- \\
+Theorem~\ref{thm:4d-hadamards}(3) & \texttt{SQIsignHD4DMasking} & \texttt{partial\_\allowbreak hadamard\_\allowbreak 4d\_\allowbreak commute\_\allowbreak and\_\allowbreak h16} & --- \\
+Proposition~\ref{prop:4d-thresholds}(1) & \texttt{SQIsignHD4DMasking} & \texttt{sqisignhd\_\allowbreak 4d\_\allowbreak kframe\_\allowbreak union\_\allowbreak thresholds} & --- \\
 Proposition~\ref{prop:4d-thresholds}(2) & \texttt{SQIsignHD4DMasking} & \texttt{sqisignhd\_\allowbreak 4d\_\allowbreak zero\_\allowbreak mult\_\allowbreak overhead\_\allowbreak bound} & --- \\
 \bottomrule
 \end{tabular}
@@ -672,7 +728,7 @@ Proposition~\ref{prop:4d-thresholds}(2) & \texttt{SQIsignHD4DMasking} & \texttt{
 \subsection{Provenance and Verification Methodology}
 \label{subsec:provenance}
 
-This study and its companion Lean~4 formalization were initiated, directed, and reviewed by the author with automated proof-engineering and experiment-drafting assistance from Gemini via the Antigravity CLI. Every algebraic identity and combinatorial theorem in Table~\ref{tab:lean-manifest} was independently verified by the Lean~4 kernel and replayed from scratch using \texttt{leanchecker}, while the C99 benchmark and finite-field attack scripts were compiled and executed deterministically with assertions enabled. The formalization certifies all algebraic identities, involutions, syzygies, and Hilbert-quotient dimension counts over arbitrary fields of characteristic $\neq 2$ or arbitrary commutative rings; empirical C99 timings and Welch $t$-test statistics serve as reproducible systems-level companions.
+This study and its companion Lean~4 formalization were initiated, directed, and reviewed by the author with automated proof-engineering and experiment-drafting assistance from Gemini via the Antigravity CLI. Every algebraic and combinatorial theorem in Table~\ref{tab:lean-manifest} was independently verified by the Lean~4 kernel and replayed from scratch using \texttt{leanchecker}, while the C99 timing benchmark and finite-field attack scripts were compiled and executed deterministically with assertions enabled. The formalization certifies only the algebraic identities, general-dimension symplectic shear and partial-Hadamard theorems, syzygies, and combinatorial dimension/cost identities over arbitrary fields of characteristic $\neq 2$, $\F_2$, or arbitrary commutative rings; empirical C99 timing measurements and Welch $t$-test statistics serve as reproducible systems-level companions and are not formally verified.
 
 \begin{thebibliography}{10}
 
@@ -722,7 +778,7 @@ GitHub repository, \url{https://github.com/SQIsign/the-sqisign} (audited snapsho
 
 \bibitem{Sussman2026Lean}
 J.~Sussman,
-\emph{Symplectic Frame Collapse in SQIsign2D and SQIsignHD Kummer Masking: Standalone Lean~4 Formalization},
+\emph{Symplectic Frame Collapse in SQIsign2D and SQIsignHD Kummer Masking and Multiplication-Free $\mathrm{Sp}_{2g}(\mathbb{F}_2)$ Partial-Hadamard Transformations: Standalone Lean~4 Formalization},
 GitHub repository, \url{https://github.com/jacobalansussman/sqisign-symplectic-masking}, 2026.
 
 \bibitem{TwoIsogenies}

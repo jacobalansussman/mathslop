@@ -9,9 +9,9 @@
 \usepackage[hidelinks,unicode]{hyperref}
 
 \hypersetup{
-  pdftitle={Optimal Streaming SRAM Schedules for FAEST' (Potluck) and Embedded MPC-in-the-Head on 128 KB Microcontrollers, with Fault Sensitivity and GGM Depth Bounds},
+  pdftitle={Dynamic-Programming Streaming Schedules, Binary GGM Copath Minimality, and VOLE Polynomial-Hash Soundness for Embedded FAEST' (Potluck) and MPC-in-the-Head},
   pdfauthor={Jacob Sussman},
-  pdfsubject={Post-quantum cryptography, MPC-in-the-Head, embedded SRAM scheduling, fault cryptanalysis, GGM trees, Lean 4 formalization}
+  pdfsubject={Post-quantum cryptography, MPC-in-the-Head, VOLE-in-the-Head, FAEST, dynamic programming, GGM seed trees, Lean 4 formalization}
 }
 
 \newtheorem{theorem}{Theorem}[section]
@@ -31,17 +31,17 @@
 \DeclareMathOperator{\rank}{rank}
 \DeclareMathOperator{\nullity}{nullity}
 
-\title[Streaming SRAM Schedules and Fault Bounds for FAEST' (Potluck)]
-  {Optimal Streaming SRAM Schedules for \texttt{FAEST}$'$ (Potluck) and Embedded MPC-in-the-Head on 128\,KB Microcontrollers, with Fault Sensitivity and GGM Depth Bounds}
+\title[Streaming DP Schedules, GGM Copath Minimality, and VOLE Soundness]
+  {Dynamic-Programming Streaming Schedules, Binary GGM Copath Minimality, and VOLE Polynomial-Hash Soundness for Embedded \texttt{FAEST}$'$ (Potluck) and MPC-in-the-Head}
 \author{Jacob Sussman}
-\date{December 23, 2026}
+\date{December 24, 2026}
 \subjclass[2020]{Primary 94A60; Secondary 68W25, 68V20}
-\keywords{MPC-in-the-Head, VOLE-in-the-Head, FAEST, Potluck presignatures, embedded SRAM scheduling, dynamic programming, fault injection, GGM seed trees, Lean~4}
+\keywords{MPC-in-the-Head, VOLE-in-the-Head, FAEST, Potluck presignatures, dynamic programming, GGM seed trees, polynomial-hash soundness, fault injection, Lean~4}
 
 \begin{document}
 
 \begin{abstract}
-Offline/online presignature reorderings such as \texttt{FAEST}$'$ (Potluck) reduce wide-area threshold signing latency for \texttt{FAEST}-EM-128f by $52\times$ (from $5.2\,\mathrm{s}$ to $0.10\,\mathrm{s}$) and cut online traffic by more than $7{,}000\times$ (from $13.0\,\mathrm{MB}$ to $1{,}840\,\mathrm{B}$), while preserving the standard $4{,}170\,\mathrm{B}$ signature format. On embedded microcontrollers such as a $128\,\mathrm{KB}$ ARM Cortex-M4, however, this reordering introduces two acute systems and security bottlenecks: a plain $150\,\mathrm{KB}$ presignature overflows on-chip SRAM by $22\,\mathrm{KB}$, and holding a single-use presignature in SRAM prior to online challenge arrival exposes the secret key to reuse and single-fault attacks. We address both issues and connect them to the underlying Goldreich--Goldwasser--Micali (GGM) seed-tree depth barrier. First, we formulate an exact $O(m^2)$ interval dynamic-programming (DP) streaming schedule for $m$-round linear MPC-in-the-Head (MPCitH) and VOLE transcripts, paired with a disjoint-interval dual certificate of global optimality and a backward adapted-basis lossless decoder. On an $8$-round embedded MPCitH benchmark over $\mathbb{F}_{17}$ ($d=5$), the schedule reduces SRAM from $40$ to $19$ field elements ($52.5\%$, $50/50$ lossless decodes); on a $10$-stage \texttt{FAEST}$'$ AES-128 VOLE presignature pipeline over $\mathbb{F}_{257}$ ($d=6$), it reduces SRAM from $60$ to $25$ elements ($58.33\%$), compressing the plain $150\,\mathrm{KB}$ presignature to $64{,}000\,\mathrm{B}=62.50\,\mathrm{KB}<128\,\mathrm{KB}$ with $65.50\,\mathrm{KB}$ headroom. Second, we prove exact algebraic key-extraction and single-fault differential leak identities over arbitrary commutative rings, quantifying why stateful \texttt{FAEST}$'$ suffers $100/100$ key recoveries under reuse and $50/50$ full $128$-bit AES key recoveries under RNG-freeze glitching compared with $0/50$ on stateless \texttt{FAEST}~v3, and we specify hardware countermeasures for Cortex-M4 deployments. Third, we formalize the binary GGM compression and depth-capacity laws ($d<2^d$ and $2^d<2^k$ for $d<k$) explaining why parallel depth compression below $\log_2 N$ forces super-binary PRG fan-out ($4^6=64^2=2^{12}$). All core algebraic, combinatorial, and depth-bound theorems are machine-checked in Lean~4 (\texttt{v4.37.1}, Mathlib \texttt{58f6e1ab}) with zero custom definitions in the six headline challenge statements and verified via fresh \texttt{leanchecker} kernel replay.
+Offline/online presignature reorderings such as \texttt{FAEST}$'$ (Potluck) reduce wide-area threshold signing latency for \texttt{FAEST}-EM-128f from $5.2\,\mathrm{s}$ to $0.10\,\mathrm{s}$ ($52\times$) and cut online traffic from $13.0\,\mathrm{MB}$ to $1{,}840\,\mathrm{B}$ ($>7{,}000\times$) while preserving the $4{,}170\,\mathrm{B}$ signature format. On SRAM-constrained microcontrollers such as a $128\,\mathrm{KB}$ ARM Cortex-M4, however, retaining a plain $150\,\mathrm{KB}$ presignature exceeds on-chip memory and exposes SRAM-resident state to reuse and physical fault attacks. We establish and machine-verify four core algorithmic and cryptographic theorems addressing these memory-scheduling, soundness, and seed-tree constraints. First, for an $m$-stage streaming pipeline with additive checkpoint sizes $\mathrm{sz}(i)$ and recomputation costs $\mathrm{rc}(i)$ under a hard SRAM cap $B$, we prove exact global optimality of the Bellman $0/1$ dynamic program over all $2^m$ checkpoint subsets. Second, for any non-negative interval demand function $w(i,j)$ ($0\le i<j\le m$), we prove exact primal--dual minimax optimality of the $O(m^2)$ prefix-potential dynamic program $P(j)=\max_{0\le i<j}(P(i)+w(i,j))$ together with an explicit disjoint-interval dual certificate, while carefully scoping this interval-constraint optimum against unrestricted whole-transcript encoding and Sylvester nullity subadditivity. Third, over any field $K$, we prove completeness and soundness of VOLE polynomial-hash aggregation---showing that any corrupted coordinate passes for at most $N-1$ challenges in any finite challenge set $S\subseteq K$---together with exact linear key extraction under presignature reuse. Fourth, in a formal depth-$d$ binary Goldreich--Goldwasser--Micali (GGM) seed tree over $\{0,1\}^d$, we prove exact unique copath coverage of all $2^d-1$ non-target leaves and the exact information-theoretic lower bound $|C|\ge d$ for every valid punctured-opening subtree cover $C$. All four universal theorems are formally verified in Lean~4 (\texttt{v4.37.1}, Mathlib \texttt{58f6e1ab}) across four modular proof files and independently replayed via \texttt{leanchecker --verbose --fresh}. Companion finite-field codec benchmarks, analytical SRAM working-set budget models (explicitly distinguished from compiled microcontroller binary RAM measurements), and fault-injection simulations are provided as deterministic Python audits outside the Lean kernel.
 \end{abstract}
 
 \maketitle
@@ -49,350 +49,373 @@ Offline/online presignature reorderings such as \texttt{FAEST}$'$ (Potluck) redu
 \section{Introduction and Embedded Constraint Landscape}
 \label{sec:intro}
 
-Post-quantum signature schemes built from the MPC-in-the-Head (MPCitH) and VOLE-in-the-Head paradigms---notably \FAEST~\cite{FAEST2023}, \MQOM~\cite{MQOM}, and \SDitH~\cite{SDitH} in Round~2 of the NIST additional post-quantum signature standardization process---derive security from symmetric primitives (AES, block ciphers, or syndrome decoding) rather than structured lattices. Their primary operational obstacle in distributed and embedded settings is prover interaction and working-memory footprint. In a direct $2$-of-$3$ threshold execution of \FAEST-EM-128f over a wide-area network (WAN), binding the message $m$ into the initial initialization vector ($\mathrm{IV}$) and first Fiat--Shamir challenge forces the entire $200$-round, $13.0\,\mathrm{MB}$ MPC computation into the online signing phase, incurring roughly $5.2\,\mathrm{s}$ of WAN latency ($77\,\mathrm{ms}$ over a LAN)~\cite{CN000006}.
+Post-quantum signature schemes built from the MPC-in-the-Head (MPCitH) and VOLE-in-the-Head paradigms---notably \FAEST~\cite{FAEST2023}, \MQOM~\cite{MQOM}, and \SDitH~\cite{SDitH} in Round~2 of the NIST additional post-quantum signature standardization process---derive security from symmetric primitives (AES, block ciphers, or syndrome decoding) rather than structured lattices. Their primary operational obstacle in distributed and embedded settings is prover interaction and working-memory footprint. In a direct $2$-of-$3$ threshold execution of \FAEST-EM-128f over a wide-area network (WAN), binding the message $m$ into the initialization vector ($\mathrm{IV}$) and first Fiat--Shamir challenge forces the entire $200$-round, $13.0\,\mathrm{MB}$ MPC computation into the online signing phase, incurring roughly $5.2\,\mathrm{s}$ of WAN latency ($77\,\mathrm{ms}$ over a LAN)~\cite{CN000006}.
 
 The \FAESTp{} (Potluck) architecture analyzed in~\cite{CN000006} removes this online bottleneck by reordering the Fiat--Shamir transcript so that the message $m$ enters only in the final online challenge ($\mathrm{Ch}_3$). Steps~1--3---GGM seed-tree expansion, VOLE correlation generation, and AES witness commitment---execute offline to produce a single-use presignature, leaving only two online round trips and $1{,}840\,\mathrm{B}$ of pre-framing traffic. Online WAN latency drops from $5.2\,\mathrm{s}$ to $0.10\,\mathrm{s}$ (a $52\times$ reduction; $4\,\mathrm{ms}$ on a LAN, $19.25\times$), online communication drops by $7{,}065\times$ ($>7{,}000\times$), and the emitted \FAEST-EM-128f signature remains unchanged at $4{,}170\,\mathrm{B}$. Analogous offline/online profiles appear across threshold MPCitH candidates: for $2$-of-$3$ \MQOM-fast~\cite{CN000008}, $137$ offline rounds and $10.5\,\mathrm{MB}$ ($3.5\,\mathrm{s}$ WAN) similarly collapse to $0.10\,\mathrm{s}$ online latency with $6.3\,\mathrm{kB}$ compact state.
 
-Deploying \FAESTp{} on constrained $32$-bit microcontrollers such as an ARM Cortex-M4 (for instance, the STM32F407 with $128\,\mathrm{KB}=131{,}072\,\mathrm{B}$ of internal SRAM) exposes a sharp structural tension:
+Deploying \FAESTp{} on constrained $32$-bit microcontrollers such as an ARM Cortex-M4 (for instance, the STM32F407 with $128\,\mathrm{KB}=131{,}072\,\mathrm{B}$ of internal SRAM) exposes three coupled mathematical and systems constraints:
 \begin{enumerate}
-  \item \emph{SRAM overflow of plain presignatures.} A plain \FAESTp{} presignature occupies $150\,\mathrm{KB}=153{,}600\,\mathrm{B}$~\cite{CN000006}, exceeding a $128\,\mathrm{KB}$ Cortex-M4 SRAM bank by $22\,\mathrm{KB}$. While~\cite{CN000006} also describes a $12\,\mathrm{KB}$ compact node-sketch (with $\sim 100\,\mathrm{B}$ of durable signer state), embedded implementations that maintain linear VOLE/QuickSilver intermediate transcripts for on-device verification or streamed signing require a provably optimal lossless compression schedule.
-  \item \emph{Stateful presignature fragility under reuse and physical faults.} Moving Steps~1--3 offline converts a stateless signing algorithm into a stateful presignature consumer. Any reuse of the presignature mask across distinct challenges, or any voltage/clock glitch that freezes the RNG/salt or perturbs a single online challenge bit while the presignature sits fixed in SRAM, compromises the entire $128$-bit AES secret key.
-  \item \emph{Irreducible GGM parallel-depth barrier.} One might hope to avoid offline presignatures altogether by compressing the $200$-round MPC/GGM seed-tree expansion to shallow depth. However, the black-box separation of~\cite{CN000135} shows that depth $\log_2 N$ is necessary for length-doubling Goldreich--Goldwasser--Micali (GGM) trees~\cite{GGM1986}, tying the latency, SRAM, and fault phenomena into a single architectural constraint.
+  \item \emph{SRAM capacity vs.\ recomputation for presignatures.} A plain \FAESTp{} presignature occupies $150\,\mathrm{KB}=153{,}600\,\mathrm{B}$~\cite{CN000006}, exceeding a $128\,\mathrm{KB}$ Cortex-M4 SRAM bank by $22\,\mathrm{KB}$. While~\cite{CN000006} also describes a $12\,\mathrm{KB}$ compact node-sketch (with $\sim 100\,\mathrm{B}$ of durable signer state), embedded implementations that checkpoint intermediate streaming state or enforce cross-round verification constraints need exact optimization algorithms with clear modeling boundaries.
+  \item \emph{VOLE verification soundness and stateful presignature fragility.} Compressing multi-coordinate VOLE correlations into a compact check relies on polynomial-hash aggregation soundness over a field $K$. Simultaneously, moving Steps~1--3 offline converts a stateless signing algorithm into a stateful presignature consumer: any reuse of a presignature mask across distinct challenges, or any voltage/clock glitch that freezes the RNG/salt or perturbs a single online challenge bit while the presignature sits fixed in SRAM, compromises the $128$-bit AES secret key.
+  \item \emph{Exact binary GGM punctured-opening minimality and depth barrier.} Both the offline round complexity of \FAESTp{} and the compact opening size of MPCitH signatures stem from the binary Goldreich--Goldwasser--Micali (GGM) seed tree~\cite{GGM1986}. Understanding both why $d$ copath seeds are information-theoretically unimprovable for punctured openings and why depth $\log_2 N$ resists black-box parallel compression~\cite{CN000135} ties the latency, SRAM, and fault phenomena into a unified architectural picture.
 \end{enumerate}
 
-\subsection*{Contributions and Scope}
-This paper develops a unified mathematical and formal treatment of these three aspects:
+\subsection*{Contributions and Verification Boundary}
+This paper establishes four core mathematical results---each formally proved in Lean~4~\cite{Repo}---paired with clearly delimited analytical budget models and deterministic Python audits:
 \begin{itemize}
-  \item \emph{Exact $O(m^2)$ streaming SRAM dynamic programming (Section~\ref{sec:dp}).} We formalize the Store-All upper bound with strict savings criterion (Theorem~\ref{thm:store-all}), multi-party VOLE linear aggregation over arbitrary commutative rings (Proposition~\ref{prop:vole-agg}), exact interval DP feasibility and disjoint-interval dual optimality (Proposition~\ref{prop:dp-dual}), and the global-vs-local SRAM phase gap (Proposition~\ref{prop:phase-gap}). Deterministic finite-field audits demonstrate $40\to 19$ element compression ($52.5\%$) on an $8$-round MPCitH transcript over $\F_{17}$ and $60\to 25$ element compression ($58.33\%$) on a $10$-stage \FAESTp{} pipeline over $\F_{257}$, scaling a $150\,\mathrm{KB}$ plain presignature to $64{,}000\,\mathrm{B}=62.50\,\mathrm{KB}<128\,\mathrm{KB}$ with $50/50$ lossless backward decodes in both benchmarks.
-  \item \emph{Exact reuse and single-fault cryptanalysis (Section~\ref{sec:faults}).} We prove offline/online work conservation ($49\,T_{\mathrm{on}}\le T_{\mathrm{off}}$, Proposition~\ref{prop:conservation}), one-multiplication presignature-reuse key extraction $(z_1-z_2)u=k$ over any commutative ring (Theorem~\ref{thm:reuse}), and single-fault differential isolation $z'-z=\Delta$ (Theorem~\ref{thm:fault-leak}). Controlled fault-injection simulations compare stateful \FAESTp{} against stateless \FAEST~v3 ($100/100$ reuse breaks; $50/50$ RNG-freeze breaks on \FAESTp{} vs.\ $0/50$ on \FAEST~v3) and motivate three lightweight Cortex-M4 countermeasures.
-  \item \emph{GGM logarithmic compression and depth-capacity barrier (Section~\ref{sec:ggm}).} We formalize $d<2^d$ opening compression (Proposition~\ref{prop:ggm-comp}) and the binary depth-capacity bound $2^d<2^k$ for $d<k$ (Theorem~\ref{thm:ggm-cap}), quantifying the super-binary PRG fan-out explosion ($4^6=64^2=2^{12}$) and entropy deficit behind~\cite{CN000135}.
-  \item \emph{Machine-checked Lean~4 formalization (Section~\ref{sec:lean}).} All algebraic, combinatorial, and arithmetic witness theorems are proved in the standalone Lean~4 repository~\cite{Repo} ($2$ modules, $10$ theorems, $6$ zero-custom-definition Challenge theorems) and independently replayed via \texttt{leanchecker --verbose --fresh}. We carefully distinguish universally proved Lean theorems from deterministic simulation benchmarks; hardware cycle timings and physical oscilloscope traces lie outside the Lean kernel.
+  \item \emph{Exact dynamic-programming streaming schedules (Section~\ref{sec:dp}).} We prove two universal optimization theorems: (i) exact global optimality of the Bellman $0/1$ checkpointing DP (\texttt{dpMinRecomp}) over all $2^m$ checkpoint subsets subject to a hard SRAM cap $B$ (Theorem~\ref{thm:checkpoint-dp}), and (ii) exact primal--dual minimax optimality of the $O(m^2)$ interval-demand prefix-potential DP (\texttt{intervalDP}) with an explicit disjoint-interval dual chain certificate for arbitrary non-negative interval demands $w(i,j)$ (Theorem~\ref{thm:interval-dp}). Remark~\ref{rem:dp-scope} explicitly distinguishes interval-constrained allocation optimality from unrestricted whole-transcript encoding and notes Sylvester's nullity subadditivity for linear chains. Section~\ref{sec:dp-eval} presents finite-field adapted-basis codec audits alongside an itemized analytical $128\,\mathrm{KB}$ SRAM working-set budget model, explicitly distinguishing analytical projections (including a proportional $25/60$ scaling of $150\,\mathrm{KB}$ to $64{,}000\,\mathrm{B}$) from compiled microcontroller binary RAM measurements.
+  \item \emph{VOLE polynomial-hash soundness and presignature-reuse/fault analysis (Section~\ref{sec:vole-faults}).} We prove completeness and polynomial-hash aggregation soundness over any field $K$: if any coordinate of an $N$-entry VOLE relation is corrupted, at most $N-1$ challenges in any finite challenge set $S\subseteq K$ pass the aggregated check, and reusing a linear mask across distinct challenges $c_1\ne c_2$ extracts $k=(z_1-z_2)/(c_1-c_2)$ (Theorem~\ref{thm:vole-soundness}). We connect this to single-fault differential isolation, deterministic fault-injection simulations comparing stateful \FAESTp{} and stateless \FAEST~v3, and lightweight Cortex-M4 firmware countermeasures.
+  \item \emph{Binary GGM copath uniqueness, punctured-opening minimality, and depth barrier (Section~\ref{sec:ggm}).} In a formal depth-$d$ binary GGM tree over leaves $\{0,1\}^d$, we prove that the $d$ copath sibling subtrees avoid the hidden target leaf and uniquely cover every non-target leaf, and that \emph{every} valid punctured-opening subtree cover $C$ satisfies $|C|\ge d$ (Theorem~\ref{thm:ggm-minimal}). We then relate this minimality bound to the super-binary fan-out blowup when compressing depth below $\log_2 N$~\cite{CN000135}.
+  \item \emph{Machine-checked Lean~4 formalization (Section~\ref{sec:lean}).} All four headline theorems (Theorems~\ref{thm:checkpoint-dp}, \ref{thm:interval-dp}, \ref{thm:vole-soundness}, and~\ref{thm:ggm-minimal}) are proved in four modular Lean~4 files (\texttt{v4.37.1}, Mathlib \texttt{58f6e1ab}) with zero \texttt{sorry} in library modules, exact \texttt{Expr} comparator verification against \texttt{Challenge.lean}, standard axioms only, and fresh \texttt{leanchecker} kernel replay. Empirical Python audits, analytical SRAM working-set projections, and physical microcontroller measurements lie strictly outside the Lean kernel.
 \end{itemize}
 
-\section{Exact \texorpdfstring{$O(m^2)$}{O(m\^{}2)} Streaming Transcript Dynamic Programming and VOLE Aggregation}
+\section{Exact Dynamic-Programming Streaming Schedules and Analytical SRAM Models}
 \label{sec:dp}
 
-Consider an $m$-round linear MPCitH or VOLE-in-the-Head transcript over a finite field $\F_q$ with state dimension $d\in\N$ per round. Starting from an initial state $x_0\in\F_q^d$, round $t\in\{0,\dots,m-1\}$ applies a linear transition $M_t\in\F_q^{d\times d}$ (capturing rank-dropping linear consistency checks, affine projections, or VOLE linear combinations), yielding
-\[
-  x_{t+1} = M_t x_t \qquad (0 \le t < m).
-\]
-For any interval $[i,j)$ with $0\le i\le j\le m$, let
-\[
-  T_{i,j} = M_{j-1} M_{j-2} \cdots M_i \in \F_q^{d\times d}
-\]
-denote the composed transition matrix mapping $x_i\mapsto x_j$ (with $T_{i,i}=I_d$). To reconstruct $x_i$ uniquely from the downstream state $x_j = T_{i,j} x_i$, a backward streaming decoder requires supplementary linear hints spanning a complement of the row space of $T_{i,j}$. The exact minimum number of scalar field elements required across $[i,j)$ is therefore the interval nullity demand
-\begin{equation}\label{eq:demand}
-  w(i,j) := \nullity(T_{i,j}) = d - \rank(T_{i,j}) \in \{0,1,\dots,d\}.
+Embedded streaming execution of multi-stage MPCitH and VOLE-in-the-Head pipelines presents two distinct combinatorial optimization problems: (1) choosing which stage checkpoints to retain inside a hard SRAM capacity $B$ so as to minimize total recomputation work, and (2) computing a minimum-total per-round allocation satisfying an arbitrary system of interval-wise demand constraints $w(i,j)$. We formulate and prove exact global optimality for both models, clarify their exact modeling scope, and then present analytical working-set budget calculations and finite-field codec audits.
+
+\subsection{Exact Bellman \texorpdfstring{$0/1$}{0/1} Checkpointing DP Under a Hard SRAM Budget}
+\label{sec:checkpoint-dp}
+
+Consider an $m$-stage streaming prover or verifier pipeline in which stage $i\in\{0,\dots,m-1\}$ has an additive checkpoint SRAM footprint $\mathrm{sz}(i)\in\N$ and an additive recomputation cost $\mathrm{rc}(i)\in\N$ incurred if stage $i$ is not checkpointed in SRAM. Given a hard SRAM capacity $B\in\N$, a checkpoint schedule is a subset $S\subseteq \operatorname{Fin} m$ satisfying the capacity constraint
+\begin{equation}\label{eq:sram-cap}
+  \sum_{i\in S} \mathrm{sz}(i) \le B,
 \end{equation}
-When $T_{i,j}$ is invertible ($\rank(T_{i,j})=d$), zero extra symbols are needed; when $T_{i,j}=0$, all $d$ coordinates of $x_i$ must be retained.
+and incurring total recomputation cost $\sum_{i\in \operatorname{Fin} m \setminus S} \mathrm{rc}(i)$. Define the Bellman $0/1$ dynamic programming recurrence $\mathrm{dpMinRecomp}(\mathrm{sz},\mathrm{rc},k,B)$ by
+\begin{align}
+  \mathrm{dpMinRecomp}(\mathrm{sz},\mathrm{rc},0,B) &= 0, \label{eq:bellman-base}\\
+  \mathrm{dpMinRecomp}(\mathrm{sz},\mathrm{rc},k+1,B) &=
+  \begin{cases}
+    \min\bigl(\mathrm{dpMinRecomp}(\mathrm{sz},\mathrm{rc},k,B-\mathrm{sz}(k)),\\
+    \qquad\quad \mathrm{rc}(k) + \mathrm{dpMinRecomp}(\mathrm{sz},\mathrm{rc},k,B)\bigr)
+      & \text{if } \mathrm{sz}(k) \le B, \\[4pt]
+    \mathrm{rc}(k) + \mathrm{dpMinRecomp}(\mathrm{sz},\mathrm{rc},k,B)
+      & \text{if } \mathrm{sz}(k) > B.
+  \end{cases} \label{eq:bellman-step}
+\end{align}
 
-\subsection{Store-All Upper Bound and Multi-Party VOLE Aggregation}
-
-A naive embedded implementation stores the entire $d$-dimensional state at every round, consuming $md$ field elements of SRAM. Any streaming schedule that allocates $a(i)\le d$ elements at round $i$ cannot exceed Store-All and achieves strict SRAM reduction whenever at least one round drops below full state width.
-
-\begin{theorem}[Store-All upper bound and strict SRAM savings]\label{thm:store-all}
-Let $m,d\in\N$, and let $a\colon \operatorname{Fin} m \to \N$ satisfy $a(i)\le d$ for every $i\in\operatorname{Fin} m$. Then
-\[
-  \sum_{i\in\operatorname{Fin} m} a(i) \le m d.
-\]
-Moreover, if there exists $j\in\operatorname{Fin} m$ such that $a(j) < d$, then
-\[
-  \sum_{i\in\operatorname{Fin} m} a(i) < m d.
-\]
+\begin{theorem}[Exact global optimality of Bellman streaming checkpointing DP]\label{thm:checkpoint-dp}
+For all $m, B \in \N$ and all functions $\mathrm{sz}, \mathrm{rc} \colon \N \to \N$:
+\begin{enumerate}
+  \item \emph{Exact achievability:} There exists a feasible checkpoint subset $S \subseteq \operatorname{Fin} m$ satisfying $\sum_{i\in S} \mathrm{sz}(i) \le B$ and
+  \[
+    \sum_{i\in \operatorname{Fin} m \setminus S} \mathrm{rc}(i) = \mathrm{dpMinRecomp}(\mathrm{sz},\mathrm{rc},m,B).
+  \]
+  \item \emph{Global lower bound over all $2^m$ subsets:} Every subset $S \subseteq \operatorname{Fin} m$ with $\sum_{i\in S} \mathrm{sz}(i) \le B$ satisfies
+  \[
+    \mathrm{dpMinRecomp}(\mathrm{sz},\mathrm{rc},m,B) \le \sum_{i\in \operatorname{Fin} m \setminus S} \mathrm{rc}(i).
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Since $\sum_{i\in\operatorname{Fin} m} d = md$, summing the pointwise bound $a(i)\le d$ over $\operatorname{Fin} m$ yields $\sum_i a(i) \le md$. If $a(j)<d$ for some $j\in\operatorname{Fin} m$, splitting the sum into $\{j\}$ and $\operatorname{Fin} m \setminus \{j\}$ gives
-\[
-  \sum_{i\in\operatorname{Fin} m} a(i) = a(j) + \sum_{i\ne j} a(i) < d + (m-1)d = md. \qedhere
-\]
+Write $D(k, B) := \mathrm{dpMinRecomp}(\mathrm{sz},\mathrm{rc},k,B)$ for brevity. We proceed by induction on $m$, universally quantifying over all $B\in\N$. For $m=0$, $\operatorname{Fin} 0 = \emptyset$; taking $S=\emptyset$ gives $\sum_{i\in\emptyset}\mathrm{sz}(i)=0\le B$ and $\sum_{i\in\emptyset}\mathrm{rc}(i)=0=D(0,B)$, and every subset trivially satisfies $0 \le \sum_{i\in\emptyset}\mathrm{rc}(i)$.
+
+Now assume both statements hold for $m$ and all capacities $B'\in\N$, and consider $m+1$ stages with capacity $B$. Identify $\operatorname{Fin} m$ with $\{0,\dots,m-1\}\subset \operatorname{Fin}(m+1)$ via $\iota(i)=i$, and let $m = \mathrm{last} \in \operatorname{Fin}(m+1)$.
+
+For achievability~(1), examine the branches of~\eqref{eq:bellman-step} at $k=m$:
+\begin{itemize}
+  \item If $\mathrm{sz}(m) \le B$ and $D(m,B-\mathrm{sz}(m)) \le \mathrm{rc}(m) + D(m,B)$, the induction hypothesis at capacity $B-\mathrm{sz}(m)$ supplies $T\subseteq\operatorname{Fin} m$ with $\sum_{i\in T}\mathrm{sz}(i)\le B-\mathrm{sz}(m)$ and $\sum_{i\notin T}\mathrm{rc}(i)=D(m,B-\mathrm{sz}(m))$. Setting $S = \{m\}\cup \iota(T)$ gives $\sum_{i\in S}\mathrm{sz}(i) = \mathrm{sz}(m) + \sum_{i\in T}\mathrm{sz}(i) \le B$, while $\operatorname{Fin}(m+1)\setminus S = \iota(\operatorname{Fin} m \setminus T)$ has recomputation cost $D(m,B-\mathrm{sz}(m)) = D(m+1,B)$.
+  \item Otherwise, the induction hypothesis at capacity $B$ supplies $T\subseteq\operatorname{Fin} m$ with $\sum_{i\in T}\mathrm{sz}(i)\le B$ and $\sum_{i\notin T}\mathrm{rc}(i)=D(m,B)$. Setting $S = \iota(T)$ satisfies $\sum_{i\in S}\mathrm{sz}(i)\le B$, while $\operatorname{Fin}(m+1)\setminus S = \{m\}\cup \iota(\operatorname{Fin} m \setminus T)$ has recomputation cost $\mathrm{rc}(m) + D(m,B) = D(m+1,B)$.
+\end{itemize}
+
+For the global lower bound~(2), let $S\subseteq\operatorname{Fin}(m+1)$ satisfy $\sum_{i\in S}\mathrm{sz}(i)\le B$, and set $T = \{i\in\operatorname{Fin} m : \iota(i)\in S\}$.
+\begin{itemize}
+  \item If $m\in S$, then $S = \{m\}\cup \iota(T)$, so $\mathrm{sz}(m) + \sum_{i\in T}\mathrm{sz}(i) \le B$. Hence $\mathrm{sz}(m)\le B$ and $\sum_{i\in T}\mathrm{sz}(i)\le B-\mathrm{sz}(m)$. By the induction hypothesis at $B-\mathrm{sz}(m)$,
+  \[
+    D(m+1,B)
+    \le D(m,B-\mathrm{sz}(m))
+    \le \sum_{i\in\operatorname{Fin} m \setminus T} \mathrm{rc}(i)
+    = \sum_{i\in\operatorname{Fin}(m+1)\setminus S} \mathrm{rc}(i).
+  \]
+  \item If $m\notin S$, then $S=\iota(T)$, so $\sum_{i\in T}\mathrm{sz}(i)\le B$. By the induction hypothesis at $B$,
+  \[
+    D(m+1,B)
+    \le \mathrm{rc}(m) + D(m,B)
+    \le \mathrm{rc}(m) + \sum_{i\in\operatorname{Fin} m \setminus T}\mathrm{rc}(i)
+    = \sum_{i\in\operatorname{Fin}(m+1)\setminus S} \mathrm{rc}(i). \qedhere
+  \]
+\end{itemize}
 \end{proof}
 
-Before compressing a multi-party VOLE transcript across rounds, an embedded signer or verifier must aggregate per-party VOLE correlations across $N$ MPC parties without breaking the linear check invariant. The following ring-theoretic identity holds with no field inversion or characteristic restriction.
+\begin{remark}[Scope of the checkpointing model]
+Theorem~\ref{thm:checkpoint-dp} establishes exact global optimality under additive, stage-independent checkpoint footprints $\mathrm{sz}(i)$ and recomputation costs $\mathrm{rc}(i)$ (the standard $0/1$ memory--recomputation model evaluated in $O(mB)$ time, or $O(m\cdot B/g)$ when sizes are multiples of a block granularity $g$ such as $1\,\mathrm{KB}$). Non-additive effects such as overlapping live-buffer lifetimes or dependency-coupled partial recomputation require a generalized state graph beyond the $0/1$ model.
+\end{remark}
 
-\begin{proposition}[Multi-party VOLE linear aggregation]\label{prop:vole-agg}
-Let $R$ be a commutative ring, $N\in\N$, $\Delta\in R$, and $u,v,w\colon \operatorname{Fin} N \to R$ satisfy the per-party VOLE relation
-\[
-  v(i) = u(i)\Delta + w(i) \qquad \text{for all } i\in\operatorname{Fin} N.
-\]
-Then the aggregated transcript preserves the exact global linear relation
-\[
-  \sum_{i\in\operatorname{Fin} N} v(i) = \left(\sum_{i\in\operatorname{Fin} N} u(i)\right)\Delta + \sum_{i\in\operatorname{Fin} N} w(i).
-\]
-\end{proposition}
+\subsection{Exact \texorpdfstring{$O(m^2)$}{O(m\^{}2)} Interval-Demand Allocation DP and Primal--Dual Optimality}
+\label{sec:interval-dp}
 
-\begin{proof}
-By termwise substitution, additivity of finite sums, and right distributivity in $R$,
-\[
-  \sum_{i=0}^{N-1} v(i) = \sum_{i=0}^{N-1} \bigl(u(i)\Delta + w(i)\bigr)
-  = \sum_{i=0}^{N-1} u(i)\Delta + \sum_{i=0}^{N-1} w(i)
-  = \left(\sum_{i=0}^{N-1} u(i)\right)\Delta + \sum_{i=0}^{N-1} w(i). \qedhere
-\]
-\end{proof}
-
-Proposition~\ref{prop:vole-agg} applies identically over prime fields $\F_q$, characteristic-$2$ extension fields $\GF(2^\lambda)$ used in \FAEST, and polynomial or integer quotient rings, justifying the reduction of $N$-party VOLE checks to a single linear transcript state prior to round-wise streaming.
-
-\subsection{Exact \texorpdfstring{$O(m^2)$}{O(m\^{}2)} Forward DP, Dual Optimality, and Adapted-Basis Decoding}
-
-A non-negative per-round allocation $a = (a_0,\dots,a_{m-1})\in\N^m$ is \emph{interval-feasible} for the demand matrix $w(i,j)$ in~\eqref{eq:demand} if
+A complementary scheduling abstraction arises when an $m$-round streaming transcript must satisfy an explicit family of interval-wise cumulative storage demands $w(i,j)\in\N$ for all $0\le i < j \le m$. A non-negative per-round allocation $b\colon \N \to \N$ is \emph{interval-feasible} on horizon $m$ if
 \begin{equation}\label{eq:interval-feas}
-  \sum_{t=i}^{j-1} a_t \ge w(i,j) \qquad \text{for all } 0\le i < j \le m.
+  \sum_{t=i}^{j-1} b(t) \ge w(i,j) \qquad \text{for all } 0 \le i < j \le m.
 \end{equation}
-We compute a minimum-total feasible schedule in $O(m^2)$ arithmetic operations by the forward dynamic program
+Define the forward $O(m^2)$ longest-path prefix potential $P(j) := \mathrm{intervalDP}(w, j)$ by
 \begin{equation}\label{eq:dp}
-  P(0) = 0, \qquad P(j) = \max_{0\le i < j}\bigl(P(i) + w(i,j)\bigr) \quad (1\le j \le m),
+  P(0) = 0, \qquad P(j+1) = \max_{0 \le i \le j} \bigl(P(i) + w(i, j+1)\bigr) \qquad (j \in \N),
 \end{equation}
-recording a maximizing predecessor $\pi(j)\in\{0,\dots,j-1\}$ for each $j\ge 1$, and setting
-\[
-  a_t := P(t+1) - P(t) \qquad (0 \le t < m).
-\]
+and define the telescoping per-round allocation $a(t) := P(t+1) - P(t)$ for $t \in \N$. Since taking $i=t$ in~\eqref{eq:dp} gives $P(t) \le P(t) + w(t, t+1) \le P(t+1)$ for all $t\in\N$, the prefix potential $P$ is monotone non-decreasing and each difference $a(t)$ is exact in $\N$.
 
-\begin{proposition}[Exactness and disjoint-interval dual optimality]\label{prop:dp-dual}
-Let $w(i,j)\ge 0$ be any interval demand function on $0\le i < j\le m$, and define $P(j)$, $\pi(j)$, and $a_t$ by~\eqref{eq:dp}. Then:
+\begin{theorem}[Exact primal--dual optimality of the interval-demand DP]\label{thm:interval-dp}
+Let $w\colon \N \to \N \to \N$ be any non-negative interval demand function, let $m\in\N$, and define $P(j) = \mathrm{intervalDP}(w,j)$ by~\eqref{eq:dp}. Then:
 \begin{enumerate}
-  \item \emph{Non-negativity and feasibility:} $a_t\ge 0$ for all $0\le t<m$, and $\sum_{t=i}^{j-1} a_t \ge w(i,j)$ for all $0\le i<j\le m$.
-  \item \emph{Disjoint-interval dual certificate:} Backtracking $j_0=m$, $j_{s+1}=\pi(j_s)$ until $j_r=0$ produces a partition of $[0,m)$ into disjoint intervals $[i_0,i_1),\dots,[i_{r-1},i_r)$ ($0=i_0<i_1<\dots<i_r=m$) such that
+  \item \emph{Exact total cost:}
   \[
-    \sum_{s=0}^{r-1} w(i_s,i_{s+1}) = P(m) = \sum_{t=0}^{m-1} a_t.
+    \sum_{t=0}^{m-1} a(t) = P(m).
   \]
-  \item \emph{Global optimality:} Every interval-feasible schedule $b\in\N^m$ satisfies $\sum_{t=0}^{m-1} b_t \ge P(m)$.
+  \item \emph{Primal interval feasibility:} For every $0\le i < j \le m$,
+  \[
+    w(i,j) \le \sum_{t=i}^{j-1} a(t).
+  \]
+  \item \emph{Disjoint-interval dual certificate:} There exists a strictly increasing sequence of breakpoints $0 = i_0 < i_1 < \dots < i_r = m$ partitioning $[0,m)$ such that
+  \[
+    \sum_{s=0}^{r-1} w(i_s, i_{s+1}) = P(m).
+  \]
+  \item \emph{Global minimax optimality:} Every allocation $b\colon \N \to \N$ satisfying~\eqref{eq:interval-feas} obeys
+  \[
+    P(m) \le \sum_{t=0}^{m-1} b(t).
+  \]
 \end{enumerate}
-\end{proposition}
+\end{theorem}
 
 \begin{proof}
-For every $0\le i<j\le m$, the maximum in~\eqref{eq:dp} yields $P(j)\ge P(i)+w(i,j)$. Taking $i=t$ and $j=t+1$ gives $a_t = P(t+1)-P(t)\ge w(t,t+1)\ge 0$, and telescoping yields
+For every $0\le i < j$, writing $j = k+1$ gives $i \le k$, so~\eqref{eq:dp} immediately yields $P(i) + w(i,j) \le P(j)$. Specializing to $i=t$ and $j=t+1$ gives $P(t) \le P(t) + w(t,t+1) \le P(t+1)$, so $P$ is monotone non-decreasing. By induction on $j\ge i$, the natural-number differences telescope cleanly:
 \[
-  \sum_{t=i}^{j-1} a_t = P(j) - P(i) \ge w(i,j),
+  \sum_{t=i}^{j-1} \bigl(P(t+1) - P(t)\bigr) = P(j) - P(i).
 \]
-proving~(1). Along the backtracked chain $0=i_0<i_1<\dots<i_r=m$, each step satisfies $P(i_{s+1}) = P(i_s) + w(i_s,i_{s+1})$. Summing over $s=0,\dots,r-1$ telescopes to $P(m)-P(0) = P(m) = \sum_{t=0}^{m-1} a_t$, proving~(2). Finally, if $b\in\N^m$ satisfies~\eqref{eq:interval-feas}, then partitioning $[0,m)$ along the dual certificate gives
+Setting $i=0$, $j=m$, and $P(0)=0$ establishes~(1); combining the telescoping identity with $P(i) + w(i,j) \le P(j)$ gives $w(i,j) \le P(j)-P(i) = \sum_{t=i}^{j-1} a(t)$, establishing~(2).
+
+We prove~(3) by strong induction on $m$. For $m=0$, the singleton chain $(0)$ has empty interval sum $0=P(0)$. For $m=k+1$, since $\{0,\dots,k\}$ is finite and nonempty, the maximum in~\eqref{eq:dp} is attained at some predecessor $i < k+1$ with $P(k+1) = P(i) + w(i,k+1)$. By the induction hypothesis at $i$, there exists a strictly increasing chain $0 = i_0 < \dots < i_r = i$ with $\sum_{s=0}^{r-1} w(i_s,i_{s+1}) = P(i)$. Appending $k+1 > i$ produces a strictly increasing chain ending at $k+1$ whose interval demands sum to $P(i) + w(i,k+1) = P(k+1)$.
+
+Finally, for~(4), let $b\colon\N\to\N$ satisfy~\eqref{eq:interval-feas}, and let $0=i_0<\dots<i_r=m$ be the dual certificate from~(3). Partitioning $[0,m)$ at the breakpoints $i_s$ and applying~\eqref{eq:interval-feas} to each interval $[i_s,i_{s+1})$ yields
 \[
-  \sum_{t=0}^{m-1} b_t = \sum_{s=0}^{r-1} \sum_{t=i_s}^{i_{s+1}-1} b_t \ge \sum_{s=0}^{r-1} w(i_s,i_{s+1}) = P(m),
+  P(m) = \sum_{s=0}^{r-1} w(i_s,i_{s+1}) \le \sum_{s=0}^{r-1} \sum_{t=i_s}^{i_{s+1}-1} b(t) = \sum_{t=0}^{m-1} b(t). \qedhere
 \]
-establishing~(3).
 \end{proof}
 
-\begin{remark}[Backward adapted-basis lossless codec]
-The disjoint-interval certificate $\{[i_s,i_{s+1})\}_{s=0}^{r-1}$ from Proposition~\ref{prop:dp-dual} directly drives a lossless streaming codec over $\F_q$. On each certified interval $[a,b)$, compute a reduced row-echelon basis $B_{a,b}$ of the row space of $T_{a,b}$ (having $\rank(T_{a,b}) = d - w(a,b)$ rows), and greedily append $w(a,b)$ standard basis vectors $e_{k_1},\dots,e_{k_{w(a,b)}}$ that strictly increase the row-span rank to $d$. During forward signing, the prover stores only the $w(a,b)$ scalar hint coordinates
-\[
-  h_{a,b} = \bigl(x_a[k_1],\,\dots,\,x_a[k_{w(a,b)}]\bigr) \in \F_q^{w(a,b)}.
-\]
-Across all intervals, the total stored SRAM is exactly $\sum_s w(i_s,i_{s+1}) = P(m)$ field elements. Given the final commitment $x_m$ and the hints $\{h_{i_s,i_{s+1}}\}$, backward decoding solves the full-rank linear system
-\[
-  \begin{bmatrix} T_{a,b} \\ E_{a,b} \end{bmatrix} x_a = \begin{bmatrix} x_b \\ h_{a,b} \end{bmatrix}
-\]
-from $s=r-1$ down to $s=0$, recovering $x_{i_s}$ and hence $x_0$ with zero loss.
-\end{remark}
-
-\begin{remark}[Schedule precomputation and offline complexity]
-Computing the prefix products $T_{i,j}$ and their row-echelon ranks over $\F_q$ takes $O(m^2 d^3)$ field operations, after which the DP recurrence~\eqref{eq:dp} runs in $O(m^2)$ integer comparisons and additions. Because the transition structure of a fixed cipher or MPCitH parameter set is public and fixed at compile time (with small round counts $m\in\{8,10\}$ and per-round state dimensions $d\in\{5,6\}$), both the optimal schedule $(a_t)$ and the adapted-basis hint indices $\{k_1,\dots,k_{w(a,b)}\}$ can be precomputed offline and stored as compact static tables in microcontroller flash, incurring zero DP overhead at signing time.
-\end{remark}
-
-\subsection{Global-vs-Local Bidirectional SRAM Phase Gap}
-
-A natural question is whether a simpler greedy allocator---storing only the local $1$-step nullity $w(t,t+1)$ at each round, for total budget $R_{\mathrm{local}} = \sum_{t=0}^{m-1} w(t,t+1)$---suffices in general. Because rank can drop strictly across matrix products ($\nullity(M_{j-1}\cdots M_i)$ can exceed the sum of adjacent nullities when the image of $M_i$ intersects the kernel of $M_{i+1}$ non-trivially, or when global Fiat--Shamir checks impose a cross-round rank demand $R_{\mathrm{global}}$), local allocation is strictly insufficient in general.
-
-\begin{proposition}[Global-vs-local bidirectional SRAM phase gap]\label{prop:phase-gap}
-Suppose every globally lossless schedule requires total SRAM $s_{\mathrm{opt}} \ge R_{\mathrm{global}}$, while a purely local $1$-step allocator budgets $R_{\mathrm{local}} < R_{\mathrm{global}}$. Then
-\[
-  R_{\mathrm{local}} < s_{\mathrm{opt}} \qquad \text{and} \qquad R_{\mathrm{global}} - R_{\mathrm{local}} \le s_{\mathrm{opt}} - R_{\mathrm{local}}.
-\]
-\end{proposition}
-
-\begin{proof}
-Immediate from $R_{\mathrm{local}} < R_{\mathrm{global}} \le s_{\mathrm{opt}}$ in $\N$.
-\end{proof}
-
-Proposition~\ref{prop:phase-gap} guarantees that global interval DP~\eqref{eq:dp} is required whenever multi-round demands exceed local $1$-step sums. Conversely, when a structured pipeline exhibits no additional multi-round kernel alignment beyond $1$-step drops, the DP dual certificate automatically collapses to unit intervals and certifies that $P(m)$ attains the lower bound with zero slack.
-
-\subsection{Embedded MPCitH and \texorpdfstring{\texttt{FAEST}$'$}{FAEST'} Cortex-M4 Benchmarks}
-
-We evaluate the $O(m^2)$ DP scheduler and backward adapted-basis codec on two deterministic linear transcript models:
+\begin{remark}[Scope of interval-demand optimality and Sylvester nullity subadditivity]\label{rem:dp-scope}
+Care is required when applying Theorem~\ref{thm:interval-dp} to a linear Markov transcript $x_{t+1} = M_t x_t$ ($x_t \in \F_q^d$, $T_{i,j} = M_{j-1}\cdots M_i$) with interval nullity demand $w(i,j) = \nullity(T_{i,j}) = d - \rank(T_{i,j})$:
 \begin{enumerate}
-  \item \emph{$8$-round embedded MPCitH transcript ($m=8$, $d=5$ over $\F_{17}$).} Deterministic rank-factorized transitions $M_t = U_t V_t$ with stage ranks $[3,2,4,2,3,2,3,2]$ have Store-All cost $8\cdot 5 = 40$ elements. The exact DP~\eqref{eq:dp} outputs the schedule
-  \[
-    a = [2,3,1,3,2,3,2,3], \qquad \sum_{t=0}^{7} a_t = 19,
-  \]
-  achieving a $52.5\%$ SRAM reduction ($(40-19)/40 = 21/40 > 52\%$). The dual certificate is $\{(t,t+1,a_t)\}_{t=0}^{7}$ summing to $19 = P(8)$, and $50/50$ random transcripts over $\F_{17}$ decode $100\%$ losslessly. In the companion VOLE linearity check, $16$-party aggregation over $\F_{17}$ matches identically ($\mathrm{LHS}=\mathrm{RHS}=16$).
-  \item \emph{$10$-stage \FAESTp{} AES-128 VOLE presignature pipeline ($m=10$, $d=6$ over $\F_{257}$).} Modeling $10$ AES-128 rounds with $d=6$ VOLE/QuickSilver linear-state symbols per stage and alternating stage ranks $[4,3,4,3,4,3,4,3,4,3]$ gives Store-All cost $10\cdot 6 = 60$ elements. The exact DP yields
-  \[
-    a = [2,3,2,3,2,3,2,3,2,3], \qquad \sum_{t=0}^{9} a_t = 25,
-  \]
-  a $58.33\%$ SRAM reduction ($(60-25)/60 = 7/12 > 58\%$) with tight disjoint-interval dual sum $25 = P(10)$ and $50/50$ lossless backward decodes. Scaling the $150\,\mathrm{KB}=153{,}600\,\mathrm{B}$ plain \FAESTp{} presignature proportionally by $25/60$ compresses the embedded buffer to
-  \begin{equation}\label{eq:m4-bytes}
-    \frac{150 \times 1024 \times 25}{60} = 64{,}000\,\mathrm{B} = 62.50\,\mathrm{KB} < 128\,\mathrm{KB},
-  \end{equation}
-  fitting inside STM32F407 Cortex-M4 SRAM with $65.50\,\mathrm{KB}$ of headroom for stack, AES round tables, and SHAKE/Keccak state.
+  \item \emph{Sylvester nullity subadditivity.} For any matrices $A, B \in \F_q^{d\times d}$, the linear map $v\mapsto Bv$ embeds $\ker(AB)/\ker(B)$ into $\ker(A)$, so $\nullity(AB) \le \nullity(A) + \nullity(B)$. Consequently, the single-chain nullity demand $w(i,j) = \nullity(T_{i,j})$ is \emph{subadditive}: $w(i,k) \le w(i,j) + w(j,k)$ for all $i < j < k$. For any subadditive demand function, an optimal dual chain in Theorem~\ref{thm:interval-dp} is attained by the unit intervals $[t,t+1)$ with $P(m) = \sum_{t=0}^{m-1} w(t,t+1)$. Multi-interval optimal partitions arise strictly when $w$ contains \emph{superadditive} cross-round constraints ($w(i,k) > w(i,j) + w(j,k)$), such as coupled multi-round audit windows or cross-stage transcript check budgets.
+  \item \emph{Interval-constrained vs.\ unrestricted whole-transcript memory.} Theorem~\ref{thm:interval-dp} proves global optimality \emph{subject to the interval-demand system~\eqref{eq:interval-feas}}, which ensures that every sub-interval $[i,j)$ receives enough hint budget to reconstruct $x_i$ locally from $x_j$ without re-executing from round~$0$. By contrast, if full forward re-execution from $x_0$ is permitted, storing $x_0$ alone (or $w(0,m)\le d$ adapted-basis coordinates of $x_0$ alongside the terminal state $x_m$) suffices for whole-transcript recovery---precisely the storage-vs-recomputation trade-off governed by Theorem~\ref{thm:checkpoint-dp}.
 \end{enumerate}
+\end{remark}
 
-Table~\ref{tab:sram} summarizes the embedded memory profiles alongside the $12\,\mathrm{KB}$ compact node-sketch baseline of~\cite{CN000006}.
+\begin{remark}[Backward adapted-basis lossless codec]\label{rem:codec}
+Given any partition $\{[i_s, i_{s+1})\}_{s=0}^{r-1}$ of $[0,m)$ (in particular the dual chain of Theorem~\ref{thm:interval-dp}) for a linear chain $x_{t+1}=M_t x_t$ over $\F_q$, one can complete a reduced row-echelon basis of the row space of $T_{a,b}$ (having $d - w(a,b)$ rows) with $w(a,b)$ standard basis vectors $e_{k_1},\dots,e_{k_{w(a,b)}}$ to a full-rank $d\times d$ matrix. Storing only the $w(a,b)$ scalar hints $h_{a,b} = (x_a[k_1],\dots,x_a[k_{w(a,b)}])$ on each interval $[a,b)$ allows exact backward recovery of $x_{i_s}$ from $x_{i_{s+1}}$ via Gaussian elimination, using $\sum_{s=0}^{r-1} w(i_s,i_{s+1}) = P(m)$ field elements in total.
+\end{remark}
+
+\subsection{Analytical SRAM Working-Set Budget Models and Finite-Field Audits}
+\label{sec:dp-eval}
+
+We evaluate Theorems~\ref{thm:checkpoint-dp} and~\ref{thm:interval-dp} in two complementary ways, keeping the distinction between \emph{abstract analytical models} and \emph{compiled microcontroller measurements} completely explicit.
+
+\paragraph{1. Deterministic finite-field interval-DP and codec audits.}
+In our companion Python scripts~\cite{Repo}, we evaluate Theorem~\ref{thm:interval-dp} and Remark~\ref{rem:codec} on two synthetic rank-factorized linear transcript models $M_t = U_t V_t$:
+\begin{itemize}
+  \item \emph{$8$-round linear model over $\F_{17}$ ($m=8$, $d=5$).} With stage ranks $[3,2,4,2,3,2,3,2]$, Store-All requires $8\cdot 5 = 40$ field elements. The DP~\eqref{eq:dp} yields $a = [2,3,1,3,2,3,2,3]$ with $\sum_{t=0}^{7} a_t = 19$ ($52.5\%$ element reduction), tight unit-interval dual sum $19=P(8)$ (reflecting Sylvester subadditivity, Remark~\ref{rem:dp-scope}), and $50/50$ exact lossless backward decodes.
+  \item \emph{$10$-stage linear model over $\F_{257}$ ($m=10$, $d=6$).} With alternating stage ranks $[4,3,4,3,4,3,4,3,4,3]$, Store-All requires $10\cdot 6 = 60$ elements. The DP yields $a = [2,3,2,3,2,3,2,3,2,3]$ with $\sum_{t=0}^{9} a_t = 25$ ($58.33\%$ element reduction), tight dual sum $25=P(10)$, and $50/50$ exact lossless backward decodes.
+\end{itemize}
+
+\paragraph{2. Analytical Cortex-M4 working-set budget models vs.\ proportional scaling.}
+Note~\texttt{000006}~\cite{CN000006} reports a plain \FAESTp{} presignature size of $150\,\mathrm{KB} = 153{,}600\,\mathrm{B}$ (exceeding a $128\,\mathrm{KB} = 131{,}072\,\mathrm{B}$ STM32F407 SRAM bank by $22\,\mathrm{KB}$) alongside a $12\,\mathrm{KB}$ compact node-sketch baseline. Simply applying the synthetic $25/60$ element-reduction ratio from the $10\times 6$ linear model above proportionally to $150\,\mathrm{KB}$ yields an illustrative arithmetic scaling of
+\begin{equation}\label{eq:m4-bytes}
+  \frac{150 \times 1024 \times 25}{60} = 64{,}000\,\mathrm{B} = 62.50\,\mathrm{KB} < 128\,\mathrm{KB}.
+\end{equation}
+We emphasize that~\eqref{eq:m4-bytes} is \emph{strictly a proportional analytical illustration}, not a measured SRAM footprint of a compiled Cortex-M4 \FAESTp{} binary: an actual \FAEST-EM-128f presignature combines heterogeneous structures (GGM seed-tree state, VOLE vectors $u$ and $v$, extended AES witness states, and QuickSilver commitments) rather than a uniform $10\times 6$ linear chain over $\F_{257}$.
+
+To model heterogeneous presignature components directly inside a $128\,\mathrm{KB}$ SRAM envelope, we apply the exact Bellman checkpointing DP of Theorem~\ref{thm:checkpoint-dp} (\texttt{dpMinRecomp}) to an explicit itemized analytical budget decomposing the $150\,\mathrm{KB}$ presignature into six additive chunks totaling $150\,\mathrm{KB}$ ($153{,}600\,\mathrm{B}$) and total recomputation weight $1{,}940$:
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}clrr@{}}
+\toprule
+Idx & Analytical Presignature Component & Footprint $\mathrm{sz}(i)$ & Recomp.\ Weight $\mathrm{rc}(i)$ \\
+\midrule
+$0$ & GGM seed-tree internal/leaf cache & $48\,\mathrm{KB}$ ($49{,}152\,\mathrm{B}$) & $640$ \\
+$1$ & VOLE mask vector $u$ & $16\,\mathrm{KB}$ ($16{,}384\,\mathrm{B}$) & $220$ \\
+$2$ & VOLE correlation tags $v$ (block A) & $24\,\mathrm{KB}$ ($24{,}576\,\mathrm{B}$) & $290$ \\
+$3$ & VOLE correlation tags $v$ (block B) & $24\,\mathrm{KB}$ ($24{,}576\,\mathrm{B}$) & $260$ \\
+$4$ & Extended AES witness states & $26\,\mathrm{KB}$ ($26{,}624\,\mathrm{B}$) & $340$ \\
+$5$ & QuickSilver consistency commitments & $12\,\mathrm{KB}$ ($12{,}288\,\mathrm{B}$) & $190$ \\
+\midrule
+& \emph{Total plain presignature} & $150\,\mathrm{KB}$ ($153{,}600\,\mathrm{B}$) & $1{,}940$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Reserving runtime SRAM headroom for stack, SHAKE/Keccak sponge state, AES scratchpad, and I/O framing leaves an analytical checkpoint budget $B \in \{64, 96, 104\}\,\mathrm{KB}$ out of $128\,\mathrm{KB}$. Table~\ref{tab:sram} compiles both the Bellman DP checkpointing schedules (verified against exhaustive search over all $2^6 = 64$ subsets) and the synthetic linear-transcript audits. Determining exact compiled binary RAM usage for a production Cortex-M4 implementation remains an engineering measurement task outside this mathematical study.
 
 \begin{table}[ht]
 \centering
-\caption{Embedded SRAM footprint and lossless decoding audit for MPCitH and \FAESTp{} presignature buffers on a $128\,\mathrm{KB}$ ($131{,}072\,\mathrm{B}$) ARM Cortex-M4.}
+\caption{Analytical SRAM working-set models (Bellman checkpointing DP, Theorem~\ref{thm:checkpoint-dp}) and synthetic finite-field interval-DP audits (Theorem~\ref{thm:interval-dp}). Hardware figures are analytical budget models rather than compiled Cortex-M4 binary measurements.}
 \label{tab:sram}
-\footnotesize
+\scriptsize
 \renewcommand{\arraystretch}{1.18}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrl@{}}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrl@{}}
 \toprule
-Transcript / Buffer Profile & Size & Cut & M4 Margin & Dual & Decode / Status \\
+Model / Benchmark Profile & Footprint & Budget / Cut & Recomp.\ / Dual & Status / Scope \\
 \midrule
-$8$-rd MPCitH ($\F_{17}$, $d{=}5$) Store-All & $40$ elems & $0.0\%$ & --- & --- & Baseline \\
-$8$-rd MPCitH DP $[2,3,1,3,2,3,2,3]$ & $19$ elems & $52.5\%$ & --- & $19{=}19$ & $50/50$ lossless \\
+$8$-rd linear ($\F_{17}$, $d{=}5$) Store-All & $40$ elems & $0.0\%$ cut & --- & Synthetic baseline \\
+$8$-rd linear DP $[2,3,1,3,2,3,2,3]$ & $19$ elems & $52.5\%$ cut & Dual $19{=}19$ & $50/50$ lossless (Python) \\
+$10$-stage linear ($\F_{257}$, $d{=}6$) DP & $25$ elems & $58.33\%$ cut & Dual $25{=}25$ & $50/50$ lossless (Python) \\
+Proportional $25/60$ ($150\,\mathrm{KB}$) & $62.50\,\mathrm{KB}$ ($64{,}000\,\mathrm{B}$) & $58.33\%$ cut & --- & Analytical illustration \\
 \midrule
-\FAESTp{} Plain ($10{\times}6$, Store-All) & $150.00\,\mathrm{KB}$ & $0.0\%$ & $-22.00\,\mathrm{KB}$ & --- & Overflows SRAM \\
-\FAESTp{} DP ($60{\to}25$, $64{,}000\,\mathrm{B}$) & $62.50\,\mathrm{KB}$ & $58.33\%$ & $+65.50\,\mathrm{KB}$ & $25{=}25$ & $50/50$ lossless \\
-Note~\texttt{000006} Compact Node-Sketch & $12.00\,\mathrm{KB}$ & $92.00\%$ & $+116.00\,\mathrm{KB}$ & --- & Sketch ($100\,\mathrm{B}$ NV) \\
+Itemized DP ($B{=}64\,\mathrm{KB}$, keep $\{0,1\}$) & $64\,\mathrm{KB}$ & $64\,\mathrm{KB}$ free & $1{,}080/1{,}940$ & $44.3\%$ recomp.\ saved \\
+Itemized DP ($B{=}96\,\mathrm{KB}$, keep $\{0,1,4\}$) & $90\,\mathrm{KB}$ & $38\,\mathrm{KB}$ free & $740/1{,}940$ & $61.9\%$ recomp.\ saved \\
+Itemized DP ($B{=}104\,\mathrm{KB}$, keep $\{0,1,4,5\}$) & $102\,\mathrm{KB}$ & $26\,\mathrm{KB}$ free & $550/1{,}940$ & $71.6\%$ recomp.\ saved \\
+Note~\texttt{000006} Compact Node-Sketch & $12.00\,\mathrm{KB}$ & $116\,\mathrm{KB}$ free & --- & Literature ref.~\cite{CN000006} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Presignature-Reuse Cryptanalysis and Single-Fault Sensitivity of Stateful \texorpdfstring{\texttt{FAEST}$'$}{FAEST'} vs.\ Stateless \texorpdfstring{\texttt{FAEST}}{FAEST}~v3}
-\label{sec:faults}
+\section{VOLE Polynomial-Hash Aggregation Soundness and Presignature-Reuse Fault Analysis}
+\label{sec:vole-faults}
 
-Reordering \FAEST{} into \FAESTp{} (Potluck) achieves dramatic online acceleration without reducing total cryptographic work; rather, it conserves work by shifting almost all computation into an offline phase.
+Before streaming or checking a multi-coordinate VOLE transcript, a verifier compresses $N$ linear VOLE relations $q_i = v_i + u_i \Delta$ ($i \in \operatorname{Fin} N$) over a field $K$ into a single scalar equation using a Fiat--Shamir challenge $\chi \in K$. At the same time, shifting Steps~1--3 offline in \FAESTp{} leaves presignature masking state $r$ resident in SRAM prior to online challenge arrival, creating acute key-recovery risks if $r$ is ever reused across distinct challenges. The following theorem proves both exact polynomial-hash soundness and presignature-reuse extraction over an arbitrary field $K$.
 
-\begin{proposition}[Potluck offline/online work conservation]\label{prop:conservation}
-Let $T_{\mathrm{off}}, T_{\mathrm{on}}, T_{\mathrm{total}}\in\N$ satisfy $T_{\mathrm{off}} + T_{\mathrm{on}} = T_{\mathrm{total}}$ and $50\,T_{\mathrm{on}} \le T_{\mathrm{total}}$. Then
-\[
-  49\,T_{\mathrm{on}} \le T_{\mathrm{off}}, \qquad T_{\mathrm{on}} \le T_{\mathrm{total}}, \qquad \text{and} \qquad T_{\mathrm{total}} - T_{\mathrm{off}} = T_{\mathrm{on}}.
-\]
-\end{proposition}
-
-\begin{proof}
-Substituting $T_{\mathrm{total}} = T_{\mathrm{off}} + T_{\mathrm{on}}$ into $50\,T_{\mathrm{on}} \le T_{\mathrm{total}}$ gives $49\,T_{\mathrm{on}} \le T_{\mathrm{off}}$; the remaining relations follow immediately from $T_{\mathrm{off}},T_{\mathrm{on}}\in\N$.
-\end{proof}
-
-In the $2$-of-$3$ \FAEST-EM-128f WAN profile of~\cite{CN000006}, $T_{\mathrm{total}}=5{,}200\,\mathrm{ms}$, $T_{\mathrm{on}}=100\,\mathrm{ms}$, and $T_{\mathrm{off}}=5{,}100\,\mathrm{ms}$ satisfy $50\cdot 100 \le 5{,}200$ ($52\times$ speedup; $T_{\mathrm{on}}=1.92\%$ of total latency), and the $50\times$ boundary ($4{,}900+100=5{,}000\,\mathrm{ms}$) is tight in Proposition~\ref{prop:conservation}. The corresponding online traffic falls from $13.0\,\mathrm{MB}$ to $1{,}840\,\mathrm{B}$ ($7{,}065\times$ reduction, certified by $7{,}000\cdot 1{,}840 < 13{,}000{,}000$).
-
-\subsection{Exact Algebraic Key Recovery under Presignature Reuse}
-
-The security cost of shifting $98.08\%$ of signing time offline is that the presignature masking material $r$ becomes a persistent secret in SRAM prior to receiving the message-dependent online challenge $c$. Whenever the same presignature mask $r$ is reused across two distinct challenges whose difference is invertible, the secret key $k$ falls in a single ring multiplication.
-
-\begin{theorem}[Presignature-reuse linear key extraction]\label{thm:reuse}
-Let $R$ be a commutative ring and let $r,k,c_1,c_2,z_1,z_2,u\in R$ satisfy
-\[
-  z_1 = r + c_1 k, \qquad z_2 = r + c_2 k, \qquad \text{and} \qquad u(c_1 - c_2) = 1.
-\]
-Then
-\[
-  (z_1 - z_2)u = k.
-\]
-\end{theorem}
-
-\begin{proof}
-Substituting $z_1$ and $z_2$ cancels $r$:
-\[
-  (z_1 - z_2)u = \bigl((r + c_1 k) - (r + c_2 k)\bigr)u = \bigl(u(c_1 - c_2)\bigr)k = 1\cdot k = k. \qedhere
-\]
-\end{proof}
-
-Because Theorem~\ref{thm:reuse} holds over any commutative ring $R$, it applies identically to prime-field VOLE equations (e.g., in $\F_{257}$, $c_1=5$, $c_2=2$, $u=86$ satisfy $86\cdot 3 \equiv 1 \pmod{257}$, and for $r=17, k=42$ we obtain $((17+5\cdot 42)-(17+2\cdot 42))\cdot 86 \equiv 42 \pmod{257}$) and to byte-wise AES operations over $\GF(2^8)$ modulo $x^8+x^4+x^3+x+1$ (\texttt{0x11b}), where subtraction is bitwise XOR and $u=(c_1\oplus c_2)^{-1}$.
-
-In the full $256$-leaf VOLE-in-the-Head binary seed tree of \FAEST~\cite{FAEST2023,CN000006}, presignature reuse produces an equally direct combinatorial break. Let $R_0,\dots,R_{255}\in\GF(2^8)^{16}$ denote the $256$ leaf vectors derived from $(\mathrm{seed},\mathrm{IV})$, with aggregate mask $u = \bigoplus_{j=0}^{255} R_j$, linear tag $v = \bigoplus_{j=0}^{255} j\cdot R_j$, and published witness mask $d = k \oplus u$. Upon receiving challenge $\Delta_1\in\{0,\dots,255\}$, the signer opens the $255$ leaves $\{R_j : j\ne\Delta_1\}$, enabling the verifier to check
-\[
-  q = \bigoplus_{j\ne \Delta_1} (j\oplus \Delta_1) R_j = v \oplus \Delta_1 u.
-\]
-If the same presignature tree is reused on a second challenge $\Delta_2\ne\Delta_1$, the second signature opens $R_{\Delta_1}$. Combining the two openings reveals all $256$ leaves, yielding $u=\bigoplus_{j=0}^{255} R_j$ and the full $128$-bit AES secret key $k = d\oplus u$.
-
-\subsection{Single-Fault Differential Leak and Stateless \texorpdfstring{\texttt{FAEST}}{FAEST}~v3 Comparison}
-
-Physical fault injection---such as ChipWhisperer Husky voltage or clock glitching on an embedded Cortex-M4---attacks a fixed SRAM-resident presignature even when the application attempts single-use discipline.
-
-\begin{theorem}[Single-fault differential leak identity]\label{thm:fault-leak}
-Let $R$ be a commutative ring and let $r,c,k,z,z',\Delta\in R$ satisfy $z = r + ck$ and $z' = r + ck + \Delta$. Then
-\[
-  z' - z = \Delta.
-\]
-\end{theorem}
-
-\begin{proof}
-Immediate by subtraction in $R$: $z' - z = (r + ck + \Delta) - (r + ck) = \Delta$.
-\end{proof}
-
-Although algebraically elementary, Theorem~\ref{thm:fault-leak} governs two severe embedded fault classes when $r$ remains fixed in SRAM across a clean and a faulted online step (or across a glitched redundant evaluation):
+\begin{theorem}[VOLE polynomial-hash aggregation soundness and presignature-reuse extraction]\label{thm:vole-soundness}
+Let $K$ be a field, $N\in\N$, $\Delta\in K$, and $u,v,q\colon \operatorname{Fin} N \to K$. Then:
 \begin{enumerate}
-  \item \emph{Single-bit online challenge glitch ($c' = c \oplus 2^b$ in $\GF(2^8)$).} Here $\Delta = 2^b\cdot k$, so Theorem~\ref{thm:fault-leak} isolates $z'\oplus z = 2^b\cdot k$, and a single multiplication by $(2^b)^{-1}\in\GF(2^8)$ extracts all $128$ bits of the AES secret key $k$ from one glitched signature.
-  \item \emph{Single-bit witness/key fault ($k' = k \oplus e_{\mathrm{fault}}$).} Here $\Delta = c\cdot e_{\mathrm{fault}}$, so multiplying $z'\oplus z$ by $c^{-1}$ recovers the exact fault vector $e_{\mathrm{fault}}$ and leaks linear constraints on the masked witness.
+  \item \emph{Completeness:} If $q(i) = v(i) + u(i)\Delta$ for every $i\in\operatorname{Fin} N$, then for every $\chi\in K$,
+  \[
+    \sum_{i\in\operatorname{Fin} N} q(i)\,\chi^i = \sum_{i\in\operatorname{Fin} N} \bigl(v(i) + u(i)\Delta\bigr)\,\chi^i.
+  \]
+  \item \emph{Soundness (root-count bound):} If there exists $i_0\in\operatorname{Fin} N$ with $q(i_0) \ne v(i_0) + u(i_0)\Delta$, then for every finite challenge set $S\subseteq K$,
+  \[
+    \left|\left\{\chi \in S : \sum_{i\in\operatorname{Fin} N} q(i)\,\chi^i = \sum_{i\in\operatorname{Fin} N} \bigl(v(i) + u(i)\Delta\bigr)\,\chi^i\right\}\right| \le N - 1.
+  \]
+  \item \emph{Presignature-reuse key extraction:} For all $r,k,c_1,c_2,z_1,z_2\in K$, if $z_1 = r + c_1 k$, $z_2 = r + c_2 k$, and $c_1 \ne c_2$, then
+  \[
+    \frac{z_1 - z_2}{c_1 - c_2} = k.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows directly by termwise substitution inside the finite sum.
+
+For part~(2), define the univariate difference polynomial $P \in K[X]$ by
+\[
+  P(X) := \sum_{i\in\operatorname{Fin} N} \bigl(q(i) - (v(i) + u(i)\Delta)\bigr) X^i.
+\]
+For every $\chi\in K$, linearity of polynomial evaluation gives
+\[
+  P(\chi) = \sum_{i\in\operatorname{Fin} N} q(i)\,\chi^i - \sum_{i\in\operatorname{Fin} N} \bigl(v(i) + u(i)\Delta\bigr)\,\chi^i,
+\]
+so $\chi$ satisfies the aggregated check if and only if $P(\chi) = 0$, i.e., $\chi$ is a root of $P$. For each $j\in\operatorname{Fin} N$, the coefficient of $X^j$ in $P$ is $q(j) - (v(j) + u(j)\Delta)$; since $q(i_0) \ne v(i_0) + u(i_0)\Delta$, the $i_0$-th coefficient is nonzero, whence $P \ne 0$ and $N \ge 1$. Moreover, every coefficient of $X^k$ for $k \ge N$ vanishes, so $\deg(P) \le N - 1$. Because $K$ is a field (in particular an integral domain), a nonzero polynomial of degree at most $N-1$ has at most $\deg(P) \le N-1$ roots in $K$. Every $\chi\in S$ passing the aggregated check lies in the root set of $P$, giving the bound $\le N-1$.
+
+For part~(3), $c_1 \ne c_2$ implies $c_1 - c_2 \ne 0$ in the field $K$; substituting $z_1$ and $z_2$ cancels $r$:
+\[
+  \frac{z_1 - z_2}{c_1 - c_2} = \frac{(r + c_1 k) - (r + c_2 k)}{c_1 - c_2} = \frac{(c_1 - c_2)k}{c_1 - c_2} = k. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Concrete cryptographic soundness and work conservation]
+Over the $128$-bit extension field $K = \GF(2^{128})$ used in \FAEST~\cite{FAEST2023}, choosing a uniform random challenge $\chi \in K$ compresses $N$ VOLE equations into a single check with false-acceptance probability at most $(N-1)/2^{128}$ by Theorem~\ref{thm:vole-soundness}(2). Meanwhile, Potluck reordering conserves total cryptographic work ($T_{\mathrm{off}} + T_{\mathrm{on}} = T_{\mathrm{total}}$): in the $2$-of-$3$ \FAEST-EM-128f WAN profile of~\cite{CN000006} ($T_{\mathrm{total}}=5{,}200\,\mathrm{ms}$, $T_{\mathrm{on}}=100\,\mathrm{ms}$, $T_{\mathrm{off}}=5{,}100\,\mathrm{ms}$), $98.08\%$ of signing work moves offline, leaving the presignature mask $r$ resident in SRAM until $\mathrm{Ch}_3$ arrives.
+\end{remark}
+
+\subsection{Presignature Reuse, Single-Fault Differential Sensitivity, and Stateful vs.\ Stateless Comparison}
+
+Theorem~\ref{thm:vole-soundness}(3) applies directly to prime-field VOLE equations (e.g., $\F_{257}$) and byte-wise AES operations over $\GF(2^8)$ modulo $x^8+x^4+x^3+x+1$ (\texttt{0x11b}), where subtraction is bitwise XOR. In the $256$-leaf VOLE-in-the-Head binary seed tree of \FAEST~\cite{FAEST2023,CN000006}, reusing a presignature tree across two distinct challenges $\Delta_1\ne\Delta_2\in\{0,\dots,255\}$ opens $\{R_j : j\ne\Delta_1\}$ in the first signature and reveals $R_{\Delta_1}$ in the second; combining both openings recovers all $256$ leaves, the aggregate mask $u = \bigoplus_{j=0}^{255} R_j$, and the full $128$-bit AES key $k = d \oplus u$.
+
+Physical fault injection---such as voltage or clock glitching on an embedded Cortex-M4---attacks a fixed SRAM-resident presignature even under attempted single-use discipline. Comparing a clean online response $z = r + ck$ against a faulted response $z' = r + ck + \Delta$ with the same SRAM mask $r$ immediately isolates the differential perturbation $z' - z = \Delta$. Two concrete fault classes follow directly:
+\begin{enumerate}
+  \item \emph{Single-bit online challenge glitch ($c' = c \oplus 2^b$ in $\GF(2^8)$):} Here $\Delta = 2^b\cdot k$, so $z'\oplus z = 2^b\cdot k$ and multiplying by $(2^b)^{-1}\in\GF(2^8)$ extracts all $128$ bits of $k$ from one clean/glitched signature pair.
+  \item \emph{Single-bit witness/key fault ($k' = k \oplus e_{\mathrm{fault}}$):} Here $\Delta = c\cdot e_{\mathrm{fault}}$, so $c^{-1}(z'\oplus z)$ recovers $e_{\mathrm{fault}}$ exactly.
 \end{enumerate}
 
-A third fault vector separates stateful \FAESTp{} sharply from stateless \FAEST~v3: \emph{RNG or salt-freeze glitching}. In \FAESTp{}, the initialization vector $\mathrm{IV} = H(\mathrm{pk},\mathrm{param},\mathrm{salt})$ must omit the message $m$ so that Steps~1--3 run offline. If a clock or voltage glitch freezes the hardware RNG output (producing repeated $(\mathrm{seed},\mathrm{salt})$ across two messages $m_1\ne m_2$), both executions expand the exact same $256$-leaf GGM seed tree while hashing $m_1\ne m_2$ into distinct online challenges $\Delta_1\ne\Delta_2$, triggering the double-opening key recovery above. By contrast, in stateless \FAEST~v3, $\mathrm{IV} = H(\mathrm{salt},\mathrm{pk},m)$ binds the message into the seed tree before expansion; even when $(\mathrm{seed},\mathrm{salt})$ is completely frozen to all zeros, $m_1\ne m_2$ yields independent seed trees and blocks naive double-opening extraction completely.
+A third fault vector sharply separates stateful \FAESTp{} from stateless \FAEST~v3: \emph{RNG or salt-freeze glitching}. In \FAESTp{}, $\mathrm{IV} = H(\mathrm{pk},\mathrm{param},\mathrm{salt})$ must omit the message $m$ so that Steps~1--3 run offline. Freezing $(\mathrm{seed},\mathrm{salt})$ across two messages $m_1\ne m_2$ therefore expands the exact same $256$-leaf seed tree while producing distinct online challenges $\Delta_1\ne\Delta_2$, triggering double-opening key recovery. In stateless \FAEST~v3, $\mathrm{IV} = H(\mathrm{salt},\mathrm{pk},m)$ binds $m$ into the seed tree before expansion, generating independent trees even when $(\mathrm{seed},\mathrm{salt})$ is frozen to all zeros. Table~\ref{tab:faults} summarizes our deterministic Python fault-injection simulations~\cite{Repo}.
 
 \begin{table}[ht]
 \centering
-\caption{Quantitative presignature-reuse and single-bit glitch audit comparing stateful \FAESTp{} (Potluck) and stateless \FAEST~v3.}
+\caption{Deterministic Python presignature-reuse and single-bit glitch simulation audit comparing stateful \FAESTp{} (Potluck) and stateless \FAEST~v3 (empirical scripts outside the Lean kernel).}
 \label{tab:faults}
 \footnotesize
 \renewcommand{\arraystretch}{1.18}
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}llrl@{}}
 \toprule
-Attack / Fault Scenario & Target Ring / Tree & Recovered & Algebraic Mechanism \\
+Attack / Fault Scenario & Target Field / Tree & Recovered & Algebraic Mechanism \\
 \midrule
-Presignature reuse ($c_1\ne c_2$) & $\F_{257}$ linear VOLE & $100/100$ & $k=(z_1-z_2)u$ (Thm.~\ref{thm:reuse}) \\
+Presignature reuse ($c_1\ne c_2$) & $\F_{257}$ linear VOLE & $100/100$ & $k=(z_1-z_2)/(c_1-c_2)$ (Thm.~\ref{thm:vole-soundness}) \\
 Presignature reuse ($c_1\ne c_2$) & $\GF(2^8)^{16}$ (AES-128) & $100/100$ & $k=(z_1\oplus z_2)(c_1\oplus c_2)^{-1}$ \\
 VOLE tree double-open ($\Delta_1\ne\Delta_2$) & $256$-leaf GGM tree & $100/100$ & $u=\bigoplus R_j,\; k=d\oplus u$ \\
 \midrule
 RNG/salt freeze (\FAESTp{}) & $256$-leaf, msg-last IV & $50/50$ & Identical trees $\Rightarrow$ $128$-bit key \\
 RNG/salt freeze (\FAEST~v3) & $256$-leaf, msg-bound IV & $0/50$ & Distinct IVs block reuse \\
-$1$-bit challenge glitch ($c\oplus 2^b$) & $\GF(2^8)^{16}$, fixed $r$ & $100/100$ & $k=(z'\oplus z)(2^b)^{-1}$ (Thm.~\ref{thm:fault-leak}) \\
+$1$-bit challenge glitch ($c\oplus 2^b$) & $\GF(2^8)^{16}$, fixed $r$ & $100/100$ & $k=(z'\oplus z)(2^b)^{-1}$ \\
 $1$-bit response perturbation & $\F_{257}$, fixed $r$ & $100/100$ & Exact delta $z'-z=\Delta$ \\
 $1$-bit witness fault ($k\oplus e_{\mathrm{f}}$) & $\GF(2^8)^{16}$, fixed $r$ & $100/100$ & $e_{\mathrm{f}} = c^{-1}(z'\oplus z)$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:faults} compiles the deterministic audit results across all eight experiments.
+\subsection{Firmware Countermeasures for Embedded Cortex-M4 Deployments}
 
-\subsection{Hardware Countermeasures for Embedded Cortex-M4 Deployments}
-
-To make DP-streamed \FAESTp{} presignatures ($64{,}000\,\mathrm{B}$ in SRAM) viable on fault-exposed $128\,\mathrm{KB}$ microcontrollers, three low-overhead hardware/firmware protections directly target the mechanisms in Theorems~\ref{thm:reuse} and~\ref{thm:fault-leak}:
+Three lightweight firmware controls directly mitigate these reuse and fault paths on $128\,\mathrm{KB}$ microcontrollers:
 \begin{enumerate}
-  \item \emph{Atomic zeroize-on-use.} Immediately upon consuming a DP-streamed presignature in Step~4 (and \emph{before} transmitting the online response), overwrite the entire $64{,}000\,\mathrm{B}$ SRAM buffer using compiler-barrier volatile writes followed by a read-back zero check, eliminating post-signing SRAM persistence.
-  \item \emph{Monotonic non-volatile (NV) slot counter.} Bind every offline presignature to a monotonic flash/OTP/EEPROM counter or one-time-burn slot bitmap that is incremented and verified \emph{before} ingesting the online challenge $\mathrm{Ch}_3$. Even if an attacker induces a brownout reset mid-signing, the consumed slot cannot be replayed against a second challenge.
-  \item \emph{Dual-read fault check on the online response.} Evaluate the fast online step $z = r + ck$ twice (preferably using time-randomized or bit-complemented challenge scheduling) and compare the two outputs $z^{(1)}$ and $z^{(2)}$ before release. By Theorem~\ref{thm:fault-leak}, any single-fault perturbation produces $z^{(1)} - z^{(2)} = \Delta \ne 0$, triggering an immediate abort and buffer zeroization rather than leaking a faulted signature. Because the online step consumes $<2\%$ of total signing work (Proposition~\ref{prop:conservation}), doubling it adds negligible latency overhead.
+  \item \emph{Atomic zeroize-on-use:} Overwrite the entire SRAM presignature buffer with compiler-barrier volatile writes and a read-back zero check immediately upon consuming Step~4 and \emph{before} transmitting the online response.
+  \item \emph{Monotonic non-volatile (NV) slot counter:} Bind every offline presignature to a monotonic flash/OTP counter incremented and verified \emph{before} ingesting $\mathrm{Ch}_3$, preventing brownout-reset replay.
+  \item \emph{Redundant online evaluation:} Evaluate the online response $z = r + ck$ twice (with time-randomized or bit-complemented challenge scheduling) and verify $z^{(1)} = z^{(2)}$ before release; any single-fault delta $\Delta\ne 0$ triggers an immediate abort and buffer wipe while adding negligible overhead since the online phase represents $<2\%$ of total signing work.
 \end{enumerate}
 
-\section{Binary GGM Seed-Tree Logarithmic Compression and Parallel Depth Barrier}
+\section{Binary GGM Seed-Tree Copath Minimality and Parallel Depth Barrier}
 \label{sec:ggm}
 
-Both the offline communication cost of \FAESTp{} and the compact opening size of MPCitH signatures stem from the binary Goldreich--Goldwasser--Micali (GGM) seed tree~\cite{GGM1986}. Given a length-doubling pseudorandom generator $G\colon \{0,1\}^n \to \{0,1\}^{2n}$, a binary tree of depth $d$ expands one $n$-bit root seed into $N = 2^d$ leaf seeds via $2^d - 1$ PRG evaluations.
+Both the compact punctured openings of MPCitH/VOLE-in-the-Head signatures and the offline round complexity of \FAESTp{} stem from the binary Goldreich--Goldwasser--Micali (GGM) seed tree~\cite{GGM1986}. A depth-$d$ binary tree expands one root seed into $N = 2^d$ leaves indexed by bit-strings $x\in\{0,1\}^d$ (formally, $x\colon \operatorname{Fin} d \to \mathrm{Bool}$) using $2^d - 1$ calls to a length-doubling PRG. An internal node at depth $k\in\{0,\dots,d\}$ is specified by a prefix $p = (k, \beta)$ where $\beta \colon \operatorname{Fin} k \to \mathrm{Bool}$; a leaf $x\in\{0,1\}^d$ lies in the subtree rooted at $p$ (written $\mathrm{ggmMatches}(p, x)$) if $x(j) = \beta(j)$ for all $0 \le j < k$.
 
-\begin{proposition}[Binary GGM seed-tree logarithmic compression]\label{prop:ggm-comp}
-For every $d\in\N$, $d < 2^d$. In particular, for every tree depth $d\ge 1$, opening all $2^d - 1$ party views other than one hidden challenge leaf requires only $d \le 2^d - 1$ sibling seeds along the co-path to the hidden leaf. At representative MPCitH and \FAEST{} scales,
-\[
-  2^4 - 1 = 15, \qquad 2^8 - 1 = 255, \qquad \text{and} \qquad 2^{12} - 1 = 4{,}095,
-\]
-yielding opening compression factors of $3.75\times$, $31.88\times$, and $341.25\times$, respectively.
-\end{proposition}
+Given a hidden challenge leaf $\mathrm{target}\in\{0,1\}^d$, the $i$-th \emph{copath sibling subtree} ($0\le i < d$) is the length-$(i+1)$ prefix $\mathrm{ggmCopath}(d,\mathrm{target},i)$ that agrees with $\mathrm{target}$ on positions $0,\dots,i-1$ and flips bit $i$ to $\neg\mathrm{target}(i)$. The following theorem proves not only that these $d$ copath seeds partition all $2^d - 1$ non-target leaves with zero overlap, but also that \emph{no} valid subtree-prefix opening can use fewer than $d$ seeds.
 
-\begin{proof}
-The strict inequality $d < 2^d$ holds for all $d\in\N$ by standard induction ($0<1$, and $d+1 \le 2d < 2\cdot 2^d = 2^{d+1}$ for $d\ge 1$). In a full binary tree of depth $d$, each level $0,\dots,d-1$ contains exactly one sibling subtree disjoint from the path to the hidden leaf, so $d$ seeds suffice to regenerate all $2^d - 1$ remaining leaves. The numerical identities follow by direct arithmetic.
-\end{proof}
-
-While binary GGM trees provide exponential opening compression, evaluating a depth-$d$ tree inside threshold MPC incurs sequential PRG depth $d$ (contributing directly to the $200$ offline rounds of $2$-of-$3$ \FAEST-EM-128f). A natural architectural question investigated in~\cite{CN000135} is whether one can preserve black-box security from a length-doubling PRG while reducing parallel PRG depth strictly below $k = \log_2 N$. The combinatorial capacity bound rules this out for binary fan-out.
-
-\begin{theorem}[GGM binary-tree depth-capacity bound]\label{thm:ggm-cap}
-For all $d,k\in\N$ with $d < k$,
-\[
-  2^d < 2^k.
-\]
-Consequently, a binary length-doubling GGM tree of depth $d < k$ produces strictly fewer than $N = 2^k$ leaves and at most $2^d n < 2^k n$ output bits from an $n$-bit seed.
+\begin{theorem}[Binary GGM copath uniqueness and punctured-opening minimality]\label{thm:ggm-minimal}
+For every tree depth $d\in\N$ and every hidden target leaf $\mathrm{target}\colon \operatorname{Fin} d \to \mathrm{Bool}$:
+\begin{enumerate}
+  \item \emph{Target exclusion:} For every $i\in\operatorname{Fin} d$, $\neg\,\mathrm{ggmMatches}(\mathrm{ggmCopath}(d,\mathrm{target},i), \mathrm{target})$.
+  \item \emph{Exact unique copath coverage:} For every leaf $x\colon \operatorname{Fin} d \to \mathrm{Bool}$ with $x \ne \mathrm{target}$, there exists a \emph{unique} index $i\in\operatorname{Fin} d$ such that $\mathrm{ggmMatches}(\mathrm{ggmCopath}(d,\mathrm{target},i), x)$.
+  \item \emph{Information-theoretic minimality:} For every finite set $C$ of subtree prefixes $(k,\beta)$ ($0\le k\le d$, $\beta\colon\operatorname{Fin} k\to\mathrm{Bool}$) such that
+  \[
+    \bigl(\forall p\in C,\; \neg\,\mathrm{ggmMatches}(p,\mathrm{target})\bigr)
+    \quad\text{and}\quad
+    \bigl(\forall x\ne\mathrm{target},\; \exists p\in C,\; \mathrm{ggmMatches}(p,x)\bigr),
+  \]
+  we have $|C| \ge d$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Since $2>1$ and $d<k$, strict monotonicity of integer exponentiation gives $2^d < 2^k$. Multiplying by the seed bit-length $n>0$ yields $2^d n < 2^k n$.
+For~(1), evaluating the prefix $\mathrm{ggmCopath}(d,\mathrm{target},i)$ at index $i$ requires $\mathrm{target}(i) = \neg\mathrm{target}(i)$, which is impossible.
+
+For~(2), since $x \ne \mathrm{target}$, the set $S = \{j\in\operatorname{Fin} d : x(j) \ne \mathrm{target}(j)\}$ is nonempty; let $i = \min S$. For all $j < i$, $x(j) = \mathrm{target}(j)$ by minimality of $i$, and at $j=i$ we have $x(i) = \neg\mathrm{target}(i)$ since $x(i)\ne\mathrm{target}(i)$ in $\mathrm{Bool}$. Thus $\mathrm{ggmMatches}(\mathrm{ggmCopath}(d,\mathrm{target},i), x)$ holds. For uniqueness, if $\mathrm{ggmMatches}(\mathrm{ggmCopath}(d,\mathrm{target},k), x)$ holds for some $k\ne i$: if $k < i$, then $x(k) = \neg\mathrm{target}(k)$ contradicts $i = \min S$; if $i < k$, then $x(i) = \mathrm{target}(i)$ contradicts $i \in S$. Hence $k = i$.
+
+We prove~(3) by induction on $d$. For $d=0$, $|C| \ge 0$ holds trivially. Assume the bound holds for depth $d$, and let $\mathrm{target}\in\{0,1\}^{d+1}$ and a valid punctured cover $C$ be given.
+
+First, every prefix $p=(k,\beta)\in C$ must have depth $k > 0$: a depth-$0$ root prefix matches every leaf, including $\mathrm{target}$, contradicting target exclusion. We may therefore inspect the leading bit $\beta(0)$ of every $p\in C$ and form the disjoint subsets
+\[
+  C_{\mathrm{same}} = \{p\in C : \beta(0) = \mathrm{target}(0)\}, \qquad
+  C_{\mathrm{diff}} = \{p\in C : \beta(0) = \neg\mathrm{target}(0)\},
+\]
+which satisfy $|C_{\mathrm{same}}| + |C_{\mathrm{diff}}| \le |C|$.
+
+Consider the leaf $x_{\mathrm{flip}} = (\neg\mathrm{target}(0), \mathrm{target}(1), \dots, \mathrm{target}(d))$. Clearly $x_{\mathrm{flip}} \ne \mathrm{target}$, so by coverage some $p\in C$ matches $x_{\mathrm{flip}}$. Its leading bit must be $\beta(0) = x_{\mathrm{flip}}(0) = \neg\mathrm{target}(0)$, whence $p\in C_{\mathrm{diff}}$ and therefore $|C_{\mathrm{diff}}| \ge 1$.
+
+Next, let $\mathrm{tailTarget}\in\{0,1\}^d$ be $\mathrm{tailTarget}(j) = \mathrm{target}(j+1)$, and define the prefix-shrinking map $\sigma(k,\beta) = (k-1, j\mapsto \beta(j+1))$ on $C_{\mathrm{same}}$. Let $C' = \sigma(C_{\mathrm{same}})$; then $|C'| \le |C_{\mathrm{same}}|$. We verify that $C'$ is a valid depth-$d$ punctured cover for $\mathrm{tailTarget}$:
+\begin{itemize}
+  \item \emph{Target exclusion:} If $\sigma(p)$ matched $\mathrm{tailTarget}$ for some $p=(k,\beta)\in C_{\mathrm{same}}$, then since $\beta(0)=\mathrm{target}(0)$ and $\beta(j+1)=\mathrm{target}(j+1)$ for all $j<k-1$, $p$ would match $\mathrm{target}$, contradiction.
+  \item \emph{Coverage:} For any $y\in\{0,1\}^d$ with $y\ne\mathrm{tailTarget}$, the leaf $x = (\mathrm{target}(0), y(0),\dots,y(d-1))$ differs from $\mathrm{target}$, so some $p\in C$ matches $x$. Since $\beta(0) = x(0) = \mathrm{target}(0)$, we have $p\in C_{\mathrm{same}}$, and $\sigma(p)\in C'$ matches $y$.
+\end{itemize}
+By the induction hypothesis at depth $d$, $d \le |C'| \le |C_{\mathrm{same}}|$. Combining the two bounds yields
+\[
+  d + 1 \le |C_{\mathrm{same}}| + |C_{\mathrm{diff}}| \le |C|. \qedhere
+\]
 \end{proof}
 
-To compress tree depth to $d' < k = \log_2 N$ while still emitting $N = 2^k$ leaves, an implementation must replace the length-doubling PRG with a super-binary expansion of fan-out at least
-\[
-  B_{\min}(d') = \left\lceil N^{1/d'} \right\rceil.
-\]
-For a combined \FAEST{} seed tree of $N = 2^{12} = 4{,}096$ leaves with $n=128$-bit seeds ($L = 524{,}288$ output bits), halving the parallel depth from $d'=12$ to $d'=6$ forces fan-out $4$ ($4^6 = 2^{12}$), depth $d'=2$ requires fan-out $64$ ($64^2 = 2^{12}$), and depth $d'=1$ degenerates to fan-out $4{,}096$---increasing sibling opening size at every level from $1$ to $B_{\min}-1$ and erasing logarithmic signature compression. Table~\ref{tab:ggm} details this trade-off across $d'\in\{12,11,6,4,3,2,1\}$.
+\begin{remark}[Parallel-depth barrier and super-binary fan-out trade-off]
+Theorem~\ref{thm:ggm-minimal} shows that opening $2^d - 1$ leaves of a binary GGM tree requires \emph{exact} minimum communication $d$ seeds ($d=4\Rightarrow 15$ leaves, $d=8\Rightarrow 255$ leaves, $d=12\Rightarrow 4{,}095$ leaves). Conversely, because a depth-$d'$ binary tree has only $2^{d'} < 2^k$ leaves whenever $d' < k = \log_2 N$, compressing parallel PRG depth to $d' < k$ while preserving $N=2^k$ leaves requires a super-binary PRG of fan-out at least $B_{\min}(d') = \lceil N^{1/d'}\rceil$. For $N=2^{12}=4{,}096$ leaves with $n=128$-bit seeds ($L=524{,}288$ output bits), halving depth from $12$ to $6$ forces fan-out $4$ ($4^6=2^{12}$), depth $2$ requires fan-out $64$ ($64^2=2^{12}$), and depth $1$ degenerates to fan-out $4{,}096$ (Table~\ref{tab:ggm}). Combined with the black-box lie-weighted adversary separation of~\cite{CN000135}, this explains why deep GGM trees cannot be collapsed by shallow black-box parallelization---motivating Potluck's offline presigning~\cite{CN000006} and the SRAM scheduling and fault controls of Sections~\ref{sec:dp}--\ref{sec:vole-faults}.
+\end{remark}
 
 \begin{table}[ht]
 \centering
-\caption{Binary GGM parallel-depth barrier for $N = 2^{12} = 4{,}096$ leaves ($n = 128$-bit seed, target output $L = 524{,}288$ bits), illustrating Theorem~\ref{thm:ggm-cap} and the fan-out trade-off of~\cite{CN000135}.}
+\caption{Binary GGM parallel-depth capacity and minimum super-binary fan-out $B_{\min}=\lceil N^{1/d'}\rceil$ for $N = 2^{12} = 4{,}096$ leaves ($n = 128$-bit seed, target output $L = 524{,}288$ bits)~\cite{CN000135}.}
 \label{tab:ggm}
 \footnotesize
 \renewcommand{\arraystretch}{1.18}
@@ -412,56 +435,49 @@ $1$  & $2$       & $4{,}096$ & $256$ & $524{,}032$ \\
 \end{tabular}
 \end{table}
 
-\begin{remark}[Black-box separation and architectural synthesis]
-In~\cite{CN000135}, the binary depth barrier is strengthened beyond naive counting via a lie-weighted (gullible) adversary against shallow black-box PRG stretches: for $n=1{,}000$ and penalty $10^9 / 2^{1000}$, the aggregate weight of $2^{1000}$ lies equals $10^9$ against truth weight $1$, suppressing any black-box reduction signal below $1/(10^9+1) < 10^{-9}$. Combined with Theorem~\ref{thm:ggm-cap}, this explains why the deep GGM tree cannot be eliminated by shallow black-box parallelization: threshold \FAESTp{} must push GGM expansion offline to achieve $0.10\,\mathrm{s}$ WAN signing (Section~\ref{sec:faults}), and embedded $128\,\mathrm{KB}$ microcontrollers must therefore combine $O(m^2)$ streaming SRAM DP (Section~\ref{sec:dp}) with single-use fault countermeasures (Section~\ref{sec:faults}).
-\end{remark}
-
 \section{Lean 4 Formalization and Verification Manifest}
 \label{sec:lean}
 
-The algebraic, combinatorial, and GGM depth results of Sections~\ref{sec:dp}--\ref{sec:ggm} are formalized in Lean~4 (\texttt{leanprover/lean4:v4.37.1}) against Mathlib commit \texttt{58f6e1ab} (full SHA pinned in \texttt{lakefile.toml}) in the standalone repository~\cite{Repo}. The library comprises two proof modules---\texttt{\small FaestPotluckSRAM.\allowbreak MPCitHTranscriptSchedules} and \texttt{\small FaestPotluckSRAM.\allowbreak FaestPotluckSRAMFault}---containing $10$ proved theorems in total, together with a root module \texttt{FaestPotluckSRAM} that exports six headline Challenge theorems whose types use \emph{zero custom definitions} (relying exclusively on standard Mathlib types \texttt{CommRing}, \texttt{Fin}, \texttt{Finset.sum}, and \texttt{Nat}).
+The four core mathematical results of this manuscript---Theorems~\ref{thm:checkpoint-dp}, \ref{thm:interval-dp}, \ref{thm:vole-soundness}, and~\ref{thm:ggm-minimal}---are formalized in Lean~4 (\texttt{leanprover/lean4:v4.37.1}) against Mathlib commit \texttt{58f6e1ab} (full SHA pinned in \texttt{lakefile.toml}) in the standalone repository~\cite{Repo}. The library is organized into four modular proof files under \texttt{FaestPotluckSRAM/} (each $\le 240$ lines) plus a root re-export module \texttt{FaestPotluckSRAM.lean}:
+\begin{itemize}
+  \item \texttt{CheckpointDP.lean} ($223$ lines): defines \texttt{dpMinRecomp} and proves \texttt{streaming\_\allowbreak checkpoint\_\allowbreak dp\_\allowbreak optimal} (Theorem~\ref{thm:checkpoint-dp}).
+  \item \texttt{IntervalDemandDP.lean} ($233$ lines): defines \texttt{intervalDP} and proves \texttt{interval\_\allowbreak demand\_\allowbreak dp\_\allowbreak primal\_\allowbreak dual\_\allowbreak optimal} (Theorem~\ref{thm:interval-dp}).
+  \item \texttt{VolePolyHash.lean} ($137$ lines): proves \texttt{vole\_\allowbreak poly\_\allowbreak hash\_\allowbreak soundness\_\allowbreak and\_\allowbreak reuse} (Theorem~\ref{thm:vole-soundness}) with zero custom definitions via \texttt{Polynomial.\allowbreak card\_\allowbreak roots'}.
+  \item \texttt{GGMCopath.lean} ($228$ lines): defines \texttt{ggmMatches} and \texttt{ggmCopath} and proves \texttt{ggm\_\allowbreak copath\_\allowbreak unique\_\allowbreak and\_\allowbreak minimal} (Theorem~\ref{thm:ggm-minimal}).
+\end{itemize}
 
-A separate interface file \texttt{Challenge.lean} states the six headline specifications, and \texttt{Compare.lean} verifies definitional equality between the specification and the proved library declarations. Every library module compiles cleanly under \texttt{-DautoImplicit=false} and \texttt{-DwarningAsError=true} with zero \texttt{sorry} (the only \texttt{sorry} placeholders appear inside the specification file \texttt{Challenge.lean}), zero custom axioms, zero \texttt{unsafe} or \texttt{native\_\allowbreak decide} escapes, \texttt{\#print axioms} strictly contained in $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, and independent fresh kernel replay via
-\[
-  \texttt{lake env leanchecker --verbose --fresh Compare}.
-\]
-Table~\ref{tab:manifest} maps each theorem in this manuscript to its Lean~4 declaration.
+A standalone specification file \texttt{Challenge.lean} ($112$ lines, importing only Mathlib) states all four headline theorems together with the four transparent helper definitions (\texttt{dpMinRecomp}, \texttt{intervalDP}, \texttt{ggmMatches}, \texttt{ggmCopath}). Exact kernel \texttt{Expr} equality between \texttt{Challenge} and \texttt{FaestPotluckSRAM} is verified for every theorem type and every helper definition (both type and body). Every library module compiles cleanly under \texttt{-DautoImplicit=false -DwarningAsError=true} with zero \texttt{sorry} (the only \texttt{sorry} placeholders live exclusively inside \texttt{Challenge.lean}), zero custom axioms, zero \texttt{unsafe} or \texttt{native\_\allowbreak decide} escapes, \texttt{\#print axioms} contained in $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, and independent fresh kernel replay via \texttt{lake env leanchecker --verbose --fresh Compare}. Table~\ref{tab:manifest} maps each theorem in this paper to its verified Lean~4 declaration.
 
 \begin{table}[ht]
 \centering
-\caption{Verification manifest for the standalone Lean~4 formalization \texttt{FaestPotluckSRAM}~\cite{Repo} (Lean~\texttt{v4.37.1}, Mathlib~\texttt{58f6e1ab}, $2$ modules, $10$ theorems, $6$ zero-custom-definition Challenge theorems).}
+\caption{Verification manifest for the standalone Lean~4 formalization \texttt{FaestPotluckSRAM}~\cite{Repo} (Lean~\texttt{v4.37.1}, Mathlib~\texttt{58f6e1ab}, $4$ proof modules, $4$ headline Challenge theorems).}
 \label{tab:manifest}
 \scriptsize
 \renewcommand{\arraystretch}{1.22}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Manuscript Result & Lean Declaration & Module & Scope \\
+Manuscript Result & Lean Declaration & Proof Module & Helper Defs \\
 \midrule
-Theorem~\ref{thm:store-all} & \texttt{mpcit\_\allowbreak store\_\allowbreak all\_\allowbreak ge\_\allowbreak dp\_\allowbreak optimal} & \texttt{MPCitHTranscriptSchedules} & Challenge \\
-Proposition~\ref{prop:vole-agg} & \texttt{mpcit\_\allowbreak vole\_\allowbreak linear\_\allowbreak check\_\allowbreak preserved} & \texttt{MPCitHTranscriptSchedules} & Challenge \\
-Proposition~\ref{prop:ggm-comp} & \texttt{mpcit\_\allowbreak seed\_\allowbreak tree\_\allowbreak depth\_\allowbreak leaf\_\allowbreak count} & \texttt{MPCitHTranscriptSchedules} & Support \\
-Table~\ref{tab:sram} ($8$-rd) & \texttt{mpcit\_\allowbreak ram\_\allowbreak savings\_\allowbreak exact\_\allowbreak witness} & \texttt{MPCitHTranscriptSchedules} & Support \\
-Proposition~\ref{prop:phase-gap} & \texttt{mpcit\_\allowbreak bidirectional\_\allowbreak sram\_\allowbreak phase\_\allowbreak gap} & \texttt{MPCitHTranscriptSchedules} & Support \\
-\midrule
-Theorem~\ref{thm:reuse} & \texttt{faest\_\allowbreak presignature\_\allowbreak reuse\_\allowbreak key\_\allowbreak recovery} & \texttt{FaestPotluckSRAMFault} & Challenge \\
-Theorem~\ref{thm:fault-leak} & \texttt{faest\_\allowbreak single\_\allowbreak fault\_\allowbreak differential\_\allowbreak leak} & \texttt{FaestPotluckSRAMFault} & Challenge \\
-Proposition~\ref{prop:conservation} & \texttt{faest\_\allowbreak potluck\_\allowbreak offline\_\allowbreak online\_\allowbreak conservation} & \texttt{FaestPotluckSRAMFault} & Challenge \\
-Theorem~\ref{thm:ggm-cap} & \texttt{ggm\_\allowbreak depth\_\allowbreak capacity\_\allowbreak bound} & \texttt{FaestPotluckSRAMFault} & Challenge \\
-Eq.~\eqref{eq:m4-bytes}, Tabs.~\ref{tab:sram}--\ref{tab:ggm} & \texttt{bridge57\_\allowbreak faest\_\allowbreak potluck\_\allowbreak sram\_\allowbreak fault\_\allowbreak witness} & \texttt{FaestPotluckSRAMFault} & Support \\
+Theorem~\ref{thm:checkpoint-dp} & \texttt{streaming\_\allowbreak checkpoint\_\allowbreak dp\_\allowbreak optimal} & \texttt{CheckpointDP} & \texttt{dpMinRecomp} \\
+Theorem~\ref{thm:interval-dp} & \texttt{interval\_\allowbreak demand\_\allowbreak dp\_\allowbreak primal\_\allowbreak dual\_\allowbreak optimal} & \texttt{IntervalDemandDP} & \texttt{intervalDP} \\
+Theorem~\ref{thm:vole-soundness} & \texttt{vole\_\allowbreak poly\_\allowbreak hash\_\allowbreak soundness\_\allowbreak and\_\allowbreak reuse} & \texttt{VolePolyHash} & None \\
+Theorem~\ref{thm:ggm-minimal} & \texttt{ggm\_\allowbreak copath\_\allowbreak unique\_\allowbreak and\_\allowbreak minimal} & \texttt{GGMCopath} & \texttt{ggmMatches}, \texttt{ggmCopath} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{remark}[Boundary of formalization]
-The six Challenge theorems are proved universally over arbitrary commutative rings $R$ and natural-number parameters $m,N,d,k$. Concrete Cortex-M4 byte counts ($150\cdot 1024\cdot 25/60 = 64{,}000 < 128\cdot 1024$), WAN latency conservation ($5{,}100+100=5{,}200$), online traffic reduction ($7{,}000\cdot 1{,}840 < 13{,}000{,}000$), $\F_{257}$ reuse recovery ($k=42$), and GGM fan-out identities ($4^6=64^2=2^{12}$) are formally certified as exact integer arithmetic witnesses in \texttt{mpcit\_\allowbreak ram\_\allowbreak savings\_\allowbreak exact\_\allowbreak witness} and \texttt{bridge57\_\allowbreak faest\_\allowbreak potluck\_\allowbreak sram\_\allowbreak fault\_\allowbreak witness}. The linear-algebraic backward decoding and fault-injection simulations in Tables~\ref{tab:sram}--\ref{tab:faults} are verified by deterministic Python audits; machine-code execution on physical ARM Cortex-M4 silicon lies outside the Lean kernel.
+\begin{remark}[Boundary of machine verification]
+The Lean~4 kernel proves the four universal theorems listed in Table~\ref{tab:manifest} for arbitrary natural-number parameters ($m,B,d,N$), arbitrary cost/demand functions ($\mathrm{sz},\mathrm{rc},w$), arbitrary binary GGM targets and subtree covers $C$, and arbitrary fields $K$. The following items are \emph{not} formalized inside the Lean kernel and are clearly separated as empirical or analytical complements: (i) the finite-field adapted-basis backward decoding audits in Section~\ref{sec:dp-eval}, (ii) the analytical $128\,\mathrm{KB}$ SRAM working-set budget model and the proportional $25/60$ scaling calculation~\eqref{eq:m4-bytes} in Table~\ref{tab:sram}, (iii) the deterministic Python fault-injection simulations in Table~\ref{tab:faults}, and (iv) compiled ARM Cortex-M4 firmware RAM footprints, cycle timings, and physical oscilloscope fault experiments.
 \end{remark}
 
 \subsection*{Provenance}
 This AI-assisted research manuscript and its accompanying Lean~4 formalization were initiated, directed, and reviewed by Jacob Sussman. The standalone Lean~4 proofs, comparator specification, and verification scripts are archived at \url{https://github.com/jacobalansussman/faest-potluck-sram}~\cite{Repo}. The architectural problem statements build on the primary \FAEST/\MQOM/\SDitH{} literature~\cite{FAEST2023,MQOM,SDitH}, Goldreich--Goldwasser--Micali~\cite{GGM1986}, and Anthropic Cryptography Research notes \texttt{000006}, \texttt{000008}, and \texttt{000135}~\cite{CN000006,CN000008,CN000135}.
 
+\enlargethispage{3\baselineskip}
 \begin{thebibliography}{9}
-\setlength{\itemsep}{1.5pt}
+\setlength{\itemsep}{0pt}
+\footnotesize
 
 \bibitem{FAEST2023}
 C.~Baum, L.~Braun, C.~Delpech de Saint Guilhem, M.~Kloo\ss, E.~Orsini, L.~Roy, and P.~Scholl,
@@ -502,7 +518,7 @@ Anthropic Cryptography Research,
 
 \bibitem{Repo}
 J.~Sussman,
-\emph{\texttt{FaestPotluckSRAM}: Standalone Lean~4 formalization of optimal streaming SRAM schedules, presignature-reuse fault laws, and GGM depth bounds},
+\emph{\texttt{FaestPotluckSRAM}: Standalone Lean~4 formalization of dynamic-programming streaming schedules, binary GGM copath minimality, and VOLE polynomial-hash soundness},
 2026, \url{https://github.com/jacobalansussman/faest-potluck-sram}.
 
 \end{thebibliography}
