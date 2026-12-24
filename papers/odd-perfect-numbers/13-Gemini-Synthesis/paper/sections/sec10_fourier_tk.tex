@@ -69,13 +69,13 @@ Let $e_3 > 0$, $x_1 > 4 e_3$, and $0 \le \sigma_1 < \sigma_2 < x_1 - e_3$.
 \]
 In particular, $\sigma = 0$ (logarithmic sparsity) is the sharpest universal threshold, and any polynomial sparsity $\sigma > (x_1 - 4 e_3)/8$ satisfies $\eta_{L3} < 0$ (eliminated immediately at Level~$3$).
 \item \emph{(Exact critical fractions on \texttt{S2-COMPLETE-SPARSE-T3})} At $(x_1, e_1, x_3, e_3) = (21/2, 3, 25/2, 1)$:
-\[
+\begin{gather*}
 \eta_{L3}(0) \;=\; \frac{13}{152}, \qquad
 \eta_{L3}\!\left(\frac{1}{2}\right) \;=\; \frac{5}{144}, \qquad
-\eta_{L2}(0) \;=\; \frac{55}{152}, \qquad
+\eta_{L2}(0) \;=\; \frac{55}{152}, \\
 \frac{x_1 - 4 e_3}{8} \;=\; \frac{13}{16}, \qquad
 \gamma_{\mathrm{crit}} \;=\; \frac{e_3}{x_1} \;=\; \frac{2}{21}.
-\]
+\end{gather*}
 \end{enumerate}
 \end{theorem}
 \verif{Tier~A2: Formalized over $\QQ$ in \leancode{Wall2SparsityCascades.lean} (\leancode{cross\_modulus\_etaL3\_bounds} and \leancode{sparse\_t3\_exact\_critical\_fractions}).}
@@ -167,9 +167,10 @@ Multiplying by $a_n$, summing over $n \in S$, and interchanging the order of sum
 L_\calP^2 \sum_{n \in S_0} a_n \;=\; \sum_{n \in S_0} a_n \bigl(T_\calP(n) - L_\calP\bigr)^2 \;\le\; \sum_{n \in S} a_n \bigl(T_\calP(n) - L_\calP\bigr)^2.
 \]
 On the right-hand side of \eqref{eq:tk-exact-id}, since $L_\calP \ge 1/2$ we have $1 - 2 L_\calP \le 0$. Summing the first inequality of \eqref{eq:tk-one-sided-hyp} gives $\sum_{p \in \calP} A_p \ge A_1 L_\calP - \sum_{p \in \calP} \eta_1(p)$, so multiplying by $1 - 2 L_\calP \le 0$ reverses the inequality:
-\[
-(1 - 2 L_\calP)\sum_{p \in \calP} A_p \;\le\; (1 - 2 L_\calP) A_1 L_\calP + (2 L_\calP - 1)\sum_{p \in \calP} \eta_1(p) \;\le\; A_1 L_\calP - 2 A_1 L_\calP^2 + 2 L_\calP \sum_{p \in \calP} \eta_1(p),
-\]
+\begin{align*}
+(1 - 2 L_\calP)\sum_{p \in \calP} A_p &\;\le\; (1 - 2 L_\calP) A_1 L_\calP + (2 L_\calP - 1)\sum_{p \in \calP} \eta_1(p) \\
+&\;\le\; A_1 L_\calP - 2 A_1 L_\calP^2 + 2 L_\calP \sum_{p \in \calP} \eta_1(p),
+\end{align*}
 dropping $-\sum_{p \in \calP} \eta_1(p) \le 0$. Next, summing the second inequality of \eqref{eq:tk-one-sided-hyp} and using $\sum_{p \in \calP}\sum_{r \in \calP \setminus \{p\}} \frac{1}{p r} = L_\calP^2 - \sum_{p \in \calP} \frac{1}{p^2} \le L_\calP^2$ (with $A_1 \ge 0$) gives
 \[
 \sum_{p \in \calP}\sum_{r \in \calP \setminus \{p\}} A_{pr} \;\le\; A_1 L_\calP^2 + \sum_{p \in \calP}\sum_{r \in \calP \setminus \{p\}} \eta_2(p, r).

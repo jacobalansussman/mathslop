@@ -18,7 +18,7 @@ Exact logarithmic valuation conservation (Proposition~\ref{prop:valuation-conser
 \end{equation}
 with $S_1 \asymp S_3$ whenever both tiers supply each other at balanced leading mass (or $S_1 \le S_3$ in asymmetric spillover models). Notice that on $\calC_4$, the scale separation equals the exponent gap: $x_3 - x_1 = e_1 - e_3 > 0$.
 
-Before deriving our main barriers, we record two foundational tools formalized in \leancode{Wall2ExactBarriers.lean}:
+Before deriving our main barriers, we record two foundational tools verified in \leancode{Wall2ExactBarriers.lean}:
 \begin{enumerate}[label=(\arabic*)]
 \item \emph{Factor-$D$ cut-leakage pigeonhole} (\leancode{cut\_leakage\_pigeonhole}): Given nonnegative shell masses $m(j)$ supported on $0 \le j < J$ with total mass $M_{\mathrm{tot}} > 0$ and boundary leakage $\mathrm{leak}(j_0) \le 2\bigl(m(j_0 - 1) + m(j_0 + k - 1)\bigr)$ on every width-$k$ window $[j_0, j_0 + k)$, there exists a window starting at $j_0 \in (-k, J]$ with positive mass $\mathrm{winMass}(j_0) > 0$ and relative boundary leakage at most $4/k$. This prevents mass from escaping continuously across logarithmic scales without creating a nearly closed subcore.
 \item \emph{Parseval--Kakeya barrier} (\leancode{parseval\_kakeya\_collapse}): In the downward direction $\calP_3 \to \calP_1$, every prime $p \in \calP_1$ receives $a_p \asymp P^{e_1}$ arrows from $q \in \calP_3$ with $p \mid G_{\ell_q}(q)$, whereas by Parseval's identity (developed in \S\ref{sec:fourier-tk}) the second moment over primes $q \in \calP_3$ forces $2 e_3 \le e_1$ (equivalently $e_3 \le e_1/2$); every point of $\calC_4$ with $2 e_3 > e_1$ is eliminated unconditionally.
@@ -59,7 +59,7 @@ Substituting into \eqref{eq:kfold-step1} and dividing by $d > 0$ yields \eqref{e
 \begin{corollary}[Unconditional Elimination of $x_3 < 2 e_1$ and Automatic Super-Exponent Absorption]
 \label{cor:kfold-halfcone}
 \begin{enumerate}[label=(\alph*)]
-\item Applying Theorem~\ref{thm:kfold-collision} to $k$-multisets of Tier-$1$ primes $U_{\mathrm{tot}} = \mathrm{Sym}^k(\calP_1)$ ($\mathrm{prodVal}$ injective by unique prime factorization, $f_q(u) = \mathrm{prodVal}(u) \bmod q \in H_{n_p}(q)$ of size $d \le P^{e_1}$), the inequality \eqref{eq:kfold-collision} eliminates every point of the half-cone
+\item Applying Theorem~\ref{thm:kfold-collision} to $k$-multisets of Tier-$1$ primes $U_{\mathrm{tot}} = \mathrm{Sym}^k(\calP_1)$ (with $\mathrm{prodVal}$ injective by unique prime factorization and $f_q(u) = \mathrm{prodVal}(u) \bmod q \in H_{n_p}(q)$ of size $d \le P^{e_1}$), the inequality \eqref{eq:kfold-collision} eliminates every point of the half-cone
 \[
 x_3 \;<\; 2 e_1 \qquad \Longleftrightarrow \qquad x_1 \;<\; e_1 + e_3
 \]

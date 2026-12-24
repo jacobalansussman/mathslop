@@ -147,9 +147,8 @@ Now substituting $P + 1 = p^t L$ into \eqref{eq:canceled-P} and canceling $p^t$ 
 (c) By Lemma~\ref{lem:prime-power-basics}(b), $d P = \sigma(p^a) < \frac{3}{2} p^a \le 2 p^a$. Using $m = p^a A$, $U A = e d L$, and $p^t L = P + 1$, we compute
 \begin{align*}
 Y P^3 \;=\; (U e d^2) P^3 \;=\; (d P)(U e d P^2)
-&\;\le\; 2 p^a \cdot U e d P^2 \\
-&\;\le\; 2 p^a P U e d (P + 1)
-\;=\; 2 p^a P U (e d L) p^t
+&\;\le\; 2 p^a \cdot U e d P^2 \;\le\; 2 p^a P U e d (P + 1) \\
+&\;=\; 2 p^a P U (e d L) p^t
 \;=\; 2 p^a P U (U A) p^t
 \;=\; 2 W p^t,
 \end{align*}
@@ -305,7 +304,7 @@ Assume \leancode{ABC1001} at $C \ge 1$. If $a = 4$, $t = 0$, $p \nmid UD$, and $
 \[
 p^4 \;\le\; K_{\mathrm{quart}}(C)\, Y^5,
 \]
-for an explicit positive integer constant $K_{\mathrm{quart}}(C)$ defined in \leancode{MultiplierTransferGlobal.quarticSupplierConstant}.
+for an explicit positive integer constant $K_{\mathrm{quart}}(C)$ defined in \leancode{MultiplierTransferGlobal.\allowbreak quarticSupplierConstant}.
 \end{proposition}
 \verif{Tier~A1: Formalized in \leancode{MultiplierTransferGlobal.original\_quartic\_supplier\_bound} (\leancode{MultiplierTransferOddPerfectV79.lean}).}
 
@@ -332,7 +331,8 @@ Combining Propositions~\ref{prop:v79-branch1}--\ref{prop:v79-branch5} proves \eq
 A subtle engineering point arose during verification: the upstream effective $abc$ repository \texttt{openai/math}~\cite{OpenAIMathABC2026} (commit \texttt{25d68c071b4859f800ddbe07a3d51f37830104d2}) targets Lean~\texttt{v4.34.1}, whereas the remaining 46 formalization modules of this manuscript target Lean~\texttt{v4.37.1}. Leaving the effective $abc$ input merely as a type-compatible hypothesis \leancode{(hOAI : OpenAIExplicitABCBound cutoff)} in \texttt{v4.37.1} would not verify end-to-end compatibility with the compiled upstream theorem.
 
 To eliminate this gap completely, we compiled both \texttt{openai/math} and the complete $5{,}397$-line \leancode{MultiplierTransferOddPerfectV79.lean} together inside a \emph{single} Lean~\texttt{v4.34.1} Lake project (\leancode{V79Unconditional.Main}). The build succeeded across all $9{,}495$ Lake jobs, and independent kernel replay via \leancode{lake env leanchecker V79Unconditional.Main} exited with status~$0$. Inspecting \leancode{\#print axioms} on \leancode{V79Unconditional.odd\_perfect\_five\_sixteenths\_unconditional} confirms that the literal theorem
-\[
-\exists K \in \NN,\; 0 < K \;\land\; \forall N \in \NN,\; 0 < N \to N \bmod 2 = 1 \to \leancode{Nat.Perfect}\ N \to \forall P,\; P.\leancode{Prime} \to P \mid N \to P^{16} \le K \cdot N^5
-\]
+\begin{gather*}
+\exists K \in \NN,\; 0 < K \;\land\; \forall N \in \NN,\; 0 < N \to N \bmod 2 = 1 \to \leancode{Nat.Perfect}\ N \to \\
+\forall P \in \NN,\; P.\leancode{Prime} \to P \mid N \to P^{16} \le K \cdot N^5
+\end{gather*}
 depends exclusively on the three standard Lean/Mathlib axioms \leancode{\{propext, Classical.choice, Quot.sound\}}, with zero remaining $abc$ hypothesis, zero \leancode{sorry}, and zero \leancode{native\_decide}. The complete audit receipt is documented in Appendix~\ref{app:lean}.

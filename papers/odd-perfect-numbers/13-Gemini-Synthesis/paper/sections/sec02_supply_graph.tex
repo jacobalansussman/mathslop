@@ -316,11 +316,10 @@ Since $f(u) \le t$ for every $u \in W_t^c$ and $w(u, v) \ge 0$, the right-hand s
 \end{equation}
 
 \emph{Step 2 (Discrete level-set integration).} Order the distinct values of $f$ on $V_{\mathrm{reg}}$ as $0 < c_0 < c_1 < \dots < c_r$. For any threshold $a > 0$, define
-\[
-\mathcal{Q}(a) \;:=\; \sum_{\substack{u, v \\ f(u) > a,\, f(v) < f(u)}} w(u, v)\,\frac{(f(u) - \max(a, f(v)))^2}{2 f(u)},
-\qquad
-\mathcal{L}(a) \;:=\; \sum_{\substack{u, v \\ f(u) > a,\, f(v) < f(u)}} w(u, v)\bigl(f(u) - \max(a, f(v))\bigr).
-\]
+\begin{align*}
+\mathcal{Q}(a) &\;:=\; \sum_{\substack{u, v \\ f(u) > a,\, f(v) < f(u)}} w(u, v)\,\frac{(f(u) - \max(a, f(v)))^2}{2 f(u)}, \\
+\mathcal{L}(a) &\;:=\; \sum_{\substack{u, v \\ f(u) > a,\, f(v) < f(u)}} w(u, v)\bigl(f(u) - \max(a, f(v))\bigr).
+\end{align*}
 Consider any consecutive interval $(a, b) = (c_k, c_{k+1})$ containing no values of $f$, and set $t := (a + b)/2$. Then $W_t = \{u : f(u) \ge b\}$ and $W_t^c = \{v : f(v) \le a\}$. For any $(u, v)$ with $f(u) \ge b$ and $f(v) \le a$, we have $f(u) \ge b > t$ and $\max(a, f(v)) = a$, $\max(b, f(v)) = b$, so
 \[
 \frac{(f(u) - a)^2 - (f(u) - b)^2}{2 f(u)} \;=\; (b - a)\,\frac{f(u) - t}{f(u)} \;\le\; \frac{b - a}{t}\bigl(f(u) - t\bigr),

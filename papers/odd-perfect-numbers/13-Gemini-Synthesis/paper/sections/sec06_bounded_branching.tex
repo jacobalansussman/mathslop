@@ -159,9 +159,11 @@ Substituting \eqref{eq:open-subcore-balance} cancels $\sum_{v \in B} d(v) h(v)^2
 \sum_{v \in B} h(v) g_{j+1}(v) \;\ge\; \sum_{v \in B} h(v) s_{\mathrm{in}}(v) + \sum_{u \in B} h(u) q_{\mathrm{out}}(u) - \sum_{v \in B} h(v) q_{\mathrm{in}}(v) - \sum_{u \in B} h(u) \varepsilon(u) + \Sigma_{\mathrm{act}},
 \]
 where $\Sigma_{\mathrm{act}} := \sum_{e(u, v) > 0} \bigl((e(u, v) - 1) h(v) h(u) + h(v) g_j(u)\bigr)$. Since $e(u, v) \ge 1$ on every active edge and $0 \le g_j(u) \le (1 + \eta) h(u)$, we have
-\[
-(1 + \eta)\bigl((e(u, v) - 1) h(u) + g_j(u)\bigr) \;=\; (e(u, v) - 1)(1 + \eta) h(u) + (1 + \eta) g_j(u) \;\ge\; (e(u, v) - 1) g_j(u) + g_j(u) \;=\; e(u, v) g_j(u).
-\]
+\begin{align*}
+(1 + \eta)\bigl((e(u, v) - 1) h(u) + g_j(u)\bigr)
+&\;=\; (e(u, v) - 1)(1 + \eta) h(u) + (1 + \eta) g_j(u) \\
+&\;\ge\; (e(u, v) - 1) g_j(u) + g_j(u) \;=\; e(u, v) g_j(u).
+\end{align*}
 Dividing by $1 + \eta > 0$, multiplying by $h(v)$, and summing over all $(u, v)$ gives
 \[
 \Sigma_{\mathrm{act}} \;\ge\; \frac{1}{1 + \eta} \sum_{u \in B} \Bigl(\sum_{v \in B} e(u, v) h(v)\Bigr) g_j(u)
