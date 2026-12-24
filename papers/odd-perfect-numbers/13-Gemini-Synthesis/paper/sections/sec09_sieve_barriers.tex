@@ -1,0 +1,176 @@
+\section{Unconditional Collision, Multiset-Pigeonhole, and Phase-Diagram Barriers}
+\label{sec:sieve-barriers}
+
+By \S\ref{sec:bgk-bridge}, any growing-exponent family of hypothetical odd perfect numbers must sustain almost all of its valuation flow through one-way arrows $\Done$ between distinct prime-size tiers. In this section we analyze the canonical four-dimensional parameter cone $\calC_4$ of two-tier (and multi-tier) growing-exponent models and establish three completely unconditional barriers---the $k$-fold product-collision barrier, the Parseval--Kakeya barrier, and the reverse-direction Brun--Titchmarsh plus elementary multiset-pigeonhole higher-power barrier ($\sum_{k \ge 2} N_k \le 14\ell$)---which together eliminate \emph{all} dense ($S_3 = O(1)$) two-tier models across $100\%$ of $\calC_4$ and eliminate all $k$-tier Parseval-boundary cycles for every $k \ge 2$.
+
+\subsection{The Four-Dimensional Two-Tier Parameter Cone $\calC_4$}
+\label{subsec:cone-C4}
+
+Consider a two-tier growing-exponent configuration at scale parameter $P \to \infty$ (with $L := \log P$):
+\begin{itemize}
+\item \emph{Tier~1 (smaller primes, larger exponents):} A set $\calP_1 \subset [Y, 2Y]$ of odd primes at scale $Y = P^{x_1}$, each carrying exponent $a_p \asymp P^{e_1}$, with density sparsity $S_1 \ge 1$ so that $|\calP_1| \asymp \frac{Y}{S_1 \log Y}$.
+\item \emph{Tier~3 (larger primes, smaller exponents):} A set $\calP_3 \subset [Q, 2Q]$ of odd primes at scale $Q = P^{x_3}$ ($x_1 < x_3$), each carrying exponent $a_q \asymp P^{e_3}$ (lengths $\ell_q = a_q + 1 \asymp P^{e_3}$), with density sparsity $S_3 \ge 1$ so that $|\calP_3| \asymp \frac{Q}{S_3 \log Q}$.
+\end{itemize}
+Exact logarithmic valuation conservation (Proposition~\ref{prop:valuation-conservation}) between the total logarithmic mass of Tier~1 ($\sum_{p \in \calP_1} a_p \log p \asymp Y P^{e_1}/S_1$) and Tier~3 ($\sum_{q \in \calP_3} a_q \log q \asymp Q P^{e_3}/S_3$) locks the leading polynomial exponents onto the three-dimensional slice of the four-dimensional positive orthant:
+\begin{equation}
+\label{eq:cone-C4}
+\calC_4 \;:=\; \bigl\{(x_1, e_1, x_3, e_3) \in \RR_{>0}^4 \;:\; x_1 + e_1 = x_3 + e_3,\; x_1 < x_3\bigr\},
+\end{equation}
+with $S_1 \asymp S_3$ whenever both tiers supply each other at balanced leading mass (or $S_1 \le S_3$ in asymmetric spillover models). Notice that on $\calC_4$, the scale separation equals the exponent gap: $x_3 - x_1 = e_1 - e_3 > 0$.
+
+Before deriving our main barriers, we record two foundational tools formalized in \leancode{Wall2ExactBarriers.lean}:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Factor-$D$ cut-leakage pigeonhole} (\leancode{cut\_leakage\_pigeonhole}): Given nonnegative shell masses $m(j)$ supported on $0 \le j < J$ with total mass $M_{\mathrm{tot}} > 0$ and boundary leakage $\mathrm{leak}(j_0) \le 2\bigl(m(j_0 - 1) + m(j_0 + k - 1)\bigr)$ on every width-$k$ window $[j_0, j_0 + k)$, there exists a window starting at $j_0 \in (-k, J]$ with positive mass $\mathrm{winMass}(j_0) > 0$ and relative boundary leakage at most $4/k$. This prevents mass from escaping continuously across logarithmic scales without creating a nearly closed subcore.
+\item \emph{Parseval--Kakeya barrier} (\leancode{parseval\_kakeya\_collapse}): In the downward direction $\calP_3 \to \calP_1$, every prime $p \in \calP_1$ receives $a_p \asymp P^{e_1}$ arrows from $q \in \calP_3$ with $p \mid G_{\ell_q}(q)$, whereas by Parseval's identity (developed in \S\ref{sec:fourier-tk}) the second moment over primes $q \in \calP_3$ forces $2 e_3 \le e_1$ (equivalently $e_3 \le e_1/2$); every point of $\calC_4$ with $2 e_3 > e_1$ is eliminated unconditionally.
+\end{enumerate}
+
+\subsection{The Unconditional $k$-Fold Product-Collision Barrier}
+\label{subsec:kfold-collision}
+
+We now prove a purely combinatorial, elementary inequality---requiring zero GRH, zero $abc$, zero BGK, and zero large sieve---that eliminates the entire half-cone $x_3 < 2 e_1$ of $\calC_4$, including $100\%$ of the super-exponent regime $x_3 \ge 2 x_1$ ($a_p \ge p$).
+
+\begin{theorem}[Global $k$-Fold Product-Collision Inequality]
+\label{thm:kfold-collision}
+Let $U_{\mathrm{tot}}$ be a finite set, let $\calQ$ be a finite set of primes $q \ge Q \ge 2$, and for each $q \in \calQ$ let $U_q \subseteq U_{\mathrm{tot}}$ be a subset equipped with a map $f_q : U_q \to H_q$ into a finite set $H_q$ of cardinality $|H_q| \le d$ ($d \ge 1$). Suppose $\mathrm{prodVal} : U_{\mathrm{tot}} \to \NN$ is injective on $U_{\mathrm{tot}}$ with values in an interval $[\mathrm{lo}, \mathrm{hi}]$ satisfying $\mathrm{hi} - \mathrm{lo} < Q^{D + 1}$ for an integer $D \ge 0$, and suppose that whenever $q \in \calQ$ and $u, v \in U_q$ satisfy $f_q(u) = f_q(v)$, we have $q \mid |\mathrm{prodVal}(u) - \mathrm{prodVal}(v)|$. Then
+\begin{equation}
+\label{eq:kfold-collision}
+\sum_{q \in \calQ} \left(\frac{|U_q|^2}{d} - |U_q|\right) \;\le\; D \cdot |U_{\mathrm{tot}}| \bigl(|U_{\mathrm{tot}}| - 1\bigr).
+\end{equation}
+\end{theorem}
+\verif{Tier~A2: Formalized over $\NN$ and $\QQ$ in \leancode{KFoldCollisionBarrier.lean} (\leancode{prime\_multiset\_prod\_inj}, \leancode{fiber\_cauchy\_schwarz\_collision}, \leancode{prime\_divisors\_card\_le\_of\_lt\_pow}, \leancode{kfold\_collision\_global\_sum\_bound}).}
+
+\begin{proof}
+For each $q \in \calQ$, let $C_q := |\{(u, v) \in U_q \times U_q : u \neq v,\; f_q(u) = f_q(v)\}|$ be the number of ordered nontrivial collisions of $f_q$ on $U_q$. Partitioning $U_q$ into fibers $F_b := f_q^{-1}(b)$ ($b \in H_q$) gives $\sum_{b \in H_q} |F_b| = |U_q|$ and $\sum_{b \in H_q} |F_b|^2 = |U_q| + C_q$. By Cauchy--Schwarz,
+\[
+|U_q|^2 \;=\; \Bigl(\sum_{b \in H_q} |F_b|\Bigr)^2 \;\le\; |H_q| \sum_{b \in H_q} |F_b|^2 \;\le\; d\bigl(|U_q| + C_q\bigr).
+\]
+Summing over $q \in \calQ$ gives
+\begin{equation}
+\label{eq:kfold-step1}
+\sum_{q \in \calQ} |U_q|^2 \;\le\; d\left(\sum_{q \in \calQ} |U_q| + \sum_{q \in \calQ} C_q\right).
+\end{equation}
+Now swap the order of summation in $\sum_{q \in \calQ} C_q$. Every ordered pair $(u, v)$ counted in $C_q$ lies in the off-diagonal set $\mathrm{Off} := \{(u, v) \in U_{\mathrm{tot}}^2 : u \neq v\}$ (of cardinality $|U_{\mathrm{tot}}|(|U_{\mathrm{tot}}| - 1)$) and satisfies $q \mid N_{u,v} := |\mathrm{prodVal}(u) - \mathrm{prodVal}(v)|$. Because $\mathrm{prodVal}$ is injective on $U_{\mathrm{tot}}$, $u \neq v$ implies $N_{u,v} > 0$, while $\mathrm{prodVal}(u), \mathrm{prodVal}(v) \in [\mathrm{lo}, \mathrm{hi}]$ gives $N_{u,v} \le \mathrm{hi} - \mathrm{lo} < Q^{D + 1}$. Any set $F \subseteq \calQ$ of primes $q \ge Q$ dividing $N_{u,v}$ satisfies $Q^{|F|} \le \prod_{q \in F} q \le N_{u,v} < Q^{D + 1}$, hence $|F| \le D$. Therefore
+\[
+\sum_{q \in \calQ} C_q \;\le\; \sum_{(u, v) \in \mathrm{Off}} \bigl|\{q \in \calQ : q \mid N_{u,v}\}\bigr| \;\le\; D \cdot |\mathrm{Off}| \;=\; D \cdot |U_{\mathrm{tot}}|(|U_{\mathrm{tot}}| - 1).
+\]
+Substituting into \eqref{eq:kfold-step1} and dividing by $d > 0$ yields \eqref{eq:kfold-collision}.
+\end{proof}
+
+\begin{corollary}[Unconditional Elimination of $x_3 < 2 e_1$ and Automatic Super-Exponent Absorption]
+\label{cor:kfold-halfcone}
+\begin{enumerate}[label=(\alph*)]
+\item Applying Theorem~\ref{thm:kfold-collision} to $k$-multisets of Tier-$1$ primes $U_{\mathrm{tot}} = \mathrm{Sym}^k(\calP_1)$ ($\mathrm{prodVal}$ injective by unique prime factorization, $f_q(u) = \mathrm{prodVal}(u) \bmod q \in H_{n_p}(q)$ of size $d \le P^{e_1}$), the inequality \eqref{eq:kfold-collision} eliminates every point of the half-cone
+\[
+x_3 \;<\; 2 e_1 \qquad \Longleftrightarrow \qquad x_1 \;<\; e_1 + e_3
+\]
+(for any fixed integer $k \ge 1$ with $k x_1 < (D + 1) x_3$ where $D$ is bounded, optimizing $k$ so $|U_q| \asymp (|\calP_1|_{\mathrm{loc}})^k \gg d$, contradicting $|U_{\mathrm{tot}}|^2 \ll |\calQ| \cdot |U_q|^2 / d$).
+\item On $\calC_4$ ($x_1 + e_1 = x_3 + e_3$, $e_3 > 0$), the super-exponent half-space $x_3 \ge 2 x_1$ (corresponding to $a_p \ge p$, i.e., $e_1 > x_1$) \emph{automatically} satisfies $x_3 < 2 e_1$ and $x_1 < e_1 + e_3$, and is therefore $100\%$ absorbed by part~(a).
+\end{enumerate}
+\end{corollary}
+\verif{Tier~A2: The algebraic implication $x_3 \ge 2 x_1 \implies x_3 < 2 e_1 \land x_1 < e_1 + e_3$ on $\calC_4$ is verified in \leancode{BalancedD18Closure.lean} (\leancode{r32\_1\_super\_exponent\_absorbed}).}
+
+\begin{proof}
+Part~(a) follows by taking $U_q = \mathrm{Sym}^k(\{p \in \calP_1 : q \mid S_p\})$ in Theorem~\ref{thm:kfold-collision}: by Lemma~\ref{lem:composite-order-subgroup}, each $p \in \calP_1$ with $q \mid S_p$ maps into $H_{n_p}(q)$ (when lengths share a common scale $P^{e_1}$), so $k$-fold products remain in the subgroup of size $d \le P^{e_1}$ while their exact integer values lie in $[Y^k, (2Y)^k]$, giving $D = \lfloor k x_1 / x_3 \rfloor$; comparing the quadratic left-hand side against $D |U_{\mathrm{tot}}|^2$ yields a power contradiction whenever $x_3 < 2 e_1$ (with the equivalence $x_3 < 2 e_1 \iff x_1 < e_1 + e_3$ immediate from $x_1 + e_1 = x_3 + e_3$). For part~(b), if $x_3 \ge 2 x_1$, then $x_1 + e_1 = x_3 + e_3 \ge 2 x_1 + e_3$ gives $e_1 \ge x_1 + e_3 > x_1$, so $2 e_1 = e_1 + (x_3 + e_3 - x_1) > x_3$ and $x_1 < e_1 < e_1 + e_3$.
+\end{proof}
+
+\subsection{The Elementary Multiset-Pigeonhole Higher-Power Barrier ($\sum_{k \ge 2} N_k \le 14\ell$)}
+\label{subsec:higher-power-14ell}
+
+On the surviving complement $x_1 \ge e_1 + e_3$ and $2 e_3 \le e_1$, every Tier-$1$ prime $p$ and Tier-$3$ prime $q \le Q$ automatically satisfy $Q < p^2$ (since $x_3 = x_1 + e_1 - e_3 < 2 x_1$). To apply reverse-direction Brun--Titchmarsh to the incoming valuation budget $a_p = \sum_{q \in \calP_3} v_p(S_q)$ of a fixed prime $p \in \calP_1$, one must control higher prime powers $p^k \mid S_q$ ($k \ge 2$) without invoking $abc$. The following purely elementary theorem bounds the total higher-power contribution by $14\ell$ using only unique prime factorization and binomial pigeonhole inside $(\ZZ/p^k\ZZ)^\times$.
+
+\begin{theorem}[Unconditional Higher-Power Multiset-Pigeonhole Bound]
+\label{thm:higher-power-14ell}
+Let $p \ge 2$ and $Q \ge 2$ be integers satisfying $Q < p^2$, and let $\ell \ge 1$ and $K \ge 2$ be integers. For each $k \in \{2, \dots, K\}$, let $S_k$ be a finite set of primes $q \le Q$ contained in a multiplicative subgroup $H_k \le (\ZZ/p^k\ZZ)^\times$ of cardinality $|H_k| \le \ell$, such that whenever $S_k$ is nonempty we have $p^k \le Q^\ell$ (automatically satisfied if $p^k \mid G_\ell(q) < q^\ell \le Q^\ell$). Then
+\begin{equation}
+\label{eq:higher-power-14ell}
+\sum_{k=2}^{K} |S_k| \;\le\; 14\ell.
+\end{equation}
+\end{theorem}
+\verif{Tier~A2: Formalized end-to-end over $\NN$ in \leancode{HigherPowerMultisetBarrier.lean} (\leancode{multiset\_pigeonhole\_subgroup\_cap}, \leancode{higher\_power\_sum\_le\_14\_mul\_ell}, \leancode{higher\_power\_prime\_sets\_sum\_le\_14\_mul\_ell}).}
+
+\begin{proof}
+Set $N_k := |S_k|$. First observe the \emph{multiset-pigeonhole cap}: whenever $d \ge 1$ satisfies $Q^d < p^k$, the map sending a $d$-element multiset $m \in \mathrm{Sym}^d(S_k)$ to $\prod_{q \in m} q \bmod p^k$ is injective (two distinct $d$-multisets of primes $\le Q$ have distinct integer products in $[1, Q^d]$ by unique prime factorization, and since $Q^d < p^k$ they remain distinct modulo $p^k$) and lands in the subgroup $H_k$ of size $\le \ell$. Hence
+\begin{equation}
+\label{eq:multiset-cap}
+Q^d \;<\; p^k \quad\Longrightarrow\quad \binom{N_k + d - 1}{d} \;\le\; \ell.
+\end{equation}
+In particular, since $Q < p^2 \le p^k$ for all $k \ge 2$, setting $d = 1$ gives $N_k \le \ell$ for all $k \ge 2$. Furthermore, in any interval $(Q^a, Q^b]$ ($b > a \ge 0$), the number of integers $k$ with $Q^a < p^k \le Q^b$ is at most $2(b - a)$ because $Q < p^2 \implies Q^{b-a} < p^{2(b-a)}$.
+
+Now partition $\{2, \dots, K\}$ into four disjoint sets:
+\begin{itemize}
+\item $A_1 := \{k : p^k \le Q^2\}$. Since $Q^2 < p^4$, we have $k \in \{2, 3\}$, so $|A_1| \le 2$ and $\sum_{k \in A_1} N_k \le 2\ell$.
+\item $A_2 := \{k : Q^2 < p^k \le Q^3\}$. By the interval bound, $|A_2| \le 2$, so $\sum_{k \in A_2} N_k \le 2\ell$.
+\item $A_3 := \{k : Q^3 < p^k \text{ and } N_k \ge 3\}$. If $A_3 \neq \emptyset$, let $M := \max_{k \in A_3} N_k \ge 3$ and let $k_{\mathrm{top}} := \max A_3$. By \eqref{eq:multiset-cap} at $d = 3$, $\frac{M^3}{6} \le \binom{M + 2}{3} \le \ell$, so $M^3 \le 6\ell$. Let $D \in [3, \ell]$ be the largest integer with $Q^D < p^{k_{\mathrm{top}}}$ (so $p^{k_{\mathrm{top}}} \le Q^{D + 1}$). Since $N_{k_{\mathrm{top}}} \ge 3$, \eqref{eq:multiset-cap} at $d = D$ gives $\frac{D^2}{2} \le \binom{D + 2}{D} \le \binom{N_{k_{\mathrm{top}}} + D - 1}{D} \le \ell$, so $D^2 \le 2\ell$. Because every $k \in A_3$ satisfies $Q^3 < p^k \le Q^{D + 1}$, we have $|A_3| \le 2(D + 1 - 3) \le 2 D$. Raising $2 D M$ to the $6$-th power gives
+\[
+(2 D M)^6 \;=\; 64 (D^2)^3 (M^3)^2 \;\le\; 64 (2\ell)^3 (6\ell)^2 \;=\; 18{,}432\,\ell^5 \;\le\; 46{,}656\,\ell^6 \;=\; (6\ell)^6,
+\]
+hence $\sum_{k \in A_3} N_k \le |A_3| M \le 2 D M \le 6\ell$!
+\item $A_4 := \{k : Q^3 < p^k \text{ and } 1 \le N_k \le 2\}$. Since every $k \in A_4$ has $Q^3 < p^k \le Q^\ell$, we have $|A_4| \le 2(\ell - 3) \le 2\ell$, so $\sum_{k \in A_4} N_k \le 2|A_4| \le 4\ell$.
+\end{itemize}
+Summing the four bands gives $\sum_{k=2}^K N_k \le (2 + 2 + 6 + 4)\ell = 14\ell$.
+\end{proof}
+
+\subsection{Complete Zero-Gap 4D Phase Diagram and $k$-Tier Parseval-Boundary Collapse}
+\label{subsec:phase-diagram}
+
+Combining Corollary~\ref{cor:kfold-halfcone}, Parseval--Kakeya ($2 e_3 \le e_1$), Theorem~\ref{thm:higher-power-14ell}, and the Montgomery--Vaughan Brun--Titchmarsh inequality~\cite{MontgomeryVaughan1973} gives a complete, zero-gap six-regime classification of the entire four-dimensional parameter cone $\calC_4$.
+
+\begin{theorem}[Global 4D Phase Diagram and Elimination of All Dense Two-Tier Models]
+\label{thm:global-4d-phase}
+Let $(x_1, e_1, x_3, e_3) \in \calC_4$ ($x_1 + e_1 = x_3 + e_3$, $x_1 < x_3$).
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Automatic complement hypotheses)} On $100\%$ of the complement of Corollary~\ref{cor:kfold-halfcone} and Parseval--Kakeya---namely the \emph{Core Cone} defined by $x_1 \ge e_1 + e_3$ and $2 e_3 \le e_1$---all four analytic conditions hold automatically:
+\[
+x_3 < 2 x_1, \qquad x_3 - x_1 \ge \frac{e_1}{2}, \qquad e_3 \le \frac{x_1}{3}, \qquad e_1 - e_3 \ge \frac{e_1}{2}.
+\]
+(Moreover, on the strict Core Cone $x_1 \ge e_1 + 2 e_3$, $e_3 \le x_1 / 4 < x_1 / 2$, strictly inside the unconditional Bombieri--Vinogradov range~\cite{Bombieri1965}!)
+\item \emph{(Unconditional elimination of all dense two-tier models across $\calC_4$)} For any prime $p \in \calP_1$ receiving its incoming valuation $a_p \asymp P^{e_1}$ from $\calP_3 \subset [Q, 2Q]$ with common prime length $\ell \asymp P^{e_3}$:
+\begin{itemize}
+\item Higher prime powers $p^k \mid \Phi_\ell(q)$ ($k \ge 2$) contribute at most $14\ell \asymp P^{e_3} \ll P^{e_1 - e_1/2} = o(a_p)$ by Theorem~\ref{thm:higher-power-14ell} (zero $abc$ required!).
+\item First-power contributions $p \mid \Phi_\ell(q)$ satisfy $q \equiv r \pmod{p}$ for $r \in H_\ell(p) \setminus \{1\}$ (at most $\ell - 1$ residue classes modulo $p$). Applying the Montgomery--Vaughan Brun--Titchmarsh inequality~\cite{MontgomeryVaughan1973} in the reverse direction ($Q / p \asymp P^{x_3 - x_1} \ge P^{e_1/2}$) bounds the number of primes $q \in [Q, 2Q]$ in each class by $\frac{2 Q}{\varphi(p) \log(Q/p)}$, yielding total supply
+\[
+\sum_{q \in \calP_3} v_p\bigl(\Phi_\ell(q)\bigr) \;\le\; \frac{2 \ell Q}{p \log(Q/p)} + 14\ell \;\ll\; \frac{P^{x_3 + e_3 - x_1}}{\log P} \;=\; \frac{P^{e_1}}{\log P} \;=\; o(a_p)!
+\]
+\end{itemize}
+Consequently, \emph{no dense ($S_3 = O(1)$) two-tier model can exist anywhere in $\calC_4$}: any surviving configuration must exhibit logarithmic Tier-$3$ sparsity $S_3 = \Omega(\log P)$ (for prime lengths) or $S_3 = \Omega(\log\log P)$ (for composite lengths, combining \texttt{FM50}~\cite{MathSlopRepo2026} with Mertens' third theorem).
+\end{enumerate}
+\end{theorem}
+\verif{Tier~A2 + Tier~D: Complement inequalities and higher-power bound $14\ell$ are formalized in \leancode{BalancedD18Closure.lean} (\leancode{r32\_1\_complement\_automatic\_hypotheses}), \leancode{Wall2SparsityCascades.lean} (\leancode{core\_cone\_bv\_level\_le\_quarter}), and \leancode{HigherPowerMultisetBarrier.lean}; prime counting uses Montgomery--Vaughan~\cite{MontgomeryVaughan1973} and \texttt{FM50}~\cite{MathSlopRepo2026}.}
+
+\begin{proof}
+Part~(a) is immediate linear arithmetic from $x_1 + e_1 = x_3 + e_3$, $e_1 + e_3 \le x_1$, and $2 e_3 \le e_1$ (giving $x_3 = x_1 + e_1 - e_3 < x_1 + x_1 = 2 x_1$, $x_3 - x_1 = e_1 - e_3 \ge e_1/2$, and $3 e_3 \le e_1 + e_3 \le x_1$). Part~(b) follows directly by combining Theorem~\ref{thm:higher-power-14ell} (valid because $Q < p^2$ by $x_3 < 2 x_1$) with the Montgomery--Vaughan upper bound $\pi(2Q; p, r) \le \frac{2 Q}{\varphi(p) \log(Q/p)}$ summed over the at most $\ell$ classes $r \in H_\ell(p)$: since $Q/p \ge P^{e_1/2}$, $\log(Q/p) \asymp \log P$, so the total incoming valuation per prime $p \in \calP_1$ is $O(P^{e_1}/\log P)$ instead of the required $a_p \asymp P^{e_1}$ unless Tier~3 is sparser by a factor $S_3 \gg \log P$ (so that $a_p$ scales down as $P^{e_1}/S_3$).
+\end{proof}
+
+Finally, we show that attempting to evade Theorem~\ref{thm:global-4d-phase} by cycling sparsity across $k \ge 2$ tiers along the Parseval boundary fails for \emph{every} $k \ge 2$ and \emph{every} sparsity profile $S_0, S_1, \dots, S_{k-1} \ge 1$.
+
+\begin{theorem}[Complete $k$-Tier Parseval-Boundary Cycle Collapse]
+\label{thm:k-tier-parseval-kill}
+Let $m = k - 1 \ge 1$, let $1 \le C \le L$, and let $S_0, S_1, \dots, S_m \ge 0$ with $S_0 \ge 1$ be the tier sparsities along a $k$-tier cycle satisfying:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Upward Parseval-boundary sparsity transfer)} For each $0 \le i < m$, either $S_{i+1} \le (C/L) S_i$ or $S_{i+1}^2 \le C^2 S_i$ (corresponding to $S_{i+1} \le C \max(S_i^{1/2}, S_i/L)$);
+\item \emph{(Downward Reverse-BT sparsity inflation)} $S_m \ge D S_0$ for some inflation factor $D > C^2$ (e.g., $D = c_{\mathrm{rev}} \log P$ for prime lengths or $D = c_{\mathrm{rev}} \log\log P$ for composite lengths).
+\end{enumerate}
+Then no such sequence $S_0, \dots, S_m$ exists.
+\end{theorem}
+\verif{Tier~A2: Formalized over $\QQ$ in \leancode{Wall2SparsityCascades.lean} (\leancode{k\_tier\_parseval\_upward\_chain} and \leancode{k\_tier\_parseval\_cycle\_kill}).}
+
+\begin{proof}
+We first prove by induction on $m \ge 1$ that either $S_m \le (C/L) S_0$ or $S_m^2 \le C^4 S_0$.
+\begin{itemize}
+\item \emph{Base $m = 1$:} By (i), either $S_1 \le (C/L) S_0$ or $S_1^2 \le C^2 S_0 \le C^4 S_0$ (since $C \ge 1$).
+\item \emph{Inductive step ($n \to n + 1$):} Assume $S_n \le (C/L) S_0$ or $S_n^2 \le C^4 S_0$.
+  \begin{itemize}
+  \item If $S_{n+1} \le (C/L) S_n$: since $C/L \le 1$, both branches of the induction hypothesis are preserved immediately ($S_{n+1} \le (C/L)^2 S_0 \le (C/L) S_0$, or $S_{n+1}^2 \le (C/L)^2 C^4 S_0 \le C^4 S_0$).
+  \item If $S_{n+1}^2 \le C^2 S_n$: if $S_n \le (C/L) S_0$, then $S_{n+1}^2 \le C^2 (C/L) S_0 \le C^2 S_0 \le C^4 S_0$; if $S_n^2 \le C^4 S_0$, then squaring gives
+  \[
+  (S_{n+1}^2)^2 \;\le\; C^4 S_n^2 \;\le\; C^8 S_0 \;\le\; C^8 S_0^2 \;=\; (C^4 S_0)^2
+  \]
+  (using $S_0 \ge 1$), so taking square roots yields $S_{n+1}^2 \le C^4 S_0$.
+  \end{itemize}
+\end{itemize}
+Now combine with (ii), $S_m \ge D S_0$: since $D > C^2 \ge 1 \ge C/L$, the branch $S_m \le (C/L) S_0$ contradicts $S_0 \ge 1$; and in the branch $S_m^2 \le C^4 S_0$, we have
+\[
+D^2 S_0 \;\le\; D^2 S_0^2 \;=\; (D S_0)^2 \;\le\; S_m^2 \;\le\; C^4 S_0,
+\]
+contradicting $D^2 > C^4$ and $S_0 \ge 1$.
+\end{proof}

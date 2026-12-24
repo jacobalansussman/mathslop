@@ -1,0 +1,195 @@
+\section{Fourier Concentration, the Cross-Modulus Gauss-Period Ladder, and the Tur\'an--Kubilius Fixed-Divisor Reduction}
+\label{sec:fourier-tk}
+
+Theorem~\ref{thm:global-4d-phase} eliminates every dense ($S_3 = O(1)$) two-tier model across the entire four-dimensional parameter cone $\calC_4$, leaving a sharply defined sparse surviving regime inside the Core Cone ($x_1 \ge e_1 + 2 e_3$, $2 e_3 \le e_1$, with Tier-$3$ sparsity $S_3 \asymp \log P$). In this section we analyze this residual sparse obstruction from two complementary viewpoints: (i) Fourier concentration, subgroup variance $V_{\mathrm{sub}}$, and the cross-modulus Gauss-period ladder; and (ii) the one-sided Tur\'an--Kubilius fixed-divisor reduction, which bypasses prime-variance hypotheses entirely by reducing the obstruction to fixed-divisor equidistribution of \emph{integers} in multiplicative cosets.
+
+\subsection{The Sparse Core-Cone Benchmark and Single-Modulus Barriers}
+\label{subsec:sparse-benchmark}
+
+To test analytic hypotheses quantitatively without overfitting to weak regimes, we fix the self-consistent sparse Core-Cone benchmark \texttt{S2-COMPLETE-SPARSE-T3} (verified in detail in Appendix~\ref{app:counterexamples}):
+\begin{equation}
+\label{eq:sparse-t3-params}
+(x_1, e_1, x_3, e_3) \;=\; \Bigl(\frac{21}{2},\; 3,\; \frac{25}{2},\; 1\Bigr), \qquad
+S_1 \;=\; 1, \qquad S_3 \;\asymp\; \log P,
+\end{equation}
+where $Y = P^{21/2}$, $Q = P^{25/2}$, $\ell = P^{1}$, $|\calP_1| \asymp Y/\log Y$, and $|\calP_3| \asymp Q/(\log P)^2$. Notice that $x_1 + e_1 = 27/2 = x_3 + e_3$, $e_3 = 1 \le x_1/4 = 21/8$ (deep inside the unconditional Bombieri--Vinogradov range), $x_3 = 25/2 < 2 x_1 = 21$, and $S_3 \asymp \log P$ matches the exact threshold of Theorem~\ref{thm:global-4d-phase}(b).
+
+For each $q \in \calP_3$ with subgroup $H_q := H_{\ell_q}(q) \le \FF_q^\times$ of order $|H_q| = \ell_q \asymp P^{e_3}$, let $W_q := \sum_{p \in \calP_1} \mathbf{1}_{p \in H_q}$ count the Tier-$1$ primes landing in $H_q$. Expanding $\mathbf{1}_{p \in H_q}$ via additive characters modulo $q$ yields the exact Parseval split
+\[
+W_q \;=\; \frac{|H_q|}{q - 1} |\calP_1| + \frac{1}{q} \sum_{a \in \FF_q^\times} \widehat{\mathbf{1}_{\calP_1}}\!\left(-\frac{a}{q}\right) \widehat{\mathbf{1}_{H_q}}\!\left(\frac{a}{q}\right).
+\]
+In the sparse benchmark \eqref{eq:sparse-t3-params}, valuation conservation requires $W_q \asymp \frac{Y \ell_q}{Q} \cdot \log P$ on average over $q \in \calP_3$---exceeding the random heuristic expectation $\frac{Y \ell_q}{Q \log Y}$ by a factor of $(\log P)^2$ (or $\log P$ after accounting for $S_3 \asymp \log P$). Why do standard single-modulus tools fail to rule out this logarithmic excess?
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Single-modulus character-sum bounds (Burgess and GRH):} Since $Y = Q^{21/25} > Q^{1/2}$, the Burgess $r = 3$ bound falls short by $P^{329/18}$, and even GRH on individual moduli $q$ yields $O(Y^{1/2} \log Q) = O(P^{21/4} \log P)$, which exceeds the required subgroup target $Y \ell / Q = P^{-1}$ by $+P^{25/4}$ per residue class (and $+P^{55/4}$ across the subgroup)!
+\item \emph{Vaughan Type~II diagonal-invariance barrier:} Any bilinear decomposition $p = m n$ inside $H_q$ is invariant under the subgroup multiplication $m \in \alpha H_q$, $n \in \alpha^{-1} H_q$; thus single-modulus ratio-collision bounds cannot break the subgroup concentration without coupling \emph{distinct} moduli $q_1 \neq q_2$.
+\item \emph{Bilinear Kloosterman / trace-function conductor blowup~\cite{FKM2014,KMS2017,ShparlinskiZhang2016}:} Viewing the Gauss period $\widehat{\mathbf{1}_{H_q}}(a/q) = \sum_{x \in H_q} e(a x/q)$ as an algebraic trace function modulo $q$, its analytic conductor satisfies $c(K_q) \asymp q / |H_q| \asymp Q^{19/25} \gg Q^{1/2}$, outside the $c(K_q) \ll Q^{o(1)}$ regime of Fouvry--Kowalski--Michel~\cite{FKM2014} and Kowalski--Michel--Sawin~\cite{KMS2017}.
+\end{enumerate}
+
+\subsection{Subgroup Variance $V_{\mathrm{sub}}$ and the Cross-Modulus Gauss-Period Ladder}
+\label{subsec:vsub-ladder}
+
+To formulate the precise analytic threshold needed to close the sparse Core Cone, we first give a completely explicit definition of the multiplicative-subgroup prime variance $V_{\mathrm{sub}}$ (specifying weights, centering, modulus range, and uniformity in $\ell$).
+
+\begin{definition}[Multiplicative-Subgroup Prime Variance $V_{\mathrm{sub}}$]
+\label{def:vsub}
+Let $Y, Q \ge 2$, let $\ell \ge 3$ be a prime (or odd integer) with $\ell \le Q$, and let $\calQ(Q, \ell) := \{q \in [Q, 2Q] : q \text{ prime},\; \ell \mid (q - 1)\}$. For each $q \in \calQ(Q, \ell)$, let $H_\ell(q) := \{x \in \FF_q^\times : x^\ell = 1\}$ (so $|H_\ell(q)| = \ell$). Equipping primes $p \le Y$ with the von Mangoldt weight $\Lambda(n)$ (or indicator $\mathbf{1}_{p \in [Y, 2Y]}$), define the centered subgroup discrepancy
+\[
+\Delta(Y; q, H_\ell(q)) \;:=\; \sum_{\substack{n \le Y \\ (n \bmod q) \in H_\ell(q)}} \Lambda(n) \;-\; \frac{\ell}{\varphi(q)} \sum_{\substack{n \le Y \\ \gcd(n, q) = 1}} \Lambda(n),
+\]
+and the \emph{multiplicative-subgroup Barban--Davenport--Halberstam variance}
+\begin{equation}
+\label{eq:vsub-def}
+V_{\mathrm{sub}}(Y, Q, \ell) \;:=\; \sum_{q \in \calQ(Q, \ell)} \bigl|\Delta(Y; q, H_\ell(q))\bigr|^2.
+\end{equation}
+We say that \emph{Weak Subgroup BDH} $\mathrm{SUB\text{-}BDH}(\gamma)$ holds at exponent $\gamma > 0$ if, uniformly for $\ell \asymp Y^\gamma$ and $Q \asymp Y^\beta$ ($1 < \beta < 2$),
+\begin{equation}
+\label{eq:sub-bdh-gamma}
+V_{\mathrm{sub}}(Y, Q, \ell) \;\ll_\varepsilon\; Q^{\varepsilon} \cdot Y \ell
+\qquad\text{(or, in the sharp log-exact form without } Q^\varepsilon\text{, } V_{\mathrm{sub}}(Y, Q, \ell) \ll \frac{Y \ell}{\log Y}\text{)}.
+\end{equation}
+\end{definition}
+
+Note that unlike classical Barban--Davenport--Halberstam~\cite{Montgomery1970,Hooley1975} (which averages over \emph{all} $\varphi(q)$ residue classes modulo $q$, yielding variance $\ll Y Q \log Y$), $V_{\mathrm{sub}}(Y, Q, \ell)$ tests a \emph{single} structured union $H_\ell(q)$ of $\ell$ residue classes per modulus $q$ (giving total diagonal mass $\asymp \sum_{q \in \calQ} (Y\ell/q) \asymp Y \ell / \log Q$, or $Y \ell$ with von Mangoldt weights). In restricted-progression settings~\cite{LewkoLewko2012,Bauer2022}, saving a factor of $\ell$ over Cauchy--Schwarz requires cross-modulus cancellation among the Gauss periods $\sum_{x \in H_\ell(q)} e(a x/q)$.
+
+We quantify this cross-modulus requirement explicitly via the \emph{sparsity-adjusted Level-$3$ cross-modulus exponent} $\eta_{L3}$. Suppose a surviving sparse model has polynomial Tier-$3$ sparsity $S_3 = P^\sigma$ ($0 \le \sigma < x_1 - e_3$, with $\sigma = 0$ corresponding to the logarithmic sparsity $S_3 \asymp \log P$ of \eqref{eq:sparse-t3-params}). Define
+\begin{equation}
+\label{eq:eta-L3-def}
+\eta_{L3}(x_1, e_3, \sigma) \;:=\; \frac{(x_1 - 4 e_3) - 8\sigma}{8(x_1 - e_3 - \sigma)},
+\qquad
+\eta_{L2}(x_1, e_3) \;:=\; \frac{3 x_1 - 4 e_3}{8(x_1 - e_3)}.
+\end{equation}
+
+\begin{theorem}[Cross-Modulus Gauss-Period Ladder and Exact Critical Thresholds]
+\label{thm:cross-modulus-ladder}
+Let $e_3 > 0$, $x_1 > 4 e_3$, and $0 \le \sigma_1 < \sigma_2 < x_1 - e_3$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Universal ceiling and strict monotonicity)} Unconditionally,
+\[
+\eta_{L3}(x_1, e_3, \sigma_1) \;<\; \frac{1}{8} \qquad\text{and}\qquad \eta_{L3}(x_1, e_3, \sigma_2) \;<\; \eta_{L3}(x_1, e_3, \sigma_1).
+\]
+In particular, $\sigma = 0$ (logarithmic sparsity) is the sharpest universal threshold, and any polynomial sparsity $\sigma > (x_1 - 4 e_3)/8$ satisfies $\eta_{L3} < 0$ (eliminated immediately at Level~$3$).
+\item \emph{(Exact critical fractions on \texttt{S2-COMPLETE-SPARSE-T3})} At $(x_1, e_1, x_3, e_3) = (21/2, 3, 25/2, 1)$:
+\[
+\eta_{L3}(0) \;=\; \frac{13}{152}, \qquad
+\eta_{L3}\!\left(\frac{1}{2}\right) \;=\; \frac{5}{144}, \qquad
+\eta_{L2}(0) \;=\; \frac{55}{152}, \qquad
+\frac{x_1 - 4 e_3}{8} \;=\; \frac{13}{16}, \qquad
+\gamma_{\mathrm{crit}} \;=\; \frac{e_3}{x_1} \;=\; \frac{2}{21}.
+\]
+\end{enumerate}
+\end{theorem}
+\verif{Tier~A2: Formalized over $\QQ$ in \leancode{Wall2SparsityCascades.lean} (\leancode{cross\_modulus\_etaL3\_bounds} and \leancode{sparse\_t3\_exact\_critical\_fractions}).}
+
+\begin{proof}
+(a) Since $x_1 - e_3 - \sigma_1 > 0$, multiplying $\eta_{L3}(x_1, e_3, \sigma_1) < 1/8$ by $8(x_1 - e_3 - \sigma_1)$ yields $(x_1 - 4 e_3) - 8\sigma_1 < x_1 - e_3 - \sigma_1 \iff 0 < 3 e_3 + 7\sigma_1$, which holds since $e_3 > 0$ and $\sigma_1 \ge 0$. For strict monotonicity, cross-multiplying the difference $\eta_{L3}(\sigma_2) - \eta_{L3}(\sigma_1)$ produces numerator
+\[
+8(\sigma_2 - \sigma_1)(-7 x_1 + 4 e_3) \;<\; 0,
+\]
+because $\sigma_2 > \sigma_1$ and $x_1 > 4 e_3 \implies 7 x_1 > 4 e_3$. Finally, $\sigma_2 > (x_1 - 4 e_3)/8$ makes the numerator strictly negative while the denominator remains positive.
+
+(b) Direct rational evaluation at $x_1 = 21/2, e_3 = 1$ gives all five exact fractions.
+\end{proof}
+
+Table~\ref{tab:eight-conjecture-hierarchy} summarizes the exact diagnostic classification of eight standard and cross-modulus analytic hypotheses against the sparse Core-Cone benchmark \eqref{eq:sparse-t3-params}.
+
+\begin{table}[ht]
+\centering
+\caption{Diagnostic hierarchy of analytic hypotheses on the sparse Core-Cone benchmark \texttt{S2-COMPLETE-SPARSE-T3} ($(x_1, e_1, x_3, e_3) = (21/2, 3, 25/2, 1)$, $S_3 \asymp \log P$).}
+\label{tab:eight-conjecture-hierarchy}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Analytic Hypothesis & Status on Benchmark & Exact Quantitative Reason \\
+\midrule
+Elliott--Halberstam $\mathrm{EH}(\theta)$ & Insufficient & Single-modulus; no subgroup cancellation \\
+Short-interval square-root cancellation $\mathrm{SRC\text{-}H}$ & Insufficient & Saturated at $\sigma \le 1/2$ \\
+GRH + 1D $abc$ + single-modulus pair correlation & Insufficient & GRH error $P^{55/4}$ exceeds subgroup main term \\
+Optimal sparse large sieve & Insufficient & Diagonal invariance on $H_\ell(q)$ \\
+Fixed-$(q_1, q_2)$ Level-3 bilinear trace sum & Insufficient & Conductor $c(K_q) \asymp Q^{19/25} \gg Q^{1/2}$ \\
+\midrule
+Cross-modulus Gauss-period saving $\mathrm{CROSS\text{-}GP}(\eta > 13/152)$ & \textbf{Closes Core Cone} & Beats $\eta_{L3}(0) = 13/152 < 1/8$ \\
+Weak $\mathrm{SUB\text{-}BDH}(\gamma < 2/21)$ (or log-exact $V_{\mathrm{sub}} \ll Y\ell/\log Y$) & \textbf{Closes Core Cone} & Beats $\gamma_{\mathrm{crit}} = 2/21$ \\
+Cross-modulus pair correlation $\mathrm{CROSS\text{-}PC}$ & \textbf{Closes Core Cone} & Breaks diagonal invariance across $q_1 \neq q_2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Tur\'an--Kubilius One-Sided Fixed-Divisor Reduction}
+\label{subsec:turan-kubilius-fd}
+
+A striking alternative to proving variance bounds over \emph{primes} ($V_{\mathrm{sub}}$) is to replace prime detection entirely by an elementary upper-bound sieve over \emph{integers}, using the Tur\'an--Kubilius second moment with \emph{one-sided} fixed-divisor bounds. Remarkably, this requires only a lower bound on single-prime divisibility $A_p$ and an upper bound on two-prime divisibility $A_{pr}$!
+
+\begin{theorem}[Exact Second-Moment Identity and One-Sided Tur\'an--Kubilius Bound]
+\label{thm:turan-kubilius-fd}
+Let $S \subset \NN$ be a finite set of positive integers equipped with nonnegative weights $a_n \ge 0$ ($n \in S$), and let $\calP \subset \NN$ be a finite set of integers $p \ge 1$ (in applications, primes $p \le z$). Define
+\[
+L_\calP \;:=\; \sum_{p \in \calP} \frac{1}{p}, \qquad
+T_\calP(n) \;:=\; \sum_{\substack{p \in \calP \\ p \mid n}} 1, \qquad
+A_1 \;:=\; \sum_{n \in S} a_n, \qquad
+A_p \;:=\; \sum_{\substack{n \in S \\ p \mid n}} a_n, \qquad
+A_{pr} \;:=\; \sum_{\substack{n \in S \\ p \mid n,\, r \mid n}} a_n.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Exact second-moment identity)} Unconditionally,
+\begin{equation}
+\label{eq:tk-exact-id}
+\sum_{n \in S} a_n \bigl(T_\calP(n) - L_\calP\bigr)^2 \;=\; A_1 L_\calP^2 + (1 - 2 L_\calP)\sum_{p \in \calP} A_p + \sum_{p \in \calP}\sum_{r \in \calP \setminus \{p\}} A_{pr}.
+\end{equation}
+\item \emph{(One-sided fixed-divisor prime bound)} Suppose $L_\calP \ge 1/2$, and suppose nonnegative error terms $\eta_1(p) \ge 0$ ($p \in \calP$) and real error terms $\eta_2(p, r)$ ($p \neq r \in \calP$) satisfy the one-sided divisor bounds
+\begin{equation}
+\label{eq:tk-one-sided-hyp}
+A_p \;\ge\; \frac{A_1}{p} - \eta_1(p) \quad (\forall p \in \calP), \qquad
+A_{pr} \;\le\; \frac{A_1}{p r} + \eta_2(p, r) \quad (\forall p \neq r \in \calP).
+\end{equation}
+Then for \emph{every} subset $S_0 \subseteq S$ consisting of elements with no divisor in $\calP$ (in particular, all primes $> z$ in $S$),
+\begin{equation}
+\label{eq:tk-prime-bound}
+\sum_{n \in S_0} a_n \;\le\; \frac{A_1}{L_\calP} + \frac{2}{L_\calP}\sum_{p \in \calP} \eta_1(p) + \frac{1}{L_\calP^2}\sum_{p \in \calP}\sum_{r \in \calP \setminus \{p\}} \eta_2(p, r).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\verif{Tier~A2: Formalized over $\QQ$ in \leancode{TuranKubiliusFixedDivisor.lean} (\leancode{turan\_kubilius\_exact\_identity} and \leancode{turan\_kubilius\_one\_sided\_prime\_bound}).}
+
+\begin{proof}
+(a) For each $n \in S$, expanding $T_\calP(n)^2$ splits diagonal ($r = p$) and off-diagonal ($r \neq p$) terms:
+\[
+T_\calP(n)^2 \;=\; T_\calP(n) + \sum_{p \in \calP}\sum_{r \in \calP \setminus \{p\}} \mathbf{1}_{p \mid n \land r \mid n}.
+\]
+Therefore
+\[
+\bigl(T_\calP(n) - L_\calP\bigr)^2 \;=\; L_\calP^2 + (1 - 2 L_\calP) T_\calP(n) + \sum_{p \in \calP}\sum_{r \in \calP \setminus \{p\}} \mathbf{1}_{p \mid n \land r \mid n}.
+\]
+Multiplying by $a_n$, summing over $n \in S$, and interchanging the order of summation yields \eqref{eq:tk-exact-id}.
+
+(b) For every $n \in S_0$, $T_\calP(n) = 0$, so $(T_\calP(n) - L_\calP)^2 = L_\calP^2$. Since $a_n \ge 0$ on $S$ and $S_0 \subseteq S$,
+\[
+L_\calP^2 \sum_{n \in S_0} a_n \;=\; \sum_{n \in S_0} a_n \bigl(T_\calP(n) - L_\calP\bigr)^2 \;\le\; \sum_{n \in S} a_n \bigl(T_\calP(n) - L_\calP\bigr)^2.
+\]
+On the right-hand side of \eqref{eq:tk-exact-id}, since $L_\calP \ge 1/2$ we have $1 - 2 L_\calP \le 0$. Summing the first inequality of \eqref{eq:tk-one-sided-hyp} gives $\sum_{p \in \calP} A_p \ge A_1 L_\calP - \sum_{p \in \calP} \eta_1(p)$, so multiplying by $1 - 2 L_\calP \le 0$ reverses the inequality:
+\[
+(1 - 2 L_\calP)\sum_{p \in \calP} A_p \;\le\; (1 - 2 L_\calP) A_1 L_\calP + (2 L_\calP - 1)\sum_{p \in \calP} \eta_1(p) \;\le\; A_1 L_\calP - 2 A_1 L_\calP^2 + 2 L_\calP \sum_{p \in \calP} \eta_1(p),
+\]
+dropping $-\sum_{p \in \calP} \eta_1(p) \le 0$. Next, summing the second inequality of \eqref{eq:tk-one-sided-hyp} and using $\sum_{p \in \calP}\sum_{r \in \calP \setminus \{p\}} \frac{1}{p r} = L_\calP^2 - \sum_{p \in \calP} \frac{1}{p^2} \le L_\calP^2$ (with $A_1 \ge 0$) gives
+\[
+\sum_{p \in \calP}\sum_{r \in \calP \setminus \{p\}} A_{pr} \;\le\; A_1 L_\calP^2 + \sum_{p \in \calP}\sum_{r \in \calP \setminus \{p\}} \eta_2(p, r).
+\]
+Adding the three terms cancels $A_1 L_\calP^2 - 2 A_1 L_\calP^2 + A_1 L_\calP^2 = 0$ identically, leaving
+\[
+L_\calP^2 \sum_{n \in S_0} a_n \;\le\; A_1 L_\calP + 2 L_\calP \sum_{p \in \calP} \eta_1(p) + \sum_{p \in \calP}\sum_{r \in \calP \setminus \{p\}} \eta_2(p, r).
+\]
+Dividing by $L_\calP^2 > 0$ yields \eqref{eq:tk-prime-bound}.
+\end{proof}
+
+\begin{corollary}[Conditional Reduction to Fixed-Divisor Integer Equidistribution in Cosets]
+\label{cor:tk-coset-reduction}
+Take $S = \{1, 2, \dots, \lfloor Y \rfloor\}$, weights $a_n := \sum_{q \in \calP_3} \mathbf{1}_{n \in H_{\ell_q}(q)}$, and $\calP := \{\text{primes } p \le z\}$ with $z = Y^\delta$ (so $L_\calP = \log\log z + O(1) \asymp \log\log P$). Notice that for any squarefree divisor $d \in \{p, p r\}$ ($p, r \in \calP$, $p \neq r$) and $q \in \calP_3$ ($q > z$),
+\[
+n \in [1, Y],\; d \mid n,\; n \in H_{\ell_q}(q) \quad\Longleftrightarrow\quad m = \frac{n}{d} \in \bigl[1, Y/d\bigr] \cap d^{-1} H_{\ell_q}(q).
+\]
+Thus $A_p$ and $A_{pr}$ count \emph{integers} (not primes!) in the multiplicative cosets $p^{-1} H_{\ell_q}(q)$ and $(pr)^{-1} H_{\ell_q}(q)$ averaged over $q \in \calP_3$. Whenever these coset counts obey the one-sided bounds \eqref{eq:tk-one-sided-hyp} with negligible total errors $\sum \eta_1 = o(A_1)$ and $\sum \eta_2 = o(A_1 L_\calP)$, Theorem~\ref{thm:turan-kubilius-fd}(b) yields
+\[
+\sum_{p \in \calP_1} a_p \;\le\; \bigl(1 + o(1)\bigr)\frac{A_1}{\log\log P} \;=\; o(A_1),
+\]
+eliminating the sparse Core-Cone benchmark (and its non-adversarial multi-modulus inflation) with \emph{zero} variance estimate over primes.
+\end{corollary}
+
+Note carefully the exact strength of the input required by Corollary~\ref{cor:tk-coset-reduction}: to beat the logarithmic sparsity $S_3 \asymp \log P$ of \eqref{eq:sparse-t3-params}, one needs $A_1$ itself to be bounded by $O(Y \ell |\calP_3| / Q)$ (no anomalous integer-level inflation in $H_{\ell_q}(q)$) together with one-sided coset equidistribution at scales $d \le z^2$; for $L_\calP \asymp \log\log P$ this saves a factor $\log\log P$, which suffices directly on composite-length models (where Theorem~\ref{thm:global-4d-phase}(b) already forces $S_3 = \Omega(\log\log P)$), while for prime lengths ($S_3 \asymp \log P$) combining with an upper-bound Selberg sieve saving $\log P$ requires control of coset averages $A_d$ up to level $D = Y^\theta$.

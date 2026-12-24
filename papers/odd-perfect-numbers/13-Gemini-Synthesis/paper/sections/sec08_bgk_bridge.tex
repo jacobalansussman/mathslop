@@ -71,7 +71,7 @@ where $s = |E(G_{\mathrm{undir}}(N))| - \rrec$ counts one-way arrows.
 \verif{Tier~A2 + Tier~D: Subgroup embedding and edge-concentration cores are formalized in \leancode{BGKReciprocalTransfer.lean}; the exponential-sum power saving relies on Theorem~\ref{thm:bgk-input}~\cite{BGK2006}.}
 
 \begin{proof}
-(a) By Lemma~\ref{lem:composite-order-subgroup}, every $q \in I$ with $p \mid G_{n_p}(q)$ (Wait: $q \mid G_{n_p}(p)$ puts $p \in H_{n_p}(q)$ and $p \mid G_{n_q}(q)$ puts $q \in H_{n_q}(p)$!) lies in the subgroup $H = H_{n}(p) \le \FF_p^\times$. Expanding the indicator of $I \bmod p$ in additive characters of $\FF_p$ gives
+(a) By Lemma~\ref{lem:composite-order-subgroup}, every $q \in I$ satisfying $p \mid G_{n_q}(q)$ with $n_q \mid n$ lies in the subgroup $H = H_{n}(p) \le \FF_p^\times$. Expanding the indicator of $I \bmod p$ in additive characters of $\FF_p$ gives
 \[
 |I \cap H| \;=\; \frac{1}{p} \sum_{a \in \FF_p} \Bigl(\sum_{m \in I} e\!\left(-\frac{a m}{p}\right)\Bigr)\Bigl(\sum_{x \in H} e\!\left(\frac{a x}{p}\right)\Bigr).
 \]
