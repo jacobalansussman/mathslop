@@ -96,9 +96,10 @@ Table~\ref{tab:eight-conjecture-hierarchy} summarizes the exact diagnostic class
 \centering
 \caption{Diagnostic hierarchy of analytic hypotheses on the sparse Core-Cone benchmark \texttt{S2-COMPLETE-SPARSE-T3} ($(x_1, e_1, x_3, e_3) = (21/2, 3, 25/2, 1)$, $S_3 \asymp \log P$).}
 \label{tab:eight-conjecture-hierarchy}
-\begin{tabular}{@{}lcl@{}}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{6.5cm} c >{\raggedright\arraybackslash}p{5.5cm} @{}}
 \toprule
-Analytic Hypothesis & Status on Benchmark & Exact Quantitative Reason \\
+Analytic Hypothesis & Status & Exact Quantitative Reason \\
 \midrule
 Elliott--Halberstam $\mathrm{EH}(\theta)$ & Insufficient & Single-modulus; no subgroup cancellation \\
 Short-interval square-root cancellation $\mathrm{SRC\text{-}H}$ & Insufficient & Saturated at $\sigma \le 1/2$ \\
@@ -106,11 +107,12 @@ GRH + 1D $abc$ + single-modulus pair correlation & Insufficient & GRH error $P^{
 Optimal sparse large sieve & Insufficient & Diagonal invariance on $H_\ell(q)$ \\
 Fixed-$(q_1, q_2)$ Level-3 bilinear trace sum & Insufficient & Conductor $c(K_q) \asymp Q^{19/25} \gg Q^{1/2}$ \\
 \midrule
-Cross-modulus Gauss-period saving $\mathrm{CROSS\text{-}GP}(\eta > 13/152)$ & \textbf{Closes Core Cone} & Beats $\eta_{L3}(0) = 13/152 < 1/8$ \\
-Weak $\mathrm{SUB\text{-}BDH}(\gamma < 2/21)$ (or log-exact $V_{\mathrm{sub}} \ll Y\ell/\log Y$) & \textbf{Closes Core Cone} & Beats $\gamma_{\mathrm{crit}} = 2/21$ \\
-Cross-modulus pair correlation $\mathrm{CROSS\text{-}PC}$ & \textbf{Closes Core Cone} & Breaks diagonal invariance across $q_1 \neq q_2$ \\
+Cross-modulus Gauss-period saving $\mathrm{CROSS\text{-}GP}(\eta > 13/152)$ & \textbf{Closes} & Beats $\eta_{L3}(0) = 13/152 < 1/8$ \\
+Weak $\mathrm{SUB\text{-}BDH}(\gamma < 2/21)$ (or log-exact $V_{\mathrm{sub}} \ll Y\ell/\log Y$) & \textbf{Closes} & Beats $\gamma_{\mathrm{crit}} = 2/21$ \\
+Cross-modulus pair correlation $\mathrm{CROSS\text{-}PC}$ & \textbf{Closes} & Breaks diagonal invariance across $q_1 \neq q_2$ \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
 \subsection{The Tur\'an--Kubilius One-Sided Fixed-Divisor Reduction}

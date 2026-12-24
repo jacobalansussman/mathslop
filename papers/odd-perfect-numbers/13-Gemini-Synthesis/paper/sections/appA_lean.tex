@@ -19,7 +19,7 @@ Because the upstream effective $abc$ repository \texttt{openai/math}~\cite{OpenA
   \end{itemize}
 \item \textbf{Frozen 47-Module Paper Kernel (\texttt{v4.37.1}):}
   \begin{itemize}
-  \item Lean toolchain: \texttt{leanprover/lean4:v4.37.1}; Mathlib commit \texttt{58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}.
+  \item Lean toolchain: \texttt{leanprover/lean4:v4.37.1}; Mathlib commit {\small\texttt{58f6e1abecd1dd1e\allowbreak c62c854c5c1d0aa266502bcf}}.
   \item Scope: $47$ files in \texttt{OddPerfect/Paper/} ($20{,}273$ lines; $20{,}756$ lines including \texttt{OddPerfect/Basic.lean}).
   \item Entry point: \leancode{OddPerfect.Paper.PaperAudit} ($304$ lines).
   \item Verification result (timestamp \texttt{2026-12-24T13:50:23Z}, receipt \texttt{COLAB-AUDIT-RECEIPT.log}): \leancode{lake build OddPerfect.Paper.PaperAudit} (exit~$0$), \leancode{lake env leanchecker OddPerfect.Paper.PaperAudit} (exit~$0$), yielding $195$ unique clean \leancode{\#print axioms} declarations in \leancode{PaperAudit.lean} plus $254$ unique clean \leancode{\#print axioms} declarations in \leancode{MultiplierTransferOddPerfectV79.lean} = \textbf{$449$ unique non-double-counted verified declarations} ($0$ nonstandard axioms).
@@ -31,7 +31,8 @@ Because the upstream effective $abc$ repository \texttt{openai/math}~\cite{OpenA
 
 Table~\ref{tab:lean-47-modules} lists every module in the frozen 47-file kernel together with its exact line count, verification tier, manuscript section, and principal declarations.
 
-\begin{longtable}{@{}lrcl@{}}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{4.9cm} r c >{\raggedright\arraybackslash}p{7.7cm} @{}}
 \caption{Complete 47-module Lean~4 (\texttt{v4.37.1}) inventory in \texttt{OddPerfect/Paper/} ($20{,}273$ lines; $20{,}756$ incl.\ \texttt{Basic.lean}), all verified via \texttt{PaperAudit.lean} and \texttt{leanchecker} (exit~$0$).}
 \label{tab:lean-47-modules} \\
 \toprule
@@ -96,6 +97,7 @@ Module (\texttt{OddPerfect/Paper/}) & Lines & Tier & Section / Principal Verifie
 \texttt{Wall3StarCollapse.lean} & 243 & A2 & \S\ref{sec:bounded-branching}: \leancode{euler\_tour\_arc\_pigeonhole}, \leancode{second\_shell\_quant\_minimax\_floor} \\
 \texttt{Wall3UniversalR1Closure.lean} & 233 & A2 & \S\ref{sec:bounded-branching}: \leancode{three\_shell\_universal\_flux\_identity}, \leancode{r1\_global\_flux\_lower\_bound}, \leancode{r2\_skip\_layer\_drop\_ge\_one\_seventh} \\
 \end{longtable}
+}
 
 \subsection{Reproduction Commands}
 \label{subsec:lean-repro}

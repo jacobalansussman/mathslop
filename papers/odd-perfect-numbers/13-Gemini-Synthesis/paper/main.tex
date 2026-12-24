@@ -88,8 +88,10 @@
 \newcommand{\Pmax}{P_{\max}}
 \newcommand{\Ppure}{P_{\mathrm{pure}}}
 \newcommand{\Poneway}{P_{\mathrm{oneway}}}
-\newcommand{\leancode}[1]{\texttt{\small #1}}
-\newcommand{\verif}[1]{\par\smallskip\noindent\textcolor{blue!45!black}{\textbf{[Verification \& Dependencies: #1]}}\par\smallskip}
+\DeclareRobustCommand{\_}{\ifmmode\text{\textunderscore}\else\textunderscore\allowbreak\fi}
+\pdfstringdefDisableCommands{\def\_{\string_}}
+\DeclareRobustCommand{\leancode}[1]{\ifmmode\text{\small\ttfamily #1}\else{\small\ttfamily #1}\fi}
+\newcommand{\verif}[1]{\par\smallskip{\sloppy\noindent\textcolor{blue!45!black}{\textbf{[Verification \& Dependencies: #1]}}\par}\smallskip}
 
 \title{\bfseries\Large Prime Divisors and Reciprocal Divisibility\\in Odd Perfect Numbers}
 \author{Jacob Alan Sussman\thanks{Formal verification scripts, Lean~4 modules, and reproducible pure-integer/exact-rational certificates accompany this manuscript in \texttt{jacobalansussman/MathSlop} under \texttt{papers/odd-perfect-numbers/13-Gemini-Synthesis/}.}}
