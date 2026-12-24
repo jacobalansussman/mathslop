@@ -1,0 +1,11 @@
+Prime, order, interval triples checked: 786
+Prime progression: [619, 10273, 19927, 29581]   step: 9654
+Large prime divisors of p-1: [103, 107, 41, 29]
+Distinct factored differences tested: 252
+Signed coset tests: 32400  collisions correctly detected: 952
+Nonproportional coefficient pairs tested: 22058
+Affine local-density examples: 60
+Orthogonal symmetric triples, total occupied coordinates: 804
+Threefold product: 10648 points and at least 3375 differences
+Rational exponent margins passed.
+Finite tests passed. They do not establish the asymptotic estimates or arithmetic Kakeya.

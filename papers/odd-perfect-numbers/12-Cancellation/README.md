@@ -6,6 +6,8 @@ These AI-assisted research drafts study the simultaneous exponent equations of a
 
 ## Reading guide
 
+[Prime progressions in three tiers](prime-progressions/) follows the same assigned length across many targets. A dense family with negligible repeat mass would force large [averages on distinct frequency classes](prime-progressions/Spectra.md) and [counterexamples to arithmetic Kakeya](prime-progressions/Progressions.md). The latter implication is a proof draft. The exclusion using that conjecture is conditional.
+
 [The two-step sieve](two-obstructions/Sieve.md) counts middle suppliers with a congruence inherited from their own inputs. It gives a conditional exclusion for a three-tier family under a subgroup bound of exponent $0.52$. [The graph paper](two-obstructions/Trees.md) bounds a common fifth-order target by three times the product of its two sources and constructs finite weighted graphs without bounded positive-excess sets. The graph examples fail an actual prime-chain test modulo 7.
 
 Start with [shared suppliers](Shared-supply-2026-12-21-SF5.md) for the graph and [square numerators](Square-numerators-and-Euler-returns-2026-12-21-SN3.md) for the conjectural step. The singleton-root arguments treat restricted configurations. In the composite case, CK7 leads to normalized cyclotomic equations. GD12 through JR17 study one of them, $\Phi_{11}(t)=11y^2$.
@@ -179,6 +181,8 @@ The conductance estimate assumes a cut inequality. LP2 uses an external height a
 | [Two steps from an odd perfect number (AD1)](arithmetic-dynamics/Two-steps.pdf) | [Python in the ZIP](arithmetic-dynamics/Two-steps-checks.zip) | checks.log in the ZIP |
 
 ## Reproduction
+
+Run `python3 -B prime-progressions/check.py` for the [progression and frequency checks](prime-progressions/), using Python 3.10 or later with assertions enabled. Compare with the [recorded output](prime-progressions/checks.log).
 
 For the [two-step sieve and tree tests](two-obstructions/), run `python3 -B two-obstructions/check.py` with Python 3.10 or later and compare with [checks.log](two-obstructions/checks.log).
 

@@ -14,6 +14,8 @@ An odd perfect number would satisfy $\sigma(N)=2N$. In its directed graph, $p\to
 
 ## What to carry into another proof attempt
 
+[Follow-up on both exceptional masses](../prime-progressions/) gives the frequency averages and the reduction to arithmetic Kakeya for the dense model with negligible repeats.
+
 For the three-tier problem, keep the congruence on the **middle supplier** imposed by its own inputs. Count prime roots at the large-length target after imposing that congruence. The saving comes before the step where a Fourier bound hits the square-root threshold. The proof permits cross-tier and within-tier arrows. It also charges the Euler row and repeated powers explicitly.
 
 For the tree problem, use arithmetic while constructing a witness. The example in [Trees.md](Trees.md) identifies why a proof using only local height balance, even with the stated degree restrictions, would fail. The last section gives a prime-chain restriction to add. The example does not disprove any estimate for actual odd perfect numbers.
