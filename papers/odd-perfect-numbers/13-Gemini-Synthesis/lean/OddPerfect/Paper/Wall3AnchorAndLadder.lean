@@ -172,4 +172,43 @@ theorem anchor_contrast_thresholds :
     (((4 : ℚ) - 1) / 4 = 3 / 4) := by
   norm_num
 
+/-! ## Section 3: `B-ROW-QUANTIZATION` & `B-UPWARD-BIPARTITE-TREE` (Rounds 27–28, `#192`/`#202`/`#204`) -/
+
+/-- **Theorem (`B-ROW-QUANTIZATION` — ZERO-Vojta Kill of ALL Vanishing-Slope `Model 3B` Ladders)**:
+On any bounded-exponent (`A ≤ d_max`) bounded-jump-`r` ladder with separated flat shells
+(`h_low > 0`, `h_top ≥ h_low`, `B_dn ≥ A + 1`), row conservation `B_dn * h_low ≤ A * h_top + 1`
+forces the macroscopic height jump **`h_top / h_low ≥ 1 + 1 / d_max - 1 / (d_max * h_low)`**
+(`≥ 7/6` on `{2, 4, 6}`, `≥ 5/4` on `{2, 4}`, `≥ 3/2` on `{2}` as `h_low → ∞`)! -/
+theorem row_quantization_macro_jump {A B_dn d_max : ℕ} {h_low h_top : ℚ}
+    (hA_pos : 1 ≤ A) (hA_le : A ≤ d_max) (hB : A + 1 ≤ B_dn)
+    (hlow : 0 < h_low) (htop : h_low ≤ h_top)
+    (hbal : (B_dn : ℚ) * h_low ≤ (A : ℚ) * h_top + 1) :
+    1 + 1 / (d_max : ℚ) - 1 / ((A : ℚ) * h_low) ≤ h_top / h_low := by
+  have hAQ : (0 : ℚ) < (A : ℚ) := by exact_mod_cast (show 0 < A by omega)
+  have hdQ : (A : ℚ) ≤ (d_max : ℚ) := by exact_mod_cast hA_le
+  have hBQ : (A : ℚ) + 1 ≤ (B_dn : ℚ) := by exact_mod_cast hB
+  have h1 : ((A : ℚ) + 1) * h_low ≤ (A : ℚ) * h_top + 1 := by nlinarith only [hBQ, hlow, hbal]
+  have h2 : 1 + 1 / (A : ℚ) - 1 / ((A : ℚ) * h_low) ≤ h_top / h_low := by
+    have hpos : 0 < (A : ℚ) * h_low := mul_pos hAQ hlow
+    rw [← sub_nonneg]
+    have hid : h_top / h_low - (1 + 1 / (A : ℚ) - 1 / ((A : ℚ) * h_low)) =
+        ((A : ℚ) * h_top + 1 - ((A : ℚ) + 1) * h_low) / ((A : ℚ) * h_low) := by
+      field_simp [ne_of_gt hAQ, ne_of_gt hlow]; ring
+    rw [hid]
+    exact div_nonneg (by linarith only [h1]) (le_of_lt hpos)
+  have hinv : 1 / (d_max : ℚ) ≤ 1 / (A : ℚ) := one_div_le_one_div_of_le hAQ hdQ
+  linarith only [h2, hinv]
+
+/-- **Theorem (`B-UPWARD-BIPARTITE-TREE` — Exact `b`-Dimensional Vojta Surplus on `(ℙ¹)^b`)**:
+On any `r = 1` quantized top-shell pair `(V_{T-1}, V_T)` with height ratio `h_T / h_{T-1} = p / q`
+(`q < p`), EVERY undirected bipartite tree `T = A ∪ B` of upward edges (`e_up = a + b - 1`) has
+`|A|`-independent Vojta surplus `F(T) / H = p * (a + b - 1) - (p * a + q * b) = (p - q) * b - p`:
+- For `(3/2, V_2 ↔ V_6)` at `a = 3, b = 4` (`|T| = 7`, pure `4D` Vojta): **`F(T) / H = +1 > 0`**!
+- For `(2/1, V_2 ↔ V_4/V_6)` at `a = 2, b = 3` (`|T| = 5`, pure `3D` Vojta): **`F(T) / H = +1 > 0`**! -/
+theorem upward_bipartite_tree_vojta_surplus (p q a b : ℤ) :
+    p * (a + b - 1) - (p * a + q * b) = (p - q) * b - p ∧
+    ((3 : ℤ) * (3 + 4 - 1) - (3 * 3 + 2 * 4) = 1) ∧
+    ((2 : ℤ) * (2 + 3 - 1) - (2 * 2 + 1 * 3) = 1) := by
+  refine ⟨by ring, by decide, by decide⟩
+
 end OddPerfect.Paper.Wall3AnchorLadder

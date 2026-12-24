@@ -17,14 +17,18 @@ import OddPerfect.Paper.BSplit24Final
 import OddPerfect.Paper.BSplit246Final
 import OddPerfect.Paper.Model3ADivVieta
 import OddPerfect.Paper.KFoldCollisionBarrier
+import OddPerfect.Paper.HigherPowerMultisetBarrier
+import OddPerfect.Paper.TwoAdicQuarticNorm
 
 /-!
-# Flagship Odd-Perfect-Number Paper — Complete 35-Module Lean 4 Kernel Audit
+# Flagship Odd-Perfect-Number Paper — Complete 37-Module Lean 4 Kernel Audit
 
-Imports all thirty-four modular paper kernel files (including BOTH complete 8-module Tier-A1
+Imports all thirty-six modular paper kernel files (including BOTH complete 8-module Tier-A1
 end-to-end formalizations `BSplit24Final` [`4 ≤ N.splitRowCount`] and `BSplit246Final`
-[`3 ≤ N.splitRowCount`], `CycleRank73c` [`ω(N) ≤ 46c - 28`], `Model3ADivVieta`,
-`KFoldCollisionBarrier`, plus the full 5,397-line MathSlop `V79` via `V79OpenAIABCBridge`),
+[`3 ≤ N.splitRowCount`], `CycleRank73c` [`ω(N) ≤ 34c - 20` sharp world record], `Model3ADivVieta`,
+`KFoldCollisionBarrier`, `HigherPowerMultisetBarrier` [`R28-1 Piece 3 ≤ 14*ℓ`],
+`TwoAdicQuarticNorm` [`A54.1` Galois-Closure Norm & `(2, 1, 1)` Imprimitivity Kill],
+plus the full 5,397-line MathSlop `V79` via `V79OpenAIABCBridge`),
 and prints `#print axioms` for every headline theorem to certify zero `sorry`, zero custom
 `axiom`s, and zero `native_decide` / `Lean.ofReduceBool`.
 -/
@@ -193,3 +197,25 @@ and prints `#print axioms` for every headline theorem to certify zero `sorry`, z
 #print axioms OddPerfect.Paper.CycleRank.pure_recip_40c_max_len_6
 #print axioms OddPerfect.Paper.CycleRank.prime_graph_40c_counting
 #print axioms OddPerfect.Paper.CycleRank.prime_graph_40c_p9_corollaries
+
+-- 20. Unconditional World-Record Cycle-Rank ω(N) ≤ 34c - 20 & Wall-3 Quantized Tree Kill (Rounds 27-28)
+#print axioms OddPerfect.Paper.CycleRank.b_valley_lift_ba_contradiction
+#print axioms OddPerfect.Paper.CycleRank.b_bababab_bernoulli_kill
+#print axioms OddPerfect.Paper.CycleRank.b_oneway_b4a6_pade_kill
+#print axioms OddPerfect.Paper.CycleRank.pure_recip_34c_max_len_4
+#print axioms OddPerfect.Paper.CycleRank.prime_graph_34c_counting
+#print axioms OddPerfect.Paper.CycleRank.prime_graph_34c_p9_corollaries
+#print axioms OddPerfect.Paper.Wall3AnchorLadder.row_quantization_macro_jump
+#print axioms OddPerfect.Paper.Wall3AnchorLadder.upward_bipartite_tree_vojta_surplus
+
+-- 21. Unconditional Higher-Power Multiset-Pigeonhole Barrier ≤ 14*ℓ (Theorem R28-1 Piece 3, Round 28)
+#print axioms OddPerfect.Paper.HigherPowerMultiset.multiset_pigeonhole_subgroup_cap
+#print axioms OddPerfect.Paper.HigherPowerMultiset.higher_power_sum_le_14_mul_ell
+#print axioms OddPerfect.Paper.HigherPowerMultiset.higher_power_prime_sets_sum_le_14_mul_ell
+
+-- 22. Unconditional 2-Adic Quartic Annihilation Core (Theorem A54.1, Round 27)
+#print axioms OddPerfect.Paper.TwoAdicQuarticNorm.a54_1_mu5_disjoint_mu3_nontriv
+#print axioms OddPerfect.Paper.TwoAdicQuarticNorm.zomega8_unit_count_eq_48
+#print axioms OddPerfect.Paper.TwoAdicQuarticNorm.a54_1_galois_closure_norm_obstruction
+#print axioms OddPerfect.Paper.TwoAdicQuarticNorm.a54_1_transitive_fibers_equal_card
+#print axioms OddPerfect.Paper.TwoAdicQuarticNorm.a54_1_imprimitivity_not_2_1_1
