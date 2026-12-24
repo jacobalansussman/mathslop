@@ -1,0 +1,375 @@
+\part*{Part II. Bounded-Exponent, Algebraic, and Analytic Restrictions}
+\addcontentsline{toc}{part}{Part II. Bounded-Exponent, Algebraic, and Analytic Restrictions}
+
+\section{Bounded-Exponent Branching, End-to-End Split-Row Bounds, and Multi-Shell Ladders}
+\label{sec:bounded-branching}
+
+We begin Part~II by studying odd perfect numbers whose regular prime exponents $a_p$ ($p \neq Q$) lie in a fixed finite set $\calE \subset 2\ZZ_{>0}$ (most notably $\{2, 4\}$, $\{2, 4, 6\}$, and $\{2, 4, 6, 10\}$). Four main developments are presented in this section:
+\begin{enumerate}[label=(\arabic*)]
+\item Complete unconditional Tier-A1 Lean~4 proofs---quantified directly over Mathlib's \leancode{Nat.Perfect N} and \leancode{Odd N}---that every $\{2, 4\}$-odd perfect number has at least $4$ composite regular divisor-sum rows ($b \ge 4$) and every $\{2, 4, 6\}$-odd perfect number has at least $3$ composite regular divisor-sum rows ($b \ge 3$).
+\item The edge-restricted open-subcore recursive digraph engine, repairing the absent-edge defect in the naive recursion and establishing sharp exponential energy growth for anchored flat cores.
+\item Unconditional elimination of flat bounded-exponent cores on $\{2k\}$, $\{2, 4\}$, $\{2, 4, 6\}$, and $\{2, 4, 6, 10\}$ via Vieta--parity in-degree caps, divisibility-drop, and exact Farkas linear-programming duals.
+\item Complete zero-tie elimination, under fixed-dimension Vojta's conjecture, of all single-step ($r = 1$) multi-shell ladders on $\{2, 4, 6\}$ ($|V_T| > 20$) and $\{2, 4, 6, 10\}$ ($|V_T| > 28$), together with the $r = 2$ skip-layer trichotomy.
+\end{enumerate}
+
+\subsection{End-to-End Split-Row Lower Bounds for $\{2, 4\}$- and $\{2, 4, 6\}$-OPNs}
+\label{subsec:bsplit}
+
+To avoid any terminological ambiguity, we adopt the following precise definition throughout this section.
+
+\begin{definition}[Pure and Split Regular Rows]
+\label{def:pure-split-rows}
+Let $N = Q^\alpha \prod_{p \neq Q} p^{a_p}$ be an odd perfect number. A regular prime $p \in \calP(N) \setminus \{Q\}$ is called a \emph{pure row} if its divisor sum $S_p = \sigma(p^{a_p})$ is prime, and a \emph{split row} if $S_p = \sigma(p^{a_p})$ is \emph{composite} (whether as a prime power such as $\sigma(3^4) = 121 = 11^2$ or as a product with at least two distinct prime factors). We denote the number of split regular rows by
+\[
+b(N) \;:=\; \bigl|\{p \in \calP(N) \setminus \{Q\} : \sigma(p^{a_p}) \text{ is composite}\}\bigr|.
+\]
+\end{definition}
+
+\begin{theorem}[Unconditional Split-Row Lower Bounds over Literal \leancode{Nat.Perfect}]
+\label{thm:bsplit}
+Let $N \in \NN$ satisfy \leancode{Nat.Perfect N} and \leancode{Odd N}.
+\begin{enumerate}[label=(\alph*)]
+\item If $v_p(N) \in \{2, 4\}$ for every regular prime $p \mid N$, then $b(N) \ge 4$.
+\item If $v_p(N) \in \{2, 4, 6\}$ for every regular prime $p \mid N$, then $b(N) \ge 3$.
+\end{enumerate}
+\end{theorem}
+\verif{Tier~A1: 100\% unconditional end-to-end Lean~\texttt{v4.37.1} + \texttt{leanchecker} proofs directly over Mathlib's \leancode{Nat.Perfect N} and \leancode{Odd N} (\leancode{BSplitAdapter.bsplit24\_literal\_nat\_perfect} and \leancode{bsplit246\_literal\_nat\_perfect}), backed by 17 modules ($6{,}368$ lines), 607-node and 538-node pure-kernel \leancode{by decide} refutation trees, and 22 pure-kernel Lucas--Pratt prime certificates up to $502{,}628{,}805{,}631 = \Phi_7(89)$.}
+
+The proof consists of four modular layers, all formalized with zero \leancode{native\_decide} and zero external conjectures.
+
+\subsubsection*{Layer 1: Literal Extraction from \leancode{Nat.Perfect N}}
+Given \leancode{Nat.Perfect N} and \leancode{Odd N}, Theorem~\ref{thm:euler-parity} produces the unique Euler prime $Q \in \calP(N)$ with $Q \equiv v_Q(N) \equiv 1 \pmod{4}$ and characterizes the regular primes as $\{p \in \calP(N) : v_p(N) \text{ is even}\}$. Multiplicativity of $\sigma$ yields $\prod_{p \in \calP(N)} \sigma(p^{v_p(N)})/p^{v_p(N)} = 2$, regular row closure ($q \mid \sigma(p^{a_p}) \implies q \in \calP(N)$), Euler-row closure (odd primes $q \mid (Q+1)$ divide $\sigma(Q^\alpha)$ and hence lie in $\calP(N)$), and the column valuation budget
+\[
+\sum_{p \in \calP(N) \setminus \{Q\}} v_q\bigl(\sigma(p^{v_p(N)})\bigr) + v_q(Q + 1) \;\le\; v_q(N) \qquad (\forall q \in \calP(N)).
+\]
+This constructs the exact Lean records \leancode{OPN24} and \leancode{OPN246} directly from Mathlib's \leancode{Nat.Perfect N} with zero custom structural assumptions (\leancode{BSplitNatPerfectAdapter.extract\_opn\_core}).
+
+\subsubsection*{Layer 2: Zero-Merger Theorems and Caterpillar Structure}
+Define the pure-row successor map $\mathrm{next}(p) := \sigma(p^{a_p})$ on the set $\calP_{\mathrm{pure}}(N)$ of pure regular rows.
+
+\begin{lemma}[Zero $(2, 4)$ and $(2, 6)$ Mergers, and $(4, 6)$ Side-Leaf Locks]
+\label{lem:zero-mergers}
+Let $u, v \ge 3$ be odd integers.
+\begin{enumerate}[label=(\alph*)]
+\item $\sigma(u^2) \neq \sigma(v^4)$ and $\sigma(u^2) \neq \sigma(v^6)$.
+\item If $\sigma(x^6) = \sigma(y^4) = z$ is prime with $x, y$ odd primes, then $x \equiv 4 \pmod{5}$, $x \ge 19$, $y \equiv 6 \pmod{7}$, $y \not\equiv 1 \pmod{5}$, $y \ge 13$, and $y^4 < 2 x^6$.
+\item For every integer $u$ and every $a \in \{2, 4, 6\}$, $\sigma(u^a) \not\equiv 4 \pmod{5}$. Consequently, no $(4, 6)$ merger side-leaf $x$ can lie in the image of $\mathrm{next}$ on $\calP_{\mathrm{pure}}(N)$.
+\end{enumerate}
+\end{lemma}
+\verif{Tier~A1: Formalized in \leancode{BSplit24Core.lean} (\leancode{sigmaPow\_two\_ne\_four}) and \leancode{BSplit246Core.lean} (\leancode{sigmaPow\_two\_ne\_six}, \leancode{sigmaPow\_mod5\_ne\_four}, \leancode{merger\_46\_locks}).}
+
+\begin{proof}
+(a) For $\sigma(u^2) = u^2 + u + 1$, we have $4\sigma(u^2) - 3 = (2u + 1)^2$. For $v \ge 3$,
+\[
+(2v^2 + v)^2 \;=\; 4v^4 + 4v^3 + v^2 \;<\; 4\sigma(v^4) - 3 \;=\; 4v^4 + 4v^3 + 4v^2 + 4v + 1 \;<\; (2v^2 + v + 1)^2,
+\]
+so $4\sigma(v^4) - 3$ lies strictly between consecutive squares and cannot equal $(2u + 1)^2$. Similarly, for $v \ge 6$,
+\[
+(8v^3 + 4v^2 + 3v + 2)^2 \;<\; 64\sigma(v^6) - 48 \;<\; (8v^3 + 4v^2 + 3v + 3)^2,
+\]
+ruling out $\sigma(u^2) = \sigma(v^6)$ for all $v \ge 6$; for $v \in \{3, 5\}$, direct check shows $4\sigma(3^6) - 3 = 4369 \in (66^2, 67^2)$ and $4\sigma(5^6) - 3 = 78121 \in (279^2, 280^2)$.
+
+(b) Since $z = \sigma(y^4) = \Phi_5(y)$ is prime and $z > 5$ (as $y \ge 3 \implies z \ge 121$), we have $z \equiv 1 \pmod{5}$. Reducing $z = \sigma(x^6) = 1 + x + \dots + x^6 \equiv 1 \pmod{5}$ over $\ZZ/5\ZZ$ shows that $x \equiv 4 \pmod{5}$ is the unique solution ($x \equiv 0, 1, 2, 3, 4 \pmod{5}$ give $\sigma(x^6) \equiv 1, 2, 2, 3, 1$, and $x = 5$ gives $1$, but $\sigma(5^6) = 19531$ has no $y^4$ match since $y = 11 \implies 16105$, $y = 13 \implies 30941$; thus $x \ge 19$). Symmetrically, $z = \Phi_7(x)$ prime with $z > 7$ forces $z \equiv 1 \pmod{7}$, and testing $y \pmod{7}$ in $\sigma(y^4) \equiv 1 \pmod{7}$ yields $y \equiv 6 \pmod{7}$ (or $y = 7$, where $\sigma(7^4) = 2801$ is not of the form $\sigma(x^6)$), while $y \equiv 1 \pmod{5}$ would force $5 \mid \sigma(y^4) = z$, impossible since $z > 5$ is prime. Hence $y \ge 13$. Finally $y^4 < \sigma(y^4) = \sigma(x^6) < 2 x^6$.
+
+(c) Direct evaluation over $\ZZ/5\ZZ$ shows that $\sigma(u^2) \bmod 5 \in \{1, 2, 3\}$, $\sigma(u^4) \bmod 5 \in \{0, 1\}$, and $\sigma(u^6) \bmod 5 \in \{1, 2, 3\}$; none equals $4 \pmod{5}$. Since every $(4, 6)$ side-leaf $x$ satisfies $x \equiv 4 \pmod{5}$ by (b), $x$ cannot equal $\sigma(u^a)$ for any pure row $u$.
+\end{proof}
+
+\subsubsection*{Layer 3: Exact Head--Sink / Spine-Head Bijections and Universal Tail Ceilings}
+In $\{2, 4\}$, Lemma~\ref{lem:zero-mergers}(a) implies that $\mathrm{next}$ is strictly \emph{injective} on $\calP_{\mathrm{pure}}(N)$ (since $\sigma(p^2)$ and $\sigma(p^4)$ are each strictly increasing in $p$ and have disjoint ranges!). Defining the set of component heads $\calH(N) := \calP(N) \setminus \mathrm{next}(\calP_{\mathrm{pure}}(N))$, injectivity immediately gives the exact five-line cardinality bijection:
+\[
+|\calH(N)| \;=\; |\calP(N)| - |\calP_{\mathrm{pure}}(N)| \;=\; b(N) + 1,
+\]
+because $\calP(N)$ is the disjoint union of $\calP_{\mathrm{pure}}(N)$, the $b(N)$ split regular rows, and $\{Q\}$!
+
+In $\{2, 4, 6\}$, the only possible pure mergers are $(4, 6)$ pairs $\sigma(x^6) = \sigma(y^4) = z$. Declaring each such $x$ to be a \emph{side-leaf} (forming the set $\calL_{\mathrm{side}}(N)$) and removing $\calL_{\mathrm{side}}(N)$ from $\calP_{\mathrm{pure}}(N)$ leaves the \emph{spine pure set} $\calP_{\mathrm{spine}}(N) := \calP_{\mathrm{pure}}(N) \setminus \calL_{\mathrm{side}}(N)$, on which $\mathrm{next}$ is again strictly injective! Since $\calL_{\mathrm{side}}(N) \subseteq \calH(N)$ by Lemma~\ref{lem:zero-mergers}(c), the set of \emph{spine heads} $\calH_{\mathrm{spine}}(N) := \calH(N) \setminus \calL_{\mathrm{side}}(N)$ satisfies the exact same bijection
+\[
+|\calH_{\mathrm{spine}}(N)| \;=\; |\calP(N) \setminus \calL_{\mathrm{side}}(N)| - |\calP_{\mathrm{spine}}(N)| \;=\; b(N) + 1.
+\]
+Hence the entire prime support $\calP(N)$ decomposes into exactly $b(N) + 1$ disjoint directed pure-row spines (each growing super-quadratically: $p_{k+1} = \sigma(p_k^{a_k}) \ge p_k^2 + p_k + 1$) plus, in $\{2, 4, 6\}$, attached $(4, 6)$ side-leaves $x_r$ which themselves grow super-quadratically along each spine ($x_{r+1} > x_r^2$, because $x_{r+1}^6 > \frac{1}{2} y_{r+1}^4 \ge \frac{1}{2} (\sigma(x_r^6))^4 > x_r^{12}$).
+
+Therefore, every unseen pure spine starting at head $v_0 \ge 3$ has total abundancy product bounded above by the universal antitone rational ceiling
+\[
+\mathrm{pathUB}(v_0) \;:=\; \frac{v_0}{v_0 - 1} \cdot \frac{v_0^2 + v_0}{v_0^2 + v_0 - 1},
+\]
+and the total abundancy product of all side-leaves starting at $x \ge x_{\mathrm{lb}}$ is bounded by $(x_{\mathrm{lb}} - 1)/(x_{\mathrm{lb}} - 2)$ (\leancode{SplitRowCert.superquad\_tail\_prod\_bound}).
+
+\subsubsection*{Layer 4: Pure-Kernel Reflective Refutation Trees}
+Assuming $b(N) \le 3$ in $\{2, 4\}$ (hence at most $4$ component heads) or $b(N) \le 2$ in $\{2, 4, 6\}$ (hence at most $3$ spine heads), we branch on the smallest primes $p \in \{3, 5, 7, 11, \dots\}$ entering the spine heads, their exponents $a_p \in \{2, 4\}$ (or $\{2, 4, 6\}$), and the residue of $Q \pmod{4}$ and prime factors of $Q + 1$, pruning each leaf by either:
+\begin{itemize}
+\item an exact rational abundancy upper bound $< 2$ (using $\mathrm{pathUB}$ and the side-leaf tower ceiling on remaining unseen heads),
+\item an exact rational abundancy lower bound $> 2$ (from forced pure-row images already in $\calP(N)$), or
+\item a column-budget or Euler-parity contradiction (including pure-kernel Lucas--Pratt primality proofs for 22 forced pure-row primes up to $\Phi_7(89) = 502{,}628{,}805{,}631$, verified in \leancode{SplitRowPrimesCert.lean}).
+\end{itemize}
+The complete refutation trees have $607$ nodes for $\{2, 4\}$ ($b \le 3$) and $538$ nodes for $\{2, 4, 6\}$ ($b \le 2$). Both are checked inside Lean's kernel by \leancode{by decide} (\leancode{bsplit24\_cert\_valid}, \leancode{bsplit246\_cert\_valid}), with soundness theorems (\leancode{checkCert24\_sound}, \leancode{checkCert246\_sound}) concluding Theorem~\ref{thm:bsplit}.
+
+\subsection{The Edge-Restricted Open-Subcore Digraph Engine}
+\label{subsec:open-subcore-digraph}
+
+We now turn from bounded split-row count to bounded-exponent supply graphs of arbitrary rank. Let $B \subseteq V \setminus \{Q\}$ be an induced subcore of $G(N)$ with vertex heights $h(v) = \log v > 0$, integer edge multiplicities $e(u, v) = e_{u \to v} \in \ZZ_{\ge 0}$, regular exponents $d(u) = a_u \ge d_{\min} \ge 2$, outgoing boundary mass $q_{\mathrm{out}}(u) \ge 0$, incoming boundary mass $q_{\mathrm{in}}(v) \ge 0$, and row-abundancy slack $\varepsilon(u) \ge 0$ obeying exact balance:
+\begin{equation}
+\label{eq:open-subcore-balance}
+\sum_{v \in B} e(u, v) h(v) + q_{\mathrm{out}}(u) \;=\; d(u) h(u) + \varepsilon(u), \qquad
+\sum_{u \in B} e(u, v) h(v) + q_{\mathrm{in}}(v) \;=\; d(v) h(v).
+\end{equation}
+
+Given an auxiliary nonnegative incoming boundary supply $s_{\mathrm{in}} : B \to \RR_{\ge 0}$, define the \emph{edge-restricted recursive excess potential} $E_k : B \to \RR$ ($k \in \ZZ_{\ge 0}$) and shifted nonnegative potential $g_k(v) := h(v) + E_k(v)$ by
+\begin{equation}
+\label{eq:edge-restricted-rec}
+E_0(v) \;:=\; -h(v), \qquad
+E_{k+1}(v) \;:=\; -h(v) + s_{\mathrm{in}}(v) + \sum_{\substack{u \in B \\ e(u, v) > 0}} \max\bigl(0,\, e(u, v) h(v) + E_k(u)\bigr).
+\end{equation}
+The restriction $e(u, v) > 0$ in \eqref{eq:edge-restricted-rec} is essential: omitting it allows absent edges ($e(u, v) = 0$) to contribute $\max(0, E_k(u)) > 0$ spuriously, breaking the depth-$1$ identity and exponential recurrence (an explicit $2$-vertex counterexample to the unrestricted recurrence is recorded in Appendix~\ref{app:counterexamples}).
+
+\begin{theorem}[Open-Subcore Co-Area Identity and Exponential Energy Growth]
+\label{thm:open-subcore-growth}
+Under \eqref{eq:open-subcore-balance} and \eqref{eq:edge-restricted-rec}:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Exact co-area identity)}
+\begin{equation}
+\label{eq:coarea-bdy}
+\sum_{u, v \in B} e(u, v) h(v)\bigl(h(v) - h(u)\bigr) \;=\; \sum_{u \in B} h(u) q_{\mathrm{out}}(u) - \sum_{v \in B} h(v) q_{\mathrm{in}}(v) - \sum_{u \in B} h(u) \varepsilon(u).
+\end{equation}
+\item \emph{(Exact depth-$1$ energy identity)}
+\begin{align}
+\label{eq:depth1-bdy}
+\sum_{v \in B} h(v) g_1(v) &\;=\; \frac{1}{2}\sum_{e(u, v) > 0} h(v)\bigl|e(u, v) h(v) - h(u)\bigr| + \frac{1}{2}\sum_{e(u, v) > 0} \bigl(e(u, v) - 1\bigr) h(v) h(u) \nonumber\\
+&\quad + \sum_{v \in B} h(v) s_{\mathrm{in}}(v) + \frac{1}{2}\Bigl(\sum_{u \in B} h(u) q_{\mathrm{out}}(u) - \sum_{v \in B} h(v) q_{\mathrm{in}}(v) - \sum_{u \in B} h(u) \varepsilon(u)\Bigr).
+\end{align}
+\item \emph{(Out-leakage-cancelled exponential growth)} Let $\eta > 0$ and suppose $E_j(u) \le \eta h(u)$ for every $u \in B$ (equivalently $0 \le g_j(u) \le (1 + \eta) h(u)$). Then the outgoing boundary leakage $\sum_{u \in B} h(u) q_{\mathrm{out}}(u)$ cancels with nonnegative net coefficient, giving
+\begin{equation}
+\label{eq:exp-growth-bdy}
+\frac{d_{\min}}{1 + \eta} \sum_{u \in B} h(u) g_j(u) + \sum_{v \in B} h(v)\bigl(s_{\mathrm{in}}(v) - q_{\mathrm{in}}(v)\bigr) - \sum_{u \in B} h(u) \varepsilon(u)
+\;\le\; \sum_{v \in B} h(v) g_{j+1}(v).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\verif{Tier~A2: Formalized over $\QQ$ in \leancode{UniversalDigraphEngine.lean} (\leancode{coarea\_bdy}, \leancode{universal\_M\_bounded\_bdy\_depth1\_identity}, \leancode{universal\_M\_bounded\_bdy\_exp\_growth}).}
+
+\begin{proof}
+(a) Expanding the left-hand side of \eqref{eq:coarea-bdy} gives
+\[
+\sum_{v \in B} h(v)\Bigl(\sum_{u \in B} e(u, v) h(v)\Bigr) - \sum_{u \in B} h(u)\Bigl(\sum_{v \in B} e(u, v) h(v)\Bigr).
+\]
+Substituting \eqref{eq:open-subcore-balance} cancels $\sum_{v \in B} d(v) h(v)^2$ identically and leaves the right-hand side of \eqref{eq:coarea-bdy}.
+
+(b) Since $E_0(u) = -h(u)$, we have $g_1(v) = s_{\mathrm{in}}(v) + \sum_{e(u, v) > 0} \max(0, e(u, v) h(v) - h(u))$. Writing $\max(0, x) = \frac{1}{2}|x| + \frac{1}{2} x$ and splitting $h(v)(e(u, v) h(v) - h(u)) = e(u, v) h(v)(h(v) - h(u)) + (e(u, v) - 1) h(v) h(u)$ on every active edge $e(u, v) > 0$, then substituting \eqref{eq:coarea-bdy}, yields \eqref{eq:depth1-bdy}.
+
+(c) For every active edge $e(u, v) > 0$, we have $\max(0, e(u, v) h(v) + E_j(u)) \ge e(u, v) h(v) + g_j(u) - h(u)$. Multiplying by $h(v) > 0$, summing over active edges, and subtracting \eqref{eq:coarea-bdy} yields
+\[
+\sum_{v \in B} h(v) g_{j+1}(v) \;\ge\; \sum_{v \in B} h(v) s_{\mathrm{in}}(v) + \sum_{u \in B} h(u) q_{\mathrm{out}}(u) - \sum_{v \in B} h(v) q_{\mathrm{in}}(v) - \sum_{u \in B} h(u) \varepsilon(u) + \Sigma_{\mathrm{act}},
+\]
+where $\Sigma_{\mathrm{act}} := \sum_{e(u, v) > 0} \bigl((e(u, v) - 1) h(v) h(u) + h(v) g_j(u)\bigr)$. Since $e(u, v) \ge 1$ on every active edge and $0 \le g_j(u) \le (1 + \eta) h(u)$, we have
+\[
+(1 + \eta)\bigl((e(u, v) - 1) h(u) + g_j(u)\bigr) \;=\; (e(u, v) - 1)(1 + \eta) h(u) + (1 + \eta) g_j(u) \;\ge\; (e(u, v) - 1) g_j(u) + g_j(u) \;=\; e(u, v) g_j(u).
+\]
+Dividing by $1 + \eta > 0$, multiplying by $h(v)$, and summing over all $(u, v)$ gives
+\[
+\Sigma_{\mathrm{act}} \;\ge\; \frac{1}{1 + \eta} \sum_{u \in B} \Bigl(\sum_{v \in B} e(u, v) h(v)\Bigr) g_j(u)
+\;=\; \frac{1}{1 + \eta} \sum_{u \in B} \bigl(d(u) h(u) + \varepsilon(u) - q_{\mathrm{out}}(u)\bigr) g_j(u).
+\]
+Using $d(u) \ge d_{\min}$, $\varepsilon(u) g_j(u) \ge 0$, and $g_j(u) q_{\mathrm{out}}(u) \le (1 + \eta) h(u) q_{\mathrm{out}}(u)$, the term $-\frac{1}{1+\eta} q_{\mathrm{out}}(u) g_j(u)$ is bounded below by $-h(u) q_{\mathrm{out}}(u)$, canceling $+\sum_u h(u) q_{\mathrm{out}}(u)$ identically! Collecting terms produces \eqref{eq:exp-growth-bdy}.
+\end{proof}
+
+\begin{corollary}[Anchored Flat-Core Exponential Blowup]
+\label{cor:anchor-exp-growth}
+Let $G_j := \sum_{v \in B} h(v) g_j(v)$ satisfy $G_{j+1} \ge \rho G_j - \beta$ with $\rho := d_{\min}/(1 + \eta) > 1$ and $\beta \ge 0$. Then for every $j \ge 0$,
+\[
+G_{j+1} - \frac{\beta}{\rho - 1} \;\ge\; \rho^j \left(G_1 - \frac{\beta}{\rho - 1}\right).
+\]
+In particular, if $G_1 \ge (1 - \theta) Q_{\mathrm{in}}$ and $\beta = \theta Q_{\mathrm{in}} + E_\varepsilon$, then as $E_\varepsilon/Q_{\mathrm{in}} \to 0$ the energy $G_j$ blows up exponentially whenever $\theta < (\rho - 1)/\rho$ (approaching $\theta < (d_{\min} - 1)/d_{\min}$, i.e., $1/2$ for $d_{\min} = 2$ and $3/4$ for $d_{\min} = 4$, as $\eta \to 0^+$).
+\end{corollary}
+\verif{Tier~A2: Formalized in \leancode{Wall3AnchorAndLadder.lean} (\leancode{anchor\_flat\_core\_exp\_growth}, \leancode{anchor\_contrast\_thresholds}).}
+
+\begin{proof}
+Immediate induction on $j$: the base $j = 0$ is an identity, and for the inductive step,
+\[
+G_{j+2} - \frac{\beta}{\rho - 1} \;\ge\; \rho G_{j+1} - \beta - \frac{\beta}{\rho - 1} \;=\; \rho\left(G_{j+1} - \frac{\beta}{\rho - 1}\right) \;\ge\; \rho^{j+1}\left(G_1 - \frac{\beta}{\rho - 1}\right). \qedhere
+\]
+\end{proof}
+
+\subsection{Unconditional Elimination of Flat Cores via Vieta--Parity and Divisibility-Drop}
+\label{subsec:flat-core-kill}
+
+We next prove unconditionally (without Vojta's conjecture or $abc$) that no bounded-exponent odd perfect number with exponents in $\{2k\}$, $\{2, 4\}$, $\{2, 4, 6\}$, or $\{2, 4, 6, 10\}$ can close inside a single narrow prime interval $[L, L + \Delta]$.
+
+\begin{theorem}[Unconditional Vieta--Parity In-Degree Cap]
+\label{thm:vieta-parity}
+Let $k \ge 1$ be any integer (with $2k + 1$ prime or composite), let $L, \Delta \in \ZZ_{>0}$ satisfy $2k + 1 < L$ and $2k \Delta + 1 < L$, and let $q \in [L, L + \Delta]$ be an odd prime. Let $S$ be any set of odd primes $p \in [L, L + \Delta]$ such that $q \mid \sigma(p^{2k})$. Then
+\begin{equation}
+\label{eq:vieta-parity-cap}
+|S| \;\le\; 2k - 1.
+\end{equation}
+\end{theorem}
+\verif{Tier~A2: Formalized in \leancode{Model3ADivVieta.lean} (\leancode{vieta\_parity\_in\_degree\_cap}).}
+
+\begin{proof}
+Consider the monic polynomial $P(X) := \sum_{i=0}^{2k} X^i \in \FF_q[X]$ of degree $2k$, whose $X^{2k - 1}$ coefficient equals $1$. Because $\Delta < 2k\Delta + 1 < L \le q$, the elements of $S \subset [L, L + \Delta]$ are pairwise distinct modulo $q$. By hypothesis, every $p \in S$ reduces to a root of $P$ in $\FF_q$, so $|S| \le \deg P = 2k$.
+
+Suppose for contradiction that $|S| = 2k$. Then $P(X)$ splits completely over $\FF_q$ as $P(X) = \prod_{p \in S} (X - (p \bmod q))$. Comparing coefficients of $X^{2k - 1}$ (Vieta's formula) gives
+\[
+1 \;=\; -\sum_{p \in S} p \pmod{q}, \qquad\text{so}\qquad q \;\big|\; \Bigl(\sum_{p \in S} p\Bigr) + 1.
+\]
+Write $\bigl(\sum_{p \in S} p\bigr) + 1 = m q$ for some integer $m \ge 1$. Since $p \in [L, L + \Delta]$ for all $2k$ elements of $S$ and $q \in [L, L + \Delta]$, we bound $m$ sharply from both sides:
+\begin{align*}
+(2k - 1) q &\;\le\; (2k - 1)(L + \Delta) \;=\; 2k L - L + (2k - 1)\Delta \;<\; 2k L + 1 \;\le\; \Bigl(\sum_{p \in S} p\Bigr) + 1 \;=\; m q, \\
+m q &\;=\; \Bigl(\sum_{p \in S} p\Bigr) + 1 \;\le\; 2k(L + \Delta) + 1 \;=\; 2k L + 2k\Delta + 1 \;<\; (2k + 1) L \;\le\; (2k + 1) q,
+\end{align*}
+using $2k\Delta + 1 < L$ in both estimates. Hence $2k - 1 < m < 2k + 1$, forcing $m = 2k$. Therefore
+\[
+\Bigl(\sum_{p \in S} p\Bigr) + 1 \;=\; 2k q.
+\]
+However, the right-hand side $2k q$ is even, whereas $S$ consists of $2k$ odd integers so $\sum_{p \in S} p$ is even and $\bigl(\sum_{p \in S} p\bigr) + 1$ is odd---a contradiction! Thus $|S| \le 2k - 1$.
+\end{proof}
+
+\begin{theorem}[Radical Divisibility-Drop Law]
+\label{thm:divisibility-drop}
+Let $u, v$ be odd primes and $a, a' \in \ZZ_{\ge 1}$ with $v > a' + 1$, $u \not\equiv 1 \pmod{v}$, and $v \mid \sigma(u^{a'})$. If every prime $\ell \mid (a' + 1)$ also divides $a + 1$ (i.e., $\rad(a' + 1) \mid (a + 1)$), then there exists a prime $\ell \le a' + 1$ dividing $\sigma(v^a)$.
+\end{theorem}
+\verif{Tier~A2: Formalized in \leancode{Model3ADivVieta.lean} (\leancode{divisibility\_drop\_rad}).}
+
+\begin{proof}
+In $\FF_v^\times$, $v \mid \sigma(u^{a'})$ gives $u^{a'+1} \equiv 1 \pmod{v}$, while $u \not\equiv 1 \pmod{v}$ implies $d := \ord_v(u) > 1$ divides both $a' + 1$ and $v - 1$. Pick any prime divisor $\ell \mid d$. Then $\ell \mid (a' + 1)$ (so $\ell \le a' + 1$), and by hypothesis $\ell \mid (a + 1)$. Since $\ell \mid d \mid (v - 1)$, we have $v \equiv 1 \pmod{\ell}$, whence
+\[
+\sigma(v^a) \;=\; \sum_{i=0}^{a} v^i \;\equiv\; a + 1 \;\equiv\; 0 \pmod{\ell}. \qedhere
+\]
+\end{proof}
+
+When $u, v \in [L, L + \Delta]$ with $\Delta < L$ and $u \neq v$, we automatically have $u \not\equiv 1 \pmod{v}$ (except possibly $u = v + 1$, impossible for two odd primes!). Hence any vertex $v \in V_a$ inside a narrow shell receiving an arrow from its own class $V_a$ must have a prime factor $\ell \le a + 1 < L$ dividing $\sigma(v^a)$---forcing at least $1$ unit of external outgoing leakage from $v$! Combining Theorems~\ref{thm:vieta-parity} and~\ref{thm:divisibility-drop} with exact row and column degree conservation yields a linear program whose Farkas duals certify strictly positive external leakage floors.
+
+\begin{theorem}[Unconditional Flat-Core Leakage Floors]
+\label{thm:farkas-leakage}
+Let $V = \bigsqcup_{a \in \calE} V_a$ be a finite set of odd primes inside a narrow interval $[L, L + \Delta]$ satisfying $a \Delta + 1 < L$ and $a + 1 < L$ for all $a \in \calE$, where every $p \in V_a$ has exponent $a_p = a$ and simple internal supply arrows $f_{a,b}$ from $V_a$ to $V_b$, with external incoming/outgoing counts $Q_{\mathrm{in},a}, Q_{\mathrm{out},a} \ge 0$ satisfying row and column conservation $\sum_b f_{a,b} + Q_{\mathrm{out},a} = a |V_a| = \sum_b f_{b,a} + Q_{\mathrm{in},a}$. Writing $L_{\mathrm{tot}} := \sum_{a \in \calE} (Q_{\mathrm{in},a} + Q_{\mathrm{out},a})$, we have unconditionally:
+\begin{align*}
+\calE = \{2k\} \;(\forall k \ge 1): &\quad L_{\mathrm{tot}} \;\ge\; 1 \cdot |V|, &
+\calE = \{2, 4\}: &\quad L_{\mathrm{tot}} \;\ge\; \tfrac{2}{3} |V|, \\
+\calE = \{2, 4, 6\}: &\quad L_{\mathrm{tot}} \;\ge\; \tfrac{1}{6} |V|, &
+\calE = \{2, 4, 6, 10\}: &\quad L_{\mathrm{tot}} \;\ge\; \tfrac{3}{118} |V|.
+\end{align*}
+In particular, on a multi-shell $\{2, 4, 6\}$-ladder, every shell $V_t$ must receive inter-shell bridge density at least $\theta_t \ge 1/12$ (simple internal edges) or $\theta_t \ge 1/18$ (allowing internal multi-edges, where $1/12$ relaxes by $2/3$).
+\end{theorem}
+\verif{Tier~A2: Formalized over $\QQ$ in \leancode{Model3ADivVieta.lean} (\leancode{farkas\_leakage\_floor\_pure\_2k}, \leancode{farkas\_leakage\_floor\_24}, \leancode{farkas\_leakage\_floor\_246}, \leancode{farkas\_leakage\_floor\_24610}).}
+
+\begin{proof}
+Partition each exponent class $V_a = V_a^0 \sqcup V_a^+$ of sizes $x_{a,0}, x_{a,+}$, where $V_a^+$ consists of vertices in $V_a$ that receive at least one internal self-arrow from $V_a$. By Theorem~\ref{thm:divisibility-drop} (with $a' = a$), every vertex in $V_a^+$ leaks at least $1$ prime factor $\ell \le a + 1 < L$ outside the shell, so $Q_{\mathrm{out},a} \ge x_{a,+}$. By Theorem~\ref{thm:vieta-parity}, every $q \in V_b$ receives at most $a - 1$ arrows from $V_a$, so $f_{a,b} \le (a - 1)(x_{b,0} + x_{b,+})$ for $a \neq b$, and $f_{a,a} \le (a - 1) x_{a,+}$ (since $V_a^0$ receives zero self-arrows).
+\begin{itemize}
+\item For pure $\{2k\}$: $V_{2k}^0$ receives zero internal arrows at all, so $Q_{\mathrm{in}} \ge 2k x_0 \ge x_0$, while $Q_{\mathrm{out}} \ge x_+$, giving $Q_{\mathrm{in}} + Q_{\mathrm{out}} \ge x_0 + x_+ = |V|$.
+\item For $\{2, 4\}$, $\{2, 4, 6\}$, and $\{2, 4, 6, 10\}$: using additionally the column lower bounds on $V_a^0$ (each $v \in V_a^0$ receives zero self-arrows and at most $b - 1$ arrows from each lower class $V_b$, $b < a$: e.g., in $\{2, 4, 6, 10\}$, $2 x_{2,0} \le f_{4,2} + f_{6,2} + f_{10,2} + Q_{\mathrm{in},2}$, $3 x_{4,0} \le f_{6,4} + f_{10,4} + Q_{\mathrm{in},4}$, $2 x_{6,0} \le f_{10,6} + Q_{\mathrm{in},6}$, and $x_{10,0} \le Q_{\mathrm{in},10}$), exact rational linear combinations (certified by \leancode{linarith} in \leancode{Model3ADivVieta.lean}, e.g., dual multipliers $(u_2, u_4, u_6) = (3/236, 6/236, 21/236)$ for $\{2, 4, 6, 10\}$) yield $L_{\mathrm{tot}} \ge c_{\calE}|V|$ with the exact fractions stated. (The sharpness of these four sets---and why $\{4, 6, 8\}$ and $\{2, 4, 6, 10, 12\}$ admit zero-leakage LP solutions---is documented in Appendix~\ref{app:counterexamples}.) \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Multi-Shell Ladders and Complete Zero-Tie Closure of Single-Step ($r = 1$) Ladders}
+\label{subsec:r1-ladder-closure}
+
+By Theorem~\ref{thm:farkas-leakage}, a large bounded-exponent odd perfect number on $\{2, 4, 6\}$ or $\{2, 4, 6, 10\}$ cannot close in a single narrow logarithmic shell; it must organize into a \emph{multi-shell ladder} $V = V_1 \sqcup V_2 \sqcup \dots \sqcup V_T$ of separated logarithmic shells at heights $h_1 < h_2 < \dots < h_T$ with maximum shell-jump distance $r \ge 1$ (every arrow connects shells at distance $|t_1 - t_2| \le r$). We first record two completely unconditional quantization laws, and then establish the complete zero-tie closure of all single-step ($r = 1$) ladders under fixed-dimension Vojta's conjecture.
+
+\begin{proposition}[Unconditional Shell-Cut and Row Quantization Laws]
+\label{prop:ladder-quant}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Shell-cut flux quantization)} Across a cut between shells at heights $h_{r-1} > 0$ and $h_r = (1 + \delta) h_{r-1}$ ($\delta > 0$), if integer crossing counts $K_{\mathrm{dn}}, K_{\mathrm{up}} \in \ZZ_{\ge 0}$ satisfy exact \leancode{B-SCC} balance $K_{\mathrm{dn}} h_{r-1} - K_{\mathrm{up}} h_r = \Delta > 0$, then $K_{\mathrm{dn}} \ge K_{\mathrm{up}} + 1$ and
+\[
+K_{\mathrm{up}} \;\ge\; \frac{1 - \Delta / h_{r-1}}{\delta}.
+\]
+Consequently, across an $L$-shell bounded-jump ladder with $\sum_{r=1}^L \delta_r \le S$, Cauchy--Schwarz forces quadratic crossing volume $\sum_{r=1}^L K_{\mathrm{up}}(r) \ge (1 - c) L^2 / S$. (More generally, with long-range downward ballast of minimum height $(1 - \alpha) h_{r-1}$, $0 \le \alpha < 1$, we obtain $K_{\mathrm{up}} \ge (1 - \alpha - \Delta/h_{r-1})/(\delta + \alpha)$.)
+\item \emph{(Row quantization macroscopic jump)} On any bounded-exponent ($A \le d_{\max}$) bounded-jump-$r$ ladder, any top-shell vertex $v \in V_T$ with exponent $A \ge 1$ sending $B_{\mathrm{dn}} \ge A + 1$ arrows to shells at height $\ge h_{\mathrm{low}}$ obeys $B_{\mathrm{dn}} h_{\mathrm{low}} \le A h_{\mathrm{top}} + 1$, forcing the macroscopic height ratio
+\begin{equation}
+\label{eq:row-quant-jump}
+\frac{h_{\mathrm{top}}}{h_{\mathrm{low}}} \;\ge\; 1 + \frac{1}{d_{\max}} - \frac{1}{A h_{\mathrm{low}}}
+\end{equation}
+(hence $\ge 7/6 - o(1)$ on $\{2, 4, 6\}$ and $\ge 11/10 - o(1)$ on $\{2, 4, 6, 10\}$).
+\end{enumerate}
+\end{proposition}
+\verif{Tier~A2: Formalized over $\QQ$ in \leancode{Wall3AnchorAndLadder.lean} (\leancode{shell\_cut\_flux\_quantization}, \leancode{drifting\_ladder\_quadratic\_size\_bound}, \leancode{shell\_cut\_flux\_quantization\_ballast}, \leancode{row\_quantization\_macro\_jump}).}
+
+\begin{proof}
+(a) Dividing $K_{\mathrm{dn}} h_{r-1} - K_{\mathrm{up}}(1 + \delta) h_{r-1} = \Delta > 0$ by $h_{r-1}$ gives $K_{\mathrm{dn}} - K_{\mathrm{up}}(1 + \delta) = \Delta/h_{r-1} > 0$, hence $K_{\mathrm{dn}} > K_{\mathrm{up}}$ as integers, so $K_{\mathrm{dn}} \ge K_{\mathrm{up}} + 1$. Substituting $K_{\mathrm{dn}} \ge K_{\mathrm{up}} + 1$ yields $1 - K_{\mathrm{up}}\delta \le \Delta/h_{r-1}$, i.e., $K_{\mathrm{up}} \ge (1 - \Delta/h_{r-1})/\delta$. Summing over $r = 1, \dots, L$ and applying $(\sum \delta_r)(\sum 1/\delta_r) \ge L^2$ gives the quadratic lower bound; the ballast variant replaces $h_{r-1}$ by $(1 - \alpha) h_{r-1}$.
+
+(b) Since $B_{\mathrm{dn}} \ge A + 1$, we have $(A + 1) h_{\mathrm{low}} \le B_{\mathrm{dn}} h_{\mathrm{low}} \le A h_{\mathrm{top}} + 1$. Dividing by $A h_{\mathrm{low}}$ gives $h_{\mathrm{top}}/h_{\mathrm{low}} \ge 1 + 1/A - 1/(A h_{\mathrm{low}}) \ge 1 + 1/d_{\max} - 1/(A h_{\mathrm{low}})$.
+\end{proof}
+
+By Proposition~\ref{prop:ladder-quant}(b), on any single-step ($r = 1$) ladder on $\{2, 4, 6\}$ or $\{2, 4, 6, 10\}$, the top shell $V_T$ has a quantized macroscopic height jump above $V_{T-1}$: every vertex $v \in V_T$ of exponent $e \in \{2, 4, 6, 10\}$ with $B_{\mathrm{dn}} = e + 1$ downward arrows into $V_{T-1}$ locks the shell ratio to $h_T / h_{T-1} = (e + 1)/e + o(1)$ (normalizing $h_{T-1} = e$, $h_T = e + 1$). To contradict this under fixed-dimension Vojta's conjecture~\cite{Vojta1987,Vojta1998}, it suffices to extract a connected subgraph $S \subset V_T \cup V_{T-1} \cup V_{T-2}$ of \emph{bounded size} $|S| \le C_0$ (independent of $|V_T|$!) whose Vojta excess $F(S) = \sum_{(u,v) \in E(S)} w(u, v) - \sum_{v \in S} h(v)$ is strictly positive ($F(S) > 0$). Two elementary combinatorial tools produce such bounded-size positive-excess subgraphs in every regime.
+
+\begin{lemma}[Euler-Tour Dense-Subtree Packing and Flux Identities]
+\label{lem:euler-tour-packing}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Circular-gap pigeonhole)} Let $m, C, k \ge 1$ be integers and $g : \ZZ/m\ZZ \to \ZZ_{\ge 0}$ satisfy $\sum_{i \in \ZZ/m\ZZ} g(i) \le C m$. Then there exists $i_0 \in \ZZ/m\ZZ$ with $\sum_{j=0}^{k-1} g(i_0 + j) \le k C$. In particular, any spanning tree $T_C$ of a connected component $C = A_C \sqcup B_C$ with $|C| \le (C/2) |B_C|$ and $|B_C| \ge b_0$ contains a connected subtree $T \subset T_C$ with at least $b_0$ vertices in $B_C$ and total size $|T| \le (b_0 - 1) C + 1$ (giving $|T| \le 855$ simple / $1{,}275$ multi-edge on $\{2, 4, 6\}$, and $|T| \le 15{,}599 / 23{,}387$ on $\{2, 4, 6, 10\}$).
+\item \emph{(Exact 3-shell universal flux identity)} On any connected subgraph $S = A \sqcup B \sqcup C$ ($A \subset V_T$ at height $e + 1$, $B \subset V_{T-1}$ at height $e$, $C \subset V_{T-2}$ at height $s < e$) having $e_{\mathrm{up},1}$ upward edges $B \to A$, $e_{\mathrm{hor}}$ horizontal edges inside $B$, $e_{\mathrm{up},2}$ upward edges $C \to B$, and cycle rank $\gamma$ ($e_{\mathrm{up},1} + e_{\mathrm{hor}} + e_{\mathrm{up},2} = |A| + |B| + |C| - 1 + \gamma$), both $|B|$ and $e|A|$ cancel identically:
+\begin{equation}
+\label{eq:3shell-universal-flux}
+F(S) \;=\; (e + 1) e_{\mathrm{up},1} + e(e_{\mathrm{hor}} + e_{\mathrm{up},2}) - \bigl((e + 1)|A| + e|B| + s|C|\bigr)
+\;=\; (e_{\mathrm{up},1} - |A|) + (e - s)|C| - e + e\gamma.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\verif{Tier~A2: Formalized in \leancode{Wall3StarCollapse.lean} (\leancode{euler\_tour\_arc\_pigeonhole}, \leancode{dense\_subtree\_packing\_constants}, \leancode{upward\_horiz\_tree\_flux\_identity}) and \leancode{Wall3UniversalR1Closure.lean} (\leancode{three\_shell\_universal\_flux\_identity}).}
+
+\begin{proof}
+(a) Summing the window sums $\sum_{j=0}^{k-1} g(i + j)$ over all $i \in \ZZ/m\ZZ$ counts every $g(r)$ exactly $k$ times, yielding $k \sum_i g(i) \le k C m$. By averaging, at least one starting index $i_0$ has window sum $\le k C$. Applying this to the Euler tour of length $2(|T_C| - 1) \le C |B_C|$ split into $|B_C|$ cyclic gaps between consecutive first visits to vertices of $B_C$ produces a walk visiting $b_0$ distinct vertices of $B_C$ using at most $(b_0 - 1) C$ edges, whose traversed subtree has at most $(b_0 - 1) C + 1$ vertices.
+
+(b) Substitute $e_{\mathrm{hor}} + e_{\mathrm{up},2} = |A| + |B| + |C| - 1 + \gamma - e_{\mathrm{up},1}$ directly into the left-hand side of \eqref{eq:3shell-universal-flux} and collect terms: the $e|B|$ and $e|A|$ terms cancel identically.
+\end{proof}
+
+\begin{theorem}[Complete Zero-Tie Closure of Single-Step ($r = 1$) Multi-Shell Ladders]
+\label{thm:r1-complete-closure}
+Assume fixed-dimension Vojta's conjecture~\cite{Vojta1987,Vojta1998} (and one-dimensional $abc$ to exclude same-direction multi-edges). Then there exists no single-step ($r = 1$) multi-shell ladder of an odd perfect number with regular exponents in $\calE = \{2, 4, 6\}$ and top-shell size $|V_T| > 20$, nor with $\calE = \{2, 4, 6, 10\}$ and $|V_T| > 28$.
+\end{theorem}
+\verif{Tier~A2 + Tier~D: All flux identities, minimax bridge bounds, global conservation bounds, bounded-density component pigeonhole, and the $\varepsilon_1 = 1/18$ / mod-$3$ tie-kill dichotomy are formalized in \leancode{Wall3StarCollapse.lean}, \leancode{Wall3UniversalR1Closure.lean}, and \leancode{BalancedD18Closure.lean}; conditional on fixed-dimension Vojta's conjecture.}
+
+\begin{proof}
+Normalize the top two shells to heights $h_{T-1} = e \in \calE$ and $h_T = e + 1$ (by Proposition~\ref{prop:ladder-quant}(b)), and let $h_{T-2} = s \in (0, e)$ be the normalized height of $V_{T-2}$.
+
+\emph{Step 1 (Second-shell quantization and minimax upward-bridge floor).} Every vertex $u \in V_{T-1}$ whose downward arrows into $V_{T-2}$ balance its row satisfies $b_2 s = k e - 1$ for integers $1 \le k \le K_{\max}$ and $b_2 \ge 1$. Since $0 < s < e$ and $e \ge 2$, we have $b_2 \ge k$ (otherwise $b_2 s < (k - 1)e \le k e - 2 < k e - 1$), forcing the uniform second-shell height gap
+\[
+e - s \;\ge\; \frac{1}{k} \;\ge\; \frac{1}{K_{\max}} \qquad\text{and}\qquad \frac{e}{s} \;\ge\; \frac{K_{\max} e}{K_{\max} e - 1}
+\]
+(\leancode{second\_shell\_height\_quantization}). Writing $x := |V_T|/|V_{T-1}|$ and $\theta \ge 1/18$ (or $3/236$ on $\{2, 4, 6, 10\}$) for the Theorem~\ref{thm:farkas-leakage} leakage density of $V_{T-1}$, the upward bridge density between the three shells satisfies the $x$-free minimax floor (\leancode{second\_shell\_quant\_minimax\_floor})
+\[
+\max\bigl(\theta - (e + 1) x,\; (e - 1) x\bigr) \;\ge\; \frac{e - 1}{2e}\,\theta \;>\; 0,
+\]
+since for $x \le \theta/(2e)$ the first branch gives $\ge \frac{e-1}{2e}\theta$ and for $x > \theta/(2e)$ the second branch exceeds $\frac{e-1}{2e}\theta$.
+
+\emph{Step 2 (Global 3-shell flux conservation across all non-tie regimes).} Decompose the upward-and-horizontal 3-shell graph $G_{3,\mathrm{up}}$ on $V_T \cup V_{T-1} \cup V_{T-2}$ into connected components $\{S_i\}_{i \in I}$ with $(|A_i|, |B_i|, |C_i|, \gamma_i) = (a_i, b_i, c_i, \gamma_i)$. Because every $v \in A_i$ requires $e$ upward arrows ($e_{\mathrm{up},1}(i) = e a_i$), \eqref{eq:3shell-universal-flux} gives the component flux
+\[
+F_{\mathrm{up}}(i) \;=\; -1 + (e - 1)(a_i - 1) + (e - s) c_i + e \gamma_i.
+\]
+Whenever internal-cycle-free conservation holds, $\sum_{i \in I} (a_i - 1 + c_i + \gamma_i) \ge (k_{\min} e - 1) \sum_{i \in I} a_i$ with $e - s \ge 1/k_{\min}$ ($k_{\min} \ge 1$), summing term-by-term (\leancode{r1\_global\_flux\_lower\_bound}) yields
+\[
+\sum_{i \in I} F_{\mathrm{up}}(i) \;\ge\; \Bigl(e - 1 - \frac{1}{k_{\min}}\Bigr) |V_T|.
+\]
+For $e \in \{4, 6, 10\}$ (any $k_{\min} \ge 1$), this gives $\sum F_{\mathrm{up}}(i) \ge 2|V_T|, 4|V_T|, 8|V_T|$ respectively; for $e = 2$ and $k_{\min} \ge 3$, it gives $\ge \frac{2}{3}|V_T|$; and for $e = 2, k_{\min} = 1$ with $b_2 \ge 2$ ($2 - s \ge 3/2$), \leancode{r1\_global\_flux\_e2\_b2\_ge\_2} gives $\sum F_{\mathrm{up}}(i) \ge \frac{1}{2}|V_T|$. In every such case, $\sum_{i \in I} F_{\mathrm{up}}(i) \ge \alpha |V_T|$ with $\alpha \ge 1/2 > 0$, while $\sum b_i \le C_B |V_T|$ and $F_{\mathrm{up}}(i) \le K_{\mathrm{ub}}(a_i + c_i)$. By the bounded-density component pigeonhole (\leancode{r1\_bounded\_density\_component\_exists}), there exists a component $S_{i^\star}$ with strictly positive flux $F_{\mathrm{up}}(i^\star) \ge (\alpha/C_B) b_{i^\star} > 0$ AND constant vertex ratio $b_{i^\star} \le (C_B K_{\mathrm{ub}}/\alpha)(a_{i^\star} + c_{i^\star})$, to which Lemma~\ref{lem:euler-tour-packing}(a) applies to extract a bounded-size positive-Vojta subgraph, contradicting fixed-dimension Vojta's conjecture!
+
+\emph{Step 3 (Elimination of the sole remaining $1$-$2$-$3$ pure-$V_2$ boundary tie).} The only configuration where Step~2 can fail to give positive flux is the exact boundary tie $e = 2, k_{\min} = 1, b_2 = 1$: every top vertex $v \in V_T$ has $a_v = 2$, $h_T = 3$, $h_{T-1} = 2$, $h_{T-2} = 1$, and each clean component has $(a_i, b_i, c_i, \gamma_i) = (1, 2, 1, 0)$ (so $F_{\mathrm{up}}(i) = -1 + 0 + (2 - 1)\cdot 1 + 0 = 0$). Let $S_{\mathrm{pos}} := \sum_{F_{\mathrm{up}}(i) > 0} F_{\mathrm{up}}(i)$ be the total positive component flux and $C_{\mathrm{pos}} := \sum_{F_{\mathrm{up}}(i) > 0} c_i$. We split on the threshold $\varepsilon_1 = 1/18$:
+\begin{itemize}
+\item \emph{Branch~1 ($S_{\mathrm{pos}} \ge \frac{1}{18} |V_T|$):} Since every clean component has $c_i \le 1$, we also have $S_{\mathrm{pos}} \ge C_{\mathrm{pos}} - |V_T|$. Taking the exact convex combination (\leancode{b123\_branch1\_convex\_comb}) yields
+\[
+S_{\mathrm{pos}} \;\ge\; \frac{1}{37}\bigl(|V_T| + C_{\mathrm{pos}}\bigr),
+\]
+producing a bounded-density positive-flux component just as in Step~2, contradicting fixed-dimension Vojta!
+\item \emph{Branch~2 ($S_{\mathrm{pos}} < \frac{1}{18} |V_T|$):} Then at least $\frac{1}{2}|V_T|$ components are $100\%$-clean $(1, 2, 1, 0)$ trees, and by Markov's inequality at least $\frac{1}{4}|V_T|$ of them have bounded size. Excluding at most $2$ components containing the prime~$3$ or the Euler prime $Q$, every remaining clean component has two distinct $V_{T-1}$-vertices $w_1, w_2$ of exponent $2$ both receiving arrows from a $V_{T-2}$-vertex of exponent $2$; by Theorem~\ref{thm:divisibility-drop} with $a' = a = 2$ ($\rad(3) = 3 \mid 3$), we have $3 \mid \Phi_3(w_1)$ and $3 \mid \Phi_3(w_2)$! Each clean component therefore contributes at least $2$ to $v_3(N)$, forcing
+\[
+v_3(N) \;\ge\; 2\Bigl(\frac{1}{4}|V_T| - 2\Bigr) \;=\; \frac{1}{2}|V_T| - 4 \;>\; d_{\max}
+\]
+whenever $|V_T| > 2 d_{\max} + 8$ (i.e., $|V_T| > 20$ for $d_{\max} = 6$, and $|V_T| > 28$ for $d_{\max} = 10$; \leancode{b123\_branch2\_v3\_contradiction}), contradicting $v_3(N) \le d_{\max}$! \qedhere
+\end{itemize}
+\end{proof}
+
+Finally, we record the exact skip-layer extension to $r = 2$ ladders, isolating the precise obstruction left open for \S\ref{sec:open-problems}.
+
+\begin{proposition}[$r = 2$ Skip-Layer Tree Flux and Drop Trichotomy]
+\label{prop:r2-skip-layer}
+\begin{enumerate}[label=(\alph*)]
+\item For any multi-shell tree $T = A \sqcup B_1 \sqcup \dots \sqcup B_r$ ($A \subset V_T$ at height $h_T$, $B_j \subset V_{T-j}$ at height $h_j$) with total edges $e_{\mathrm{tot}} = |A| + \sum_{j=1}^r |B_j| - 1$ all targeting $A$, the $|A|$-dependence cancels identically:
+\[
+h_T e_{\mathrm{tot}} - \Bigl(h_T |A| + \sum_{j=1}^r |B_j| h_j\Bigr) \;=\; \sum_{j=1}^r |B_j|(h_T - h_j) - h_T.
+\]
+\item On a $\{2, 4, 6\}$ $r = 2$ ladder, suppose a top vertex $v \in V_T$ of exponent $A_v \le 6$ sends $b_1 \ge 0$ arrows to $V_{T-1}$ (normalized height $1 - \varepsilon$, $0 < \varepsilon < 1$) and $b_2 \ge 1$ arrows to $V_{T-2}$ (normalized height $r_{\mathrm{skip}} \in (0, 1 - \varepsilon)$) with $b_1 + b_2 \ge A_v + 1$ and $b_1(1 - \varepsilon) + b_2 r_{\mathrm{skip}} = A_v$. Then
+\[
+1 - r_{\mathrm{skip}} \;\ge\; \frac{1}{7},
+\]
+with strict inequality $1 - r_{\mathrm{skip}} > 1/7$ whenever $b_1 \ge 1$ (equality occurring solely at $b_1 = 0, b_2 = 7, A_v = 6$).
+\end{enumerate}
+\end{proposition}
+\verif{Tier~A2: Formalized in \leancode{Wall3UniversalR1Closure.lean} (\leancode{multi\_shell\_skip\_layer\_flux\_identity} and \leancode{r2\_skip\_layer\_drop\_ge\_one\_seventh}).}
+
+\begin{proof}
+Part~(a) is immediate algebra. For part~(b), since $r_{\mathrm{skip}} < 1 - \varepsilon$ and $b_1 \ge 0$, we have $(b_1 + b_2) r_{\mathrm{skip}} \le b_1(1 - \varepsilon) + b_2 r_{\mathrm{skip}} = A_v$ (strictly whenever $b_1 \ge 1$). Since $b_1 + b_2 \ge A_v + 1$ and $A_v \le 6$, we obtain $r_{\mathrm{skip}} \le A_v/(A_v + 1) \le 6/7$ (strictly when $b_1 \ge 1$), so $1 - r_{\mathrm{skip}} \ge 1/7$ (strictly when $b_1 \ge 1$).
+\end{proof}
