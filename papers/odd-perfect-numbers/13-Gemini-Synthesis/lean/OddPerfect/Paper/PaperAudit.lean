@@ -19,15 +19,25 @@ import OddPerfect.Paper.Model3ADivVieta
 import OddPerfect.Paper.KFoldCollisionBarrier
 import OddPerfect.Paper.HigherPowerMultisetBarrier
 import OddPerfect.Paper.TwoAdicQuarticNorm
+import OddPerfect.Paper.Wall3StarCollapse
+import OddPerfect.Paper.UltrametricRatioRigidity
+import OddPerfect.Paper.Wall2SparsityCascades
+import OddPerfect.Paper.Wall3UniversalR1Closure
+import OddPerfect.Paper.BalancedD18Closure
 
 /-!
-# Flagship Odd-Perfect-Number Paper — Complete 37-Module Lean 4 Kernel Audit
+# Flagship Odd-Perfect-Number Paper — Complete 42-Module Lean 4 Kernel Audit
 
-Imports all thirty-six modular paper kernel files (including BOTH complete 8-module Tier-A1
+Imports all forty-one modular paper kernel files (including BOTH complete 8-module Tier-A1
 end-to-end formalizations `BSplit24Final` [`4 ≤ N.splitRowCount`] and `BSplit246Final`
 [`3 ≤ N.splitRowCount`], `CycleRank73c` [`ω(N) ≤ 34c - 20` sharp world record], `Model3ADivVieta`,
 `KFoldCollisionBarrier`, `HigherPowerMultisetBarrier` [`R28-1 Piece 3 ≤ 14*ℓ`],
 `TwoAdicQuarticNorm` [`A54.1` Galois-Closure Norm & `(2, 1, 1)` Imprimitivity Kill],
+`Wall3StarCollapse` [`B-DENSE-SUBTREE-PACKING`, `B-2ND-SHELL-QUANT-MINIMAX`, `B-3SHELL-STAR-COLLAPSE`],
+`Wall3UniversalR1Closure` [`B-3SHELL-UNIVERSAL-FLUX`, `B-MODEL3B-R1-COMPLETE-CLOSURE`, `r ≥ 2` skip-layers],
+`UltrametricRatioRigidity` [`Theorem A55.1` universal `d_a/m_a = d_1/d_G` at every prime `p`],
+`Wall2SparsityCascades` [`R29-2` $k$-tier Parseval-boundary cycle kill & `R30-3` cross-modulus ladder],
+`BalancedD18Closure` [`A56.1`/`A56.2` balanced `d_1 = 8` closure, `B-123-TIE-KILL` `ε_1=1/18` patch, `R32-1`],
 plus the full 5,397-line MathSlop `V79` via `V79OpenAIABCBridge`),
 and prints `#print axioms` for every headline theorem to certify zero `sorry`, zero custom
 `axiom`s, and zero `native_decide` / `Lean.ofReduceBool`.
@@ -219,3 +229,44 @@ and prints `#print axioms` for every headline theorem to certify zero `sorry`, z
 #print axioms OddPerfect.Paper.TwoAdicQuarticNorm.a54_1_galois_closure_norm_obstruction
 #print axioms OddPerfect.Paper.TwoAdicQuarticNorm.a54_1_transitive_fibers_equal_card
 #print axioms OddPerfect.Paper.TwoAdicQuarticNorm.a54_1_imprimitivity_not_2_1_1
+
+-- 23. Wall-3 Euler-Tour Packing, 2nd-Shell Minimax, & 3-Shell Star-Collapse (Rounds 29-30)
+#print axioms OddPerfect.Paper.Wall3StarCollapse.euler_tour_arc_pigeonhole
+#print axioms OddPerfect.Paper.Wall3StarCollapse.dense_subtree_packing_constants
+#print axioms OddPerfect.Paper.Wall3StarCollapse.upward_horiz_tree_flux_identity
+#print axioms OddPerfect.Paper.Wall3StarCollapse.second_shell_height_quantization
+#print axioms OddPerfect.Paper.Wall3StarCollapse.second_shell_quant_minimax_floor
+#print axioms OddPerfect.Paper.Wall3StarCollapse.second_shell_minimax_exact_values
+#print axioms OddPerfect.Paper.Wall3StarCollapse.three_shell_star_collapse_expectation
+#print axioms OddPerfect.Paper.Wall3StarCollapse.three_shell_star_collapse_positive_corollaries
+
+-- 24. Universal Ultrametric Ratio Rigidity at EVERY Prime p (Theorem A55.1, Round 28)
+#print axioms OddPerfect.Paper.UltrametricRigidity.ultrametric_quad_form_identity
+#print axioms OddPerfect.Paper.UltrametricRigidity.ultrametric_ratio_rigidity
+#print axioms OddPerfect.Paper.UltrametricRigidity.coprime_half_disk_count_le_two
+#print axioms OddPerfect.Paper.UltrametricRigidity.sextic_and_octic_disk_corollaries
+
+-- 25. Wall-2 k-Tier Parseval-Boundary Cycle Kill & Sparsity-Adjusted Cross-Modulus Ladder (R29-2, R30-3)
+#print axioms OddPerfect.Paper.Wall2Sparsity.k_tier_parseval_upward_chain
+#print axioms OddPerfect.Paper.Wall2Sparsity.k_tier_parseval_cycle_kill
+#print axioms OddPerfect.Paper.Wall2Sparsity.cross_modulus_etaL3_bounds
+#print axioms OddPerfect.Paper.Wall2Sparsity.sparse_t3_exact_critical_fractions
+#print axioms OddPerfect.Paper.Wall2Sparsity.core_cone_bv_level_le_quarter
+
+-- 26. Wall-3 Universal 3-Shell Flux & Complete r=1 Model 3B Closure + r>=2 Skip-Layers (Round 31)
+#print axioms OddPerfect.Paper.Wall3UniversalR1.three_shell_universal_flux_identity
+#print axioms OddPerfect.Paper.Wall3UniversalR1.r1_global_flux_lower_bound
+#print axioms OddPerfect.Paper.Wall3UniversalR1.r1_global_flux_e2_b2_ge_2
+#print axioms OddPerfect.Paper.Wall3UniversalR1.r1_bounded_density_component_exists
+#print axioms OddPerfect.Paper.Wall3UniversalR1.multi_shell_skip_layer_flux_identity
+#print axioms OddPerfect.Paper.Wall3UniversalR1.r2_skip_layer_drop_ge_one_seventh
+
+-- 27. Round-32 Landmarks: Balanced d_1=8 Closure (A56.1/A56.2), B-123-TIE-KILL (ε_1=1/18), & R32-1
+#print axioms OddPerfect.Paper.BalancedD18.a56_1_phi3_factorization_f4
+#print axioms OddPerfect.Paper.BalancedD18.a56_1_phi5_qbar_exact_2288_factorization
+#print axioms OddPerfect.Paper.BalancedD18.a56_1_no_deg6_subset_sum
+#print axioms OddPerfect.Paper.BalancedD18.a56_2_f4_odd_degree_prohibition
+#print axioms OddPerfect.Paper.BalancedD18.b123_branch1_convex_comb
+#print axioms OddPerfect.Paper.BalancedD18.b123_branch2_v3_contradiction
+#print axioms OddPerfect.Paper.BalancedD18.r32_1_super_exponent_absorbed
+#print axioms OddPerfect.Paper.BalancedD18.r32_1_complement_automatic_hypotheses
