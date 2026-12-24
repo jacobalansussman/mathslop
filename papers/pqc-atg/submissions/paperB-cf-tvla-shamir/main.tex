@@ -1,0 +1,936 @@
+\documentclass[10pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,array}
+\setlength{\emergencystretch}{2.5em}
+
+\usepackage[letterpaper,textwidth=5.85in,textheight=8.85in,centering]{geometry}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Acc}{\operatorname{Acc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\relu}{\operatorname{relu}}
+
+\title[CF-TVLA and Prime-Field Shamir Quadratic Leakage]{%
+  CF-TVLA: Breaking 5th-Order TVLA and Prime-Field Shamir Quadratic Leakage
+  with a Machine-Verified All-Classifier Accuracy Ceiling}
+
+\author{Jacob Sussman}
+\date{December 23, 2026}
+
+\subjclass[2020]{Primary 94A60; Secondary 62G10, 68V20}
+\keywords{Side-channel leakage assessment, TVLA, characteristic functions,
+total variation distance, Shamir secret sharing, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+Test Vector Leakage Assessment (TVLA) based on finite-order statistical moments
+is the de facto conformance standard for cryptographic hardware, yet vanishing
+low-order moments provide no guarantee against modern neural distinguishers or
+multi-share prime-field leakage. We establish four complementary results,
+backed by an audited Lean~4 formalization (Lean~\texttt{v4.37.1},
+Mathlib~\texttt{58f6e1ab}) and reproducible numerical experiments.
+First, we prove exact supplementary-storage fiber lower bounds for lossless
+summary recovery and construct an explicit pair of discrete distributions
+$D_0, D_1$ whose first five raw moments match identically
+($1, 0, 3, 0, 21, 0$) while having disjoint supports ($\TV(D_0, D_1) = 1$).
+An explicit one-hidden-layer $8$-unit ReLU network achieves $100\%$
+single-trace key recovery, and binomial moment convolution proves that
+1st--5th-order TVLA blindness persists under arbitrary independent additive
+thermal noise.
+Second, we introduce Characteristic-Function TVLA (CF-TVLA) and prove a
+universal all-classifier ceiling: for every pair of discrete distributions
+$p, q$ and every randomized classifier $c : \{0,\dots,n-1\} \to [0,1]$,
+balanced accuracy satisfies $\Acc(c) \le \frac{1}{2} + \frac{1}{2}\TV(p,q)$,
+bridged to $L^2$ spectral energy via the discrete Plancherel inequality
+$(\sum_i |f_i|)^2 \le n \sum_i f_i^2$.
+At $\omega = \pi$ (1D comb) and $\omega = (\pi/2, \pi/2)$ (2D dual-rail XOR
+checkerboard), CF-TVLA achieves exact separation $2$ and detects leaky chips
+with $|z| = 104.8$ and $|z| = 215.1$ where classical TVLA passes blindly
+($\le 1.88$), while obeying monotone Gaussian damping.
+Third, we sharpen recent prime-field Shamir leakage analyses from asymptotic
+regimes ($n > 2^{2^{450}}$) to practical small-hardware parameters
+($t \in \{2,3\}$, $n \in \{5,7\}$). Over any commutative ring $R$, we verify
+the $t=3$ linear Lagrange identity and the $5$-party quadratic share identity
+$5f(1)^2 - 10f(2)^2 + 10f(3)^2 - 5f(4)^2 + f(5)^2 = s^2$, establish the
+sharp quadratic threshold dichotomy $2t - 1 \le n \iff t \le \lfloor(n+1)/2\rfloor$,
+and show over $\F_{101}$ that 5D CF-TVLA catches the quadratic cosine leak
+($R^2 = 0.9959$, $|z| = 11.88$) while 1st- and 2nd-order TVLA remain blind
+($\le 2.55$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Motivation}\label{sec:intro}
+
+Physical side-channel evaluation of cryptographic implementations relies
+heavily on non-specific statistical leakage tests, most prominently Welch's
+$t$-test within the Test Vector Leakage Assessment (TVLA) methodology of
+Goodwill et al.~\cite{goodwill2011tvla} and its higher-order central-moment
+extensions due to Schneider and Moradi~\cite{schneider2015tvla}. In a
+$d$-th-order fixed-versus-random TVLA audit, an evaluator checks whether the
+empirical moments $\E[X^k]$ (or centered multivariate products of total degree
+at most $d$) differ significantly between two secret-dependent trace classes
+using the standard $|t| > 4.5$ rejection threshold. While TVLA is fast and
+implementation-agnostic, its statistical premise---that small polynomial
+moments up to a fixed order $d$ imply resistance to key-recovery attacks---has
+been repeatedly questioned in the side-channel literature
+\cite{standaert2018welch} and challenged in practice by profiled deep-learning
+attacks~\cite{maghrebi2016dl}.
+
+Two structural gaps expose the inadequacy of finite-order moment tests.
+The first is \emph{univariate and low-dimensional moment blindness}: polynomial
+moments of order $k \le d$ compress a leakage distribution into a $d$-dimensional
+summary. Because finite moment sequences do not determine a probability
+measure, two secret-dependent distributions can agree identically on all
+moments through order $d$ while retaining disjoint supports and hence total
+variation distance $\TV = 1$. Worse still, adding independent Gaussian thermal
+noise---the standard physical mechanism invoked to justify masked hardware
+security~\cite{ishai2003private,prouff2013masking}---preserves exact moment equality through
+order $d$ by binomial convolution, leaving $d$-th-order TVLA permanently blind
+even while a shallow neural network recovers the secret key from a single trace.
+
+The second gap arises in \emph{multi-share prime-field secret sharing and
+masking}. Unlike binary-field Shamir secret sharing~\cite{shamir1979} over
+$\mathrm{GF}(2^m)$, where linear Lagrange reconstruction in characteristic~$2$
+allows a single leaked parity bit per share to recover the secret bit with
+advantage~$1$, prime-field Shamir sharing over $\F_p$ exhibits nontrivial local
+leakage resilience~\cite{benhamouda2018lss}. A recent analysis in
+\texttt{anthropics/crypto-notes} (Note~\texttt{000096})~\cite{cryptonotes000096}
+establishes that prime-field Shamir resists $1$-bit leakage per share at any
+constant threshold ratio $t/n$ with advantage at most $0.64^t$, but only in the
+galactic regime $n > 2^{2^{450}}$. For practical hardware masking and
+threshold deployments ($t \in \{2,3\}$, $n \in \{5,7\}$), that asymptotic bound
+is vacuous. Moreover, whenever $n \ge 2t - 1$, squaring the degree-$(t-1)$
+sharing polynomial $f(x)$ produces a degree-$2(t-1)$ polynomial whose
+evaluations satisfy an exact quadratic identity eliminating all sharing
+randomness. Single-share leakage aligned with this quadratic relation appears
+as near-white noise to linear Fourier tests and evades 1st- and 2nd-order TVLA,
+yet induces a coherent cosine wave in $s^2 \bmod p$.
+
+\subsection*{Contributions}
+This paper resolves both gaps theoretically, empirically, and with
+machine-checked Lean~4 proofs in the standalone repository
+\url{https://github.com/jacobalansussman/cf-tvla-shamir}~\cite{sussman2026repo}:
+\begin{enumerate}
+\item \textbf{Exact 5th-order TVLA bypass and noise invariance (Section~\ref{sec:bypass}).}
+We prove exact fiber-cardinality lower bounds for lossless recovery from
+compressed summaries, exhibit $3$rd-order moment-matched finite distributions
+separating top-$2$ guessing mass and R\'enyi-$\infty$ min-entropy, and
+construct disjoint-support comb distributions $D_0, D_1$ ($\TV = 1$) whose
+moments match identically for $k = 0,1,2,3,4,5$. We give an explicit $8$-unit
+ReLU distinguisher achieving $100\%$ single-trace accuracy and prove that
+moment equality through order $5$ survives arbitrary independent additive noise.
+\item \textbf{Characteristic-Function TVLA and universal accuracy ceiling (Section~\ref{sec:cftvla}).}
+We prove that for every discrete pair $(p,q)$ and every randomized classifier
+$c : \{0,\dots,n-1\} \to [0,1]$, balanced accuracy is bounded unconditionally
+by $\frac{1}{2} + \frac{1}{2}\TV(p,q)$, and bridge $\TV$ to $L^2$ spectral
+energy via the discrete Plancherel inequality. Evaluating characteristic-function
+probes $\E[e^{i\omega^\top X}]$ yields exact separation~$2$ on the 1D comb at
+$\omega = \pi$ and on the 2D dual-rail XOR checkerboard at
+$\omega = (\pi/2, \pi/2)$, with monotone Gaussian damping. On simulated noisy
+traces ($\sigma = 0.25$), CF-TVLA triggers at $|z| = 104.8$ and $|z| = 215.1$
+where classical TVLA passes ($\le 1.88$).
+\item \textbf{Prime-field Shamir quadratic leakage in small hardware (Section~\ref{sec:shamir}).}
+We prove the $t=3$ linear Lagrange identity and the $5$-party quadratic share
+identity over arbitrary commutative rings $R$, certify the rational decay
+ceiling $(2/\pi)^t < (64/100)^t$, and establish the sharp threshold dichotomy
+$2t - 1 \le n \iff t \le \lfloor(n+1)/2\rfloor$. Over $\F_{101}$, exact
+enumeration confirms a quadratic cosine wave with $R^2 = 0.9959$ (linear
+Fourier amplitude $0.0096$), caught by 5D CF-TVLA at $|z| = 11.88$ while 1st-
+and 2nd-order TVLA remain below $2.55$. We also cross-validate our target and
+arithmetic kernels with a \texttt{tools/ct}-style constant-time static and
+timing audit~\cite{cryptonotes000096,reparaz2017dudect}.
+\item \textbf{Machine-verified Lean~4 manifest (Section~\ref{sec:lean}).}
+All $20$ mathematical theorems across $4$ library modules---including $8$
+headline theorems stated with zero custom definitions in a standalone
+comparator interface---compile with zero \texttt{sorry}, zero custom axioms,
+and pass fresh independent kernel replay via \texttt{leanchecker}.
+\end{enumerate}
+
+\section{Moment-Order Blindness and the Exact 5th-Order TVLA Bypass}\label{sec:bypass}
+
+We begin by quantifying why discarding distributional information into a
+low-order summary---such as a tuple of polynomial moments---creates irreducible
+ambiguity for security metrics, and then construct an explicit $5$th-order
+TVLA counterexample.
+
+\subsection{Supplementary-storage fiber lower bounds}
+Let $X$ be a finite set of trace models or leakage distributions, let
+$A : X \to \alpha$ be the summary retained by an evaluator (for example,
+moments up to order $d$), and let $B : X \to \beta$ be a security target
+(such as worst-case guessing probability, R\'enyi-$\infty$ min-entropy, or
+Bayes error). For each summary value $a \in \alpha$, define the
+\emph{fiber image} and \emph{fiber cardinality}
+\[
+  \mathcal{F}_{A \to B}(a) := \{B(x) : x \in X,\; A(x) = a\},
+  \qquad
+  \Phi_{A \to B}(a) := |\mathcal{F}_{A \to B}(a)|.
+\]
+
+\begin{proposition}[Exact supplementary storage lower bound]\label{prop:fiber-lb}
+Suppose an encoder $\mathrm{enc} : X \to \{0,\dots,L-1\}$ appends a discrete
+label to $A(x)$ and a decoder $\mathrm{dec} : \alpha \times \{0,\dots,L-1\} \to \beta$
+recovers $B(x) = \mathrm{dec}(A(x), \mathrm{enc}(x))$ for every $x \in X$.
+Then $\Phi_{A \to B}(a) \le L$ for every $a \in \alpha$; consequently, at least
+$\lceil \log_2 \Phi_{A \to B}(a) \rceil$ supplementary bits are required.
+\end{proposition}
+
+\begin{proof}
+Fix $a \in \alpha$. For any $b \in \mathcal{F}_{A \to B}(a)$, choose $x \in X$
+with $A(x) = a$ and $B(x) = b$. Then
+$b = B(x) = \mathrm{dec}(A(x), \mathrm{enc}(x)) = \mathrm{dec}(a, \mathrm{enc}(x))$,
+so $\mathcal{F}_{A \to B}(a) \subseteq \mathrm{dec}(a, \{0,\dots,L-1\})$.
+Taking cardinalities yields
+$\Phi_{A \to B}(a) \le |\mathrm{dec}(a, \{0,\dots,L-1\})| \le L$.
+\end{proof}
+
+Fiber ambiguity obeys clean composition and product laws when combining
+successive security metrics or independent leakage coordinates.
+
+\begin{proposition}[Fiber composition and product multiplicativity]\label{prop:fiber-comp}
+Let $X, Y$ be finite sets and $A : X \to \alpha$, $B : X \to \beta$,
+$C : X \to \gamma$, $A' : Y \to \alpha'$, $B' : Y \to \beta'$ be maps.
+\begin{enumerate}
+\item If $\Phi_{B \to C}(b) \le M$ for every $b \in \beta$, then
+  $\Phi_{A \to C}(a) \le \Phi_{A \to B}(a) \cdot M$ for every $a \in \alpha$.
+\item On the Cartesian product $X \times Y$ with coordinatewise maps
+  $A \times A'$ and $B \times B'$,
+  $\Phi_{A \times A' \to B \times B'}(a, a') = \Phi_{A \to B}(a) \cdot \Phi_{A' \to B'}(a')$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), every $c \in \mathcal{F}_{A \to C}(a)$ arises as $C(x)$ for some $x$
+with $A(x) = a$, so $B(x) \in \mathcal{F}_{A \to B}(a)$ and
+$c \in \mathcal{F}_{B \to C}(B(x))$. Thus
+$\mathcal{F}_{A \to C}(a) \subseteq \bigcup_{b \in \mathcal{F}_{A \to B}(a)} \mathcal{F}_{B \to C}(b)$,
+and subadditivity of cardinality gives
+$\Phi_{A \to C}(a) \le \sum_{b \in \mathcal{F}_{A \to B}(a)} \Phi_{B \to C}(b) \le \Phi_{A \to B}(a) \cdot M$.
+For~(2), an element $(b, b')$ lies in $\mathcal{F}_{A \times A' \to B \times B'}(a, a')$
+if and only if there exist $x \in X$ and $y \in Y$ with $A(x)=a$, $B(x)=b$,
+$A'(y)=a'$, and $B'(y)=b'$, i.e.,
+$\mathcal{F}_{A \times A' \to B \times B'}(a, a') = \mathcal{F}_{A \to B}(a) \times \mathcal{F}_{A' \to B'}(a')$.
+\end{proof}
+
+\subsection{Third-order moment blindness on finite outcomes}
+Even on tiny discrete supports, matching the first three power-sum moments
+$M_k(p) := \sum_i p_i^k$ ($k=1,2,3$) fails to pin down top-$k$ guessing
+advantage or R\'enyi-$\infty$ min-entropy $H_\infty(p) = -\log_2 \max_i p_i$.
+
+\begin{proposition}[3rd-order moment blindness for guessing mass and min-entropy]\label{prop:moment3}
+\leavevmode
+\begin{enumerate}
+\item On $8$ outcomes, the integer-scaled distributions
+  $P = (48,46,37,36,28,27,18,16)/256$ and
+  $Q = (48,45,40,34,30,24,19,16)/256$ have identical scaled power sums
+  $M_1 = 256$, $M_2 = 9178$, and $M_3 = 356800$, yet distinct top-$2$ guessing
+  probabilities ($94/256 \ne 93/256$) and distinct $4$th power sums.
+\item On $4$ outcomes, the distributions $P' = (12,8,5,1)/26$ and
+  $Q' = (11,10,3,2)/26$ have identical scaled power sums $M_1 = 26$,
+  $M_2 = 234$, and $M_3 = 2366$, yet distinct top-$1$ guessing probabilities
+  ($12/26 \ne 11/26$, hence distinct R\'enyi-$\infty$ min-entropies) and
+  distinct $4$th power sums.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Direct arithmetic evaluation verifies every power sum: for $(P', Q')$,
+$12+8+5+1 = 11+10+3+2 = 26$, $12^2+8^2+5^2+1^2 = 11^2+10^2+3^2+2^2 = 234$,
+$12^3+8^3+5^3+1^3 = 11^3+10^3+3^3+2^3 = 2366$, while
+$12^4+8^4+5^4+1^4 = 25458 \ne 24738 = 11^4+10^4+3^4+2^4$. The $8$-outcome
+identities follow identically by finite summation.
+\end{proof}
+
+\subsection{An exact 5th-order TVLA-blind comb with $\TV = 1$}
+To break classical $5$th-order TVLA completely, consider two symmetric discrete
+distributions supported on disjoint parity lattices:
+\begin{align}
+  D_0 &:\; \text{odd integers } \{-3, -1, +1, +3\}
+        \text{ with probabilities } \Bigl(\frac{16}{128}, \frac{48}{128}, \frac{48}{128}, \frac{16}{128}\Bigr),
+        \label{eq:D0}\\
+  D_1 &:\; \text{even integers } \{-4, -2, 0, +2, +4\}
+        \text{ with probabilities } \Bigl(\frac{3}{128}, \frac{36}{128}, \frac{50}{128}, \frac{36}{128}, \frac{3}{128}\Bigr).
+        \label{eq:D1}
+\end{align}
+Define the integer-scaled $k$-th raw moments
+$m_0(k) := 128\,\E_{X \sim D_0}[X^k]$ and
+$m_1(k) := 128\,\E_{X \sim D_1}[X^k]$.
+
+\begin{theorem}[Exact 5th-order moment match with disjoint supports]\label{thm:tvla5-comb}
+The distributions $D_0$ and $D_1$ in \eqref{eq:D0}--\eqref{eq:D1} satisfy:
+\begin{enumerate}
+\item $m_0(0) = m_1(0) = 128$, so both are normalized probability distributions;
+\item $m_0(k) = m_1(k)$ for all $k \in \{0,1,2,3,4,5\}$, with exact scaled values
+  $(128, 0, 384, 0, 2688, 0)$ (normalized raw moments $1, 0, 3, 0, 21, 0$);
+\item $m_0(6) = 23424 \ne 29184 = m_1(6)$, so the first moment separation occurs
+  only at order $k = 6$;
+\item $\supp(D_0) \cap \supp(D_1) = \emptyset$, hence $\TV(D_0, D_1) = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Both distributions are symmetric about $0$, so every odd raw moment
+$m_0(k) = m_1(k) = 0$ vanishes identically. For even orders $k \in \{0,2,4,6\}$,
+direct computation yields
+\begin{align*}
+  k=0:\quad & 2(16 + 48) = 128 = 50 + 2(36 + 3),\\
+  k=2:\quad & 2(16 \cdot 9 + 48 \cdot 1) = 384 = 2(36 \cdot 4 + 3 \cdot 16),\\
+  k=4:\quad & 2(16 \cdot 81 + 48 \cdot 1) = 2688 = 2(36 \cdot 16 + 3 \cdot 256),\\
+  k=6:\quad & 2(16 \cdot 729 + 48 \cdot 1) = 23424 \ne 29184 = 2(36 \cdot 64 + 3 \cdot 4096).
+\end{align*}
+Every element of $\supp(D_0) = \{-3,-1,1,3\}$ is odd whereas every element of
+$\supp(D_1) = \{-4,-2,0,2,4\}$ is even, so $\supp(D_0) \cap \supp(D_1) = \emptyset$
+and $\TV(D_0, D_1) = \frac{1}{2}\sum_x |D_0(x) - D_1(x)| = 1$.
+\end{proof}
+
+Because all raw moments (and hence all central moments and standardized
+skewness/kurtosis statistics) agree through order $5$, classical 1st- through
+5th-order TVLA has zero population signal regardless of trace count $N$. Yet a
+tiny single-hidden-layer ReLU network distinguishes $D_0$ from $D_1$ with zero
+error on a single trace.
+
+\begin{proposition}[Explicit 8-unit ReLU single-trace distinguisher]\label{prop:relu}
+Let $\relu(t) := \max(0, t)$ and define the one-hidden-layer ReLU network
+\begin{align*}
+  \mathrm{combReLU}(x) :={}& 1 - 2\relu(x) - 2\relu(-x)
+    + 4\relu(x-1) + 4\relu(-x-1)\\
+    & - 4\relu(x-2) - 4\relu(-x-2)
+    + 4\relu(x-3) + 4\relu(-x-3).
+\end{align*}
+Then $\mathrm{combReLU}(x) = -1$ for every $x \in \supp(D_0) = \{-3,-1,1,3\}$
+and $\mathrm{combReLU}(x) = +1$ for every $x \in \supp(D_1) = \{-4,-2,0,2,4\}$.
+\end{proposition}
+
+\begin{proof}
+Observe that $\mathrm{combReLU}$ is even: $\mathrm{combReLU}(-x) = \mathrm{combReLU}(x)$.
+For $x \ge 0$, every term $\relu(-x - j)$ with $j \in \{0,1,2,3\}$ vanishes,
+leaving the piecewise-linear triangle wave
+$1 - 2x + 4\relu(x-1) - 4\relu(x-2) + 4\relu(x-3)$. Evaluating at
+$x = 0, 1, 2, 3, 4$ gives
+$1$, $1 - 2 = -1$, $1 - 4 + 4 = +1$, $1 - 6 + 8 - 4 = -1$, and
+$1 - 8 + 12 - 8 + 4 = +1$, respectively. Evenness settles the negative points.
+\end{proof}
+
+A common objection to discrete counterexamples is that real hardware traces are
+corrupted by continuous thermal noise. The next theorem proves that
+independent additive noise cannot rescue finite-order TVLA.
+
+\begin{theorem}[Convolution invariance of matched moments under arbitrary noise]\label{thm:noise-invariance}
+Let $R$ be a commutative ring and $m_0, m_1, m_\eta : \N \to R$ be raw moment
+sequences. Define the binomial convolution
+\[
+  (m_X \star m_\eta)(k) := \sum_{j=0}^{k} \binom{k}{j}\, m_X(j)\, m_\eta(k - j).
+\]
+If $m_0(j) = m_1(j)$ for every $j \le M$, then
+$(m_0 \star m_\eta)(k) = (m_1 \star m_\eta)(k)$ for every $k \le M$.
+\end{theorem}
+
+\begin{proof}
+Fix $k \le M$. Every index $j$ in the sum satisfies $0 \le j \le k \le M$, so
+$m_0(j) = m_1(j)$ term by term, and the two sums coincide identically.
+\end{proof}
+
+\begin{corollary}[5th-order TVLA blindness survives arbitrary thermal noise]\label{cor:tvla5-noise}
+For any independent additive noise $\eta$ with finite moments up to order $5$
+(e.g., Gaussian noise $\mathcal{N}(0, \sigma^2)$ or uniform jitter), the
+convolved distributions $D_0 + \eta$ and $D_1 + \eta$ have identical raw
+moments $\E[(X_0 + \eta)^k] = \E[(X_1 + \eta)^k]$ for all $k \in \{0,1,2,3,4,5\}$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:noise-invariance} over $R = \R$ with $M = 5$ and
+$m_b(j) = m_{D_b}(j)/128$, invoking Theorem~\ref{thm:tvla5-comb}(2).
+\end{proof}
+
+\section{Characteristic-Function Certification (CF-TVLA) and the Universal Accuracy Ceiling}\label{sec:cftvla}
+
+To eliminate finite-order moment blindness without committing to a particular
+neural architecture, we replace unbounded polynomial moments $x \mapsto x^k$
+with bounded Fourier characters $x \mapsto e^{i \omega^\top x}$ and connect
+them rigorously to worst-case adversarial classification accuracy.
+
+\subsection{Universal all-classifier ceiling and Plancherel bridge}
+Consider a binary distinguishing game where a secret bit $b \in \{0,1\}$ is
+drawn uniformly at random and an adversary observes a discrete leakage sample
+from $p$ (if $b=0$) or $q$ (if $b=1$) supported on $\{0, \dots, n-1\}$. Any
+deterministic or randomized classifier---whether an MLP, CNN, Transformer,
+template attack, or the Bayes-optimal likelihood-ratio test---is completely
+specified by its acceptance probability vector $c : \{0,\dots,n-1\} \to [0,1]$,
+where $c_i$ is the probability of outputting $\hat{b} = 1$ on observation $i$.
+Its balanced accuracy is
+\[
+  \Acc(c) := \frac{1}{2} \sum_{i=0}^{n-1} \bigl(p_i (1 - c_i) + q_i c_i\bigr).
+\]
+
+\begin{theorem}[Universal Bayes and all-classifier accuracy ceiling]\label{thm:bayes-ceiling}
+Let $n \in \N$, let $p, q : \{0,\dots,n-1\} \to \R$ satisfy
+$\sum_{i=0}^{n-1} p_i = 1$ and $\sum_{i=0}^{n-1} q_i = 1$, and let
+$c : \{0,\dots,n-1\} \to \R$ satisfy $0 \le c_i \le 1$ for every $i$. Then
+\begin{equation}\label{eq:bayes-ceiling}
+  \frac{1}{2} \sum_{i=0}^{n-1} \bigl(p_i (1 - c_i) + q_i c_i\bigr)
+  \;\le\;
+  \frac{1}{2} + \frac{1}{4} \sum_{i=0}^{n-1} |p_i - q_i|
+  \;=\;
+  \frac{1}{2} + \frac{1}{2}\TV(p, q).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We establish the pointwise inequality
+\begin{equation}\label{eq:pointwise-bayes}
+  p_i(1 - c_i) + q_i c_i \;\le\; \frac{p_i + q_i}{2} + \frac{|p_i - q_i|}{2}
+\end{equation}
+for every $i \in \{0,\dots,n-1\}$. Multiplying by $2$ and rearranging yields
+the algebraic identity
+\[
+  2\bigl(p_i(1 - c_i) + q_i c_i\bigr) - (p_i + q_i)
+  = (q_i - p_i)(2 c_i - 1).
+\]
+Since $0 \le c_i \le 1$, we have $-1 \le 2 c_i - 1 \le 1$.
+If $p_i \le q_i$, then $q_i - p_i \ge 0$, so
+$(q_i - p_i)(2 c_i - 1) \le (q_i - p_i) \cdot 1 = |p_i - q_i|$.
+If $q_i \le p_i$, then $p_i - q_i \ge 0$ and $1 - 2c_i \le 1$, so
+$(q_i - p_i)(2 c_i - 1) = (p_i - q_i)(1 - 2 c_i) \le (p_i - q_i) \cdot 1 = |p_i - q_i|$.
+In both cases $(q_i - p_i)(2 c_i - 1) \le |p_i - q_i|$, which gives
+\eqref{eq:pointwise-bayes}. Summing \eqref{eq:pointwise-bayes} over $i$ and
+using $\sum_i p_i = \sum_i q_i = 1$ yields
+\[
+  \sum_{i=0}^{n-1} \bigl(p_i(1 - c_i) + q_i c_i\bigr)
+  \le \frac{1}{2}\Bigl(\sum_{i=0}^{n-1} p_i + \sum_{i=0}^{n-1} q_i\Bigr)
+      + \frac{1}{2}\sum_{i=0}^{n-1} |p_i - q_i|
+  = 1 + \frac{1}{2}\sum_{i=0}^{n-1} |p_i - q_i|.
+\]
+Multiplying both sides by $\frac{1}{2}$ produces \eqref{eq:bayes-ceiling}.
+\end{proof}
+
+\begin{remark}
+Equality in \eqref{eq:bayes-ceiling} is attained by the Bayes-optimal decision
+rule $c^*_i = 1$ when $q_i > p_i$ and $c^*_i = 0$ otherwise. Thus controlling
+$\TV(p,q)$ simultaneously upper-bounds every neural or statistical attacker.
+Note also that the proof uses only normalization $\sum_i p_i = \sum_i q_i = 1$
+and requires no nonnegativity assumption on $p_i, q_i$ themselves.
+\end{remark}
+
+To bridge total variation ($\frac{1}{2}\|p - q\|_1$) to spectral $L^2$ norms of
+characteristic functions via Plancherel's identity, we prove the elementary
+discrete $L^1$--$L^2$ energy bound without invoking external measure theory.
+
+\begin{lemma}[Discrete Plancherel $L^1$--$L^2$ energy bridge]\label{lem:plancherel}
+For any $n \in \N$ and any vector $f : \{0,\dots,n-1\} \to \R$,
+\[
+  \Bigl(\sum_{i=0}^{n-1} |f_i|\Bigr)^2 \;\le\; n \sum_{i=0}^{n-1} f_i^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Expanding the manifestly nonnegative double sum of squares gives
+\begin{align*}
+  0 \;\le\; \sum_{i=0}^{n-1}\sum_{j=0}^{n-1} (|f_i| - |f_j|)^2
+  &= \sum_{i=0}^{n-1}\sum_{j=0}^{n-1} \bigl(f_i^2 - 2|f_i||f_j| + f_j^2\bigr)\\
+  &= 2\biggl(n \sum_{i=0}^{n-1} f_i^2 - \Bigl(\sum_{i=0}^{n-1} |f_i|\Bigr)^2\biggr).
+\end{align*}
+Dividing by $2$ and rearranging completes the proof.
+\end{proof}
+
+\subsection{CF-TVLA probes, exact separation, and Gaussian damping}
+For $d$-dimensional trace vectors $X \in \R^d$ drawn from class $b \in \{0,1\}$,
+the characteristic function is $\phi_b(\omega) := \E[e^{i\omega^\top X}]$ for
+$\omega \in \R^d$. Given $N$ traces per class, a \emph{CF-TVLA test} evaluates
+Welch's $t$-statistic on both the real and imaginary bounded projections
+$\cos(\omega^\top X)$ and $\sin(\omega^\top X)$ across a finite frequency bank
+$\Omega \subset \R^d$, reporting
+\[
+  z_{\mathrm{CF}}(\Omega)
+  := \max_{\omega \in \Omega} \max\Bigl(
+      \bigl|t\bigl(\cos(\omega^\top X^{(0)}), \cos(\omega^\top X^{(1)})\bigr)\bigr|,\;
+      \bigl|t\bigl(\sin(\omega^\top X^{(0)}), \sin(\omega^\top X^{(1)})\bigr)\bigr|
+     \Bigr).
+\]
+Unlike higher-order monomials $x^k$, whose variance explodes with $k$ and whose
+finite prefixes miss high-frequency parity structure, the probes
+$\cos(\omega^\top x)$ and $\sin(\omega^\top x)$ remain bounded in $[-1, 1]$ and
+detect both the 1D comb and 2D dual-rail XOR masking leaks with maximum
+possible amplitude.
+
+\begin{proposition}[Exact $\omega = \pi$ separation on even--odd combs]\label{prop:cf-comb}
+At frequency $\omega = \pi$, the real character satisfies $\cos(\pi x) = +1$
+on every even integer and $\cos(\pi x) = -1$ on every odd integer. In
+particular, for any normalized weights $(w_{e,0}, w_{e,1}, w_{e,2})$ on even
+integers summing to $1$ and $(w_{o,0}, w_{o,1}, w_{o,2}, w_{o,3})$ on odd
+integers summing to $1$,
+\[
+  \phi_{\mathrm{even}}(\pi) = \sum_{j=0}^{2} w_{e,j} \cdot 1 = 1,
+  \qquad
+  \phi_{\mathrm{odd}}(\pi) = \sum_{j=0}^{3} w_{o,j} \cdot (-1) = -1,
+  \qquad
+  |\phi_{\mathrm{even}}(\pi) - \phi_{\mathrm{odd}}(\pi)| = 2.
+\]
+Grouping the even weights of $D_1$ in \eqref{eq:D1} as
+$(\frac{3+36}{128}, \frac{50}{128}, \frac{36+3}{128})$ and the odd weights of
+$D_0$ in \eqref{eq:D0} as $(\frac{16}{128}, \frac{48}{128}, \frac{48}{128}, \frac{16}{128})$
+yields $|\phi_{D_1}(\pi) - \phi_{D_0}(\pi)| = 2$.
+\end{proposition}
+
+\begin{proof}
+Immediate from $\sum_j w_{e,j} = 1$, $\sum_j w_{o,j} = 1$, and $|1 - (-1)| = 2$.
+\end{proof}
+
+\begin{proposition}[Exact 2D $\omega = (\pi/2,\pi/2)$ separation on dual-rail XOR]\label{prop:cf-xor}
+Consider the 2D dual-rail XOR checkerboard distributions uniformly supported on
+$S_0 = \{(-1,1), (1,-1)\}$ and $S_1 = \{(-1,-1), (1,1)\}$. Every 1D marginal of
+both $S_0$ and $S_1$ is uniform on $\{-1,1\}$, so all univariate TVLA orders
+vanish identically. At $\omega = (\pi/2, \pi/2)$, the 1D character satisfies
+$e^{i(\pi/2) x} = (0, x)$ for $x \in \{-1, 1\}$, so the product character is
+$e^{i(\pi/2)(x_1 + x_2)} = (-x_1 x_2, 0)$. Averaging over $S_0$ and $S_1$ gives
+$\phi_0(\pi/2, \pi/2) = (+1, 0)$, $\phi_1(\pi/2, \pi/2) = (-1, 0)$, and exact
+separation $|\phi_0(\pi/2, \pi/2) - \phi_1(\pi/2, \pi/2)| = 2$.
+\end{proposition}
+
+\begin{proof}
+On $S_0$, $-x_1 x_2 = +1$ at both $(-1,1)$ and $(1,-1)$, averaging to $+1$. On
+$S_1$, $-x_1 x_2 = -1$ at both $(-1,-1)$ and $(1,1)$, averaging to $-1$. All
+imaginary parts vanish identically, and $|1 - (-1)| = 2$.
+\end{proof}
+
+Under independent isotropic Gaussian thermal noise
+$\eta \sim \mathcal{N}(0, \sigma^2 I_d)$, the characteristic function of
+$X + \eta$ factors as $\phi_{X+\eta}(\omega) = d(\omega,\sigma)\,\phi_X(\omega)$
+with $d(\omega,\sigma) = \exp(-\frac{1}{2}\sigma^2 \|\omega\|^2) \in (0, 1]$.
+
+\begin{proposition}[Gaussian thermal-noise CF damping law]\label{prop:gaussian-damp}
+For any $\phi_0, \phi_1 \in \R$ and damping factor $d \in (0, 1]$,
+\[
+  |d\phi_0 - d\phi_1| = d\,|\phi_0 - \phi_1|,
+  \qquad
+  |d\phi_0 - d\phi_1| \le |\phi_0 - \phi_1|,
+  \qquad
+  \phi_0 \ne \phi_1 \implies 0 < |d\phi_0 - d\phi_1|.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $d > 0$, $|d\phi_0 - d\phi_1| = |d(\phi_0 - \phi_1)| = d|\phi_0 - \phi_1|$.
+Because $d \le 1$ and $|\phi_0 - \phi_1| \ge 0$, $d|\phi_0 - \phi_1| \le |\phi_0 - \phi_1|$.
+If $\phi_0 \ne \phi_1$, then $|\phi_0 - \phi_1| > 0$, so $d|\phi_0 - \phi_1| > 0$.
+\end{proof}
+
+Physically, Proposition~\ref{prop:gaussian-damp} explains why a \emph{finite}
+bandlimited frequency bank $\Omega$ suffices for real noisy hardware: Gaussian
+thermal noise exponentially suppresses all frequencies $\|\omega\| \gg \sigma^{-1}$,
+concentrating distinguishable spectral energy in a bounded ball while
+preserving strict positivity at every separating frequency.
+
+\subsection{Empirical CF-TVLA benchmarks and Gaussian damping sweep}
+We validate Theorems~\ref{thm:tvla5-comb}--\ref{thm:bayes-ceiling} and
+Propositions~\ref{prop:cf-comb}--\ref{prop:gaussian-damp} using deterministic
+Python stdlib simulations (seed \texttt{20262801}).
+In Table~\ref{tab:cftvla-chips}, we simulate $N = 1200$ noisy traces per class
+at thermal noise $\sigma = 0.25$ across three calibrated targets:
+\emph{Chip~A} (the 5th-order TVLA-blind comb $D_0$ vs.\ $D_1$, scanned with 1D
+CF-TVLA over $\omega \in \{0.25\pi m : 1 \le m \le 16\}$),
+\emph{Chip~B} (the 2D dual-rail XOR checkerboard $S_0$ vs.\ $S_1$, scanned on
+$\{0, \pi/2, \pi\}^2 \setminus \{(0,0)\}$), and a \emph{Secure Control}
+(both classes drawn from $D_0 + \mathcal{N}(0, 0.25^2)$).
+Classical 1st--5th-order TVLA (Chip~A) and 1st--4th-order 1D marginal TVLA
+(Chip~B) fail completely to detect the leakage, whereas CF-TVLA triggers
+decisively at the exact theoretical frequencies $\omega = \pi$ and
+$\omega = (\pi/2, \pi/2)$ while certifying the secure control safely below
+the $4.5$ threshold.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Classical TVLA vs.\ CF-TVLA on calibrated targets ($N = 1200$/class, $\sigma = 0.25$).}
+\label{tab:cftvla-chips}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Target ($\sigma = 0.25$) & Classical TVLA $\max |t|$ & CF-TVLA $\max |z|$ & Peak $\omega$ & $|\Delta\widehat{\phi}(\omega)|$ \\
+\midrule
+Chip A (5th-order comb) & $1.88$ (PASS) & $104.8$ (FAIL) & $\pi$ & $1.457$ \\
+Chip B (2D XOR board)   & $1.48$ (PASS) & $215.1$ (FAIL) & $(\pi/2,\pi/2)$ & $1.705$ \\
+Secure control ($D_0$ vs.\ $D_0$) & --- & $1.77$ (PASS) & bandlimited & $0.0618$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:noise-sweep} tracks the exact Gaussian damping law
+$|\Delta\phi_{\mathrm{noisy}}(\pi)| = 2\exp(-\frac{1}{2}\sigma^2\pi^2)$ on the
+5th-order comb across $\sigma \in \{0.25, 0.50, 0.80, 1.00\}$ ($N = 4000$
+traces/class) alongside fine quadrature of the smoothed total variation
+$\TV(D_0 * \mathcal{N}_\sigma, D_1 * \mathcal{N}_\sigma)$ and the resulting
+universal all-classifier accuracy ceiling $\frac{1}{2} + \frac{1}{2}\TV$ from
+Theorem~\ref{thm:bayes-ceiling}. Empirical CF gaps track the analytical damping
+curve closely across two orders of magnitude, and the universal accuracy
+ceiling drops monotonically from $95.71\%$ at $\sigma = 0.25$ to $51.83\%$ at
+$\sigma = 1.00$.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Gaussian damping law and all-classifier accuracy ceiling on the 5th-order comb ($N = 4000$/class).}
+\label{tab:noise-sweep}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Noise $\sigma$ & Empirical $|\Delta\widehat{\phi}(\pi)|$ & Exact $2e^{-\sigma^2\pi^2/2}$ & Smoothed $\TV$ & All-NN $\Acc$ ceiling \\
+\midrule
+$0.25$ & $1.4626$ & $1.4692$ & $0.9143$ & $95.71\%$ \\
+$0.50$ & $0.5801$ & $0.5824$ & $0.4130$ & $70.65\%$ \\
+$0.80$ & $0.0784$ & $0.0850$ & $0.0995$ & $54.98\%$ \\
+$1.00$ & $0.0082$ & $0.0144$ & $0.0366$ & $51.83\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Prime-Field Shamir Quadratic Leakage in Small Hardware Regimes}\label{sec:shamir}
+
+We now apply our algebraic and CF-TVLA framework to $(t, n)$-threshold Shamir
+secret sharing~\cite{shamir1979} over prime fields $\F_p$, where a secret
+$s \in \F_p$ is shared via a uniformly random degree-$(t-1)$ polynomial
+$f(x) = s + \sum_{k=1}^{t-1} u_k x^k$ evaluated at public points $x_i = i \in \{1,\dots,n\}$.
+
+In binary fields $\mathrm{GF}(2^m)$, $1$-bit linear leakage from each of $t$
+shares completely breaks confidentiality: in our $\mathrm{GF}(2^8)$ baseline
+for $(t=3, n=5)$, XORing the least significant bits of the weighted shares
+$\lambda_i f(i)$ recovers $s \bmod 2$ in $500/500$ trials ($100.0\%$,
+advantage $1.0000$). Over a prime field $\F_p$, modular carry wrap-around
+attenuates linear $1$-bit leakage. Note~\texttt{000096} of
+\texttt{anthropics/crypto-notes}~\cite{cryptonotes000096} proves that
+prime-field Shamir survives $1$-bit leakage from every share at any constant
+threshold ratio $t/n$ with advantage $\le 0.64^t$, but its asymptotic proof
+requires $n > 2^{2^{450}}$ parties---offering no concrete guarantee for
+practical hardware parameters such as $(t,n) \in \{(2,5), (3,5), (3,7)\}$.
+Even more strikingly, Note~\texttt{000096} points out a nonlinear
+\emph{quadratic-relation attack} whenever $n \ge 2t - 1$.
+
+\subsection{Ring-level share identities, decay ceiling, and threshold dichotomy}
+Because finite differences annihilate polynomials of strictly smaller degree
+over any commutative ring, both the linear reconstruction law and the
+$5$-party quadratic relation hold universally without division.
+
+\begin{theorem}[Exact $t=3$ linear Lagrange identity]\label{thm:shamir-lin}
+Let $R$ be any commutative ring and $s, u, v \in R$. For $f(x) = s + ux + vx^2$,
+\[
+  3 f(1) - 3 f(2) + f(3) = s.
+\]
+\end{theorem}
+
+\begin{theorem}[Exact $5$-party quadratic share relation for $t=3, n=5$]\label{thm:shamir-quad}
+Let $R$ be any commutative ring and $s, u, v \in R$. For $f(x) = s + ux + vx^2$,
+\begin{equation}\label{eq:shamir-quad}
+  5 f(1)^2 - 10 f(2)^2 + 10 f(3)^2 - 5 f(4)^2 + f(5)^2 = s^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof of Theorems~\ref{thm:shamir-lin} and~\ref{thm:shamir-quad}]
+For any polynomial $g(x) \in R[x]$ of degree at most $d - 1$, the $d$-th
+forward difference $\Delta^d g(0) = \sum_{j=0}^{d} (-1)^{d-j}\binom{d}{j} g(j)$
+vanishes identically in $R$, hence
+$g(0) = \sum_{j=1}^{d} (-1)^{j-1}\binom{d}{j} g(j)$.
+Applying this identity to $g(x) = f(x)$ ($\deg g \le 2$, $d = 3$) yields
+Theorem~\ref{thm:shamir-lin}, and applying it to $g(x) = f(x)^2$
+($\deg g \le 4$, $d = 5$) yields \eqref{eq:shamir-quad}. Both identities also
+verify directly by polynomial ring expansion.
+\end{proof}
+
+When each party leaks the $1$-bit half-circle indicator
+$\chi_p(y) = \mathbf{1}_{\cos(2\pi y / p) < 0}$ of its weighted summand, the
+fundamental Fourier coefficient of $(-1)^{\chi_p}$ converges to $2/\pi \approx 0.6366$
+as $p \to \infty$, yielding convolution amplitude $(2/\pi)^t$ across $t$
+independent linear summands (and $(2/\pi)^5 \approx 0.1046$ across the $5$
+quadratic summands in \eqref{eq:shamir-quad}).
+
+\begin{proposition}[Exact rational $(64/100)^t$ decay ceiling]\label{prop:decay064}
+Over $\Q$, for every $t \in \N$,
+\[
+  \frac{2}{31415/10000} < \frac{64}{100},
+  \qquad
+  0 < \Bigl(\frac{64}{100}\Bigr)^{t+1} < \Bigl(\frac{64}{100}\Bigr)^t,
+  \qquad
+  \Bigl(\frac{64}{100}\Bigr)^5 < \frac{11}{100}.
+\]
+Since $\pi > 3.1415$, this certifies $(2/\pi)^t < 0.64^t$ for all $t \ge 1$ and
+$(2/\pi)^5 < 0.11$.
+\end{proposition}
+
+\begin{proof}
+Exact rational arithmetic gives $20000 / 31415 = 4000 / 6283 < 16 / 25 = 64/100$
+(since $4000 \cdot 25 = 100000 < 100528 = 16 \cdot 6283$) and
+$(64/100)^5 = (16/25)^5 = 1048576 / 9765625 < 11/100$. Strict positivity and
+strict monotonicity follow by induction on $t$ using $0 < 64/100 < 1$.
+\end{proof}
+
+Over $\F_{257}$, our discrete Fourier evaluation of the half-circle indicator
+across $t = 1, 2, 3, 4, 5$ confirms exact first-harmonic amplitudes
+$A_1(t) = 0.6366, 0.4053, 0.2580, 0.1643, 0.1046$, matching $(2/\pi)^t$ to
+four decimals (consecutive ratio $0.6366$) and remaining strictly below $0.64^t$
+($0.6400, 0.4096, 0.2621, 0.1678, 0.1074$).
+
+More generally, a quadratic share relation eliminating all $t - 1$ random
+coefficients of $f(x)$ exists whenever the degree-$2(t-1)$ polynomial $f(x)^2$
+is evaluated at at least $2t - 1$ distinct nonzero points.
+
+\begin{theorem}[Sharp quadratic vs.\ linear threshold dichotomy]\label{thm:dichotomy}
+For every $t, n \in \N$ (with truncated subtraction on $\N$; in particular for
+all integers $t \ge 1$, $n \ge 0$),
+\[
+  2t - 1 \le n \;\iff\; t \le \Bigl\lfloor \frac{n+1}{2} \Bigr\rfloor
+               \;\iff\; 2t \le n + 1,
+  \qquad\text{and}\qquad
+  \Bigl\lfloor \frac{n+1}{2} \Bigr\rfloor < t \;\iff\; n < 2t - 1.
+\]
+\end{theorem}
+
+\begin{proof}
+For $t = 0$, $2t - 1 = 0 \le n$ and $0 \le \lfloor(n+1)/2\rfloor$ hold
+trivially. For $t \ge 1$, $2t - 1 \le n$ is equivalent to $2t \le n + 1$, which
+by Euclidean division by $2$ is equivalent to $t \le \lfloor(n+1)/2\rfloor$.
+Negating both sides yields the strict inequality equivalence.
+\end{proof}
+
+Consequently, every small-hardware scheme in the regime
+$(t, n) \in \{(2,5), (3,5), (3,7)\}$ satisfies $2t \le n + 1$ (with
+$n \le 7 < 2^k$ for all $k \ge 3$, far below $2^{2^{450}}$) and therefore
+admits an exact quadratic share relation. Raising the threshold strictly above
+$\lfloor (n+1)/2 \rfloor$ eliminates the quadratic relation at the cost of
+reduced fault tolerance.
+
+\subsection{Exact $\F_{101}$ enumeration, 5D CF-TVLA detection, and constant-time audit}
+We instantiate the $(t=3, n=5)$ quadratic relation \eqref{eq:shamir-quad} over
+$p = 101$ with weights $c = (5, -10, 10, -5, 1)$ and $1$-bit leakage tables
+$b_i(x) = \mathbf{1}_{\cos(2\pi (c_i x^2 \bmod 101)/101) < 0}$ on each share
+$x \in \F_{101}$. Exhaustive enumeration over all $p^2 = 10{,}201$ random
+sharings $(u,v) \in \F_{101}^2$ for every secret $s \in \F_{101}$ establishes
+three facts:
+\begin{itemize}
+\item Individual share leakage tables appear spectrally flat under linear
+  Fourier analysis: the maximum linear correlation is $0.1857$, below the
+  square-root noise floor $2/\sqrt{101} = 0.1990$.
+\item Even after XORing all $5$ leaked bits, the conditional bias
+  $\Pr[\bigoplus_{i=1}^5 b_i(f(i)) = 0 \mid s] - \frac{1}{2}$ exhibits a
+  near-noise linear Fourier spectrum in $s$ (maximum amplitude $0.0096$), yet
+  ranges across $[0.4067, 0.5934]$ (asymptotic theory $[0.3954, 0.6046]$) and
+  fits the quadratic cosine wave $\cos(2\pi s^2 / 101)$ with ordinary
+  least-squares amplitude $0.0963$ (vs.\ $(2/\pi)^5 = 0.1046$),
+  coefficient of determination $R^2 = 0.9959$, and maximum pointwise error
+  $0.0214$.
+\item On noisy $5$-share hardware traces $Y_i = b_i(f(i)) + \eta_i$ with
+  $\eta_i \sim \mathcal{N}(0, 0.15^2)$ ($N = 4000$ traces/class, comparing
+  $s_0 = 0$ against $s_1 = 7$ where $s_1^2 \equiv 49 \pmod{101}$ minimizes
+  $\cos(2\pi s^2 / 101)$), classical 1st-order univariate TVLA (moments $1..3$
+  on each share) and 2nd-order bivariate TVLA (all $\binom{5}{2} = 10$ pairwise
+  products $Y_i Y_j$) both pass blindly below $4.5$, whereas the 5D CF-TVLA
+  probe $\cos(\pi \sum_{i=1}^5 Y_i)$ at $\omega = (\pi,\pi,\pi,\pi,\pi)$
+  detects the attack cleanly at $|z| = 11.88$ (empirical damped gap $0.1967$
+  vs.\ analytical $0.2008$ with damping $e^{-\frac{5}{2}(\pi\sigma)^2} = 0.5740$)
+  while the zero-leakage control ($s_0$ vs.\ $s_0$) registers $|z| = 0.09$.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Prime-field Shamir $(t=3, n=5, p=101)$ quadratic leakage and 5D CF-TVLA audit.}
+\label{tab:shamir-f101}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Diagnostic / Audit Metric & Observed Value & Verdict / Reference \\
+\midrule
+Exact enum.\ ($p^2 = 10{,}201$): linear amp.\ vs.\ $s$ & $0.0096$ & Near-noise \\
+Exact enum.\ ($p^2 = 10{,}201$): quad.\ cosine vs.\ $s^2$ & amp $0.0963$, $R^2 = 0.9959$ & $(2/\pi)^5 = 0.1046$ \\
+Noisy 5-share ($\sigma=0.15$): 1st-ord.\ TVLA (deg 1--3) & $\max |t| = 2.55$ & $< 4.5$ (blind PASS) \\
+Noisy 5-share ($\sigma=0.15$): 2nd-ord.\ TVLA (10 pairs) & $\max |t| = 2.53$ & $< 4.5$ (blind PASS) \\
+Noisy 5-share ($\sigma=0.15$): 5D CF-TVLA at $(\pi,\dots,\pi)$ & $|z| = 11.88$ & $\gg 4.5$ (CAUGHT) \\
+Noisy 5-share control ($s_0$ vs.\ $s_0$): 5D CF-TVLA & $|z| = 0.09$ & $< 4.5$ (SAFE) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Finally, to confirm that our evaluation pipeline separates genuinely
+constant-time arithmetic from secret-dependent hardware sinks in the timing
+domain as well, we implemented a \texttt{tools/ct}-style static and compiled
+C99 timing harness~\cite{cryptonotes000096,reparaz2017dudect} using interleaved
+class sampling, $16$-neighbor local-median detrending, $5\%$ two-sided
+trimming, and two-stage replication ($|t| > 4.5$ initial flag, $|t| > 3.5$
+same-sign replication). Static taint-class auditing confirmed zero secret
+branches, zero secret-indexed table lookups, zero division/modulo instructions,
+zero floating-point operations, and zero volatile sinks across $16$ branchless
+finite-field and elliptic/theta arithmetic core routines, while flagging the
+intentional leakage test target on secret branches, table lookups, and volatile
+bus-toggle writes (whose host simulation also reproduces the exact comb sums
+$0, 384, 0, 2688, 0$). On live compiled C99 execution, the constant-time core
+passed well below threshold ($|t| = 0.06$ in the baseline witness ledger;
+$t = -0.27$ on fresh re-execution), whereas a planted secret-branch positive
+control was decisively flagged ($|t| = 30.99$ in the baseline ledger;
+$t = -31.82$ on re-execution).
+
+\section{Lean 4 Formalization and Verification Manifest}\label{sec:lean}
+
+All mathematical theorems in Sections~\ref{sec:bypass}--\ref{sec:shamir} are
+formally machine-checked in Lean~4~\cite{demoura2021lean4} in the standalone
+repository \url{https://github.com/jacobalansussman/cf-tvla-shamir}
+(Apache-2.0 license, packaged with \texttt{formalization.yaml} v0.4). The
+build is pinned to toolchain \texttt{leanprover/lean4:v4.37.1} and Mathlib
+commit \texttt{58f6e1ab} (full SHA pinned in \texttt{lakefile.toml}).
+
+The library comprises four modular Lean files totaling $20$ verified theorems:
+\begin{itemize}
+  \item \texttt{CFTVLAShamir.MomentLeakageAmbiguity} ($5$ theorems),
+  \item \texttt{CFTVLAShamir.MomentAttackBypass} ($5$ theorems),
+  \item \texttt{CFTVLAShamir.CFTVLACertification} ($5$ theorems), and
+  \item \texttt{CFTVLAShamir.ShamirPrimeLeakageCFTVLA} ($5$ theorems).
+\end{itemize}
+The root facade \texttt{CFTVLAShamir} exports $8$ headline theorems whose type
+signatures use \emph{zero custom definitions}---relying strictly on standard
+Lean and Mathlib primitives---and match the standalone challenge specification
+\texttt{Challenge.lean} via the comparator configuration \texttt{comparator.json}.
+Table~\ref{tab:manifest} maps the paper's main theorems to the $8$
+zero-custom-definition Challenge theorems and companion modules.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Verification manifest mapping manuscript results to the $8$ zero-custom-definition Challenge theorems in \texttt{CFTVLAShamir} (out of $20$ theorems across $4$ modules).}
+\label{tab:manifest}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & \texttt{CFTVLAShamir} Challenge Theorem & Library Module \\
+\midrule
+Thm.~\ref{thm:bayes-ceiling} & \texttt{bayes\_\allowbreak optimal\_\allowbreak accuracy\_\allowbreak le\_\allowbreak half\_\allowbreak plus\_\allowbreak half\_\allowbreak tv} & \texttt{CFTVLACertification} ($5$) \\
+Lem.~\ref{lem:plancherel}    & \texttt{plancherel\_\allowbreak l1\_\allowbreak le\_\allowbreak sqrt\_\allowbreak n\_\allowbreak l2} & \texttt{CFTVLACertification} \\
+Prop.~\ref{prop:cf-comb}     & \texttt{cf\_\allowbreak tvla\_\allowbreak comb\_\allowbreak pi\_\allowbreak exact\_\allowbreak separation} & \texttt{CFTVLACertification} \\
+Prop.~\ref{prop:gaussian-damp} & \texttt{gaussian\_\allowbreak cf\_\allowbreak damping\_\allowbreak preserves\_\allowbreak tv\_\allowbreak ordering} & \texttt{CFTVLACertification} \\
+Thm.~\ref{thm:shamir-lin}    & \texttt{shamir\_\allowbreak t3\_\allowbreak linear\_\allowbreak lagrange\_\allowbreak exact} & \texttt{ShamirPrimeLeakageCFTVLA} ($5$) \\
+Thm.~\ref{thm:shamir-quad}   & \texttt{shamir\_\allowbreak t3\_\allowbreak n5\_\allowbreak quadratic\_\allowbreak relation\_\allowbreak exact} & \texttt{ShamirPrimeLeakageCFTVLA} \\
+Prop.~\ref{prop:decay064}    & \texttt{half\_\allowbreak circle\_\allowbreak decay\_\allowbreak upper\_\allowbreak bound\_\allowbreak 064} & \texttt{ShamirPrimeLeakageCFTVLA} \\
+Thm.~\ref{thm:dichotomy}     & \texttt{quadratic\_\allowbreak vs\_\allowbreak linear\_\allowbreak threshold\_\allowbreak dichotomy} & \texttt{ShamirPrimeLeakageCFTVLA} \\
+\midrule
+Props.~\ref{prop:fiber-lb}--\ref{prop:moment3} & \emph{Companion fiber \& 3rd-order blindness} & \texttt{MomentLeakageAmbiguity} ($5$) \\
+Thms.~\ref{thm:tvla5-comb}--\ref{thm:noise-invariance} & \emph{Companion 5th-order comb, ReLU \& noise} & \texttt{MomentAttackBypass} ($5$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Verification guarantees and scope}
+Every library module compiles under strict flags
+\texttt{-DautoImplicit=false -DwarningAsError=true} with zero \texttt{sorry}
+(the only \texttt{sorry} stubs reside in the separate comparator specification
+\texttt{Challenge.lean}), zero custom axioms, and zero \texttt{unsafe},
+\texttt{implemented\_\allowbreak by}, or \texttt{native\_\allowbreak decide} declarations.
+Running \texttt{\#print axioms} on every theorem confirms dependence strictly
+on a subset of Lean's standard logical foundations
+\texttt{[propext, Classical.choice, Quot.sound]}, and the compiled artifacts
+pass fresh independent kernel replay via
+\texttt{lake env leanchecker --verbose --fresh Compare}.
+
+Two explicit scope boundaries merit emphasis. First,
+Theorem~\ref{thm:bayes-ceiling} is formalized universally for all discrete
+distributions on \texttt{Fin n}; extending the proof to continuous Lebesgue
+densities is routine mathematically but not formalized in Lean here. Second,
+the empirical trace statistics in Tables~\ref{tab:cftvla-chips}--\ref{tab:shamir-f101}
+are produced by the companion Python and C99 scripts and are recorded in
+\texttt{ShamirPrimeLeakageCFTVLA} solely as exact integer threshold-comparison
+witnesses (\texttt{small\_\allowbreak hardware\_\allowbreak vs\_\allowbreak galactic\_\allowbreak bound\_\allowbreak and\_\allowbreak cftvla\_\allowbreak witness}),
+rather than formalized random-number generation inside Lean.
+
+\subsection*{Provenance and AI-assisted formalization}
+This work was initiated, directed, and reviewed by Jacob Sussman with
+assistance from Gemini (Antigravity CLI) for proof engineering, Lean~4
+formalization, comparator packaging, and manuscript drafting. All formal
+mathematical claims are independently verified by the Lean~4 kernel and
+\texttt{leanchecker} in the public repository~\cite{sussman2026repo}, and all
+numerical experiments are deterministically reproducible.
+
+\begin{thebibliography}{12}
+
+\bibitem{cryptonotes000096}
+Anthropic Cryptography Research,
+\emph{Prime-field Shamir secret sharing leakage resilience (Note 000096) and
+constant-time verification suite (\texttt{tools/ct})},
+\url{https://github.com/anthropics/crypto-notes}.
+
+\bibitem{benhamouda2018lss}
+F.~Benhamouda, A.~Degwekar, Y.~Ishai, and T.~Rabin,
+\emph{On the local leakage resilience of linear secret sharing schemes},
+in Advances in Cryptology -- CRYPTO 2018, LNCS 10991, Springer, 2018,
+pp.~531--561.
+
+\bibitem{demoura2021lean4}
+L.~de Moura and S.~Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in Automated Deduction -- CADE 28, LNAI 12699, Springer, 2021, pp.~625--635.
+
+\bibitem{goodwill2011tvla}
+G.~Goodwill, B.~Jun, J.~Jaffe, and P.~Rohatgi,
+\emph{A testing methodology for side-channel resistance validation},
+NIST Non-Invasive Attack Testing Workshop, 2011.
+
+\bibitem{ishai2003private}
+Y.~Ishai, A.~Sahai, and D.~Wagner,
+\emph{Private circuits: Securing hardware against probing attacks},
+in Advances in Cryptology -- CRYPTO 2003, LNCS 2729, Springer, 2003,
+pp.~463--481.
+
+\bibitem{maghrebi2016dl}
+H.~Maghrebi, T.~Portigliatti, and E.~Prouff,
+\emph{Breaking cryptographic implementations using deep learning techniques},
+in Security, Privacy, and Applied Cryptography Engineering -- SPACE 2016,
+LNCS 10076, Springer, 2016, pp.~3--26.
+
+\bibitem{prouff2013masking}
+E.~Prouff and M.~Rivain,
+\emph{Masking against side-channel attacks: A formal security proof},
+in Advances in Cryptology -- EUROCRYPT 2013, LNCS 7881, Springer, 2013,
+pp.~142--159.
+
+\bibitem{reparaz2017dudect}
+O.~Reparaz, J.~Balasch, and I.~Verbauwhede,
+\emph{Dude, is my code constant time?},
+in Design, Automation \& Test in Europe Conference \& Exhibition (DATE 2017),
+IEEE, 2017, pp.~1697--1702.
+
+\bibitem{schneider2015tvla}
+T.~Schneider and A.~Moradi,
+\emph{Leakage assessment methodology: A clear roadmap for side-channel
+evaluations},
+in Cryptographic Hardware and Embedded Systems -- CHES 2015, LNCS 9293,
+Springer, 2015, pp.~495--513.
+
+\bibitem{shamir1979}
+A.~Shamir,
+\emph{How to share a secret},
+Communications of the ACM \textbf{22} (1979), no.~11, 612--613.
+
+\bibitem{standaert2018welch}
+F.-X.~Standaert,
+\emph{How (not) to use Welch's $t$-test in side-channel security evaluations},
+in Smart Card Research and Advanced Applications -- CARDIS 2018, LNCS 11389,
+Springer, 2018, pp.~65--79.
+
+\bibitem{sussman2026repo}
+J.~Sussman,
+\emph{CF-TVLA: Breaking 5th-order TVLA and prime-field Shamir quadratic leakage
+with a machine-verified all-classifier accuracy ceiling (Lean 4 formalization)},
+2026, \url{https://github.com/jacobalansussman/cf-tvla-shamir}.
+
+\end{thebibliography}
+
+\end{document}
