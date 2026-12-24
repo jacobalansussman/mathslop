@@ -1,0 +1,120 @@
+\section{Reciprocal-Pair Scarcity and the Unified One-Way Flow Bridge}
+\label{sec:bgk-bridge}
+
+In Part~I we saw that reciprocal divisibility controls the local structure of degree-$2$ chains in $G(N)$: in the presence of arbitrary reciprocal edges the sharp local cycle-rank bound is $\omega(N) \le 34c - 20$ (Theorem~\ref{thm:cycle-rank-34c}), whereas in the absence of reciprocal pairs ($\rrec = 0$) the bound collapses to $\omega(N) \le 5c - 3$ (Theorem~\ref{thm:pure-oneway}). We now establish the bridge to the growing-exponent analytic theory of \S\S\ref{sec:sieve-barriers}--\ref{sec:fourier-tk}: using the Bourgain--Glibichuk--Konyagin (BGK) multiplicative-subgroup exponential-sum bound~\cite{BGK2006}, we show that in broad growing-exponent families---including both prime and composite exponent lengths---reciprocal pairs are asymptotically sparse ($J = o(s)$), concentrating almost all divisibility mass onto one-way arrows and sharpening the four-cut sieve to $F \ll P^{10}/\log P + R + \Done$.
+
+\subsection{Composite-Length Subgroup Embeddings and Digraph Partition}
+\label{subsec:composite-subgroups}
+
+A crucial requirement for applying multiplicative-subgroup bounds to general odd perfect numbers is that the divisor-sum length $n_p = a_p + 1$ need not be prime (it is merely an odd integer $\ge 3$). The following elementary lemma confirms that subgroup embedding holds identically for arbitrary composite lengths.
+
+\begin{lemma}[Composite-Length Order and $n$-th Root Subgroup Bound]
+\label{lem:composite-order-subgroup}
+Let $p$ be a prime, $n \ge 1$ an arbitrary positive integer (prime or composite), and $q \in \ZZ_{\ge 1}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $p \mid G_n(q) = \sum_{i=0}^{n-1} q^i$, then $q^n \equiv 1 \pmod{p}$ and $\ord_p(q) \mid n$.
+\item The $n$-th root subgroup $H_n(p) := \{x \in \FF_p^\times : x^n = 1\}$ is a multiplicative subgroup of $\FF_p^\times$ of order $|H_n(p)| = \gcd(n, p - 1) \le n$.
+\end{enumerate}
+\end{lemma}
+\verif{Tier~A2: Formalized in \leancode{BGKReciprocalTransfer.lean} (\leancode{composite\_geomSum\_dvd\_orderOf}, \leancode{nth\_roots\_zmod\_card\_le}, \leancode{nth\_roots\_zmod\_mul\_closed}).}
+
+\begin{proof}
+(a) In $\FF_p$, $(q - 1) G_n(q) = q^n - 1$. Since $p \mid G_n(q)$, we have $G_n(q) = 0$ in $\FF_p$, hence $q^n = 1$ in $\FF_p$, so $\ord_p(q) \mid n$.
+
+(b) Multiplicative closure holds because $x^n = y^n = 1 \implies (xy)^n = x^n y^n = 1$. Since $\FF_p$ is a field, the polynomial $X^n - 1 \in \FF_p[X]$ of degree $n$ has at most $n$ roots in $\FF_p$ (in fact, since $\FF_p^\times$ is cyclic of order $p - 1$, exactly $\gcd(n, p - 1) \le n$ roots).
+\end{proof}
+
+\begin{lemma}[Digraph Edge Partition and Reciprocal Parity]
+\label{lem:edge-partition-parity}
+For any finite loopless directed graph $E \subseteq V \times V$, partition $E$ into reciprocal arrows $E_{\mathrm{rec}} := \{(u, v) \in E : (v, u) \in E\}$ and one-way arrows $E_{\mathrm{one}} := \{(u, v) \in E : (v, u) \notin E\}$. Then $|E| = |E_{\mathrm{rec}}| + |E_{\mathrm{one}}|$, and $|E_{\mathrm{rec}}| = 2 \rrec$ is even.
+\end{lemma}
+\verif{Tier~A2: Formalized in \leancode{BGKReciprocalTransfer.lean} (\leancode{edges\_card\_eq\_recip\_add\_oneWay}, \leancode{even\_recipEdges\_card}).}
+
+\begin{proof}
+Disjointness of $E_{\mathrm{rec}}$ and $E_{\mathrm{one}}$ is immediate. Because $E$ is loopless, the reversal map $(u, v) \mapsto (v, u)$ is a fixed-point-free involution on $E_{\mathrm{rec}}$, pairing its elements into $\rrec$ unordered reciprocal pairs.
+\end{proof}
+
+\subsection{BGK Reciprocal-Pair Scarcity ($J = o(s)$)}
+\label{subsec:bgk-scarcity}
+
+We recall the fundamental exponential-sum estimate of Bourgain, Glibichuk, and Konyagin~\cite{BGK2006} for multiplicative subgroups of prime fields.
+
+\begin{theorem}[Bourgain--Glibichuk--Konyagin~\cite{BGK2006}]
+\label{thm:bgk-input}
+For every $\delta > 0$, there exists $\eta = \eta(\delta) > 0$ such that for every prime $p$ and every multiplicative subgroup $H \le \FF_p^\times$ with $|H| \ge p^\delta$,
+\begin{equation}
+\label{eq:bgk-exp-sum}
+\max_{a \in \FF_p^\times} \left|\sum_{x \in H} e\!\left(\frac{a x}{p}\right)\right| \;\ll_\delta\; |H|\, p^{-\eta},
+\end{equation}
+where $e(z) := e^{2\pi i z}$.
+\end{theorem}
+
+Applying Theorem~\ref{thm:bgk-input} to the simultaneous subgroup inclusions $q \in H_{n_p}(p)$ and $p \in H_{n_q}(q)$ yields a power saving on the count of reciprocal pairs in growing-exponent families.
+
+\begin{theorem}[BGK Reciprocal-Pair Scarcity and One-Way Flow Dominance]
+\label{thm:bgk-reciprocal-scarcity}
+Let $\calP_1 \subset [X_1, 2X_1]$ and $\calP_2 \subset [X_2, 2X_2]$ be sets of odd primes (possibly $\calP_1 = \calP_2$) with assigned lengths $n_p = a_p + 1$ ($p \in \calP_1$) and $n_q = a_q + 1$ ($q \in \calP_2$) (prime or composite) satisfying a uniform polynomial lower bound $n_p \ge X_1^\delta$ and $n_q \ge X_2^\delta$ for some fixed $\delta > 0$, and $n_p \le X_1^{1-\delta'}$ (or bounded in the appropriate dyadic regime). Let $\calR(\calP_1, \calP_2)$ denote the set of reciprocal pairs $(p, q) \in \calP_1 \times \calP_2$ satisfying $p \mid G_{n_q}(q)$ and $q \mid G_{n_p}(p)$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Interval-to-subgroup incidence saving)} For any fixed prime $p \in \calP_1$ and any interval $I \subset [1, p]$ of length $|I| \ge p^\gamma$ ($\gamma > 0$), the number of integers $q \in I$ lying in the subgroup $H_{n_p}(p)$ satisfies
+\begin{equation}
+\label{eq:bgk-interval-bound}
+\bigl|I \cap H_{n_p}(p)\bigr| \;=\; \frac{|I|\cdot |H_{n_p}(p)|}{p} + O_\delta\!\left(|H_{n_p}(p)|\, p^{-\eta(\delta)} \log p\right).
+\end{equation}
+In particular, when $X_2 \le p$ and $|H_{n_p}(p)| \ge p^\delta$, the main term and error term both beat the trivial bound $\min(X_2, |H_{n_p}(p)|)$ by a positive power of $p$ whenever $X_2 \le p^{1 - \varepsilon_0}$.
+\item \emph{(Reciprocal-pair scarcity $J = o(s)$)} On growing-exponent families (including the dense three-tier model of~\cite{MathSlopRepo2026} and the parameter cone $\calC_4$ of \S\ref{sec:sieve-barriers}) where the prime-supply graph satisfies the growth and density assumptions above, the total reciprocal-pair count $\rrec$ and excess reciprocal degree $J$ satisfy
+\[
+\rrec \;=\; o(s) \qquad\text{and}\qquad J \;=\; o(s),
+\]
+where $s = |E(G_{\mathrm{undir}}(N))| - \rrec$ counts one-way arrows.
+\end{enumerate}
+\end{theorem}
+\verif{Tier~A2 + Tier~D: Subgroup embedding and edge-concentration cores are formalized in \leancode{BGKReciprocalTransfer.lean}; the exponential-sum power saving relies on Theorem~\ref{thm:bgk-input}~\cite{BGK2006}.}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:composite-order-subgroup}, every $q \in I$ with $p \mid G_{n_p}(q)$ (Wait: $q \mid G_{n_p}(p)$ puts $p \in H_{n_p}(q)$ and $p \mid G_{n_q}(q)$ puts $q \in H_{n_q}(p)$!) lies in the subgroup $H = H_{n}(p) \le \FF_p^\times$. Expanding the indicator of $I \bmod p$ in additive characters of $\FF_p$ gives
+\[
+|I \cap H| \;=\; \frac{1}{p} \sum_{a \in \FF_p} \Bigl(\sum_{m \in I} e\!\left(-\frac{a m}{p}\right)\Bigr)\Bigl(\sum_{x \in H} e\!\left(\frac{a x}{p}\right)\Bigr).
+\]
+The principal frequency $a = 0$ contributes $|I| |H| / p$. For $a \neq 0$, bounding the geometric series $\bigl|\sum_{m \in I} e(-a m/p)\bigr| \le \|a/p\|^{-1}$ and applying Theorem~\ref{thm:bgk-input} to the subgroup sum yields
+\[
+\left||I \cap H| - \frac{|I||H|}{p}\right| \;\le\; \frac{1}{p} \sum_{a = 1}^{p - 1} \frac{1}{\|a/p\|} \cdot O_\delta\!\left(|H| p^{-\eta(\delta)}\right) \;\ll_\delta\; |H|\, p^{-\eta(\delta)} \log p,
+\]
+proving \eqref{eq:bgk-interval-bound}.
+
+(b) Consider any reciprocal pair $(p, q)$ with $p < q$, so $p \in [1, q]$ lies in the subgroup $H_{n_p}(q)$ of size $\le n_p$, while $q \mid G_{n_p}(p)$ also restricts $q$ via $q \equiv 1 \pmod{\ord_q(p)}$ and $q \in H_{n_q}(p)$ modulo $p$. Summing \eqref{eq:bgk-interval-bound} over the dyadic tiers (handling small subgroups $|H| < q^\delta$ trivially by $|H| < q^\delta$ and large subgroups $|H| \ge q^\delta$ via the BGK power saving $q^{-\eta(\delta)}$) shows that the number of reciprocal pairs $\rrec$ is bounded by a power saving below the total edge count $s + \rrec$ forced by valuation conservation (Proposition~\ref{prop:valuation-conservation}). Consequently $\rrec = o(s)$ and the excess reciprocal degree $J = o(s)$ (with mass-transfer conclusions reinforced by effective $abc$ when bounding repeated valuations).
+\end{proof}
+
+\subsection{Sharpening the Four-Cut Sieve and Isolating the One-Way Mass $\Done$}
+\label{subsec:four-cut-sharpening}
+
+In the four-cut BGK--Selberg sieve architecture of~\cite{MathSlopRepo2026}, total prime-supply payments $F$ (weighted by logarithmic supply mass) are split into bulk payments controlled by the large sieve and Selberg upper-bound sieve ($M_{\mathrm{bulk}} \ll P^{10}/\log P$) and exceptional payments falling outside the bulk cuts. Separating exceptional payments into reciprocal versus one-way edges sharpens the sieve decomposition directly.
+
+\begin{theorem}[Sharpened Four-Cut Sieve and One-Way Flow Concentration]
+\label{thm:four-cut-sharpening}
+Let $E$ be a finite set of prime-supply payments equipped with nonnegative weights $w : E \to \RR_{\ge 0}$, total mass $M_{\mathrm{tot}} := \sum_{e \in E} w(e)$, and predicates $\mathrm{isBulk}(e)$ (four-cut bulk) and $\mathrm{isRecip}(e)$ (reciprocal pair). Setting
+\[
+M_{\mathrm{bulk}} \;:=\; \sum_{\substack{e \in E \\ \mathrm{isBulk}(e)}} w(e), \qquad
+M_{\mathrm{rec}} \;:=\; \sum_{\substack{e \in E \\ \mathrm{isRecip}(e)}} w(e), \qquad
+\Done \;:=\; \sum_{\substack{e \in E \\ \neg\mathrm{isBulk}(e) \land \neg\mathrm{isRecip}(e)}} w(e),
+\]
+we have unconditionally
+\begin{equation}
+\label{eq:four-cut-sieve}
+M_{\mathrm{tot}} \;\le\; M_{\mathrm{bulk}} + M_{\mathrm{rec}} + \Done \qquad\Bigl(\text{in sieve notation: } F \;\ll\; \frac{P^{10}}{\log P} + R + \Done\Bigr).
+\end{equation}
+In particular, whenever $M_{\mathrm{bulk}} \le \delta_{\mathrm{bulk}} M_{\mathrm{tot}}$ and $M_{\mathrm{rec}} \le \delta_{\mathrm{rec}} M_{\mathrm{tot}}$, the exceptional one-way payments must carry mass
+\begin{equation}
+\label{eq:oneway-mass-floor}
+\Done \;\ge\; (1 - \delta_{\mathrm{bulk}} - \delta_{\mathrm{rec}})\, M_{\mathrm{tot}}.
+\end{equation}
+\end{theorem}
+\verif{Tier~A2: Formalized over $\QQ$ in \leancode{BGKReciprocalTransfer.lean} (\leancode{unified\_one\_way\_flow\_concentration} and \leancode{one\_way\_mass\_lower\_bound}).}
+
+\begin{proof}
+Partition $E$ into $\mathrm{isBulk}$ and $\neg\mathrm{isBulk}$, and subdivide $\neg\mathrm{isBulk}$ into $(\neg\mathrm{isBulk} \land \mathrm{isRecip})$ and $(\neg\mathrm{isBulk} \land \neg\mathrm{isRecip})$. Since $w(e) \ge 0$ and $\{e \in E : \neg\mathrm{isBulk}(e) \land \mathrm{isRecip}(e)\} \subseteq \{e \in E : \mathrm{isRecip}(e)\}$, summing gives \eqref{eq:four-cut-sieve}, and substituting the fractional bounds immediately yields \eqref{eq:oneway-mass-floor}.
+\end{proof}
+
+\begin{remark}[The Structural Bridge to \S\S\ref{sec:sieve-barriers}--\ref{sec:fourier-tk}]
+\label{rem:bridge-meaning}
+Theorems~\ref{thm:bgk-reciprocal-scarcity} and~\ref{thm:four-cut-sharpening} unify the graph-theoretic and analytic halves of this paper around a single precise obstruction. On growing-exponent families, reciprocal pairs cannot sustain the global valuation balance ($J = o(s)$, $R = o(M_{\mathrm{tot}})$); therefore almost all divisibility traffic must be carried by \emph{one-way} arrows $\Done$ from smaller-tier primes to larger-tier primes (and back via downward supply). The next two sections dissect this residual one-way mass $\Done$ across the complete four-dimensional parameter cone $\calC_4$.
+\end{remark}

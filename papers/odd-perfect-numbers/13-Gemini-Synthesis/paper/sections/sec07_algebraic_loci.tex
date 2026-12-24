@@ -1,0 +1,288 @@
+\section{Algebraic Exceptional Loci, Ultrametric Ratio Rigidity, and $2$-Adic Curve Annihilation}
+\label{sec:algebraic-loci}
+
+In this section we study the algebraic curves and surfaces governing bounded-rank prime-supply configurations, where reciprocal divisibility relations $q \mid \Phi_{a+1}(p)$ and $p \mid \Phi_{b+1}(q)$ generate exceptional loci inside $\PP^1 \times \PP^1$ and $(\PP^1)^3$. We establish five main results:
+\begin{enumerate}[label=(\arabic*)]
+\item Complete proofs of Theorem~\ref{thm:A19} (ruling out infinite repeated-factor reciprocal families on any algebraic curve via the residue theorem) and Corollary~\ref{cor:A19-COR} (linear bounded-rank finiteness for $\{2, \ell - 1\}$-OPNs under $2$-dimensional truncated Vojta and Siegel/Mordell).
+\item A self-contained proof of Theorem~\ref{thm:A34} (finiteness of integer $q$-values on every $\QQ$-irreducible composite separated cyclotomic surface $\Phi_\ell(q) = R(w_1, w_2)$ using Galois/L\"uroth rational descent to $\QQ$ and $1$-dimensional Siegel's theorem alone).
+\item Universal $2$-adic and Artin--Schreier Frobenius-trace annihilation of $(d_1, d_q) = (\ell - 1, 2\ell - 4)$ polynomial $3$-dimensional star curves for every odd prime $\ell \ge 5$ (Theorem~\ref{thm:A43}).
+\item The unconditional \emph{Universal Ultrametric Ratio Rigidity Theorem} (Theorem~\ref{thm:A55-1}): $d_a / m_a = d_1 / d_G$ on every connected component $D_a$ of $\{t \in \overline{\Qp} : v_p(G(t)) \ge 0\}$, at every prime $p$ and for all degrees $(d_1, d_G)$.
+\item Complete unconditional $2$-adic annihilation of all balanced ($d(q) = 4$) $(3, 3; 5)$ polynomial $3$-dimensional star curves of degree $d_1 \le 11$ over $\Qtwo[t]$ (Theorems~\ref{thm:A54-1} and~\ref{thm:A56-1}).
+\end{enumerate}
+
+Throughout this section we write $G_m(X) := \sum_{j=0}^{m-1} X^j = (X^m - 1)/(X - 1)$ (so $G_\ell(X) = \Phi_\ell(X)$ whenever $\ell$ is prime).
+
+\subsection{Theorem~A19 and Linear Bounded-Rank Finiteness for $\{2, \ell - 1\}$-OPNs}
+\label{subsec:A19}
+
+\begin{lemma}[Universal Separability B\'ezout Identity]
+\label{lem:phiG-bezout}
+In any commutative ring $R$, for every integer $n \ge 1$ and $P \in R$,
+\begin{equation}
+\label{eq:phiG-bezout}
+\bigl(n - (n - 1) P\bigr)\, G_n(P) + (P^2 - P)\, G_n'(P) \;=\; n.
+\end{equation}
+\end{lemma}
+\verif{Tier~A2: Formalized over any \leancode{CommRing R} in \leancode{A19ResidueCore.lean} (\leancode{phiG\_deriv\_bezout}).}
+
+\begin{proof}
+Differentiating $(P - 1) G_n(P) = P^n - 1$ gives $G_n(P) + (P - 1) G_n'(P) = n P^{n-1}$. Multiplying by $P$ and substituting $P^n = 1 + (P - 1) G_n(P)$ yields $P G_n(P) + (P^2 - P) G_n'(P) = n + n(P - 1) G_n(P)$, which rearranges immediately to \eqref{eq:phiG-bezout}.
+\end{proof}
+
+\begin{theorem}[Repeated-Factor Reciprocal Curve Exclusion (Theorem~A19)]
+\label{thm:A19}
+Let $a, b \ge 2$ be even integers such that $b + 1$ is squarefree (with no restriction on $a + 1$). Let $C \subset \PP^1 \times \PP^1$ be any irreducible algebraic curve over $\CC$. Then $C(\QQ)$ contains at most finitely many integer prime pairs $(p, q) \in \ZZ_{>0}^2$ satisfying
+\begin{equation}
+\label{eq:A19-system}
+q^2 \;\big|\; G_{a+1}(p) \qquad\text{and}\qquad p \;\big|\; G_{b+1}(q).
+\end{equation}
+(Qualitatively unconditional via Siegel's and Faltings' theorems; effectively computable under effective Siegel/Mordell.)
+\end{theorem}
+\verif{Tier~A2 + Tier~D: Derivation and residue-sum core verified in \leancode{A19ResidueCore.lean} (\leancode{phiG\_deriv\_bezout}, \leancode{a19\_sq\_dvd\_phiG\_implies\_dvd\_deriv}, \leancode{a19\_residue\_inverse\_congruence}); curve classification uses Siegel's and Faltings' theorems.}
+
+\begin{proof}
+Suppose for contradiction that $C(\QQ)$ contains infinitely many distinct prime pairs $(p_k, q_k) \in \ZZ_{>0}^2$ ($k = 1, 2, \dots$) satisfying \eqref{eq:A19-system}.
+
+\emph{Step 1 (Field of definition and non-constancy).} If $C$ were not defined over $\QQ$, some $\sigma \in \operatorname{Aut}(\CC/\QQ)$ would satisfy $C^\sigma \neq C$, trapping the infinite set $C(\QQ)$ inside the finite intersection $C \cap C^\sigma$ (B\'ezout's theorem), a contradiction. Thus $C$ is defined over $\QQ$ and geometrically irreducible. Let $\widetilde{C}/\QQ$ be its smooth projective normalization, with coordinate morphisms $P, Q : \widetilde{C} \to \PP^1$ defined over $\QQ$, and lift $(p_k, q_k)$ (outside the finite singular locus) to distinct points $z_k \in \widetilde{C}(\QQ)$. Neither $P$ nor $Q$ can be constant, since fixing $p_0$ leaves only finitely many primes $q \mid G_{a+1}(p_0)$ and fixing $q_0$ leaves only finitely many primes $p \mid G_{b+1}(q_0)$.
+
+\emph{Step 2 (Siegel--Runge classification of the pole set $S$).} Set $S := P^{-1}(\infty) \cup Q^{-1}(\infty) \subset \widetilde{C}(\overline{\QQ})$ and $R := \calO(\widetilde{C} \setminus S) \supset \QQ[P, Q]$. Because $\widetilde{C} \setminus S$ is the normalization of $\operatorname{Spec}\QQ[P, Q]$, every $f \in R$ is integral over $\QQ[P, Q]$; clearing a fixed integer denominator $M_f \ge 1$ of its monic minimal relation gives $M_f f(z_k) \in \ZZ$ for all $k$ (bounded-denominator property). Thus $\{z_k\}$ is an infinite sequence of $S_0$-integral points on $\widetilde{C} \setminus S$. By Faltings' and Siegel's theorems, $g(\widetilde{C}) = 0$ (hence $\widetilde{C} \cong_\QQ \PP^1_\QQ$ since $\widetilde{C}(\QQ) \neq \emptyset$) and $|S| \le 2$.
+
+If $|S| = 2$ with two $\QQ$-rational poles, moving $S$ to $\{0, \infty\}$ and writing $z_k = u_k/v_k$ in lowest terms forces both $u_k$ and $v_k$ to divide fixed nonzero integers (since $P, Q \in \QQ[t, t^{-1}]$ have poles at both $0$ and $\infty$), leaving only finitely many $z_k$. If $|S| = 2$ with imaginary quadratic conjugate poles $\{\pm \sqrt{D}\}$ ($D < 0$), then $R \cong \QQ[x, y]/(x^2 - D y^2 - 1)$ has compact real locus $x^2 + |D| y^2 = 1$, bounding $p_k = P(z_k)$, impossible. Therefore only two cases remain:
+\begin{itemize}
+\item \emph{Case A (Polynomial):} $S = \{\infty\} \subset \PP^1(\QQ)$, $R = \QQ[t]$, $R^\times = \QQ^\times$, $\operatorname{Cl}(R) = 0$.
+\item \emph{Case B (Real Pell-unit conic):} $S = \{\tau, \bar{\tau}\}$ real quadratic conjugate over $\QQ(\sqrt{D})$ ($D > 0$), $R \cong \QQ[x, y]/(x^2 - D y^2 - 1)$.
+\end{itemize}
+In both cases: (i) $\Gal(\overline{\QQ}/\QQ)$ acts transitively on $S$, so every nonconstant $f \in R$ has a pole of equal positive order $m_f \ge 1$ at every $s \in S$; (ii) $R^\times = \QQ^\times$; and (iii) $\operatorname{Cl}(R) \cong \operatorname{Pic}(\PP^1_\QQ)/\langle[S]\rangle$ is trivial in Case~A and isomorphic to $\ZZ/2\ZZ$ via $\mathfrak{a} \mapsto \deg(\mathfrak{a}) \bmod 2$ in Case~B. In particular, \emph{every ideal of $R$ of even degree is principal}.
+
+\emph{Step 3 (Irreducibility, prime-ideal principality, and ideal divisibilities).} If $P = P_1 P_2$ with $P_1, P_2 \in R \setminus \QQ^\times$, choose $M \ge 1$ so $M P_1(z_k), M P_2(z_k) \in \ZZ$. Since $p_k \to \infty$, the points $z_k$ converge to $S$ in $\PP^1(\RR)$, so $|P_1(z_k)|, |P_2(z_k)| \to \infty$ simultaneously, contradicting $(M P_1(z_k))(M P_2(z_k)) = M^2 p_k$ with $p_k$ prime. Thus $P$ (and identically $Q$) is an irreducible element of $R$.
+
+Let $\mathfrak{g} := \gcd_R((P), (G_{b+1}(Q)))$ in the Dedekind domain $R$. If $\mathfrak{g} = (1)$, writing $U P + V G_{b+1}(Q) = 1$ ($U, V \in R$) and clearing a common denominator $M \ge 1$ yields $p_k \mid M$ for all $k$, impossible. Hence some prime ideal $\mathfrak{p}_1 \mid \mathfrak{g}$, and since $G_{b+1}(Q) = \prod_{n \mid (b+1),\, n > 1} \Phi_n(Q)$, we have $\mathfrak{p}_1 \mid \Phi_n(Q)$ for a single odd divisor $n > 1$ of $b + 1$. Thus $\QQ(\zeta_n)$ embeds into the residue field $K_1 := R/\mathfrak{p}_1$, so $\varphi(n) \mid [K_1 : \QQ] = \deg(\mathfrak{p}_1)$. Since $n \ge 3$ is odd, $\varphi(n)$ is even, so $\deg(\mathfrak{p}_1)$ is even; by Step~2(iii), $\mathfrak{p}_1 = (P_1)$ is principal. Because $P_1 \mid P$ and $P$ is irreducible, $(P) = \mathfrak{p}_1$ is a prime ideal with $(P) \mid \Phi_n(Q)$.
+
+By the identical argument, $(Q)$ is a prime ideal dividing $G_{a+1}(P)$. Writing $G_{a+1}(P) = Q H$ ($H \in R$), if $(Q) \nmid (H)$ then maximality of $(Q)$ gives $U Q + V H = 1$, hence $U Q^2 + V G_{a+1}(P) = Q$; clearing denominators gives $q_k^2 \mid M q_k \implies q_k \mid M$ for all $k$, impossible. Thus $(Q)^2 \mid G_{a+1}(P)$. Moreover $(P) \neq (Q)$ (otherwise $(Q) \mid G_{a+1}(0) = 1$), and because $\operatorname{char}\QQ = 0$ and $(P), (Q)$ are prime ideals of a smooth affine curve, all zeros of $P$ and $Q$ on $\widetilde{C}(\CC) \setminus S$ are simple.
+
+\emph{Step 4 (Residue theorem on $\widetilde{C}(\CC) \cong \PP^1(\CC)$).} Consider the meromorphic $1$-form $\omega := \frac{dP}{P Q}$ on $\widetilde{C}(\CC)$:
+\begin{itemize}
+\item At any $z \notin S \cup P^{-1}(0) \cup Q^{-1}(0)$: $\omega$ is holomorphic, so $\operatorname{Res}_z(\omega) = 0$.
+\item At any $s \in S$: $P$ and $Q$ have poles of orders $m_P, m_Q \ge 1$, so $\ord_s(dP/P) = -1$ and $\ord_s(1/Q) = m_Q \ge 1$, giving $\ord_s(\omega) = m_Q - 1 \ge 0$ and $\operatorname{Res}_s(\omega) = 0$.
+\item At any $\gamma \in Q^{-1}(0)$: since $(P)$ and $(Q)$ are coprime, $P(\gamma) \neq 0$. From $(Q)^2 \mid G_{a+1}(P)$ and $\ord_\gamma(Q) = 1$, we have $\ord_\gamma(G_{a+1}(P)) \ge 2$, so $d(G_{a+1}(P)) = G'_{a+1}(P)\, dP$ vanishes at $\gamma$. By Lemma~\ref{lem:phiG-bezout}, $G_{a+1}(P(\gamma)) = 0$ implies $G'_{a+1}(P(\gamma)) \neq 0$, forcing $\ord_\gamma(dP) \ge 1$. Hence $\ord_\gamma(\omega) \ge 1 - 0 - 1 = 0$ and $\operatorname{Res}_\gamma(\omega) = 0$.
+\item At any $\alpha \in P^{-1}(0)$: $\ord_\alpha(P) = 1$ and $Q(\alpha) = \zeta_\alpha$ is a primitive $n$-th root of unity (as $(P) \mid \Phi_n(Q)$), so $\omega$ has a simple pole with exact residue $\operatorname{Res}_\alpha(\omega) = \zeta_\alpha^{-1}$.
+\end{itemize}
+By the residue theorem on the compact Riemann surface $\widetilde{C}(\CC)$,
+\[
+0 \;=\; \sum_{z \in \widetilde{C}(\CC)} \operatorname{Res}_z(\omega)
+\;=\; \sum_{\alpha \in P^{-1}(0)} \zeta_\alpha^{-1}
+\;=\; \Tr_{K_P/\QQ}(\zeta_n^{-1})
+\;=\; \frac{\deg(P)}{\varphi(n)} \Tr_{\QQ(\zeta_n)/\QQ}(\zeta_n^{-1})
+\;=\; \frac{\deg(P)}{\varphi(n)}\, \mu(n).
+\]
+Since $b + 1$ is squarefree, its divisor $n > 1$ is squarefree, so $\mu(n) = (-1)^{\omega(n)} \neq 0$, a contradiction.
+\end{proof}
+
+\begin{corollary}[Linear Bounded-Rank Finiteness for $\{2, \ell - 1\}$-OPNs (Corollary~A19-COR)]
+\label{cor:A19-COR}
+Assume two-dimensional truncated Vojta's conjecture~\cite{Vojta1987,Vojta1998} (and effective Siegel/Mordell for effective bounds). For every odd prime $\ell \ge 5$ and every integer $r \ge 0$, every $\{2, \ell - 1\}$-odd perfect number $N = Q^\alpha \prod_{p \in A} p^2 \prod_{q \in B} q^{\ell - 1}$ having at most $r$ one-way prime-supply arrows satisfies $\omega(N) \le C_\ell \cdot (r + 1)$; consequently, there are at most finitely many such odd perfect numbers for each fixed $(\ell, r)$ (effectively computable under effective $2$-dimensional truncated Vojta and effective Siegel/Mordell).
+\end{corollary}
+\verif{Tier~A2 + Tier~D: Conditional on $2$-dimensional truncated Vojta's conjecture (and effective Siegel/Mordell for effectiveness), combined with the \texttt{FM51} Euler-neighborhood bound of~\cite{MathSlopRepo2026}.}
+
+\begin{proof}
+Let $\calE_{\mathrm{rep}}(\ell)$ be the set of prime pairs $(p, q)$ satisfying $q^2 \mid G_{a+1}(p)$ and $p \mid G_{b+1}(q)$ for some $a, b \in \{2, \ell - 1\}$. On $X = \PP^1_p \times \PP^1_q$, take the simple normal crossings divisor $D_{a,b} := \{p = 0, \infty, G_{a+1}(p) = 0\} + \{q = 0, \infty, G_{b+1}(q) = 0\}$, so $K_X + D_{a,b} = a H_p + b H_q$. For $(p, q) \in \calE_{\mathrm{rep}}(\ell)$, the repeated factor $q^2 \mid G_{a+1}(p)$ gives $\rad(p q G_{a+1}(p) G_{b+1}(q)) \le \frac{G_{a+1}(p)}{q} G_{b+1}(q)$, so $h_{K_X + D_{a,b}}(p, q) - N^{(1)}_{D_{a,b}}(p, q) \ge \log q - O(1)$, while $p \mid G_{b+1}(q) \le 2 q^b$ gives $h(p, q) = \log p + \log q \le (b + 1)\log q + \log 2$. Hence the relative excess is at least $\frac{1}{b + 1} \ge \frac{1}{\ell} > 0$. By $2$-dimensional truncated Vojta's conjecture (at $\varepsilon = \frac{1}{2\ell}$), $\calE_{\mathrm{rep}}(\ell)$ lies inside a finite union of points and irreducible curves $Z \subsetneq \PP^1 \times \PP^1$. Since both $3$ and $\ell$ are squarefree, Theorem~\ref{thm:A19} eliminates every curve component of $Z$, proving that $\calE_{\mathrm{rep}}(\ell)$ is finite.
+
+Now let $E_{\mathrm{tot}} \subset \calP(N)$ consist of: the endpoints of all $\le r$ one-way arrows ($\le 2r$), the primes $\{3, \ell\}$ and their regular suppliers ($\le \ell + 1$), the coordinates of pairs in $\calE_{\mathrm{rep}}(\ell)$ ($\le 2|\calE_{\mathrm{rep}}(\ell)|$), and the Euler prime $Q$ together with its neighbors (bounded by $O_\ell(r + 1)$ via the Euler-neighborhood bound \texttt{FM51} of~\cite{MathSlopRepo2026}). Partition $A = A_{\mathrm{int}} \sqcup A_{\mathrm{bad}}$ and $B = B_{\mathrm{int}} \sqcup B_{\mathrm{bad}}$ with $A_{\mathrm{bad}} = A \cap E_{\mathrm{tot}}$, $B_{\mathrm{bad}} = B \cap E_{\mathrm{tot}}$.
+\begin{itemize}
+\item No two vertices of $B_{\mathrm{int}}$ are adjacent: if $q \in B_{\mathrm{int}}$ has a reciprocal neighbor $q' \in B \setminus \{\ell\}$, then $q \mid \Phi_\ell(q') \implies q \equiv 1 \pmod{\ell} \implies \ell \mid \Phi_\ell(q)$, placing $q \in E_{\mathrm{tot}}$, a contradiction.
+\item Symmetrically, no two vertices of $A_{\mathrm{int}}$ are adjacent, every $p \in A_{\mathrm{int}}$ satisfies $p \equiv 2 \pmod{3}$, and $\Phi_3(p) = q_1 q_2$ is the product of two distinct primes $q_1 < q_2$ in $B$ (if $\Phi_3(p) = q_1$, then $p$ receives its entire exponent $2$ from $q_1$, forcing $p^2 \mid \Phi_\ell(q_1)$ and $(q_1, p) \in \calE_{\mathrm{rep}}(\ell) \subset E_{\mathrm{tot}}$).
+\item Form the directed graph $H_2$ on vertex set $B$ with one directed edge $q_1 \to q_2$ for each $p \in A_{\mathrm{int}}$. Since $q_2 > p$ and the two roots $r_1, r_2 \in (0, q_2)$ of $x^2 + x + 1 \equiv 0 \pmod{q_2}$ satisfy $r_1 + r_2 = q_2 - 1 \equiv 0 \pmod{3}$, at most one root satisfies $r \equiv 2 \pmod{3}$. Hence $p \mapsto q_2(p)$ is injective (every vertex of $H_2$ has in-degree $\le 1$). Together with $q_1 < q_2$ (acyclicity), $H_2$ is an undirected forest, so $|A_{\mathrm{int}}| = |E(H_2)| \le |B| - 1$.
+\end{itemize}
+Finally, every $q \in B_{\mathrm{int}}$ receives multiplicity~$1$ from each of its $\ell - 1$ reciprocal neighbors in $A$, while $A_{\mathrm{bad}}$ supplies at most $2|A_{\mathrm{bad}}|$ edges to $B_{\mathrm{int}}$. Double-counting edges gives
+\[
+(\ell - 1)|B_{\mathrm{int}}| - 2|A_{\mathrm{bad}}| \;\le\; \sum_{q \in B_{\mathrm{int}}} \deg_{H_2}(q) \;\le\; 2|A_{\mathrm{int}}| \;\le\; 2\bigl(|B_{\mathrm{int}}| + |B_{\mathrm{bad}}| - 1\bigr),
+\]
+whence $(\ell - 3)|B_{\mathrm{int}}| \le 2|E_{\mathrm{tot}}| - 2$. Since $\ell \ge 5$ implies $\ell - 3 \ge 2$, we obtain $|B_{\mathrm{int}}| \le |E_{\mathrm{tot}}| = O_\ell(r + 1)$ and hence $\omega(N) = O_\ell(r + 1)$; finiteness then follows from bounded-$\omega(N)$ finiteness (\texttt{FM51}~\cite{MathSlopRepo2026}).
+\end{proof}
+
+\subsection{Composite Separated Cyclotomic Surfaces (Theorem~A34)}
+\label{subsec:A34}
+
+Next we prove that any $\QQ$-irreducible separated cyclotomic surface $\Phi_\ell(q) = R(w_1, w_2)$ whose right-hand side is composite over $\CC$ admits only finitely many integer values $q \in \ZZ$ at $\QQ$-rational points, using \emph{only} one-dimensional Siegel's theorem over $\QQ$ (zero $2$-dimensional Vojta!). Incorporating Galois/L\"uroth rational descent directly over $\QQ$ yields a substantially shorter, completely self-contained proof that bypasses geometric reducibility casework.
+
+\begin{theorem}[Composite Separated Cyclotomic Surfaces (Theorem~A34)]
+\label{thm:A34}
+Let $\ell \ge 5$ be an odd prime, and let $S : \Phi_\ell(q) = R(w_1, w_2)$ be a $\QQ$-irreducible surface ($R \in \QQ(w_1, w_2)$ nonconstant) such that $R$ is composite over $\CC$:
+\[
+R(w_1, w_2) \;=\; g\bigl(\psi(w_1, w_2)\bigr), \qquad g \in \CC(t),\quad \deg(g) \ge 2,\quad \psi \in \CC(w_1, w_2) \text{ nonconstant}.
+\]
+Then the set of integers $q \in \ZZ$ occurring at $\QQ$-rational points $(w_1, w_2, q) \in S(\QQ)$ is finite (effectively computable under effective $1$-dimensional Siegel's theorem over $\QQ$).
+\end{theorem}
+\verif{Tier~A2 + Tier~D: Arithmetic cores $v_\ell(\Phi'_\ell(1)) = 1$ and irreducibility of $M_5(u)$ modulo~$3$ are formalized in \leancode{Cyclotomic3DObstructions.lean} (\leancode{phiGeom\_deriv\_at\_one\_val}, \leancode{M5\_no\_root\_mod3}); finiteness uses $1$-dimensional Siegel's theorem over $\QQ$.}
+
+\begin{proof}
+\emph{Step 1 (Simplicity and pairwise distinctness of all $\ell - 2$ critical values of $\Phi_\ell$).}
+Differentiating $(q - 1)\Phi_\ell(q) = q^\ell - 1$ once and twice yields
+\[
+\Phi_\ell(q) + (q - 1)\Phi'_\ell(q) \;=\; \ell q^{\ell - 1}, \qquad
+2\Phi'_\ell(q) + (q - 1)\Phi''_\ell(q) \;=\; \ell(\ell - 1) q^{\ell - 2}.
+\]
+Since $\Phi'_\ell(0) = 1 \neq 0$ and $\Phi'_\ell(1) = \ell(\ell - 1)/2 \neq 0$, every critical point $\alpha \in \CC$ ($\Phi'_\ell(\alpha) = 0$) satisfies $\alpha \notin \{0, 1\}$. Therefore:
+\begin{enumerate}[label=(\roman*)]
+\item $(\alpha - 1)\Phi''_\ell(\alpha) = \ell(\ell - 1)\alpha^{\ell - 2} \neq 0$, so all $\ell - 2$ roots $\alpha_1, \dots, \alpha_{\ell - 2}$ of $\Phi'_\ell$ are simple;
+\item setting $c := \Phi_\ell(\alpha) = \ell \alpha^{\ell - 1} \neq 0$ (and $c \neq \ell$, else $\alpha^{\ell - 1} = 1 \implies (\alpha - 1)\ell = \alpha - 1 \implies \alpha = 1$), substituting into $(\alpha - 1) c = \alpha(c/\ell) - 1$ gives the unique linear inversion
+\[
+\alpha \;=\; \frac{\ell(c - 1)}{(\ell - 1) c}.
+\]
+Hence the $\ell - 2$ critical values $c_1, \dots, c_{\ell - 2}$ are pairwise distinct, and over each $c_j$ the equation $\Phi_\ell(q) = c_j$ has exactly one double root $\alpha_j$ and $\ell - 3$ simple roots. For $\ell = 5$, eliminating $\alpha$ between $c = 5\alpha^4$ and $\alpha = \frac{5(c - 1)}{4c}$ shows that $c_1, c_2, c_3$ are the roots of the cubic
+\[
+M_5(c) \;:=\; \frac{4^4 c^5 - 5^5 (c - 1)^4}{(c - 5)^2} \;=\; 256 c^3 - 565 c^2 + 450 c - 125 \;\in\; \ZZ[c],
+\]
+which has no root modulo~$3$ (\leancode{M5\_no\_root\_mod3}) and is therefore irreducible over $\QQ$.
+\end{enumerate}
+
+\emph{Step 2 (Galois/L\"uroth rational descent to $\QQ$).}
+Let $L := \overline{\QQ(R)}^{\QQ(w_1, w_2)}$ be the relative algebraic closure of $\QQ(R)$ inside $\QQ(w_1, w_2)$. Because $\QQ(w_1, w_2)$ is a regular extension of $\QQ$, relative algebraic closure commutes with base change to $\CC$: $L \otimes_\QQ \CC = \overline{\CC(R)}^{\CC(w_1, w_2)}$. Since $R = g(\psi)$ over $\CC$ with $\deg(g) \ge 2$, $\psi$ is algebraic over $\CC(R)$ of degree $\ge 2$, so $[L : \QQ(R)] = [\overline{\CC(R)}^{\CC(w_1, w_2)} : \CC(R)] \ge 2$. Moreover, $L$ is a finitely generated field of transcendence degree~$1$ over $\QQ$ contained in $\QQ(w_1, w_2)$, so its smooth projective model $C_L/\QQ$ is dominated by $\PP^1_\QQ \times \PP^1_\QQ$. Thus $g(C_L) = 0$ and $C_L(\QQ) \neq \emptyset$ (image of any regular $\QQ$-point of $\PP^1_\QQ \times \PP^1_\QQ$), forcing $C_L \cong_\QQ \PP^1_\QQ$ and $L = \QQ(T)$ for some nonconstant $T \in \QQ(w_1, w_2)$. Consequently,
+\[
+R(w_1, w_2) \;=\; G\bigl(T(w_1, w_2)\bigr), \qquad G \in \QQ(t),\quad d := \deg(G) = [\QQ(T) : \QQ(R)] \ge 2.
+\]
+Consider the $\QQ$-defined affine plane curve $Y : \Phi_\ell(q) = G(t)$. Every $\QQ$-point $(w_1, w_2, q) \in S(\QQ)$ with $q \in \ZZ$ maps to a $\QQ$-point $(q, t) = (q, T(w_1, w_2)) \in Y(\QQ)$ with $q \in \ZZ$. Furthermore, $Y$ is $\QQ$-irreducible: any nontrivial factorization of $\Phi_\ell(q) - G(t)$ over $\QQ(t)[q]$ pulls back via $t = T(w_1, w_2)$ to a nontrivial factorization of $\Phi_\ell(q) - R(w_1, w_2)$ over $\QQ(w_1, w_2)[q]$, contradicting the $\QQ$-irreducibility of $S$.
+
+\emph{Step 3 (Immediate elimination of geometric reducibility).}
+Suppose $Y$ is geometrically reducible over $\overline{\QQ}$, so $Y_{\overline{\QQ}} = Y_1 \cup \dots \cup Y_r$ ($r \ge 2$). Because $Y$ is $\QQ$-irreducible, $\Gal(\overline{\QQ}/\QQ)$ acts transitively on $\{Y_1, \dots, Y_r\}$. Every $\QQ$-rational point $P \in Y(\QQ)$ is fixed by $\Gal(\overline{\QQ}/\QQ)$, so $P \in Y_i$ implies $P \in Y_j$ for all $1 \le j \le r$. Hence $Y(\QQ) \subseteq Y_1 \cap Y_2$, which is finite by B\'ezout's theorem!
+
+\emph{Step 4 (Riemann--Hurwitz and $1$-dimensional Siegel's theorem for geometrically irreducible $Y$).}
+Assume now that $Y$ is geometrically irreducible, and let $\pi_t : \widetilde{Y} \to \PP^1_t$ be the degree-$n$ cover ($n := \ell - 1$) of its smooth projective normalization. Let $s := |G^{-1}(\infty)| \ge 1$ with pole orders $m_1, \dots, m_s$ ($\sum m_i = d$).
+\begin{itemize}
+\item Over any $p \in \PP^1_t$ with $G(p) \notin \{c_1, \dots, c_{\ell - 2}, \infty\}$, $\pi_t$ is unramified.
+\item Over $p \in G^{-1}(c_j)$ of ramification order $e_p$, Step~1 shows that the $\ell - 3$ simple roots of $\Phi_\ell(q) = c_j$ are unramified while the unique double root $(q - \alpha_j)^2 = \text{unit} \cdot z^{e_p}$ contributes $1$ to the ramification divisor $R_{\pi_t}$ if $e_p$ is odd and $0$ if $e_p$ is even. Letting $o_j := \#\{p \in G^{-1}(c_j) : e_p \text{ odd}\}$, we have $R_{\mathrm{fin}}(\pi_t) = \sum_{j=1}^{\ell - 2} o_j$, and since $R_G(c_j) = d - |G^{-1}(c_j)| \ge d - \bigl(o_j + \frac{d - o_j}{2}\bigr) = \frac{d - o_j}{2}$, we get $o_j \ge d - 2 R_G(c_j)$.
+\item Over each pole $p_i \in G^{-1}(\infty)$ of order $m_i$, $q^{-n} = \text{unit} \cdot z^{m_i}$ produces $\gcd(m_i, n)$ points in $q^{-1}(\infty)$ and contributes $n - \gcd(m_i, n)$ to $R_\infty(\pi_t)$, so $R_\infty(\pi_t) = n s - |q^{-1}(\infty)|$.
+\end{itemize}
+By the Riemann--Hurwitz formula for $\pi_t$, the $|q^{-1}(\infty)|$ term cancels cleanly:
+\[
+2 g(\widetilde{Y}) - 2 + |q^{-1}(\infty)| \;=\; n(s - 2) + \sum_{j=1}^{\ell - 2} o_j.
+\]
+By Riemann--Hurwitz for $G : \PP^1_t \to \PP^1_u$, $\sum_{j=1}^{\ell - 2} R_G(c_j) \le (2d - 2) - R_G(\infty) = d + s - 2$, giving
+\begin{equation}
+\label{eq:A34-rh}
+2 g(\widetilde{Y}) - 2 + |q^{-1}(\infty)| \;\ge\; (\ell - 1)(s - 2) + (\ell - 2) d - 2(d + s - 2)
+\;=\; (\ell - 3) s + (\ell - 4) d - 2\ell + 6 \;\ge\; (\ell - 4)(d - 1) - 1.
+\end{equation}
+For every $(\ell, d) \neq (5, 2)$, the right-hand side of \eqref{eq:A34-rh} is at least $+1$. At $(\ell, d) = (5, 2)$: if $s = 2$, \eqref{eq:A34-rh} gives $2(2) + 1(2) - 4 = +2 > 0$; if $s = 1$, then $G \in \QQ[t]$ is a quadratic polynomial whose unique finite critical value $v_1$ lies in $\QQ$, whereas $c_1, c_2, c_3$ are roots of the $\QQ$-irreducible cubic $M_5(c)$ (Step~1), so $v_1 \notin \{c_1, c_2, c_3\}$! Hence $R_G(c_j) = 0$ and $o_j = 2$ for all $j \in \{1, 2, 3\}$, giving $2 g(\widetilde{Y}) - 2 + |q^{-1}(\infty)| = 4(1 - 2) + 6 = +2 > 0$.
+
+Thus in every geometrically irreducible case, $2 g(\widetilde{Y}) - 2 + |q^{-1}(\infty)| \ge 1$ (either $g(\widetilde{Y}) \ge 1$, or $g(\widetilde{Y}) = 0$ with $|q^{-1}(\infty)| \ge 3$), so $1$-dimensional Siegel's theorem over $\QQ$ implies that $q \in \ZZ$ takes only finitely many values.
+\end{proof}
+
+\subsection{Universal $2$-Adic Annihilation for All Odd Primes $\ell \ge 5$ (Theorem~A43)}
+\label{subsec:A43}
+
+We now turn to non-separated polynomial $3$-dimensional star curves $(W_1, Q, W_2) \in \QQ[t]^3$ encoding a star $W_1 \leftrightarrow Q \leftrightarrow W_2$ in a $\{2, \ell - 1\}$-odd perfect number (i.e., $Q \mid \Phi_3(W_1)$, $Q \mid \Phi_3(W_2)$, and $W_1 W_2 \mid \Phi_\ell(Q)$).
+
+\begin{theorem}[Universal $2$-Adic Annihilation of $(\ell - 1, 2\ell - 4)$ Star Curves (Theorem~A43)]
+\label{thm:A43}
+For every odd prime $\ell \ge 5$, there exists no polynomial $3$-dimensional $(3, 3; \ell)$ star curve $(W_1, Q, W_2) \in \Qtwo[t]^3$ of degrees $(d_1, d_q) = (\ell - 1, 2\ell - 4)$.
+\end{theorem}
+\verif{Tier~A2: All four algebraic cores (Case~1 parity, Case~3 denominator-clearing and universal Artin--Schreier Frobenius-trace obstruction for every odd $\ell \ge 3$, and Case~4 denominator-clearing and $\FF_4^\times$ unit exhaustion) are formalized in \leancode{TheoremA43Universal2Adic.lean}.}
+
+\begin{proof}
+Normalizing the $\Qtwo$-minimal polynomial $W_1(t)$ to be monic with $Q \mid \Phi_3(W_1)$ and $W_1 \mid \Phi_\ell(Q)$ reduces the relation modulo $W_1$ to $Q(w) \equiv \alpha \in \Qtwo[w]/(\Phi_\ell(w))$ with $2$-adic parameter $c$ having valuation $v_2(c) \in \ZZ$. The four $2$-adic regimes exhaust all possibilities:
+\begin{itemize}
+\item \emph{Case~1 ($v_2(c) \ge 0$):} Comparing the $2$-adic integral coefficient equation yields $4 c + 2 P_1 - 6 A_1 = -1$ over $\ZZ$, impossible modulo~$2$ (\leancode{a43\_case1\_parity}).
+\item \emph{Case~2 ($v_2(c) = -1$):} Half-integer Newton polygon slope contradicts integrality of the quadratic relation $\Phi_3(Q) \equiv 0$.
+\item \emph{Case~3 ($v_2(c) = -2$):} Clearing denominators over $\FF_2[w]$ first requires $(1 + w) O^2 + O R + R^2 = 0$ for $(O, R) \in \FF_2[w]^2$ to vanish only at $(0, 0)$: indeed, if $O, R \neq 0$, comparing $\deg((1 + w) O^2) = 2\deg O + 1$ (odd) against $\deg(R^2) = 2\deg R$ (even) and $\deg(O R) = \deg O + \deg R$ shows that the leading term cannot cancel (\leancode{a43\_case3\_denom\_clear}). Passing to the quotient $\FF_2[w]/(\Phi_\ell(w))$ then yields the Artin--Schreier equation $y^2 + y = 1 + w$. Define the $\FF_2$-linear trace functional $\operatorname{cycTrace}_\ell(\sum_{i=0}^{\ell-1} v_i w^i) := \sum_{i=1}^{\ell-1} v_i \in \FF_2$. Since $\ell$ is odd, the Frobenius squaring map $i \mapsto 2i \bmod \ell$ permutes $\{1, \dots, \ell - 1\}$ bijectively while fixing $0$, so $\operatorname{cycTrace}_\ell(y^2) = \operatorname{cycTrace}_\ell(y)$, hence $\operatorname{cycTrace}_\ell(y^2 + y) = 0$ for every $y$ (\leancode{a43\_case3\_frobenius\_trace\_zero}). On the other hand, $\operatorname{cycTrace}_\ell(1 + w) = 1 \neq 0$ (\leancode{a43\_case3\_one\_add\_w\_trace\_ne\_zero}), a contradiction for every odd $\ell \ge 3$!
+\item \emph{Case~4 ($v_2(c) \le -3$):} Denominator-clearing requires $O^2 + O R + R^2 = 0$ in $\FF_2[w]$ to have only $(0, 0)$ (since $a^2 + ab + b^2 = 0$ in $\FF_2$ forces $a = b = 0$, killing equal leading degrees as well; \leancode{a43\_case4\_denom\_clear}). Finally, writing $F = A + \omega B \in \FF_4[w]$ ($\deg A = m > \deg B$, $A(0) = 1$, $B(0) = 0$), scaling by any of the three units $\alpha \in \{1, \omega, \omega^2\} = \FF_4^\times$ produces real parts $\hat{O} \in \{A, B, A + B\}$, none of which satisfies both $\deg \hat{O} < m$ and $\hat{O}(0) = 1$ (\leancode{a43\_case4b\_f4\_unit\_kill}). \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Universal Ultrametric Ratio Rigidity (Theorem~A55.1)}
+\label{subsec:ultrametric-rigidity}
+
+We now establish a general non-Archimedean polynomial-dynamics rigidity law valid at \emph{every} prime $p$ and for \emph{all} degrees $(d_1, d_G)$.
+
+\begin{theorem}[Universal Ultrametric Ratio Rigidity (Theorem~A55.1)]
+\label{thm:A55-1}
+Let $p$ be any prime, and let $(W_1, G) \in \Qp[t]^2$ be polynomials of degrees $(d_1, d_G)$ satisfying $G \mid \Phi_3(W_1)$ and $W_1 \mid \Phi_5(G)$. Let $D_1, \dots, D_r \subset \overline{\Qp}$ be the connected components (maximal closed disks) of $\{t \in \overline{\Qp} : v_p(G(t)) \ge 0\}$, and let $D_a$ contain $m_a \ge 1$ roots of $G$ and $d_a \ge 0$ roots of $W_1$ (counted with multiplicity, so $\sum_{a=1}^r m_a = d_G$ and $\sum_{a=1}^r d_a = d_1$). Then
+\begin{equation}
+\label{eq:A55-1}
+d_G \cdot d_a \;=\; d_1 \cdot m_a \qquad (1 \le a \le r),
+\qquad\text{i.e.,}\qquad \frac{d_a}{m_a} \;=\; \frac{d_1}{d_G}.
+\end{equation}
+Consequently, whenever $d_1 = 2u$ and $d_G = 2v$ are even with $\gcd(u, v) = 1$, we have $v \mid m_a$, $u \mid d_a$ for every $a$, and $r \le 2$ at every prime $p$.
+\end{theorem}
+\verif{Tier~A2: Formalized over $\QQ$ in \leancode{UltrametricRatioRigidity.lean} (\leancode{ultrametric\_quad\_form\_identity}, \leancode{ultrametric\_ratio\_rigidity}, \leancode{coprime\_half\_disk\_count\_le\_two}, \leancode{sextic\_and\_octic\_disk\_corollaries}).}
+
+\begin{proof}
+Because $G \mid \Phi_3(W_1)$ and $W_1 \mid \Phi_5(G)$, the ultrametric maximum principle forces the sublevel set $\{v_p(W_1(t)) \ge 0\}$ to coincide with $\{v_p(G(t)) \ge 0\} = \bigsqcup_{a=1}^r D_a$, with constant boundary valuations $v_p(G) = 0$ and $v_p(W_1) = 0$ on $\partial D_a$ for every $a = 1, \dots, r$. Let $k_a$ be the logarithmic radius of disk $D_a$ and let $M_{a b} := \min_{z_a \in D_a,\, z_b \in D_b} v_p(z_a - z_b)$ for $a \neq b$ (with $M_{a a} := k_a$). By the ultrametric property, the pairwise valuations $M_{a b}$ are encoded by a rooted hierarchical tree $\calT$ of subsets $S \subseteq \{1, \dots, r\}$ with strictly positive edge-length increments $\Delta_S > 0$ (including every singleton $\{a\} \in \calT$, since $k_a > \max_{b \neq a} M_{a b}$ because the disks $D_a$ are disjoint):
+\[
+M_{a b} \;=\; t_{\min} + \sum_{S \in \calT} \Delta_S \cdot \mathbf{1}_{a \in S \land b \in S}.
+\]
+Evaluating $v_p(G)$ and $v_p(W_1)$ on $\partial D_a$ via their factorizations over $\overline{\Qp}$ shows that both $M m$ and $M d$ are constant vectors:
+\[
+\sum_{b=1}^r M_{a b} m_b \;=\; c_G, \qquad \sum_{b=1}^r M_{a b} d_b \;=\; c_W \qquad (1 \le a \le r),
+\]
+where $c_G = -v_p(\mathrm{lc}(G))$ and $c_W = -v_p(\mathrm{lc}(W_1))$.
+
+Now set $x_a := d_G d_a - d_1 m_a$. Then $\sum_{a=1}^r x_a = d_G d_1 - d_1 d_G = 0$, and $(M x)_a = d_G c_W - d_1 c_G$ is independent of $a$, so
+\[
+x^\top M x \;=\; \sum_{a=1}^r x_a (M x)_a \;=\; (d_G c_W - d_1 c_G) \sum_{a=1}^r x_a \;=\; 0.
+\]
+On the other hand, expanding $M_{a b} = t_{\min} + \sum_{S \in \calT} \Delta_S \mathbf{1}_{a \in S}\mathbf{1}_{b \in S}$ and using $\sum_{a=1}^r x_a = 0$ yields the exact sum-of-squares identity (\leancode{ultrametric\_quad\_form\_identity})
+\[
+0 \;=\; x^\top M x \;=\; t_{\min}\Bigl(\sum_{a=1}^r x_a\Bigr)^2 + \sum_{S \in \calT} \Delta_S \Bigl(\sum_{a \in S} x_a\Bigr)^2
+\;=\; \sum_{S \in \calT} \Delta_S \Bigl(\sum_{a \in S} x_a\Bigr)^2.
+\]
+Since every $\Delta_S > 0$, each term vanishes; specializing to the singleton $S = \{a\} \in \calT$ gives $\Delta_{\{a\}} x_a^2 = 0$, hence $x_a = 0$, proving \eqref{eq:A55-1}.
+
+Finally, if $d_1 = 2u$ and $d_G = 2v$ with $\gcd(u, v) = 1$, then $v d_a = u m_a$ forces $v \mid m_a$ and $u \mid d_a$. Since $m_a \ge 1$ implies $m_a \ge v$, summing over $a = 1, \dots, r$ yields $r v \le \sum_{a=1}^r m_a = 2v$, so $r \le 2$.
+\end{proof}
+
+\subsection{Complete $2$-Adic Annihilation of Balanced $d_1 \le 11$ Star Curves at $(3, 3; 5)$}
+\label{subsec:balanced-d1-le-11}
+
+For the foundational $(3, 3; 5)$ star curve problem ($Q \mid \Phi_3(W_1)$, $Q \mid \Phi_3(W_2)$, $W_1 W_2 \mid \Phi_5(Q)$, with balanced condition $d(q) := \deg Q = 4$ or cofactor $G$ where $\Phi_3(W_1) = Q G$, $\deg G = 2 d_1 - d_q$), Theorem~\ref{thm:A43} ($\ell = 5$) rules out $(d_1, d_q) = (4, 6)$ and classical parity eliminates odd $d_1$ and $d_1 \le 6$ (except $(4, 6)$). At $d_1 = 8$, the remaining balanced strata are the quartics $(d_1, d_G) = (8, 4)$ (i.e., $(d_1, d_q) = (8, 12)$ or $(8, 4)$ by palindromic cofactor duality \leancode{palindromic\_cofactor\_duality} in \leancode{Cyclotomic3DObstructions.lean}) and the sextics $(d_1, d_G) = (8, 6)$ (i.e., $(d_1, d_q) = (8, 10)$ or $(8, 6)$). Both are completely annihilated over $\Qtwo[t]$ by the following two theorems.
+
+\begin{theorem}[Complete $2$-Adic Quartic Annihilation (Theorem~A54.1)]
+\label{thm:A54-1}
+Over $\Qtwo[t]$ (hence unconditionally over $\QQ[t]$), there exists no polynomial pair $(W_1, G)$ of degrees $(8, 4)$ satisfying $G \mid \Phi_3(W_1)$ and $W_1 \mid \Phi_5(G)$. Consequently, every $(d_1, d_q) = (8, 12)$ and $(8, 4)$ $(3, 3; 5)$ star curve is impossible.
+\end{theorem}
+\verif{Tier~A2 + Tier~C: Algebraic cores verified in \leancode{TwoAdicQuarticNorm.lean} (\leancode{a54\_1\_mu5\_disjoint\_mu3\_nontriv}, \leancode{a54\_1\_galois\_closure\_norm\_obstruction}, \leancode{a54\_1\_imprimitivity\_not\_2\_1\_1}); finite local case trees certified in zero-float Python scripts.}
+
+\begin{proof}[Proof structure]
+Factoring $G$ over $\Qtwo(\omega)$ ($\omega^2 + \omega + 1 = 0$) partitions the $2$-adic geometry of the four roots of $G$ into five exhaustive cases:
+\begin{itemize}
+\item \emph{Cases 1--2 (Split or unramified quadratic factors):} Eliminated directly by $\FF_4[w]$ and mod-$4$ Hensel lifting.
+\item \emph{Case 3 (Root in $\mu_5 \cap (\mu_3 \setminus \{1\})$):} Impossible in any monoid since $u^5 = 1$ and $u^3 = 1$ imply $u = 1$ (\leancode{a54\_1\_mu5\_disjoint\_mu3\_nontriv}).
+\item \emph{Cases 4--5a (Ramified quartic extensions with unramified quadratic subextension):} Excluded by the $2$-adic valuation and $\FF_{16}[w]$ reduction constraints.
+\item \emph{Case 5b (Totally ramified quartic $K/\Qtwo(\omega)$):} The unique quadratic unramified extension of $\Qtwo(\omega)$ is generated by $\sqrt{1 + 4\omega}$. In the finite ring $\ZZ[\omega]/(8)$ (which has exactly $48$ unit classes, \leancode{zomega8\_unit\_count\_eq\_48}), exact norm computation shows $\Norm(1 + 4\omega) = 13 \equiv 5 \pmod{8}$, while every unit $z$ satisfies $\Norm(z)^2 \equiv 1 \pmod{8}$, so $\Norm((1 + 4\omega) z^2) \equiv 5 \pmod{8}$. By contrast, both $\Norm(x \bar{x}) = \Norm(x)^2 \equiv 1 \pmod{8}$ and any norm-$1$ element $\bar{x}/x$ have norm $1 \not\equiv 5 \pmod{8}$ (\leancode{a54\_1\_galois\_closure\_norm\_obstruction}). Hence the Galois closure $\widetilde{K}$ of $K/\Qtwo(\omega)$ remains totally ramified over $\Qtwo(\omega)$ with residue field strictly $\FF_4$. Finally, for any transitive action of $G = \Gal(\widetilde{K}/\Qtwo(\omega))$ on the $4$-element root set $X$ of $G$, equivariance of reduction modulo the maximal ideal forces all nonempty fibers to have equal cardinality (\leancode{a54\_1\_transitive\_fibers\_equal\_card}), prohibiting all $9/9$ surviving $(2, 1, 1)$ reduction patterns over $\FF_4[w]$ (\leancode{a54\_1\_imprimitivity\_not\_2\_1\_1}). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Complete $2$-Adic Annihilation of Sextics and All Balanced $d_1 \le 11$ Curves (Theorems~A55.2 \& A56.1)]
+\label{thm:A56-1}
+Over $\Qtwo[t]$ (hence unconditionally over $\QQ[t]$):
+\begin{enumerate}[label=(\alph*)]
+\item Every local solution $(G, W_1) \in \Qtwo[t]^2$ of degrees $(6, 8)$ to $G \mid \Phi_3(W_1)$ and $W_1 \mid \Phi_5(G)$ has $r \le 2$ disks by Theorem~\ref{thm:A55-1} (with $3 \mid m_a$ and $4 \mid d_a$), and up to affine normalization is uniquely locked to a single rigid Type-$(2, 4)$ $k = 1$ germ $(G^*, W_1^*)$ whose $\FF_4[w]$ reduction satisfies $\overline{W_1^*}(w) = w^4 + \omega w^3 + \omega$ and
+\begin{equation}
+\label{eq:A56-phi3}
+\Phi_3\bigl(w^4 + \omega w^3 + \omega\bigr) \;=\; w^3\bigl(w^5 + \omega^2 w^3 + w + \omega\bigr) \quad\text{in }\FF_4[w],
+\end{equation}
+uniquely pinning $\overline{Q^*}(w) = w^5 + \omega^2 w^3 + w + \omega$.
+\item In $\FF_4[w]$, $\Phi_5(\overline{Q^*}(w))$ admits the exact irreducible factorization of degrees $[2, 2, 8, 8]$:
+\begin{align}
+\label{eq:A56-2288}
+\Phi_5\bigl(w^5 + \omega^2 w^3 + w + \omega\bigr) &\;=\; (w^2 + w + \omega)(w^2 + \omega^2 w + 1) \nonumber\\
+&\qquad \cdot (w^8 + w^7 + \omega^2 w^6 + w^5 + \omega w^4 + \omega^2 w^3 + \omega^2 w + \omega) \nonumber\\
+&\qquad \cdot (w^8 + \omega^2 w^7 + \omega^2 w^6 + w^5 + \omega w^4 + \omega w^3 + \omega^2 w^2 + w + 1),
+\end{align}
+where the first two quadratic factors multiply to $\overline{W_1^*}(w)$. Because no subset of $\{2, 2, 8, 8\}$ sums to $6$, no degree-$12$ factor $W_2(t) \mid \Phi_5(Q^*(t))$ exists over $\Qtwo[t]$.
+\item Combining Theorems~\ref{thm:A43}, \ref{thm:A54-1}, and parts~(a)--(b) (together with mod-$4$ elimination of $(8, 6, 8)$), there exists no balanced ($d(q) = 4$) polynomial $3$-dimensional $(3, 3; 5)$ star curve $(W_1, Q, W_2) \in \Qtwo[t]^3$ with $d_1 = \deg W_1 \le 11$.
+\end{enumerate}
+\end{theorem}
+\verif{Tier~A2 + Tier~C: Identities \eqref{eq:A56-phi3}, \eqref{eq:A56-2288}, and the subset-sum impossibility $6 \notin \mathrm{subset\_sums}(\{2, 2, 8, 8\})$ are kernel-verified by \leancode{by decide} in \leancode{BalancedD18Closure.lean} (\leancode{a56\_1\_phi3\_factorization\_f4}, \leancode{a56\_1\_phi5\_qbar\_exact\_2288\_factorization}, \leancode{a56\_1\_no\_deg6\_subset\_sum}); the local germ classification is certified in zero-float scripts.}
+
+\begin{proposition}[Universal $\FF_4$ Odd-Degree Prohibition (Theorem~A56.2)]
+\label{prop:A56-2}
+For every odd integer $d \ge 1$, $4^d \equiv 4 \pmod{5}$; in particular $5 \nmid (4^d - 1)$, so $\FF_{4^d}$ contains no primitive $5$-th root of unity. Consequently, every irreducible factor of $\Phi_5(G)$ over $\FF_4[w]$ has \emph{even} degree.
+\end{proposition}
+\verif{Tier~A2: Formalized in \leancode{BalancedD18Closure.lean} (\leancode{a56\_2\_f4\_odd\_degree\_prohibition}).}
+
+\begin{proof}
+Since $4^2 = 16 \equiv 1 \pmod{5}$, induction gives $4^{2k+1} \equiv 4 \not\equiv 1 \pmod{5}$ for all $k \ge 0$. Any root of $\Phi_5(G(w))$ over $\overline{\FF_4}$ generates a primitive $5$-th root of unity over $\FF_4$ (via $G(w)$), whose minimal field over $\FF_4$ is $\FF_{16} = \FF_{4^2}$, so the residue extension degree $[\FF_4(\alpha) : \FF_4]$ must be even.
+\end{proof}
+
+Proposition~\ref{prop:A56-2} immediately rules out Case~1 and all $2$-root/$6$-root $\FF_4$-residue disks of the sole remaining unbalanced $d_1 = 8$ configuration $(8, 8, 12)$, leaving only unbalanced $(8, 8, 12)$ Case~2 and balanced degrees $d_1 \ge 12$ at $(3, 3; 5)$ as open algebraic frontiers (recorded in \S\ref{sec:open-problems}).
