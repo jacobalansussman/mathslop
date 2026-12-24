@@ -1,0 +1,171 @@
+--- a/papers/odd-perfect-numbers/13-Gemini-Synthesis/lean/OddPerfect/Paper/UniversalDigraphEngine.lean
++++ b/papers/odd-perfect-numbers/13-Gemini-Synthesis/lean/OddPerfect/Paper/UniversalDigraphEngine.lean
+@@ -491,7 +491,7 @@
+ 
+ def E_rec {V : Type*} [Fintype V] (e : V → V → ℕ) (h : V → ℚ) : ℕ → V → ℚ
+   | 0, v => -h v
+-  | k + 1, v => -h v + ∑ u : V, max 0 ((e u v : ℚ) * h v + E_rec e h k u)
++  | k + 1, v => -h v + ∑ u : V, if 0 < e u v then max 0 ((e u v : ℚ) * h v + E_rec e h k u) else 0
+ 
+ def g_rec {V : Type*} [Fintype V] (e : V → V → ℕ) (h : V → ℚ) (k : ℕ) (v : V) : ℚ :=
+   h v + E_rec e h k v
+@@ -528,11 +528,7 @@
+     rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun v _ => ?_
+     simp only [g_rec, E_rec, add_neg_cancel_left, Finset.mul_sum]
+     refine Finset.sum_congr rfl fun u _ => ?_
+-    by_cases he : 0 < e u v
+-    · rw [if_pos he, sub_eq_add_neg]
+-    · have hz : e u v = 0 := by omega
+-      rw [if_neg he, hz]; simp only [Nat.cast_zero, zero_mul, zero_add]
+-      rw [max_eq_left (by linarith only [hh u] : -h u ≤ 0), mul_zero]
++    by_cases he : 0 < e u v <;> simp [he, sub_eq_add_neg]
+   rw [hL]
+   have hexp : (∑ u : V, ∑ v : V, if 0 < e u v then h v * max 0 ((e u v : ℚ) * h v - h u) else 0) =
+       (1 / 2 : ℚ) * (∑ u : V, ∑ v : V, if 0 < e u v then h v * |(e u v : ℚ) * h v - h u| else 0) +
+@@ -565,7 +561,12 @@
+   have hg_nn : ∀ u, 0 ≤ g_rec e h j u := fun u => by
+     cases j with
+     | zero => simp [g_rec, E_rec]
+-    | succ k => simp only [g_rec, E_rec, add_neg_cancel_left]; exact Finset.sum_nonneg fun _ _ => le_max_left 0 _
++    | succ k =>
++      simp only [g_rec, E_rec, add_neg_cancel_left]
++      refine Finset.sum_nonneg fun w _ => ?_
++      split
++      · exact le_max_left 0 _
++      · exact le_rfl
+   have hg_le : ∀ u, g_rec e h j u ≤ (5 / 4 : ℚ) * h u := fun u => by
+     have := hcap u; dsimp only [g_rec]; linarith only [this]
+   have hstep : ∑ u : V, ∑ v : V, (if 0 < e u v then h v * ((e u v : ℚ) * h v + g_rec e h j u - h u) else 0) ≤
+@@ -574,11 +575,11 @@
+     simp only [g_rec, E_rec, add_neg_cancel_left, Finset.mul_sum]
+     refine Finset.sum_le_sum fun u _ => ?_
+     by_cases he0 : 0 < e u v
+-    · rw [if_pos he0]
++    · simp only [if_pos he0]
+       exact mul_le_mul_of_nonneg_left (by
+         have hEq : (e u v : ℚ) * h v + (h u + E_rec e h j u) - h u = (e u v : ℚ) * h v + E_rec e h j u := by ring
+         rw [hEq]; exact le_max_right 0 _) (le_of_lt (hh v))
+-    · rw [if_neg he0]; exact mul_nonneg (le_of_lt (hh v)) (le_max_left 0 _)
++    · simp [he0]
+   have hco := coarea_zero e d h hout hin
+   have hdiff : ∑ u : V, ∑ v : V, (if 0 < e u v then h v * ((e u v : ℚ) * h v + g_rec e h j u - h u) else 0) -
+       ∑ u : V, ∑ v : V, (e u v : ℚ) * h v * (h v - h u) =
+@@ -670,7 +671,7 @@
+ /-- Recursive excess potential with open-subcore incoming boundary supply `s_in v ≥ 0`. -/
+ def E_rec_bdy {V : Type*} [Fintype V] (e : V → V → ℕ) (h s_in : V → ℚ) : ℕ → V → ℚ
+   | 0, v => -h v
+-  | k + 1, v => -h v + s_in v + ∑ u : V, max 0 ((e u v : ℚ) * h v + E_rec_bdy e h s_in k u)
++  | k + 1, v => -h v + s_in v + ∑ u : V, if 0 < e u v then max 0 ((e u v : ℚ) * h v + E_rec_bdy e h s_in k u) else 0
+ 
+ /-- Shifted non-negative potential `g_rec_bdy = h + E_rec_bdy` for an open subcore. -/
+ def g_rec_bdy {V : Type*} [Fintype V] (e : V → V → ℕ) (h s_in : V → ℚ) (k : ℕ) (v : V) : ℚ :=
+@@ -697,7 +698,7 @@
+       ∑ u : V, ∑ v : V, if 0 < e u v then h v * max 0 ((e u v : ℚ) * h v - h u) else 0 := by
+     have hsplit : ∑ v : V, h v * g_rec_bdy e h s_in 1 v =
+         (∑ v : V, h v * s_in v) +
+-        ∑ v : V, h v * (∑ u : V, max 0 ((e u v : ℚ) * h v - h u)) := by
++        ∑ v : V, h v * (∑ u : V, if 0 < e u v then max 0 ((e u v : ℚ) * h v - h u) else 0) := by
+       rw [← Finset.sum_add_distrib]
+       refine Finset.sum_congr rfl fun v _ => ?_
+       simp only [g_rec_bdy, E_rec_bdy, sub_eq_add_neg]; ring
+@@ -705,11 +706,7 @@
+     refine Finset.sum_congr rfl fun v _ => ?_
+     rw [Finset.mul_sum]
+     refine Finset.sum_congr rfl fun u _ => ?_
+-    by_cases he : 0 < e u v
+-    · rw [if_pos he]
+-    · have hz : e u v = 0 := by omega
+-      rw [if_neg he, hz]; simp only [Nat.cast_zero, zero_mul, zero_sub]
+-      rw [max_eq_left (by linarith only [hh u] : -h u ≤ 0), mul_zero]
++    by_cases he : 0 < e u v <;> simp [he]
+   rw [hL]
+   have hexp : (∑ u : V, ∑ v : V, if 0 < e u v then h v * max 0 ((e u v : ℚ) * h v - h u) else 0) =
+       (1 / 2 : ℚ) * (∑ u : V, ∑ v : V, if 0 < e u v then h v * |(e u v : ℚ) * h v - h u| else 0) +
+@@ -758,8 +755,12 @@
+     cases j with
+     | zero => simp [g_rec_bdy, E_rec_bdy]
+     | succ k =>
+-      have hsum : 0 ≤ ∑ w : V, max 0 ((e w u : ℚ) * h u + E_rec_bdy e h s_in k w) :=
+-        Finset.sum_nonneg fun _ _ => le_max_left 0 _
++      have hsum : 0 ≤ ∑ w : V, if 0 < e w u then
++          max 0 ((e w u : ℚ) * h u + E_rec_bdy e h s_in k w) else 0 := by
++        refine Finset.sum_nonneg fun w _ => ?_
++        split
++        · exact le_max_left 0 _
++        · exact le_rfl
+       have hsi := hs_in u
+       dsimp only [g_rec_bdy, E_rec_bdy]; linarith
+   have hg_le : ∀ u, g_rec_bdy e h s_in j u ≤ (1 + η) * h u := fun u => by
+@@ -769,7 +770,7 @@
+       ∑ v : V, h v * g_rec_bdy e h s_in (j + 1) v := by
+     have hrhs : ∑ v : V, h v * g_rec_bdy e h s_in (j + 1) v =
+         (∑ v : V, h v * s_in v) +
+-        ∑ v : V, h v * (∑ u : V, max 0 ((e u v : ℚ) * h v + E_rec_bdy e h s_in j u)) := by
++        ∑ v : V, h v * (∑ u : V, if 0 < e u v then max 0 ((e u v : ℚ) * h v + E_rec_bdy e h s_in j u) else 0) := by
+       rw [← Finset.sum_add_distrib]
+       refine Finset.sum_congr rfl fun v _ => ?_
+       dsimp only [g_rec_bdy, E_rec_bdy]; ring
+@@ -777,12 +778,12 @@
+     rw [Finset.sum_comm]; refine Finset.sum_le_sum fun v _ => ?_
+     rw [Finset.mul_sum]; refine Finset.sum_le_sum fun u _ => ?_
+     by_cases he0 : 0 < e u v
+-    · rw [if_pos he0]
++    · simp only [if_pos he0]
+       exact mul_le_mul_of_nonneg_left (by
+         have hEq : (e u v : ℚ) * h v + (h u + E_rec_bdy e h s_in j u) - h u =
+             (e u v : ℚ) * h v + E_rec_bdy e h s_in j u := by ring
+         dsimp only [g_rec_bdy]; rw [hEq]; exact le_max_right 0 _) (le_of_lt (hh v))
+-    · rw [if_neg he0]; exact mul_nonneg (le_of_lt (hh v)) (le_max_left 0 _)
++    · simp [he0]
+   have hco := coarea_bdy e d h q_out q_in ε hout hin
+   have hdiff : ∑ u : V, ∑ v : V, (if 0 < e u v then h v * ((e u v : ℚ) * h v + g_rec_bdy e h s_in j u - h u) else 0) -
+       ∑ u : V, ∑ v : V, (e u v : ℚ) * h v * (h v - h u) =
+--- a/papers/odd-perfect-numbers/13-Gemini-Synthesis/lean/PrimeGraphJ1Patch.lean
++++ b/papers/odd-perfect-numbers/13-Gemini-Synthesis/lean/PrimeGraphJ1Patch.lean
+@@ -87,6 +87,46 @@
+   have hc : (m : ℤ) * (c / m : ℤ) + (c % m : ℤ) = (c : ℤ) := by exact_mod_cast Nat.div_add_mod c m
+   have hm : (a % m : ℤ) = (c % m : ℤ) := by exact_mod_cast h
+   linear_combination -ha + hc + hm
++
++
++/-- First-order obstruction for the LR pattern. In the intended use
++    Z = u^i, L = a+1, b = a-1, C = (x-1)y and D = b*C-L.
++    The integer size bounds are separate arithmetic obligations. -/
++theorem lr_predecessor_obstruction {w n L b D : ℕ} {Z x C : ℤ}
++    (hw : Nat.Prime w) (hn : ¬ w ∣ n)
++    (hZ : (w : ℤ)^2 ∣ Z ^ n - 1)
++    (hx : x ^ L = 1 + C * (w : ℤ))
++    (hS : (w : ℤ)^2 ∣ Z * x ^ b - (1 + (w : ℤ)))
++    (hD : (D : ℤ) = (b : ℤ) * C - (L : ℤ))
++    (hpos : 0 < D) (hsmall : D < w) : False := by
++  have ha := dvd_pow_sub_pow hS (n * L)
++  have hb : (w : ℤ)^2 ∣ (1 + (w : ℤ)) ^ (n * L) -
++      (1 + ((n * L : ℕ) : ℤ) * (w : ℤ)) := by
++    simpa only [one_mul, mul_one] using one_add_mul_pow_sub_dvd_sq 1 (w : ℤ) (n * L)
++  have hc : (w : ℤ)^2 ∣ (x ^ L) ^ (b * n) -
++      (1 + ((b * n : ℕ) : ℤ) * C * (w : ℤ)) := by
++    rw [hx]
++    exact one_add_mul_pow_sub_dvd_sq _ _ _
++  have hd := dvd_pow_sub_one hZ L
++  have hp : (Z * x ^ b) ^ (n * L) = (Z ^ n) ^ L * (x ^ L) ^ (b * n) := by
++    rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_mul]
++    rw [show b * (n * L) = L * (b * n) by ring]
++  rw [hp] at ha
++  obtain ⟨i, hi⟩ := ha
++  obtain ⟨j, hj⟩ := hb
++  obtain ⟨k, hk⟩ := hc
++  obtain ⟨m, hm⟩ := hd
++  have hmul : ((n * D : ℕ) : ℤ) * (w : ℤ) =
++      ((w : ℤ) * (i + j - k - (x ^ L) ^ (b * n) * m)) * (w : ℤ) := by
++    push_cast at hj hk ⊢
++    rw [hD]
++    linear_combination hi + hj - hk - (x ^ L) ^ (b * n) * hm
++  have hwdiv : (w : ℤ) ∣ ((n * D : ℕ) : ℤ) :=
++    ⟨_, mul_right_cancel₀ (Int.natCast_ne_zero.mpr hw.ne_zero) hmul⟩
++  have hwD := (hw.dvd_mul.mp (Int.natCast_dvd_natCast.mp hwdiv)).resolve_left hn
++  exact (not_le_of_gt hsmall) (Nat.le_of_dvd hpos hwD)
++
++#print axioms lr_predecessor_obstruction
+ 
+ /-- **Page 6 Line 168 `j = 1` Patch (Divisibility Form)**: Kills `j = 1` for arbitrary `r = h_{tb} ≥ 0`. -/
+ theorem prime_graph_page6_j1_impossible {v z t b n_b r : ℕ}
