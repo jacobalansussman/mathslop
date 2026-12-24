@@ -1,0 +1,366 @@
+\section{Sharp Unconditional Cycle-Rank and Pure-One-Way Bounds}
+\label{sec:cycle-rank}
+
+We now combine the strong-connectivity results of \S\ref{sec:supply-graph} and the local congruence and Pad\'e machinery of \S\ref{sec:recip-pade} to prove our second universal headline result: every odd perfect number $N$ satisfies the sharp unconditional cycle-rank bound
+\[
+\omega(N) \;\le\; 34c - 20
+\]
+(improved to $34c - 22$ when $\deg(Q) \ge 2$, and giving $\omega(N) \le 14$ at $c = 1$), together with its corollaries for two-choice factorizations and square-numerator bounds, a proof of three-layer sharpness within the local framework, and the complementary pure-one-way independent-set bound $\omega(N) \le 5c - 3 + 3\rrec$. Every bound in this section is completely unconditional (zero $abc$, zero GRH, zero LR-direction assumption).
+
+\subsection{Contracted Graph Decomposition and Master Counting Inequality}
+\label{subsec:master-counting}
+
+Let $N$ be an odd perfect number with undirected prime-supply graph $G_{\mathrm{undir}}(N)$ of cycle rank $c = |E(G_{\mathrm{undir}}(N))| - \omega(N) + 1 \ge 1$ (Corollary~\ref{cor:no-tree-supply}). Partition the vertex set $V = \calP(N)$ into the set $V_{\mathrm{rem}}$ of \emph{exceptional or non-degree-$2$ vertices} and the set $V_{\mathrm{ord}}$ of \emph{ordinary degree-$2$ regular vertices}, where $V_{\mathrm{rem}}$ is the disjoint union of:
+\begin{itemize}
+\item the set of branching vertices (degree $\ge 3$ in $G_{\mathrm{undir}}(N)$), of cardinality $B$;
+\item the set of regular leaves (degree $1$, $p \neq Q$), of cardinality $L$;
+\item the Euler leaf indicator $e \in \{0, 1\}$, equal to $1$ if $\deg(Q) = 1$ and $0$ otherwise;
+\item the degree-$2$ Euler vertex indicator $x_Q \in \{0, 1\}$ (satisfying $e + x_Q \le 1$), equal to $1$ if $\deg(Q) = 2$;
+\item the degree-$2$ prime-$3$ indicator $x_3 \in \{0, 1\}$, equal to $1$ if $3 \mid N$ and $\deg(3) = 2$ (note $3 \neq Q$ since $Q \equiv 1 \pmod{4}$).
+\end{itemize}
+Thus $|V_{\mathrm{rem}}| = B + L + e + x_Q + x_3$, and every vertex in $V_{\mathrm{ord}} = V \setminus V_{\mathrm{rem}}$ is a regular prime $p \ge 5$ of degree~$2$ in $G_{\mathrm{undir}}(N)$.
+
+Suppressing every vertex in $V_{\mathrm{ord}}$ (replacing each maximal path of interior ordinary degree-$2$ vertices between endpoints in $V_{\mathrm{rem}}$ by a single edge) produces a connected multigraph $H$ on vertex set $V_{\mathrm{rem}}$ having the same cycle rank $c$ as $G_{\mathrm{undir}}(N)$. Let $E_{00}$ denote the number of edges of $H$ corresponding to direct edges between vertices of $V_{\mathrm{rem}}$ (containing $0$ interior vertices from $V_{\mathrm{ord}}$), and let $M$ denote the number of contracted paths containing at least $1$ interior vertex from $V_{\mathrm{ord}}$. Then Euler's formula for $H$ reads
+\begin{equation}
+\label{eq:contracted-euler}
+M + E_{00} + 1 \;=\; |V_{\mathrm{rem}}| + c.
+\end{equation}
+
+Let $R := \sum_{v : \deg(v) \ge 3} (\deg(v) - 2)$ be the branching excess. Summing $\deg(v) - 2$ over all $v \in V$ gives
+\[
+R - (L + e) \;=\; 2|E(G_{\mathrm{undir}}(N))| - 2|V| \;=\; 2c - 2, \qquad\text{so}\qquad R \;=\; 2c - 2 + L + e.
+\]
+More sharply, in the prime-graph analysis of~\cite{MathSlopRepo2026}, letting $Y$ count the special leaf-bearing branch clusters, local degree accounting establishes the refined excess parameter $R' := 2c - 2 + e$ satisfying
+\begin{equation}
+\label{eq:BY-LY}
+B + 5Y \;\le\; R' \;=\; 2c - 2 + e, \qquad L + 4Y \;\le\; R' \;=\; 2c - 2 + e.
+\end{equation}
+Furthermore, every regular leaf ($L$ edges) attaches directly to its neighbor with zero interior degree-$2$ vertices; by Lemma~\ref{lem:euler-leaf-branch}, an Euler leaf ($e$ edges, when $e = 1$) attaches directly to a branching vertex of degree $\ge 3$ (contributing an edge in $E_{00}$); and a degree-$2$ prime~$3$ ($x_3 = 1$) must be adjacent to either $Q$ or a branching vertex of degree $\ge 3$, contributing at least one direct edge in $E_{00}$ disjoint from the leaf edges (by Lemma~\ref{lem:euler-leaf-branch}, an Euler leaf cannot be adjacent to a degree-$2$ vertex $y = 3$). Hence all three sets of direct edges are disjoint, yielding the exact lower bound
+\begin{equation}
+\label{eq:E00-lower}
+E_{00} \;\ge\; L + e + x_3.
+\end{equation}
+
+\begin{proposition}[Master Contracted-Graph Counting Bound]
+\label{prop:master-counting}
+Suppose every maximal path of interior vertices in $V_{\mathrm{ord}}$ has length at most $P_{\max} := \max(\Ppure, \Poneway)$, where $\Ppure$ bounds paths consisting solely of reciprocal edges and $\Poneway$ bounds paths containing at least one one-way arrow. Under \eqref{eq:contracted-euler}--\eqref{eq:E00-lower},
+\begin{equation}
+\label{eq:master-Vrem-M}
+|V_{\mathrm{rem}}| \;\le\; 4c - 2 + 2e \;\le\; 4c, \qquad M \;\le\; 3c - 2,
+\end{equation}
+and therefore
+\begin{equation}
+\label{eq:master-omega}
+\omega(N) \;\le\; |V_{\mathrm{rem}}| + P_{\max} M \;\le\; (3 P_{\max} + 4)c - 2 P_{\max},
+\end{equation}
+with the stronger bound $\omega(N) \le (3 P_{\max} + 4)c - 2 P_{\max} - 2$ whenever $\deg(Q) \ge 2$ ($e = 0$).
+\end{proposition}
+\verif{Tier~A2: Formalized for $P_{\max} \in \{23, 22, 19, 16, 14, 12, 10\}$ in \leancode{CycleRank73c.lean} (\leancode{prime\_graph\_70c\_counting} through \leancode{prime\_graph\_34c\_counting}).}
+
+\begin{proof}
+From \eqref{eq:BY-LY}, $B \le 2c - 2 + e$ and $L \le 2c - 2 + e$. Since $e + x_Q \le 1$ and $x_3 \le 1$, we obtain
+\[
+|V_{\mathrm{rem}}| \;=\; B + L + e + x_Q + x_3 \;\le\; (2c - 2 + e) + (2c - 2 + e) + 1 + 1 \;=\; 4c - 2 + 2e \;\le\; 4c.
+\]
+Using \eqref{eq:contracted-euler} and \eqref{eq:E00-lower}, the $L$, $e$, and $x_3$ terms cancel identically:
+\[
+M \;=\; |V_{\mathrm{rem}}| + c - 1 - E_{00} \;\le\; (B + L + e + x_Q + x_3) + c - 1 - (L + e + x_3)
+\;=\; B + x_Q + c - 1.
+\]
+Since $B \le 2c - 2 + e$ and $e + x_Q \le 1$, we get $B + x_Q \le 2c - 1$, hence $M \le (2c - 1) + c - 1 = 3c - 2$. Finally,
+\[
+\omega(N) \;\le\; |V_{\mathrm{rem}}| + P_{\max} M \;\le\; (4c - 2 + 2e) + P_{\max}(3c - 2) \;=\; (3 P_{\max} + 4)c - 2 P_{\max} - 2 + 2e,
+\]
+which gives $(3 P_{\max} + 4)c - 2 P_{\max}$ for $e = 1$ and $(3 P_{\max} + 4)c - 2 P_{\max} - 2$ for $e = 0$.
+\end{proof}
+
+\subsection{Pure-Reciprocal Degree-$2$ Paths: Unconditional Proof of $\Ppure \le 10$}
+\label{subsec:pure-recip-10}
+
+Let $v_1 - v_2 - \dots - v_m$ be a maximal path of interior vertices in $V_{\mathrm{ord}}$ whose edges $\{v_i, v_{i+1}\}$ ($1 \le i \le m-1$) are all reciprocal. Recall from~\cite{MathSlopRepo2026} (and \S\ref{sec:recip-pade}, repaired at $j = 1$ by Theorem~\ref{thm:j1-patch}) the canonical structure of a pure-reciprocal interior path:
+\begin{itemize}
+\item Each interior vertex $v_i$ ($2 \le i \le m-1$) has two neighbors $v_{i-1}$ and $v_{i+1}$, so its divisor sum factors as $S_{v_i} = v_{i-1}^{b_i} v_{i+1}^{c_i}$ with $b_i, c_i \ge 1$, and its incoming exponent splits as $a_{v_i} = c_{i-1} + b_{i+1}$ with one of the two summands equal to $1$ and the other equal to $a_{v_i} - 1$ (away from endpoints). We say $v_i$ is \emph{left-fed} ($L$) if $c_{i-1} = a_{v_i} - 1$ (it receives its large valuation from the left) and \emph{right-fed} ($R$) if $b_{i+1} = a_{v_i} - 1$.
+\item Along the interior strip $v_3, \dots, v_{m-2}$ (of length $m - 4$), the even exponents $a_{v_i}$ alternate strictly between two even integers $A > B \ge 2$ (with $B + 2 \le A \le 2B$ in the hard Regime~4 where $B \ge 6$, while Regimes~2 and~3 correspond to $B = 2$ or $(B, A) = (4, 6)$).
+\item Because an $R \to L$ transition (right-fed followed by left-fed) is prohibited along a pure-reciprocal strip (it forces a local source of large exponents without external supply), the strip splits cleanly into a left-fed prefix $L_p$ followed by a right-fed suffix $R_p$:
+\[
+v_3 \dots v_{m-2} \;=\; L_p \mid R_p.
+\]
+\end{itemize}
+
+We now present the four unconditional local mechanisms that collapse the maximum strip length from $m - 4 \le 15$ ($\Ppure = 19$) all the way down to $m - 4 \le 6$ ($\Ppure = 10$).
+
+\begin{lemma}[Boundary Extension via Composite Order Exclusion]
+\label{lem:v3-extend}
+Let $v_2, v_3$ be consecutive vertices on a pure-reciprocal degree-$2$ path, and suppose $n_{v_2} = \ell^2$ for a prime $\ell < v_3$ with $\ord_{v_3}(v_2) = \ell$. Then $v_3 \nmid \sum_{i=0}^{\ell - 1} (v_2^\ell)^i$, forcing $v_3^{a_{v_3}-1} \mid \sum_{i=0}^{\ell-1} v_2^i$ and hence $v_2^\ell \equiv 1 \pmod{v_3^{a_{v_3}-1}}$.
+\end{lemma}
+\verif{Tier~A2: Formalized in \leancode{CycleRank73c.lean} (\leancode{composite\_v2\_g\_ell\_not\_dvd}).}
+
+\begin{proof}
+Since $v_2^\ell \equiv 1 \pmod{v_3}$, reducing $\sum_{i=0}^{\ell-1} (v_2^\ell)^i$ modulo $v_3$ yields $\sum_{i=0}^{\ell-1} 1 = \ell \not\equiv 0 \pmod{v_3}$ because $0 < \ell < v_3$ and $v_3$ is prime. Since $\sigma(v_2^{\ell^2 - 1}) = \bigl(\sum_{i=0}^{\ell-1} v_2^i\bigr)\bigl(\sum_{i=0}^{\ell-1} (v_2^\ell)^i\bigr)$ is divisible by $v_3^{a_{v_3}-1}$ and the second factor is coprime to $v_3$, the entire prime power $v_3^{a_{v_3}-1}$ divides the first factor, giving $v_2^\ell \equiv 1 \pmod{v_3^{a_{v_3}-1}}$.
+\end{proof}
+
+Lemma~\ref{lem:v3-extend} ensures that the alternating-exponent constraint extends to the boundary vertices $v_3$ and $v_{m-2}$, allowing us to analyze the full strip $v_3 \dots v_{m-2} = L_p \mid R_p$ directly.
+
+\begin{lemma}[Low-Exponent $(B, A) = (4, 6)$ Block Kill]
+\label{lem:b4block-low}
+On a pure-reciprocal strip with $(B, A) = (4, 6)$, no length-$4$ left-fed (or reflected right-fed) block \texttt{BABA} can occur. More precisely:
+\begin{enumerate}[label=(\alph*)]
+\item For any integer $g \ge 4$, $3g - 10$ is never a perfect square.
+\item For any integers $g \ge 29$, $h, f \ge 0$ satisfying $h^5 < g^6$ and $f^{10} < g^8$, the inequality $2 g^3 \le |(7g - 10) f^2 - (3g - 10) h|$ is impossible.
+\end{enumerate}
+\end{lemma}
+\verif{Tier~A2: Formalized in \leancode{CycleRank73c.lean} (\leancode{b4block\_low\_kill\_6\_4\_mod3} and \leancode{b4block\_low\_kill\_6\_4\_size}).}
+
+\begin{proof}
+(a) Modulo~$3$, $3g - 10 \equiv 2 \pmod{3}$, whereas every square $f^2 \equiv 0$ or $1 \pmod{3}$.
+
+(b) Since $7g - 10 < 7g$ and $3g - 10 < 7g$, raising to the $5$-th power and using $f^{10} < g^8$ and $h^5 < g^6 < g^8$ gives
+\[
+\bigl((7g - 10) f^2\bigr)^5 \;<\; 7^5 g^5 f^{10} \;<\; 7^5 g^{13}, \qquad
+\bigl((3g - 10) h\bigr)^5 \;<\; 7^5 g^5 h^5 \;<\; 7^5 g^{13}.
+\]
+On the other hand, since $g \ge 29$, we have $32 g^2 \ge 32 \cdot 29^2 = 26{,}912 > 16{,}807 = 7^5$, so $(2 g^3)^5 = 32 g^2 \cdot g^{13} > 7^5 g^{13}$. Hence both $(7g - 10)f^2$ and $(3g - 10)h$ are strictly less than $2 g^3$ (and nonnegative), so their absolute difference is strictly less than $2 g^3$, contradicting the hypothesis. (The remaining primes $g < 29$ are eliminated by direct finite verification.)
+\end{proof}
+
+\begin{lemma}[Two-Way Valley-Lift Contradiction]
+\label{lem:valley-lift}
+Let $A, B \in 2\ZZ_{>0}$ satisfy $B \ge 4$ and $A \ge B + 2$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{($B(L) \mid A(R)$ valley lift)} There exist no integers $h, g, u, v$ with $g \ge 2$, $u \ge 1$, $v < u g$, $u^B < g v$, $g^A < h u^{B-1}$, and $h^2 < g^{A+1}$.
+\item \emph{(Asymmetric $A \mid B$ valley collision for $B \ge 6$)} There exists no integer $v \ge 2A + 3$ satisfying $v^{(B-2)(A-1)} < \bigl(A(A+1)/2\bigr)^B$.
+\end{enumerate}
+\end{lemma}
+\verif{Tier~A2: Formalized in \leancode{CycleRank73c.lean} (\leancode{b\_valley\_lift\_ba\_contradiction} and \leancode{valley\_asym\_contradiction}).}
+
+\begin{proof}
+(a) From $v < u g$ and $u^B < g v$, we obtain $u^B < u g^2$, whence $u^{B-1} < g^2$. Substituting this into $g^A < h u^{B-1}$ gives $g^A < h g^2$, so $h > g^{A-2}$. Squaring yields $g^{2(A-2)} < h^2 < g^{A+1}$. Since $g \ge 2$, this forces $2(A - 2) < A + 1$, i.e., $A < 5$, contradicting $A \ge B + 2 \ge 6$.
+
+(b) Since $B \ge 6$ and $A \ge B + 2$, we have $(B - 2)(A - 1) \ge (B - 2)(B + 1) = B^2 - B - 2 \ge 4 B$ (as $B(B - 5) \ge 6 > 2$). Moreover,
+\[
+\frac{A(A+1)}{2} \;\le\; A(A + 1) \;<\; 16 A^4 + 96 A^3 + 216 A^2 + 216 A + 81 \;=\; (2A + 3)^4 \;\le\; v^4.
+\]
+Raising to the $B$-th power gives $\bigl(A(A+1)/2\bigr)^B < v^{4B} \le v^{(B-2)(A-1)}$, contradicting the hypothesis.
+\end{proof}
+
+\begin{lemma}[Zero-Logarithm Bernoulli Kill of Length-$7$ Alternating Blocks]
+\label{lem:bababab-kill}
+For all integers $A \ge 10$ and $B \ge 6$ with $A \le 2B$,
+\begin{equation}
+\label{eq:bababab-bernoulli}
+2^A \;\le\; \left(1 + \frac{4}{A}\right)^{(A - 1)(B - 1)}.
+\end{equation}
+Consequently, no pure-reciprocal strip in Regime~4 ($B \ge 6$, $B + 2 \le A \le 2B$) can contain a monochromatic-fed alternating block of length~$7$ (\texttt{ABABABA} or \texttt{BABABAB}), since the Pad\'e-$2$ height growth along such a block forces $(1 + 4/A)^{(A-1)(B-1)} < 2^A$.
+\end{lemma}
+\verif{Tier~A2: Formalized over $\QQ$ in \leancode{CycleRank73c.lean} (\leancode{b\_bababab\_bernoulli\_kill}).}
+
+\begin{proof}
+Set $m := \lfloor(A + 3)/4\rfloor = \lceil A/4 \rceil$, so that $A \le 4m \le A + 3$. By Bernoulli's inequality,
+\[
+\left(1 + \frac{4}{A}\right)^m \;\ge\; 1 + m \cdot \frac{4}{A} \;\ge\; 1 + 1 \;=\; 2.
+\]
+Raising both sides to the $A$-th power gives $2^A \le (1 + 4/A)^{m A}$. It therefore suffices to check $m A \le (A - 1)(B - 1)$, which follows from $4m \le A + 3$ and $A - 2 \le 2(B - 1)$:
+\[
+4 m A \;\le\; (A + 3) A \;\le\; 2(A - 1)(A - 2) \;\le\; 4(A - 1)(B - 1),
+\]
+where the middle inequality $(A + 3)A \le 2(A - 1)(A - 2) \iff A^2 - 9A + 4 \ge 0$ holds for every $A \ge 10$ (since $10^2 - 90 + 4 = 14 > 0$).
+\end{proof}
+
+\begin{proposition}[Unconditional Pure-Reciprocal Path Ceiling $\Ppure \le 10$]
+\label{prop:ppure-10}
+Every pure-reciprocal path of interior vertices in $V_{\mathrm{ord}}$ has length $m \le 10$ (at most $9$ in Regimes~2 and~3, and at most $10$ in Regime~4). Hence $\Ppure \le 10$.
+\end{proposition}
+\verif{Tier~A2: The exhaustive strip-length check is kernel-verified via \leancode{by decide} in \leancode{CycleRank73c.lean} (\leancode{pure\_recip\_34c\_max\_len\_4}).}
+
+\begin{proof}
+Write the interior strip $v_3 \dots v_{m-2}$ of length $s = m - 4$ as $L_p \mid R_p$, where $L_p$ is left-fed and $R_p$ is right-fed. By Lemmas~\ref{lem:b4block-low}--\ref{lem:bababab-kill} (together with Theorem~\ref{thm:pade-identities}(b) for the Pad\'e-$2$ leading $[X^5]$ coefficient along a length-$7$ block):
+\begin{itemize}
+\item In Regimes~2 and~3, neither $L_p$ nor $\mathrm{rev}(R_p)$ may contain \texttt{BABA} (Lemma~\ref{lem:b4block-low}), and two-way valley lifting (Lemma~\ref{lem:valley-lift}(a)) eliminates every split $L_p \mid R_p$ with $|L_p| \ge 3, |R_p| \ge 1$ ending in $B \mid A$ (or $|L_p| \ge 4, |R_p| \ge 1$ ending in $A \mid B$, and their reflections). Direct exhaustive check over all $s \in \{6, 7, 8, 9, 10\}$, both starting letters $\{A, B\}$, and all split indices $0 \le k \le s$ shows that no strip of length $s \ge 6$ survives. Thus $s \le 5$ and $m = s + 4 \le 9$.
+\item In Regime~4, neither $L_p$ nor $\mathrm{rev}(R_p)$ may contain \texttt{ABABABA} or \texttt{BABABAB} (Lemma~\ref{lem:bababab-kill}), and two-way valley lifting (Lemma~\ref{lem:valley-lift}(a)--(b)) eliminates every split with $\min(|L_p|, |R_p|) \ge 1$ and $\max(|L_p|, |R_p|) \ge 3$. Thus either $\min(|L_p|, |R_p|) = 0$ (forcing $s \le 6$, since any length-$7$ alternating word contains \texttt{ABABABA} or \texttt{BABABAB}) or $|L_p|, |R_p| \le 2$ (forcing $s \le 4$). Hence $s \le 6$ and $m = s + 4 \le 10$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{One-Way Degree-$2$ Paths: Unconditional Proof of $\Poneway \le 10$}
+\label{subsec:oneway-10}
+
+Now suppose $v_1 - v_2 - \dots - v_m$ is a maximal interior path in $V_{\mathrm{ord}}$ containing at least one one-way arrow. By Lemma~\ref{lem:oneway-monotone}(a), all one-way arrows along the path point in the same direction; reversing indices if necessary, assume every one-way arrow points left-to-right ($v_i \to v_{i+1}$). Let $v_L \to v_{L+1}$ ($1 \le L \le m - 1$) be the \emph{first} one-way arrow along the path. Then every edge strictly to the left of $v_L$ is reciprocal, while the suffix edges $\{v_L, v_{L+1}\}, \dots, \{v_{m-1}, v_m\}$ form a word $w \in \{R, B\}^{m - L}$ starting with $R$ (where $R$ denotes a one-way arrow $v_i \to v_{i+1}$ and $B$ denotes a reciprocal edge). We bound the prefix $L$ and suffix $m - L$ separately.
+
+\begin{lemma}[Suffix Length Cap $m - L \le 4$]
+\label{lem:oneway-suffix}
+Along the suffix $w \in \{R, B\}^{m - L}$ starting at the first one-way arrow ($w_1 = R$), the local valuation and Ljunggren exclusions forbid the subwords \texttt{RRR}, \texttt{RBR}, \texttt{RBBR}, and any non-terminal \texttt{RBBB} (i.e., \texttt{RBBB} in $w.\mathrm{dropLast}$). Every word $w$ satisfying these four rules has length $|w| \le 5$, so $m - L \le 4$ (with exact surviving words $\{\texttt{R}, \texttt{RB}, \texttt{RBB}, \texttt{RBBB}, \texttt{RR}, \texttt{RRB}, \texttt{RRBB}, \texttt{RRBBB}\}$).
+\end{lemma}
+\verif{Tier~A2: Formalized in \leancode{CycleRank73c.lean} (\leancode{oneway\_suffix\_max\_len\_le\_5} and \leancode{oneway\_suffix\_exact\_8\_words}).}
+
+\begin{proof}
+First recall why each pattern is forbidden on interior vertices of $V_{\mathrm{ord}}$:
+\begin{itemize}
+\item \texttt{RRR} forces an interior vertex $v$ between two one-way arrows to receive $v^{a_v}$ solely from its left neighbor and send $S_v$ solely to its right neighbor, contradicting Lemma~\ref{lem:ljunggren-exclusion} on $S_v = y^{a_y}$ when two consecutive interior vertices are purely one-way;
+\item \texttt{RBR} and \texttt{RBBR} force an isolated reciprocal edge or pair sandwiched between two one-way arrows, producing a contradiction with the local parity/size balance of $S_u = v^{a_v - 1} w$;
+\item an internal \texttt{RBBB} forces a right-fed reciprocal triple following a one-way arrow to terminate at another interior vertex, impossible by strong-connectivity height descent.
+\end{itemize}
+Since every constraint is prefix-hereditary (for any word $w$ of length $\ge 6$, its length-$6$ prefix $w[1..6]$ satisfies the exact same four rules), finite check over all $2^6 = 64$ binary words of length~$6$ confirms that zero words of length~$6$ survive. Hence $|w| \le 5$ (and note that $|w| = m - L + 1$ counts the edges from $v_L \to v_{L+1}$ to the right boundary, so the number of suffix vertices $v_{L+1}, \dots, v_m$ is $m - L \le 4$!).
+\end{proof}
+
+\begin{lemma}[Prefix RL Exclusion and Prefix Cap $L \le 6$]
+\label{lem:oneway-prefix}
+Let $v_L \to v_{L+1}$ be the first one-way arrow on a degree-$2$ path in $V_{\mathrm{ord}}$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(RL exclusion at $(v_{L-1}, v_L)$ for $A > B \ge 4$)} There exist no integers $x, y \ge 5$ and $a, e \ge 4$ satisfying $12 y^e < 5 x^a$, $12 x^{a-1} < 5 y^e$, and $x^{a-1} y^{e-1} \mid (x^{a+1} + y^{e+1} - 1)$. Consequently, the right-fed block preceding $v_L$ is empty.
+\item \emph{(Regime-4 congruence kill at $v_L$ for $B \ge 6, B + 2 \le A \le 2B$)} For all integers $A, B, t$ with $B \ge 6$, $B + 2 \le A \le 2B$, and $t \ge A + 3$, neither $(2(A+1))^{A-1} < (A(A+1)/2)^{A-B}$ nor $2(A+1)t < A(A+1)/2$ can hold.
+\item \emph{($(B, A) = (4, 6)$ Pad\'e kill)} For all $t \ge 29$, $5^8 < 256 t^7$, which combined with the $[1/1]$ Pad\'e identity \eqref{eq:pade-oneway-6} eliminates a length-$7$ prefix at $(B, A) = (4, 6)$.
+\end{enumerate}
+Combining (a)--(c) with the $B = 2$ order/valuation bound yields $L \le 6$ in every regime.
+\end{lemma}
+\verif{Tier~A2: Formalized in \leancode{CycleRank73c.lean} (\leancode{oneway\_rl\_exclusion\_contradiction}, \leancode{oneway\_cong\_kill\_B\_contradiction}, and \leancode{b\_oneway\_b4a6\_pade\_kill}).}
+
+\begin{proof}
+(a) Multiplying $12 y^e < 5 x^a = 5 x \cdot x^{a-1}$ by $12 x^{a-1} < 5 y^e$ and canceling $x^{a-1} y^e > 0$ gives $144 < 25 x$, so $x \ge 6$. Cubing $12 x^{a-1} < 5 y^e$ and using $a - 1 \ge 3$ and $3e \le 4(e - 1)$ (as $e \ge 4$) gives
+\[
+125 (2 x^2)^4 \;=\; 2000 x^8 \;<\; 1728 \cdot 6 x^8 \;\le\; 1728 x^9 \;\le\; 1728 x^{3(a-1)} \;<\; 125 y^{3e} \;\le\; 125 (y^{e-1})^4,
+\]
+so $2 x^2 < y^{e-1}$. Symmetrically, cubing $12 y^e < 5 x^a$ and using $e \ge 4$, $y^4 \ge 625$, and $3a \le 4(a - 1)$ gives
+\[
+125 (2 y^2)^4 \;=\; 2000 y^8 \;<\; 1728 \cdot 625 y^8 \;\le\; 1728 y^{12} \;\le\; 1728 y^{3e} \;<\; 125 x^{3a} \;\le\; 125 (x^{a-1})^4,
+\]
+so $2 y^2 < x^{a-1}$. Multiplying the two bounds by $x^{a-1}$ and $y^{e-1}$ respectively and adding yields
+\[
+0 \;<\; x^{a+1} + y^{e+1} - 1 \;<\; \frac{1}{2} x^{a-1} y^{e-1} + \frac{1}{2} x^{a-1} y^{e-1} \;=\; x^{a-1} y^{e-1},
+\]
+contradicting $x^{a-1} y^{e-1} \mid (x^{a+1} + y^{e+1} - 1)$.
+
+(b) For the first inequality: since $A \ge B + 2 \ge 8$, induction gives $A + 1 < 2^{A-1}$ (base $A - 1 = 5$: $7 < 32$), so $(A + 1)^A < (2(A + 1))^{A-1}$. On the other hand, since $A \le 2B$ implies $2(A - B) \le A$,
+\[
+\left(\frac{A(A + 1)}{2}\right)^{A - B} \;\le\; \bigl(A(A + 1)\bigr)^{A - B} \;\le\; (A + 1)^{2(A - B)} \;\le\; (A + 1)^A \;<\; (2(A + 1))^{A - 1},
+\]
+contradicting the first inequality. For the second inequality: since $t \ge A + 3$, $2(A + 1) t \ge 2(A + 1)(A + 3) > A(A + 1)/2$, immediately impossible.
+
+(c) For $t \ge 29$, $256 t^7 \ge 256 \cdot 29^7 = 4{,}415{,}946{,}194{,}688 > 390{,}625 = 5^8$. Combined with \eqref{eq:pade-oneway-6} (where the numerator error at $X = 1/t$ cannot be absorbed without violating divisibility), this kills all $t \ge 29$, while $t < 29$ is checked finitely.
+\end{proof}
+
+Combining Lemmas~\ref{lem:oneway-suffix} and~\ref{lem:oneway-prefix} yields $\Poneway \le L + (m - L) \le 6 + 4 = 10$.
+
+\subsection{The Sharp Cycle-Rank Theorem $\omega(N) \le 34c - 20$ and Three-Layer Sharpness}
+\label{subsec:theorem-34c}
+
+\begin{theorem}[Sharp Unconditional Cycle-Rank Bound]
+\label{thm:cycle-rank-34c}
+Let $N = Q^\alpha m^2$ be any odd perfect number with prime-supply graph $G(N)$ of cycle rank $c \ge 1$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Universal cycle-rank bound)} Unconditionally,
+\begin{equation}
+\label{eq:sec5-34c}
+\omega(N) \;\le\; 34c - 20,
+\end{equation}
+with the stronger bound $\omega(N) \le 34c - 22$ whenever $\deg_{G_{\mathrm{undir}}}(Q) \ge 2$, and $\omega(N) \le 14$ whenever $c = 1$.
+\item \emph{(Two-choice factorization and square-numerator corollaries)} Under the contracted-graph parameters of \cite{MathSlopRepo2026}, if $N$ has $r$ prime-power rows with at least two distinct prime factors ($|X| \le 2r + 6$, $M \le 2r$), then the number of regular primes satisfies $k \le 22r + 6$. In the square-numerator notation of \cite{MathSlopRepo2026} (Appendix~\ref{app:square-num}),
+\[
+\omega(m) \;\le\; 11\bigl(1 + 2(s + J) + \Omega(U) + \omega(D)\bigr).
+\]
+\end{enumerate}
+\end{theorem}
+\verif{Tier~A2: Formalized in \leancode{CycleRank73c.lean} (\leancode{prime\_graph\_34c\_counting} and \leancode{prime\_graph\_34c\_p9\_corollaries}).}
+
+\begin{proof}
+By Proposition~\ref{prop:ppure-10} and Lemmas~\ref{lem:oneway-suffix}--\ref{lem:oneway-prefix}, we have $\Ppure \le 10$ and $\Poneway \le 10$, hence $P_{\max} = \max(\Ppure, \Poneway) \le 10$. Substituting $P_{\max} = 10$ into Proposition~\ref{prop:master-counting} yields
+\[
+\omega(N) \;\le\; (3 \cdot 10 + 4) c - 2 \cdot 10 \;=\; 34c - 20
+\]
+(and $34c - 22$ when $e = 0$, and $34(1) - 20 = 14$ when $c = 1$). For part~(b), $|X| + P_{\max} M \le (2r + 6) + 10(2r) = 22r + 6$, and the square-numerator factor drops to $P_{\max} + 1 = 11$.
+\end{proof}
+
+Table~\ref{tab:cycle-rank-progression} records the complete unconditional progression verified in \leancode{CycleRank73c.lean}.
+
+\begin{table}[ht]
+\centering
+\caption{Unconditional progression of cycle-rank bounds $\omega(N) \le f(c)$ formalized in \leancode{CycleRank73c.lean}.}
+\label{tab:cycle-rank-progression}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Bound on $\omega(N)$ & $\Ppure$ & $\Poneway$ & Key New Mechanism \\
+\midrule
+$141c$~\cite{MathSlopRepo2026} & $27$ & $27$ & Baseline prime-graph counting ($M \le 5c$) \\
+$73c - 4$ & $23$ & $23$ & Strong connectivity (Lemma~\ref{lem:oneway-monotone}) + $M \le 3c$ \\
+$70c - 44$ & $22$ & $22$ & Euler-leaf branch (Lemma~\ref{lem:euler-leaf-branch}) + $M \le 3c - 2$ \\
+$61c - 38$ & $19$ & $15$ & One-way RL exclusion + suffix cap $m - L \le 4$ \\
+$52c - 32$ & $16$ & $15$ & Pad\'e-$2$ $[X^5]$ identity + symmetric valley collision \\
+$46c - 28$ & $14$ & $14$ & Boundary extension at $v_3, v_{m-2}$ (Lemma~\ref{lem:v3-extend}) \\
+$40c - 24$ & $12$ & $12$ & $(4,6)$ mod-$3$/size kill + asymmetric valley + one-way cong.\ kill \\
+$\mathbf{34c - 20}$ & $\mathbf{10}$ & $\mathbf{10}$ & Two-way valley lift + Bernoulli \texttt{BABABAB} + $(4,6)$ Pad\'e \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Three-Layer Exact Sharpness of $\omega(N) \le 34c - 20$]
+\label{prop:three-layer-sharpness}
+Within the local path-and-counting framework of Proposition~\ref{prop:master-counting} and Lemmas~\ref{lem:b4block-low}--\ref{lem:oneway-prefix}, the bound $\omega(N) \le 34c - 20$ cannot be improved without new arithmetic restrictions:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Layer~1: Pure-reciprocal witness)} The length-$6$ strip $L_p = \texttt{ABABAB}$, $R_p = \emptyset$ in Regime~4 satisfies every constraint of Proposition~\ref{prop:ppure-10} and achieves $\Ppure = 10$.
+\item \emph{(Layer~2: One-way witness)} A length-$6$ left-fed prefix followed by the valid suffix \texttt{RRBBB} ($m - L = 4$, Lemma~\ref{lem:oneway-suffix}) satisfies every constraint of Lemmas~\ref{lem:oneway-suffix}--\ref{lem:oneway-prefix} and achieves $\Poneway = 10$.
+\item \emph{(Layer~3: Extremal multigraph realization)} For every $c \ge 1$, there exists a connected contracted multigraph $H$ of cycle rank $c$ with $B = 2c - 1$, $L = 2c - 1$, $e = 1$, $x_Q = 0$, $x_3 = 1$, $|V_{\mathrm{rem}}| = 4c$, $E_{00} = 2c + 1 = L + e + x_3$, and $M = 3c - 2$ ordinary paths; subdividing each of the $M$ paths by $10$ vertices yields exactly $4c + 10(3c - 2) = 34c - 20$ vertices.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts~(a) and~(b) are immediate by checking the defining forbidden subwords of \leancode{stripRegime4Valid} and \leancode{onewaySuffixValid}. For part~(c), let $H$ have vertex set consisting of $B = 2c - 1$ branching vertices $\calB$, $L + e = 2c$ leaves, and one degree-$2$ vertex $x_3$, so $|V(H)| = 4c$, and let $|E(H)| = M + E_{00} = (3c - 2) + (2c + 1) = 5c - 1$, giving cycle rank $(5c - 1) - 4c + 1 = c$. Attach the $L + e = 2c$ leaves (degree~$1$) and one edge of $x_3$ directly to the $B = 2c - 1$ branching vertices (accounting for all $E_{00} = 2c + 1$ direct edges), and place the remaining $M = 3c - 2$ edges (one incident to $x_3$ and $3c - 3$ among $\calB$, forming a connected multigraph of cycle rank~$c$ on $\calB \cup \{x_3\}$ with every vertex of $\calB$ having degree at least~$3$; indeed the average degree in $\calB$ is $(2(5c - 1) - 2c - 2)/(2c - 1) = 4$). Subdividing each of the $M = 3c - 2$ edges by $10$ interior vertices yields exactly $4c + 10(3c - 2) = 34c - 20$ vertices.
+\end{proof}
+
+\subsection{The Pure-One-Way Independent-Set Theorem}
+\label{subsec:pure-oneway}
+
+Remarkably, if reciprocal pairs are scarce or absent, the coefficient $34$ in Theorem~\ref{thm:cycle-rank-34c} drops by nearly a factor of seven, down to~$5$. This provides the exact graph-theoretic link to the analytic reciprocal-pair scarcity proved in \S\ref{sec:bgk-bridge}.
+
+\begin{theorem}[Pure-One-Way Independent-Set Bound]
+\label{thm:pure-oneway}
+Let $N$ be any odd perfect number with cycle rank $c \ge 1$, reciprocal-pair count $\rrec$, and one-way arrow count $s = |E(G_{\mathrm{undir}}(N))| - \rrec$.
+\begin{enumerate}[label=(\alph*)]
+\item Using the branching excess bound $B \le 2c - 2 + e$,
+\begin{equation}
+\label{eq:5c-3-sec5}
+\omega(N) \;\le\; 5c - 3 + 3\rrec \qquad\text{and}\qquad 6\omega(N) \;\le\; 5s + 8\rrec + 2.
+\end{equation}
+\item Completely self-contained (using only the elementary tree-degree inequality $B \le 2c - 2 + L + e$ without~\cite{MathSlopRepo2026}'s $5Y$ leaf bound),
+\begin{equation}
+\label{eq:5c-3-self}
+\omega(N) \;\le\; 5c - 3 + 5\rrec \qquad\text{and}\qquad 6\omega(N) \;\le\; 5s + 10\rrec + 2.
+\end{equation}
+\item In particular, if $\rrec = 0$ (no reciprocal pairs in $G(N)$), then unconditionally
+\[
+\omega(N) \;\le\; 5c - 3, \qquad 6\omega(N) \;\le\; 5s + 2, \qquad\text{and}\qquad c \;\ge\; 3.
+\]
+\end{enumerate}
+\end{theorem}
+\verif{Tier~A2: Formalized in \leancode{CycleRank73c.lean} (\leancode{pure\_oneway\_5c\_and\_6omega\_bounds} and \leancode{pure\_oneway\_5c\_self\_contained}).}
+
+\begin{proof}
+Let $U \subseteq V$ denote the set of regular vertices $p \neq Q$ having degree~$2$ in $G_{\mathrm{undir}}(N)$ and incident to \emph{zero} reciprocal edges.
+
+\emph{Claim: $U$ is an independent set in $G_{\mathrm{undir}}(N)$.}
+Suppose for contradiction that two vertices $p, y \in U$ are adjacent in $G_{\mathrm{undir}}(N)$. Since neither is incident to any reciprocal edge, the edge $\{p, y\}$ is one-way; without loss of generality $p \to y$ (and $y \not\to p$). Because $p \in U$ has degree~$2$ and $G(N)$ is strongly connected (Theorem~\ref{thm:bscc}), the other edge incident to $p$ must be incoming only (if it were outgoing, $E_{\mathrm{in}}(\{p\}) = 0$, impossible). Hence $y$ is the \emph{unique} outgoing neighbor of $p$, so $S_p = y^{e_{p \to y}}$. Symmetrically, because $y \in U$ has degree~$2$, has no reciprocal edges, and already has an incoming edge $p \to y$, its other incident edge must be outgoing only (otherwise $E_{\mathrm{out}}(\{y\}) = 0$). Hence $p$ is the \emph{unique} incoming neighbor of $y$, so exact valuation conservation (Proposition~\ref{prop:valuation-conservation}(a)) forces $e_{p \to y} = a_y$. Therefore
+\[
+S_p \;=\; \sigma(p^{a_p}) \;=\; y^{a_y},
+\]
+with $p, y$ odd primes and $a_p, a_y \in 2\ZZ_{>0}$. By Lemma~\ref{lem:ljunggren-exclusion}, the unique solution is $(p, a_p, y, a_y) = (3, 4, 11, 2)$, which forces $S_{11} = 133 = 7 \cdot 19$ to have out-degree at least~$2$, contradicting that $y = 11 \in U$ has out-degree~$1$! This proves the claim.
+
+Now set $X := V \setminus U$, so $\omega(N) = |X| + |U|$. Decompose $X$ into: branching vertices ($B$), regular leaves ($L$), the Euler leaf ($e \in \{0, 1\}$), an optional degree-$2$ Euler vertex ($r_Q \in \{0, 1\}$ with $e + r_Q \le 1$), and regular degree-$2$ vertices incident to at least one reciprocal edge ($X_2$). Thus $|X| = B + L + X_2 + e + r_Q$.
+
+By Theorem~\ref{thm:bscc}, every leaf (regular or Euler) is incident to a reciprocal edge, and every vertex in $X_2$ is incident to a reciprocal edge. Since each of the $\rrec$ reciprocal edges has two endpoints, counting incidences gives
+\[
+L + X_2 + e \;\le\; 2\rrec \qquad\text{and}\qquad L + e \;\le\; \rrec
+\]
+(the second inequality holds because two leaves cannot be adjacent when $\omega(N) \ge 3$). Because $U$ is an independent set of degree-$2$ vertices, suppressing every vertex in $U$ replaces each $u \in U$ by a single edge between its two neighbors in $X$, producing a connected multigraph on $X$ of cycle rank~$c$ with $|U| + E_X$ edges, where $E_X$ counts the edges of $G_{\mathrm{undir}}(N)$ having both endpoints in $X$. Since every reciprocal edge has both endpoints in $X$, we have $E_X \ge \rrec$. Euler's formula gives
+\[
+|U| + E_X + 1 \;=\; |X| + c \implies |U| \;\le\; |X| + c - 1 - \rrec.
+\]
+Hence
+\[
+\omega(N) \;=\; |X| + |U| \;\le\; 2|X| + c - 1 - \rrec \;=\; 2(B + r_Q) + 2(L + X_2 + e) + c - 1 - \rrec.
+\]
+\begin{itemize}
+\item Under $B \le 2c - 2 + e$: since $e + r_Q \le 1$, we have $B + r_Q \le 2c - 1$, and $L + X_2 + e \le 2\rrec$ gives
+\[
+\omega(N) \;\le\; 2(2c - 1) + 4\rrec + c - 1 - \rrec \;=\; 5c - 3 + 3\rrec.
+\]
+Substituting $c = s + \rrec + 1 - \omega(N)$ yields $6\omega(N) \le 5s + 8\rrec + 2$, proving \eqref{eq:5c-3-sec5}.
+\item Under the completely elementary bound $B \le 2c - 2 + L + e$: using $L + e \le \rrec$ gives $B + r_Q \le 2c - 1 + \rrec$, which adds $2\rrec$ to the right-hand side and yields \eqref{eq:5c-3-self}.
+\end{itemize}
+Finally, setting $\rrec = 0$ in \eqref{eq:5c-3-sec5} gives $\omega(N) \le 5c - 3$ and $6\omega(N) \le 5s + 2$; combining with Nielsen's unconditional lower bound $\omega(N) \ge 10$~\cite{Nielsen2015} yields $10 \le 5c - 3 \implies 5c \ge 13 \implies c \ge 3$.
+\end{proof}

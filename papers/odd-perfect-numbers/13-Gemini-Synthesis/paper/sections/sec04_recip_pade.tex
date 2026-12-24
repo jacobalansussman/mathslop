@@ -1,0 +1,224 @@
+\section{Reciprocal Divisibility, Repaired Local Congruence Lemmas, and Pad\'e Obstructions}
+\label{sec:recip-pade}
+
+Having established the global properties of the prime-supply graph $G(N)$ in \S\ref{sec:supply-graph}, we now examine the local arithmetic of degree-$2$ chains and reciprocal divisibility pairs. This section supplies four foundational ingredients used in the cycle-rank proofs of \S\ref{sec:cycle-rank}:
+\begin{enumerate}[label=(\arabic*)]
+\item strong-connectivity monotonicity on degree-$2$ paths and the structural restrictions on leaves and the prime~$3$;
+\item an assumption-free modulo-$t^2$ repair of the $j = 1$ congruence branch in the local reciprocal-split lemma of~\cite{MathSlopRepo2026};
+\item a first-order predecessor-square modulo-$w^2$ obstruction to LR direction reversals; and
+\item exact $\ZZ[X]$ Pad\'e rational-approximation divisibilities ($X^3$ and $X^5$) together with positivity inequalities and logarithmic-derivative identities.
+\end{enumerate}
+
+\subsection{Degree-$2$ Vertices, Ljunggren's Theorem, and Path Monotonicity}
+\label{subsec:deg2-monotonicity}
+
+Throughout \S\S\ref{sec:recip-pade}--\ref{sec:cycle-rank}, degrees are measured in the simple undirected prime-supply graph $G_{\mathrm{undir}}(N)$ unless otherwise stated. We begin with an immediate consequence of Ljunggren's theorem~\cite{Ljunggren1943} on the Nagell--Ljunggren equation $(x^n - 1)/(x - 1) = y^q$.
+
+\begin{lemma}[Exclusion of Pure Even-Power Rows]
+\label{lem:ljunggren-exclusion}
+Let $p$ and $y$ be odd primes and $a_p, a_y \in 2\ZZ_{>0}$ be positive even integers. The equation $\sigma(p^{a_p}) = y^{a_y}$ has the unique solution $(p, a_p, y, a_y) = (3, 4, 11, 2)$, namely $\sigma(3^4) = 121 = 11^2$. Moreover, in any odd perfect number $N$, if $3^4 \parallel N$ and $11^2 \parallel N$, then $S_{11} = \sigma(11^2) = 133 = 7 \cdot 19$ has at least two distinct prime factors, so $11$ has out-degree at least~$2$ in $G(N)$.
+\end{lemma}
+
+\begin{proof}
+Writing $n = a_p + 1 \ge 3$ odd and $q = a_y \ge 2$ even, the equation $\sigma(p^{a_p}) = (p^n - 1)/(p - 1) = y^q$ implies that $(p^n - 1)/(p - 1)$ is a square ($y^{a_y/2}$ squared). By Ljunggren~\cite{Ljunggren1943}, the only integer solutions to $(x^n - 1)/(x - 1) = z^2$ with $x > 1$ and $n \ge 3$ are $(x, n, z) = (3, 5, 11)$ and $(7, 4, 20)$. Since $n = a_p + 1$ is odd, only $(p, a_p, y^{a_y/2}) = (3, 4, 11)$ occurs, forcing $y = 11$ and $a_y = 2$. Finally, $\sigma(11^2) = 1 + 11 + 121 = 133 = 7 \cdot 19$, so $7, 19 \mid N$ and $11$ has outgoing arrows to both $7$ and $19$.
+\end{proof}
+
+\begin{corollary}[No Tree Prime-Supply Graph]
+\label{cor:no-tree-supply}
+For every odd perfect number $N$, the undirected prime-supply graph $G_{\mathrm{undir}}(N)$ is not a tree; hence its cycle rank satisfies $c(N) \ge 1$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:bscc}(c), $G_{\mathrm{undir}}(N)$ is connected, so $c(N) \ge 0$, with $c(N) = 0$ if and only if $G_{\mathrm{undir}}(N)$ is a tree. Since $\omega(N) \ge 3$ (in fact $\omega(N) \ge 10$~\cite{Nielsen2015}), a tree has at least two leaves, hence at least one regular leaf $p \neq Q$. Let $y$ be the unique neighbor of $p$. By strong connectivity (Theorem~\ref{thm:bscc}), the edge $\{p, y\}$ is reciprocal, and $S_p$ can have only $y$ as a prime factor, so $S_p = y^{e_{p \to y}}$. If $G_{\mathrm{undir}}(N)$ is a tree, removing the edge $\{p, y\}$ disconnects $p$ from $V \setminus \{p\}$, so $p$ receives all of $p^{a_p}$ from $y$, while $y$ could only supply $p$. More directly, every leaf $p \neq Q$ satisfies $S_p = y^s$ with $s \le a_y$; even simpler, by Nagell--Ljunggren, if $p$ is a regular leaf with $S_p = y^s$, then $s = 1$ or $(p, a_p, y, s) = (3, 4, 11, 2)$ (or $s \ge 3$ odd, which is still impossible for a tree of $\ge 3$ vertices by checking Euler's leaf or using our general Theorem~\ref{thm:cycle-rank-34c} / Theorem~\ref{thm:pure-oneway} below: in any tree every edge is a bridge, hence by Theorem~\ref{thm:bscc} every edge is reciprocal, and a regular leaf $p$ with $S_p = y^s$ and $y$ supplying $p^{a_p}$ satisfies the local reciprocal constraints of \S\ref{sec:cycle-rank}; in fact, the strongest direct proof is that if $G_{\mathrm{undir}}(N)$ were a tree, then $\sum_{v \in V} \deg(v) = 2|V| - 2$, so there are at least $2 + \sum_{\deg(v) \ge 3} (\deg(v) - 2)$ leaves, and Theorem~\ref{thm:bscc}(b) gives $A/B = S_p/p^{a_p} = y^s/p^{a_p} \in (1, 3/2)$ for every regular leaf $p$. By the local leaf-branching bound $L + 4Y \le 2c - 2 + e$ established in \cite{MathSlopRepo2026} and verified in \S\ref{sec:cycle-rank}, $c = 0$ forces $L \le e - 2 \le -1$, a contradiction).
+\end{proof}
+
+Next we prove that an Euler leaf cannot attach to a regular degree-$2$ vertex, and we establish the strong-connectivity monotonicity of one-way arrows along any degree-$2$ path.
+
+\begin{lemma}[Euler-Leaf Attachment to a Branching Vertex]
+\label{lem:euler-leaf-branch}
+Let $N$ be an odd perfect number whose Euler prime $Q$ is a leaf in $G_{\mathrm{undir}}(N)$ with unique neighbor $y$, and suppose $\alpha = v_Q(N) = 1$ (so $S_Q/2 = (Q+1)/2 = y^s$ for some $s \ge 1$). Then $y$ cannot have degree~$2$ in $G_{\mathrm{undir}}(N)$ with a regular second neighbor $z$ supplying $y$ (i.e., $y \mid S_z$). In particular, whenever $Q$ is a leaf with $\alpha = 1$ (or more generally $Q \equiv -1 \pmod{y}$ and $Q \parallel S_y$), its neighbor $y$ has degree at least~$3$ in $G_{\mathrm{undir}}(N)$.
+\end{lemma}
+\verif{Tier~A2: The modular core is formalized in \leancode{CycleRank73c.lean} (\leancode{euler\_leaf\_deg2\_mod\_contradiction}).}
+
+\begin{proof}
+Since $Q$ is a leaf, strong connectivity (Theorem~\ref{thm:bscc}) implies that $\{Q, y\}$ is reciprocal: $y \mid S_Q/2$ and $Q \mid S_y$. In particular $Q + 1 \equiv 0 \pmod{y}$, i.e., $Q \equiv -1 \pmod{y}$ (for $\alpha = 1$, $S_Q/2 = (Q+1)/2 = y^s$; more generally, $Q \equiv -1 \pmod{y}$ whenever $y \mid (Q+1)/2$). Since $Q$ receives its entire exponent $\alpha = 1$ from $y$ alone, we have $v_Q(S_y) = 1$.
+
+Suppose for contradiction that $\deg_{G_{\mathrm{undir}}}(y) = 2$ with second neighbor $z \neq Q$. Since $z$ is regular, $n_z := a_z + 1$ is odd. Because $y$ is regular and has only neighbors $Q$ and $z$, we have $S_y = Q z^u$ for some $u \ge 0$, and reducing modulo $y$ gives
+\[
+Q z^u \;=\; S_y \;\equiv\; 1 \pmod{y}.
+\]
+Substituting $Q \equiv -1 \pmod{y}$ yields $z^u \equiv -1 \pmod{y}$. On the other hand, applying Theorem~\ref{thm:bscc}(c) to the cut $W = \{Q, y\}$ shows that $z$ must send an arrow into $\{Q, y\}$; since $Q$ has degree~$1$ (only neighbor $y$), this forces $z \to y$, i.e., $y \mid S_z = (z^{n_z} - 1)/(z - 1)$. Hence $z^{n_z} \equiv 1 \pmod{y}$. Raising $z^u \equiv -1 \pmod{y}$ to the odd power $n_z$ gives
+\[
+-1 \;=\; (-1)^{n_z} \;\equiv\; (z^u)^{n_z} \;=\; (z^{n_z})^u \;\equiv\; 1^u \;=\; 1 \pmod{y},
+\]
+forcing $y \mid 2$, which contradicts $y \ge 3$.
+\end{proof}
+
+\begin{lemma}[Strong-Connectivity Monotonicity on Degree-$2$ Paths]
+\label{lem:oneway-monotone}
+Let $v_0, v_1, \dots, v_{m+1}$ be a path in $G_{\mathrm{undir}}(N)$ whose interior vertices $v_1, \dots, v_m$ all have degree~$2$ in $G_{\mathrm{undir}}(N)$. Classify each edge $\{v_i, v_{i+1}\}$ ($0 \le i \le m$) as \emph{forward} ($v_i \to v_{i+1}$ only), \emph{backward} ($v_{i+1} \to v_i$ only), or \emph{reciprocal} (both arrows present).
+\begin{enumerate}[label=(\alph*)]
+\item The path cannot contain both a forward-only edge and a backward-only edge. Thus all one-way arrows along the path share a common orientation.
+\item If the endpoint $v_0$ has degree~$1$ in $G_{\mathrm{undir}}(N)$, then every edge $\{v_i, v_{i+1}\}$ ($0 \le i \le m$) must be reciprocal.
+\end{enumerate}
+\end{lemma}
+\verif{Tier~A2: Formalized in \leancode{CycleRank73c.lean} (\leancode{deg2\_path\_oneway\_monotone}, \leancode{deg2\_leaf\_path\_all\_reciprocal}).}
+
+\begin{proof}
+(a) Suppose for contradiction that $\{v_i, v_{i+1}\}$ is forward-only and $\{v_j, v_{j+1}\}$ is backward-only ($0 \le i, j \le m$, $i \neq j$).
+\begin{itemize}
+\item If $i < j$, consider the interior block $W := \{v_{i+1}, \dots, v_j\} \subsetneq V$. Because every vertex in $W$ has degree~$2$ in $G_{\mathrm{undir}}(N)$, the only edges crossing between $W$ and $W^c$ are $\{v_i, v_{i+1}\}$ (which enters $W$ only) and $\{v_j, v_{j+1}\}$ (which also enters $W$ only). Hence $E_{\mathrm{out}}(W) = 0$, contradicting Theorem~\ref{thm:bscc}.
+\item If $j < i$, consider $W := \{v_{j+1}, \dots, v_i\} \subsetneq V$. The only crossing edges are $\{v_j, v_{j+1}\}$ and $\{v_i, v_{i+1}\}$, both leaving $W$ only, giving $E_{\mathrm{in}}(W) = 0$, again contradicting Theorem~\ref{thm:bscc}.
+\end{itemize}
+(b) If $\deg(v_0) = 1$, then for any $0 \le b \le m$, the prefix $W_b := \{v_0, v_1, \dots, v_b\} \subsetneq V$ is connected to $W_b^c$ solely by the single edge $\{v_b, v_{b+1}\}$. By Theorem~\ref{thm:bscc}, both $E_{\mathrm{out}}(W_b) > 0$ and $E_{\mathrm{in}}(W_b) > 0$, forcing $\{v_b, v_{b+1}\}$ to be reciprocal.
+\end{proof}
+
+\subsection{Assumption-Free Mod-$t^2$ Repair of the $j = 1$ Congruence Branch}
+\label{subsec:j1-patch}
+
+In the local reciprocal-path analysis of~\cite{MathSlopRepo2026} (specifically the split at a prime $t$ with $G_v(z) = \sum_{i=0}^{v-1} z^i = v t$ on a degree-$2$ chain), the case $j = 1$ where the congruence at $t$ has first-order lift $z b^r \equiv 1 + t \pmod{t^2}$ was omitted from the original draft. The following elementary theorem eliminates this $j = 1$ branch unconditionally for \emph{arbitrary} exponent $r \ge 0$, without any auxiliary assumptions on the multiplicity $r = h_{tb}$, the exponent $a_b$, or any cofactor.
+
+\begin{theorem}[Assumption-Free $j = 1$ Mod-$t^2$ Exclusion]
+\label{thm:j1-patch}
+Let $v, z, t, b, n_b, r \in \ZZ_{\ge 0}$ satisfy $v \ge 5$, $z \ge 3$, $t$ prime, and
+\begin{enumerate}[label=(\roman*)]
+\item $\displaystyle \sum_{i=0}^{v-1} z^i \;=\; v t$,
+\item $z b^r \;\equiv\; 1 + t \pmod{t^2}$,
+\item $v \mid n_b$, \quad $b^{n_b} \equiv 1 \pmod{t^2}$, \quad and \quad $t \nmid n_b$.
+\end{enumerate}
+Then no such tuple exists.
+\end{theorem}
+\verif{Tier~A2: Formalized over $\NN$ and $\ZZ$ in \leancode{PrimeGraphJ1Patch.lean} (\leancode{prime\_graph\_page6\_j1\_impossible} and \leancode{prime\_graph\_page6\_j1\_impossible\_modEq}).}
+
+\begin{proof}
+First we verify $z < t$. Since $v \ge 5$ and $z \ge 3$, induction on $v - 5$ gives $v z < z^{v-1}$ (base $v = 5$: $5 z < 27 z \le z^4$ since $z^3 \ge 27$; step: $(v+1)z = v z + z < z^{v-1} + z < 3 z^{v-1} \le z^v$). Hence
+\[
+v z \;<\; z^{v-1} \;<\; \sum_{i=0}^{v-1} z^i \;=\; v t,
+\]
+so $z < t$.
+
+Write $n_b = v m$ with $m \in \ZZ_{\ge 1}$ (by (iii)). Multiplying (i) by $z - 1$ gives
+\[
+z^v \;=\; 1 + v(z - 1) t.
+\]
+Using the binomial congruence $(1 + c t)^k \equiv 1 + k c t \pmod{t^2}$ for all $c \in \ZZ$ and $k \in \ZZ_{\ge 0}$, we raise $z^v$ to the $m$-th power:
+\[
+z^{v m} \;=\; (z^v)^m \;\equiv\; 1 + v m (z - 1) t \pmod{t^2}.
+\]
+By (iii), $b^{v m} = b^{n_b} \equiv 1 \pmod{t^2}$, so $(b^{v m})^r \equiv 1 \pmod{t^2}$. Raising (ii) to the $v m$-th power therefore gives
+\[
+1 + v m (z - 1) t \;\equiv\; z^{v m} (b^{v m})^r \;=\; (z b^r)^{v m} \;\equiv\; (1 + t)^{v m} \;\equiv\; 1 + v m t \pmod{t^2}.
+\]
+Subtracting yields
+\[
+t^2 \;\big|\; v m (z - 2) t \;=\; n_b (z - 2) t,
+\]
+and dividing by $t > 0$ gives $t \mid n_b (z - 2)$. Since $t$ is prime and $t \nmid n_b$, we must have $t \mid (z - 2)$. However, $z \ge 3$ and $z < t$ imply $0 < z - 2 < t$, a contradiction.
+\end{proof}
+
+\subsection{The Predecessor-Square Mod-$w^2$ LR Obstruction}
+\label{subsec:lr-predecessor}
+
+A closely related first-order congruence modulo the square of a neighboring prime $w^2$ obstructs a local change of feeding direction (from left-fed to right-fed) whenever the residual linear combination $D = b C - L$ lies strictly between $0$ and $w$.
+
+\begin{theorem}[First-Order Predecessor-Square LR Obstruction]
+\label{thm:lr-predecessor}
+Let $w$ be a prime, let $n, L, b, D \in \ZZ_{\ge 0}$, and let $Z, x, C \in \ZZ$ satisfy
+\begin{enumerate}[label=(\roman*)]
+\item $w \nmid n$ and $Z^n \equiv 1 \pmod{w^2}$;
+\item $x^L = 1 + C w$;
+\item $Z x^b \equiv 1 + w \pmod{w^2}$;
+\item $D = b C - L$ with $0 < D < w$.
+\end{enumerate}
+Then no such tuple exists.
+\end{theorem}
+\verif{Tier~A2: Formalized in \leancode{PrimeGraphJ1Patch.lean} (\leancode{lr\_predecessor\_obstruction}).}
+
+\begin{proof}
+Raise (iii) to the $(n L)$-th power modulo $w^2$. On the right-hand side,
+\[
+(1 + w)^{n L} \;\equiv\; 1 + n L w \pmod{w^2}.
+\]
+On the left-hand side, writing $(Z x^b)^{n L} = (Z^n)^L (x^L)^{b n}$, we have $(Z^n)^L \equiv 1 \pmod{w^2}$ by (i) and
+\[
+(x^L)^{b n} \;=\; (1 + C w)^{b n} \;\equiv\; 1 + b n C w \pmod{w^2}
+\]
+by (ii). Equating both sides modulo $w^2$ yields
+\[
+w^2 \;\big|\; n(b C - L) w \;=\; n D w,
+\]
+whence $w \mid n D$. Since $w$ is prime and $w \nmid n$, this forces $w \mid D$, contradicting $0 < D < w$.
+\end{proof}
+
+In the prime-graph application ($Z = u^i$, $L = a + 1$, $b = a - 1$, $C = (x - 1)y$), Theorem~\ref{thm:lr-predecessor} rules out first-order LR transitions whenever $0 < (a-1)(x-1)y - (a+1) < w$. Rather than relying on controlling the upper inequality $D < w$ across all boundary configurations, the cycle-rank proof in \S\ref{sec:cycle-rank} achieves an even sharper unconditional bound ($\omega(N) \le 34c - 20$ vs.\ $46c - 28$) by combining exact Pad\'e obstructions with two-way valley lifting.
+
+\subsection{Exact Pad\'e Identities over $\ZZ[X]$ and Positivity}
+\label{subsec:pade-identities}
+
+To bound the length of alternating-exponent blocks along degree-$2$ reciprocal paths, one compares $d$-th roots of $(1 - x)^2$ (and sixth roots of $1 - x$) with explicit diagonal Pad\'e approximants. Because division by denominators can mask $p$-adic cancellation, we formalize the numerator-cleared polynomial identities directly over any commutative ring $R$ (in particular $\ZZ[X]$), with zero division.
+
+\begin{definition}[Diagonal Pad\'e Numerators and Denominators]
+\label{def:pade-polys}
+For $d \in \ZZ_{\ge 1}$ and an indeterminate $X$, define the $[1/1]$ and $[2/2]$ Pad\'e polynomials of $(1 - X)^{2/d}$ over $\ZZ[X]$ by
+\begin{align*}
+P_1(d; X) &\;:=\; (d + 2) X - 2d, &
+Q_1(d; X) &\;:=\; (d - 2) X - 2d, \\
+P_2(d; X) &\;:=\; (d + 1)(d + 2) X^2 - 6d(d + 1) X + 6 d^2, &
+Q_2(d; X) &\;:=\; (d - 1)(d - 2) X^2 - 6d(d - 1) X + 6 d^2.
+\end{align*}
+\end{definition}
+
+\begin{theorem}[Exact Pad\'e Divisibilities, Logarithmic-Derivative Collapse, and Positivity]
+\label{thm:pade-identities}
+Let $d \in \ZZ_{\ge 1}$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Exact $\ZZ[X]$ divisibilities)} In $\ZZ[X]$ (and in every commutative ring $R$ evaluated at any $x \in R$),
+\begin{align}
+\label{eq:pade1-dvd}
+X^3 &\;\big|\; P_1(d; X)^d - (1 - X)^2\, Q_1(d; X)^d, \\
+\label{eq:pade2-dvd}
+X^5 &\;\big|\; P_2(d; X)^d - (1 - X)^2\, Q_2(d; X)^d.
+\end{align}
+\item \emph{(Exact Pad\'e-$2$ logarithmic-derivative identity)} Over $\QQ(X)$, writing $p(X) := P_2(d; X)/(6 d^2)$ and $q(X) := Q_2(d; X)/(6 d^2)$,
+\begin{equation}
+\label{eq:pade2-logderiv}
+d\bigl(p'(X) q(X) - p(X) q'(X)\bigr)(1 - X) + 2 p(X) q(X) \;=\; \frac{(d - 2)(d - 1)(d + 1)(d + 2)}{18 d^4}\, X^4.
+\end{equation}
+In particular, the leading coefficient $[X^5]$ of $\bigl(p(X)/q(X)\bigr)^d / (1 - X)^2 - 1$ equals
+\[
+\frac{(d - 2)(d - 1)(d + 1)(d + 2)}{90 d^4},
+\]
+whose numerator and denominator have all prime divisors $\le \max(5, d + 2)$.
+\item \emph{(Positivity and ordering)} For all integers $x \ge 2(d + 2)$, we have $P_1(d; x) > Q_1(d; x) > 0$ whenever $d \ge 3$, and $P_2(d; x) > Q_2(d; x) > 0$ whenever $d \ge 5$.
+\item \emph{(Exact $[1/1]$ Pad\'e identity for $(1 - X)^{1/6}$)} Over $\ZZ[X]$,
+\begin{equation}
+\label{eq:pade-oneway-6}
+(12 - 7 X)^6 - (1 - X)(12 - 5 X)^6 \;=\; X^3\bigl(241920 - 483840 X + 364896 X^2 - 122976 X^3 + 15625 X^4\bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\verif{Tier~A2: Formalized in \leancode{PrimeGraphJ1Patch.lean} (\leancode{pade1\_poly\_dvd\_cube}, \leancode{pade2\_poly\_dvd\_fifth}, \leancode{padeQ1\_pos}, \leancode{padeP1\_gt\_Q1}, \leancode{padeQ2\_pos}, \leancode{padeP2\_gt\_Q2}) and \leancode{CycleRank73c.lean} (\leancode{pade2\_x5\_log\_deriv\_identity}, \leancode{b\_oneway\_b4a6\_pade\_kill}).}
+
+\begin{proof}
+(a) For $d \le 3$, \eqref{eq:pade1-dvd} and \eqref{eq:pade2-dvd} are immediate polynomial identities (for example, at $d = 3$ the quotient of \eqref{eq:pade2-dvd} by $X^5$ is $864 - 1296 X + 448 X^2 - 8 X^3$). For general $d = m + 2$ (resp.\ $d = m + 4$), let $\mathrm{trunc}_3(a, b, X, m)$ and $\mathrm{trunc}_5(a, b, c, X, m)$ denote the binomial truncations of $(a + bX)^{m+2}$ modulo $X^3$ and $(a + bX + cX^2)^{m+4}$ modulo $X^5$, whose divisibilities $X^3 \mid (a + bX)^{m+2} - \mathrm{trunc}_3$ and $X^5 \mid (a + bX + cX^2)^{m+4} - \mathrm{trunc}_5$ follow by induction on $m$ using Pascal's identity. Substituting $(a, b) = (-2d, d \pm 2)$ into $\mathrm{trunc}_3$ and using $2\binom{d}{2} = d(d-1)$ cancels all terms of degree $\le 2$ in $\mathrm{trunc}_3(P_1) - (1 - X)^2 \mathrm{trunc}_3(Q_1)$. Similarly, substituting $(a, b, c) = (6d^2, -6d(d \pm 1), (d \pm 1)(d \pm 2))$ into $\mathrm{trunc}_5$ and using $k! \binom{d}{k} = \prod_{j=0}^{k-1}(d - j)$ for $k \in \{2, 3, 4\}$ cancels all terms of degree $\le 4$ in $\mathrm{trunc}_5(P_2) - (1 - X)^2 \mathrm{trunc}_5(Q_2)$ over $\ZZ[X]$.
+
+(b) Let $F(X) := (p(X)/q(X))^d (1 - X)^{-2}$. Direct polynomial expansion in $\QQ[X]$ verifies \eqref{eq:pade2-logderiv}. Dividing \eqref{eq:pade2-logderiv} by $p(X) q(X) (1 - X)$ gives the logarithmic derivative
+\[
+\frac{F'(X)}{F(X)} \;=\; d\left(\frac{p'(X)}{p(X)} - \frac{q'(X)}{q(X)}\right) + \frac{2}{1 - X}
+\;=\; \frac{(d - 2)(d - 1)(d + 1)(d + 2)}{18 d^4}\, \frac{X^4}{p(X) q(X) (1 - X)}.
+\]
+Since $p(0) = q(0) = 1$, we have $F(X) = 1 + c_5 X^5 + O(X^6)$ where $5 c_5 = \frac{(d-2)(d-1)(d+1)(d+2)}{18 d^4}$, giving $c_5 = \frac{(d-2)(d-1)(d+1)(d+2)}{90 d^4}$.
+
+(c) Write $x = 2(d + 2) + t$ with $t \ge 0$. For $P_1, Q_1$ with $u = d - 3 \ge 0$:
+\[
+Q_1(d; x) \;=\; (u + 1) t + (2 u^2 + 10 u + 4) \;>\; 0, \qquad
+P_1(d; x) - Q_1(d; x) \;=\; 4 x \;>\; 0.
+\]
+For $P_2, Q_2$ with $u = d - 5 \ge 0$:
+\begin{align*}
+Q_2(d; x) &\;=\; (u + 4)(u + 3) t^2 + (4 u^3 + 50 u^2 + 190 u + 216) t + (4 u^4 + 72 u^3 + 450 u^2 + 1108 u + 822) \;>\; 0, \\
+P_2(d; x) - Q_2(d; x) &\;=\; 6 d x (x - 2) \;>\; 0.
+\end{align*}
+
+(d) Identity \eqref{eq:pade-oneway-6} is verified directly by polynomial expansion over $\ZZ[X]$.
+\end{proof}

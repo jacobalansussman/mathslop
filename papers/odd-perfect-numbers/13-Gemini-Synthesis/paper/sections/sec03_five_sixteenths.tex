@@ -1,0 +1,338 @@
+\section{Prime-Multiplier Transfer and the $5/16$ Prime-Divisor Bound}
+\label{sec:five-sixteenths}
+
+In this section we establish our first universal headline theorem: every prime divisor $P$ of an odd perfect number $N$ satisfies $P^{16} \le K N^5$, i.e., $P \ll N^{5/16} = N^{0.3125}$, assuming the effective $abc$ inequality formalized in \texttt{openai/math}~\cite{OpenAIMathABC2026}. The entire argument---from the effective $abc$ specialization through all five supplier-exponent branches to the literal statement over Mathlib's \leancode{Nat.Perfect N}---has been compiled and kernel-checked end-to-end in a single Lean~4 (\texttt{v4.34.1}) build (\leancode{V79Unconditional.Main}, \texttt{leanchecker} exit~$0$).
+
+\subsection{Statement of Main Results and Comparison with Prior Work}
+\label{subsec:five-sixteenths-statements}
+
+Recall that for any positive integer $n$, its radical is $\rad(n) := \prod_{p \in \calP(n)} p$. We begin with the fixed-exponent $abc$ interface needed by the prime-multiplier transfer engine.
+
+\begin{definition}[Fixed-Exponent $abc$ Interface \leancode{ABC1001}]
+\label{def:abc1001}
+We say that \leancode{ABC1001} holds at a positive integer constant $C \ge 1$ if for all coprime positive integers $a, b$ with $c = a + b$,
+\begin{equation}
+\label{eq:abc1001}
+c^{1000} \;\le\; C \cdot \rad(abc)^{1001}.
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Specialization of \texttt{openai/math} \leancode{explicit\_abc\_bound}]
+\label{prop:oai-abc-specialization}
+Let $\mathrm{cutoff} : \RR \to \NN$ be a function with $\mathrm{cutoff}(\delta) > 0$ for all $\delta > 0$ such that for every $\delta > 0$ and all coprime positive integers $a, b$ with $c = a + b$,
+\begin{equation}
+\label{eq:oai-explicit-abc}
+c \;\le\; \mathrm{cutoff}(\delta) \cdot \rad(abc)^{1+\delta}.
+\end{equation}
+(In \texttt{openai/math}~\cite{OpenAIMathABC2026}, \leancode{OAI.NumberTheory.ABC.Effective.explicit\_abc\_bound} establishes \eqref{eq:oai-explicit-abc} with $\mathrm{cutoff}(\delta) = 3^{\mathrm{heightThreshold}(\eta(\delta))} > 0$.)
+Then \leancode{ABC1001} holds at the explicit positive integer constant $C = \mathrm{cutoff}(1/1000)^{1000}$.
+\end{proposition}
+\verif{Tier~A1: Formalized both in Lean~\texttt{v4.34.1} (\leancode{V79Unconditional.oai\_explicit\_abc\_discharges\_ABC1001}, importing literal upstream \leancode{explicit\_abc\_bound}) and in Lean~\texttt{v4.37.1} (\leancode{V79Bridge.openai\_explicit\_abc\_implies\_ABC1001}).}
+
+\begin{proof}
+Set $\delta = 1/1000 > 0$ in \eqref{eq:oai-explicit-abc}. Raising both sides of the nonnegative real inequality $c \le \mathrm{cutoff}(1/1000) \cdot \rad(abc)^{1001/1000}$ to the $1000$-th power gives
+\[
+c^{1000} \;\le\; \mathrm{cutoff}(1/1000)^{1000} \cdot \bigl(\rad(abc)^{1001/1000}\bigr)^{1000} \;=\; \mathrm{cutoff}(1/1000)^{1000} \cdot \rad(abc)^{1001}.
+\]
+Since both sides are natural numbers, the inequality holds in $\NN$.
+\end{proof}
+
+\begin{theorem}[Global Prime-Multiplier Transfer Theorem]
+\label{thm:prime-multiplier-transfer}
+Assume \leancode{ABC1001} holds at $C \ge 1$. Let $m$ be a positive odd square, $P$ an odd prime, and $U, D \in \ZZ_{>0}$ with $U < P$ satisfying the prime-multiplier balance
+\begin{equation}
+\label{eq:multiplier-balance}
+U m P \;=\; D (P + 1)\,\sigma(m).
+\end{equation}
+Then
+\begin{equation}
+\label{eq:prime-multiplier-transfer}
+P^{16} \;\le\; K_{\mathrm{tr}}(C) \cdot (m P U^2)^5,
+\end{equation}
+where $K_{\mathrm{tr}}(C) := 64\,K_{\mathrm{sup}}(C)$ is an explicit positive integer polynomial in $C$ given in \eqref{eq:prime-supplier-const} below.
+\end{theorem}
+\verif{Tier~A1: Formalized in \leancode{MultiplierTransferGlobal.prime\_multiplier\_transfer} (\leancode{MultiplierTransferOddPerfectV79.lean}) and discharged unconditionally from \texttt{openai/math} in \leancode{V79Unconditional.prime\_multiplier\_transfer\_unconditional}.}
+
+\begin{theorem}[The $5/16$ Prime-Divisor Bound for Odd Perfect Numbers]
+\label{thm:five-sixteenths}
+Assume \leancode{ABC1001} holds at $C \ge 1$ (in particular, under \leancode{OAI.NumberTheory.ABC.Effective.explicit\_abc\_bound}~\cite{OpenAIMathABC2026} with $C = \mathrm{cutoff}(1/1000)^{1000}$). Set
+\[
+K(C) \;:=\; 256 + 4^5 \cdot K_{\mathrm{tr}}(C) \;=\; 256 + 65{,}536\, K_{\mathrm{sup}}(C).
+\]
+Then every odd perfect number $N$ and every prime divisor $P \mid N$ satisfy
+\begin{equation}
+\label{eq:five-sixteenths-sec3}
+P^{16} \;\le\; K(C) \cdot N^5, \qquad\text{hence}\qquad P \;\le\; K(C)^{1/16} N^{5/16}.
+\end{equation}
+\end{theorem}
+\verif{Tier~A1: End-to-end single-toolchain Lean~\texttt{v4.34.1} proof (\leancode{V79Unconditional.odd\_perfect\_five\_sixteenths\_unconditional}, $9{,}495$ build jobs, \texttt{leanchecker} exit~$0$, zero remaining $abc$ hypothesis) and Lean~\texttt{v4.37.1} bridge (\leancode{V79Bridge.odd\_perfect\_five\_sixteenths\_from\_openai\_abc}).}
+
+\begin{remark}[Comparison with Acquaah--Konyagin and Huang]
+\label{rem:comparison-huang}
+Acquaah and Konyagin~\cite{AcquaahKonyagin2012} proved unconditionally that every prime factor $P \mid N$ of an odd perfect number satisfies $P < (3N)^{1/3}$, by exploiting the simple observation that if $v_P(N) = 1$, then $P$ divides $\sigma(p^a)$ for some regular prime power $p^a \parallel N$ with $a \ge 2$, and comparing $p^a$ with $N/P$. Using effective $abc$ directly on the cyclotomic/divisibility balance of $N$, Huang~\cite{Huang2026} (December~21, 2026) obtained the first power saving below $1/3$: $P \ll N^{9/28} \approx N^{0.321429}$ explicitly, and $P \ll N^{8/25} = N^{0.320}$ in the limit. Theorem~\ref{thm:five-sixteenths} reaches $5/16 = 0.3125$ with zero $\varepsilon$-loss in the exponent of $N$ (because for odd perfect numbers the multiplier parameter $U = 2$ is constant). The key source of the gain over $8/25$ is that the quadratic supplier case ($a = 2$) is resolved completely \emph{without} $abc$ via exact polynomial resultants and gap-product bounds, while $abc$ at $\delta = 1/1000$ is only needed in the quartic ($a = 4$) and high-exponent ($a \ge 6$) branches, where the $16/5$ transfer weight leaves positive rational margin in every branch.
+\end{remark}
+
+\subsection{Reduction from Odd Perfect Numbers to Prime-Multiplier Transfer}
+\label{subsec:opn-to-transfer}
+
+We first show how Theorem~\ref{thm:five-sixteenths} follows immediately from Theorem~\ref{thm:prime-multiplier-transfer} together with an elementary unconditional bound for primes dividing $N$ to a higher power.
+
+\begin{lemma}[Unconditional Fourth-Power Bound for Higher-Multiplicity Primes]
+\label{lem:internal-fourth}
+Let $N$ be an odd perfect number and $P \mid N$ a prime with $v_P(N) \ge 2$. Then $P^4 \le N$, and in particular $P^{16} \le N^4 \le 256 N^5$.
+\end{lemma}
+\verif{Tier~A1: Formalized in \leancode{MultiplierTransferGlobal.internal\_square\_prime\_bound} and \leancode{odd\_perfect\_prime\_sixteenth\_bound}.}
+
+\begin{proof}
+Let $j := v_P(N) \ge 2$. By Euler's theorem (Theorem~\ref{thm:euler-parity}), either $j$ is even or $j \equiv 1 \pmod{4}$; in particular $j \neq 3$, so either $j = 2$ or $j \ge 4$.
+\begin{itemize}
+\item If $j \ge 4$, then $P^4 \mid P^j \mid N$, so $P^4 \le N$.
+\item If $j = 2$, then $P$ is a regular prime with $P^2 \parallel N$ and $S_P = \sigma(P^2) = P^2 + P + 1$ is odd. By Lemma~\ref{lem:prime-power-basics}(a), $\gcd(P^2, S_P) = 1$. Since $S_P \mid \sigma(N) = 2N$ and $S_P$ is odd, we have $S_P \mid N$, whence $P^2(P^2 + P + 1) \mid N$. Thus $P^4 < P^2(P^2 + P + 1) \le N$.
+\end{itemize}
+In both cases $P^4 \le N$, so $P^{16} \le N^4 \le 256 N^5$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:five-sixteenths} assuming Theorem~\ref{thm:prime-multiplier-transfer}]
+Let $N$ be an odd perfect number and $P \mid N$ a prime. If $v_P(N) \ge 2$, Lemma~\ref{lem:internal-fourth} gives $P^{16} \le 256 N^5 \le K(C) N^5$. Suppose therefore that $v_P(N) = 1$. By Theorem~\ref{thm:euler-parity}, $P = Q$ must be the Euler prime of $N$ with $\alpha = 1$, so $P \equiv 1 \pmod{4}$ (hence $P \ge 5 > 2$) and $N = P m$, where $m$ is a positive odd square coprime to $P$. By multiplicativity of $\sigma$,
+\[
+2 m P \;=\; 2N \;=\; \sigma(N) \;=\; \sigma(P)\,\sigma(m) \;=\; (P + 1)\,\sigma(m).
+\]
+This is precisely \eqref{eq:multiplier-balance} with $U = 2$, $D = 1$, and $U = 2 < 5 \le P$. Applying Theorem~\ref{thm:prime-multiplier-transfer} yields
+\[
+P^{16} \;\le\; K_{\mathrm{tr}}(C) \cdot (m P \cdot 2^2)^5 \;=\; 4^5 K_{\mathrm{tr}}(C) \cdot N^5 \;\le\; K(C) \cdot N^5. \qedhere
+\]
+\end{proof}
+
+\subsection{Canonical Supplier Reduction and the Transfer Power Identity}
+\label{subsec:canonical-supplier}
+
+We now turn to the proof of Theorem~\ref{thm:prime-multiplier-transfer}. Assume $m > 0$ is an odd square, $P$ is an odd prime, $U, D > 0$, $U < P$, and $U m P = D (P + 1)\sigma(m)$.
+
+\begin{lemma}[Existence of a Regular Supplier and Canonical Reduction]
+\label{lem:canonical-supplier}
+Under the hypotheses of Theorem~\ref{thm:prime-multiplier-transfer}:
+\begin{enumerate}[label=(\alph*)]
+\item There exist an odd prime $p \mid m$, an even integer $a = v_p(m) \ge 2$, an odd square $A$ with $\gcd(p, A) = 1$ and $m = p^a A$, and a positive integer $d$ such that $\sigma(p^a) = d P$.
+\item Let $t := v_p(P + 1)$ and write $P + 1 = p^t L$ with $p \nmid L$. Then $t \le a$, the integer
+\[
+e \;:=\; \frac{D\,\sigma(A)}{p^{a - t}}
+\]
+is a positive integer (i.e., $p^{a-t} \mid D \sigma(A)$), and we have the exact canonical balance
+\begin{equation}
+\label{eq:canonical-balance}
+U A \;=\; e d L.
+\end{equation}
+\item Defining the reduced weight $Y := U e d^2$ and global weight $W := m P U^2$, we have
+\begin{equation}
+\label{eq:reduced-weight-comp}
+Y P^3 \;\le\; 2 W p^t.
+\end{equation}
+Consequently, if $p^a (p^t)^5 \le K_{\mathrm{sup}} Y^5$ for some positive integer $K_{\mathrm{sup}}$, then $P^{16} \le 64 K_{\mathrm{sup}} W^5$.
+\end{enumerate}
+\end{lemma}
+\verif{Tier~A1: Formalized in \leancode{MultiplierTransferResultants.supplier\_data}, \leancode{canonical\_prime\_reduction}, \leancode{reduced\_weight\_comparison}, \leancode{transfer\_power\_conversion}, and \leancode{original\_transfer\_from\_supplier\_bound}.}
+
+\begin{proof}
+(a) Since $\sigma(m) \ge m$ and $P + 1 > P$, the balance $U m P = D (P + 1) \sigma(m) > D P m$ implies $D < U < P$, so $P \nmid D$. Since also $\gcd(P, P+1) = 1$, divisibility $P \mid U m P = D(P+1)\sigma(m)$ forces $P \mid \sigma(m)$. Because $\sigma(m) = \prod_{q \in \calP(m)} \sigma(q^{v_q(m)})$ and $P$ is prime, $P$ divides $\sigma(p^a)$ for some $p \in \calP(m)$ with $a = v_p(m)$. Since $m$ is an odd square, $p \ge 3$ and $a \ge 2$ is even, and writing $m = p^a A$ gives $\gcd(p, A) = 1$ with $A$ an odd square and $\sigma(p^a) = d P$ for some $d \ge 1$.
+
+(b) Substituting $m = p^a A$ and $\sigma(m) = \sigma(p^a)\sigma(A) = d P \sigma(A)$ into \eqref{eq:multiplier-balance} and canceling $P$ gives
+\begin{equation}
+\label{eq:canceled-P}
+U p^a A \;=\; D (P + 1)\, d\,\sigma(A).
+\end{equation}
+First, we prove $t \le a$. Suppose for contradiction that $t \ge a + 1$, so $p^{a+1} \mid (P + 1)$. Since $(p - 1) d P + 1 = p^{a+1}$, reducing modulo $p^{a+1}$ gives $(p - 1) d \equiv 1 \pmod{p^{a+1}}$. Because $p \ge 3$ is odd, $(p - 1)d$ is even whereas $p^{a+1}$ is odd, so $(p - 1)d \neq 1$; hence $(p - 1)d \ge p^{a+1} + 1$. On the other hand, $(p - 1) d P = p^{a+1} - 1$ with $P \ge 2$ implies $(p - 1)d < p^{a+1}$, a contradiction. Therefore $t \le a$.
+
+Now substituting $P + 1 = p^t L$ into \eqref{eq:canceled-P} and canceling $p^t$ gives $U p^{a-t} A = D L d \sigma(A)$. Since $p \nmid L$ (by definition of $t$) and $p \nmid d$ (as $d \mid \sigma(p^a)$ and $\gcd(p, \sigma(p^a)) = 1$ by Lemma~\ref{lem:prime-power-basics}(a)), we have $\gcd(p^{a-t}, d L) = 1$, forcing $p^{a-t} \mid D \sigma(A)$. Setting $e := D \sigma(A) / p^{a-t} \ge 1$ yields $U A = e d L$.
+
+(c) By Lemma~\ref{lem:prime-power-basics}(b), $d P = \sigma(p^a) < \frac{3}{2} p^a \le 2 p^a$. Using $m = p^a A$, $U A = e d L$, and $p^t L = P + 1$, we compute
+\begin{align*}
+Y P^3 \;=\; (U e d^2) P^3 \;=\; (d P)(U e d P^2)
+&\;\le\; 2 p^a \cdot U e d P^2 \\
+&\;\le\; 2 p^a P U e d (P + 1)
+\;=\; 2 p^a P U (e d L) p^t
+\;=\; 2 p^a P U (U A) p^t
+\;=\; 2 W p^t,
+\end{align*}
+which is \eqref{eq:reduced-weight-comp}. Finally, suppose $p^a (p^t)^5 \le K_{\mathrm{sup}} Y^5$. Since $P \le d P \le 2 p^a$, we have $P (p^t)^5 \le 2 K_{\mathrm{sup}} Y^5$. Multiplying by $P^{15}$ and applying \eqref{eq:reduced-weight-comp} yields
+\[
+(p^t)^5 P^{16} \;=\; P^{15}\bigl(P (p^t)^5\bigr) \;\le\; 2 K_{\mathrm{sup}} (Y P^3)^5 \;\le\; 2 K_{\mathrm{sup}} (2 W p^t)^5 \;=\; 64 K_{\mathrm{sup}} W^5 (p^t)^5.
+\]
+Canceling $(p^t)^5 > 0$ gives $P^{16} \le 64 K_{\mathrm{sup}} W^5$.
+\end{proof}
+
+\subsection{The Five-Branch Proof of the Supplier Power Bound}
+\label{subsec:five-branches}
+
+By Lemma~\ref{lem:canonical-supplier}(c), Theorem~\ref{thm:prime-multiplier-transfer} reduces entirely to proving the local supplier inequality
+\begin{equation}
+\label{eq:supplier-power-target}
+p^a (p^t)^5 \;\le\; K_{\mathrm{sup}}(C) \cdot Y^5, \qquad Y \;=\; U e d^2,
+\end{equation}
+with the explicit constant
+\begin{equation}
+\label{eq:prime-supplier-const}
+K_{\mathrm{sup}}(C) \;:=\; \bigl(C^2 \cdot 3^{1001}\bigr)^5 + 1024 + K_{\mathrm{quad}} + K_{\mathrm{quart}}(C) + 1,
+\end{equation}
+where $K_{\mathrm{quad}} := 36 + 72^2 + (3^5 \cdot 36 \cdot 2^{10})^5$ is unconditional and $K_{\mathrm{quart}}(C)$ is explicit in $C$. We partition all admissible tuples $(p, a, t, d, e, A, P, U, D)$ into five exhaustive branches.
+
+\subsubsection*{Branch 1: Large Supplier Exponent ($a \ge 6$, using \leancode{ABC1001})}
+
+\begin{proposition}[Large-Exponent Branch]
+\label{prop:v79-branch1}
+Assume \leancode{ABC1001} at $C \ge 1$. If $a \ge 6$, then
+\[
+p^a (p^t)^5 \;\le\; \bigl(C^2 \cdot 3^{1001}\bigr)^5 Y^5.
+\]
+\end{proposition}
+\verif{Tier~A1: Formalized in \leancode{MultiplierTransferGlobal.large\_exponent\_abc\_bound} and \leancode{original\_large\_exponent\_bound}.}
+
+\begin{proof}
+From $(p-1) d P + 1 = p^{a+1}$ and $P + 1 = p^t L$, eliminating $P = p^t L - 1$ gives the exact additive identity
+\begin{equation}
+\label{eq:branch1-abc-id}
+(p - 1) d p^t L \;=\; p^{a+1} + \bigl((p - 1) d - 1\bigr).
+\end{equation}
+Note that $(p - 1) d - 1 \ge 2 \cdot 1 - 1 = 1 > 0$. Since $p \nmid (p-1)$, $p \nmid d$, and $p \nmid L$, the left-hand side of \eqref{eq:branch1-abc-id} has exact $p$-adic valuation $t \le a < a + 1$. Consequently $v_p((p-1)d - 1) = t$ exactly, and dividing \eqref{eq:branch1-abc-id} by $p^t$ produces the primitive coprime $abc$ triple
+\[
+p^{a+1-t} + \frac{(p - 1) d - 1}{p^t} \;=\; (p - 1) d L, \qquad \gcd\!\left(p^{a+1-t},\, \frac{(p - 1)d - 1}{p^t}\right) = 1.
+\]
+Let $Q_0 := ((p-1)d - 1)/p^t \ge 1$. Applying \leancode{ABC1001} at $C$ to $p^{a+1-t} + Q_0 = (p-1)d L$ yields
+\[
+\bigl((p - 1) d L\bigr)^{1000} \;\le\; C \cdot \rad\bigl(p \cdot Q_0 \cdot (p-1) d L\bigr)^{1001}.
+\]
+Now use $L \mid U A$ (from \eqref{eq:canonical-balance}, $U A = e d L$) and the fact that $A$ is a \emph{square}, so $\rad(A) \le \sqrt{A}$! Hence
+\[
+\rad(L) \;\le\; \rad(U A) \;\le\; U \sqrt{A} \;=\; U \sqrt{e d L / U} \;=\; \sqrt{U e d L},
+\]
+and $\rad(p(p-1)d Q_0) \le p \cdot (p-1) d \cdot Q_0 \le p^2 d \cdot (p d / p^t)$. Substituting into the $abc$ inequality and squaring to clear the square root $\sqrt{U e d L}$, while bounding $(p-1)d L \ge p^{a+1-t}$ and simplifying the powers of $L$ and $p$ (detailed in \leancode{original\_large\_exponent\_bound}), produces the clean integer inequality
+\begin{equation}
+\label{eq:branch1-reduced}
+\bigl(p^{a-t}\bigr)^{999} \bigl(p^t\bigr)^{2002} Q_0^{2002} \;\le\; \bigl(C^2 \cdot 3^{1001}\bigr) \cdot p^{4006} \cdot Y^{1001}.
+\end{equation}
+Since $Q_0 \ge 1$, the left-hand side is at least $p^{999 a + 1003 t}$. On the other hand, the target $p^a (p^t)^5 = p^{a+5t}$ raised to the $200.2$-th power (strictly, checking integer exponents in \leancode{large\_exponent\_abc\_bound}) satisfies
+\[
+5(999 a + 1003 t - 4006) \;\ge\; 1001(a + 5t)
+\quad\Longleftrightarrow\quad
+3994 a + 10 t \;\ge\; 20030,
+\]
+which holds for all $a \ge 6$ and $t \ge 0$ since $3994 \cdot 6 = 23{,}964 > 20{,}030$! Even more directly, $999 a + 1003 t - 4006 \ge 201(a + 5t) \iff 798 a - 2t \ge 4006$, and since $t \le a$, $798 a - 2t \ge 796 a \ge 796 \cdot 6 = 4776 > 4006$! Raising \eqref{eq:branch1-reduced} to the $5$-th power and canceling $p^{4006 \cdot 5}$ yields
+\[
+\bigl(p^{a + 5t}\bigr)^{1001} \;\le\; \bigl(p^{999 a + 1003 t - 4006}\bigr)^5 \;\le\; \bigl((C^2 \cdot 3^{1001})^5 Y^5\bigr)^{1001},
+\]
+and taking $1001$-st roots gives $p^a (p^t)^5 \le (C^2 \cdot 3^{1001})^5 Y^5$.
+\end{proof}
+
+\subsubsection*{Branch 2: Low Exponent with Positive Valuation ($a \in \{2, 4\}$, $t \ge 1$, Unconditional)}
+
+\begin{proposition}[Positive-Valuation Branch]
+\label{prop:v79-branch2}
+If $a \in \{2, 4\}$ and $t = v_p(P + 1) \ge 1$, then unconditionally
+\[
+p^t \;\le\; 2d \qquad\text{and}\qquad p^a (p^t)^5 \;\le\; 1024 Y^5.
+\]
+\end{proposition}
+\verif{Tier~A1: Formalized in \leancode{reduced\_cofactor\_lower}, \leancode{positive\_valuation\_power\_bound}, and \leancode{original\_positive\_valuation\_bound}.}
+
+\begin{proof}
+Set $S := \sum_{i=0}^{t-1} p^i$, so $(p-1)S + 1 = p^t$. From $(p-1)d P + 1 = p^{a+1}$ and $P + 1 = p^t L$ (with $t \le a$), we compute in $\ZZ$:
+\[
+(p - 1)(d + S) \;=\; (p - 1)d(P + 1) - \bigl((p - 1)d P + 1\bigr) + \bigl((p - 1)S + 1\bigr)
+\;=\; p^t\bigl((p - 1)d L - p^{a+1-t} + 1\bigr).
+\]
+Hence $p^t \mid (p - 1)(d + S)$. Since $\gcd(p, p-1) = 1$, we get $p^t \mid (d + S)$, and because $d + S > 0$, this forces $p^t \le d + S$. Since $p \ge 3$, we have $2S \le (p-1)S = p^t - 1 < p^t$, so $S < p^t/2$, which yields $p^t \le d + S \implies p^t < 2d$ (hence $p^t \le 2d$).
+
+Now since $a \le 4$ and $t \ge 1$, we have $a + 5t \le 4t + 5t = 9t < 10t$, so
+\[
+p^a (p^t)^5 \;=\; p^{a + 5t} \;\le\; p^{10t} \;=\; (p^t)^{10} \;\le\; (2d)^{10} \;=\; 1024 (d^2)^5 \;\le\; 1024 (U e d^2)^5 \;=\; 1024 Y^5. \qedhere
+\]
+\end{proof}
+
+\subsubsection*{Branch 3: Small-Exception Cases ($a \in \{2, 4\}$, $t = 0$, $p \mid UD$ or $P < p$, Unconditional)}
+
+\begin{proposition}[Small-Exception Branch]
+\label{prop:v79-branch3}
+If $a \in \{2, 4\}$, $t = 0$, and either $p \mid U D$ or $P < p$, then unconditionally $p^a \le Y^5$.
+\end{proposition}
+\verif{Tier~A1: Formalized in \leancode{small\_exception\_power\_bound} and \leancode{original\_small\_exception\_bound}.}
+
+\begin{proof}
+As noted in the proof of Lemma~\ref{lem:canonical-supplier}(a), $\sigma(m) \ge m$ and $P + 1 > P$ in $U m P = D (P+1)\sigma(m)$ force $D < U$.
+\begin{itemize}
+\item If $p \mid UD$, then $p \mid U$ or $p \mid D$, so in either case $p \le \max(U, D) = U \le U e d^2 = Y$. Hence $p^a \le p^4 \le Y^4 \le Y^5$.
+\item If $P < p$, then $p^2 \le p^a \le \sigma(p^a) = d P < d p$ forces $p \le d$. Hence $p^a \le p^4 \le d^4 = (d^2)^2 \le Y^2 \le Y^5$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsubsection*{Branch 4: Quadratic Supplier ($a = 2$, $t = 0$, $p \nmid UD$, $p \le P$, Unconditional)}
+
+We now enter the heart of the prime-multiplier transfer engine: the two remaining low-exponent cases $a = 2$ and $a = 4$ with $t = 0$, $p \nmid UD$, and $p \le P$. Since $t = 0$, the integer $e = D \sigma(A)/p^a$ satisfies $p^a \mid D \sigma(A)$, and since $p \nmid D$, we have $p^a \mid \sigma(A)$. Because $A$ is an odd square coprime to $p$, $p$ must be supplied by $\sigma(r^v)$ for prime powers $r^v \parallel A$ (with $v \ge 2$ even).
+
+\begin{proposition}[Unconditional Quadratic Supplier Bound]
+\label{prop:v79-branch4}
+Suppose $a = 2$, $t = 0$, $p \nmid UD$, and $p \le P$. Then unconditionally (without $abc$)
+\[
+p^2 \;\le\; K_{\mathrm{quad}} Y^5, \qquad K_{\mathrm{quad}} \;=\; 36 + 72^2 + \bigl(3^5 \cdot 36 \cdot 2^{10}\bigr)^5.
+\]
+\end{proposition}
+\verif{Tier~A1: Formalized in \leancode{MultiplierTransferGlobal.original\_quadratic\_supplier\_bound} (\leancode{MultiplierTransferOddPerfectV79.lean}).}
+
+\begin{proof}[Proof outline (complete details in \leancode{MultiplierTransferOddPerfectV79.lean})]
+Since $p^2 \mid \sigma(A)$ and $A$ is an odd square, write $A = \prod_q q^{v_q}$ with all $v_q \ge 2$ even. Because $U A = e d (P + 1)$ (as $t = 0 \implies L = P + 1$) and $P = (p^2 + p + 1)/d$, substituting $P + 1 = (p^2 + p + 1 + d)/d$ yields
+\begin{equation}
+\label{eq:quad-core}
+U A \;=\; e\bigl(p^2 + p + 1 + d\bigr).
+\end{equation}
+Consider the prime factors $r \mid A$ whose divisor sums $\sigma(r^v)$ supply $p$.
+\begin{itemize}
+\item \emph{Case 4a (Two distinct suppliers, or a supplier with $v \ge 4$, or large cofactor $h$):} If $p$ is supplied by two distinct primes $r_1, r_2 \mid A$, then $r_1^2 r_2^2 \mid A$ while $r_i \mid A$ implies $r_i^{v_i} \ll \sigma(r_i^{v_i}) = h_i p^{s_i}$ with $h_i \mid e$; comparing $r_1^2 r_2^2 \le A \le e(p^2 + p + 1 + d)/U$ against the cofactor product $h_1 h_2 \mid e$ immediately bounds $p^2$ polynomially in $U e d^2 = Y$. Likewise, if a single supplier $r^v \parallel A$ has $p^2 \mid \sigma(r^v)$ with $v \ge 6$ or $r$ small relative to $p$, elementary size bounds on $r^v \mid A$ force $p^2 \le 36 Y^5$.
+\item \emph{Case 4b (Single supplier $r^v \parallel A$ with $v \in \{2, 4\}$ and $p^2 \mid \sigma(r^v)$):} Write $\sigma(r^v) = h p^2$ with $h \mid e$ (since $p^2 \parallel \sigma(r^v)$ and $\sigma(r^v) \mid \sigma(A) = p^2 e / D$ with $p \nmid D$, any excess prime factors of $\sigma(r^v)$ divide $e$). Since $r^v \mid A$, write $A = r^v B$ with $U r^v B = e(p^2 + p + 1 + d)$. Letting $E := e / h \ge 1$ and $k \in \{1, 2\}$ ($v = 2k$), eliminating $p^2$ between $h p^2 = \sigma(r^{2k})$ and \eqref{eq:quad-core} produces a linear congruence modulo $r^{2k}$ for $E(p + 1 + d)$:
+\[
+h U B r^{2k} \;=\; E \bigl(\sigma(r^{2k}) + h(p + 1 + d)\bigr).
+\]
+Since $\sigma(r^{2k}) = 1 + r + \dots + r^{2k} \equiv 1 + r + \dots + r^{2k-1} \pmod{r^{2k}}$, isolating the exact integer polynomial resultant (\leancode{quadratic21\_bounds} for $k=1$, \leancode{quadratic22\_bounds} for $k=2$, and \leancode{quadratic\_weighted\_bound}) eliminates $p$ cleanly: the carry term is strictly positive and nonzero modulo $r$ (it cannot vanish because $h(p+1+d) > 0$ and $(p-1)d$ parity/size forbids exact cancellation), forcing
+\[
+r^{2k} \;\ll\; E \cdot h \cdot (p + d) \;\Longrightarrow\; p \;\ll\; (U e d^2)^{5/2} \;=\; Y^{5/2}
+\]
+via the gap-product bound (\leancode{quadratic\_gap\_product\_bound} and \leancode{exponent\_transfer\_two\_fifths}). Taking the maximum of the explicit constants across all subcases yields $p^2 \le K_{\mathrm{quad}} Y^5$.
+\end{itemize}
+\end{proof}
+
+\subsubsection*{Branch 5: Quartic Supplier ($a = 4$, $t = 0$, $p \nmid UD$, $p \le P$, using \leancode{ABC1001})}
+
+\begin{proposition}[Quartic Supplier Bound]
+\label{prop:v79-branch5}
+Assume \leancode{ABC1001} at $C \ge 1$. If $a = 4$, $t = 0$, $p \nmid UD$, and $p \le P$, then
+\[
+p^4 \;\le\; K_{\mathrm{quart}}(C)\, Y^5,
+\]
+for an explicit positive integer constant $K_{\mathrm{quart}}(C)$ defined in \leancode{MultiplierTransferGlobal.quarticSupplierConstant}.
+\end{proposition}
+\verif{Tier~A1: Formalized in \leancode{MultiplierTransferGlobal.original\_quartic\_supplier\_bound} (\leancode{MultiplierTransferOddPerfectV79.lean}).}
+
+\begin{proof}[Proof outline (complete details in \leancode{MultiplierTransferOddPerfectV79.lean})]
+Here $a = 4$, $t = 0$, $p^4 \mid \sigma(A)$, $\sigma(p^4) = d P$, and $U A = e d (P + 1)$, so
+\begin{equation}
+\label{eq:quart-core}
+U A \;=\; e\bigl(p^4 + p^3 + p^2 + p + 1 + d\bigr).
+\end{equation}
+Because $A$ is an odd square, every prime $q \mid A$ appears to an even exponent $v_q \ge 2$. Let $\calS(A, p) := \{q \in \calP(A) : p \mid \sigma(q^{v_q})\}$ be the set of suppliers of $p$ in $A$, and let $\calS_{\mathrm{hi}}(A, p) := \{q \in \calS(A, p) : v_q \ge 4 \text{ or } p^2 \mid \sigma(q^{v_q})\}$ (formalized as \leancode{higherSuppliers}). The theorem \leancode{supplier\_classification} partitions all configurations into three exhaustive regimes:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{No square-free-excess supplier / pure square divisors ($|\calS_{\mathrm{hi}}| = 0$, or a square divisor $q^2 \parallel A$ carrying $p \parallel \sigma(q^2)$):} By \leancode{square\_dividing\_product\_local}--\leancode{original\_residual\_square\_bound}, splitting on whether the square divisor's cofactor divides the remaining product $M$ or enters the residual factor $C$ ensures no prime factor is double-charged, yielding an unconditional fifth-power bound $p^4 \ll Y^5$ (via \leancode{product\_case\_fifths} and \leancode{residual\_case\_fifths}).
+\item \emph{Multiple higher suppliers ($|\calS_{\mathrm{hi}}| \ge 2$):} Writing $Q_1 := \prod_{q \in \calS_{\mathrm{hi}}} q^{v_q}$, the square-radical excess bound (\leancode{radical\_excess\_product} and \leancode{higher\_supplier\_radical\_bound}) gives $\rad(Q_1)$ strictly smaller than $Q_1^{1/2}$, and applying \leancode{ABC1001At C} to the quartic equation \eqref{eq:quart-core} yields \leancode{original\_multiple\_higher\_bound}: $p^4 \le K_2(C) Y^5$.
+\item \emph{Unique higher supplier ($|\calS_{\mathrm{hi}}| = 1$, say $R^v \parallel A$):} Here $R^v$ supplies a high power of $p$ while $R^v \mid A$ forces $R^v \le e(p^4 + \dots + d)/U$. By \leancode{original\_tenth\_higher\_bound} and \leancode{original\_unique\_higher\_bound}, splitting on the cofactor size $H = \sigma(R^v)/p^{s}$ (small cofactor gap vs.\ large cofactor size vs.\ high valuation $R^8 \le Y$) and applying \leancode{ABC1001At C} in the large-cofactor case bounds $p^4 \le K_3(C) Y^5$.
+\end{enumerate}
+Summing the constants across all seven subcases (\leancode{sum\_seven\_bounds}, \leancode{quarticSupplierConstant}) yields $p^4 \le K_{\mathrm{quart}}(C) Y^5$.
+\end{proof}
+
+Combining Propositions~\ref{prop:v79-branch1}--\ref{prop:v79-branch5} proves \eqref{eq:supplier-power-target} with $K_{\mathrm{sup}}(C)$ as in \eqref{eq:prime-supplier-const}, completing the proof of Theorem~\ref{thm:prime-multiplier-transfer} and hence Theorem~\ref{thm:five-sixteenths}.
+
+\subsection{Single-Toolchain Formalization and Dependency Audit}
+\label{subsec:v79-lean-audit}
+
+A subtle engineering point arose during verification: the upstream effective $abc$ repository \texttt{openai/math}~\cite{OpenAIMathABC2026} (commit \texttt{25d68c071b4859f800ddbe07a3d51f37830104d2}) targets Lean~\texttt{v4.34.1}, whereas the remaining 46 formalization modules of this manuscript target Lean~\texttt{v4.37.1}. Leaving the effective $abc$ input merely as a type-compatible hypothesis \leancode{(hOAI : OpenAIExplicitABCBound cutoff)} in \texttt{v4.37.1} would not verify end-to-end compatibility with the compiled upstream theorem.
+
+To eliminate this gap completely, we compiled both \texttt{openai/math} and the complete $5{,}397$-line \leancode{MultiplierTransferOddPerfectV79.lean} together inside a \emph{single} Lean~\texttt{v4.34.1} Lake project (\leancode{V79Unconditional.Main}). The build succeeded across all $9{,}495$ Lake jobs, and independent kernel replay via \leancode{lake env leanchecker V79Unconditional.Main} exited with status~$0$. Inspecting \leancode{\#print axioms} on \leancode{V79Unconditional.odd\_perfect\_five\_sixteenths\_unconditional} confirms that the literal theorem
+\[
+\exists K \in \NN,\; 0 < K \;\land\; \forall N \in \NN,\; 0 < N \to N \bmod 2 = 1 \to \leancode{Nat.Perfect}\ N \to \forall P,\; P.\leancode{Prime} \to P \mid N \to P^{16} \le K \cdot N^5
+\]
+depends exclusively on the three standard Lean/Mathlib axioms \leancode{\{propext, Classical.choice, Quot.sound\}}, with zero remaining $abc$ hypothesis, zero \leancode{sorry}, and zero \leancode{native\_decide}. The complete audit receipt is documented in Appendix~\ref{app:lean}.
