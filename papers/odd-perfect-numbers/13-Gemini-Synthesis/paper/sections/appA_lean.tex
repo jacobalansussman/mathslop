@@ -1,0 +1,112 @@
+\appendix
+
+\section{Lean~4 Formalizations, Complete 47-Module Audit, and Reproduction}
+\label{app:lean}
+
+Every formal verification claim in this manuscript is backed by machine-checked Lean~4 source files archived in \texttt{jacobalansussman/MathSlop} under \texttt{papers/odd-perfect-numbers/13-Gemini-Synthesis/lean/} and independently replayed by \texttt{leanchecker}. No module uses \leancode{sorry}, custom axioms, \leancode{axiom}, \leancode{admit}, or \leancode{native\_decide} (\leancode{Lean.ofReduceBool}). Every audited declaration depends strictly on the three standard Lean/Mathlib axioms \leancode{\{propext, Classical.choice, Quot.sound\}}.
+
+\subsection{Toolchain Pins and Dual-Build Verification Summary}
+\label{subsec:lean-toolchains}
+
+Because the upstream effective $abc$ repository \texttt{openai/math}~\cite{OpenAIMathABC2026} targets Lean~\texttt{v4.34.1} whereas our unified paper kernel targets Lean~\texttt{v4.37.1}, we maintain and kernel-check two synchronized builds:
+\begin{enumerate}
+\item \textbf{Single-Toolchain \texttt{V79} + \texttt{openai/math} Build (\texttt{v4.34.1}):}
+  \begin{itemize}
+  \item Lean toolchain: \texttt{leanprover/lean4:v4.34.1}.
+  \item Upstream pin: \texttt{openai/math} commit \texttt{25d68c071b4859f800ddbe07a3d51f37830104d2}.
+  \item Entry point: \leancode{V79Unconditional.Main} importing both \leancode{OAI.NumberTheory.ABC.Effective.Main} and \leancode{MultiplierTransferOddPerfectV79.lean} ($5{,}397$ lines).
+  \item Verification result: \leancode{lake build V79Unconditional.Main} ($9{,}495$ Lake jobs, exit~$0$) and \leancode{lake env leanchecker V79Unconditional.Main} (exit~$0$). Discharges \leancode{MultiplierTransfer.ABC1001} directly from literal \leancode{explicit\_abc\_bound} at $\delta = 1/1000$, proving \leancode{odd\_perfect\_five\_sixteenths\_unconditional} with zero remaining $abc$ hypothesis.
+  \end{itemize}
+\item \textbf{Frozen 47-Module Paper Kernel (\texttt{v4.37.1}):}
+  \begin{itemize}
+  \item Lean toolchain: \texttt{leanprover/lean4:v4.37.1}; Mathlib commit \texttt{58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}.
+  \item Scope: $47$ files in \texttt{OddPerfect/Paper/} ($20{,}273$ lines; $20{,}756$ lines including \texttt{OddPerfect/Basic.lean}).
+  \item Entry point: \leancode{OddPerfect.Paper.PaperAudit} ($304$ lines).
+  \item Verification result (timestamp \texttt{2026-12-24T13:50:23Z}, receipt \texttt{COLAB-AUDIT-RECEIPT.log}): \leancode{lake build OddPerfect.Paper.PaperAudit} (exit~$0$), \leancode{lake env leanchecker OddPerfect.Paper.PaperAudit} (exit~$0$), yielding $195$ unique clean \leancode{\#print axioms} declarations in \leancode{PaperAudit.lean} plus $254$ unique clean \leancode{\#print axioms} declarations in \leancode{MultiplierTransferOddPerfectV79.lean} = \textbf{$449$ unique non-double-counted verified declarations} ($0$ nonstandard axioms).
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Complete 47-Module Inventory}
+\label{subsec:lean-inventory}
+
+Table~\ref{tab:lean-47-modules} lists every module in the frozen 47-file kernel together with its exact line count, verification tier, manuscript section, and principal declarations.
+
+\begin{longtable}{@{}lrcl@{}}
+\caption{Complete 47-module Lean~4 (\texttt{v4.37.1}) inventory in \texttt{OddPerfect/Paper/} ($20{,}273$ lines; $20{,}756$ incl.\ \texttt{Basic.lean}), all verified via \texttt{PaperAudit.lean} and \texttt{leanchecker} (exit~$0$).}
+\label{tab:lean-47-modules} \\
+\toprule
+Module (\texttt{OddPerfect/Paper/}) & Lines & Tier & Section / Principal Verified Declarations \\
+\midrule
+\endfirsthead
+\toprule
+Module (\texttt{OddPerfect/Paper/}) & Lines & Tier & Section / Principal Verified Declarations \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\small\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{OddPerfect/Basic.lean} & 483 & A1 & \S\ref{sec:supply-graph}: \leancode{euler\_parity\_form}, \leancode{opn\_delete\_smallest} \\
+\texttt{A19ResidueCore.lean} & 248 & A2 & \S\ref{sec:algebraic-loci}: \leancode{phiG\_deriv\_bezout}, \leancode{a19\_residue\_inverse\_congruence} \\
+\texttt{BGKReciprocalTransfer.lean} & 196 & A2 & \S\ref{sec:bgk-bridge}: \leancode{composite\_geomSum\_dvd\_orderOf}, \leancode{nth\_roots\_zmod\_card\_le} \\
+\texttt{BSplit24Cert.lean} & 83 & A1 & \S\ref{sec:bounded-branching}: 607-node certificate for $\{2,4\}$-OPNs ($b \ge 4$) \\
+\texttt{BSplit24Core.lean} & 291 & A1 & \S\ref{sec:bounded-branching}: \leancode{sigmaPow\_two\_ne\_four}, \leancode{heads\_card\_eq\_splits\_add\_one} \\
+\texttt{BSplit24EndToEnd.lean} & 321 & A1 & \S\ref{sec:bounded-branching}: End-to-end $\{2,4\}$ certificate bridge \\
+\texttt{BSplit24Final.lean} & 226 & A1 & \S\ref{sec:bounded-branching}: \leancode{bsplit24\_unconditional\_b\_ge\_4} \\
+\texttt{BSplit24Sound.lean} & 400 & A1 & \S\ref{sec:bounded-branching}: $\{2,4\}$ certificate lower-bound soundness \\
+\texttt{BSplit24SoundUB.lean} & 352 & A1 & \S\ref{sec:bounded-branching}: $\{2,4\}$ certificate upper-bound soundness \\
+\texttt{BSplit24Theorem.lean} & 677 & A1 & \S\ref{sec:bounded-branching}: $\{2,4\}$ table soundness and branching rules \\
+\texttt{BSplit24Verifier.lean} & 256 & A1 & \S\ref{sec:bounded-branching}: Pure-kernel $\{2,4\}$ reflective checker \\
+\texttt{BSplit246Cert.lean} & 98 & A1 & \S\ref{sec:bounded-branching}: 538-node certificate for $\{2,4,6\}$-OPNs ($b \ge 3$) \\
+\texttt{BSplit246Core.lean} & 570 & A1 & \S\ref{sec:bounded-branching}: \leancode{sigmaPow\_two\_ne\_six}, \leancode{merger\_46\_locks}, spine bijection \\
+\texttt{BSplit246EndToEnd.lean} & 446 & A1 & \S\ref{sec:bounded-branching}: End-to-end $\{2,4,6\}$ caterpillar certificate bridge \\
+\texttt{BSplit246Final.lean} & 320 & A1 & \S\ref{sec:bounded-branching}: \leancode{bsplit246\_unconditional\_b\_ge\_3} \\
+\texttt{BSplit246Sound.lean} & 508 & A1 & \S\ref{sec:bounded-branching}: $\{2,4,6\}$ lower-bound soundness \\
+\texttt{BSplit246SoundUB.lean} & 435 & A1 & \S\ref{sec:bounded-branching}: $\{2,4,6\}$ upper-bound soundness \\
+\texttt{BSplit246Theorem.lean} & 648 & A1 & \S\ref{sec:bounded-branching}: $\{2,4,6\}$ table soundness and merger guards \\
+\texttt{BSplit246Verifier.lean} & 317 & A1 & \S\ref{sec:bounded-branching}: Pure-kernel $\{2,4,6\}$ reflective checker \\
+\texttt{BSplitNatPerfectAdapter.lean} & 286 & A1 & \S\ref{sec:bounded-branching}: \leancode{bsplit24\_literal\_nat\_perfect}, \leancode{bsplit246\_literal\_nat\_perfect} \\
+\texttt{BalancedD12AndR2Surplus.lean} & 123 & A2 & \S\ref{sec:bounded-branching}/\S\ref{sec:algebraic-loci}: Supplementary $r=2$ surplus \& $d_1=12$ checks \\
+\texttt{BalancedD18Closure.lean} & 189 & A2 & \S\ref{sec:bounded-branching}/\S\ref{sec:algebraic-loci}/\S\ref{sec:sieve-barriers}: $[2,2,8,8]$ $\FF_4[w]$, $\varepsilon_1 = 1/18$, $\calC_4$ absorption \\
+\texttt{CompositeFM48AndPigeonhole.lean} & 250 & A2 & \S\ref{sec:sieve-barriers}: \leancode{wraparound\_multiset\_pigeonhole}, \leancode{phi\_sq\_not\_mth\_pow} \\
+\texttt{CycleRank73c.lean} & 1,153 & A2 & \S\ref{sec:cycle-rank}: Full $73c-4 \to 34c-20$ progression \& $5c - 3 + 3\rrec$ \\
+\texttt{Cyclotomic3DObstructions.lean} & 283 & A2 & \S\ref{sec:algebraic-loci}: \leancode{palindromic\_cofactor\_duality}, \leancode{M5\_no\_root\_mod3} \\
+\texttt{FM48TelescopingAndA42.lean} & 250 & A2 & \S\ref{sec:bounded-branching}/\S\ref{sec:algebraic-loci}: \leancode{exact\_telescoping\_recurrence}, \leancode{a42\_unique\_357\_triple\_le\_11} \\
+\texttt{HigherPowerMultisetBarrier.lean} & 527 & A2 & \S\ref{sec:sieve-barriers}: \leancode{higher\_power\_prime\_sets\_sum\_le\_14\_mul\_ell} \\
+\texttt{KFoldCollisionBarrier.lean} & 274 & A2 & \S\ref{sec:sieve-barriers}: \leancode{kfold\_collision\_global\_sum\_bound} \\
+\texttt{Model3ADivVieta.lean} & 384 & A2 & \S\ref{sec:bounded-branching}: \leancode{vieta\_parity\_in\_degree\_cap}, \leancode{divisibility\_drop\_rad}, Farkas duals \\
+\texttt{MultiplierTransferOddPerfectV79.lean} & 5,397 & A1 & \S\ref{sec:five-sixteenths}: Full $5/16$ prime-multiplier transfer ($254$ axioms checked) \\
+\texttt{PaperAudit.lean} & 304 & A1/A2 & App.~\ref{app:lean}: Central 47-module \leancode{\#print axioms} gate ($195$ declarations) \\
+\texttt{PrimeGraphJ1Patch.lean} & 398 & A2 & \S\ref{sec:recip-pade}: \leancode{prime\_graph\_page6\_j1\_impossible}, \leancode{lr\_predecessor\_obstruction}, Pad\'e \\
+\texttt{ReciprocalPairCRTBarrier.lean} & 127 & A2 & \S\ref{sec:bgk-bridge}: Supplementary CRT reciprocal-pair kernel \\
+\texttt{SplitRowAndMod420.lean} & 274 & A2 & \S\ref{sec:bounded-branching}: Mod-$420$ exclusions, $b \le 1$ abundancy kill \\
+\texttt{SplitRowCert.lean} & 252 & A2 & \S\ref{sec:bounded-branching}: \leancode{superquad\_tail\_prod\_bound}, \leancode{RefuteTree.sound} \\
+\texttt{SplitRowPrimesCert.lean} & 362 & A2 & \S\ref{sec:bounded-branching}: 22 pure-kernel Lucas--Pratt primes up to $\Phi_7(89)$ \\
+\texttt{TheoremA43Universal2Adic.lean} & 218 & A2 & \S\ref{sec:algebraic-loci}: Universal $\ell \ge 5$ Artin--Schreier trace \& $\FF_4^\times$ kill \\
+\texttt{TuranKubiliusFixedDivisor.lean} & 196 & A2 & \S\ref{sec:fourier-tk}: \leancode{turan\_kubilius\_exact\_identity}, \leancode{turan\_kubilius\_one\_sided\_prime\_bound} \\
+\texttt{TwoAdicQuarticNorm.lean} & 166 & A2 & \S\ref{sec:algebraic-loci}: $\ZZ[\omega]/(8)$ norm obstruction \& block imprimitivity \\
+\texttt{UltrametricRatioRigidity.lean} & 185 & A2 & \S\ref{sec:algebraic-loci}: \leancode{ultrametric\_ratio\_rigidity}, \leancode{coprime\_half\_disk\_count\_le\_two} \\
+\texttt{UniversalDigraphEngine.lean} & 852 & A2 & \S\ref{sec:supply-graph}/\S\ref{sec:bounded-branching}: \leancode{opn\_graph\_cut\_positive}, \leancode{tree\_to\_subgraph\_collapse}, Cheeger, open-subcore \leancode{E\_rec\_bdy} \\
+\texttt{V79OpenAIABCBridge.lean} & 88 & A1 & \S\ref{sec:five-sixteenths}: \leancode{openai\_explicit\_abc\_implies\_ABC1001} bridge \\
+\texttt{Wall2ExactBarriers.lean} & 280 & A2 & \S\ref{sec:sieve-barriers}: \leancode{cut\_leakage\_pigeonhole}, \leancode{parseval\_kakeya\_collapse} \\
+\texttt{Wall2SparsityCascades.lean} & 223 & A2 & \S\ref{sec:sieve-barriers}/\S\ref{sec:fourier-tk}: \leancode{k\_tier\_parseval\_cycle\_kill}, \leancode{cross\_modulus\_etaL3\_bounds} \\
+\texttt{Wall3AnchorAndLadder.lean} & 214 & A2 & \S\ref{sec:bounded-branching}: \leancode{shell\_cut\_flux\_quantization}, \leancode{row\_quantization\_macro\_jump} \\
+\texttt{Wall3R2AndSubpolyBridge.lean} & 150 & A2 & \S\ref{sec:bounded-branching}: Supplementary $r=2$ and sub-polynomial balance checks \\
+\texttt{Wall3StarCollapse.lean} & 243 & A2 & \S\ref{sec:bounded-branching}: \leancode{euler\_tour\_arc\_pigeonhole}, \leancode{second\_shell\_quant\_minimax\_floor} \\
+\texttt{Wall3UniversalR1Closure.lean} & 233 & A2 & \S\ref{sec:bounded-branching}: \leancode{three\_shell\_universal\_flux\_identity}, \leancode{r1\_global\_flux\_lower\_bound}, \leancode{r2\_skip\_layer\_drop\_ge\_one\_seventh} \\
+\end{longtable}
+
+\subsection{Reproduction Commands}
+\label{subsec:lean-repro}
+
+To reproduce the 47-module kernel audit from a clean checkout of \texttt{OddPerfect} on Lean~\texttt{v4.37.1}:
+\begin{verbatim}
+lake build OddPerfect.Paper.PaperAudit
+lake env leanchecker OddPerfect.Paper.PaperAudit
+\end{verbatim}
+To reproduce the single-toolchain $5/16$ theorem build on Lean~\texttt{v4.34.1} with \texttt{openai/math} at commit \texttt{25d68c071b4859f800ddbe07a3d51f37830104d2}:
+\begin{verbatim}
+lake build V79Unconditional.Main
+lake env leanchecker V79Unconditional.Main
+\end{verbatim}

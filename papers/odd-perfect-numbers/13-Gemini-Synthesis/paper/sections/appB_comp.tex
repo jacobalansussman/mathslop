@@ -1,0 +1,31 @@
+\section{Computational Methodology and Zero-Float Certification}
+\label{app:comp}
+
+All supporting computational verifications in this manuscript---including finite modular case trees, polynomial factorizations over $\FF_2[w]$, $\FF_4[w]$, $\FF_{16}[w]$, and $(\ZZ/2^k\ZZ)[\omega][w]$, Farkas linear-programming dual certificates, and the $607$-node and $538$-node refutation trees behind Theorem~\ref{thm:bsplit}---were engineered under a strict \emph{zero-float} exact-arithmetic discipline.
+
+\subsection{AST-Enforced Zero-Float Exact Arithmetic}
+\label{subsec:zero-float}
+
+Floating-point rounding can silently invalidate tight abundancy inequalities (such as $I(N) < 2$ vs.\ $I(N) > 2$ at margins of $10^{-10}$) or polynomial resultant checks. Every Tier-C verification script therefore uses exclusively Python's arbitrary-precision \leancode{int} and exact rational \leancode{fractions.Fraction} types. Before accepting any Tier-C certificate, an automated Abstract Syntax Tree (\leancode{ast}) inspector parses the script source and verifies that:
+\begin{enumerate}[label=(\arabic*)]
+\item zero floating-point numeric literals (\leancode{isinstance(node.value, float)}) appear anywhere in the AST;
+\item zero calls to \leancode{float()}, \leancode{math.log()}, \leancode{math.exp()}, \leancode{math.sqrt()}, or \leancode{numpy} floating-point routines occur;
+\item every rational comparison $a/b < c/d$ reduces to exact integer cross-multiplication $a d < b c$.
+\end{enumerate}
+
+\subsection{Reflective Certificate Schema for Theorem~\ref{thm:bsplit}}
+\label{subsec:bsplit-cert-schema}
+
+The $607$-node refutation tree for $\{2, 4\}$-OPNs ($b \le 3$) in \leancode{BSplit24Cert.lean} and the $538$-node caterpillar refutation tree for $\{2, 4, 6\}$-OPNs ($b \le 2$) in \leancode{BSplit246Cert.lean} are encoded as inductive Lean data structures (\leancode{RefuteNode24} and \leancode{RefuteNode246}) whose nodes represent:
+\begin{itemize}
+\item \textbf{Branch nodes:} Case splits on whether a candidate prime $p$ lies in $\calP(N)$, whether $p = Q$ or $p$ is regular with $a_p \in \{2, 4\}$ (resp.\ $\{2, 4, 6\}$), or on the modular class of $Q + 1$;
+\item \textbf{Abundancy upper-bound leaves:} Certified by exact rational multiplication of the known factors' $\sigma(p^{a_p})/p^{a_p}$ times the universal antitone path ceiling $\mathrm{pathUB}(v_0)$ on the remaining unseen spine heads (and the side-leaf tower ceiling $(x_{\mathrm{lb}} - 1)/(x_{\mathrm{lb}} - 2)$ in $\{2, 4, 6\}$), verifying product $< 2$;
+\item \textbf{Abundancy lower-bound leaves:} Certified by exact rational product of forced primes already inside $\calP(N)$ exceeding $2$;
+\item \textbf{Valuation-budget / merger-lock leaves:} Certified by exceeding $v_q(N)$ in a column or violating the mod-$5$/mod-$7$ $(4, 6)$ merger constraints of Lemma~\ref{lem:zero-mergers}(b)--(c).
+\end{itemize}
+The checker functions \leancode{checkCert24} and \leancode{checkCert246} are total, structurally recursive boolean evaluators verified inside Lean's kernel via \leancode{by decide} (no \leancode{native\_decide} compiler trust required).
+
+\subsection{Pure-Kernel Lucas--Pratt Prime Certificates}
+\label{subsec:lucas-pratt}
+
+To verify inside Lean's kernel that forced pure-row values $q = \sigma(p^a)$ are prime (so that $p$ is indeed a pure row and $q$ must enter $\calP(N)$) without relying on \leancode{native\_decide} or slow trial division, \leancode{SplitRowPrimesCert.lean} implements a pure-kernel Lucas--Pratt primality verifier \leancode{lucas\_pratt\_prime}: given an integer $n \ge 3$, a primitive-root witness $a \in \{2, \dots, n - 1\}$, and a certified prime factorization $n - 1 = \prod_i q_i^{e_i}$, the verifier checks $a^{n-1} \equiv 1 \pmod{n}$ and $a^{(n-1)/q_i} \not\equiv 1 \pmod{n}$ for every $i$ via fast binary modular exponentiation inside Lean's kernel. All $22$ forced pure-row primes required for Theorem~\ref{thm:bsplit}---up to $\sigma(89^6) = \Phi_7(89) = 502{,}628{,}805{,}631$---are proved prime purely within Lean's kernel.

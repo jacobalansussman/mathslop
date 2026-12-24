@@ -1,0 +1,37 @@
+\section{Square-Numerator and Denominator Research Program}
+\label{app:square-num}
+
+In Proposition~\ref{prop:smallest-deletion} (\S\ref{subsec:smallest-deletion}), deleting the smallest full prime-power component $x = t^j = \min_{p \mid N} p^{v_p(N)}$ from an odd perfect number $N$ leaves an odd integer $m = N / x > 1$ with abundancy index $I(m) = U(m)/D(m) \in (4/3, 2)$ in lowest terms ($\gcd(U(m), D(m)) = 1$) satisfying $\mathrm{oddPart}(U(m)) = t^j$ and $t^j < p^{v_p(m)}$ for every $p \mid m$. This construction motivates a dual perspective on odd perfect numbers through the reduced numerator $U(m)$ and denominator $D(m)$ of odd integers $m$, formalized in \texttt{OddPerfect/Basic.lean} and connected directly to our cycle-rank and prime-multiplier theorems.
+
+\subsection{The $U(m), D(m)$ Formulation and the $Y(m) \le X$ Obstruction}
+\label{subsec:UD-formulation}
+
+For any odd integer $m > 1$ with $I(m) = U(m)/D(m) \in (4/3, 2)$ and $\mathrm{oddPart}(U(m)) = t^j$ ($t$ an odd prime, $j \ge 1$), write $X := t^j$ and $Y(m) := \min_{p \mid m} p^{v_p(m)}$. By Proposition~\ref{prop:smallest-deletion}, every odd perfect number $N$ produces such an integer $m$ satisfying the strict inequality
+\begin{equation}
+\label{eq:Xm-lt-Ym}
+X \;=\; \mathrm{oddPart}(U(m)) \;<\; Y(m) \;=\; \min_{p \in \calP(m)} p^{v_p(m)},
+\end{equation}
+together with $\sigma(m X) \equiv 2 \pmod{4}$ and $\gcd(m, X) = 1$. Conversely, proving that every odd integer $m > 1$ with $I(m) \in (4/3, 2)$, $\mathrm{oddPart}(U(m)) = t^j$, and $\sigma(m t^j) \equiv 2 \pmod{4}$ satisfies $Y(m) \le X$ would immediately prove the nonexistence of odd perfect numbers!
+
+More generally, when $N = Q^\alpha m^2$ is written in Euler's form ($m^2$ the regular square part, $Q$ the Euler prime), the abundancy of $m^2$ satisfies
+\[
+\frac{U(m^2)}{D(m^2)} \;=\; I(m^2) \;=\; \frac{2 Q^\alpha}{\sigma(Q^\alpha)}.
+\]
+Since $\gcd(Q^\alpha, \sigma(Q^\alpha)) = 1$, we have $U(m^2) = 2 Q^\alpha$ and $D(m^2) = \sigma(Q^\alpha)$ (when $\alpha = 1$, $U(m^2) = 2 Q$ and $D(m^2) = Q + 1$, recovering the prime-multiplier equation $U m^2 Q = D(Q+1)\sigma(m^2)$ of \S\ref{sec:five-sixteenths} with $U = 2, D = 1$!).
+
+\subsection{Connections to Theorem~\ref{thm:cycle-rank-34c} and Harmonic Divisor Numbers}
+\label{subsec:square-num-connections}
+
+Two concrete bridges connect the square-numerator program directly to the main theorems of this paper:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Sharpened square-numerator prime-count bound (Theorem~\ref{thm:cycle-rank-34c}(b)):} In the framework of~\cite{MathSlopRepo2026}, bounding the number of distinct prime divisors $\omega(m)$ of an odd square $m^2$ in terms of the graph invariants $(s, J)$ and the reduced abundancy parameters $\Omega(U(m^2)), \omega(D(m^2))$ scales linearly with $P_{\max} + 1$. Our unconditional sharpening $P_{\max} \le 10$ reduces the leading coefficient from $28$ (in the original $P_{\max} = 27$ bound) down to $11$:
+\[
+\omega(m) \;\le\; 11\bigl(1 + 2(s + J) + \Omega(U) + \omega(D)\bigr).
+\]
+\item \emph{Repeated-factor exponent and Ore's harmonic-number criterion:} In the general prime-multiplier equation $U m P = D (P + 1)\sigma(m)$ for an odd square $m$ (Theorem~\ref{thm:prime-multiplier-transfer}), writing $g := \gcd(m, \sigma(m)) = m / D(m)$ gives $\rad(g) \le \rad(m) \le \sqrt{m}$. For odd harmonic numbers $n = m x$ with $\tau(n) \equiv 2 \pmod{4}$ (a strict superset of odd perfect numbers, since every odd perfect number has $\tau(N) = (\alpha + 1)\prod_{p \neq Q} (a_p + 1) \equiv 2 \pmod{4}$ and harmonic mean $H(N) = \tau(N)/2 \in \ZZ$), the integrality criterion reduces to $D(m) \mid (x + 1)/2$ and $U(m) \mid 2\tau(m) x$. Applying Theorem~\ref{thm:prime-multiplier-transfer} (under \leancode{ABC1001}) yields $D(m) \ll_\varepsilon m^{5/11 + \varepsilon}$ in the external-prime case (and $m^{3/7 + \varepsilon}$ unconditionally in the internal case), forcing the repeated-cancellation quotient $g/\rad(g)$ to carry a positive power of $m$ ($m^{1/22 - \varepsilon}$ external, $m^{1/14 - \varepsilon}$ internal).
+\end{enumerate}
+
+\begin{conjecture}[Square-Numerator Denominator Conjecture]
+\label{conj:square-numerator}
+There exists no odd square $m^2 > 1$ whose reduced abundancy numerator $U(m^2)$ equals $2 Q^\alpha$ for a prime $Q \equiv \alpha \equiv 1 \pmod{4}$ with $\gcd(Q, m) = 1$ and $D(m^2) = \sigma(Q^\alpha)$ (equivalently, no odd perfect number exists). A natural intermediate milestone is to prove unconditionally that $\omega(D(m^2)) + \Omega(U(m^2))$ cannot remain bounded while $\omega(m) \to \infty$, or to strengthen the $5/16$ bound of Theorem~\ref{thm:five-sixteenths} to force $Q \ll N^{1/4}$ for $\alpha = 1$.
+\end{conjecture}

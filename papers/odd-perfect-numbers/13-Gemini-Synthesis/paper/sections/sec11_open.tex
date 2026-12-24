@@ -1,0 +1,75 @@
+\section{Remaining Obstructions and Open Problems}
+\label{sec:open-problems}
+
+We conclude the main body of this paper by isolating the precise mathematical obstructions separating the results proved in Parts~I and~II from general finiteness or nonexistence of odd perfect numbers. Each open problem below is formulated directly at the boundary of our theorems so that progress on any single item yields an immediate, verifiable strengthening of the global landscape.
+
+\subsection{Universal Restrictions: Prime Divisors and Cycle Rank}
+\label{subsec:open-universal}
+
+\begin{openproblem}[Improving the $5/16$ Prime-Divisor Exponent]
+\label{prob:improve-5-16}
+Can the exponent $5/16 = 0.3125$ in Theorem~\ref{thm:five-sixteenths} ($P^{16} \le K N^5$) be lowered further under effective $abc$ (or unconditionally below Acquaah--Konyagin's $1/3$)? In the prime-multiplier transfer architecture of \S\ref{sec:five-sixteenths}, the tightest margins occur in the quartic supplier branch ($a = 4$, Branch~5) and the quadratic resultant carry bounds (Branch~4). Sharpening the transfer exponent from $16/5$ to $3$ (reaching $P \ll N^{1/3}$ unconditionally for a prime multiplier or $P \ll N^{1/4}$ under $abc$) remains open.
+\end{openproblem}
+
+\begin{openproblem}[Breaking the Three-Layer Sharpness of $\omega(N) \le 34c - 20$]
+\label{prob:improve-34c}
+Proposition~\ref{prop:three-layer-sharpness} proves that $\omega(N) \le 34c - 20$ is exact within the local degree-$2$ path and contracted-multigraph framework of \S\ref{sec:cycle-rank}. Improving $34c - 20$ requires either:
+\begin{enumerate}[label=(\alph*)]
+\item eliminating the length-$6$ alternating pure-reciprocal strip $L_p = \texttt{ABABAB}$ in Regime~4 (to push $\Ppure < 10$) and the length-$6$ left-fed prefix followed by \texttt{RRBBB} (to push $\Poneway < 10$); or
+\item proving a global bound on the reciprocal-pair count $\rrec$ in terms of $c$ so that Theorem~\ref{thm:pure-oneway} ($\omega(N) \le 5c - 3 + 3\rrec$) beats $34c - 20$ universally.
+\end{enumerate}
+\end{openproblem}
+
+\begin{openproblem}[Lower Bounds on Cycle Rank $c(N)$]
+\label{prob:cycle-rank-lower}
+Theorem~\ref{thm:cycle-rank-34c} implies that any odd perfect number with $c(N) = 1$ satisfies $\omega(N) \le 14$, while Theorem~\ref{thm:pure-oneway} gives $c(N) \ge 3$ whenever $\rrec = 0$. Can one rule out $c(N) = 1$ (unicyclic undirected prime-supply graphs) unconditionally?
+\end{openproblem}
+
+\subsection{Bounded-Exponent Families and Multi-Shell Ladders}
+\label{subsec:open-bounded}
+
+\begin{openproblem}[Unconditional Exclusion of $\{2, 4\}$-OPNs and Higher Split-Row Bounds]
+\label{prob:bsplit-higher}
+Schorvitz~\cite{Schorvitz2026} excluded all $\{2, 4\}$-odd perfect numbers conditionally on GRH, while Theorem~\ref{thm:bsplit} proves unconditionally (in Tier-A1 Lean~4) that $b(N) \ge 4$ for $\{2, 4\}$-OPNs and $b(N) \ge 3$ for $\{2, 4, 6\}$-OPNs. Can the reflective caterpillar-cover architecture of \S\ref{subsec:bsplit} be pushed to $b(N) \ge 5$ on $\{2, 4\}$ or $b(N) \ge 4$ on $\{2, 4, 6\}$, or combined with $p$-adic / modular sieves to exclude $\{2, 4\}$-OPNs unconditionally?
+\end{openproblem}
+
+\begin{openproblem}[Skip-Layer ($r \ge 2$) Multi-Shell Ladders and Larger Flat Exponent Sets]
+\label{prob:r2-ladders}
+Theorem~\ref{thm:r1-complete-closure} completely eliminates all single-step ($r = 1$) multi-shell ladders on $\{2, 4, 6\}$ ($|V_T| > 20$) and $\{2, 4, 6, 10\}$ ($|V_T| > 28$) under fixed-dimension Vojta's conjecture, with zero surviving boundary ties. Three sharp obstructions remain in the bounded-exponent ladder program:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{$r = 2$ tiny-absorber skip-layer ladders:} Proposition~\ref{prop:r2-skip-layer}(b) establishes $1 - r_{\mathrm{skip}} \ge 1/7$ (strictly $> 1/7$ when $b_1 \ge 1$), leaving open configurations where a tiny lower shell $V_{T-2}$ absorbs a bounded number of skip-layer arrows while the bulk of $V_{T-1}$ and $V_T$ avoids dense upward subtrees.
+\item \emph{Larger flat exponent sets:} As shown in Appendix~\ref{app:counterexamples}, the Farkas LP dual of Theorem~\ref{thm:farkas-leakage} has a zero-leakage feasible solution on $\{4, 6, 8\}$ and $\{2, 4, 6, 10, 12\}$; new arithmetic constraints beyond Vieta--parity and single-step divisibility-drop are needed to establish flat-core leakage floors for arbitrary finite exponent sets $\calE \subset 2\ZZ_{>0}$.
+\item \emph{Higher-dimensional Vojta exceptional loci:} Closing arbitrary bounded-exponent ladders under fixed-dimension Vojta requires ruling out higher-dimensional exceptional subvarieties $Z_{c_0} \subsetneq (\PP^1)^k$ that could carry infinitely many bounded-exponent prime tuples.
+\end{enumerate}
+\end{openproblem}
+
+\subsection{Algebraic Exceptional Loci}
+\label{subsec:open-algebraic}
+
+\begin{openproblem}[Balanced Degree $d_1 \ge 12$ and Unbalanced $(8, 8, 12)$ Star Curves at $(3, 3; 5)$]
+\label{prob:algebraic-d12}
+Theorems~\ref{thm:A43}, \ref{thm:A54-1}, and~\ref{thm:A56-1} unconditionally annihilate all balanced ($d(q) = 4$) polynomial $3$-dimensional $(3, 3; 5)$ star curves with $d_1 = \deg W_1 \le 11$ over $\Qtwo[t]$, while Proposition~\ref{prop:A56-2} eliminates Case~1 and $2$-root/$6$-root $\FF_4$-residue disks of the sole remaining unbalanced $d_1 = 8$ stratum $(8, 8, 12)$. Does there exist any nonconstant $(3, 3; 5)$ star curve $(W_1, Q, W_2) \in \QQ[t]^3$ of any degree $d_1 \ge 8$? In particular:
+\begin{enumerate}[label=(\alph*)]
+\item Eliminate Case~2 of the unbalanced octic stratum $(8, 8, 12)$ over $\Qtwo[t]$ (or globally via $p$-adic ultrametric ratio rigidity, Theorem~\ref{thm:A55-1}, which forces $d_a = m_a$ at every prime $p$).
+\item Extend the rigid-germ and $\FF_4[w]$ factorization method of Theorem~\ref{thm:A56-1} to balanced degrees $d_1 \ge 12$ (or prove a degree-independent obstruction via Theorem~\ref{thm:A55-1} across multiple primes $p \in \{2, 3, 5\}$).
+\end{enumerate}
+\end{openproblem}
+
+\begin{openproblem}[Non-Separated Surfaces of Negative Logarithmic Kodaira Dimension]
+\label{prob:non-separated-surfaces}
+Theorem~\ref{thm:A34} settles all $\QQ$-irreducible composite separated surfaces $\Phi_\ell(q) = R(w_1, w_2)$ via $1$-dimensional Siegel's theorem. For non-separated cyclotomic surfaces with logarithmic Kodaira dimension $\bar{\kappa} = -\infty$ and non-reciprocal high-power vertical-denominator surfaces ($m \ge 13$ with $b_{\mathrm{vert}} = 0$), establishing effective finiteness of integer prime solutions remains open.
+\end{openproblem}
+
+\subsection{Growing-Exponent Analytic Regimes}
+\label{subsec:open-analytic}
+
+\begin{openproblem}[Cross-Modulus Cancellation and Fixed-Divisor Coset Equidistribution in the Sparse Core Cone]
+\label{prob:wall2-cross-modulus}
+Theorem~\ref{thm:global-4d-phase} eliminates all dense ($S_3 = O(1)$) two-tier models across the entire $4$-dimensional parameter cone $\calC_4$, and Theorem~\ref{thm:k-tier-parseval-kill} eliminates all $k$-tier Parseval-boundary cycles. Closing the surviving sparse Core-Cone benchmark \texttt{S2-COMPLETE-SPARSE-T3} ($(x_1, e_1, x_3, e_3) = (21/2, 3, 25/2, 1)$, $S_3 \asymp \log P$) reduces to any one of the following four analytic problems:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Cross-modulus Gauss-period cancellation $\mathrm{CROSS\text{-}GP}(\eta > 13/152)$:} Prove a power saving $\eta > 13/152$ (strictly below $1/8$) in bilinear sums of Gauss periods $\sum_{x \in H_\ell(q)} e(a x/q)$ averaged over distinct moduli $q_1, q_2 \in \calQ(Q, \ell)$.
+\item \emph{Weak Subgroup Barban--Davenport--Halberstam $\mathrm{SUB\text{-}BDH}(\gamma < 2/21)$:} Prove the variance bound \eqref{eq:sub-bdh-gamma} for $V_{\mathrm{sub}}(Y, Q, \ell)$ (Definition~\ref{def:vsub}) at $\ell \asymp Y^\gamma$ with $\gamma = 2/21$ (or the log-exact form $V_{\mathrm{sub}} \ll Y \ell / \log Y$ without $Q^\varepsilon$).
+\item \emph{One-sided fixed-divisor coset equidistribution (Corollary~\ref{cor:tk-coset-reduction}):} Prove that for integers $n \le Y$ weighted by $a_n = \sum_{q \in \calP_3} \mathbf{1}_{n \in H_{\ell_q}(q)}$, the single-prime coset sums $A_p$ and pair-prime coset sums $A_{pr}$ obey the one-sided bounds \eqref{eq:tk-one-sided-hyp} with negligible error (plus absence of integer-level inflation in $A_1$).
+\item \emph{Sub-polynomial intermediate exponents:} Bridge the bounded-exponent regime ($a_p = O(1)$, \S\ref{sec:bounded-branching}) and the polynomial-exponent cone $\calC_4$ ($a_p \asymp P^{e_1}$, \S\S\ref{sec:sieve-barriers}--\ref{sec:fourier-tk}) by ruling out slowly growing exponents $(\log P)^{1/8} \le a_p + 1 \le P^{o(1)}$.
+\end{enumerate}
+\end{openproblem}

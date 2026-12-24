@@ -1,0 +1,55 @@
+\section{Sharp Counterexamples and Failure Witnesses}
+\label{app:counterexamples}
+
+Documenting where tempting auxiliary conjectures or relaxed hypotheses fail is essential for delineating the true mathematical walls of the odd perfect number problem. We record four explicit counterexamples and failure witnesses encountered during the development of this manuscript.
+
+\subsection{Two-Vertex Counterexample to the Unrestricted Digraph Recurrence}
+\label{subsec:counterex-digraph}
+
+In \S\ref{subsec:open-subcore-digraph}, the recursive excess potential $E_k(v)$ in \eqref{eq:edge-restricted-rec} sums strictly over active edges $e(u, v) > 0$. If one instead sums over all $u \in B$ without the guard $e(u, v) > 0$,
+\[
+E_{k+1}^{\mathrm{naive}}(v) \;:=\; -h(v) + \sum_{u \in B} \max\bigl(0,\, e(u, v) h(v) + E_k^{\mathrm{naive}}(u)\bigr),
+\]
+the depth-$1$ identity and exponential growth recurrence fail even on a $2$-vertex digraph.
+
+\begin{example}[Two-Vertex Absent-Edge Counterexample]
+\label{ex:two-vertex-digraph}
+Let $B = \{0, 1\}$ with heights $h(0) = 3$, $h(1) = 4$, and edge multiplicity matrix
+\[
+e(0, 0) = 0, \qquad e(0, 1) = 2, \qquad e(1, 0) = 0, \qquad e(1, 1) = 0.
+\]
+Under the naive unrestricted recurrence: at $k = 1$, $E_1^{\mathrm{naive}}(0) = -3$ and $E_1^{\mathrm{naive}}(1) = -4 + \max(0, 2\cdot 4 - 3) = +1 > 0$. At $k = 2$, the \emph{absent} edges $(1, 0)$ and $(1, 1)$ (both having $e = 0$) spuriously contribute $\max(0, 0 + E_1^{\mathrm{naive}}(1)) = +1$ to both vertices, inflating $E_2^{\mathrm{naive}}(0) = -2$ and $E_2^{\mathrm{naive}}(1) = +2$ despite vertex~$1$ having zero outgoing edges! Restricting the sum in \eqref{eq:edge-restricted-rec} to active edges $e(u, v) > 0$ eliminates this artifact completely and restores exactness in Theorem~\ref{thm:open-subcore-growth} (\leancode{UniversalDigraphEngine.lean}).
+\end{example}
+
+\subsection{Zero-Leakage Flat-Core LP Solutions on $\{4, 6, 8\}$ and $\{2, 4, 6, 10, 12\}$}
+\label{subsec:counterex-flat-lp}
+
+Theorem~\ref{thm:farkas-leakage} establishes strictly positive unconditional flat-core leakage floors $L_{\mathrm{tot}} \ge c_\calE |V|$ for $\calE \in \{\{2k\}, \{2, 4\}, \{2, 4, 6\}, \{2, 4, 6, 10\}\}$ using Vieta--parity caps ($f_{a,b} \le (a - 1)|V_b|$) and the divisibility-drop law ($Q_{\mathrm{out},a} \ge |V_a^+|$). These four mixed sets are sharp for this LP relaxation:
+\begin{itemize}
+\item On $\calE = \{4, 6, 8\}$, because $8 + 1 = 9 = 3^2$ shares no prime factor with $4 + 1 = 5$ or $6 + 1 = 7$ while $f_{a,b}$ allows up to $(3, 5, 7)$ incoming edges per target class, setting $|V_4^+| = |V_6^+| = |V_8^+| = 0$ (zero self-edges, hence zero divisibility-drop leakage) admits a balanced cross-class flow $f_{4,6}, f_{6,8}, f_{8,4}$ with $Q_{\mathrm{in}} = Q_{\mathrm{out}} = 0$!
+\item Similarly, on $\calE = \{2, 4, 6, 10, 12\}$, the cross-class Vieta--parity capacities $(1, 3, 5, 9, 11)$ sum to $29 > 12$ even after omitting self-edges, admitting a zero-leakage LP feasible point ($L_{\mathrm{tot}} = 0$).
+\end{itemize}
+Thus closing arbitrary finite exponent sets $\calE \subset 2\ZZ_{>0}$ on flat shells requires arithmetic constraints beyond first-order Vieta--parity and same-class divisibility-drop.
+
+\subsection{The $(4k, 4k)$ $2$-Adic Hensel Pullback Germ}
+\label{subsec:counterex-4k-germ}
+
+In \S\ref{subsec:balanced-d1-le-11}, we proved that no balanced $(3, 3; 5)$ star curve exists over $\Qtwo[t]$ with $d_1 \le 11$. One might ask whether $2$-adic local obstructions alone exclude \emph{all} pairs $(W_1, G) \in \Qtwo[t]^2$ satisfying $G \mid \Phi_3(W_1)$ and $W_1 \mid \Phi_5(G)$ without enforcing the third branch $W_2 \mid \Phi_5(Q)$. The answer is \textbf{no}:
+\begin{itemize}
+\item Over $\FF_4[w]$, the degree-$4$ pair $\overline{W_1}(w) = w^4 + \omega w^3 + \omega$ and $\overline{G}(w) = w^3$ of Theorem~\ref{thm:A56-1}(a) actually lifts $2$-adically to a genuine rigid Type-$(2, 4)$ $k = 1$ pair $(G^*, W_1^*) \in \Qtwo[t]^2$ of degrees $(6, 8)$ satisfying $G^* \mid \Phi_3(W_1^*)$ and $W_1^* \mid \Phi_5(G^*)$! Only the \emph{global star constraint} $W_2 \mid \Phi_5(Q^*)$ (via the $[2, 2, 8, 8]$ factorization \eqref{eq:A56-2288}) kills it.
+\item Furthermore, pulling back a degree-$(4, 4)$ $2$-adic germ by $t \mapsto t^k$ generates local $(4k, 4k)$ $2$-adic germs for every $k \ge 1$; this explains why balanced degrees $d_1 \ge 12$ require either the full star constraint $W_2 \mid \Phi_5(Q)$ or multi-prime ultrametric rigidity (Theorem~\ref{thm:A55-1}).
+\end{itemize}
+
+\subsection{Self-Consistent Sparse Core-Cone Benchmarks (\texttt{S2-COMPLETE-SPARSE-T3} and \texttt{S2-INTERMEDIATE-SPARSE-T3})}
+\label{subsec:counterex-sparse-t3}
+
+Any proposed analytic attack on the growing-exponent one-way mass $\Done$ in \S\S\ref{sec:sieve-barriers}--\ref{sec:fourier-tk} must be tested against self-consistent arithmetic models that obey \emph{every} known unconditional constraint (exact valuation conservation, Parseval--Kakeya, $k$-fold collision, reverse Brun--Titchmarsh, higher-power $14\ell$ bound, and unconditional Bombieri--Vinogradov). Two benchmark parameter families survive all five single-modulus hypotheses in Table~\ref{tab:eight-conjecture-hierarchy}:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{\texttt{S2-COMPLETE-SPARSE-T3}:}
+\[
+(x_1, e_1, x_3, e_3) \;=\; \Bigl(\frac{21}{2},\; 3,\; \frac{25}{2},\; 1\Bigr), \qquad S_1 = 1, \qquad S_3 \asymp \log P.
+\]
+Here $x_1 + e_1 = x_3 + e_3 = 27/2$, $2 e_3 = 2 < e_1 = 3$ (strictly inside Parseval--Kakeya), $x_3 = 25/2 < 2 x_1 = 21$ (so $Q < p^2$), $e_3 = 1 \le x_1/4 = 21/8$ (strictly inside Bombieri--Vinogradov), and $S_3 \asymp \log P$ saturates Theorem~\ref{thm:global-4d-phase}(b).
+\item \textbf{\texttt{S2-INTERMEDIATE-SPARSE-T3}:}
+A one-parameter family interpolating between the collision boundary $x_1 = e_1 + e_3$ and the strict Core Cone $x_1 = e_1 + 2 e_3$ with $S_3 \asymp \log P$ (for prime lengths) or $S_3 \asymp \log\log P$ (for composite lengths obeying \texttt{FM50}), illustrating that logarithmic Tier-$3$ sparsity persists across the entire interior of the complement of Corollary~\ref{cor:kfold-halfcone} and Parseval--Kakeya until a cross-modulus estimate (Open Problem~\ref{prob:wall2-cross-modulus}) is supplied.
+\end{enumerate}
