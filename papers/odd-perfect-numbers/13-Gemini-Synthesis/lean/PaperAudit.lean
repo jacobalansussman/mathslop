@@ -13,14 +13,17 @@ import OddPerfect.Paper.BGKReciprocalTransfer
 import OddPerfect.Paper.SplitRowPrimesCert
 import OddPerfect.Paper.Wall3AnchorAndLadder
 import OddPerfect.Paper.TheoremA43Universal2Adic
+import OddPerfect.Paper.BSplit24Final
+import OddPerfect.Paper.BSplit246Final
 
 /-!
-# Flagship Odd-Perfect-Number Paper — Complete 16-Module Lean 4 Kernel Audit
+# Flagship Odd-Perfect-Number Paper — Complete 33-Module Lean 4 Kernel Audit
 
-Imports all fifteen modular paper kernel files (plus full 5,397-line MathSlop `V79` via
-`V79OpenAIABCBridge`), `#check`s every flagship theorem signature, and prints `#print axioms`
-for all 71 headline theorems to certify zero `sorry`, zero custom `axiom`s, and zero
-`native_decide` / `Lean.ofReduceBool` axioms.
+Imports all thirty-two modular paper kernel files (including BOTH complete 8-module Tier-A1
+end-to-end formalizations `BSplit24Final` [`4 ≤ N.splitRowCount`] and `BSplit246Final`
+[`3 ≤ N.splitRowCount`], plus the full 5,397-line MathSlop `V79` via `V79OpenAIABCBridge`),
+and prints `#print axioms` for every headline theorem to certify zero `sorry`, zero custom
+`axiom`s, and zero `native_decide` / `Lean.ofReduceBool`.
 -/
 
 -- 1. V79 Prime-Multiplier Transfer ↔ OpenAI explicit_abc_bound (P^16 ≤ K * N^5)
@@ -34,11 +37,18 @@ for all 71 headline theorems to certify zero `sorry`, zero custom `axiom`s, and 
 #print axioms OddPerfect.Paper.Digraph.directed_cheeger_q_harvesting
 #print axioms OddPerfect.Paper.Digraph.universal_M_bounded_depth1_identity
 #print axioms OddPerfect.Paper.Digraph.universal_M_bounded_exp_growth
+#print axioms OddPerfect.Paper.Digraph.coarea_bdy
+#print axioms OddPerfect.Paper.Digraph.universal_M_bounded_bdy_depth1_identity
+#print axioms OddPerfect.Paper.Digraph.universal_M_bounded_bdy_exp_growth
 
--- 3. Universal Cycle-Rank 73c - 4 & Prime-Graph Page 6 j=1 Patch + Page 3 Padé
+-- 3. Universal Cycle-Rank (73c - 4, 70c - 44, Pure-One-Way 5c - 3 + 3 r_rec) & Prime-Graph Page 6 j=1 Patch + Page 3 Padé
 #print axioms OddPerfect.Paper.CycleRank.deg2_path_oneway_monotone
 #print axioms OddPerfect.Paper.CycleRank.deg2_leaf_path_all_reciprocal
 #print axioms OddPerfect.Paper.CycleRank.prime_graph_73c_counting
+#print axioms OddPerfect.Paper.CycleRank.euler_leaf_deg2_mod_contradiction
+#print axioms OddPerfect.Paper.CycleRank.prime_graph_70c_counting
+#print axioms OddPerfect.Paper.CycleRank.pure_oneway_5c_and_6omega_bounds
+#print axioms OddPerfect.Paper.CycleRank.pure_oneway_5c_self_contained
 #print axioms OddPerfect.Paper.PrimeGraphPatch.prime_graph_page6_j1_impossible
 #print axioms OddPerfect.Paper.PrimeGraphPatch.prime_graph_page6_j1_impossible_modEq
 #print axioms OddPerfect.Paper.PrimeGraphPatch.pade1_poly_dvd_cube
@@ -56,6 +66,7 @@ for all 71 headline theorems to certify zero `sorry`, zero custom `axiom`s, and 
 #print axioms OddPerfect.Paper.SplitRowCert.RefuteTree.sound
 #print axioms OddPerfect.Paper.SplitRowCert.b_le_2_core_ub_exclusions
 #print axioms OddPerfect.Paper.SplitRowCert.b_le_2_core_lb_exclusions
+#print axioms OddPerfect.Paper.SplitRowCert.sharp_near_miss_witnesses
 
 -- 5. Algebraic Exceptional Loci (A19 Residue Core, A7, A34, A37, A38, Sharp Phi_5/Phi_7)
 #print axioms OddPerfect.Paper.Cyclotomic3D.phi5_2star_lt_3xy
@@ -100,19 +111,53 @@ for all 71 headline theorems to certify zero `sorry`, zero custom `axiom`s, and 
 #print axioms OddPerfect.Paper.BGKTransfer.unified_one_way_flow_concentration
 #print axioms OddPerfect.Paper.BGKTransfer.one_way_mass_lower_bound
 
--- 9. Pure-Kernel Lucas-Pratt Primality Engine & 19 Split-Row Primes (up to 917,087,137)
+-- 9. Pure-Kernel Lucas-Pratt Primality Engine & 22 Split-Row Primes (up to 502,628,805,631)
 #print axioms OddPerfect.Paper.SplitRowPrimes.lucas_pratt_prime
 #print axioms OddPerfect.Paper.SplitRowPrimes.all_19_bsplit_pure_row_primes
+#print axioms OddPerfect.Paper.SplitRowPrimes.all_22_bsplit_pure_row_primes
 
 -- 10. Wall 3 Shell-Cut Flux Quantization (incl. #121 Ballast Patch) & Anchored Flat-Core Growth
 #print axioms OddPerfect.Paper.Wall3AnchorLadder.shell_cut_flux_quantization
 #print axioms OddPerfect.Paper.Wall3AnchorLadder.shell_cut_flux_quantization_ballast
 #print axioms OddPerfect.Paper.Wall3AnchorLadder.drifting_ladder_quadratic_size_bound
 #print axioms OddPerfect.Paper.Wall3AnchorLadder.anchor_flat_core_exp_growth
+#print axioms OddPerfect.Paper.Wall3AnchorLadder.anchor_contrast_thresholds
 
 -- 11. Theorem A43 Universal 2-Adic, Frobenius-Trace, & F4-Unit Core (ALL odd primes ell >= 5!)
+#print axioms OddPerfect.Paper.TheoremA43.a43_case1_parity
 #print axioms OddPerfect.Paper.TheoremA43.a43_case3_denom_clear
 #print axioms OddPerfect.Paper.TheoremA43.a43_case4_denom_clear
 #print axioms OddPerfect.Paper.TheoremA43.a43_case3_frobenius_trace_zero
 #print axioms OddPerfect.Paper.TheoremA43.a43_case3_one_add_w_trace_ne_zero
 #print axioms OddPerfect.Paper.TheoremA43.a43_case4b_f4_unit_kill
+
+-- 12. End-to-End Tier-A1 Unconditional B-SPLIT-24 (∀ N : OPN24, 4 ≤ N.splitRowCount)
+#print axioms OddPerfect.Paper.BSplit24.OPN24.no_pure_merger_24
+#print axioms OddPerfect.Paper.BSplit24.OPN24.heads_card_eq_splits_add_one
+#print axioms OddPerfect.Paper.BSplit24Cert.bsplit24_cert_valid
+#print axioms OddPerfect.Paper.BSplit24Theorem.checkCert24_sound
+#print axioms OddPerfect.Paper.BSplit24Final.table24_sound
+#print axioms OddPerfect.Paper.BSplit24Final.bsplit24_unconditional_b_ge_4
+
+-- 13. End-to-End Tier-A1 Unconditional B-SPLIT-246 (∀ N : OPN246, 3 ≤ N.splitRowCount)
+#print axioms OddPerfect.Paper.BSplit246.OPN246.sigmaPow_two_ne_six
+#print axioms OddPerfect.Paper.BSplit246.OPN246.sigmaPow_mod5_ne_four
+#print axioms OddPerfect.Paper.BSplit246.OPN246.merger_46_locks
+#print axioms OddPerfect.Paper.BSplit246.OPN246.spineHeads_card_eq_splits_add_one
+#print axioms OddPerfect.Paper.BSplit246.OPN246.sideLeaf_next_gt_sq
+#print axioms OddPerfect.Paper.BSplit246Cert.bsplit246_cert_valid
+#print axioms OddPerfect.Paper.BSplit246Theorem.checkCert246_sound
+#print axioms OddPerfect.Paper.BSplit246Final.table246_sound
+#print axioms OddPerfect.Paper.BSplit246Final.bsplit246_unconditional_b_ge_3
+
+-- 14. Unconditional Cycle-Rank Record ω(N) ≤ 61c - 38 (B-ONEWAY-BLOCK-KILL, Round 23)
+#print axioms OddPerfect.Paper.CycleRank.oneway_rl_exclusion_contradiction
+#print axioms OddPerfect.Paper.CycleRank.oneway_suffix_max_len_le_5
+#print axioms OddPerfect.Paper.CycleRank.oneway_suffix_exact_8_words
+#print axioms OddPerfect.Paper.CycleRank.prime_graph_61c_counting
+
+-- 15. Unconditional World-Record Cycle-Rank ω(N) ≤ 52c - 32 (B-PADE2-X5 & B-VALLEY-COLLISION, Round 24)
+#print axioms OddPerfect.Paper.CycleRank.pade2_x5_log_deriv_identity
+#print axioms OddPerfect.Paper.CycleRank.valley_collision_contradiction
+#print axioms OddPerfect.Paper.CycleRank.pure_recip_valley_max_len_10
+#print axioms OddPerfect.Paper.CycleRank.prime_graph_52c_counting

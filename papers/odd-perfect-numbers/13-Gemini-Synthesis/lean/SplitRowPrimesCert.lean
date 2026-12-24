@@ -301,4 +301,62 @@ theorem all_19_bsplit_pure_row_primes :
    prime_5229043, prime_25646167, prime_28792661, prime_39449441, prime_48037081,
    prime_917087137⟩
 
+/-! ## Additional Pure-Row Primes for Tier-A1 End-to-End `B-SPLIT-246` (up to `502,628,805,631 = Φ_7(89)`) -/
+
+theorem prime_373 : Nat.Prime 373 :=
+  lucas_pratt_prime (fuel := 10) (a := 2) (L := [(2, 2), (3, 1), (31, 1)])
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+
+theorem prime_523 : Nat.Prime 523 :=
+  lucas_pratt_prime (fuel := 10) (a := 2) (L := [(2, 1), (3, 2), (29, 1)])
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+
+theorem prime_8011 : Nat.Prime 8011 :=
+  lucas_pratt_prime (fuel := 14) (a := 14) (L := [(2, 1), (3, 2), (5, 1), (89, 1)])
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+
+theorem prime_52379047267 : Nat.Prime 52379047267 :=
+  lucas_pratt_prime (fuel := 37) (a := 2)
+    (L := [(2, 1), (3, 1), (7, 1), (13, 1), (31, 1), (61, 1), (97, 1), (523, 1)])
+    (by decide) (by decide) (by decide)
+    (by intro qe hqe; simp only [List.mem_cons, List.not_mem_nil, or_false] at hqe
+        rcases hqe with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+        · decide
+        · decide
+        · decide
+        · decide
+        · decide
+        · decide
+        · decide
+        · exact prime_523)
+    (by decide) (by decide)
+
+set_option maxRecDepth 2048 in
+theorem prime_502628805631 : Nat.Prime 502628805631 :=
+  lucas_pratt_prime (fuel := 40) (a := 3)
+    (L := [(2, 1), (3, 3), (5, 1), (7, 1), (89, 1), (373, 1), (8011, 1)])
+    (by decide) (by decide) (by decide)
+    (by intro qe hqe; simp only [List.mem_cons, List.not_mem_nil, or_false] at hqe
+        rcases hqe with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+        · decide
+        · decide
+        · decide
+        · decide
+        · decide
+        · exact prime_373
+        · exact prime_8011)
+    (by decide) (by decide)
+
+/-- Combined pure-kernel certificate of all 22 cyclotomic pure-row primes for Tier-A1 `B-SPLIT-24` & `B-SPLIT-246` (up to `502,628,805,631 = Φ_7(89)`). -/
+theorem all_22_bsplit_pure_row_primes :
+    Nat.Prime 13 ∧ Nat.Prime 31 ∧ Nat.Prime 307 ∧ Nat.Prime 1093 ∧ Nat.Prime 1723 ∧
+    Nat.Prime 2801 ∧ Nat.Prime 3541 ∧ Nat.Prime 5113 ∧ Nat.Prime 8011 ∧ Nat.Prime 19531 ∧
+    Nat.Prime 30941 ∧ Nat.Prime 88741 ∧ Nat.Prime 292561 ∧ Nat.Prime 732541 ∧
+    Nat.Prime 5229043 ∧ Nat.Prime 25646167 ∧ Nat.Prime 28792661 ∧ Nat.Prime 39449441 ∧
+    Nat.Prime 48037081 ∧ Nat.Prime 917087137 ∧ Nat.Prime 52379047267 ∧ Nat.Prime 502628805631 :=
+  ⟨by decide, by decide, prime_307, prime_1093, prime_1723, prime_2801, prime_3541,
+   prime_5113, prime_8011, prime_19531, prime_30941, prime_88741, prime_292561, prime_732541,
+   prime_5229043, prime_25646167, prime_28792661, prime_39449441, prime_48037081,
+   prime_917087137, prime_52379047267, prime_502628805631⟩
+
 end OddPerfect.Paper.SplitRowPrimes

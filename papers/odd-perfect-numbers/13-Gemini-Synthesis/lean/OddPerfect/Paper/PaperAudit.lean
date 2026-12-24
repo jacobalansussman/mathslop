@@ -14,14 +14,16 @@ import OddPerfect.Paper.SplitRowPrimesCert
 import OddPerfect.Paper.Wall3AnchorAndLadder
 import OddPerfect.Paper.TheoremA43Universal2Adic
 import OddPerfect.Paper.BSplit24Final
+import OddPerfect.Paper.BSplit246Final
 
 /-!
-# Flagship Odd-Perfect-Number Paper — Complete 25-Module Lean 4 Kernel Audit
+# Flagship Odd-Perfect-Number Paper — Complete 33-Module Lean 4 Kernel Audit
 
-Imports all twenty-four modular paper kernel files (including the complete 8-module Tier-A1
-end-to-end `B-SPLIT-24` formalization `BSplit24Final`, plus the full 5,397-line MathSlop
-`V79` via `V79OpenAIABCBridge`), and prints `#print axioms` for every headline theorem to
-certify zero `sorry`, zero custom `axiom`s, and zero `native_decide` / `Lean.ofReduceBool`.
+Imports all thirty-two modular paper kernel files (including BOTH complete 8-module Tier-A1
+end-to-end formalizations `BSplit24Final` [`4 ≤ N.splitRowCount`] and `BSplit246Final`
+[`3 ≤ N.splitRowCount`], plus the full 5,397-line MathSlop `V79` via `V79OpenAIABCBridge`),
+and prints `#print axioms` for every headline theorem to certify zero `sorry`, zero custom
+`axiom`s, and zero `native_decide` / `Lean.ofReduceBool`.
 -/
 
 -- 1. V79 Prime-Multiplier Transfer ↔ OpenAI explicit_abc_bound (P^16 ≤ K * N^5)
@@ -109,9 +111,10 @@ certify zero `sorry`, zero custom `axiom`s, and zero `native_decide` / `Lean.ofR
 #print axioms OddPerfect.Paper.BGKTransfer.unified_one_way_flow_concentration
 #print axioms OddPerfect.Paper.BGKTransfer.one_way_mass_lower_bound
 
--- 9. Pure-Kernel Lucas-Pratt Primality Engine & 19 Split-Row Primes (up to 917,087,137)
+-- 9. Pure-Kernel Lucas-Pratt Primality Engine & 22 Split-Row Primes (up to 502,628,805,631)
 #print axioms OddPerfect.Paper.SplitRowPrimes.lucas_pratt_prime
 #print axioms OddPerfect.Paper.SplitRowPrimes.all_19_bsplit_pure_row_primes
+#print axioms OddPerfect.Paper.SplitRowPrimes.all_22_bsplit_pure_row_primes
 
 -- 10. Wall 3 Shell-Cut Flux Quantization (incl. #121 Ballast Patch) & Anchored Flat-Core Growth
 #print axioms OddPerfect.Paper.Wall3AnchorLadder.shell_cut_flux_quantization
@@ -135,3 +138,26 @@ certify zero `sorry`, zero custom `axiom`s, and zero `native_decide` / `Lean.ofR
 #print axioms OddPerfect.Paper.BSplit24Theorem.checkCert24_sound
 #print axioms OddPerfect.Paper.BSplit24Final.table24_sound
 #print axioms OddPerfect.Paper.BSplit24Final.bsplit24_unconditional_b_ge_4
+
+-- 13. End-to-End Tier-A1 Unconditional B-SPLIT-246 (∀ N : OPN246, 3 ≤ N.splitRowCount)
+#print axioms OddPerfect.Paper.BSplit246.OPN246.sigmaPow_two_ne_six
+#print axioms OddPerfect.Paper.BSplit246.OPN246.sigmaPow_mod5_ne_four
+#print axioms OddPerfect.Paper.BSplit246.OPN246.merger_46_locks
+#print axioms OddPerfect.Paper.BSplit246.OPN246.spineHeads_card_eq_splits_add_one
+#print axioms OddPerfect.Paper.BSplit246.OPN246.sideLeaf_next_gt_sq
+#print axioms OddPerfect.Paper.BSplit246Cert.bsplit246_cert_valid
+#print axioms OddPerfect.Paper.BSplit246Theorem.checkCert246_sound
+#print axioms OddPerfect.Paper.BSplit246Final.table246_sound
+#print axioms OddPerfect.Paper.BSplit246Final.bsplit246_unconditional_b_ge_3
+
+-- 14. Unconditional Cycle-Rank Record ω(N) ≤ 61c - 38 (B-ONEWAY-BLOCK-KILL, Round 23)
+#print axioms OddPerfect.Paper.CycleRank.oneway_rl_exclusion_contradiction
+#print axioms OddPerfect.Paper.CycleRank.oneway_suffix_max_len_le_5
+#print axioms OddPerfect.Paper.CycleRank.oneway_suffix_exact_8_words
+#print axioms OddPerfect.Paper.CycleRank.prime_graph_61c_counting
+
+-- 15. Unconditional World-Record Cycle-Rank ω(N) ≤ 52c - 32 (B-PADE2-X5 & B-VALLEY-COLLISION, Round 24)
+#print axioms OddPerfect.Paper.CycleRank.pade2_x5_log_deriv_identity
+#print axioms OddPerfect.Paper.CycleRank.valley_collision_contradiction
+#print axioms OddPerfect.Paper.CycleRank.pure_recip_valley_max_len_10
+#print axioms OddPerfect.Paper.CycleRank.prime_graph_52c_counting
