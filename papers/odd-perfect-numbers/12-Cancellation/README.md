@@ -6,6 +6,8 @@ These AI-assisted research drafts study the simultaneous exponent equations of a
 
 ## Reading guide
 
+[Prime chains, exceptional loci and a three-tier sieve](three-blockages/) extends the two-step argument with four size cuts. [Counting side factors](three-blockages/Branching.md) gives an unconditional exclusion with at most one split ordinary row for ordinary exponents $\{2,4,6\}$. [A separate sieve](three-blockages/Sieve-tail.md) gives a least-prime cutoff and [the geometric note](three-blockages/Loci.md) tests hidden components on the graph of the integral quotients.
+
 [Prime progressions in three tiers](prime-progressions/) follows the same assigned length across many targets. A dense family with negligible repeat mass would force large [averages on distinct frequency classes](prime-progressions/Spectra.md) and [counterexamples to arithmetic Kakeya](prime-progressions/Progressions.md). The latter implication is a proof draft. The exclusion using that conjecture is conditional.
 
 [The two-step sieve](two-obstructions/Sieve.md) counts middle suppliers with a congruence inherited from their own inputs. It gives a conditional exclusion for a three-tier family under a subgroup bound of exponent $0.52$. [The graph paper](two-obstructions/Trees.md) bounds a common fifth-order target by three times the product of its two sources and constructs finite weighted graphs without bounded positive-excess sets. The graph examples fail an actual prime-chain test modulo 7.

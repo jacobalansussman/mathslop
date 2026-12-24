@@ -1,0 +1,21 @@
+(57)... mod 41: final sets [[16, 28], [35], [16]], empty at 27
+(75)... mod 41: final sets [[16, 28], [35], [16]], empty at 26
+3(57)... mod 41: final sets [[16, 28], [35], [16]], empty at 24
+3(75)... mod 41: final sets [[16, 28], [35], [16]], empty at 25
+j=5, 64 x gap 0, translated coefficients: [1148, 160, 0, 0, 0]
+j=5, 64 x gap 1, translated coefficients: [545, 304, 32, 0, 0]
+j=7, 64 x gap 0, translated coefficients: [8271, 2156, 140, 0, 0, 0, 0]
+j=7, 64 x gap 1, translated coefficients: [3584, 2784, 548, 32, 0, 0, 0]
+incoming (3,): degree multiple 2
+incoming (5,): degree multiple 4
+incoming (7,): degree multiple 6
+incoming (3, 5): degree multiple 8
+incoming (3, 7): degree multiple 12
+incoming (5, 7): degree multiple 24
+incoming (3, 5, 7): degree multiple 48
+Surviving two path heads force abundancy >= 20191/10075 > 2.
+g=49, cap=100000000, log abundancy upper <= 0.684849917, unlabelled reciprocal requirement > .007
+g=104, cap=100000000000000000000, log abundancy upper <= 0.689064826, unlabelled reciprocal requirement > .003
+Four cuts: log powers [2, 1, 0, -1, -2] recurrence coefficient 30
+Pointwise test: 0.52 passes the two strict exponent comparisons.
+No exponential-sum bound or OPN conjecture tested by these checks.
