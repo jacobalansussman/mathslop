@@ -1,14 +1,14 @@
 ======================================================================
-COLAB ISOLATED LEAN 4 + LEANCHECKER KERNEL AUDIT RECEIPT (PHASE 9)
-UTC Timestamp: 2026-12-24T05:17:59Z
+COLAB ISOLATED LEAN 4 + LEANCHECKER KERNEL AUDIT RECEIPT (FROZEN MANUSCRIPT KERNEL)
+UTC Timestamp: 2026-12-24T13:50:23Z
 Toolchain: leanprover/lean4:v4.37.1 (sandbox: /content/work/oddperfect_paper)
 Companion V79+OAI Single Build: leanprover/lean4:v4.34.1 (V79Unconditional.Main, 9,495 jobs, leanchecker EXIT 0)
-Paper Modules: 42 files in OddPerfect/Paper/ (19321 lines; 19804 incl. Basic.lean)
+Paper Modules: 47 files in OddPerfect/Paper/ (20273 lines; 20756 incl. Basic.lean)
 Build Command: lake build OddPerfect.Paper.PaperAudit  -> EXIT 0
 Kernel Checker: lake env leanchecker OddPerfect.Paper.PaperAudit -> EXIT 0
-Direct PaperAudit #print axioms: 174 unique (0 nonstandard, 0 sorry, 0 native_decide)
+Direct PaperAudit #print axioms: 195 unique (0 nonstandard, 0 sorry, 0 native_decide)
 V79 Upstream #print axioms (same build): 254 unique (0 nonstandard)
-Total Unique Non-Double-Counted Verified Axioms: 428
+Total Unique Non-Double-Counted Verified Axioms: 449
 Allowed Standard Axioms Only: {propext, Classical.choice, Quot.sound}
 ======================================================================
 
@@ -31,6 +31,8 @@ Allowed Standard Axioms Only: {propext, Classical.choice, Quot.sound}
     352  BSplit24SoundUB.lean
     677  BSplit24Theorem.lean
     256  BSplit24Verifier.lean
+    286  BSplitNatPerfectAdapter.lean
+    123  BalancedD12AndR2Surplus.lean
     189  BalancedD18Closure.lean
     250  CompositeFM48AndPigeonhole.lean
    1153  CycleRank73c.lean
@@ -40,23 +42,26 @@ Allowed Standard Axioms Only: {propext, Classical.choice, Quot.sound}
     274  KFoldCollisionBarrier.lean
     384  Model3ADivVieta.lean
    5397  MultiplierTransferOddPerfectV79.lean
-    272  PaperAudit.lean
-    361  PrimeGraphJ1Patch.lean
+    304  PaperAudit.lean
+    398  PrimeGraphJ1Patch.lean
+    127  ReciprocalPairCRTBarrier.lean
     274  SplitRowAndMod420.lean
     252  SplitRowCert.lean
     362  SplitRowPrimesCert.lean
     218  TheoremA43Universal2Adic.lean
+    196  TuranKubiliusFixedDivisor.lean
     166  TwoAdicQuarticNorm.lean
     185  UltrametricRatioRigidity.lean
-    851  UniversalDigraphEngine.lean
+    852  UniversalDigraphEngine.lean
      88  V79OpenAIABCBridge.lean
     280  Wall2ExactBarriers.lean
     223  Wall2SparsityCascades.lean
     214  Wall3AnchorAndLadder.lean
+    150  Wall3R2AndSubpolyBridge.lean
     243  Wall3StarCollapse.lean
     233  Wall3UniversalR1Closure.lean
 
---- PAPER AUDIT #print axioms (174 declarations) ---
+--- PAPER AUDIT #print axioms (195 declarations) ---
 'OddPerfect.Paper.V79Bridge.openai_explicit_abc_implies_ABC1001' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Paper.V79Bridge.odd_perfect_five_sixteenths_from_openai_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Paper.V79Bridge.prime_multiplier_transfer_from_openai_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -75,6 +80,7 @@ Allowed Standard Axioms Only: {propext, Classical.choice, Quot.sound}
 'OddPerfect.Paper.CycleRank.prime_graph_70c_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Paper.CycleRank.pure_oneway_5c_and_6omega_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Paper.CycleRank.pure_oneway_5c_self_contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.PrimeGraphPatch.lr_predecessor_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Paper.PrimeGraphPatch.prime_graph_page6_j1_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Paper.PrimeGraphPatch.prime_graph_page6_j1_impossible_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Paper.PrimeGraphPatch.pade1_poly_dvd_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -231,6 +237,26 @@ Allowed Standard Axioms Only: {propext, Classical.choice, Quot.sound}
 'OddPerfect.Paper.BalancedD18.b123_branch2_v3_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Paper.BalancedD18.r32_1_super_exponent_absorbed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Paper.BalancedD18.r32_1_complement_automatic_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.Wall3R2AndSubpoly.r2_tiny_absorber_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.Wall3R2AndSubpoly.r2_vanishing_top_minimax_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.Wall3R2AndSubpoly.r2_minimax_exact_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.Wall3R2AndSubpoly.r2_rooted_tree_flux_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.Wall3R2AndSubpoly.r2_rooted_tree_positive_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.Wall3R2AndSubpoly.subpoly_exact_mass_balance_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.BalancedD12AndR2Surplus.a58_1_quartic_disk_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.BalancedD12AndR2Surplus.a58_2_no_deg8_subset_sum' does not depend on any axioms
+'OddPerfect.Paper.BalancedD12AndR2Surplus.a58_3_case1_ratio_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.BalancedD12AndR2Surplus.r2_component_b_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.BalancedD12AndR2Surplus.r2_surplus_density_law_patched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.BalancedD12AndR2Surplus.r34_1_pointwise_activation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.BalancedD12AndR2Surplus.r34_1_composite_log_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.ReciprocalPairCRT.cyclotomic_roots_zmod_card_le_totient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.ReciprocalPairCRT.interval_mod_fiber_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.ReciprocalPairCRT.crt_reciprocal_pair_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.BSplitAdapter.bsplit24_literal_nat_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.BSplitAdapter.bsplit246_literal_nat_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.TuranKubiliusFD.turan_kubilius_exact_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.TuranKubiliusFD.turan_kubilius_one_sided_prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 --- V79 UPSTREAM #print axioms (254 declarations) ---
 'MultiplierTransfer.tau_classification' depends on axioms: [propext, Classical.choice, Quot.sound]

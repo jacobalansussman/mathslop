@@ -88,6 +88,43 @@ private lemma natModEq_to_intDvd {a c m : ℕ} (h : a ≡ c [MOD m]) :
   have hm : (a % m : ℤ) = (c % m : ℤ) := by exact_mod_cast h
   linear_combination -ha + hc + hm
 
+/-- **First-order LR Predecessor-Square Obstruction** (proposed by ChatGPT in `6a3695a4a1`,
+compiled & kernel-verified here): in the intended use `Z = u^i`, `L = a + 1`, `b = a - 1`,
+`C = (x - 1) * y`, and `D = b * C - L`. -/
+theorem lr_predecessor_obstruction {w n L b D : ℕ} {Z x C : ℤ}
+    (hw : Nat.Prime w) (hn : ¬ w ∣ n)
+    (hZ : (w : ℤ) ^ 2 ∣ Z ^ n - 1)
+    (hx : x ^ L = 1 + C * (w : ℤ))
+    (hS : (w : ℤ) ^ 2 ∣ Z * x ^ b - (1 + (w : ℤ)))
+    (hD : (D : ℤ) = (b : ℤ) * C - (L : ℤ))
+    (hpos : 0 < D) (hsmall : D < w) : False := by
+  have ha := dvd_pow_sub_pow hS (n * L)
+  have hb : (w : ℤ) ^ 2 ∣ (1 + (w : ℤ)) ^ (n * L) -
+      (1 + ((n * L : ℕ) : ℤ) * (w : ℤ)) := by
+    simpa only [one_mul, mul_one] using one_add_mul_pow_sub_dvd_sq 1 (w : ℤ) (n * L)
+  have hc : (w : ℤ) ^ 2 ∣ (x ^ L) ^ (b * n) -
+      (1 + ((b * n : ℕ) : ℤ) * C * (w : ℤ)) := by
+    rw [hx]
+    exact one_add_mul_pow_sub_dvd_sq _ _ _
+  have hd := dvd_pow_sub_one hZ L
+  have hp : (Z * x ^ b) ^ (n * L) = (Z ^ n) ^ L * (x ^ L) ^ (b * n) := by
+    rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_mul]
+    rw [show b * (n * L) = L * (b * n) by ring]
+  rw [hp] at ha
+  obtain ⟨i, hi⟩ := ha
+  obtain ⟨j, hj⟩ := hb
+  obtain ⟨k, hk⟩ := hc
+  obtain ⟨m, hm⟩ := hd
+  have hmul : ((n * D : ℕ) : ℤ) * (w : ℤ) =
+      ((w : ℤ) * (i + j - k - (x ^ L) ^ (b * n) * m)) * (w : ℤ) := by
+    push_cast at hj hk ⊢
+    rw [hD]
+    linear_combination hi + hj - hk - (x ^ L) ^ (b * n) * hm
+  have hwdiv : (w : ℤ) ∣ ((n * D : ℕ) : ℤ) :=
+    ⟨_, mul_right_cancel₀ (Int.natCast_ne_zero.mpr hw.ne_zero) hmul⟩
+  have hwD := (hw.dvd_mul.mp (Int.natCast_dvd_natCast.mp hwdiv)).resolve_left hn
+  exact (not_le_of_gt hsmall) (Nat.le_of_dvd hpos hwD)
+
 /-- **Page 6 Line 168 `j = 1` Patch (Divisibility Form)**: Kills `j = 1` for arbitrary `r = h_{tb} ≥ 0`. -/
 theorem prime_graph_page6_j1_impossible {v z t b n_b r : ℕ}
     (hv : 5 ≤ v) (hz : 3 ≤ z) (htP : Nat.Prime t)

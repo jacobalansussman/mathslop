@@ -1,0 +1,109 @@
+\documentclass[11pt,oneside]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable,multirow}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!55!black]{hyperref}
+
+\setlist[enumerate]{itemsep=3pt,topsep=4pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+\allowdisplaybreaks[2]
+
+% Running headers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Prime Divisors and Reciprocal Divisibility in Odd Perfect Numbers}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Theorem environments numbered by section
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Standard number-theoretic macros
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Qtwo}{\mathbb{Q}_2}
+\newcommand{\Ztwo}{\mathbb{Z}_2}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calK}{\mathcal{K}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Done}{D_{\mathrm{one}}}
+\newcommand{\rrec}{r_{\mathrm{rec}}}
+\newcommand{\Pmax}{P_{\max}}
+\newcommand{\Ppure}{P_{\mathrm{pure}}}
+\newcommand{\Poneway}{P_{\mathrm{oneway}}}
+\newcommand{\leancode}[1]{\texttt{\small #1}}
+\newcommand{\verif}[1]{\par\smallskip\noindent\textcolor{blue!45!black}{\textbf{[Verification \& Dependencies: #1]}}\par\smallskip}
+
+\title{\bfseries\Large Prime Divisors and Reciprocal Divisibility\\in Odd Perfect Numbers}
+\author{Jacob Alan Sussman\thanks{Formal verification scripts, Lean~4 modules, and reproducible pure-integer/exact-rational certificates accompany this manuscript in \texttt{jacobalansussman/MathSlop} under \texttt{papers/odd-perfect-numbers/13-Gemini-Synthesis/}.}}
+\date{December 24, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We investigate structural, algebraic, combinatorial, and analytic obstructions to the existence of odd perfect numbers, unified through the directed prime-supply graph $G(N)$ and the distribution of reciprocal versus one-way divisibility arrows. Neither the nonexistence nor the finiteness of odd perfect numbers is established here; rather, we develop a systematic framework of unconditional structural inequalities, effective finiteness theorems, local-global obstructions, and formally verified Lean~4 kernels designed as reusable tools for future work.
+
+In Part~I, we establish universal restrictions that apply to every hypothetical odd perfect number $N = Q^\alpha \prod_{p \neq Q} p^{a_p}$. First, combining a prime-multiplier transfer inequality with the effective $abc$ bound formalized in \texttt{openai/math} (December 2026), we obtain a machine-checked end-to-end proof of $P^{16} \le K N^5$ (hence $P \ll N^{5/16} = N^{0.3125}$) for every prime divisor $P \mid N$, sharpening the classical Acquaah--Konyagin exponent $1/3$ and the December 2026 bound $N^{0.320}$ of Huang. Second, after repairing a gap in the local one-way congruence lemma and deriving higher-order Pad\'e and valley-lifting obstructions, we prove the unconditional universal cycle-rank bound $\omega(N) \le 34c - 20$ (with $c$ the cycle rank of the undirected prime-supply graph), together with its consequences for two-choice factorizations ($k \le 22r + 6$) and square-numerator bounds, and prove that the underlying local path length $P_{\max} = 10$ and extremal multigraph count are sharp. We also establish the complementary pure-one-way bound $\omega(N) \le 5c - 3 + 3 r_{\mathrm{rec}}$, which yields $\omega(N) \le 5c - 3$ in the absence of reciprocal pairs.
+
+In Part~II, we analyze both bounded-exponent and growing-exponent families, bridged by reciprocal-pair scarcity. For bounded exponents, we give complete end-to-end Lean~4 proofs quantified directly over Mathlib's \texttt{Nat.Perfect} predicate that every $\{2,4\}$-odd perfect number has at least $4$ composite regular rows ($b \ge 4$) and every $\{2,4,6\}$-odd perfect number has at least $3$ composite regular rows ($b \ge 3$). We prove unconditionally via Vieta-parity and divisibility-drop Farkas duals that flat bounded-exponent cores cannot close on $\{2k\}$, $\{2,4\}$, $\{2,4,6\}$, or $\{2,4,6,10\}$, and under fixed-dimension Vojta's conjecture we eliminate all single-step ($r=1$) multi-shell ladders on $\{2,4,6\}$ and $\{2,4,6,10\}$ with zero surviving boundary ties. On the algebraic side, we supply self-contained proofs of linear bounded-rank finiteness for $\{2,\ell-1\}$-families and composite separated $3$-dimensional cyclotomic loci, prove a universal $p$-adic ultrametric ratio rigidity theorem ($d_a/m_a = d_1/d_G$ at every prime $p$), and unconditionally annihilate all balanced $(3,3;5)$ polynomial $3$-dimensional star curves of degree $d_1 \le 11$ over $\mathbb{Q}_2[t]$. For growing exponents, we derive Bourgain--Glibichuk--Konyagin reciprocal-pair scarcity ($J = o(s)$), prove unconditional $k$-fold product-collision and reverse-direction Brun--Titchmarsh/multiset-pigeonhole barriers that eliminate all dense two-tier and three-tier models across the entire $4$-dimensional parameter cone, and establish an exact Tur\'an--Kubilius fixed-divisor conditional reduction. Throughout, every result is classified explicitly by its logical dependencies and Lean~4 verification status.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+% ============================================================================
+% PART I — UNIVERSAL STRUCTURAL RESTRICTIONS
+% ============================================================================
+\part*{Part I. Universal Structural Restrictions}
+\addcontentsline{toc}{part}{Part I. Universal Structural Restrictions}
+
+\input{sections/sec01_intro}
+% Sections 2--11 and Appendices A--D are included incrementally as each is completed.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

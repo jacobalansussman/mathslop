@@ -491,7 +491,7 @@ theorem directed_cheeger_q_harvesting {V : Type*} [Fintype V] [DecidableEq V]
 
 def E_rec {V : Type*} [Fintype V] (e : V → V → ℕ) (h : V → ℚ) : ℕ → V → ℚ
   | 0, v => -h v
-  | k + 1, v => -h v + ∑ u : V, max 0 ((e u v : ℚ) * h v + E_rec e h k u)
+  | k + 1, v => -h v + ∑ u : V, if 0 < e u v then max 0 ((e u v : ℚ) * h v + E_rec e h k u) else 0
 
 def g_rec {V : Type*} [Fintype V] (e : V → V → ℕ) (h : V → ℚ) (k : ℕ) (v : V) : ℚ :=
   h v + E_rec e h k v
@@ -528,11 +528,7 @@ theorem universal_M_bounded_depth1_identity {V : Type*} [Fintype V]
     rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun v _ => ?_
     simp only [g_rec, E_rec, add_neg_cancel_left, Finset.mul_sum]
     refine Finset.sum_congr rfl fun u _ => ?_
-    by_cases he : 0 < e u v
-    · rw [if_pos he, sub_eq_add_neg]
-    · have hz : e u v = 0 := by omega
-      rw [if_neg he, hz]; simp only [Nat.cast_zero, zero_mul, zero_add]
-      rw [max_eq_left (by linarith only [hh u] : -h u ≤ 0), mul_zero]
+    by_cases he : 0 < e u v <;> simp [he, sub_eq_add_neg]
   rw [hL]
   have hexp : (∑ u : V, ∑ v : V, if 0 < e u v then h v * max 0 ((e u v : ℚ) * h v - h u) else 0) =
       (1 / 2 : ℚ) * (∑ u : V, ∑ v : V, if 0 < e u v then h v * |(e u v : ℚ) * h v - h u| else 0) +
@@ -565,7 +561,12 @@ theorem universal_M_bounded_exp_growth {V : Type*} [Fintype V]
   have hg_nn : ∀ u, 0 ≤ g_rec e h j u := fun u => by
     cases j with
     | zero => simp [g_rec, E_rec]
-    | succ k => simp only [g_rec, E_rec, add_neg_cancel_left]; exact Finset.sum_nonneg fun _ _ => le_max_left 0 _
+    | succ k =>
+      simp only [g_rec, E_rec, add_neg_cancel_left]
+      refine Finset.sum_nonneg fun w _ => ?_
+      split
+      · exact le_max_left 0 _
+      · exact le_rfl
   have hg_le : ∀ u, g_rec e h j u ≤ (5 / 4 : ℚ) * h u := fun u => by
     have := hcap u; dsimp only [g_rec]; linarith only [this]
   have hstep : ∑ u : V, ∑ v : V, (if 0 < e u v then h v * ((e u v : ℚ) * h v + g_rec e h j u - h u) else 0) ≤
@@ -574,11 +575,11 @@ theorem universal_M_bounded_exp_growth {V : Type*} [Fintype V]
     simp only [g_rec, E_rec, add_neg_cancel_left, Finset.mul_sum]
     refine Finset.sum_le_sum fun u _ => ?_
     by_cases he0 : 0 < e u v
-    · rw [if_pos he0]
+    · simp only [if_pos he0]
       exact mul_le_mul_of_nonneg_left (by
         have hEq : (e u v : ℚ) * h v + (h u + E_rec e h j u) - h u = (e u v : ℚ) * h v + E_rec e h j u := by ring
         rw [hEq]; exact le_max_right 0 _) (le_of_lt (hh v))
-    · rw [if_neg he0]; exact mul_nonneg (le_of_lt (hh v)) (le_max_left 0 _)
+    · simp [he0]
   have hco := coarea_zero e d h hout hin
   have hdiff : ∑ u : V, ∑ v : V, (if 0 < e u v then h v * ((e u v : ℚ) * h v + g_rec e h j u - h u) else 0) -
       ∑ u : V, ∑ v : V, (e u v : ℚ) * h v * (h v - h u) =
@@ -620,5 +621,232 @@ theorem universal_M_bounded_exp_growth {V : Type*} [Fintype V]
         (4 / 5 : ℚ) * ((d_min : ℚ) * (h u * g_rec e h j u)) := by ring
     linarith only [hmul, h1]
   linarith only [hdeg, hterm, hdiff, hco, hstep]
+
+/-! ## Section 5: Exact Open-Subcore Boundary-Term Repair (`q_out`, `q_in`, `s_in`, `ε_u`)
+
+Addresses the exact open-subcore boundary generalization of Section 4 (`B-UNIV-M`):
+on any finite induced subcore `B` of an OPN prime-supply digraph, outgoing boundary mass
+`q_out u ≥ 0`, incoming boundary mass `q_in v`, incoming excess supply `s_in v ≥ 0`, and
+row-abundancy slack `ε u ≥ 0` enter the balance equations
+- `hout_bdy : (∑ v, (e u v : ℚ) * h v) + q_out u = (d u : ℚ) * h u + ε u`,
+- `hin_bdy  : (∑ u, (e u v : ℚ) * h v) + q_in v = (d v : ℚ) * h v`.
+
+Miraculously, for EVERY cap parameter `η > 0` (`E_j u ≤ η * h u`), the outgoing leakage
+`∑ u, h u * q_out u` cancels with nonnegative net coefficient `(h u - g_j u / (1 + η)) * q_out u ≥ 0`
+in `universal_M_bounded_bdy_exp_growth`, yielding the exact open-subcore growth inequality! -/
+
+/-- Exact open-subcore co-area identity with boundary masses `q_out`, `q_in` and abundancy slack `ε`. -/
+lemma coarea_bdy {V : Type*} [Fintype V]
+    (e : V → V → ℕ) (d : V → ℕ) (h q_out q_in ε : V → ℚ)
+    (hout : ∀ u, (∑ v : V, (e u v : ℚ) * h v) + q_out u = (d u : ℚ) * h u + ε u)
+    (hin : ∀ v, (∑ u : V, (e u v : ℚ) * h v) + q_in v = (d v : ℚ) * h v) :
+    ∑ u : V, ∑ v : V, (e u v : ℚ) * h v * (h v - h u) =
+      (∑ u : V, h u * q_out u) - (∑ v : V, h v * q_in v) - (∑ u : V, h u * ε u) := by
+  have h1 : ∑ u : V, ∑ v : V, (e u v : ℚ) * h v * (h v - h u) =
+      (∑ v : V, h v * (∑ u : V, (e u v : ℚ) * h v)) -
+      (∑ u : V, h u * (∑ v : V, (e u v : ℚ) * h v)) := by
+    have hsplit : ∑ u : V, ∑ v : V, (e u v : ℚ) * h v * (h v - h u) =
+        (∑ u : V, ∑ v : V, (e u v : ℚ) * h v * h v) -
+        (∑ u : V, ∑ v : V, (e u v : ℚ) * h v * h u) := by
+      rw [← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun u _ => ?_
+      rw [← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun v _ => by ring
+    rw [hsplit]; congr 1
+    · rw [Finset.sum_comm]
+      exact Finset.sum_congr rfl fun v _ => by
+        rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun u _ => by ring
+    · exact Finset.sum_congr rfl fun u _ => by
+        rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun v _ => by ring
+  have hL : ∑ v : V, h v * (∑ u : V, (e u v : ℚ) * h v) =
+      (∑ v : V, (d v : ℚ) * h v * h v) - (∑ v : V, h v * q_in v) := by
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun v _ => by linear_combination h v * hin v
+  have hR : ∑ u : V, h u * (∑ v : V, (e u v : ℚ) * h v) =
+      (∑ u : V, (d u : ℚ) * h u * h u) + (∑ u : V, h u * ε u) - (∑ u : V, h u * q_out u) := by
+    rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun u _ => by linear_combination h u * hout u
+  linarith only [h1, hL, hR]
+
+/-- Recursive excess potential with open-subcore incoming boundary supply `s_in v ≥ 0`. -/
+def E_rec_bdy {V : Type*} [Fintype V] (e : V → V → ℕ) (h s_in : V → ℚ) : ℕ → V → ℚ
+  | 0, v => -h v
+  | k + 1, v => -h v + s_in v + ∑ u : V, if 0 < e u v then max 0 ((e u v : ℚ) * h v + E_rec_bdy e h s_in k u) else 0
+
+/-- Shifted non-negative potential `g_rec_bdy = h + E_rec_bdy` for an open subcore. -/
+def g_rec_bdy {V : Type*} [Fintype V] (e : V → V → ℕ) (h s_in : V → ℚ) (k : ℕ) (v : V) : ℚ :=
+  h v + E_rec_bdy e h s_in k v
+
+/-- Exact depth-1 open-subcore energy identity with explicit boundary terms `q_out`, `q_in`, `s_in`, `ε`. -/
+theorem universal_M_bounded_bdy_depth1_identity {V : Type*} [Fintype V]
+    (e : V → V → ℕ) (d : V → ℕ) (h q_out q_in s_in ε : V → ℚ)
+    (hh : ∀ v, 0 < h v)
+    (hout : ∀ u, (∑ v : V, (e u v : ℚ) * h v) + q_out u = (d u : ℚ) * h u + ε u)
+    (hin : ∀ v, (∑ u : V, (e u v : ℚ) * h v) + q_in v = (d v : ℚ) * h v) :
+    ∑ v : V, h v * g_rec_bdy e h s_in 1 v =
+      (1 / 2 : ℚ) * (∑ u : V, ∑ v : V, if 0 < e u v then h v * |(e u v : ℚ) * h v - h u| else 0) +
+      (1 / 2 : ℚ) * (∑ u : V, ∑ v : V, if 0 < e u v then ((e u v : ℚ) - 1) * h v * h u else 0) +
+      (∑ v : V, h v * s_in v) +
+      (1 / 2 : ℚ) * ((∑ u : V, h u * q_out u) - (∑ v : V, h v * q_in v) - (∑ u : V, h u * ε u)) := by
+  have hco := coarea_bdy e d h q_out q_in ε hout hin
+  have hmax : ∀ x : ℚ, max 0 x = (1 / 2 : ℚ) * |x| + (1 / 2 : ℚ) * x := fun x => by
+    rcases le_total 0 x with hx | hx
+    · rw [max_eq_right hx, abs_of_nonneg hx]; ring
+    · rw [max_eq_left hx, abs_of_nonpos hx]; ring
+  have hL : ∑ v : V, h v * g_rec_bdy e h s_in 1 v =
+      (∑ v : V, h v * s_in v) +
+      ∑ u : V, ∑ v : V, if 0 < e u v then h v * max 0 ((e u v : ℚ) * h v - h u) else 0 := by
+    have hsplit : ∑ v : V, h v * g_rec_bdy e h s_in 1 v =
+        (∑ v : V, h v * s_in v) +
+        ∑ v : V, h v * (∑ u : V, if 0 < e u v then max 0 ((e u v : ℚ) * h v - h u) else 0) := by
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun v _ => ?_
+      simp only [g_rec_bdy, E_rec_bdy, sub_eq_add_neg]; ring
+    rw [hsplit]; congr 1; rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun u _ => ?_
+    by_cases he : 0 < e u v <;> simp [he]
+  rw [hL]
+  have hexp : (∑ u : V, ∑ v : V, if 0 < e u v then h v * max 0 ((e u v : ℚ) * h v - h u) else 0) =
+      (1 / 2 : ℚ) * (∑ u : V, ∑ v : V, if 0 < e u v then h v * |(e u v : ℚ) * h v - h u| else 0) +
+      (1 / 2 : ℚ) * (∑ u : V, ∑ v : V, if 0 < e u v then h v * ((e u v : ℚ) * h v - h u) else 0) := by
+    simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun u _ => ?_
+    exact Finset.sum_congr rfl fun v _ => by
+      by_cases he : 0 < e u v
+      · simp only [he, ↓reduceIte, hmax]; ring
+      · simp [he]
+  have hlin : (∑ u : V, ∑ v : V, if 0 < e u v then h v * ((e u v : ℚ) * h v - h u) else 0) =
+      (∑ u : V, ∑ v : V, (e u v : ℚ) * h v * (h v - h u)) +
+      ∑ u : V, ∑ v : V, if 0 < e u v then ((e u v : ℚ) - 1) * h v * h u else 0 := by
+    rw [← Finset.sum_add_distrib]; refine Finset.sum_congr rfl fun u _ => ?_
+    rw [← Finset.sum_add_distrib]; refine Finset.sum_congr rfl fun v _ => by
+      by_cases he : 0 < e u v
+      · rw [if_pos he, if_pos he]; ring
+      · have hz : e u v = 0 := by omega
+        rw [if_neg he, if_neg he, hz]; simp
+  linarith only [hexp, hlin, hco]
+
+/-- **Repaired Open-Subcore Exponential Growth Theorem (`B-UNIV-M` Boundary Repair)**:
+For ANY `η > 0`, non-negative incoming supply `s_in`, non-negative outgoing boundary mass `q_out`,
+and non-negative abundancy slack `ε`, whenever `E_rec_bdy j u ≤ η * h u`:
+the outgoing leakage `∑ u, h u * q_out u` cancels with nonnegative net coefficient, giving
+```
+((d_min : ℚ) / (1 + η)) * ∑ u, h u * g_j u + ∑ v, h v * (s_in v - q_in v) - ∑ u, h u * ε u
+  ≤ ∑ v, h v * g_{j+1} v.
+```
+Specializes directly to closed `B-UNIV-M` (`q_out = q_in = s_in = ε = 0`, `η = 1/4`) AND to
+anchored subcore thresholds `θ < (d_min - 1) / d_min` as `η → 0⁺`. -/
+theorem universal_M_bounded_bdy_exp_growth {V : Type*} [Fintype V]
+    (e : V → V → ℕ) (d : V → ℕ) (h q_out q_in s_in ε : V → ℚ)
+    (d_min j : ℕ) (η : ℚ)
+    (hη : 0 < η) (hh : ∀ v, 0 < h v) (hd : ∀ v, d_min ≤ d v)
+    (hs_in : ∀ v, 0 ≤ s_in v) (hq_out : ∀ u, 0 ≤ q_out u) (hε : ∀ u, 0 ≤ ε u)
+    (hout : ∀ u, (∑ v : V, (e u v : ℚ) * h v) + q_out u = (d u : ℚ) * h u + ε u)
+    (hin : ∀ v, (∑ u : V, (e u v : ℚ) * h v) + q_in v = (d v : ℚ) * h v)
+    (hcap : ∀ u, E_rec_bdy e h s_in j u ≤ η * h u) :
+    ((d_min : ℚ) / (1 + η)) * (∑ u : V, h u * g_rec_bdy e h s_in j u) +
+        (∑ v : V, h v * (s_in v - q_in v)) - (∑ u : V, h u * ε u) ≤
+      ∑ v : V, h v * g_rec_bdy e h s_in (j + 1) v := by
+  have h1η_pos : (0 : ℚ) < 1 + η := by linarith
+  have h1η_ne : (1 + η : ℚ) ≠ 0 := ne_of_gt h1η_pos
+  have hg_nn : ∀ u, 0 ≤ g_rec_bdy e h s_in j u := fun u => by
+    cases j with
+    | zero => simp [g_rec_bdy, E_rec_bdy]
+    | succ k =>
+      have hsum : 0 ≤ ∑ w : V, if 0 < e w u then
+          max 0 ((e w u : ℚ) * h u + E_rec_bdy e h s_in k w) else 0 := by
+        refine Finset.sum_nonneg fun w _ => ?_
+        split
+        · exact le_max_left 0 _
+        · exact le_rfl
+      have hsi := hs_in u
+      dsimp only [g_rec_bdy, E_rec_bdy]; linarith
+  have hg_le : ∀ u, g_rec_bdy e h s_in j u ≤ (1 + η) * h u := fun u => by
+    have := hcap u; dsimp only [g_rec_bdy]; linarith
+  have hstep : (∑ v : V, h v * s_in v) +
+      ∑ u : V, ∑ v : V, (if 0 < e u v then h v * ((e u v : ℚ) * h v + g_rec_bdy e h s_in j u - h u) else 0) ≤
+      ∑ v : V, h v * g_rec_bdy e h s_in (j + 1) v := by
+    have hrhs : ∑ v : V, h v * g_rec_bdy e h s_in (j + 1) v =
+        (∑ v : V, h v * s_in v) +
+        ∑ v : V, h v * (∑ u : V, if 0 < e u v then max 0 ((e u v : ℚ) * h v + E_rec_bdy e h s_in j u) else 0) := by
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun v _ => ?_
+      dsimp only [g_rec_bdy, E_rec_bdy]; ring
+    rw [hrhs]; refine add_le_add le_rfl ?_
+    rw [Finset.sum_comm]; refine Finset.sum_le_sum fun v _ => ?_
+    rw [Finset.mul_sum]; refine Finset.sum_le_sum fun u _ => ?_
+    by_cases he0 : 0 < e u v
+    · simp only [if_pos he0]
+      exact mul_le_mul_of_nonneg_left (by
+        have hEq : (e u v : ℚ) * h v + (h u + E_rec_bdy e h s_in j u) - h u =
+            (e u v : ℚ) * h v + E_rec_bdy e h s_in j u := by ring
+        dsimp only [g_rec_bdy]; rw [hEq]; exact le_max_right 0 _) (le_of_lt (hh v))
+    · simp [he0]
+  have hco := coarea_bdy e d h q_out q_in ε hout hin
+  have hdiff : ∑ u : V, ∑ v : V, (if 0 < e u v then h v * ((e u v : ℚ) * h v + g_rec_bdy e h s_in j u - h u) else 0) -
+      ∑ u : V, ∑ v : V, (e u v : ℚ) * h v * (h v - h u) =
+      ∑ u : V, ∑ v : V, (if 0 < e u v then ((e u v : ℚ) - 1) * h v * h u + h v * g_rec_bdy e h s_in j u else 0) := by
+    rw [← Finset.sum_sub_distrib]; refine Finset.sum_congr rfl fun u _ => ?_
+    rw [← Finset.sum_sub_distrib]; refine Finset.sum_congr rfl fun v _ => by
+      by_cases he0 : 0 < e u v
+      · rw [if_pos he0, if_pos he0]; ring
+      · have hz : e u v = 0 := by omega
+        rw [if_neg he0, if_neg he0, hz]; simp
+  have hterm : (1 / (1 + η)) * (∑ u : V, ∑ v : V, (e u v : ℚ) * h v * g_rec_bdy e h s_in j u) ≤
+      ∑ u : V, ∑ v : V, (if 0 < e u v then ((e u v : ℚ) - 1) * h v * h u + h v * g_rec_bdy e h s_in j u else 0) := by
+    rw [Finset.mul_sum]; refine Finset.sum_le_sum fun u _ => ?_
+    rw [Finset.mul_sum]; refine Finset.sum_le_sum fun v _ => ?_
+    by_cases he0 : 0 < e u v
+    · rw [if_pos he0]
+      have he1 : (1 : ℚ) ≤ (e u v : ℚ) := by exact_mod_cast (by omega : 1 ≤ e u v)
+      have hgn := hg_nn u; have hgl := hg_le u
+      have hinner : (1 / (1 + η)) * ((e u v : ℚ) * g_rec_bdy e h s_in j u) ≤
+          ((e u v : ℚ) - 1) * h u + g_rec_bdy e h s_in j u := by
+        rw [one_div, inv_mul_le_iff₀ h1η_pos]
+        nlinarith only [he1, hgn, hgl, hη]
+      calc (1 / (1 + η)) * ((e u v : ℚ) * h v * g_rec_bdy e h s_in j u)
+          = h v * ((1 / (1 + η)) * ((e u v : ℚ) * g_rec_bdy e h s_in j u)) := by ring
+        _ ≤ h v * (((e u v : ℚ) - 1) * h u + g_rec_bdy e h s_in j u) :=
+            mul_le_mul_of_nonneg_left hinner (le_of_lt (hh v))
+        _ = ((e u v : ℚ) - 1) * h v * h u + h v * g_rec_bdy e h s_in j u := by ring
+    · have hz : e u v = 0 := by omega
+      rw [if_neg he0, hz]; simp
+  have hcancel : ((d_min : ℚ) / (1 + η)) * (∑ u : V, h u * g_rec_bdy e h s_in j u) -
+        (∑ u : V, h u * q_out u) ≤
+      (1 / (1 + η)) * (∑ u : V, ∑ v : V, (e u v : ℚ) * h v * g_rec_bdy e h s_in j u) := by
+    have hso : ∑ u : V, ∑ v : V, (e u v : ℚ) * h v * g_rec_bdy e h s_in j u =
+        ∑ u : V, ((d u : ℚ) * h u + ε u - q_out u) * g_rec_bdy e h s_in j u :=
+      Finset.sum_congr rfl fun u _ => by
+        rw [← Finset.sum_mul]; linear_combination g_rec_bdy e h s_in j u * hout u
+    rw [hso, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+    refine Finset.sum_le_sum fun u _ => ?_
+    have hdu : (d_min : ℚ) ≤ (d u : ℚ) := Nat.cast_le.mpr (hd u)
+    have hgn := hg_nn u; have hgl := hg_le u; have hhu := hh u
+    have hqo := hq_out u; have heu := hε u
+    have hkey : (d_min : ℚ) * (h u * g_rec_bdy e h s_in j u) - (1 + η) * (h u * q_out u) ≤
+        ((d u : ℚ) * h u + ε u - q_out u) * g_rec_bdy e h s_in j u := by
+      have h1 : (d_min : ℚ) * (h u * g_rec_bdy e h s_in j u) ≤ (d u : ℚ) * h u * g_rec_bdy e h s_in j u := by
+        rw [mul_assoc]; exact mul_le_mul_of_nonneg_right hdu (mul_nonneg (le_of_lt hhu) hgn)
+      have h2 : 0 ≤ ε u * g_rec_bdy e h s_in j u := mul_nonneg heu hgn
+      have h3 : g_rec_bdy e h s_in j u * q_out u ≤ (1 + η) * (h u * q_out u) := by
+        rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right hgl hqo
+      have hexp : ((d u : ℚ) * h u + ε u - q_out u) * g_rec_bdy e h s_in j u =
+          (d u : ℚ) * h u * g_rec_bdy e h s_in j u + ε u * g_rec_bdy e h s_in j u -
+          g_rec_bdy e h s_in j u * q_out u := by ring
+      linarith only [h1, h2, h3, hexp]
+    have hdiv := div_le_div_of_nonneg_right hkey (le_of_lt h1η_pos)
+    have hL_eq : ((d_min : ℚ) * (h u * g_rec_bdy e h s_in j u) - (1 + η) * (h u * q_out u)) / (1 + η) =
+        (d_min : ℚ) / (1 + η) * (h u * g_rec_bdy e h s_in j u) - h u * q_out u := by
+      field_simp [h1η_ne]
+    have hR_eq : (((d u : ℚ) * h u + ε u - q_out u) * g_rec_bdy e h s_in j u) / (1 + η) =
+        1 / (1 + η) * (((d u : ℚ) * h u + ε u - q_out u) * g_rec_bdy e h s_in j u) := by ring
+    linarith only [hdiv, hL_eq, hR_eq]
+  have hsq : ∑ v : V, h v * (s_in v - q_in v) =
+      (∑ v : V, h v * s_in v) - (∑ v : V, h v * q_in v) := by
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun v _ => by ring
+  linarith only [hstep, hco, hdiff, hterm, hcancel, hsq]
 
 end OddPerfect.Paper.Digraph

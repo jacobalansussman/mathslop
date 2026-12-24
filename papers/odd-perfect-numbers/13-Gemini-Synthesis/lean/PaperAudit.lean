@@ -17,14 +17,30 @@ import OddPerfect.Paper.BSplit24Final
 import OddPerfect.Paper.BSplit246Final
 import OddPerfect.Paper.Model3ADivVieta
 import OddPerfect.Paper.KFoldCollisionBarrier
+import OddPerfect.Paper.HigherPowerMultisetBarrier
+import OddPerfect.Paper.TwoAdicQuarticNorm
+import OddPerfect.Paper.Wall3StarCollapse
+import OddPerfect.Paper.UltrametricRatioRigidity
+import OddPerfect.Paper.Wall2SparsityCascades
+import OddPerfect.Paper.Wall3UniversalR1Closure
+import OddPerfect.Paper.BalancedD18Closure
+import OddPerfect.Paper.Wall3R2AndSubpolyBridge
+import OddPerfect.Paper.BalancedD12AndR2Surplus
+import OddPerfect.Paper.ReciprocalPairCRTBarrier
+import OddPerfect.Paper.BSplitNatPerfectAdapter
+import OddPerfect.Paper.TuranKubiliusFixedDivisor
 
 /-!
-# Flagship Odd-Perfect-Number Paper — Complete 35-Module Lean 4 Kernel Audit
+# Flagship Odd-Perfect-Number Paper — Frozen Publication Lean 4 Kernel Audit (47 Modules)
 
-Imports all thirty-four modular paper kernel files (including BOTH complete 8-module Tier-A1
-end-to-end formalizations `BSplit24Final` [`4 ≤ N.splitRowCount`] and `BSplit246Final`
-[`3 ≤ N.splitRowCount`], `CycleRank73c` [`ω(N) ≤ 46c - 28`], `Model3ADivVieta`,
-`KFoldCollisionBarrier`, plus the full 5,397-line MathSlop `V79` via `V79OpenAIABCBridge`),
+Imports all forty-six modular paper kernel files (including literal `Nat.Perfect N` end-to-end
+adapters `bsplit24_literal_nat_perfect` [`4 ≤ splitRows`] and `bsplit246_literal_nat_perfect`
+[`3 ≤ splitRows`], ChatGPT's `6a3695a4a1` `UniversalDigraphEngine` absent-edge patch,
+`PrimeGraphJ1Patch.lr_predecessor_obstruction`, `TuranKubiliusFixedDivisor`, `CycleRank73c`
+[`ω(N) ≤ 34c - 20`], `Model3ADivVieta`, `KFoldCollisionBarrier`, `HigherPowerMultisetBarrier`,
+`TwoAdicQuarticNorm`, `UltrametricRatioRigidity`, `BalancedD18Closure`, `Wall3StarCollapse`,
+`Wall3UniversalR1Closure`, `Wall2SparsityCascades`, `Wall3R2AndSubpolyBridge`,
+`BalancedD12AndR2Surplus`, `ReciprocalPairCRTBarrier`, plus `V79` via `V79OpenAIABCBridge`),
 and prints `#print axioms` for every headline theorem to certify zero `sorry`, zero custom
 `axiom`s, and zero `native_decide` / `Lean.ofReduceBool`.
 -/
@@ -52,7 +68,9 @@ and prints `#print axioms` for every headline theorem to certify zero `sorry`, z
 #print axioms OddPerfect.Paper.CycleRank.prime_graph_70c_counting
 #print axioms OddPerfect.Paper.CycleRank.pure_oneway_5c_and_6omega_bounds
 #print axioms OddPerfect.Paper.CycleRank.pure_oneway_5c_self_contained
+#print axioms OddPerfect.Paper.PrimeGraphPatch.lr_predecessor_obstruction
 #print axioms OddPerfect.Paper.PrimeGraphPatch.prime_graph_page6_j1_impossible
+#print axioms OddPerfect.Paper.PrimeGraphPatch.lr_predecessor_obstruction
 #print axioms OddPerfect.Paper.PrimeGraphPatch.prime_graph_page6_j1_impossible_modEq
 #print axioms OddPerfect.Paper.PrimeGraphPatch.pade1_poly_dvd_cube
 #print axioms OddPerfect.Paper.PrimeGraphPatch.pade2_poly_dvd_fifth
@@ -193,3 +211,94 @@ and prints `#print axioms` for every headline theorem to certify zero `sorry`, z
 #print axioms OddPerfect.Paper.CycleRank.pure_recip_40c_max_len_6
 #print axioms OddPerfect.Paper.CycleRank.prime_graph_40c_counting
 #print axioms OddPerfect.Paper.CycleRank.prime_graph_40c_p9_corollaries
+
+-- 20. Unconditional World-Record Cycle-Rank ω(N) ≤ 34c - 20 & Wall-3 Quantized Tree Kill (Rounds 27-28)
+#print axioms OddPerfect.Paper.CycleRank.b_valley_lift_ba_contradiction
+#print axioms OddPerfect.Paper.CycleRank.b_bababab_bernoulli_kill
+#print axioms OddPerfect.Paper.CycleRank.b_oneway_b4a6_pade_kill
+#print axioms OddPerfect.Paper.CycleRank.pure_recip_34c_max_len_4
+#print axioms OddPerfect.Paper.CycleRank.prime_graph_34c_counting
+#print axioms OddPerfect.Paper.CycleRank.prime_graph_34c_p9_corollaries
+#print axioms OddPerfect.Paper.Wall3AnchorLadder.row_quantization_macro_jump
+#print axioms OddPerfect.Paper.Wall3AnchorLadder.upward_bipartite_tree_vojta_surplus
+
+-- 21. Unconditional Higher-Power Multiset-Pigeonhole Barrier ≤ 14*ℓ (Theorem R28-1 Piece 3, Round 28)
+#print axioms OddPerfect.Paper.HigherPowerMultiset.multiset_pigeonhole_subgroup_cap
+#print axioms OddPerfect.Paper.HigherPowerMultiset.higher_power_sum_le_14_mul_ell
+#print axioms OddPerfect.Paper.HigherPowerMultiset.higher_power_prime_sets_sum_le_14_mul_ell
+
+-- 22. Unconditional 2-Adic Quartic Annihilation Core (Theorem A54.1, Round 27)
+#print axioms OddPerfect.Paper.TwoAdicQuarticNorm.a54_1_mu5_disjoint_mu3_nontriv
+#print axioms OddPerfect.Paper.TwoAdicQuarticNorm.zomega8_unit_count_eq_48
+#print axioms OddPerfect.Paper.TwoAdicQuarticNorm.a54_1_galois_closure_norm_obstruction
+#print axioms OddPerfect.Paper.TwoAdicQuarticNorm.a54_1_transitive_fibers_equal_card
+#print axioms OddPerfect.Paper.TwoAdicQuarticNorm.a54_1_imprimitivity_not_2_1_1
+
+-- 23. Wall-3 Euler-Tour Packing, 2nd-Shell Minimax, & 3-Shell Star-Collapse (Rounds 29-30)
+#print axioms OddPerfect.Paper.Wall3StarCollapse.euler_tour_arc_pigeonhole
+#print axioms OddPerfect.Paper.Wall3StarCollapse.dense_subtree_packing_constants
+#print axioms OddPerfect.Paper.Wall3StarCollapse.upward_horiz_tree_flux_identity
+#print axioms OddPerfect.Paper.Wall3StarCollapse.second_shell_height_quantization
+#print axioms OddPerfect.Paper.Wall3StarCollapse.second_shell_quant_minimax_floor
+#print axioms OddPerfect.Paper.Wall3StarCollapse.second_shell_minimax_exact_values
+#print axioms OddPerfect.Paper.Wall3StarCollapse.three_shell_star_collapse_expectation
+#print axioms OddPerfect.Paper.Wall3StarCollapse.three_shell_star_collapse_positive_corollaries
+
+-- 24. Universal Ultrametric Ratio Rigidity at EVERY Prime p (Theorem A55.1, Round 28)
+#print axioms OddPerfect.Paper.UltrametricRigidity.ultrametric_quad_form_identity
+#print axioms OddPerfect.Paper.UltrametricRigidity.ultrametric_ratio_rigidity
+#print axioms OddPerfect.Paper.UltrametricRigidity.coprime_half_disk_count_le_two
+#print axioms OddPerfect.Paper.UltrametricRigidity.sextic_and_octic_disk_corollaries
+
+-- 25. Wall-2 k-Tier Parseval-Boundary Cycle Kill & Sparsity-Adjusted Cross-Modulus Ladder (R29-2, R30-3)
+#print axioms OddPerfect.Paper.Wall2Sparsity.k_tier_parseval_upward_chain
+#print axioms OddPerfect.Paper.Wall2Sparsity.k_tier_parseval_cycle_kill
+#print axioms OddPerfect.Paper.Wall2Sparsity.cross_modulus_etaL3_bounds
+#print axioms OddPerfect.Paper.Wall2Sparsity.sparse_t3_exact_critical_fractions
+#print axioms OddPerfect.Paper.Wall2Sparsity.core_cone_bv_level_le_quarter
+
+-- 26. Wall-3 Universal 3-Shell Flux & Complete r=1 Model 3B Closure + r>=2 Skip-Layers (Round 31)
+#print axioms OddPerfect.Paper.Wall3UniversalR1.three_shell_universal_flux_identity
+#print axioms OddPerfect.Paper.Wall3UniversalR1.r1_global_flux_lower_bound
+#print axioms OddPerfect.Paper.Wall3UniversalR1.r1_global_flux_e2_b2_ge_2
+#print axioms OddPerfect.Paper.Wall3UniversalR1.r1_bounded_density_component_exists
+#print axioms OddPerfect.Paper.Wall3UniversalR1.multi_shell_skip_layer_flux_identity
+#print axioms OddPerfect.Paper.Wall3UniversalR1.r2_skip_layer_drop_ge_one_seventh
+
+-- 27. Round-32 Landmarks: Balanced d_1=8 Closure (A56.1/A56.2), B-123-TIE-KILL (ε_1=1/18), & R32-1
+#print axioms OddPerfect.Paper.BalancedD18.a56_1_phi3_factorization_f4
+#print axioms OddPerfect.Paper.BalancedD18.a56_1_phi5_qbar_exact_2288_factorization
+#print axioms OddPerfect.Paper.BalancedD18.a56_1_no_deg6_subset_sum
+#print axioms OddPerfect.Paper.BalancedD18.a56_2_f4_odd_degree_prohibition
+#print axioms OddPerfect.Paper.BalancedD18.b123_branch1_convex_comb
+#print axioms OddPerfect.Paper.BalancedD18.b123_branch2_v3_contradiction
+#print axioms OddPerfect.Paper.BalancedD18.r32_1_super_exponent_absorbed
+#print axioms OddPerfect.Paper.BalancedD18.r32_1_complement_automatic_hypotheses
+
+-- 28. Round-33 Landmarks: r=2 Tiny-Absorber Kill, Vanishing-Top Collapse, & Sub-Poly Bridge (R33-2/3)
+#print axioms OddPerfect.Paper.Wall3R2AndSubpoly.r2_tiny_absorber_barrier
+#print axioms OddPerfect.Paper.Wall3R2AndSubpoly.r2_vanishing_top_minimax_floor
+#print axioms OddPerfect.Paper.Wall3R2AndSubpoly.r2_minimax_exact_values
+#print axioms OddPerfect.Paper.Wall3R2AndSubpoly.r2_rooted_tree_flux_lower_bound
+#print axioms OddPerfect.Paper.Wall3R2AndSubpoly.r2_rooted_tree_positive_thresholds
+#print axioms OddPerfect.Paper.Wall3R2AndSubpoly.subpoly_exact_mass_balance_cancel
+
+-- 29. Round-34 Landmarks: Balanced d_1=12 Half-Closure (A58.1-A58.3), B-R2-SURPLUS-RIGIDITY, & R34-1
+#print axioms OddPerfect.Paper.BalancedD12AndR2Surplus.a58_1_quartic_disk_transfer
+#print axioms OddPerfect.Paper.BalancedD12AndR2Surplus.a58_2_no_deg8_subset_sum
+#print axioms OddPerfect.Paper.BalancedD12AndR2Surplus.a58_3_case1_ratio_exclusion
+#print axioms OddPerfect.Paper.BalancedD12AndR2Surplus.r2_component_b_cancellation
+#print axioms OddPerfect.Paper.BalancedD12AndR2Surplus.r2_surplus_density_law_patched
+#print axioms OddPerfect.Paper.BalancedD12AndR2Surplus.r34_1_pointwise_activation_iff
+#print axioms OddPerfect.Paper.BalancedD12AndR2Surplus.r34_1_composite_log_cancellation
+
+-- 30. Round-35 Landmark: Unconditional Exact CRT Reciprocal-Pair Barrier (Theorem R35-2)
+#print axioms OddPerfect.Paper.ReciprocalPairCRT.cyclotomic_roots_zmod_card_le_totient
+#print axioms OddPerfect.Paper.ReciprocalPairCRT.interval_mod_fiber_card_le
+#print axioms OddPerfect.Paper.ReciprocalPairCRT.crt_reciprocal_pair_count_le
+
+-- 31. Literal Nat.Perfect N End-to-End Adapters (ChatGPT 6a3695a4a1 §1) & Turán-Kubilius Reduction (§5)
+#print axioms OddPerfect.Paper.BSplitAdapter.bsplit24_literal_nat_perfect
+#print axioms OddPerfect.Paper.BSplitAdapter.bsplit246_literal_nat_perfect
+#print axioms OddPerfect.Paper.TuranKubiliusFD.turan_kubilius_exact_identity
+#print axioms OddPerfect.Paper.TuranKubiliusFD.turan_kubilius_one_sided_prime_bound
