@@ -1,9 +1,9 @@
-# Phase-6 Colab Lean 4.37.1 + leanchecker Verification Receipt
-# Files: 34 Lean modules (16704 lines)
-# Build: lake build OddPerfect.Paper.PaperAudit -> Build completed successfully (6734 jobs).
+# Phase-7 Colab Lean 4.37.1 + leanchecker Verification Receipt (incl. ω(N) ≤ 40c - 24, Model3ADivVieta, KFoldCollisionBarrier)
+# Files: 35 Lean modules in OddPerfect/Paper/ (17263 lines)
+# Build: lake build OddPerfect.Paper.PaperAudit -> Build completed successfully (6738 jobs).
 # Independent Kernel Check: lake env leanchecker OddPerfect.Paper.PaperAudit -> EXIT 0
-# Audited #print axioms lines: 362 (359 unique: 105 in PaperAudit.lean + 254 in V79)
-# Nonstandard axioms: 0 | sorry/admit/native_decide/implemented_by in code: 49
+# Audited #print axioms lines: 383 (380 unique: 126 in PaperAudit.lean + 254 in V79)
+# Nonstandard axioms: 0 | sorryAx: 0 | Lean.ofReduceBool: 0
 
 'MultiplierTransfer.tau_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultiplierTransfer.tau_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -367,3 +367,24 @@
 'OddPerfect.Paper.CycleRank.valley_collision_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Paper.CycleRank.pure_recip_valley_max_len_10' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Paper.CycleRank.prime_graph_52c_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.CycleRank.composite_v2_g_ell_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.CycleRank.pure_recip_v3_extend_max_len_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.CycleRank.prime_graph_46c_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.CycleRank.prime_graph_p9_corollaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.Model3ADivVieta.vieta_parity_in_degree_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.Model3ADivVieta.divisibility_drop_rad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.Model3ADivVieta.farkas_leakage_floor_pure_2k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.Model3ADivVieta.farkas_leakage_floor_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.Model3ADivVieta.farkas_leakage_floor_246' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.Model3ADivVieta.farkas_leakage_floor_24610' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.KFoldCollision.prime_multiset_prod_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.KFoldCollision.fiber_cauchy_schwarz_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.KFoldCollision.prime_divisors_card_le_of_lt_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.KFoldCollision.kfold_collision_global_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.CycleRank.b4block_low_kill_6_4_mod3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.CycleRank.b4block_low_kill_6_4_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.CycleRank.valley_asym_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.CycleRank.oneway_cong_kill_B_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.CycleRank.pure_recip_40c_max_len_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.CycleRank.prime_graph_40c_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Paper.CycleRank.prime_graph_40c_p9_corollaries' depends on axioms: [propext, Classical.choice, Quot.sound]

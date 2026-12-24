@@ -15,13 +15,16 @@ import OddPerfect.Paper.Wall3AnchorAndLadder
 import OddPerfect.Paper.TheoremA43Universal2Adic
 import OddPerfect.Paper.BSplit24Final
 import OddPerfect.Paper.BSplit246Final
+import OddPerfect.Paper.Model3ADivVieta
+import OddPerfect.Paper.KFoldCollisionBarrier
 
 /-!
-# Flagship Odd-Perfect-Number Paper — Complete 33-Module Lean 4 Kernel Audit
+# Flagship Odd-Perfect-Number Paper — Complete 35-Module Lean 4 Kernel Audit
 
-Imports all thirty-two modular paper kernel files (including BOTH complete 8-module Tier-A1
+Imports all thirty-four modular paper kernel files (including BOTH complete 8-module Tier-A1
 end-to-end formalizations `BSplit24Final` [`4 ≤ N.splitRowCount`] and `BSplit246Final`
-[`3 ≤ N.splitRowCount`], plus the full 5,397-line MathSlop `V79` via `V79OpenAIABCBridge`),
+[`3 ≤ N.splitRowCount`], `CycleRank73c` [`ω(N) ≤ 46c - 28`], `Model3ADivVieta`,
+`KFoldCollisionBarrier`, plus the full 5,397-line MathSlop `V79` via `V79OpenAIABCBridge`),
 and prints `#print axioms` for every headline theorem to certify zero `sorry`, zero custom
 `axiom`s, and zero `native_decide` / `Lean.ofReduceBool`.
 -/
@@ -161,3 +164,32 @@ and prints `#print axioms` for every headline theorem to certify zero `sorry`, z
 #print axioms OddPerfect.Paper.CycleRank.valley_collision_contradiction
 #print axioms OddPerfect.Paper.CycleRank.pure_recip_valley_max_len_10
 #print axioms OddPerfect.Paper.CycleRank.prime_graph_52c_counting
+
+-- 16. Unconditional World-Record Cycle-Rank ω(N) ≤ 46c - 28 & p.9 Corollaries (B-V3-EXTEND, Round 25)
+#print axioms OddPerfect.Paper.CycleRank.composite_v2_g_ell_not_dvd
+#print axioms OddPerfect.Paper.CycleRank.pure_recip_v3_extend_max_len_8
+#print axioms OddPerfect.Paper.CycleRank.prime_graph_46c_counting
+#print axioms OddPerfect.Paper.CycleRank.prime_graph_p9_corollaries
+
+-- 17. Unconditional Flat Model 3A Kill on {2k}, {2,4}, {2,4,6}, {2,4,6,10} (B-MODEL3A-DIV-VIETA, Round 25)
+#print axioms OddPerfect.Paper.Model3ADivVieta.vieta_parity_in_degree_cap
+#print axioms OddPerfect.Paper.Model3ADivVieta.divisibility_drop_rad
+#print axioms OddPerfect.Paper.Model3ADivVieta.farkas_leakage_floor_pure_2k
+#print axioms OddPerfect.Paper.Model3ADivVieta.farkas_leakage_floor_24
+#print axioms OddPerfect.Paper.Model3ADivVieta.farkas_leakage_floor_246
+#print axioms OddPerfect.Paper.Model3ADivVieta.farkas_leakage_floor_24610
+
+-- 18. Unconditional k-Fold Product-Collision Combinatorial Engine (Theorem R25-1, Round 25)
+#print axioms OddPerfect.Paper.KFoldCollision.prime_multiset_prod_inj
+#print axioms OddPerfect.Paper.KFoldCollision.fiber_cauchy_schwarz_collision
+#print axioms OddPerfect.Paper.KFoldCollision.prime_divisors_card_le_of_lt_pow
+#print axioms OddPerfect.Paper.KFoldCollision.kfold_collision_global_sum_bound
+
+-- 19. Unconditional World-Record Cycle-Rank ω(N) ≤ 40c - 24 & p.9 Corollaries (Round 26, #182/#184)
+#print axioms OddPerfect.Paper.CycleRank.b4block_low_kill_6_4_mod3
+#print axioms OddPerfect.Paper.CycleRank.b4block_low_kill_6_4_size
+#print axioms OddPerfect.Paper.CycleRank.valley_asym_contradiction
+#print axioms OddPerfect.Paper.CycleRank.oneway_cong_kill_B_contradiction
+#print axioms OddPerfect.Paper.CycleRank.pure_recip_40c_max_len_6
+#print axioms OddPerfect.Paper.CycleRank.prime_graph_40c_counting
+#print axioms OddPerfect.Paper.CycleRank.prime_graph_40c_p9_corollaries
