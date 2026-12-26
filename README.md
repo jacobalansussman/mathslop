@@ -40,6 +40,7 @@ The program has three foundational pillars. **Representation** asks what informa
 | [Post-Zhang PQC, ECDLP & optimal-representation cryptanalysis](papers/pqc-atg/) | [Paper PDF](papers/pqc-atg/paper/PQCATG-Paper.pdf) · [LaTeX](papers/pqc-atg/paper/PQCATG-Paper.tex) · [Overview & Lean 4 proofs](papers/pqc-atg/README.md) · [Experiments](papers/pqc-atg/experiments/) | 8-page draft, 75 Lean 4 theorems (`leanchecker --fresh`) & 19 experiments · 22 Dec 2026 |
 | [EndBit and classical decoding](papers/endbit/) | [Research notes and checks](papers/endbit/README.md) | Research series · 22 Dec 2026 |
 | [Symmetry in a universal one-way function](papers/universal-one-way-functions/) | [PDF](papers/universal-one-way-functions/Symmetry-and-universality.pdf) · [Checks ZIP](papers/universal-one-way-functions/Symmetry-and-universality-checks.zip) · [Browse source](papers/universal-one-way-functions/source/) | Conditional construction and limits · 22 Dec 2026 |
+| [Fractional tensor towers, disk diagrams and folded representations](papers/matroid-towers/) | [PDF](papers/matroid-towers/Matroid-Towers.pdf) · [Review ZIP](papers/matroid-towers/Matroid-Towers-review.zip) · [Source and checks](papers/matroid-towers/source/) | Proof draft for review · 26 Dec 2026 |
 
 ## Corrections and related work
 
