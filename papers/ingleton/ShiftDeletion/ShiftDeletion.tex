@@ -1,0 +1,327 @@
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,geometry}
+\geometry{textwidth=6.10in,textheight=8.85in,centering,headsep=17pt,headheight=14pt}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A deletion criterion for the normalized Ingleton violation},pdfsubject={Information theory}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\bh}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\EX}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Bzero}{B_0}
+\newcommand{\La}{\Lambda}
+\newcommand{\indc}{\mathbf 1}
+\newcommand{\pc}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cmi}[3]{I(#1;#2\mid #3)}
+\newcommand{\iu}[2]{I(#1;#2)}
+\allowdisplaybreaks[1]
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\title[A deletion criterion for Ingleton violation]{A deletion criterion for the normalized Ingleton violation}
+\date{December 27, 2026}
+\thanks{AI-assisted research draft for independent review. The analytic proofs have not been formally verified.}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cstar}{\frac{204627895355917869148397924761}{1393988900340586077831107293614}}
+\begin{document}
+\begin{abstract}
+We express the normalized Ingleton supremum as the critical exponent of a counting problem on a single subset of a finite group. After removing one common list of shifts, count pairs that remain in each intersection of two translates, allowing a separate deletion of vertices there. A bound at the halfway point suffices for the original problem. Controlling the whole list in a stronger power mean corresponds to subtracting input dependence from the entropy denominator. We obtain a sharp power mean estimate at $s=0.146793059332053$ by the companion bound for dependent inputs.
+\end{abstract}
+\maketitle
+
+\section{One set and a common list of shifts}
+Let $G$ be a finite group of order $N$ and $S$ a nonempty subset of size $t$. For each $w\in G$ put $T_w=S\cap wS$. Fix $0<s<1/2$. If $B\subseteq G$ is a list of forbidden shifts, put
+\begin{align}
+ E_w(b,B)&=\min_{D\subseteq T_w,\ |D|<b}
+ \#\{(x,x')\in (T_w\setminus D)^2:x^{-1}x'\notin B\},\label{count}\\
+ P_s(B)&=\frac{N^{1-2s}}{t^4}\sum_{w\in G}
+ \max_{1\le b\le |T_w|} b^{2-2s}E_w(b,B)^{2s}.\label{P}
+\end{align}
+The index $b$ is integral. Empty intersections contribute zero. Ordered pairs include loops. No closure under inversion is required of $B$. Define
+\[
+ P_j=\min_{|B|=j}P_s(B)\qquad (0\le j<N).
+\]
+The choices of deleted vertices in \eqref{count} can depend on $w$ and $b$. The same $B$ must serve every intersection. The sequence $P_j$ is nonincreasing.
+
+For finite random variables write
+\begin{align*}
+ V&=I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D),\\
+ M&=\sup_{H(ABCD)>0}V/H(ABCD),\qquad m=I(C;D),\\
+ J&=I(C;AB\mid D)+I(D;AB\mid C).
+\end{align*}
+In entropy formulas $B$ denotes the second output. We use natural logarithms.
+\begin{theorem}\label{main}
+For each $s\in(0,1/2)$ the following conditions are equivalent.
+\begin{enumerate}
+\item $M\le s$.
+\item $P_{\lfloor N/2\rfloor}$ is bounded by a constant depending only on $s$ over all $G,S$.
+\item For every $G,S$ one can order the shifts so that, writing $B_j$ for the first $j$ shifts,
+\begin{equation}\label{half}
+ \frac1N\sum_{j=0}^{N-1}P_s(B_j)^{1/(1-s)}\le 1 .
+\end{equation}
+\end{enumerate}
+The fraction $1/2$ in the second condition may be replaced by any fixed $\delta\in(0,1)$.
+\end{theorem}
+In particular, in the second condition with $\delta=1/2$ the sharp-threshold question is unchanged if the unspecified constant is replaced by $2^{1-s}$.
+
+\begin{theorem}\label{power}
+Fix $\lambda\ge0$ and put $\gamma=1-2s+\lambda$. The following conditions are equivalent.
+\begin{enumerate}
+\item Every finite law satisfies $V\le sJ+\lambda m$.
+\item For every $G,S$ some ordering satisfies
+\begin{equation}\label{mean}
+ \frac1N\sum_{j=0}^{N-1}P_s(B_j)^{1/\gamma}\le1.
+\end{equation}
+\item There is a uniform constant $K$ such that
+\begin{equation}\label{weak}
+ P_j\le K\left(\frac{N}{j+1}\right)^\gamma
+ \quad(0\le j<N)
+\end{equation}
+for all $G,S$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{sharp}
+Let $c=\cstar$. For $c\le s<1/2$, an ordering exists with
+\[
+ \sum_{j=0}^{N-1}P_s(B_j)^{1/(1-2s)}\le N .
+\]
+The constant $1$ after dividing by $N$ is optimal. No smaller power of $N/(j+1)$ than $1-2s$ works in \eqref{weak}, even with an arbitrary uniform constant.
+\end{corollary}
+\begin{proof}
+The dependent-input bound of \cite{inputs} gives $V\le cJ$. Use Theorem~\ref{power} with $\lambda=0$. Take $S$ to be a singleton. Only $T_1$ at the group identity is nonempty. Then $P_0=N^{1-2s}$, and deleting the identity first makes all subsequent terms zero. This proves both sharpness claims.
+\end{proof}
+The sharpness is in the deletion penalty for these $s$. It does not establish the least possible $s$. Theorem~\ref{main} concerns that latter question.
+
+\section{The entropy problem on a group}
+Take a law of $(w,x,x')$ with $x,x'\in T_w$, invariant under exchanging $x,x'$. Use capital letters for the random values, and put
+\[
+ Y=W^{-1}X,\qquad Z=X^{-1}X',\qquad Y'=W^{-1}X'=YZ .
+\]
+Thus $W=XY^{-1}$ and the law of $(X,Y,Z)$ is invariant under
+$(X,Y,Z)\mapsto(XZ,YZ,Z^{-1})$. We call this property reversal. The next argument also works with $S=G$.
+
+\begin{lemma}\label{group}
+The first condition of Theorem~\ref{power} is equivalent to the inequality
+\begin{equation}\label{trial}
+ H(Z)-H(W)-2I(X;Y)\le 2s I(Z;XY)+\lambda(\log N-H(Z))
+\end{equation}
+for every group law with reversal. In testing the reverse implication it suffices to consider laws with $H(X)=H(Y)$.
+\end{lemma}
+\begin{proof}
+Let $g$ be independent and uniform on $G$. Set
+$(A,B,C,D)=(gX^{-1},gY^{-1},g,gZ)$. The difference $A^{-1}B$ is $W$ and independent of $A$. Reversal permits swapping the inputs. Given $C$, the outputs are relabelings of $X,Y$. Thus $V$ equals the left side of \eqref{trial}, $m=\log N-H(Z)$ and $J=2I(Z;XY)$.
+
+Conversely, any strict violation by four finite variables can first be made symmetric under both swaps. Take long independent blocks and mix uniformly over the four orientations, using common alphabets within each pair. The error of each entropy from its conditional average is at most $\log4$. Approximate by a symmetric rational law. Take words of length $n$ with exactly its joint counts and sample uniformly, taking multiples of a common denominator. Each projection is uniform on the corresponding type class. Its entropy is $n$ times the desired single-letter entropy up to $O(\log n)$ by the multinomial formula. Strict violation persists.
+
+Use $G$ equal to the symmetric group on these positions. Fix a template of the prescribed histogram for each letter, identical within each swapped pair. Lift each word independently given the words to a uniform permutation sending its template to the word. These independent choices add the log stabilizer size for each included letter to each projected entropy. Such terms cancel in $V,J,m$. The resulting law of permutations is invariant under common left multiplication and both swaps. Write the lifts as $A,B,C,D$. Taking $g=C$, $X=A^{-1}C$, $Y=B^{-1}C$, $Z=C^{-1}D$ gives the representation above. Left invariance makes $g$ uniform independent of $(X,Y,Z)$. Input exchange gives reversal and output exchange gives identical marginals for $X,Y$.
+\end{proof}
+
+\section{An exact minimization on the intersections}
+Let $i=(w,x)$ denote an endpoint. A law as above is supported on all allowed triples or a subset thereof. Set $r=2s/(1+\lambda)$,
+$\eta=2s/(1-s)$ and $p=2(1-s)/(1-2s)$. Choose arbitrary positive entries $u_w(x)$ on the nonempty intersections. Define
+\begin{align*}
+ A_w&=\sum_{x\in T_w}u_w(x)^{-\eta},\qquad L=\sum_w A_w^p,\\
+ F_z&=\sum_w\sum_{x\in T_w:\ xz\in T_w}u_w(x)u_w(xz),\qquad R=\sum_z F_z^r .
+\end{align*}
+These sums use counting measure. In particular $F_z=F_{z^{-1}}$. The correlations $F_z$ retain the use of one shift across both coordinates of a pair.
+\begin{proposition}\label{dual}
+For fixed $G,S$ one has
+\begin{align}
+ &\max_{\text{reversal}}\big\{(1-2s)H(W)+(2-2s)H(X\mid W)\notag\\
+ &\hspace{19mm}+(1+\lambda)H(Z)+2s H(WX\mid Z)\big\}\notag\\
+ &\hspace{25mm}=\min_{u>0}\log\big(L^{1-2s}R^{1+\lambda}\big).\label{dualEq}
+\end{align}
+Both optima exist. The exponential of this value multiplies on independent products of the underlying groups and subsets.
+\end{proposition}
+\begin{proof}
+Given $u$, define comparison laws
+\[
+ q_w=A_w^p/L,\quad q_{x|w}=u_w(x)^{-\eta}/A_w,\quad
+ q_z=F_z^r/R,\quad q_{wx|z}=u_w(x)u_w(xz)/F_z
+\]
+on nonempty supports. The two displayed factorizations need not give the same endpoint marginal. Subtract the entropy objective from the logarithm on the right of \eqref{dualEq}. The difference is
+\begin{align*}
+ &(1-2s)D(P_W\Vert q_w)+(2-2s)D(P_{X|W}\Vert q_{x|w}\mid P_W)\\
+ &\quad +(1+\lambda)D(P_Z\Vert q_z)+2sD(P_{WX|Z}\Vert q_{wx|z}\mid P_Z).
+\end{align*}
+Here $D$ denotes relative entropy, averaged over the indicated conditioning variable when relevant. The $\log u$ terms cancel by reversal. This proves one direction.
+
+For attainment, a maximizer exists on the compact symmetric simplex. It is positive on all triples. Indeed the last two entropy terms can be written as $2sH(WXX')+\gamma H(Z)$. Adding a small amount of the uniform triple law supplies a gain of order $-\eps\log\eps$ at any missing triple, while concavity bounds all other losses by $O(\eps)$. At the maximizer set
+\[
+ u_w(x)=P_W(w)^{-(1-2s)/(4s)} P_{X|W}(x\mid w)^{-(1-s)/(2s)}.
+\]
+The first two comparison laws then agree with the maximizer. Differentiate the objective in symmetric directions of total mass zero. Averaging the two endpoint derivatives yields, for a constant $a>0$,
+\[
+ P(w,x,x')=a\,u_w(x)u_w(x')P_Z(x^{-1}x')^{-\gamma/(2s)} .
+\]
+Indeed the endpoint contribution to the derivative, up to a constant, is $2s\log(u_w(x)u_w(x'))$. The rest is $-2s\log P(w,x,x')-\gamma\log P_Z(z)$, using inversion symmetry of $P_Z$. This also covers loops. Summing at fixed $z$ gives $P_Z(z)\propto F_z^r$. Both remaining comparison laws agree, proving equality. Product laws and product arrays prove the two directions of multiplicativity.
+\end{proof}
+
+By the chain rule the objective on the left of \eqref{dualEq} is
+\begin{equation}\label{expansion}
+ 2H(XY)-H(W)+2sH(Z\mid XY)+\gamma H(Z).
+\end{equation}
+Assume \eqref{trial}. Since $H(X),H(Y)\le\log t$, Proposition~\ref{dual} gives a positive array with
+\begin{equation}\label{key}
+ L^{1-2s}R^{1+\lambda}\le t^4 N^\lambda .
+\end{equation}
+We next use the same array at every deletion size.
+
+\section{Ordering the shifts}
+\begin{proof}[Proof of Theorem~\ref{power}, forward direction]
+Order the shifts by decreasing $F_z$, writing $F_1\ge\cdots\ge F_N$ for the ordered values. Let $B_j$ be the corresponding prefix. Inside each $T_w$, delete the $b-1$ smallest values of $u_w$. Every retained value is at least $(b/A_w)^{1/\eta}$, as the first $b$ contribute at least $b$ times the inverse power of the $b$th smallest value to $A_w$.
+
+Let $F_{w,z}$ denote the summand of $F_z$ indexed by $w$. All retained pairs with allowed shifts contribute to its tail. Therefore
+\[
+ b^{2-2s}E_w(b,B_j)^{2s}
+ \le A_w^{2-2s}\Big(\sum_{z\notin B_j}F_{w,z}\Big)^{2s}.
+\]
+Take the maximum in $b$, sum over $w$ and apply H\"older with exponents $1/(1-2s)$ and $1/(2s)$. We obtain
+\[
+ P_s(B_j)\le \frac{N^{1-2s}}{t^4} L^{1-2s}\Big(\sum_{i>j}F_i\Big)^{2s}
+ \le \frac{N^\gamma}{R^{1+\lambda}}\Big(\sum_{i>j}F_i\Big)^{2s}.
+\]
+Since $\sum_{i>j}F_i\le F_{j+1}^{1-r}R$ and $(1-r)2s/\gamma=r$, this gives
+\begin{equation}\label{point}
+ \frac{P_s(B_j)^{1/\gamma}}{N}\le \frac{F_{j+1}^r}{R}.
+\end{equation}
+Summing proves \eqref{mean}. Since $P_j$ decreases and is no larger than $P_s(B_j)$, the first $j+1$ terms also give \eqref{weak} with $K=1$.
+\end{proof}
+
+\section{Recovering entropy from counts}
+\begin{lemma}\label{typ}
+Fix a group law with reversal and $H(X)=H(Y)=h$, writing
+\[
+ h_0=H(W),\quad h_1=H(X\mid W),\quad h_2=H(XX'\mid W),\quad d=H(Z).
+\]
+For each $\eps>0$ and all sufficiently large $n$ there is a subset $S_n$ of $G^n$ with $|S_n|\le 2e^{n(h+\eps)}$ such that, for
+$j_n=\lfloor e^{n(d-2\eps)}\rfloor$,
+\begin{align}
+ \frac1n\log P_{j_n}
+ \ge (1-2s)\log N-4h+h_0+(2-2s)h_1+2s h_2-9\eps-o(1).\label{typical}
+\end{align}
+If $Z$ is uniform one may instead take $j_n=\lfloor\delta N^n\rfloor$ for any fixed $0<\delta<1$. The profile in this statement is calculated in $G^n$.
+\end{lemma}
+\begin{proof}
+Draw $n$ independent triples. For this proof use letters also for the resulting words. Put in $S_n$ the union of the marginal typical sets for $X,Y$, using the lower probability cutoff $e^{-n(h+\eps)}$. With probability tending to one, $X,X',Y,Y'$ all belong to it by reversal. The following additional inequalities hold simultaneously with probability tending to one, by the law of large numbers for the associated information densities:
+\begin{align*}
+ P_W(w)&\le e^{-n(h_0-\eps)},& P_Z(z)&\le e^{-n(d-\eps)},\\
+ P_{X|W}(x\mid w),\ P_{X'|W}(x'\mid w)&\le e^{-n(h_1-\eps)},&
+ P_{XX'|W}(x,x'\mid w)&\le e^{-n(h_2-\eps)} .
+\end{align*}
+Call this the good event. For any forbidden set of size $j_n$ the good mass it removes is at most $e^{-n\eps}$. In the uniform alternative it removes mass at most $\delta$. Thus for some fixed $a>0$ the surviving good mass is at least $2a$ for all large $n$, uniformly in the forbidden set.
+
+Words $w$ with surviving good conditional probability at least $a$ have total probability at least $a$. There are at least $a e^{n(h_0-\eps)}$ such words. Fix any one and put
+\[
+ b=\max\{1,\lfloor e^{n(h_1-2\eps)}\rfloor\}.
+\]
+Deleting any $b-1$ vertices in its intersection removes good conditional mass at most $2(b-1)e^{-n(h_1-\eps)}=o(1)$, using both endpoint bounds. In particular $b\le |T_w|$ there, since otherwise all the good mass could be removed. At least $(a/2)e^{n(h_2-\eps)}$ distinct ordered pairs must remain by the joint probability bound. This holds even when the forbidden set and all vertex deletions are chosen after seeing $S_n$.
+
+Substitution in \eqref{P} costs at most $(4+1+2(2-2s)+2s)\eps\le 9\eps$ in the exponent, in addition to terms tending to zero. This proves \eqref{typical}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{power}, converse]
+Apply \eqref{weak} to the powers in Lemma~\ref{typ}. Since $j_n+1\ge e^{n(d-2\eps)}$, let $n\to\infty$ and then $\eps\downarrow0$. The uniform constant disappears and we obtain
+\[
+ (1-2s)\log N-4h+h_0+(2-2s)h_1+2s h_2\le\gamma(\log N-d).
+\]
+Here $h_2=h_1+H(Z\mid XY)$ because $W,X$ determine $Y$ and $X,Z$ determine $X'$. Also $h_0+h_1=H(XY)$. Substituting gives \eqref{trial}, so Lemma~\ref{group} finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The denominator reduction of \cite[Sections 2--3]{residue} gives
+$M\le s$ if and only if $V\le s(J+m)$ universally. The forward direction to \eqref{half} follows from Theorem~\ref{power} with $\lambda=s$. The ordered bound implies the stated fixed-fraction estimates by monotonicity.
+
+Conversely assume only the fixed-fraction condition. The uniform alternative in Lemma~\ref{typ} yields \eqref{trial} for uniform $Z$ and equal endpoint entropies, since the exponential growth rate of $P_{j_n}$ is at most zero. The uniform-source reduction of \cite[Theorem 1]{same} suffices here. We give its details below to explain why restricting $Z$ loses no strict violation.
+
+If $M>s$, the coloring theorem of \cite{colors} supplies independent uniform $c,d$ on a common $q$-letter alphabet and symmetric functions $a(c,d),b(c,d)$ with $V>2s\log q$. For clarity, the coloring gives $p_0$ distinct ordered label pairs, at most $d_0$ individual labels at a vertex and at most $\ell$ vertices per label, with
+$\log p_0+2\log(d_0\ell)<(4-2s)\log q$.
+The pair of labels with either vertex determines the other vertex. Expanding $V$ gives the claim by bounding $H(ab)$ by $\log p_0$ and each $H(a\mid c)+H(c\mid a)$ and its $b$ analogue by $\log(d_0\ell)$.
+
+Take two independent balanced input words of length $n$, one for each input, with $n$ divisible by $q^2$. Every projected entropy is the corresponding single-letter entropy times $n$ up to $O(\log n)$. Indeed the input divergence from the independent product is $O(\log n)$ by counting, divergence decreases under projection, and the cross entropy is unchanged since each position has the original distribution. Apply the functions coordinatewise. Correct each output histogram to its exact mean using uniform random choices among minimum edits. The expected number of edits is $O(\sqrt n)$ since each count has variance $O(n)$ by sampling without replacement in the two independent words. Recording the number of edits, their locations and letters costs $o(n)$ in either direction. Thus every projected entropy changes by $o(n)$.
+
+Lift the four words to independent uniform representatives given their words as in Lemma~\ref{group}. Coordinate permutation invariance follows from the input law and the uniform choices of corrections. The inputs lift to two independent uniform permutations, so $Z$ is uniform. Reversal follows from input exchange. The numerator is $nV+o(n)$ and $I(Z;XY)=I(D;AB\mid C)$ for the lifts is at most $n\log q$ by cancellation of the lift terms. Thus \eqref{trial} fails strictly. To equalize endpoint entropies, take the direct product with an independent copy having $X,Y$ interchanged. Reversal and uniformity persist, $W$ is inverted on the second factor, and both sides of \eqref{trial} double. This contradicts the fixed-fraction estimate.
+\end{proof}
+
+\section{The cost of using separate factors}
+The ordering proof needs a weight that can vary inside an intersection. The following sharp obstruction is the group version of the incidence example in \cite[Sections 7--8]{scaling}. It applies to the free shift law for every $\lambda\ge0$.
+\begin{proposition}\label{separate}
+In \eqref{key} restrict the array to
+\[
+ u_w(x)=f(x)g(w^{-1}x)h(w)
+\]
+with positive factors. The least $s$ for which every $G,S$ admits such an array satisfying \eqref{key} is $1/4$. For each $s<1/4$ the ratio of its two sides is unbounded even after minimizing over these factors.
+\end{proposition}
+\begin{proof}
+At $s=1/4$ use $u=1$. Write $l_w=|T_w|$ and $d_z=|\{x\in S:xz\in S\}|$. Then $p=3$ and
+\[
+ L=\sum_w l_w^3\le t^2\sum_w l_w=t^4,\qquad F_z=d_z^2 .
+\]
+The latter identity counts the independent choices of $x,y$ with $x,y,xz,yz\in S$, using $w=xy^{-1}$. By the power mean inequality,
+$R^{1+\lambda}=(\sum_z d_z^{1/(1+\lambda)})^{1+\lambda}\le N^\lambda t^2$.
+This proves sufficiency.
+
+For necessity take $G$ the symmetric group on $a\ge5$ letters, $D$ a fixed two-element set and
+\[
+ S=\{x:|xD\cap D|=1\},\qquad q=\binom a2,\quad q_0=\binom{a-2}2.
+\]
+We have $t=2N(a-2)/q$. Write $H$ for the stabilizer of $D$ as a set. For $l_1,l_2,r_0\in H$, the action
+\[
+ (x,y)\longmapsto(l_1 x r_0,l_2 y r_0)
+\]
+takes $w$ to $l_1 w l_2^{-1}$ and $z$ to $r_0^{-1}zr_0$. It preserves the objective, whose logarithm is convex in $\log u$ by composition of nondecreasing log-sum-exp functions with affine maps. Averaging the three log factors over the action cannot increase the objective. The left and right action on $S$ is transitive, since $H$ is transitive on the pairs meeting $D$ once and right multiplication fixes the image set. Thus the averaged first two factors are constant. The third is constant on $w\in S$ by the same transitivity. Call the common array value on these intersections $v$.
+
+For $w\in S$, the image $xD$ meets both $D$ and $wD$ once. It contains their common point and an outside point, or it is exactly the pair of their unshared points. Thus $l_w=N(a-2)/q=t/2$. For $zD$ disjoint from $D$, the two images $xD,xzD$ are disjoint. They must have opposite forms. There are $2(a-3)$ choices out of $q q_0$ ordered disjoint pairs. Consequently
+\[
+ L\ge t\big((t/2)v^{-\eta}\big)^p,\qquad
+ F_z\ge t\,v^2\frac{2N(a-3)}{q q_0}
+ \quad(zD\cap D=\varnothing).
+\]
+There are $Nq_0/q$ such shifts. The powers of $v$ cancel in $L^{1-2s}R^{1+\lambda}$. Using $t\asymp N/a$, $q_0/q\to1$ and $2N(a-3)/(q q_0)\asymp N/a^3$, the ratio to $t^4N^\lambda$ is at least a positive constant depending only on $s,\lambda$ times $a^{1-4s}$. This diverges for $s<1/4$.
+\end{proof}
+In these intersections with $w\in S$, deleting the vertices of the second form removes every edge with $zD\cap D=\varnothing$. Their fraction is $1/(a-2)$. A single value $v$ on the intersection cannot distinguish them from all the others.
+
+\section{What the two deletions do}
+\subsection{A subgroup calculation}
+If $S$ is a subgroup of size $t$, there are $t$ nonempty intersections, all equal to $S$. Without shift deletion one has
+\[
+ P_0=\frac{N^{1-2s}}{t^3}\max_{1\le b\le t}
+ b^{2-2s}(t-b+1)^{4s}.
+\]
+Taking $b=\lceil t/2\rceil$ shows growth comparable to $(N/t)^{1-2s}$. Deleting the $t$ subgroup shifts makes every count zero. Thus a bound on the undeleted term alone fails for every $s<1/2$. The rare shifts matter even when the group is abelian.
+
+\subsection{A direct way to test a proposed estimate}
+For any family of groups and sets, a single failure of
+\[
+ \sum_{j=0}^{N-1}P_j^{1/(1-s)}\le N
+\]
+implies $M>s$ by Theorem~\ref{main}. The minimizing sets in this sufficient test for a lower bound may be chosen separately at each size. To prove $M\le s$, it suffices to bound just the middle term uniformly in all groups. The converse shows why a uniform constant is essential. A bound depending polynomially on the group order can survive taking powers and does not give the same conclusion.
+
+\subsection{Recursion and the remaining gap}
+Extend the vectors $u_w$ by zero on $G\setminus T_w$. For the right translation matrix $R_z f(x)=f(xz)$ and the positive semidefinite matrix $K=\sum_w u_w u_w^{\mathsf T}$,
+\[
+ F_z=\operatorname{tr}(K R_z).
+\]
+This identity follows by expanding each rank-one term. In particular the array of shift correlations is positive definite, since $F_{z_i^{-1}z_j}$ is a sum of Gram matrices of the translated vectors $R_{z_i}u_w$. The proof retains two endpoint maps, $x\mapsto x$ and $x\mapsto xz$, and uses their joint weight before summing over shifts. The list ordered by $F_z$ works at every scale. In the other direction, independent powers convert one strict entropy violation into sets with exponentially many surviving pairs after every permitted deletion. These operations take place in finite groups. They use no arithmetic comparison theorem.
+
+The numerical interval is still $.11168443305<M\le c$. Determining the critical exponent in Theorem~\ref{main}, or showing that the stronger rate in Corollary~\ref{sharp} persists to that same exponent, remains open here.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{inputs} \emph{A bound for the Ingleton violation with dependent inputs}, MathSlop, \texttt{InputDependence}, 2026.
+\bibitem{residue} \emph{Residue}, Sections 2--3, MathSlop Ingleton archives, 2026.
+\bibitem{colors} \emph{Colors}, Sections 1--5, same archives.
+\bibitem{same} \emph{One shared group element}, \texttt{SameStep}, Sections 1--3, same archives.
+\bibitem{scaling} \emph{Scaling}, Sections 6--9, same archives.
+\end{thebibliography}
+\end{document}

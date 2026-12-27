@@ -15,3 +15,18 @@ Use the matrices on each conditional fibre before averaging. Keeping only pairwi
 [Application to Ingleton](../../ingleton/HistoryProfiles/) gives positive weights for the residuals on which these tests operate. The numerical bound uses nonnegativity of the residuals. A uniform quantitative gain from their trace estimates is still open.
 
 Run `python3 -I trace.py` for the two exact examples. Build the manuscript twice with `pdflatex -halt-on-error -no-shell-escape ClosingPaths.tex`.
+
+## Common shifts and a trace on a finite group
+
+The [new counting paper](../../ingleton/ShiftDeletion/ShiftDeletion.pdf) uses the same principle of retaining both endpoints. The two endpoints of an allowed pair in $S\cap wS$ are $x$ and $xz$. Extend its weight vector $u_w$ by zero. Then
+
+$$
+F_z=\operatorname{tr}\!\left(\Big[\sum_w u_wu_w^{\mathsf T}\Big] R_z\right),
+\qquad (R_z f)(x)=f(xz).
+$$
+
+For any list of shifts, $[F_{z_i^{-1}z_j}]_{ij}$ is positive semidefinite. Order the shifts by decreasing $F_z$. The proof uses one such order at every deletion size. Independent powers in the converse turn a strict entropy violation into a family that defeats every common list of the prescribed size.
+
+The [permutation example](../../ingleton/ShiftDeletion/) shows exactly where three separate weights lose information. In the affected intersections, deleting a fraction $1/(a-2)$ of vertices removes all pairs with disjoint underlying two-element sets. Any weight built as a product of functions of $x$, $w^{-1}x$ and $w$ alone is limited to $1/4$ in the proposed test. See [counts.py](../../ingleton/ShiftDeletion/counts.py) for finite checks.
+
+A second consequence of retaining information across the recursion is the [dependent-input bound](../../ingleton/InputDependence/). The previously discarded input mutual information has a cost at each transfer. Accounting for the same value in both stage sums pays this cost and leaves the full subtraction in the theorem. These are finite entropy and matrix arguments motivated by the recursive SAC work. They do not invoke an arithmetic Riemann–Roch theorem.

@@ -1,0 +1,233 @@
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,geometry}
+\geometry{textwidth=6.10in,textheight=8.85in,centering,headsep=17pt,headheight=14pt}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A bound for the Ingleton violation with dependent inputs},pdfsubject={Information theory}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\bh}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\EX}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Bzero}{B_0}
+\newcommand{\La}{\Lambda}
+\newcommand{\indc}{\mathbf 1}
+\newcommand{\pc}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cmi}[3]{I(#1;#2\mid #3)}
+\newcommand{\iu}[2]{I(#1;#2)}
+\allowdisplaybreaks[1]
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\title[Dependent inputs and Ingleton violation]{A bound for the Ingleton violation with dependent inputs}
+\date{December 27, 2026}
+\thanks{AI-assisted research draft for independent review. The analytic proofs have not been formally verified.}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cstar}{\frac{204627895355917869148397924761}{1393988900340586077831107293614}}
+\begin{document}
+\begin{abstract}
+We bound the Ingleton violation by $0.146793059332053$ times
+$I(C;AB\mid D)+I(D;AB\mid C)$. This removes the full input mutual information from the previous denominator. We retain it in a recursive conditional-copy argument and identify exactly where it enters the transition between experiments. The coefficient of the subtraction is sharp at any fixed positive prefactor. The best prefactor remains unknown.
+\end{abstract}
+\maketitle
+
+\section{A smaller denominator}
+For finite random variables define
+\begin{align*}
+ V&=I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D),\\
+ T&=H(CD)-H(C\mid ABD)-H(D\mid ABC),\qquad m=I(C;D),\\
+ J&=I(C;AB\mid D)+I(D;AB\mid C)=T-m .
+\end{align*}
+Tuples are written by concatenation. Use natural logarithms.
+\begin{theorem}\label{th}
+Every finite law satisfies
+\begin{equation}\label{new}
+ V\le c J,\qquad c=\cstar .
+\end{equation}
+\end{theorem}
+The estimate also holds conditional on any common observation, by applying it to each conditional law. With $Q_0=H(ABCD)$ it gives
+\begin{equation}\label{stability}
+ m+H(C\mid ABD)+H(D\mid ABC)\le Q_0-V/c .
+\end{equation}
+Hence a law with $V/Q_0\ge c-\eps$ has the entire left side at most $\eps Q_0/c$. The old bound $V\le cT$ in \cite{profiles} only controls the last two costs this way.
+
+The subtraction is maximal in the following sense. For any fixed $s>0$, a universal inequality $V\le s(T-\alpha m)$ requires $\alpha\le1$. Append one nonconstant independent common variable to all four letters. This increases $T$ and $m$ by its entropy and leaves $V$ unchanged. The entropy of the added variable may be arbitrarily large. This also proves the claim if one tests only positive violations.
+
+\subsection*{Example}
+Give the ordered input pairs $00,01,10,11$ probabilities $.3,.2,.2,.3$ and set $A=C\wedge D$, $B=C\vee D$. Each input alone fixes at least one output, and the two outputs with either input determine the other input. With $h$ the binary entropy in nats,
+\[
+ m=\log2-h(.4),\quad J=2h(.4),\quad
+ V=2h(.3)+.6\log(.3)+.4\log(.4)-m>0 .
+\]
+The new upper estimate on $V$ is about $.19759$, compared with $.20054$ before. The actual violation is about $.11269$. All four input cells have positive mass, so no nonconstant deterministic function is shared by the two inputs.
+
+\section{Keeping the dependence through the construction}
+This paper uses the explicit tables, history estimates and two integer sums of \cite{profiles}. We detail the changes, including each use of input independence. The supplied verifier works with the original stage files. The underlying path sampling and observation inequalities are recalled here to specify the hypotheses of the calculation.
+
+\subsection{The reduced law}
+Suppose $V>0$. Work with limits of scaled finite entropy tables. We use the binning rule of \cite[Sections 1--2]{tilt}. Conditioning on a bin of $X$ of rate $r\le H(X)$ reduces the entry $H(S)$ by $(r-H(X\mid S))_+$. To see this on independent blocks, assign words uniformly and independently to $\lceil e^{nr}\rceil$ bins. Given a side word, the expected conditional mass of the bin of the realized word is at most its own conditional probability plus $e^{-nr}$. Jensen's inequality and the law of large numbers give bin entropy $n\min(r,H(X\mid S))+o(n)$ given the side word, on average over assignments. The reverse bound is immediate. Summing the nonnegative deficits over finitely many subsets selects a common assignment. Conditional tables are averages of fibre tables, approximable by independent products. The rule extends by continuity to the scaled limits.
+
+Condition first on a bin of $A$ of rate $H(A\mid CD)$. To check what is preserved, put $i=I(A;B\mid CD)$ and $z_E=I(C;D\mid E)$. Then
+\[
+ V=z_{AB}-z_A-z_B-i,\qquad
+ I(A;D\mid BC)=I(A;D\mid B)+z_{AB}-z_B>i .
+\]
+Thus $H(A\mid BC)>H(A\mid CD)$, and likewise with $C,D$ exchanged. Outside entries containing $A$, only $H(BCD)$ can decrease, by $i$. Consequently $V,T,m$ are preserved. Do the same for $B$ at its updated rate. Finally condition away the private entropies of $C$ and $D$ given the other three variables, one at a time. Each operation subtracts a modular term and preserves $V,T,m$. The current joint entropy $Q$ equals the original $T$. The pair $CD$ and each triple now determine the whole cell at this scale.
+
+\emph{Stop here.} The subsequent singleton reduction in \cite{tilt} would erase $m$. Average over the output and input swaps separately. We may use exactly swap-invariant finite laws before taking limits by growing independent blocks and mixing over the four orientations. Mixing contributes at most $\log 4$ before rescaling. We have
+\begin{align*}
+ a&=H(A)=H(B),\qquad b=H(AB),\qquad e=H(AC)=H(AD)=H(BC)=H(BD),\\
+ H(C)&=H(D)=(Q+m)/2,\qquad V=2a-b+3Q-4e,\qquad U=Q+2a-b-9V .
+\end{align*}
+The formula for $V$ follows by expansion. It has no singleton input terms.
+
+\subsection{Which rows survive}
+Build the six tables of \cite{cross,profiles}. Given $C$, use the edge law of $AB$ to sample a reversible path $E,A,B,G$ with the other input as edge mark. Resample its interior and marks given $C,E,G$, obtaining the second path $E,L,K,G$. Use the original, forward and averaged forward/backward readings of the marked cycle. In the current reading let $F,D,H$ mark $EA,AB,BG$. Resample $IJ$ as $CD$ given $ABFH$. In the path tables also make the three further conditional draws specified in \cite{cross}. All draws occur on finite approximations. For an averaged reading draw conditionally on its direction first, at a cost at most $\log 2$ in each entropy.
+
+Every edge with the anchor and its mark has the original cell law. Reflection, exchange of the two paths, the directional mixtures, and equality of the shared projections follow from these sampling operations. In particular adjacent marked edges exchange at a join by exchange of paths. We use no independence of $C,D$ in these statements. The sixth table retains all marks and a fresh copy of the anchor given the six vertices. Its draw and symmetry identities use the same construction.
+
+Here are the other rows used by the stage sums.
+\begin{itemize}
+\item The elementary, asymmetric and five-variable rows are the Shannon inequalities and universal conditional inequalities used in \cite{profiles}. Their hypotheses place no condition on the input pair.
+\item For an oriented edge $XY$ and any observation $O$, write $u=I(X;O)$, $v=I(Y;O)$ and $d_0=I(XY;O)$. The needed bounds are
+\[
+ U\ge 10u+10v-18d_0,\qquad U\ge20u+8v-26d_0.
+\]
+The first is the general observation inequality of \cite[Section 5]{tilt}. For the second use the arbitrary-law inequality of \cite[Theorem 4]{feedback}. The edge law is symmetric. Use the observation in the displayed orientation and, on the reversed edge, a second observation from the reversed kernel. Each contributes $10u+4v-13d_0$. The edge budget is $Q$. This invocation avoids requiring independence in the two-draw lemma of that paper.
+\item Each history is run conditional on its common anchor. The column draws, their posterior updates and the corrected retirement identity of \cite{profiles} use conditional path structure alone. In the local notation of that paper the observation gap is
+\begin{align*}
+ d={}&H(ABCDEF)-2H(ABCDEFG)+2H(FG)+2H(DJ)\\
+ &-2H(F)-H(G)+2H(DEFG)-2H(DFG).
+\end{align*}
+Indeed, write $U_6=ABCDEF$ and expand
+\[
+ 2H(J\mid D)-H(G\mid U_6)-H(U_6\mid G)+2H(F\mid G)+2H(E\mid DFG).
+\]
+This is the gap of \cite[Theorem 1]{observe} at observation $G$, using the path symmetries and the cell determinations. The latter remove the five finite error terms in the scaled limit. There is no substitution for $H(G)$. Thus all three history rows still apply.
+\end{itemize}
+The only stage entries previously set to zero that now have a value are the two copies of $I(C;D)$, one in each path table. Both equal $m$.
+
+\section{The transfer and the integer sum}
+In the forward table use
+\[
+ h=I(L;I\mid E),\quad \beta=I(L;I),\quad \delta=I(EL;I),\quad
+ R=18\beta-13\delta,\quad S=U-\mathcal D ,
+\]
+where $\mathcal D$ is the linear form in \cite[Section 3]{coupled}, also in
+\texttt{HistoryProfiles/local.json} with the key \texttt{M} omitted.
+\begin{lemma}\label{link}
+A successor experiment can be chosen with
+\[
+ Q'=Q,\quad m'=m,\quad b'=b,\quad a'=a+h,\quad
+ e\le e'\le e+h,\quad S'\ge R-5m .
+\]
+\end{lemma}
+\begin{proof}
+Apply the record construction of \cite[Section 2]{coupled}. Given the two endpoints, draw new inputs using the base kernel and attach the observation and a reverse observation independently, conditional on the endpoints. Condition away each record's private entropy given the endpoints. The rates are private even given the inputs and the other record. The input law at entropy scale therefore keeps both singletons and the pair entry, preserving $m$. The records are now determined by the endpoints, and the enlarged endpoints together have the same entropy $b$. The first gains $h$ and its joint entropy with one input gains between zero and $h$. Symmetrize as before, carrying each record with its endpoint.
+
+The first record $W$ is readable on the first enlarged endpoint. It satisfies $H(W)=\delta$ and $I(W;B')\ge\beta$. By input symmetry,
+\[
+ 2I(W;C)=I(W;CD)+m-I(C;D\mid W)\le \delta+m .
+\]
+In the successor's forward reading put
+\[
+ R_*=10I(K;IW)+10I(L;IW)-18I(KL;IW).
+\]
+The local identity of \cite[Eq.~(5)]{coupled}, checked by both expansions, is
+\[
+ S'+13H(W)-18I(W;B')
+ =S_0+5H(W)-10I(W;C)+U'-R_*,
+\]
+where $S_0$ is a sum of 22 nonnegative conditional informations with positive weights. Here the cycle letters on the right belong to the successor. The first observation inequality above gives $U'\ge R_*$. The record bracket is at least $-5m$. This proves the lemma.
+\end{proof}
+
+Set $n=1106$, $k=5$, $t=n-k$ and $\lambda=k/n$. Let $X$ be the initial experiment and $Y=(1-\lambda)\sum_{i\ge1}\lambda^{i-1}X_i$ the weighted average of its successors. The table sizes and $Q$ are fixed, so the sums converge. The predecessor average is $(tX+kY)/n$. Define
+\begin{align*}
+ L_1&=nS_Y-tR_X-kR_Y,&L_2&=t(e_X-e_Y+h_X)+k h_Y,\\
+ L_4&=b_X-b_Y,&L_5&=t(a_X-a_Y+h_X)+k h_Y.
+\end{align*}
+By Lemma~\ref{link}, $L_1+5nm\ge0$, $L_2\ge0$, and $L_4=L_5=0$.
+
+\begin{proof}[Proof of Theorem~\ref{th}]
+Write $B_0,B_1$ for the nonnegative stage sums of \cite{profiles}. Keep the coefficients of the input informations separate. Their two stage totals are
+\[
+\begin{aligned}
+ w_0&=61451946164242117485374623210337988,\\
+ w_1&=755205384384060046317593775369888 .
+\end{aligned}
+\]
+For readability the remaining constants are displayed vertically.
+\[
+\begin{array}{c|r}
+ D&423599771079895934987005559954247864\\
+ N&62181506329174898405338567784673636\\
+ x&4637471871840710009701483008\\
+ p&17726706661352466726209852618048\\
+ q&4843284404990771563378399466579328\\
+ r&-8766593698342567017622177918208
+\end{array}
+\]
+The two expansions with the dependence terms restored give
+\[
+ B_0(X)+B_1(Y)+xL_1+pL_2+qL_4+rL_5+(w_0+w_1)m=NQ-DV_X .
+\]
+The key arithmetic is
+\[
+ w_0+w_1-5nx=N .
+\]
+Consequently
+\[
+ N(Q-m)-DV_X=B_0(X)+B_1(Y)+x(L_1+5nm)+pL_2+qL_4+rL_5\ge0 .
+\]
+Since $Q=T$ of the initial law, $m$ and $V$ were preserved, and $N/D=c$, this proves \eqref{new}. For $V\le0$ the claim follows from $J\ge0$.
+\end{proof}
+
+\section{Scope and verification}
+The coefficient $c$ is unchanged. The supremum
+$M=\sup_{Q_0>0}V/Q_0$ still lies in
+\[
+ .11168443305<M\le c<.146793059332053 .
+\]
+The lower estimate is from \cite{lattice}. The improved denominator yields a distinct extremal problem $\sup_{J>0} V/J$, also between $M$ and $c$. We do not assert equality of the two suprema. In the companion paper \cite{shift} we relate both thresholds to a single family of counting inequalities.
+
+\subsection*{What changes for group-valued experiments}
+Let $X,Y,Z$ be random elements of a finite group. Suppose
+$(X,Y,Z)$ has the same law as $(XZ,YZ,Z^{-1})$, with $Z$ otherwise arbitrary.
+Let $g$ be uniform and independent, and form
+\[
+ (A,B,C,D)=(gX^{-1},gY^{-1},g,gZ).
+\]
+Write $W=XY^{-1}$. The letter $A$ is uniform independently of $W=A^{-1}B$. The pair $(C,D)$ is symmetric even given $(A,B)$ by the assumed reversal. Given $C$, the two outputs are separate relabelings of $X,Y$. Therefore
+\[
+ V=H(Z)-H(W)-2I(X;Y),\qquad J=2I(Z;XY).
+\]
+For the second equality use $H(D\mid C)=H(Z)$ and
+$H(D\mid ABC)=H(Z\mid XY)$. We conclude that
+\[
+ H(Z)-H(XY^{-1})\le 2I(X;Y)+2c I(Z;XY).
+\]
+This bound has no dependence on the size of the ambient group. For a law supported on a small subgroup, enlarging the group leaves every term unchanged. The earlier bound with $T$ adds $c(\log|G|-H(Z))$ on the right. This distinction permits the sharp counting estimate of \cite{shift}.
+
+\subsection*{Arithmetic checks}
+The script \texttt{dependent.py} uses the stage data and the two coordinate systems from \cite{profiles}. The second expansion deletes all four independence rows, identifies the four values of $m$ only with one another, and adds $5nm$ to the transfer. Omitting the correction or changing the target by one unit of $m$ leaves a nonzero vector. These are checks of the arithmetic. The construction of the variables and the limiting arguments require the analytic proofs.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{profiles} \emph{Column comparisons and an upper bound for the normalized Ingleton violation}, MathSlop, \texttt{HistoryProfiles}, 2026.
+\bibitem{tilt} \emph{Tilt}, Sections 1--5, MathSlop Ingleton archives, 2026.
+\bibitem{cross} \emph{Crossing}, Sections 1--3, same archives.
+\bibitem{feedback} \emph{Feedback}, Section 6 and Theorem 4, same archives.
+\bibitem{observe} \emph{Observe}, Theorem 1, same archives.
+\bibitem{coupled} \emph{Coupled}, Sections 2--3, same archives.
+\bibitem{lattice} \emph{Lattice switches}, MathSlop, \texttt{LatticeSwitches}, 2026.
+\bibitem{shift} \emph{A deletion criterion for the normalized Ingleton violation}, MathSlop, \texttt{ShiftDeletion}, 2026.
+\end{thebibliography}
+\end{document}
