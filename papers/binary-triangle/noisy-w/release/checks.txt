@@ -1,0 +1,25 @@
+Selected output from the remote run at https://github.com/jacobalansussman/mathslop/actions/runs/52142495318
+Source f239a53f0d2821a1afdbe2547d19c1be0ea7de86
+
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'NoisyW.ones_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyW.zeros_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyW.pinned_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyW.array_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Testing v = 1233/2000
+Gram blocks 756, factor rows 48287
+Orbits 123744, group size 1296
+Maximum without Gram term 17587854555663545424
+Maximum with Gram term -212262800457744 at array 805270
+PASS: no classical binary triangle model at this visibility.
+Testing v = 3082467/5000000
+Gram blocks 756, factor rows 48287
+Orbits 123744, group size 1296
+Maximum without Gram term 43969895579554175848176
+Maximum with Gram term -4683547964560752 at array 511
+PASS: no classical binary triangle model at this visibility.
+Active (plane,pin) blocks 3704
+Sum of rank lower bounds 14826
+Array orbits with forced equality 416
+1233/2000 cases=123744 group=1296 max=-212262800457744 word=805270
+3082467/5000000 cases=123744 group=1296 max=-4683547964560752 word=511

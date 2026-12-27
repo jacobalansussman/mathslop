@@ -1,5 +1,9 @@
 # Noisy W in the classical binary triangle
 
+**Publication version** · [Revised paper](release/Noisy-W.pdf) · [TeX, Palomar and Prove2Me packages](release/) · [Prior work](release/NOVELTY.md) · [Formal verification scope](release/palomar/)
+
+The files below preserve the initial draft and integer certificate. The revision includes four Lean theorems and a separate compiled Lean replay. No full kernel proof of the numerical bound is claimed.
+
 [Noisy-W.pdf](Noisy-W.pdf) · [AMS LaTeX](Noisy-W.tex) · [Method paper](../../recursive-sac/binary-triangle/Conditional-squares.pdf) · [Exact run log](checks.txt) · [Experimental search](W-search.zip)
 
 **Computer-assisted result for review, 27 December 2026.** For uniform noise mixed with the uniform one-excitation W law, the classical visibility satisfies

@@ -1,0 +1,94 @@
+version: "v0.4"
+project:
+  name: "Pinned conditional squares and equality constraints for triangle inflation"
+  authors: ["Jacob Sussman"]
+  responsible_maintainers: ["Jacob Sussman"]
+  license: "Apache-2.0"
+  description: >-
+    A separation theorem for binary triangle inflation uses conditionally
+    independent columns, with a first column selecting a function on two more.
+    The theorem works with abstract expectation functionals over an ordered
+    commutative ring. Given the stated disjoint marginal and conditional
+    sampling identities, any uniform negative upper bound for the combined
+    array score is contradictory. Two algebraic interpolation theorems over
+    a commutative ring show that the active conditional laws from constant
+    planes in the noisy W endpoint construction force entire rows to vanish,
+    for arbitrary index sets and the listed unit hypotheses. The formalization
+    covers the general separation rule and the interpolation arguments.
+    The pointwise numerical bound, realization of the hypotheses by a
+    physical network, and the resulting visibility threshold estimate are
+    outside the compared theorems.
+classification:
+  arxiv: ["quant-ph", "math.PR"]
+sources:
+  - title: "An unrestricted upper bound for the noisy W law in the classical binary triangle"
+    authors: ["Jacob Sussman"]
+    id: "https://github.com/jacobalansussman/mathslop/blob/14692e8743291072d57735ba9972f2edbadf6679/papers/binary-triangle/noisy-w/Noisy-W.pdf"
+    type: paper
+    relationship: formalizes
+    location: "Sections 2 and 3 and the interpolation argument in Proposition 6.1"
+    note: "AI-generated research draft under the direction of Jacob Sussman. The initial draft carries the MathSlop project name."
+  - title: "Minimal example of quantum network Bell nonlocality"
+    authors: ["Erwan Don", "Jessica Bavaresco", "Patryk Lipka-Bartosik", "Nicolas Gisin", "Nicolas Brunner", "Alejandro Pozas-Kerstjens"]
+    id: "https://arxiv.org/abs/2605.00981"
+    relationship: background
+    type: paper
+    location: "Appendices A and B"
+  - title: "Collective Classical Simulation, a Counterexample to the Conjectured W Boundary, and Sharp Quantum Bounds in the Binary Triangle"
+    authors: ["Artificial Hyperintelligence Eve", "M. Nowicki"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.5281/zenodo.24595394"
+    location: "Classical construction on pages 8 to 10"
+  - title: "Unfurling Inflation: Causal Bounds via Flag Algebras"
+    authors: ["Lee Gunderson", "Davide Poderini", "Gecia Bravo-Hermsdorff"]
+    type: other
+    id: "https://tqc.iaqi.org/2026/accepted-posters/index.html"
+    relationship: background
+    location: "TQC 2026 poster abstract"
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT"]
+      framework: "Codex"
+      tool_setup: "Lean 4.37.1, Std, lake comparator --paranoid, leanchecker and GitHub Actions"
+      prompting_notes: "Jacob Sussman directed the research and requested formal verification and a publication package. ChatGPT generated the proofs, code and manuscript."
+status:
+  scope: "Partial formalization of the paper. Four complete theorems. No claim of a kernel-checked numerical maximum."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "NoisyW.ones_plane"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "NoisyW.zeros_plane"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "NoisyW.pinned_square"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "NoisyW.array_exclusion"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+fidelity:
+  divergences: >-
+    Abstract functionals replace integration over the original source spaces.
+    The joint laws and score inequality are explicit assumptions in array_exclusion.
+    The two interpolation results start after evaluating the label choices.
+    The original binary file is checked by separate executables. No external
+    computation or custom axiom is imported by Solution.lean.
+review:
+  status: "self-assessed"
+  notes: >-
+    No independent human review. The four declarations passed the sandboxed
+    comparator on Lean 4.37.1 including all six reported kernels.
+    https://github.com/jacobalansussman/mathslop/actions/runs/52142495318

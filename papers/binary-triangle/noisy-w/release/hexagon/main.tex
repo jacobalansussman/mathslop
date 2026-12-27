@@ -1,0 +1,352 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,array,xcolor}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.85in,centering,headsep=17pt,headheight=14pt]{geometry}
+\definecolor{ink}{RGB}{18,55,84}
+\definecolor{pine}{RGB}{6,94,90}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\predisplaypenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ord}{\mathcal R}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\subhead}[1]{\par\addvspace{.55\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\makeatletter
+\renewcommand{\@settitle}{\begin{center}\large\bfseries\color{ink}\baselineskip=16pt
+  \@title\par\end{center}}
+\makeatother
+\hypersetup{pdftitle={An unrestricted upper bound for the noisy W law in the classical binary triangle},pdfsubject={Three-copy inflation and conditional moment matrices}}
+\title[Noisy W in the classical binary triangle]{An unrestricted upper bound for the noisy W law\\ in the classical binary triangle}
+\date{27 December 2026}
+\author{Jacob Sussman}
+\thanks{Computer-assisted proof with a partial Lean formalization. Substantial AI use is described in the final appendix.}
+\keywords{triangle network, classical compatibility, inflation, visibility, conditional moments}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cert}{\href{https://github.com/jacobalansussman/mathslop/tree/14692e8743291072d57735ba9972f2edbadf6679/papers/binary-triangle/noisy-w}{certificate directory}}
+\begin{document}
+\begin{abstract}
+How much uniform noise allows three independent pairwise sources to simulate a single excitation shared by three observers? We prove the upper bound $v_{\cl}<0.6164934$ on the classical visibility by an integer certificate on the three-copy inflation. Conditional on two source families, the remaining three columns have a common sampling law. We use one column to select a quadratic form on the other two. The resulting tests apply to arbitrary source spaces and asymmetric stochastic mechanisms. Three exact implementations check the inequality on all $123\,744$ orbits of arrays. At the known lower construction we show that three families of quadratic tests must vanish in a sharp certificate. Together with known realizations, the exclusion gives a quantum--classical separation throughout $[0.6164934,0.6245]$. The exact classical threshold remains open.
+\end{abstract}
+\maketitle
+
+\section{The visibility problem}
+Let $U$ be uniform on $\{0,1\}^3$ and $W$ uniform on $100,010,001$. Write
+\[
+       W_v=(1-v)U+vW,\qquad
+       v_{\cl}=\sup\{v\in[0,1]: W_v\text{ is classical}\}.
+\]
+A classical law is realized by three independent sources $X,Y,Z$ and bits
+\[
+        A=A(X,Y),\qquad B=B(X,Z),\qquad C=C(Y,Z),
+\]
+where each observer may also have independent private randomness. There is no shared fourth source. In particular, an arbitrary mixture of classical laws need not be classical.
+
+\begin{theorem}\label{main}
+For the unrestricted classical triangle,
+\begin{equation}\label{bracket}
+       \boxed{\quad \rho\ \le\ v_{\cl}\ <\ 0.6164934 \quad}
+\end{equation}
+where $\rho=0.60632429357911\ldots$ is the unique root in $[0,1]$ of
+\[
+       80x^5-525x^4+846x^3+2700x^2+162x-1215=0.
+\]
+Every classical law $P$ also satisfies $\TV(P,W_{0.6165})>\mbox{$1.03\cdot10^{-6}$}$, with $\TV$ denoting half the $\ell^1$ distance.
+\end{theorem}
+
+The lower construction is due to Eve and Nowicki \cite{now}. Don et al.\ \cite{don} exclude $v=0.622070$ by inflation. Our contribution is a smaller upper bound and an explicit separation margin. Neither bound settles $v=0.61$. The W--flipped-W mixture, supported entirely off $000$ and $111$, is a different line.
+
+\subhead{Quantum consequence.}
+By the quantum realization at $0.6245$ and visibility descent in \cite{don,now}, the interval
+\[
+                      0.6164934\ \le v\ \le 0.6245
+\]
+consists of quantum realizable laws with no classical triangle model. Indeed, the independent signs in Lemma~\ref{down} can be appended to the corresponding quantum sources as classical registers, and the final stochastic channels act on local outcomes. The upper end of this interval is a convenient attained visibility. No quantum optimality claim is needed. The contribution here is the extension of the classical exclusion at the lower end.
+
+\subhead{Relation to previous work.}
+The inflation technique of Wolfe, Spekkens and Fritz \cite{wsf} supplies the replicated networks. Navascu\'es and Wolfe \cite{nw} prove completeness in the limit. The present inequality uses only three copies per source. The direct numerical comparison is with the three-copy integer test of Don et al.\ \cite[Appendix A]{don}. For classical constructions in this scenario see also \cite{silva,now}.
+
+There is an equivalent way to view the squares below. Keep the two fixed source families and the pinned column as a common labeled subarray. Attach one more column in two independent ways. Conditioned on the hidden variables of the common part, the two extensions are independent and have the same law. The mean product of their scores is a square. This is the rooted product principle of flag algebras \cite{raz}. Gunderson, Poderini and Bravo-Hermsdorff have described applications of subgraph inequalities and flag algebras to causal inflation \cite{gpb}. In the present application the colors of vertices record source families and each column is a single six-bit observation. Semidefinite techniques are also used for quantum inflation \cite{quantum}. Our proof requires a classical joint assignment to all array entries.
+
+We claim a particular rational exclusion, its explicit certificate and constraints on equality for this model. We do not claim priority for the conditional square method, the idea of imposing symmetry, or their combination in causal inference.
+
+\subhead{Where the earlier argument stops.}
+In the path comparison of \cite{path}, the conditional agreement probabilities of two observers can be compared with the response of the third. That result needs control of the regions on which the two agree. A mechanism may move these regions around as a function of both incident labels. We keep the six bits produced by a single redraw of the third source together, then require the same conditional law to generate two more redraws. The test tolerates all such movements. The companion note \cite{squares} explains the role of the pin and the motivation for keeping the conditional law available for further redraws.
+
+\section{Two linear identities and a family of squares}
+Take independent triples of copies $X_i,Y_j,Z_k$, with the copies within each family identically distributed, $0\le i,j,k<3$. Evaluate
+\[
+       A_{ij}=A(X_i,Y_j),\qquad
+       B_{ik}=B(X_i,Z_k),\qquad C_{jk}=C(Y_j,Z_k).
+\]
+Use a fresh independent private coin in every cell. Each $(A_{ij},B_{ik},C_{jk})$ has the prescribed law. The inflated array $w$ consists of $27$ bits. The number three counts samples, with no bound on source cardinality.
+
+\subhead{Disjoint observations.}
+Fix a test visibility $v=a/b$ and $D=24b$. For the first test let $p=(A_{00},B_{00},C_{00})$ and let $t$ consist of the twelve cells in all three planes with both indices positive. For the second let $e=A_{00}$ and let $s$ consist of
+\[
+       (A_{ij}:i,j>0),\quad (B_{ik}:i>0),\quad (C_{jk}:j>0).
+\]
+The indices not constrained in this display range from zero through two. In the second test all copies of $Z$ are available, since $e$ uses none. Under any classical law, $p$ is independent of $t$, and $e$ is independent of $s$. Define integer weights
+\[
+   n_p=3(b-a)+8a\one_{\{|p|=1\}},\qquad
+   n_0'=4(3b+a),\quad n_1'=4(3b-a).
+\]
+These are $D$ times the probabilities of the triple and the single bit under $W_v$. For arbitrary integer tables $T,S$ define
+\begin{align}
+    T^\circ(t,p)&=D T(t,p)-\sum_{p'} n_{p'}T(t,p'),\label{tritest}\\
+    S^\circ(s,e)&=D S(s,e)-\sum_{e'} n_{e'}'S(s,e').\label{onetest}
+\end{align}
+Under a realization of $W_v$, both scores have expectation zero, even conditional on their respective disjoint observations.
+
+\subhead{Redrawing the third source.}
+Write $R=(A_{ij})_{i,j}$ for the full first plane. Define
+\[
+    V_k=(B_{0k},B_{1k},B_{2k},C_{0k},C_{1k},C_{2k}),\qquad
+    \mathcal D=\{0,1\}^6 .
+\]
+For each $(r,c)$ take a matrix $F_{r,c}$ with columns $f_{r,c}(u)$ indexed by $u\in\mathcal D$. Its row count may depend on $(r,c)$ and may vanish.
+\begin{lemma}\label{ping}
+For every classical mechanism the following score has nonnegative expectation:
+\[
+     G(w)=\big\langle f_{R,V_0}(V_1),f_{R,V_0}(V_2)\big\rangle .
+\]
+\end{lemma}
+\begin{proof}
+Let $\mathcal H$ contain precisely the $X_i,Y_j$ and all private coins of the $A$ plane. Then $R$ is known. The $V_k$ are conditionally independent with a common random probability vector $q$ on $\mathcal D$, since each is generated using an independent $Z_k$ and fresh coins. The six coordinates within a column can be dependent. Thus
+\[
+     \E[G\mid\mathcal H]
+        =\sum_{c\in\mathcal D}q(c)
+        \left\|\sum_{u\in\mathcal D} q(u) f_{R,c}(u)\right\|^2
+        \ge 0 .\qedhere
+\]
+\end{proof}
+No conditioning on a null event is required. The unnormalized matrices
+\[
+   M_{r,c}(u,u')=\Pr(R=r,V_0=c,V_1=u,V_2=u')
+\]
+are positive semidefinite. Their sum over $c$ gives the corresponding unpinned test. Retaining the pin allows the factor to depend on which column occurred.
+
+\section{A finite contradiction}
+Let $\Gamma=(S_3)^3\rtimes S_3$ permute copies separately in each family and permute the three source families. The induced action takes each cell to the cell on the corresponding unordered pair of source copies. Its order is $6^4=1296$. Define
+\begin{equation}\label{sum}
+    H(w)=T^\circ(t,p)+S^\circ(s,e)+24D\,G(w),\qquad
+    L(w)=\sum_{g\in\Gamma}H(gw).
+\end{equation}
+The factor $24$ sets the relative scale of the stored tables and factors.
+
+\begin{lemma}\label{sym}
+If $W_v$ is classical, $\E L\ge 0$. More generally, for a classical law $P$ at distance $\epsilon=\TV(P,W_v)$,
+\begin{align}
+    \E L &\ge -1296D\,\Omega\epsilon,\label{margin}\\
+    \Omega&=\max_t\osc_p T(t,p)+\max_s\osc_e S(s,e),\nonumber
+\end{align}
+where oscillation means maximum minus minimum.
+\end{lemma}
+\begin{proof}
+For each $g$, a copy permutation preserves the sampling rule. A source permutation relabels the roles, giving another classical mechanism. Its output law is a coordinate permutation of $P$, still at distance $\epsilon$ from the symmetric $W_v$. Every one-bit marginal is at distance at most $\epsilon$ from the target marginal. Given a disjoint observation, changing the distribution of the tested variable changes the mean of a table by at most its oscillation times $\epsilon$. Apply this to \eqref{tritest} and \eqref{onetest}, add Lemma~\ref{ping} and sum. We have averaged tests on arrays. A shared random relabeling of the physical mechanism is unnecessary.
+\end{proof}
+
+\begin{prop}[Finite certificate]\label{machine}
+Use the tables and factors specified in Appendix~\ref{appendix}. With the denominator taken from each reduced fraction, the exact maxima of \eqref{sum} are
+\[
+\begin{array}{@{}lrr@{}}
+\toprule
+ v & \max_w L(w)\text{ with }G\text{ deleted} &\max_w L(w)\\
+\midrule
+  0.6165 & 17587854555663545424 & -212262800457744 \\
+  0.6164934 & 43969895579554175848176 & -4683547964560752 \\
+\bottomrule
+\end{array}
+\]
+The same uncentered tables are used at both visibilities, with
+$\Omega=3298303470652$. The score scales with the denominator, so the two rows use different units.
+\end{prop}
+\begin{proof}[Computer-assisted proof]
+The file in the \cert{} specifies all the integers. The reference implementation \texttt{verify.cpp} first centers the two tables and forms each integer Gram matrix. It visits the $2^{27}$ arrays in increasing order, skipping those already marked. For a new array it evaluates all $1296$ terms of \eqref{sum} and marks every image. This is exhaustive because $L$ is constant on a group orbit, including when a stabilizer is nontrivial. Multiplicities in the sum are retained. All bits of the coverage table are checked at the end. There are $123\,744$ representatives. The maximum in the last column is attained, for example, at packed word $805270$ for the first row and $511$ for the second. Appendix~\ref{appendix} details the second enumeration and bounds the arithmetic.
+\end{proof}
+
+The positive middle column tests the effect of deleting the square contribution while keeping the two linear tables fixed. It gives no optimality result for other linear tests. In particular, we do not infer the existence of an inflated probability law from either positive number.
+
+\begin{corollary}\label{tube}
+At either test point, write $-m=\max_w L(w)$. For every classical $P$,
+\[
+    \TV(P,W_v)\ \ge\ r_v:=\frac{m}{1296D\Omega}>0 .
+\]
+\end{corollary}
+\begin{proof}
+The pointwise bound gives $\E L\le-m$. Combine with \eqref{margin}.
+\end{proof}
+The distance bound also applies to asymmetric perturbations. At the first test point the exact fraction is
+\[
+    r_{0.6165}=\frac{212262800457744}{1296\cdot 48000\cdot 3298303470652}>1.03\cdot10^{-6}.
+\]
+Along the visibility line $\TV(W_v,W_{v'})=5|v-v'|/8$. Thus each test excludes an open interval about its center. To exclude all larger visibilities we use the following descent argument.
+
+\section{Why the exclusion bounds the threshold}
+\begin{lemma}[Visibility descent, cf.\ {\cite[Appendix B]{don}}]\label{down}
+If $W_{3H}$ is classical and $0\le h\le H\le 1/3$, then $W_{3h}$ is classical.
+\end{lemma}
+\begin{proof}
+The endpoints $h=0$ and $h=H$ are immediate. Use signs $(-1)^{\text{bit}}$. Each mean, each distinct pair moment and the triple moment of $W_{3H}$ are respectively $H,-H,-3H$. For $b\in[h,H]$, give each source an extra independent sign of mean $\sqrt{b/H}$. Each party multiplies its sign by the two incident extra signs. In a pair product one extra sign is squared, and in the triple product all are squared. The moments become $b,-b,-3H$. Hence the centered pair and triple moments are
+\[
+             -d(b)=-b(1+b),\qquad -(3H-3b^2-2b^3).
+\]
+Put $n(x)=3x-3x^2-2x^3$. Choose $b$ so that
+\[
+  \frac{3H-3b^2-2b^3}{d(b)^{3/2}}=\frac{n(h)}{d(h)^{3/2}}.
+\]
+Such a choice exists by continuity. The left side starts above the right side at $b=h$ and ends below it at $b=H$, since
+$(3-3x-2x^2)/(\sqrt{x}(1+x)^{3/2})$ decreases on $(0,1/3]$.
+
+Finally each party independently sends its current sign $s$ through a binary channel with conditional sign expectation
+\[
+           h+\lambda(s-b),\qquad \lambda=\sqrt{d(h)/d(b)} .
+\]
+This lies in $[-1,1]$ because $\lambda\le (1+h)/(1+b)\le1\le(1-h)/(1-b)$. The new means are $h$, and centered moments of orders two and three acquire the factors $\lambda^2$ and $\lambda^3$. The defining equation for $b$ gives exactly the target moments. These determine the law of three signs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Corollary~\ref{tube} and Lemma~\ref{down}, $v_{\cl}\le v-8r_v/5$ for each tested $v$. Indeed all visibilities strictly between $v-8r_v/5$ and $v$ fail the distance test, and any larger visibility would descend to $v$. This proves the strict upper bound and the claimed separation. The construction below supplies the lower bound.
+\end{proof}
+
+\subhead{Checking the lower endpoint.}
+We record the construction of \cite{now} in our coordinates to make the remaining interval unambiguous. Let $P_5$ denote the polynomial in Theorem~\ref{main}. Its derivative is positive on $[0,1]$ since $2538x^2-2100x^3\ge0$. Its values at $0.60632429357911$ and $0.60632429357912$ have opposite signs, negative first. Put $x=\rho$ and
+\[
+\begin{gathered}
+  p=(3-x)/6,\qquad u=(1-x)/(8p),\qquad w=1-2u,\qquad
+  M=(1-p-u)/w,\\
+  a=\sqrt{\big((1-x)/8+x/3\big)/w},\quad d=\sqrt{p-a^2},
+  \qquad \eta=(M-a)/(1-a-d).
+\end{gathered}
+\]
+Direct substitution using the displayed isolating interval gives
+$0.5775<a<0.5777$, $0.2555<d<0.2557$, $0.634<M<0.635$,
+$0.246<2u<0.247$, hence $0<\eta<0.35$. Clearing denominators gives
+\[
+    (p+a^2)^2-4M^2a^2=\frac{(x-3)P_5(x)}{432(x+3)^3}.
+\]
+Consequently $2aM-a^2=p$.
+
+Give $X,Y$ three labels of masses $a,d,1-a-d$ each. Set $A=1$ on the first-first and second-second pairs only. Independently, $Z$ forces $BC=01$ or $10$ with probability $u$ each. On the remaining branch of mass $w$, each observer $B,C$ outputs zero on its first label, one on its second, and zero on its third exactly when its own flag is set. Use $Z$ to supply disjoint flag events each of conditional probability $\eta$. On this branch the two zero marginals are $M$ and the joint zero probability is $2aM-a^2=p$. Thus overall the two zero marginals equal $1-p$, and
+$\Pr(BC=00)=wp=(1-x)/4+x/3$. The four probabilities with $A=1$ in lexicographic $BC$ order are
+\[
+          (wa^2,pu,pu,wd^2)=
+          \left((1-x)/8+x/3,(1-x)/8,(1-x)/8,(1-x)/8\right).
+\]
+Together with the $BC$ marginal these give $W_x$.
+
+\section{Discovery and the remaining problem}
+The numerical search used nonnegative masses on the $123\,744$ orbits. An actual realization would supply such masses by averaging its inflated law over relabelings. We imposed normalization and the two disjointness tests with indicator tables. After using the stabilizers of the tested cells and dropping one redundant normalization per context, the search had $852+1897=2749$ centering equations. Linear independence of all these equations is unnecessary.
+
+From trial masses we built the pinned and unpinned matrices of Section~2 in each plane orientation. For a negative eigenvalue, its eigenvector $f$ yields a valid inequality $f^{\mathsf T}M f\ge0$. We combined such directions with nonnegative weights, retained cuts from earlier trials and repeated the linear optimization. Dual coefficients for the disjointness equations give the two score tables. Contributions for the same pin can be added as Gram matrices. We refactored them, rounded the factors and tables to integers, and checked the resulting inequality from scratch. The optimizer, floating-point eigenvalues and convergence tests play no part in the finite proof.
+
+
+\section{What must vanish at a sharp endpoint?}
+For this section allow real coefficients and center with the actual probabilities at $\rho$ multiplied by any $D>0$. Consider an inequality of the form \eqref{sum} with $L\le0$ on all arrays at this point. The lower construction forces $L=0$ on every array occurring with positive probability. Further, each expectation of a squared norm in Lemma~\ref{ping} must be zero, in every orientation. Thus for each hidden environment of positive mass one has
+\begin{equation}\label{kill}
+                  q(c)>0\quad\Longrightarrow\quad F_{R,c}q=0 .
+\end{equation}
+This is a restriction on each factor separately. It applies to every row even if the other factors and the linear scores are changed.
+
+\begin{prop}\label{forced}
+Write $0,1$ for the constant planes or constant half-columns of the appropriate size. Under \eqref{kill} for all orientations of the lower construction,
+\[
+               F_{1,(0,0)}=F_{0,(0,1)}=F_{0,(1,0)}=0 .
+\]
+This holds for any positive numbers of fixed copies on the two sides. It also holds with repeated pins, provided every pin is $(0,0)$ in the first case, or is chosen from $(0,1),(1,0)$ in the other two.
+\end{prop}
+\begin{proof}
+Let $s,t$ be arbitrary bit strings on the two sides. First fix $X,Z$, taking $B$ as the entire first plane. Choose $X_i$ to have label two when $s_i=1$ and label three otherwise. Choose $Z_j$ to carry the $C$ flag when $t_j=1$ and to force $BC=10$ otherwise. Then $B$ is identically one. On redrawing $Y$, the second label produces the column $(A,C)=(s,t)$, while both other labels give $(0,0)$. Thus
+\[
+                   q=(1-d)\delta_{(0,0)}+d\delta_{(s,t)} .
+\]
+The pin is always available. Taking $s=t=0$ first and then varying both strings proves that every column of the first factor vanishes.
+
+Now fix $X,Y$ and take $A$ as the first plane. On the $X$ side use label one for a zero of $s$ and label three for a one. On the $Y$ side use label three for a zero of $t$ and label two for a one. Then $A$ is identically zero. The five possible $Z$ labels give
+\[
+        q=(u+w\eta)\delta_{(0,1)}+u\delta_{(1,0)}
+                 +w\eta\delta_{(s,t)}+w(1-2\eta)\delta_{(s,1)} .
+\]
+Both constant pins are always available. Apply \eqref{kill} to a single row $f$ of the selected factor. Varying $t$ shows that $f(s,t)$ depends only on $s$. Varying $s$ then makes it constant, so its zero mean forces $f=0$. All selected label events have positive probability. A repeated pin changes only the positive weight in the expectation of the square.
+\end{proof}
+
+\subhead{Exact three-copy count.}
+The accompanying \texttt{equality.py} finds $416$ group orbits on which $L$ must vanish. It enumerates the $10\cdot10\cdot35$ triples of multisets of three labels from alphabets of sizes $3,3,5$, evaluates the planes, and identifies all copy and role permutations. Independent positive label masses make this exhaustive for the construction. For the block constraints it instead enumerates every ordered environment in all six orientations. Of $512\cdot64$ pairs $(R,c)$, exactly $3704$ occur. Summed over these pairs, the dimensions of the real spans of the active $q$ are at least $14\,826$. This is a sum of dimensions before symmetry reduction.
+
+Here is a check on the rank calculation. The quintic $P_5$ is irreducible modulo $31$ by trial division by monic linear and quadratic polynomials. In $K=\mathbb Q(\rho)$, $a=(p+a^2)/(2M)$ belongs to $K$ since the defining formula for $a^2$ is rational in $\rho$. Moreover
+\[
+  d^2=\frac{(\rho-3)(\rho-1)}{4(\rho+3)},\qquad
+  N_{K/\mathbb Q}(d^2)=-\frac{P_5(3)P_5(1)}{80\cdot4^5 P_5(-3)}=\frac{3}{320}.
+\]
+The nonsquare norm shows that $d$ has degree two over $K$. Hence one may reduce these expressions modulo $10007$ by sending $(\rho,d)$ to $(6975,619)$, after inverting only denominators that remain nonzero. The script checks the defining relations and denominators. A nonzero minor after reduction was nonzero before reduction. This proves the stated lower bounds on ranks without a numerical rank tolerance.
+
+These constraints give a way to restrict a search for a sharp certificate. They do not establish that such a certificate exists at any fixed inflation order. A feasible relaxation alone would not supply a model.
+
+\appendix
+\section{Specification and audit of the certificate}\label{appendix}
+The \cert{} contains the compressed file \texttt{W.bin.xz}, two checkers and the script \texttt{retest.py}. Its decompressed \texttt{W.bin} has SHA-256 digest
+\begin{center}
+\small\ttfamily 331de4482ec7ec0a759a8355b4c26979\\76c9c816c276b7d432b002f2e0e5e3dd
+\end{center}
+The two lines are concatenated. The second test changes only the eight-byte fraction at the start. All other entries, including the factors, are identical.
+
+\subhead{Word convention.}
+The first listed bit is least significant. Enumerate the three planes $A,B,C$ in that order, each in row-major order, to pack a $27$-bit integer. Pack $R$ and each $V_k$ in the orders used in Section~2. For each disjoint observation filter the full $27$-bit list to the specified cells while preserving order. In $p$ the order is $A,B,C$.
+
+\subhead{Binary layout.}
+All fields are little-endian, signed fields in two's complement. There is no padding.
+\begin{enumerate}
+\item Two unsigned $32$-bit integers $a,b$ encode $v=a/b$.
+\item Read $2^{15}$ signed $64$-bit entries for $T$, then $2^{17}$ for $S$. The zero-based offsets in their respective tables are $8t+p$ and $2s+e$.
+\item Each factor record begins with $r,c,n$ of unsigned widths $16,8,8$ bits. Read $n\times64$ signed $32$-bit integers in row-major order. The entry at column $u$ in each row is the corresponding coordinate of $f_{r,c}(u)$. Absent records mean zero. The terminator is $(65535,0,0)$ with no data.
+\end{enumerate}
+There are $756$ nonzero blocks containing $48287$ rows altogether. The reference checker rejects repeated indices or invalid dimensions. In particular $1\le n\le64$ and $b\le10^7$. Each dot product has absolute value at most $2^{68}$. Its multiplier $24D$ is below $2^{33}$, and each centered table entry has magnitude below $2^{94}$. Even the sum of absolute values over the group is below $2^{114}$. Signed $128$-bit arithmetic suffices.
+
+\subhead{Second enumeration.}
+The Python checker begins with the $26$ possible first planes modulo row and column permutations and transposition. For each plane it lists the $\binom{66}{3}=45\,760$ unordered triples of column types with repetition. Every array admits this form. Choose a plane with least canonical value first, and minimize the packed triple of planes over the orientations retaining this first plane. Ties cause no ambiguity because only the resulting word is retained.
+
+The checker verifies invariance of each centered table under generators fixing the tested cells as a set. There are $27$ possible tested triangles and $27$ possible single cells, each with multiplicity $48$. For the Gram part it considers each first plane and the $72$ maps from ordered row and column permutations with optional transpose. There are three choices of pin. Exchanging the two other columns leaves the inner product unchanged, giving multiplicity two. Thus $3\cdot72\cdot3\cdot2=1296$. The extra factor $24$ in \eqref{sum} combines with the multiplicity two to give $48$ here as well. The checker uses Python integers for the scores and tests an explicit magnitude bound before using fixed-width integer dot products. It reproduces both maxima of the full score.
+
+\section{Formal scope and reproduction}
+The \href{https://github.com/jacobalansussman/mathslop/tree/f239a53f0d2821a1afdbe2547d19c1be0ea7de86/papers/binary-triangle/noisy-w/release}{Lean sources} separate the following proof obligations.
+
+\subhead{Checked mathematics.}
+The theorem \texttt{NoisyW.pinned\_square} proves the conditional inequality in Lemma~\ref{ping} for a single row. It treats integration as a positive functional commuting with left and right scalar multiplication. The theorem \texttt{NoisyW.array\_exclusion} takes an array expectation, the two marginal factorization rules and a pointwise score bound as inputs. It proves the incompatibility by linearity, positivity and induction over lists of tests. Here are the specializations. Index the first list by a relabeling and a choice of the two pivot tests, with table $DT$ or $DS$. Different pivot alphabets can be included in a disjoint union. Index the second list by a relabeling and a row number, padding missing rows with zero. Include the factor $\sqrt{24D}$ in every row over the reals. In the formal statement the centering sum is on the right. The bound is $-m$ in the units of Proposition~\ref{machine}.
+
+The two identities \texttt{NoisyW.ones\_plane} and \texttt{NoisyW.zeros\_plane} prove the interpolation step of Proposition~\ref{forced}. In the second, the four masses in order are $u+w\eta,u,w\eta,w(1-2\eta)$. The required invertible coefficients are $w\eta$ and $w(1-\eta)$. The source-label constructions supplying those equations are given in Section~6.
+
+\subhead{Computational and informal steps.}
+The separate Lean executable \texttt{Check.lean} parses the factor file, computes integer inner products and tests both rational centers. It uses ordinary compiled execution. Its numerical output is not a kernel proof of the pointwise inequality. The link from the original network to the expectation identities, the descent and lower construction, the distance estimate and the enumeration arguments here also require the mathematical and computational checks described above. In particular the full visibility theorem is computer-assisted and only partly formalized.
+
+\subhead{Provenance.}
+Jacob Sussman initiated and directed the investigation. OpenAI's ChatGPT generated the proof development, numerical search, verification code, Lean files and manuscript. The implementations belong to one research effort. No independent human review is claimed.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{silva} J. M. da Silva, A. Pozas-Kerstjens and F. Parisio, \emph{Local models and Bell inequalities for the minimal triangle network}, Phys. Rev. A \textbf{112}, L030403 (2025), \arx{2503.16654}.
+\bibitem{wsf} E. Wolfe, R. W. Spekkens and T. Fritz, \emph{The inflation technique for causal inference with latent variables}, J. Causal Inference (2019), \arx{1609.00672}.
+\bibitem{nw} M. Navascu\'es and E. Wolfe, \emph{The inflation technique completely solves the causal compatibility problem}, J. Causal Inference (2020), \arx{1707.06476}.
+\bibitem{raz} A. A. Razborov, \href{https://doi.org/10.2178/jsl/1203350785}{\emph{Flag algebras}}, J. Symbolic Logic \textbf{72} (2007), 1239--1282.
+\bibitem{gpb} L. Gunderson, D. Poderini and G. Bravo-Hermsdorff, \href{https://qpl2025.github.io/accepted/}{\emph{Causal Bounds via Subgraph Inequalities}}, QPL 2025 program, and \href{https://tqc.iaqi.org/2026/accepted-posters/index.html}{\emph{Unfurling Inflation: Causal Bounds via Flag Algebras}}, TQC 2026 poster abstract.
+\bibitem{quantum} E. Wolfe, A. Pozas-Kerstjens, M. Grinberg, D. Rosset, A. Ac\'in and M. Navascu\'es, \emph{Quantum inflation: A general approach to quantum causal compatibility}, Phys. Rev. X \textbf{11}, 021043 (2021), \arx{1909.10519}.
+\bibitem{don} E. Don, J. Bavaresco, P. Lipka-Bartosik, N. Gisin, N. Brunner and A. Pozas-Kerstjens, \emph{Minimal example of quantum network Bell nonlocality}, Phys. Rev. Lett. \textbf{137}, 230203 (2026), \href{https://doi.org/10.1103/8dj9-xp98}{doi:10.1103/8dj9-xp98}, \arx{2605.00981}, Appendices A and B.
+\bibitem{now} Artificial Hyperintelligence Eve and M. Nowicki, \emph{Collective Classical Simulation, a Counterexample to the Conjectured W Boundary, and Sharp Quantum Bounds in the Binary Triangle}, 2026, \href{https://doi.org/10.5281/zenodo.24595394}{doi:10.5281/zenodo.24595394}.
+\bibitem{path} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/14692e8743291072d57735ba9972f2edbadf6679/papers/recursive-sac/binary-triangle/Path-comparison.pdf}{\emph{What survives closing a path in the binary triangle}}, 2026.
+\bibitem{squares} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/14692e8743291072d57735ba9972f2edbadf6679/papers/recursive-sac/binary-triangle/Conditional-squares.pdf}{\emph{Conditional squares on independent paths}}, 2026.
+\end{thebibliography}
+\end{document}

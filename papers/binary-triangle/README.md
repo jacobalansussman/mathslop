@@ -4,6 +4,10 @@ Three independent pairwise sources feed three observers. Each observer reports o
 
 ## Unrestricted noisy W bound
 
+[Revised manuscript and submission files](noisy-w/release/) · [Lean and Comparator report](noisy-w/release/palomar/) · [Novelty check](noisy-w/release/NOVELTY.md)
+
+Original computation and archived draft follow.
+
 [Noisy-W.pdf](noisy-w/Noisy-W.pdf) · [LaTeX](noisy-w/Noisy-W.tex) · [Certificate and two verifiers](noisy-w/) · [Conditional squares](../recursive-sac/binary-triangle/Conditional-squares.pdf)
 
 The new computer-assisted argument bounds the classical visibility between the known quintic construction at 0.60632429357911… and a strict upper limit of 0.6164934. No agreement assumptions or source alphabet bounds are imposed. The exact threshold and 0.61 remain open. Section 6 proves which square terms must disappear at the construction.
