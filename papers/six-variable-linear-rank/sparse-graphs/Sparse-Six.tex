@@ -1,0 +1,168 @@
+\input{head.tex}
+\title[Sparse graphs on six labels]{Sparse and split graphs in the\\six-variable linear rank cone}
+\author[MathSlop]{MathSlop research notes}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+Choose some of six subspaces as independent spanning axes. Allow each other label to be a direct sum of graphs supported on disjoint subsets of the axes, with invertible nonzero blocks. We prove that every fixed pattern gives a rational polyhedral exposed face of the closed all-fields rank cone. The principal additional case has a single missing block in a three-by-three array. Its seven-dimensional cone has 30 facets and 36 extreme rays, all realized up to scale by blocks of size two over the field of order five. We include the passage to limits and give exact finite certificates. Unrestricted six-variable polyhedrality remains open.
+\end{abstract}
+\maketitle
+\draft
+\section{The class of arrangements}
+Write $\Lr_6$ for the closed convex conic hull, over all fields, of the 63 nonempty subset ranks $h(S)=\dim\sum_{i\in S}V_i$ of six finite-dimensional subspaces. Set $h(\zero)=0$. Fix a nonempty subset $R$ of labels, called axes, and let $C$ consist of the other labels. We write $p=|R|$ and $q=|C|$. For each $j\in C$ fix a list $\pi_j$ of disjoint nonempty subsets of $R$. Their union can be a proper subset and the list can be empty.
+
+\begin{defn}
+In an arrangement of this pattern the axes $E_i$ are independent and span the ambient space. For each $J\in\pi_j$ choose a space $U_{jJ}$ and isomorphisms $B_{ijJ}:U_{jJ}\to E_i$ for $i\in J$. Then $V_j$ is the direct sum over $J\in\pi_j$ of
+\[
+ \{(B_{ijJ}x)_{i\in J}: x\in U_{jJ}\}\subseteq\bigoplus_{i\in J}E_i .
+\]
+A singleton component is its entire axis. An empty list gives the zero subspace.
+\end{defn}
+
+\begin{thm}\label{main}
+The closed conic hull of the rank tables of any such pattern is an exposed face of $\Lr_6$ and is rational polyhedral. The conic hull of all these faces over every choice of axes and pattern is also rational polyhedral.
+\end{thm}
+The case of one graph on all axes for each remaining label was treated in \cite{blocks}. The new issue is what happens when entries vanish or when two graph components are combined in one label. A label combining components only gives ranks in which they are taken together. In particular one cannot simply assume that its components were separate observed labels.
+
+\section{The missing corner}\label{corner}
+Consider three axes of common dimension $d$ and three graphs, each with a single component. Suppose exactly one block is zero. Independent changes of basis of rows and of column domains normalize the array to
+\begin{equation}\label{array}
+ H=\begin{pmatrix}I&I&I\\ I&A&B\\ I&C&0\end{pmatrix}
+ \qquad (A,B,C\text{ invertible}).
+\end{equation}
+Indeed the first row and column together form a spanning tree of the incidence graph. A subset rank is the sum of the dimensions of selected axes plus the rank of the block submatrix on the remaining rows and the selected graph columns. Conversely every such submatrix rank can be recovered by subtraction.
+
+Put $M=A-I$, $X=B-I$, $Y=C-I$ and set
+\[
+\begin{array}{lll}
+ a=\rk M,&b=\rk X,&c=\rk Y,\\
+ r=\rk(M-X),&s=\rk(M-Y),&t=\rk(M+XY).
+\end{array}
+\]
+The two-by-two submatrix ranks, less $d$, are
+\[
+ \begin{pmatrix}a&b&r\\ c&d&d\\ s&d&d\end{pmatrix},
+\]
+with row and column pairs ordered $12,13,23$. Eliminating the first pivot gives the remaining matrix $\left(\begin{smallmatrix}M&X\\Y&-I\end{smallmatrix}\right)$, so $\rk H=2d+t$. All other ranks follow from the support and invertibility. Thus the seven displayed parameters including $d$ are linear coordinates on this class.
+
+\begin{thm}\label{thmcorner}
+In coordinates $(d,a,b,c,r,s,t)$ the cone for \eqref{array} has the following irredundant description.
+\begin{enumerate}
+\item Each of $a,b,c,r,s,t$ is at most $d$.
+\item Each of $(a,b,r),(a,c,s),(t,b,r),(t,c,s)$ satisfies the three triangle inequalities.
+\item $|a-t|\le u$ for $u=b,c,r,s$.
+\item $u+v\le d+a+t$ for $u\in\{b,r\}$ and $v\in\{c,s\}$.
+\end{enumerate}
+There are 30 facets and 36 extreme rays. Fourteen primitive rays have $d=1$, the other 22 have $d=2$. All rays have representatives with $d=2$ over $\mathbb F_5$.
+\end{thm}
+
+\begin{proof}
+The first two triples in part 2 follow from the rank distance. For the other two, subtract $M-X$ or $M-Y$ from $M+XY$. The differences are $X(I+Y)$ and $(I+X)Y$, of ranks $b,c$. All three triangle inequalities follow in each case. The triangles also imply nonnegativity.
+
+The rank of $XY$ gives the bounds in part 3 for $b,c$. For the other two use
+\[
+ M+XY=M(I+Y)+(X-M)Y=(I+X)M+X(Y-M).
+\]
+The leading terms on both right sides have rank $a$.
+
+For part 4, Sylvester's inequality gives $b+c-d\le\rk(XY)\le a+t$. For $r+c$ use
+\[
+ r+c-d\le\rk((M-X)Y)\le a+t,
+\]
+where $(M-X)Y=M(I+Y)-(M+XY)$. The other mixed case uses $X(M-Y)=(I+X)M-(M+XY)$. Finally
+\[
+ (A-B)A^{-1}(A-C)=(M+XY)+B(A^{-1}-I)C.
+\]
+The left side has rank at least $r+s-d$, whereas the right side has rank at most $t+a$.
+
+For sufficiency we use the exact finite calculation in \texttt{corner.py}. It produces all 30 normals from the four rules and enumerates their intersection by integer double description, in each of two orders. Both computations return exactly the 36 primitive vectors in \texttt{corner.json}. For every entry of the file the checker constructs the full six-by-six scalar matrix over $\mathbb F_5$ using the given two-by-two $M,X,Y$. It computes the individual block ranks, all nine two-by-two block ranks and the total rank, verifying the required multiple of each vector. Finally both lists have rank seven, every normal and every generator has tight opposite list of rank six, and double description applied to the generator list recovers the normal list.
+
+For detail on the algorithm, start with a basis of the input rows and the rays dual to that basis. On inserting a new row $f$, retain the nonnegative rays and for adjacent $u,v$ of opposite signs, $f(u)>0>f(v)$, insert the primitive vector on $f(u)v-f(v)u$. Two rays are adjacent exactly when no third ray lies on all their common tight rows. This tests the smallest face containing them. The list is exhaustive because cutting a pointed cone by a halfspace produces new rays only from two-dimensional faces. All arithmetic in this test is integral. The verified inner realizations imply sufficiency by conic combination.
+\end{proof}
+
+For example, with $d=2$ let $M=e_1e_1^{\mathsf T}$, $X=e_2e_1^{\mathsf T}$ and $Y=e_1e_2^{\mathsf T}$ over $\mathbb F_5$. Then $(d,a,b,c,r,s,t)=(2,1,1,1,1,1,2)$. This ray cannot be obtained by conic combinations of scalar examples, since it is extreme and its ratios to $d$ include $1/2$.
+
+\section{Reduction of the other patterns}
+We first work with actual arrangements and their closed conic hulls. Connect axes appearing together in a component of any label. Distinct connected components contribute by direct sum, and all dimensions of axes in one connected component agree. It is enough to handle a connected set of axes of common dimension $d$, allowing unused labels to be zero. Every resulting description also works with a total of fewer than six labels by padding.
+
+For any singleton component, the corresponding axis may instead be added to every rank query using its label. The rank function with that component restored is a fixed linear selection of entries of the rank table without it. Conversely the component can always be restored to the given label. Thus singleton components can be removed. The same observation applies if further reductions leave singleton components.
+
+\subsection{At most two axes or at most one graph label}
+One axis or one graph label gives fixed ranks in units of $d$ on each connected part. With two axes, the remaining nonzero nonsingleton labels are full graphs, at most four in number. Their internal ranks form the ordinary four-variable linear rank cone restricted by equal singleton values $d$ and total rank at most $2d$. This is exact. By the four-variable theorem \cite{hammer}, rational points can be realized up to scale over a common sufficiently large field. Embed in dimension $2d$ after scaling and choose two generic complementary axes disjoint from every graph space. The finitely many required nonvanishing determinants can hold simultaneously. Every rank query including an axis is now determined. This proves polyhedrality for this case. Equivalently one can use the two-axis argument of \cite{blocks}.
+
+\subsection{Three axes and at most three graph labels}
+There is at most one nonsingleton component per remaining label. The observations are the ranks of all block submatrices of an array whose blocks are invertible or zero. A row or column of support degree zero can be deleted. If a column has degree one, any submatrix containing the column and its unique supported row has rank $d$ plus the rank after deleting both. In the absence of that row the column is zero. The same argument holds for a row of degree one. Conversely the missing row or column can always be filled back with its indicated invertible block. Transposition exchanges rows and columns and preserves the list of submatrix ranks. The cases reduced to at most two rows or columns are covered above, with each singleton column simply an axis. In these statements the common parameter $d$ is retained, even for an empty array.
+
+If every row and column of a three-by-three array has degree at least two, its zero entries form a matching. For no zeros we invoke the full three-axis theorem of \cite{blocks}. For one zero apply Theorem~\ref{thmcorner}. For two zeros the normalized array is
+\[
+ \begin{pmatrix}I&I&I\\ I&A&0\\ I&0&B\end{pmatrix}.
+\]
+Here $a=\rk(A-I)$, $b=\rk(B-I)$ are the two variable rectangle excesses over $d$. The full rank is $2d+t$ where $t=\rk((A-I)(B-I)-I)$, by eliminating first the top-left pivot and then a signed identity block. Hence $0\le a,b,t\le d$ and $t\ge d-\min(a,b)$. At $d=1$ this is the convex hull of the square $t=1$, $0\le a,b\le1$, and the point $(1,1,0)$. The square corners are realized by taking $A,B$ each $1$ or $2$ over $\mathbb F_5$, using $B=3$ when both must differ from $1$. The final point uses $A=B=2$.
+
+For three zeros the support is a six-cycle. All proper submatrices have ranks fixed by the support, by elimination at vertices of degree one. Normalize five blocks around the cycle to identities. The total rank is $2d+\rk(I+Z)$ for the last invertible block $Z$. Both ends of the interval occur over $\mathbb F_5$ by setting $Z=-I$ or $I$.
+
+\subsection{Four axes and two graph labels}
+Denote the two labels by $L,H$. Form a bipartite multigraph with the components of $L$ on the left and those of $H$ on the right. For each row used on both sides put an edge joining the corresponding vertices. A row used on just one side gives a single equation on that vertex when the row is retained. There are at most four rows in total.
+
+The only queries requiring discussion retain both labels. Choose any subset of rows. In computing the kernel of the resulting matrix there is a variable of dimension $d$ for each component vertex. A retained edge identifies two variables by an invertible map, absorbing the minus sign in one coefficient. A retained one-sided row sets a variable to zero, killing its whole connected component in this selected graph. Rank is the sum of domain dimensions less the kernel dimension. A component without such a pin that is a tree contributes $d$ to the kernel, including an isolated vertex.
+\begin{itemize}
+\item If the underlying simple graph contains a cycle it is a four-cycle using all four rows. Only its full selection can have a variable contribution. This is the fixed-space dimension of one invertible transport. Both endpoints $0,d$ occur.
+\item If there is only one bundle of parallel edges, the only variable contributions are simultaneous equalizer dimensions for subsets of at most four isomorphisms $G_i$. For a nonempty subset $I$ the equalizer dimension is
+\[
+ 2d-\rk\begin{pmatrix} I_d & -G_i\end{pmatrix}_{i\in I},
+\]
+where the indicated rows of blocks are stacked. Transposition gives exactly the ranks of a family of at most four full graphs on two axes, already handled. Tree edges and pins impose no further conditions, since their transports can be chosen freely.
+\item Two bundles require two edges each and exhaust the rows. If they are disjoint their two fixed-space dimensions are arbitrary in $[0,d]$. If they share a vertex, the simultaneous contribution also uses the dimension $z$ of the intersection of the two fixed spaces there. For dimensions $u,v$ the only restrictions beyond $0\le u,v\le d$ are
+\[
+ \max(0,u+v-d)\le z\le\min(u,v).
+\]
+Choose coordinate subspaces with these dimensions after scaling rational data. An invertible operator identical on such a space and scalar $2$ on a complement over $\mathbb F_5$ has precisely the prescribed fixed space.
+\end{itemize}
+The remaining simple forests have no variable contributions. These cases prove the asserted polyhedrality for actual patterns after conic closure.
+
+\section{Limits and exposure}\label{face}
+We justify that an arbitrary point of the closed all-fields cone satisfying the natural face equations comes from the closed conic hull treated above. This distinction matters when dimensions are unbounded.
+
+Let $N=R\cup C$ and put
+\[
+ \delta=\sum_{i\in R}h(i)-h(R)+h(N)-h(R).
+\]
+It is nonnegative. Any actual table can be replaced by a table with independent spanning axes at cost at most $\delta$ in each rank. Trim the axes successively to complements of their overlaps with the preceding sum, keeping the sum $V_R$ unchanged. Project the whole arrangement onto $V_R$ along a complement of dimension $h(N)-h(R)$. These two operations incur at most the two displayed losses.
+
+For a label $j$ let $K_j$ be the unused axes and set
+\[
+ g_j(J)=h((R\setminus J)j)-h(R\setminus J).
+\]
+With exact axes this is the dimension of the coordinate projection onto $J$. Define $L$ to be the sum over $j$ of the following terms, which are all nonnegative on actual tables with exact axes.
+\begin{align*}
+ &g_j(K_j),\qquad
+ \sum_{J\in\pi_j}g_j(J)+g_j(K_j)-h(j),\\
+ &g_j(J)-g_j(\{i\}),\qquad h(i)-g_j(\{i\})
+    \qquad(J\in\pi_j,\ i\in J).
+\end{align*}
+Vanishing of the first line removes the unused projections and says that the remaining projections split as an internal direct sum. The second line then says that each component projects isomorphically onto every indicated axis.
+
+There is a uniform linear repair estimate even when $L$ is positive. With exact axes, enlarge each label to the direct sum of its projections to the indicated groups and the unused group, then remove the unused group. The rank changes are bounded by the first line summed over labels. On each connected set of axes let $d$ be its largest axis dimension. The difference between any two axis dimensions in the same component of a label is bounded by the sum of their two deficits from $g_j(J)$ in absolute value. Each such deficit is bounded by the corresponding two terms in the second line. Since there are finitely many axes, every required padding to $d$ is bounded by a constant times $L$.
+
+Pad all axes to these common dimensions. For a component of dimension $e=g_j(J)$, use a basis to write its coordinate blocks, truncate or pad the column domain to dimension $d$, and fill every block to an isomorphism. The value $|e-d|$ is bounded by a pattern-dependent multiple of $L$ by the same comparison. Truncation loses at most $(e-d)_+$ ranks per component and each padded or truncated block has deficiency at most
+\[
+ d-g_j(\{i\})+(e-d)_+ .
+\]
+A square matrix of deficiency $u$ can be made invertible by a change of rank $u$, by matching a kernel basis with a complementary image basis. Summing these bounds controls every subset rank by a constant times $L$. This also treats zero dimensions and labels with no components.
+
+Let $\lambda$ be the sum of the absolute coefficients of $L$ as a linear form on rank tables. Then $F=L+(\lambda+1)\delta$ is nonnegative on $\Lr_6$. In fact, after repairing the axes of an actual table to obtain $h'$, we have $F(h)\ge L(h')+\delta(h)$. The two repairs together give a pattern table within $O(F(h))$ in every coordinate, with a constant independent of the field and dimension. Apply the estimate separately to the summands of a conic combination and pass to a limit. Every point of $\Lr_6\cap\ker F$ therefore lies in the closed pattern cone. Every pattern table annihilates $F$. This proves exposure.
+
+There are finitely many patterns on six labels, so the union of finite generating lists generates their joint conic hull. This completes the proof of Theorem~\ref{main}.
+
+\section{Scope and verification}
+The theorem rules out a nonpolyhedral example confined to any of these patterns, even allowing all their conic combinations and limits. It does not apply when a block has intermediate rank or when components of a label have overlapping supports. A general six-tuple need not have any independent spanning subset.
+
+The \repo\ contains the data for Theorem~\ref{thmcorner}. Run \texttt{python3 -B corner.py} with assertions enabled. The earlier full graph enumeration in \cite{blocks} has its own reproduction archive. We reran both its rank check and its envelope check. These computations and the proofs above have not received independent peer review or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{hammer} D. Hammer, A. Romashchenko, A. Shen and N. Vereshchagin,
+\href{https://www.lirmm.fr/~ashen/mathtext/inequal/final.pdf}{\emph{Inequalities for Shannon entropy and Kolmogorov complexity}},
+J. Comput. System Sci. \textbf{60} (2000), 442--464, Section~5.
+\bibitem{blocks} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/5a0694c639830f37e4ad7d813d86d88847e0d4aa/papers/six-variable-linear-rank/archive/Six-rank-blocks.pdf}{\emph{Block ranks and six subspaces}}, research draft, 26 December 2026, pp.~7--10, with \href{https://github.com/jacobalansussman/mathslop/blob/5a0694c639830f37e4ad7d813d86d88847e0d4aa/papers/six-variable-linear-rank/archive/Six-rank-blocks-checks.zip}{certificates}.
+\end{thebibliography}
+\end{document}

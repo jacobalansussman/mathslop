@@ -1,0 +1,192 @@
+\input{head.tex}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\Z}{\mathbb Z}
+\title[Cycle tests and doubling]{How many graph labels force doubling?\\A sharp threshold for cycle tests}
+\author[MathSlop]{MathSlop research notes}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+A mechanism for nonpolyhedral linear rank cones uses invertible operators satisfying $MT=T^2M$. We determine a limitation of encodings by rank tests on cycles of invertible blocks, allowing sparse supports and labels split into disjoint components. With at most eight labels counting axes, such tests can force the relation only with $T=I$. A quantitative version either bounds the distance of $T$ from the identity or supplies a finite amplification keeping every tested defect fixed after normalization and violating doubling by at least half the dimension. Nine labels suffice for the operator relation. The bound concerns this specific class of tests and leaves the six-variable rank cone problem open.
+\end{abstract}
+\maketitle
+\draft
+\section{The question}
+Sun's argument \cite{sun} for nonpolyhedrality in higher dimensions uses a translation $T$ and a multiplier $M$ obeying the Baumslag--Solitar relation
+\begin{equation}\label{bs}
+ MT=T^2 M.
+\end{equation}
+For a seed $S$ preserved by $M$, the multiplier sends the span of its first $j$ translates to the span of the first $j$ even translates. An auxiliary space $P$ with $S\subseteq P$, $T^2P\subseteq P$ and $P\cap TP=0$ then gives two disjoint copies. A family with arbitrarily large seed relative to the failure of these conditions can obstruct polyhedrality. The graph part of the eleven-label construction in \cite[Appendix B]{sun} uses four axes and five graphs. A subsequent note \cite{ten} uses one further label for the two auxiliary spaces together. Here we ask how far the operator part alone can be compressed if its tests use cycles.
+
+\subsection{Input and observable equations}
+Use $r$ coordinate axes of dimension $d>0$ and $c$ further labels, for $r+c$ in all. A label is a sum of components with disjoint row supports. Each component is the image of a copy of $\mathbb F^d$ in its supported rows by invertible blocks $A_{ij}$, with $i$ the row and $j$ the component. Different components have independent inputs. Outside the support the blocks vanish. The incidence graph is bipartite, with one vertex per row and one per component. An edge carries the isomorphism $A_{ij}$ toward the row and its inverse in the reverse direction. The transport of any closed walk is the corresponding product on its base space.
+
+Choose some rows and some whole labels. Drop all component columns that vanish on those rows. Suppose the induced graph is a single cycle with $k$ rows and $k$ component vertices. This is a \emph{cycle test}. The block matrix $B$ on these rows and labels has rank
+\begin{equation}\label{res}
+ \rk B=(k-1)d+\rk(W-(-1)^k\Id),
+\end{equation}
+where $W$ is the transport around the cycle in either direction. Indeed each row equation in the kernel identifies its two inputs by the transport between them with one minus sign. After solving around the cycle only the fixed space of $(-1)^k W$ remains. The rank of $B$ is observed by adding the complementary axes to the selected labels and subtracting their total dimension. A test on a disjoint union of cycles with zero total defect is equivalent to the component tests in the sense of equation \eqref{res}. If two cycles share a selected label, isolating one simply deletes the rows of the others and labels unused by it.
+
+Mark any set of cycle tests and let $\Delta$ be the sum of their excesses in \eqref{res}. The tests prescribe $\Delta=0$. A four-edge cycle is a rectangle. Choose $M,T$ as any two closed-walk transports based at the same vertex. The walks can have arbitrary fixed length and may reuse edges. We count a relation as forced over a field if every assignment of the indicated isomorphisms in every finite dimension with zero test defects satisfies it. An exact assignment must exist to draw the nonvacuous conclusion.
+
+\begin{thm}\label{main}
+Suppose $r+c\le8$. At least one of the following holds for any chosen tests and walks.
+\begin{enumerate}
+\item There is a constant $C$ depending only on the tests and walks such that over every field and for every assignment,
+\[
+ \rk(T-\Id)\le C\Delta+\rk(MT-T^2M).
+\]
+\item There is a fixed positive integer $m$ and a choice of $m$-dimensional permutation matrices on the edges such that replacing each block by its tensor product with the corresponding permutation matrix multiplies each marked defect by $m$ and gives
+\[
+ \rk(M'T'-(T')^2 M')\ge md/2.
+\]
+\end{enumerate}
+Consequently, if the tests force \eqref{bs} over a field admitting an exact assignment, then they also force $T=\Id$ there. With nine labels, rectangles can force \eqref{bs} while permitting $T$ of arbitrarily large order over every field.
+\end{thm}
+
+The amplification preserves the marked defects after normalization. It need not preserve other ranks. In particular, tests of a general matrix of blocks whose support has vertices of degree three are outside this theorem. The result imposes no lower bound on the number of labels for an arbitrary proof of nonpolyhedrality.
+
+\section{The unsigned group}
+Choose trees in the connected components, transporting bases so all tree edges become identity matrices. Give each other edge its own generator and impose the word $W=1$ for each marked cycle, ignoring its scalar sign. Write $G$ for this group. In disconnected graphs use the free product over components. This construction depends on the chosen trees only through changes of generators. It is the fundamental group obtained by filling the indicated cycles in the graph, taken component by component.
+
+\begin{lem}\label{groups}
+For $r+c\le8$, after possibly adding a free factor, $G$ is the free product of a free group with at most one of
+\begin{equation}\label{list}
+ C_2,\quad C_3,\quad\Z^2,\quad
+ K=\langle u,v\mid vuv^{-1}=u^{-1}\rangle,\quad
+ D_\infty=\langle u,v\mid v^2=1,\ vuv^{-1}=u^{-1}\rangle .
+\end{equation}
+\end{lem}
+Section~\ref{enumeration} gives the finite proof. Adding free edges not used by any marked relation merges components by free product or adds free generators. The larger group contains the original factors. This observation permits convenient rectangular normalizations.
+
+\begin{lem}\label{consequence}
+Every group in Lemma~\ref{groups} is residually finite. An element conjugate to its own square is the identity.
+\end{lem}
+\begin{proof}
+For $K$ and $D_\infty$ use coordinates $(a,b)$ with law
+\[
+ (a,b)(a',b')=(a+(-1)^b a',b+b').
+\]
+Here $a\in\Z$ and $b$ belongs to $\Z$ or $\Z/2$, respectively. These normal forms follow by moving the powers of $v$ to the right and checking the displayed law. Reduce the first coordinate modulo large integers and, in $K$, the second modulo large even integers. This separates every nonidentity element in a finite quotient. If an element is conjugate to its square, projection to the second coordinate gives $b=0$. One then needs $2a=\pm a$, giving $a=0$. The abelian cases are immediate.
+
+In a free product a cyclically reduced word of syllable length at least two doubles that length on squaring. Cyclically reduced length is conjugacy invariant, and two nontrivial elements in the same factor conjugate in the product are conjugate in that factor, by reduced normal form. This proves the assertion about squares.
+
+For residual finiteness, send each factor to a finite group in which the finitely many nontrivial syllables of a chosen reduced word survive, using products of separating quotients. Realize the word as a path of distinct points, one step per syllable in application order. For each step add fresh points to make a regular action of its finite factor on a set containing those two endpoints, positioning the endpoints so the syllable gives the requested step. The sets for any one factor are disjoint since consecutive syllables have different factors. Let each factor act trivially on its unused points. This defines a permutation representation of the free product in which the chosen word moves the initial point. Both properties pass to subgroups.
+\end{proof}
+
+\section{Tensoring the branches together}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
+Write $t,m_0$ for the two group words and $w=m_0t m_0^{-1}t^{-2}$. Suppose first that $w=1$ in $G$. Lemma~\ref{consequence} gives $t=1$. Thus in the free group $t$ is a finite product of conjugates of the relators and their inverses. Make the tree basis change on an arbitrary block assignment. Each marked relator is within its rank defect of a scalar sign, by \eqref{res}. The distance $\rk(A-B)$ is bi-invariant on invertible matrices, so multiplication adds at most the sum of the errors. Consequently $\rk(T-\epsilon\Id)\le b\Delta$ for a fixed sign $\epsilon$ and a fixed integer $b$. In every characteristic,
+\[
+ \rk(T^2-\Id)\le 2b\Delta,\qquad
+ \rk(T-\Id)\le \rk(MTM^{-1}-T^2)+\rk(T^2-\Id).
+\]
+This is the first assertion with $C=2b$. There is no assumption that odd cycles have positive sign.
+
+If $w\ne1$, use a finite quotient in which its image has order $k\ge2$. In the regular permutation action on $m$ points all its cycles have length $k$. Assign the corresponding permutation matrices to the free edges and identities to the tree edges. Every unsigned relator gives the identity, so tensoring each original block with its assigned permutation matrix multiplies the defect in \eqref{res} by exactly $m$, even for negative signs. The new commutator word acts by $W_0\otimes Q$, where $W_0=MTM^{-1}T^{-2}$ and $Q$ is the permutation of order $k$ just constructed. A fixed vector on each cycle is determined by a single $d$-vector. Thus the total fixed space has dimension at most $md/k$, proving the stated lower bound. This argument does not require diagonalization.
+
+If the tests force doubling and admit an exact assignment, the second construction would preserve zero defects and violate doubling. Hence the first bound holds and forces $T=\Id$ on all exact assignments.
+\end{proof}
+
+\begin{cor}\label{seed}
+Let $\rho=\rk(MT-T^2M)$ and suppose a uniform estimate $\rho\le b\Delta$ holds on all block assignments over a given field. For $r+c\le8$ there is a constant $b'$ such that every pair of subspaces $S,P$ of the base space satisfies
+\[
+ \dim S\le b'\Delta+\dim S-\dim(S\cap P)+\dim(P\cap TP).
+\]
+\end{cor}
+\begin{proof}
+The first alternative bounds $\rk(T-\Id)$ by $(C+b)\Delta$. Under the second alternative the uniform estimate after amplification gives $d\le2b\Delta$. Finally $\dim P-\dim(P\cap TP)$ is the rank of the map from $P$ to the quotient by $P$ induced by $T-\Id$. This yields the result.
+\end{proof}
+In particular an unbounded seed-to-error ratio in a construction which separately proves the operator estimate from these tests needs at least nine axis and graph labels. If it uses a further, separate label for the markings $S,P$, this requires at least ten labels in total. A proof in which the markings participate in forcing the operator relation has a different hypothesis.
+
+\section{Finite proof of the group classification}\label{enumeration}
+We give the reduction to a small exhaustive calculation in \texttt{cycles.py} in the \repo. A letter represents an edge oriented toward a row, and a negative letter represents its inverse. All statements here concern the unsigned presentation.
+
+\subsection{Rectangles}
+On two rows $i,j$ a rectangle on columns $a,b$ imposes
+\[
+ A_{ia}A_{ja}^{-1}=A_{ib}A_{jb}^{-1}.
+\]
+Thus marked pairs of columns for these rows can be closed under equivalence without altering the presentation. The same applies to rows for fixed columns. Repeat both closures until stable. Every new rectangle uses only edges already present. This argument concerns equality in the presented group and involves no additional rank measurements.
+
+For a complete $r$ by $n$ grid store one partition of the $n$ columns per pair of rows. Represent the partition by the bit set $t_{ij}$ of equivalent pairs in lexicographic order. When adding a row pair $ij$, for each $k$ for which $ik,jk$ have already been assigned, require
+\[
+ t_{ik}\cap t_{jk}\subseteq t_{ij},
+ \qquad t_{ij}\cap (t_{ik}\mathbin{\triangle}t_{jk})=\zero .
+\]
+These are exactly the conditions that avoid a triangle with precisely two marked edges in the other orientation. They are imposed once for each triple. With missing blocks keep only the partition bits on columns where both rows are present. Any partial partition on those columns extends to the others by singletons.
+
+Normalize the first row and column to identity in a complete grid, adjoining any missing edges freely for this purpose. The square-only search may always use the complete grid, as the new edges enter no marked relation. A grid with at most two rows or at most two columns has only identifications after normalization, giving a free group. Up to transposition, padding by free rows and columns reduces the remaining cases with $r+n\le8$ to $3$ by $5$ and $4$ by $4$. The program finds respectively $24\,670$ and $164\,928$ doubly closed labeled patterns. Under independent permutation of rows and columns, with transpose also in the square case, there are 111 and 354 representatives.
+
+\subsection{Longer cycles and split labels}
+When some longer cycle is marked, enumerate the zero masks up to row and column permutations and, for a square grid, transpose. A candidate cycle on $k\ge3$ rows and $k$ columns must have all degrees two on the chosen submatrix and be connected. These conditions are sufficient for an ordinary grid. There are 13 masks supporting such a cycle in size $3$ by $5$ and 24 in size $4$ by $4$. Each mask is combined with all permitted rectangle partitions and all nonempty subsets of the longer cycles. Padding here uses absent entries so that induced cycles remain induced.
+
+For split labels remove singleton components and rows of degree at most one iteratively. They cannot appear in a marked cycle. Forgetting a restriction from a removed sibling merely enlarges the set of possible markings, which is harmless for exhaustion. A label with no surviving components may be retained as an empty label. If the number $n$ of surviving components is at most the number $c$ of labels, forget the grouping and use the ordinary calculation just described. When $n>c$, at least four rows and two labels are necessary. After padding by empty labels the only cases are
+\[
+ (r,c)=(4,4),\ (5,3),\ (6,2).
+\]
+Each label is a partition of a subset of the rows into parts of size at least two. Generate these by taking all partitions of the row set and dropping singleton parts. Sort the labels and identify row permutations. At least two incidences are required in every row. The three searches give $105,151,17$ supports, respectively.
+
+In the expanded incidence matrix take all rectangular markings as before. For longer cycles retain only those where every unused component of every selected label misses all the selected rows. This condition is automatic on rectangles by disjointness of the components of a label. Take every subset of the retained longer cycles, including the empty subset. This accounts also for cycles using multiple components of the same label. We have used upper bounds on the set of markings throughout, so duplicate presentations do not affect the conclusion.
+
+\begin{table}[ht]
+\centering\small
+\caption{Presentation counts after the stated reductions. A column names the possible extra factor beyond a free group.}\label{counts}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Family & Total & Free & $C_2$ & $C_3$ & $\Z^2$ & $K$ & $D_\infty$\\\midrule
+Rectangles $3,5$ &111&108&3&0&0&0&0\\
+Rectangles $4,4$ &354&331&19&1&2&1&0\\
+Longer $3,5$ &282&282&0&0&0&0&0\\
+Longer $4,4$ &1974&1973&0&0&1&0&0\\
+Split $4,4$ &19961&19818&140&0&0&1&1\\
+Split $5,3$ &8471&8300&171&0&0&0&0\\
+Split $6,2$ &342&342&0&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Checking the residual presentations}
+Freely and cyclically reduce each relator. If a generator appears exactly once in any one relator, solve that relator for the generator, remove the relator and substitute throughout. This is an isomorphism of presentations. Repeat, keeping unused generators as free factors. The program checks the following exhaustive list of residual forms up to renaming. Capital letters here denote words in free generators.
+\begin{itemize}
+\item The empty set gives a free group. A lone square of a product of distinct signed generators gives $C_2$ up to a free factor, since the product may be made a basis element. The only cube is a cube of a single generator.
+\item The commuting cases give $[X,c]$ with $X$ a single independent letter or $a^{-1}b$. The inverting cases have relator $a^{-1}b^{-1}a^{-1}b$ or $Xc^{-1}X^{-1}d^{-1}c^{-1}d$, with $X=a^{-1}b$. The latter conjugates $c$ to $c^{-1}$ by $dX$. These basis changes are invertible by solving for a letter appearing once.
+\item The only two-relator case has $X=a^{-1}b$ and relators
+\[
+ (Xc)^2,\qquad Xd^{-1}X^{-1}c^{-1}d^{-1}c.
+\]
+Use $v=Xc$ and $u=Xd^{-1}X^{-1}$ in place of $c,d$. The second relator becomes $uv^{-1}uv$, giving $D_\infty$ with the first relation.
+\end{itemize}
+The program rejects any residual form outside the list. Table~\ref{counts} records the exact counts, proving Lemma~\ref{groups}.
+
+\section{Nine labels}
+We include a short realization of the matching upper bound. Four axes and five graph columns were already used for doubling in \cite{sun,ten}. The array below exhibits the eleven rectangle comparisons in a normalized chart. Rows and columns start at zero. The first row and column are identities by changes of bases. Leave entries $A_{11}=M$ and $A_{22}=T$ free. Write $t=T^{-1}$. The desired table is
+\[
+\begin{pmatrix}
+ \Id & \Id & \Id & \Id & \Id\\
+ \Id & M   & \Id & Mt  & t\\
+ \Id & M   & T   & M   & T\\
+ \Id & T   & T   & \Id & \Id
+\end{pmatrix}.
+\]
+An instruction $(i,j;k,l)$ marks the rectangle imposing
+$A_{ij}=A_{il}A_{kl}^{-1}A_{kj}$. Use the following order.
+\begin{align*}
+ &(3,4;0,0),\ (3,3;0,0),\ (3,2;2,0),\ (3,1;0,2),\ (2,4;0,2),\\
+ &(2,1;1,0),\ (2,3;0,1),\ (1,2;0,0),\ (1,4;3,2),\ (1,3;3,1),\\
+ &(1,3;2,4).
+\end{align*}
+The first ten determine the displayed entries. The last gives $Mt=t^2M$, equivalent to \eqref{bs}. Moreover the error in \eqref{bs} is bounded by a fixed multiple of the sum of the eleven rank defects. Indeed replace entries successively by their target words. At each step the new error is at most that rectangle defect plus the three errors already incurred in its parents, by bi-invariance of rank distance. Use both expressions for $A_{13}$ and multiply the final comparison on the left by $T^2$ and on the right by $T$.
+
+For every odd $n>1$, on the basis indexed by $\Z/n\Z$ let $T e_i=e_{i+1}$ and $M e_i=e_{2i}$. These are permutations over any field satisfying \eqref{bs} with $T$ of order $n$. This completes Theorem~\ref{main}.
+
+\subsection*{What the threshold measures}
+The obstruction survives arbitrary reuse of a transport along different branches. The finite quotient acts on every edge at once, so all selected cycle equations survive together. More general block rank tests, restrictions on kernels of partial maps, and auxiliary subspaces used directly in testing the relation are not covered. In particular, this calculation does not resolve polyhedrality of the full cone on six subspaces.
+
+The \repo\ includes \texttt{cycles.py}, a standard-library checker for the classification and the eleven comparisons. The proof is computer-assisted and has not been independently reviewed or formally verified.
+
+\begin{thebibliography}{9}
+\bibitem{sun} H. Sun, \emph{Linear rank cones are not polyhedral}, \href{https://arxiv.org/abs/2612.07556}{arXiv:2612.07556}, 2026, especially Sections~5 and~9 and Appendix~B.
+\bibitem{ten} Agentic Information Theory, \href{https://www.gokhanmergen.com/agentic-information-theory/papers/linear-rank-entropy-region-n6.html}{\emph{Non-semialgebraicity of the ten-variable linear rank cone and the exact joint parity--seed trade-off}}, research note, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,11 @@
+One zero block. Dimension 7, 30 facets, 36 extreme rays.
+All 36 realized by 2 x 2 blocks over GF(5). Both primal orders and dual enumeration agree.
+Family total free C2 C3 Z^2 Klein Dinf
+R35 111 108 3 0 0 0 0
+L35 282 282 0 0 0 0 0
+R44 354 331 19 1 2 1 0
+L44 1974 1973 0 0 1 0 0
+S44 19961 19818 140 0 1 1 1
+S53 8471 8300 171 0 0 0 0
+S62 342 342 0 0 0 0 0
+Nine labels. Eleven rectangles leave MT = T^2 M. Odd-cycle examples checked through 99.

@@ -47,3 +47,13 @@ With at most three free labels the remaining interior has no two composable stri
 [Compiled manuscript](../../six-variable-linear-rank/branches/Branch-Compatibility.pdf) · [Exact enumeration](../../six-variable-linear-rank/branches/)
 
 A shared quotient closes the remaining gap for the cyclic section. Intersect the three alternating spaces on each side, sum the two intersections, and quotient every label by that same sum. Each mixed subset then loses precisely the dimension of the sum. The resulting correction gives four cuts under reflection and duality. Each can fail when the other three hold. With the ordered tests for the table and its dual, these four cuts are sufficient on the cyclic section. Exact double description and finite-field realizations give 169 facets and 157 extreme rays there. The proof of sufficiency uses the finite list of constructions. No unrestricted bound on the required quotient operations follows.
+
+## Coupling all cycle tests · 27 December 2026
+
+[Cycle-Tests.pdf](../../six-variable-linear-rank/sparse-graphs/Cycle-Tests.pdf) · [Sparse-Six.pdf](../../six-variable-linear-rank/sparse-graphs/Sparse-Six.pdf) · [Source and replay](../../six-variable-linear-rank/sparse-graphs/)
+
+A transport may be reused on many branches. To test whether all the branches force $MT=T^2M$, impose the marked cycle relations in one group, omitting the scalar signs. If the word $MTM^{-1}T^{-2}$ survives in a finite quotient, tensor **every edge simultaneously** with the corresponding permutation matrix from the regular action. This preserves every marked cycle defect after normalization and makes the relative error in doubling at least one half. It need not preserve ranks of more general block matrices.
+
+For at most eight labels, including the axes, the enumeration shows that the unsigned groups are residually finite and only the identity is conjugate to its square. Thus if the doubling word vanishes, a finite product of conjugates of the relators controls the rank distance of $T$ from a scalar sign. Doubling then controls its distance from the identity. The nine-label construction reaches the threshold for this particular forcing problem. This does not bound the number of labels required by other mechanisms.
+
+For a complementary positive result on six labels, the sparse graph paper compares the projected spaces of each label on disjoint sets of axes. Their joint dimension defect controls the cost of splitting the label, while the individual deficits control simultaneous repairs to isomorphisms. The bound is uniform in the field and dimension, so the resulting polyhedral descriptions extend to the corresponding exposed faces of the closed cone.

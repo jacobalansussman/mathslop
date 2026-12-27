@@ -4,6 +4,12 @@
 
 These are AI-assisted research drafts. No complete decision on polyhedrality is claimed. The proofs and priority of individual results are open to review.
 
+## Sparse graphs and cycle tests · 27 December 2026
+
+[Sparse graphs (PDF)](sparse-graphs/Sparse-Six.pdf) · [Cycle tests (PDF)](sparse-graphs/Cycle-Tests.pdf) · [AMS-LaTeX and exact checks](sparse-graphs/) · [Review bundle](sparse-graphs/Sparse-graphs-review.zip)
+
+Every fixed pattern of independent spanning axes and graph components with disjoint supports within a label and invertible nonzero blocks gives an exposed rational polyhedral face on six labels. The three-by-three case with one missing block has **30 facets and 36 rays**. The second paper gives a sharp nine-label threshold for forcing nontrivial doubling by induced cycle tests in this model, counting the axes. More general block ranks and subspaces without spanning axes remain outside the argument.
+
 ## Complete cyclic section · 27 December 2026
 
 [Full paper (PDF)](branches/Branch-Compatibility.pdf) · [LaTeX source](branches/Branch-Compatibility.tex) · [Facet and ray data](branches/finalcone.json) · [Review bundle](branches/Branch-Compatibility-review.zip)
