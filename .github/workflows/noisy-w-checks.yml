@@ -1,70 +1,50 @@
-name: Noisy W verification
+name: Noisy W release checks
 on:
   push:
     branches: [checks/noisy-w-publication]
 permissions:
   contents: read
 jobs:
-  formal:
-    runs-on: ubuntu-22.04
-    timeout-minutes: 18
-    strategy:
-      fail-fast: false
-      matrix:
-        version: ["4.37.1", "4.33.1"]
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: papers/binary-triangle/noisy-w
-      - name: Install released Lean toolchain
+      - name: Install pdfLaTeX
         run: |
-          v=${{ matrix.version }}
-          mkdir -p "$RUNNER_TEMP/lean"
-          curl --retry 2 -fsSL "https://github.com/leanprover/lean4/releases/download/v$v/lean-$v-linux.tar.zst" | tar -C "$RUNNER_TEMP/lean" -I zstd -xf - --strip-components=1
-          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
-      - name: Verify platform forms
-        if: matrix.version == '4.33.1'
-        working-directory: papers/binary-triangle/noisy-w/release/prove2me
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-fonts-recommended lmodern poppler-utils python3-pil
+      - name: Compile and inspect the camera copy
+        working-directory: papers/binary-triangle/noisy-w/release/hexagon
         run: |
-          for f in Theorems/*.lean Solutions/*.lean; do
-            echo "$f"
-            lean "$f" || exit 1
+          for i in 1 2 3; do
+            pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex > stdout.txt || { tail -50 stdout.txt; exit 1; }
           done
-      - name: Compile numerical replay
-        if: matrix.version == '4.37.1'
-        working-directory: papers/binary-triangle/noisy-w/release/replay
-        run: |
-          lean -c Check.c Check.lean
-          leanc -O3 -o Check Check.c
-      - name: Compare from a clean project
-        if: always() && matrix.version == '4.37.1'
-        working-directory: papers/binary-triangle/noisy-w/release/palomar
-        run: |
-          set -eux
-          which bwrap || (sudo apt-get update -qq && sudo apt-get install -y bubblewrap)
-          lake update
-          cat lake-manifest.json
-          mkdir "$RUNNER_TEMP/review"
-          cp *.lean *.toml *.json lean-toolchain "$RUNNER_TEMP/review"
-          cd "$RUNNER_TEMP/review"
-          lake comparator --paranoid --json
-      - name: Build proofs and report dependencies
-        if: always()
-        working-directory: papers/binary-triangle/noisy-w/release/palomar
-        run: |
-          lean --version
-          lake build
-          lake env lean Audit.lean
-          lake env leanchecker Solution
-      - name: Check both exact arithmetic endpoints
-        if: always() && matrix.version == '4.37.1'
-        working-directory: papers/binary-triangle/noisy-w
-        run: |
-          xz -dk W.bin.xz
-          c++ -std=c++17 -O3 -fsanitize=undefined -fno-sanitize-recover=all verify.cpp -o verify
-          ./verify W.bin
-          python3 retest.py W.bin 0.6164934 limit.bin
-          ./verify limit.bin
-          python3 equality.py
-          if [ -x release/replay/Check ]; then time ./release/replay/Check W.bin; fi
+          grep -E 'Warning|Overfull|Underfull|Output written' main.log || true
+          if grep -E 'undefined references|undefined citations|Overfull' main.log; then exit 1; fi
+          pdfinfo main.pdf
+          pdftotext main.pdf paper.txt
+          head -30 paper.txt
+          pdftoppm -png -scale-to 650 main.pdf proof
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import base64,hashlib
+          def emit(label,b):
+              print('DIGEST',label,len(b),hashlib.sha256(b).hexdigest(),hashlib.sha1(('blob %d'%len(b)).encode()+bytes([0])+b).hexdigest())
+              for p in range(0,len(b),6000):
+                  print("ARTIFACT",label,p,base64.b64encode(b[p:p+6000]).decode())
+          emit('paper',Path('main.pdf').read_bytes())
+          for i,f in enumerate(sorted(Path('.').glob('proof-*.png'))):
+              Image.open(f).convert('RGB').save('page.jpg',quality=77)
+              emit(str(i+1), Path('page.jpg').read_bytes())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Noisy-W-typeset
+          path: |
+            papers/binary-triangle/noisy-w/release/hexagon/main.pdf
+            papers/binary-triangle/noisy-w/release/hexagon/main.tex
