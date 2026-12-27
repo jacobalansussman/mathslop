@@ -1,0 +1,34 @@
+{
+  "loss": [
+    "Rank lost in a composition",
+    "Let $X:U\\to V$ and $Z:V\\to W$ be linear maps over a field with $V$ finite dimensional. Then\n$$\\operatorname{rank}(ZX)+\\dim(\\operatorname{im} X\\cap\\ker Z)=\\operatorname{rank}X.$$\nThis isolates exactly the subspace lost on passing through the second map."
+  ],
+  "kernelCopies": [
+    "Nullity of a family of copies",
+    "Let $Z:V\\to W$ be linear over a field with $V$ finite dimensional, and let $I$ be a finite index set. Write $Z^{[I]}:V^I\\to W^I$ for the coordinatewise map. Then\n$$\\dim\\ker Z^{[I]}=|I|\\dim\\ker Z.$$\nThe identity compares the same obstruction seen with different numbers of coordinates."
+  ],
+  "twoOrders": [
+    "Rank loss in two orders of composition",
+    "Let $Z:V\\to W$ be linear over a field with $V$ finite dimensional. For finite sets $I,J$, write $Z^{[I]}$ for the coordinatewise action. Take linear maps $A:U\\to V^I$ and $B:Y\\to V^J$. Write $r$ for rank. Then\n$$|I|\\big(r(B)-r(Z^{[J]}B)\\big)\\le |J|\\big(|I|\\dim V-r(Z^{[I]}A)\\big).$$\nThis controls the loss in one order by the unused dimension in another."
+  ],
+  "saturation": [
+    "Full intermediate rank prevents loss in a second composition",
+    "Over a field let $Z:V\\to W$, $A:U\\to V^I$ and $B:Y\\to V^J$ be linear, with $V$ finite dimensional, $I,J$ finite and $I$ nonempty. Let $Z^{[I]}$ act coordinatewise and write $r$ for rank. Then\n$$r(Z^{[I]}A)=|I|\\dim V\\ \\Longrightarrow\\ r(Z^{[J]}B)=r(B).$$\nThis is the zero-defect case of the comparison for two orders."
+  ],
+  "reshapedRank": [
+    "Rank of independently repeated maps after reshaping",
+    "Over a field let $X:U\\to L$ be linear with $U$ finite dimensional. Let $F,E$ be finite sets, $V$ a vector space, and $\\sigma:L^F\\to V^E$ a linear isomorphism. With $X^{[F]}$ acting coordinatewise,\n$$\\operatorname{rank}(\\sigma X^{[F]})=|F|\\operatorname{rank}X.$$\nThis describes the intermediate rank before applying the shared second map."
+  ],
+  "routeBound": [
+    "Quantitative rank transfer after reshaping",
+    "Over a field let $X:U\\to L$, $Z:V\\to W$ and $A:Y\\to V^I$ be linear with $U,V$ finite dimensional. Take finite sets $F,E,I$ and an isomorphism $\\sigma:L^F\\to V^E$. Superscripts in brackets denote coordinatewise copies and $r$ denotes rank. Then\n$$|I|\\big(|F|r(X)-r(Z^{[E]}\\sigma X^{[F]})\\big)\\le |E|\\big(|I|\\dim V-r(Z^{[I]}A)\\big).$$\nIn two flattenings of a tensor, this compares the rank defect across different choices of spectator indices."
+  ],
+  "oneMinimum": [
+    "Exact alternate rank at full intermediate rank",
+    "Over a field take $X:U\\to L$, $Z:V\\to W$ and $A:Y\\to V^I$ linear with $U,V$ finite dimensional. Let $I,E,F$ be finite sets with $I$ nonempty, and $\\sigma:L^F\\to V^E$ an isomorphism. Bracketed superscripts indicate coordinatewise copies. Writing $r$ for rank, we have\n$$r(Z^{[I]}A)=|I|\\dim V\\ \\Longrightarrow\\ r(Z^{[E]}\\sigma X^{[F]})=|F|r(X).$$\nThis supplies the linear algebra for a minimal intermediate dimension in a six-party rank factorization."
+  ],
+  "sharpBound": [
+    "Disjoint products at the full-pair threshold",
+    "For nonnegative integers $n,a,b,c,d$, we have\n$$n^6\\le abcd\\ \\Longrightarrow\\ n^3\\le ab\\ \\text{or}\\ n^3\\le cd.$$\nFor the two disjoint pairs of transversal ranks this is the numerical step bounding the smaller comparison. It does not provide the product hypothesis."
+  ]
+}
