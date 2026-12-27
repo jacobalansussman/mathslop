@@ -1,0 +1,10 @@
+F2^3 subspaces, ordered quintuples: 16 1048576
+failure without guard 1 49988
+failure without guard 2 32019
+strict 22037
+valid 412359
+Origin-only sign fails at translated base (0,0,-1): +1
+Positive steps alone: -xyz passes the sign test but cannot cancel +1
+Translated subdivisions: 30375 passed. Wrong unshifted sums detected: 30225
+An extra four dimensions in degree -2 reverse the naive Euler bound.
+Convolution-as-guard rejected at all 100 dyadic scales.

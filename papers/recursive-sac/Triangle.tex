@@ -42,16 +42,16 @@
 \newcommand{\thickbar}{\par\smallskip\noindent{\color{pine}\rule{\linewidth}{.65pt}}\par\smallskip}
 \title[Cycle traces in synthetic arithmetic Riemann--Roch]{\color{MARINE}The triangle term in synthetic arithmetic\\ Riemann--Roch}
 \author[MathSlop \quad $\cdot$ \quad Proof draft]{MathSlop \quad $\cdot$ \quad Recursive SAC, I}
-\date{27 December 2026 \quad $\cdot$ \quad Version 1 \quad $\cdot$ \quad AI-assisted proof draft}
+\date{27 December 2026 \quad $\cdot$ \quad Version 2 \quad $\cdot$ \quad AI-assisted proof draft}
 \begin{document}
 \begin{abstract}
-The forest formula for synthetic arithmetic cohomology leaves a constant on a triangle. We derive a candidate resolution from the published frame axioms. The additional term is the negative real trace of a product of three Fourier matrices, summed over the Artin zeros. Even for effective seams of equal energy and zero adjusted widths, the answer can have either sign or vanish. The main step compares an iterated restriction along a path with a pin on its last vertex. Subdivision and the polarized explicit formula then give a one-sided inequality. Positive interpolation forces equality. A second induction gives a formula on arbitrary finite graphs by summing over disjoint edges and cycles.
+The forest formula for synthetic arithmetic cohomology leaves a constant on a triangle. We derive a candidate resolution from the published frame axioms. The additional term is the negative real trace of a product of three Fourier matrices, summed over the Artin zeros. Even for effective seams of equal energy and zero adjusted widths, the answer can have either sign or vanish. The main step compares an iterated restriction along a path with a pin on its last vertex. Subdivision and the polarized explicit formula then give a one-sided inequality. Positive interpolation forces equality. A second induction gives a formula on arbitrary finite graphs by summing over disjoint edges and cycles. Lean checks a conditional three-axis reduction. Constructing its arithmetic inputs remains open in the formal development.
 \end{abstract}
 \maketitle
 \section{The three-axis question}\label{sec:one}
-In \cite{SAC}, the \src{859}{discussion following the main Riemann--Roch theorem} and the \src{9459}{end of \S13.9} ask for the part of the Euler characteristic that unary changes cannot see. We work with the individual real-width frames of that paper and take its results as inputs. This is a proposed proof for review. There is no claim of independent formal verification.
+In \cite{SAC}, the \src{859}{discussion following the main Riemann--Roch theorem} and the \src{9459}{end of \S13.9} ask for the part of the Euler characteristic that unary changes cannot see. We work with the individual real-width frames of that paper and take its results as inputs. This is a proposed proof for review. The companion Lean development checks a conditional reduction on the source's twist and slot types. Section~\ref{sec:verification} states the remaining hypotheses. The spectral and arithmetic instances are still paper arguments.
 
-Fix a common finite Galois level with group $G$. Give $Z=\R\times G$ product Haar measure $dx=dt\,dg$, with $G$ of mass one. A signed seam $p_{ij}(x)$ uses the relative label $x_i x_j^{-1}$ and units of the first vertex. Write
+Fix a common totally imaginary finite Galois level with group $G$. Give $Z=\R\times G$ product Haar measure $dx=dt\,dg$, with $G$ of mass one. A signed seam $p_{ij}(x)$ uses the relative label $x_i x_j^{-1}$ and units of the first vertex. Write
 \[
  \mu(p)=\int_Z p(x)\,dx,\qquad
  \nu(p)=\int_Z e^t p(x)\,dx .
@@ -112,7 +112,12 @@ Indeed the spectral sequence in the internal degree has one row. All objects use
 \begin{equation}\label{eq:guard}
  I_g(T)\ \subseteq\ I_a(T)+I_b(T).
 \end{equation}
-This follows by passing through the source quotient in \eqref{eq:quot}. We only compose inclusions at the same top twist.
+For clarity, let $\pi_L$ be the natural map $H^0R\to H^0K_LR$ induced by the empty subset in the slot complex. At the top it is the quotient in \eqref{eq:quot}. For the increase $\iota_g$ ending at $T$, naturality gives
+\[
+  \pi_{a,b}(T)\,\Gamma(\iota_g)
+      = H^0K_{a,b}R(\iota_g)\,\pi_{a,b}(T-g)=0 .
+\]
+Only the target needs the quotient presentation. We only compose inclusions at the same top twist.
 \item For two incident compact edges, \src{5807}{Rule 4} gives a guard on their other endpoints if its thickness covers the sum wherever both edges are positive, in common units. For two disjoint compact cuts on the same pair, \src{5796}{Rule 3} gives a guard by a pin on the second endpoint subject to the \src{2491}{local costs}. A pin is a nonnegative finite choice of durations at places. Its mass is their sum weighted by local degrees as in \src{1068}{\S3.1}.
 \end{enumerate}
 
@@ -191,7 +196,9 @@ With the preceding choices, writing $L=(a_1,\ldots,a_{k-1})$, one has
 \end{equation}
 \end{lemma}
 \begin{proof}
-The path and the off-path marks form a forest of cuts. Its slot has only degree zero at $T$ and $T-c$ when all corners are wide. Taking the last cone leaves at most degrees $-1,0$. This gives the first inequality, including the sign of the possible excess intersection. For the second, add $\sum_{a\in S,L} I_a(T)$ to both sides of \eqref{eq:ideal} and pass to quotients by \eqref{eq:quot}. The marked path with $P$ is a forest of cuts, proving the equality. This argument needs no regularity of the closed cycle.
+The path and the off-path marks form a forest of cuts. Its slot has only degree zero at $T$ and $T-c$ when all corners are wide. Taking the last cone leaves at most degrees $-1,0$. This gives the first inequality, including the sign of the possible excess intersection. For the second, add $\sum_{a\in S,L} I_a(T)$ to both sides of \eqref{eq:ideal} and pass to quotients by \eqref{eq:quot}. The marked path with $P$ is a forest of cuts, proving the equality. No length of an arbitrary ambient subobject has been taken here. The two quotients are cokernels of maps from finite sums of wide sections to another wide section. Both lie in the full abelian subcategory of \src{8090}{the length hypothesis}. Its inclusion is exact, so the induced epimorphism has kernel there too and length is monotone. This argument needs no regularity of the closed cycle.
+
+Equivalently, write $\pi$ for the closed-slot quotient at $T$. Since $\pi$ kills the path increases, it factors through the quotient by the two successive edges. The first guard then forces $\pi$ to kill the composite increase. Repeat with each successive edge. As $\pi$ also kills $c$, the last guard forces $\pi$ to kill $P$. Hence $\pi$ factors through the pinned quotient. This proves the direction of the epimorphism directly and is the argument used in Lean for the triangle.
 \end{proof}
 
 \subsection{Subdivision}
@@ -209,7 +216,14 @@ for the small pieces. Suppose also that the mixed cycle difference on the left i
        \Delta_{a_1}\cdots\Delta_{a_{k-1}}\Delta_c\,\chi_S(D)
        \ \le\ B\,J(\fullpath,c).
 \end{equation}
-Indeed, partition each path increment by color and a smooth partition of unity in time, then divide into equal parts until the height bound holds. Telescope each difference using $\Delta_{u+v}h(D)=\Delta_u h(D)+\Delta_v h(D+u)$. Each resulting term is at a translated base and can be compared at the requisite wide top. Integrate \eqref{eq:tiny} against the product of its pieces. The error after summation is $o(1)B\prod_i\mu(a_i)$ with the original increments. Fubini identifies the remaining integral with \eqref{eq:kernel}. The proof used only compact increments. In particular, it required no uniform estimate on the widths needed on the path.
+We make the quantifiers explicit. Fix the original increments and an error tolerance $\epsilon>0$. Choose the mesh so the uniform upper error in \eqref{eq:tiny} is at most $\epsilon$. In one cell write $a'_i$ for its pieces and $P'$ for its pin. Integrating the pointwise bound, including the place weights, gives
+\begin{equation}\label{eq:tile}
+ \mass(P')\prod_i\mu(a'_i)
+ \le J(a'_1*\cdots*a'_{k-1},c)+\epsilon\prod_i\mu(a'_i).
+\end{equation}
+In particular the tolerance is charged in proportion to the product mass. No bound on the number of cells in terms of $\epsilon$ is needed.
+
+To construct the cells, partition each path increment by color and a smooth partition of unity in time, then divide into equal parts until the height bound holds. Telescope each difference using $\Delta_{u+v}h(D)=\Delta_u h(D)+\Delta_v h(D+u)$. Each resulting term is at a translated base and can be compared at the requisite wide top. Sum \eqref{eq:tile}. The error is at most $\epsilon B\prod_i\mu(a_i)$ with the original increments. The integrals sum to $BJ(\fullpath,c)$ by multilinearity and Fubini. Let $\epsilon$ decrease to zero. The proof used only compact increments. In particular, it required no uniform estimate on the widths needed on the path.
 
 \section{The triangle proof}\label{sec:triangle}
 
@@ -238,7 +252,7 @@ For smooth compact effective $a,b,c$ on $12,23,13$ satisfying \eqref{eq:sep}, at
 \]
 \end{lemma}
 \begin{proof}
-Take $P$ on vertex $3$. The unary difference is
+Take $P$ on vertex $3$. There are two ways to compute the pinned value. In the Lean interface, mark $3$, attach $2$ to $3$ and then $1$ to $2$. Each attachment contributes its first-endpoint mass, since compact time support is bounded above. Directly from the paper's deletion formula the unary difference is
 $\Delta_P\chi=\lambda\mass(P)(w_1w_2-E_{12})$. Following with $\Delta_a\Delta_b$ gives $\lambda\mass(P)\mu(a)\mu(b)$ because $b$ changes only $w_2$ in this minor. This verifies \eqref{eq:pinneeded}. The mixed cycle difference of $\M$ comes only from $w_1w_2w_3$ and equals
 \[
  \mu(a)\mu(b)\nu(c)+\nu(a)\nu(b)\mu(c).
@@ -246,30 +260,30 @@ $\Delta_P\chi=\lambda\mass(P)(w_1w_2-E_{12})$. Following with $\Delta_a\Delta_b$
 It is independent of unary data, as is the difference of $\chi-\lambda\M$. By trilinearity the difference of $\TT_{123}$ is the trace in \eqref{eq:J} for $a*b,c$. Thus \eqref{eq:upper} gives the claimed sign.
 \end{proof}
 
-\subsection{A one-edge completion argument}
-
-We record the last step independently, since it will also close longer cycles. All seams off the chosen cycle are fixed. We require the following two properties of a function $F$ of its $k$ signed seams.
+\subsection{Completion with fixed half-lines}
+All seams off the chosen cycle are fixed. For each of the $k-1$ forward edges use only nonzero smooth compact effective increments supported on $[1,\infty)$. For the closing edge use only those supported on $(-\infty,-1]$. These choices give separation at least $k$ in \eqref{eq:sep}. There are no support restrictions on the base. Consider the following two properties of a real function $F$ of the $k$ signed seams.
 \begin{enumerate}
-\item[(i)] $F$ tends to zero whenever one packet has representatives tending to zero in \eqref{eq:norm} and the others have bounded representatives in that norm.
-\item[(ii)] At every signed base the full mixed difference of $F$ is nonpositive for all smooth compact effective increments satisfying \eqref{eq:sep}.
+\item[(i)] With all other seams \emph{fixed}, $F$ tends to zero if a single packet has representatives tending to zero in \eqref{eq:norm}.
+\item[(ii)] At every signed base the full mixed difference of $F$ is nonpositive for increments in the indicated half-lines.
 \end{enumerate}
 \begin{lemma}[Completion]\label{lem:completion}
 Properties \textup{(i)} and \textup{(ii)} imply $F=0$.
 \end{lemma}
 \begin{proof}
-By \src{2283}{positive interpolation}, any packet of a signed seam has an effective representative supported on any prescribed right half-line, with balanced decay exponent $1$. Smooth compact truncations leave errors represented by the discarded balanced tails, tending to zero in \eqref{eq:norm}. We can use the same facts for the negative packet.
+First construct cancelling increments. At any signed seam $p$, choose an effective seam of packet $-A(p)$ on its prescribed half-line by \src{2283}{positive interpolation}. Apply it to the negative balanced function with output decay rate $1$, then remove the balancing factor. Use the support sets from the \src{8689}{allowance proof}. Truncate the balanced output by translates of a fixed smooth cutoff, one on the retained side and zero beyond a unit transition. The discarded tail and its derivatives through order $j$ have weighted norm $O_p(e^{-(1-\eta)N})$ when the cutoff starts at distance $N$ from zero. Thus there are allowed increments $u_N$ with $p+u_N$ small in packet. For a zero interpolant add a fixed nonzero bump of amplitude $1/N$ in the indicated half-line. Applying the construction at $-p$ and negating the residual representative similarly gives $v_N$ with $p-v_N$ small in packet. None of these assertions requires the original masses to be small.
 
-Fix separated increments and their base. Let $p$ denote the base on the closing edge, $c$ its increment. Choose effective $U,V$ supported far to the right of the time sum of the path, with packets $A(p)$ and $-A(p+c)$ respectively. For compact truncations $U_N,V_N$, take three successive closing steps
+Fix all path bases and all allowed path increments. Let $H(z)$ be the mixed path difference of $F$ as a function of the closing seam $z$. By (ii), using the two cancelling sequences on the closing edge,
 \[
-        p-U_N\ \longrightarrow\ p\ \longrightarrow\ p+c\
-                       \longrightarrow\ p+c+V_N .
+                   H(z+u_N)\le H(z)\le H(z-v_N).
 \]
-Let $D_L$ denote the product of the $k-1$ path differences. Each of the three changes of $D_LF$ is nonpositive by (ii). At both outer ends $D_LF$ tends to zero by (i) applied to its finitely many values, since the closing packets are signed tails. The fixed middle change is therefore zero. This proves equality for \emph{all} separated increments at \emph{every} signed base.
+The right inequality applies (ii) at $z-v_N$. Both outside terms tend to zero by (i), applied to the finitely many fixed path corners. Hence every such path difference vanishes at every $z$.
 
-Now begin at an arbitrary tuple of signed seams $p_i$. For each path edge choose a compact effective increment $a_i$ by truncating an interpolant for $-A(p_i)$ so that the packet left over has a representative of norm at most $\epsilon$. After those supports are fixed, choose the closing interpolant for the negative closing packet to the right of their time sum plus one. Truncate it sufficiently far to reach the same accuracy. The supports satisfy \eqref{eq:sep}. The cost of this last interpolation need not be uniform in $\epsilon$.
-
-In the alternating cube for the resulting mixed difference every corner except the original has at least one small packet. All other packets at such a corner are either unchanged or small. By (i), every one of those terms tends to zero. The mixed difference is exactly zero, so the original value is zero too.
+Now omit the last path difference, and denote the shorter difference by $G(y)$ as a function of that last path seam. The equality just proved gives $G(y)=G(y+u_N)$, whose right side tends to zero by (i). Remove each remaining difference in turn. At the end the function itself vanishes. Only the closing seam required both directions of cancellation.
 \end{proof}
+
+\begin{remark}
+At the origin alone a sign test would miss $F(x,y,z)=-(xyz)^2$ on scalar inputs. Its mixed difference at zero is nonpositive for all increments, yet unit increments at $(0,0,-1)$ give $+1$. Also, positive scalar steps alone cannot cancel every signed base. The function $-xyz$ vanishes on all coordinate planes and passes the mixed sign test for all positive steps everywhere. The freedom to interpolate a negative \emph{packet} with an effective seam is essential to this argument.
+\end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:triangle}]
 Lemmas~\ref{lem:trianglebound} and \ref{lem:triineq} give (i) and (ii). Apply Lemma~\ref{lem:completion}.
@@ -346,13 +360,13 @@ Under both induction hypotheses, property \textup{(i)} of Lemma~\ref{lem:complet
 \begin{proof}
 Let $p$ be the small side. Choose effective seams $u_+$ and $u_-$ with packets $A(p)$ and $-A(p)$ respectively. By \src{2283}{positive interpolation} on a fixed half-line, using output rate $1$ and the small balanced representative as input, both masses of both seams tend to zero. They may be taken on $t\le0$, so the \src{6552}{one-sided forest variant} applies using \src{6268}{one-sided propagation} with the first endpoint as child.
 
-By Lemma~\ref{lem:unary} we may set the active widths to one fixed, sufficiently large value. The bounded representatives give bounded allowances by \eqref{eq:norm}. The two comparison twists $D-u_+$ and $D+u_-$ have a null seam on that side and their widths differ from the chosen ones by $o(1)$. Increase the inactive unary poles as needed over rational places disjoint from their marks. This does not change $\chi_S$ at any of the three twists. The difference is a slot containing disjoint unary cuts on the same vertex, acyclic by the Chinese remainder rule even after further cones. Thus all marked corners can be taken wide, with widths on active vertices still fixed.
+By Lemma~\ref{lem:unary} we may set the active widths to one fixed, sufficiently large value. The other seams are fixed, so their allowances can be fixed. The varying small packet admits uniformly bounded allowances by \eqref{eq:norm}. The two comparison twists $D-u_+$ and $D+u_-$ have a null seam on that side and their widths differ from the chosen ones by $o(1)$. Increase the inactive unary poles as needed over rational places disjoint from their marks. This does not change $\chi_S$ at any of the three twists. The difference is a slot containing disjoint unary cuts on the same vertex, acyclic by the Chinese remainder rule even after further cones. Thus all marked corners can be taken wide, with widths on active vertices still fixed.
 
 For the slot consisting of $S$ and either new seam, the one-sided rooted forest bound excludes negative degrees, and wideness excludes positive degrees. Its Euler characteristic is nonnegative. Consequently
 \begin{equation}\label{eq:squeeze}
       \chi_S(D-u_+)\le\chi_S(D)\le\chi_S(D+u_-).
 \end{equation}
-The inner induction computes both outer terms since the allowed edge can be dropped. Each differs from $\lambda_S Z_V(D)$ by $o(1)$, by boundedness of the remaining widths and packet norms, continuity of \eqref{eq:cycle}, and finiteness of the cover sum. This proves the assertion without assuming that $\chi_S$ is continuous in the original seam masses.
+The inner induction computes both outer terms since the allowed edge can be dropped. The two auxiliary effective seams may have noncompact support. Here the one-sided variant is essential to this proof of the graph extension, whereas the triangle proof used only compact increments in its slots. Each outer term in \eqref{eq:squeeze} differs from $\lambda_S Z_V(D)$ by $o(1)$, by boundedness of the remaining widths and packet norms, continuity of \eqref{eq:cycle}, and finiteness of the cover sum. This proves the assertion without assuming that $\chi_S$ is continuous in the original seam masses.
 \end{proof}
 
 \begin{lemma}[Cycle differences of the cover sum]\label{lem:pol}
@@ -424,8 +438,39 @@ To check \eqref{eq:recur}, sum over permutations. Weight a fixed point by $w_i$ 
 A transposition has only one orientation and contributes $-E_{ij}$. Longer cycles occur in two orientations of equal real trace. This explains why an extra factor of two in \eqref{eq:trace} would be incorrect.
 
 \subsection{Scope of the evidence}
-The companion \texttt{check.py} compares both computations, tests differences on graphs with chords, and checks convolution, basis changes and orientation. These exact tests do not construct arithmetic sections or prove \eqref{eq:comp} and Lemma~\ref{lem:completion}. Sections~\ref{sec:one}--\ref{sec:triangle} can be checked independently of the marked induction.
+The companion \texttt{check.py} compares both computations, tests differences on graphs with chords, and checks convolution, basis changes and orientation. These exact tests do not construct arithmetic sections. The formal comparison and completion results are described below. Sections~\ref{sec:one}--\ref{sec:triangle} can be checked independently of the marked induction.
 
+
+\section{What is checked in Lean}\label{sec:verification}
+The companion development uses Lean 4.34.1 and the source revision of \cite{SAC}. The declaration \texttt{SACPlus.triangle} concerns
+\[
+ b.\mathrm{euler}\,[\,]\,D,\qquad
+ D=\operatorname{rectangle}(p)+
+    \operatorname{pair}_{01}(x)+\operatorname{pair}_{12}(y)+
+    \operatorname{pair}_{02}(z).
+\]
+The indices in Lean begin at zero. The statistic $b$ has type
+\texttt{SlotStat} on the source's \texttt{Twist} type. The model uses the actual first and reversed mass maps and \texttt{rrEnergy}. A parameter $T_3$ is additive in each seam. The intended instance is \eqref{eq:trace}. The formal conclusion is precisely \eqref{eq:tri} with $T_3$ in place of $\TT_{123}$.
+
+\subsection{The hypotheses}
+The following inputs are parameters or proof obligations in the formal statement.
+\begin{enumerate}
+\item The statistic satisfies \texttt{Agrees} at the full vertex set, with no prior cuts and with unit-rectangle value $\lambda$. This is the source's persistent marked-forest interface. A diagram $R$ in an abelian category enters separately through the cell hypotheses below.
+\item Predicates on increments and a predicate on small sequences admit the cancelling sequences in Lemma~\ref{lem:completion}. Smallness is stable under negation. Only the additive group laws are used for these sequences.
+\item For each small side, \texttt{BoundaryData} supplies two families of unary moves, the corresponding inertia width tests, and convergence of the two explicit model values to zero. There is no limiting assumption on the unknown Euler characteristic in this input. In Lemma~\ref{lem:trianglebound}, both models have a vanishing width product and a vanishing small-side energy term. The remaining terms tend to zero by the allowance and trace bounds.
+\item For every positive tolerance and admissible triple at every signed base, \texttt{Tiles} supplies a finite binary subdivision. The second child starts at the translated base. Each leaf gives effective cuts, a common top after unary moves, two \texttt{IsGuard} proofs, and four natural maps which present the quotients at the top. It also gives degree-zero concentration for the two path slots, length monotonicity on the relevant epimorphisms, the parent-edge conditions and the scalar bound \eqref{eq:tile}. For the last bound the formal price is
+\[
+ \mu(a)\mu(b)\nu(c)+\nu(a)\nu(b)\mu(c)-T_3(a,b,c).
+\]
+The parameter called $\delta$ in the Lean file is the tolerance $\epsilon$ of \eqref{eq:tile}, independent of the mesh parameter.
+\end{enumerate}
+
+\subsection{The deductions}
+The checked proof derives the epimorphism of \eqref{eq:comp} from the two guards and universal properties. The path bound follows from the middle inequality of the long exact sequence. The pinned value uses one root and two leaf operations. Other deductions include invariance under unary moves by deleting each possible vertex, the eight signed corner terms in \eqref{eq:slot}, the price identity, the translated telescoping induction over the subdivision, and the entire pointwise completion argument. In the latter the limit of the residual follows from the two inertia signs.
+
+These deductions leave a concrete task. One must instantiate $R,b$, the trilinear trace and the predicates, and construct the inputs above for the arithmetic section systems. In particular, the Lean code does not identify the trace with the polarized local integral or produce the partitions and local guards. The finite graph induction, sharp interval and numerical appendix have no formal verification here.
+
+All six local modules were compiled with warnings treated as errors and replayed against their imports by \texttt{leanchecker}. The audit of 22 theorems reports only subsets of \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. These axiom reports do not remove hypotheses quantified in the statements. The source bundle contains the proof files, exact signature, transcript and hashes of the 30 imported OpenAI sources.
 
 \appendix
 \section{A numerical diagnostic for the path comparison}

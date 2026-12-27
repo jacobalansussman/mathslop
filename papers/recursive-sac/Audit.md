@@ -20,11 +20,11 @@ The edition used is OpenAI, *Synthetic arithmetic cohomology I. Construction and
 
 ## New steps to challenge
 
-1. **Common top twist.** At a finite subdivision increase unary widths until every corner for the original and auxiliary guards is wide. For a guard $g$ of $a,b$, the map from $\Gamma(T-g)$ to the double-slot quotient at $T$ factors through the lower double-slot quotient and is zero. Thus $I_g(T)$ is contained in $I_a(T)+I_b(T)$. All inclusions compose inside $\Gamma(T)$. No claim that a general cohomologically zero map stays zero under cones is needed.
+1. **Common top twist.** At a finite subdivision increase unary widths until all required corners are wide. The projection from cohomology of the base to slot cohomology is natural at every twist. The quotient property is needed only at the common top. [Guard.lean](lean/Guard.lean) uses the projection there twice to prove the epimorphism.
 2. **Two different path constructions.** A majorant covers the sum of two local thicknesses after unit conversion. It has height and time diameter $O(\delta)$ at a fixed path length. Convolution appears only after integrating the final pin cost against the original pieces. Substituting the convolution as a pointwise majorant would invalidate the proof.
 3. **Excess intersection.** Closing a path can introduce negative degree. At wide corners the path sits in degree zero, so one more cone gives degrees $-1,0$. Its Euler characteristic is bounded above by the zeroth length. The quotient for the pin surjects onto the quotient for the closing edge. Equality of those objects is never assumed.
 4. **Taking limits.** For each subdivision the Euler mixed difference is unchanged by the particular width increases. Uniform error is integrated against the product of masses, not summed as an unweighted error per cell. Local separation is required only for increments.
-5. **Completion at a fixed signed base.** First hold the path increments fixed. Pad both ends of the closing increment until the outer corners have almost zero closing packet. Each middle difference has the same sign. Then choose compact cancelling increments for every path edge before choosing the final remote increment. Only bounded representatives and a tiny residual at some side are needed. No continuity assertion in the original masses is used.
+5. **Fixed half-lines.** Restrict the path increments to times at least one and the closing increment to times at most minus one. Hold every path corner fixed. Cancel the closing packet above and below using separate effective sequences. This squeezes the path difference to zero. Delete one remaining difference at a time by a single sequence. No joint continuity or moving-support bound is needed.
 
 ## Additional inputs for the finite graph extension
 
@@ -33,6 +33,26 @@ The edition used is OpenAI, *Synthetic arithmetic cohomology I. Construction and
 - [Arithmetic section systems on finite sets](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L22892-L22949). A normalized four-axis system is used for the fourth-moment bound with Galois labels. The uncolored bound is independent of this argument.
 
 For graphs with chords, check the two induction parameters separately. Unary differences remove one active vertex. The squeeze drops an allowed edge without changing the count of active vertices. In the subdivision argument only cycle vertices and previously marked vertices need adjustable widths. The other vertices contribute a fixed nonnegative multiplier at sufficiently large widths.
+
+## Red-team verdict for v2
+
+No counterexample to the proposed formula was found. The earlier text compressed the passage between guard maps, quotients and lengths. Version 2 spells out the natural map and exact-subcategory argument. The first proof used simultaneous approximations at a moving list of supports. The new pointwise argument uses weaker hypotheses. Neither revision changes the proposed sign or normalization.
+
+| Attempted failure | Result |
+| --- | --- |
+| Reverse the quotient map | In the complete enumeration over subspaces of the binary three-space, 22,037 valid cases give a strict inequality. The reverse direction fails. |
+| Omit the first or second guard | Respectively 49,988 and 32,019 configurations violate the numerical bound while satisfying the other guard. |
+| Substitute the convolution for the guard | Two height-$h$, width-$h$ pulses have convolution bounded by $h^3$, while a common positive pair of height $h$ at time zero needs $2h$. Smooth bumps with the same peaks and support widths give the same obstruction. |
+| Ignore base translation during a split | The unshifted calculation failed 30,225 of 30,375 exact polynomial tests. The translated calculation passed every one. |
+| Use the sign only at the zero base | The polynomial $-(xyz)^2$ passes there and fails at $(0,0,-1)$ with unit steps. |
+| Replace packet cancellation by mere positivity | The function $-xyz$ has the required mixed sign for every positive scalar increment, but a positive scalar step cannot erase a positive base. |
+| Allow arbitrary negative degrees in the closed slot | A nonzero degree $-2$ term can reverse the bound. The path concentration at both twists prevents this. |
+
+These are tests of specific invalid shortcuts. The finite models are independent of the arithmetic realization. See [redteam.py](redteam.py) and its [output](redteam.txt).
+
+## Formal verification boundary
+
+The [Lean guide](lean/) lists the precise remaining premises and how to reproduce the checks. [The transcript](lean/replay.txt) starts with the elaborated statement of the result. The most exposed paper-level step is turning the arithmetic local cost bound into a witness for **every** leaf after an arbitrary signed translation. The two guard rules, support separation, uniform error, quotient presentations and admissible widths must all hold at once. The theorem proves the summation and limiting argument once such arbitrarily accurate trees are supplied.
 
 ## Evidence limits
 

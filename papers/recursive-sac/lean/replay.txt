@@ -1,0 +1,59 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Checking Completion
+Checking Guard
+Checking SlotComparison
+Checking Reduction
+Checking Tiles
+Checking Triangle
+SACPlus.triangle.{u_1, u_2, v_1, u_3} {P : Type u_1} {S : Type u_2} [AddCommGroup S] [PartialOrder S]
+  [OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.SeamFlip S] [OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Nulls S]
+  [AddCommGroup P] [PartialOrder P] [OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Mass P ℝ]
+  [OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Mass S ℝ] [IsOrderedAddMonoid S]
+  [OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Apart S] [OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.RREnergy S]
+  [OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.ParentEdges S] [IsOrderedAddMonoid P]
+  {b :
+    OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.SlotStat
+      (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist (Fin 3) P S)}
+  {l : ℝ} {C : Type u_3} [CategoryTheory.Category.{v_1, u_3} C] [CategoryTheory.Abelian C]
+  (h : b.Agrees Finset.univ [] l)
+  (R :
+    OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.ChDiagram
+      (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist (Fin 3) P S) C)
+  (p : Fin 3 → P) (T₃ : S →+ S →+ S →+ ℝ) (A B K : S → Prop) (Small : (ℕ → S) → Prop)
+  (neg : ∀ (z : ℕ → S), Small z → Small fun n => -z n) (ha : SACPlus.Raises A Small) (hb : SACPlus.Raises B Small)
+  (hk : SACPlus.Raises K Small) (edges : SACPlus.BoundaryData T₃ p Small)
+  (tiles : ∀ (i j k a d c : S), A a → B d → K c → ∀ (δ : ℝ), 0 < δ → SACPlus.Tiles b R p T₃ δ i j k a d c) (x y z : S) :
+  b.euler [] (SACPlus.chart p x y z) =
+    l *
+      SACPlus.model (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.mass (p 0))
+        (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.mass (p 1))
+        (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.mass (p 2)) T₃ x y z
+'SACPlus.lowers_of_neg' depends on axioms: [propext, Quot.sound]
+'SACPlus.Dies.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.crush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.guardedFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.guardEpi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.deleteLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.oddEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.closeLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.cellLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.polarize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.box_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.onChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.slotBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.tilesLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.signLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.envelopeLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Completion
+replaying Guard
+replaying SlotComparison
+replaying Reduction
+replaying Tiles
+replaying Triangle
+All six project modules replayed successfully against their imports.
