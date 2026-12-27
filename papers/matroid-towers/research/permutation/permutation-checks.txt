@@ -1,0 +1,22 @@
+quaternion dependent triples [123, 157, 168, 247, 269, 348, 359, 456]
+1 (1, 2, 6, 7) (1, 8) [168]
+2 (3, 4, 5, 6) (1, 7) [157, 456]
+3 (2, 6, 7, 9) (3, 5) [269, 359]
+4 (2, 6, 7, 9) (1, 8) [168, 269]
+5 (1, 4, 5, 7) (2, 3) [123, 157]
+6 (1, 4, 5, 6) (2, 7) [247, 456]
+7 (1, 4, 6, 8) (1, 9) [168]
+8 (1, 2, 3, 7) (4, 8) [123, 348]
+9 (2, 4, 5, 7) (2, 8) [247]
+10 (1, 2, 6, 9) (4, 5) [269, 456]
+11 (3, 4, 5, 9) (1, 7) [157, 359]
+12 (1, 2, 7, 8) (7, 9) []
+base 3.0861636884341044
+integer Laplace expansions and swaps/shuffles 90
+triangular rectangle 2 5 pivots 42
+triangular rectangle 3 3 pivots 42
+triangular rectangle 4 2 pivots 14
+triangular rectangle 3 2 pivots 5
+triangular rectangle 1 4 pivots 1
+alternation with repeated letters through size four passed
+twisted packet commutators 140

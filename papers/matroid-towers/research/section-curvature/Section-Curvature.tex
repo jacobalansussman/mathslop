@@ -1,0 +1,368 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.30in,textheight=8.96in,centering,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={What a filtration loses in matroid tensor powers},pdfauthor={Research draft for independent review}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\UT}{\mathsf{UTens}}
+\newcommand{\LS}{\mathsf{LimSRep}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\su}{\subseteq}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\len}{\ell}
+\newcommand{\EE}{\mathbf E}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\secmap}{\mathcal S}
+\newcommand{\Res}{\mathcal D}
+\newcommand{\used}{\mathsf s}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\begin{document}
+\title[Filtrations in matroid tensor powers]{What a filtration loses\\ in matroid tensor powers}
+\date{December 27, 2026}
+\thanks{AI-generated research draft prepared for Jacob A. Sussman. The proofs await independent review.}
+\begin{abstract}
+We give a single probability law on words that tests approximation of a connected matroid by subspaces over varying division rings. Unless approximation is possible, the mean conditional rank of any mixture of subspace arrangements of total dimension $d^n$ decays exponentially, even with different division rings in the same mixture. For a filtered exact realization the missing rank is a signed sum of lengths of images of connecting maps. We also allow the filtration to depend on the word. Sublinear mutual information and subexponentially small retained rank suffice to extract approximations on all subsets. For rank $d>1$, integral pieces must reach rank $d^n\exp(-o(n))$ to avoid exponential loss at the natural cost. On the three-point line we compute the exact dimension and information tradeoff. The construction adapts the open-path recursion of the synthetic arithmetic cohomology project to two-term complexes. The general tensor-to-subspace implication remains open.
+\end{abstract}
+\maketitle
+
+\section{A fixed distribution for all division rings}
+
+Let $M$ be a finite connected matroid of rank $d>0$ on $E$, with rank function $r$, $v=|E|$ and $L=|\B|$ bases. It is loopless. Write $M\in\LS$ if there are ranks $f_j$ of finite families of right subspaces over division rings $D_j$ and positive integers $k_j$ with $f_j/k_j\to r$ on all subsets. The rank of a set is the dimension of the sum. Write $M\in\UT$ if $r$ admits arbitrarily many successive polymatroid tensor steps by $U_{2,3}$. Such a step takes $f$ on $S$ to a polymatroid $g$ on $S\times\{1,2,3\}$ with $g(X\times J)=f(X)\min(2,|J|)$. B\'erczi et al.\ \cite[Section 8, Question 5(c)]{B} ask whether $\LS=\UT$. They give the inclusion $\LS\su\UT$.
+
+Choose $B$ uniformly from $\B$, then $e$ uniformly from $B$. Set
+\[
+          H=\cl_M(B\setminus\{e\}), \qquad R=(e,H).
+\]
+Let $\mu$ be the resulting probability law, with multiplicities retained. Every pair of an element and a hyperplane missing it occurs. For $n$ independent letters $\omega=(R_1,\ldots,R_n)$ put $x_\omega=(e_1,\ldots,e_n)$ and
+\begin{equation}\label{zero}
+ Z_\omega=\bigcup_{j=1}^n
+       \{e_1\}\times\cdots\times\{e_{j-1}\}\times H_j\times E^{n-j}.
+\end{equation}
+For a polymatroid $f$ on $E^n$ we observe one number
+\[
+             s_\omega(f)=f(Z_\omega\cup\{x_\omega\})-f(Z_\omega).
+\]
+This is the dimension left in the requested column after projecting out the forbidden columns. A mixture $F=\sum_i a_i f_i$ is a finite sum with real $a_i\ge0$, each $f_i$ a subspace rank over its own division ring. We allow distinct characteristics. The cost is $F(E^n)$.
+
+\begin{theorem}[Uniform test and extraction]\label{test}
+Define
+\[
+ \beta=\sup_f\frac{d\,\EE_\mu s_R(f)}{f(E)},\qquad
+ C_M=d^2(vd+1)L ,
+\]
+where $f$ ranges over nonzero one-letter subspace ranks over all division rings. Then $0<\beta\le1$ and
+\begin{equation}\label{mean}
+          \EE_{\mu^n}s_\omega(F)\le (\beta/d)^n F(E^n)
+\end{equation}
+for every mixture. If $F(E^n)>0$ and
+\[
+          a=\frac{d^n\EE_{\mu^n}s_\omega(F)}{F(E^n)}>0,
+\]
+one can extract a subspace rank $g$ over one of the division rings in the mixture and a positive integer $k$ satisfying
+\begin{equation}\label{extract}
+       \max_{X\su E}|g(X)/k-r(X)|
+                  \le C_M(1-a^{1/n})\le\frac{C_M}{n}\log(1/a).
+\end{equation}
+In particular $\beta=1$ exactly when $M\in\LS$.
+\end{theorem}
+
+The distribution is fixed before the arrangements, fields and filtrations are given. In particular the theorem allows the useful words for different summands to be disjoint. A mean of order $\exp(-o(n))$ at cost $d^n$ suffices. The constant in \eqref{extract} is explicit and quite loose.
+
+\subsection{The comparison with section complexes}
+The word construction in \cite{P} uses the first-disagreement rule of lexicographic index coding \cite{BKL}. Here we propagate every possible conditional rank. For a filtered diagram, the error in passing to its pieces will be computed by comparing \emph{two} section complexes. Section~\ref{boundary} keeps their connecting maps until the final comparison. Section~\ref{information} permits selection of different decompositions on different words.
+
+This is a finite-dimensional adaptation of a principle from the recursive synthetic arithmetic cohomology (SAC) project \cite{Tri}. In the arithmetic setting of \cite{I,II}, Euler characteristics and comparison maps are central. In \cite{Tri} one retains an ordered product along a path and takes a trace on closing it. Our open ends are subquotient diagrams and maps of kernels to cokernels. A scalar rank alone does not specify how to compose them. The results here use elementary exact sequences and dimension inequalities. No arithmetic comparison theorem is assumed for matroids.
+
+\section{A quantitative basis calculation}\label{rigidity}
+\begin{lemma}\label{rigid}
+For any polymatroid $u$ on $E$ with $u(E)=1$ put $\delta=1-d\EE_\mu s_R(u)$. Then $\delta\ge0$ and
+\[
+              \max_{X\su E}|d u(X)-r(X)|\le C_M\delta.
+\]
+\end{lemma}
+\begin{proof}
+Write $h_{B,e}=s_{(e,\cl(B-e))}(u)$, using $B-e$ for deletion of $e$. In any ordering of $B$ each marginal is at least the corresponding $h_{B,e}$ by submodularity. Thus
+\[
+    b_B=1-\sum_{e\in B}h_{B,e}\ge0,\qquad
+    \frac1L\sum_B b_B=\delta,\qquad b_B\le L\delta .
+\]
+By putting $e$ first we obtain $0\le u(\{e\})-h_{B,e}\le b_B$. It follows that
+\begin{equation}\label{bsum}
+       1-L\delta\le\sum_{e\in B}u(\{e\})
+                   \le1+(d-1)L\delta .
+\end{equation}
+If two elements exchange between adjacent bases their singleton values differ by at most $dL\delta$. The exchange graph on elements is connected. Indeed two elements of a circuit exchange by extending the circuit minus one to a basis, and circuit equivalence is matroid connectivity. A path of at most $v-1$ exchanges and the lower bound in \eqref{bsum} yield
+\[
+  h_{B,e}\ge\frac1d-\left(\frac1d+(v-1)d+1\right)L\delta
+                   \ge\frac1d-(vd+1)L\delta .
+\]
+Every hyperplane missing $e$ can serve as $\cl(B-e)$ by extending a basis of that hyperplane with $e$. Every addition of an element that increases matroid rank therefore increases $u$ by at least $1/d-(vd+1)L\delta$. Build a basis of $X$ for a lower bound and extend from $X$ to a spanning set for an upper bound. With $t=(vd+1)L\delta$ these give
+\[
+             r(X)(1/d-t)\le u(X)\le 1-(d-r(X))(1/d-t).
+\]
+Multiplying by $d$ proves the claim.
+\end{proof}
+
+\subsection{The state at an open end}
+For a subspace diagram $U=(U_y:y\in E^m)$ with rank $f$, group by first letter. Put $W_i=\sum_{y\in E^{m-1}}U_{iy}$ and $W_H=\sum_{i\in H}W_i$. Let $g$ be the rank on the $W_i$. For $R=(e,H)$ pass to the following diagram on suffixes:
+\begin{equation}\label{op}
+   \Res_R U=\left((U_{ey}+W_H)/W_H:y\in E^{m-1}\right)
+           \quad\text{inside }(W_e+W_H)/W_H .
+\end{equation}
+It is important to pass on the entire diagram. Denote its rank by $f_R$. Then
+\begin{equation}\label{path}
+ f_R(E^{m-1})=s_R(g),\qquad
+ s_{R\omega'}(f)=s_{\omega'}(f_R).
+\end{equation}
+The second identity follows because the forbidden sum is $W_H$ plus the forbidden suffix sum inside the $e$ branch. At depth zero the score is the rank of the sole space. Thus one takes the dimension only after composing the operations in their prescribed order. The formula also defines the induced polymatroid by contraction and restriction when the spaces are absent.
+
+\begin{proof}[Proof of Theorem~\ref{test}]
+The upper bound on $\beta$ follows from Lemma~\ref{rigid}, and the free rank gives positivity. Conditional expectation at \eqref{path} contracts total dimension on average by at most the factor $\beta/d$. Iteration and linearity give \eqref{mean}.
+
+For explicit extraction, choose a positive-cost summand with normalized score at least $a$, possible by cost-weighted averaging. Put $\tau=a^{1/n}$. In its tree \eqref{op} some positive-dimensional node above the leaves has grouped rank $g_0$ with
+\[
+                    d\,\EE_\mu s_R(g_0)\ge \tau g_0(E).
+\]
+Otherwise strict contraction at the root and weak contraction at every subsequent step with factor $\tau/d$ contradict the choice of summand. Take $d$ direct copies of $g_0$ as $g$ and $k=g_0(E)$. Lemma~\ref{rigid} gives \eqref{extract}. If $\beta=1$, use $n=1$ and scores approaching one. Conversely any sequence witnessing $\LS$ gives ratios tending to one since each required marginal of $r$ is one.
+\end{proof}
+
+\begin{corollary}[Mixtures of partial solutions]\label{mixtures}
+The following are equivalent.
+\begin{enumerate}
+\item $M\in\LS$.
+\item Along unbounded depths $n$ there are mixtures $F_n$ with cost at most $d^n\exp(o(n))$ and mean score at least $\exp(-o(n))$.
+\item Along unbounded depths there are mixtures of cost at most $d^n$ with mean score tending to one.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+It remains to prove the third assertion from the first. We give a construction to avoid any assumption about tensoring division rings. Fix $n$ and take a one-letter subspace rank $f$ with $k=\min_R s_R(f)>0$ and $f(E)/k$ arbitrarily close to $d$. Write $a_D(t)$ for the least total dimension of a family of $t$-spaces, each disjoint from every paired hyperplane sum. In $N$ copies of $f$ one can choose $Nk-c$ such dimensions per element when $Nk>c$ and $2^c$ exceeds the number of pairs. At each choice in the given element's space, exclude the inverse images of the spans of the previous choices in each paired quotient. These have codimension greater than $c$. Over finite $D$ count points. Over infinite $D$ a finite union of proper subspaces cannot cover a vector space. Indeed in a minimal cover take a point in the last member alone and a direction outside it. The resulting affine line meets every member at most once.
+
+Thus $a_D(Nk-c)\le Nf(E)$. Direct sums give subadditivity, so for any $\epsilon>0$, $a_D(t)\le (f(E)/k+\epsilon)t+C$ for all $t$, by division with remainder by a sufficiently large fixed $Nk-c$. Start with width $t$ and iterate $a_D$ exactly $n$ times, placing each suffix arrangement in each outer space. Each word has marginal $t$ by \eqref{zero} and disjointness. For fixed $n$, as $t$ tends to infinity the total cost divided by $t$ has upper limit at most $(f(E)/k+\epsilon)^n$. Rescale by one positive weight to cost $d^n$, choosing the ratio and $\epsilon$ sufficiently close to $d$ and zero respectively for each $n$.
+\end{proof}
+
+\section{What changes under a filtration}\label{boundary}
+
+We work in an abelian category with nonnegative additive real length $\len$, finite on the objects used. All formulas include the case of vector spaces. Let $U_y\subset W$ be a diagram with $y\in E^n$. Write $f(A)=\len(\sum_{y\in A} U_y)$. For every $A$ use the two-term complex in degrees $0,1$
+\begin{equation}\label{complex}
+ K_A(U)=\left[\bigoplus_{y\in A}U_y\xrightarrow{\ \sigma_A\ }W\right],
+ \qquad \sigma_A((u_y))=\sum_y u_y .
+\end{equation}
+Its zeroth cohomology records relations. Its first is the space left after the indicated columns have been removed. For $Z=Z_\omega$, $T=Z\cup\{x_\omega\}$, the natural map $H^1 K_Z\to H^1 K_T$ is epic with kernel of length $s_\omega(f)$.
+
+A cut by a subobject $X\subset W$ gives a lower diagram $U'_y=U_y\cap X$ in $X$ and an upper diagram $U''_y=(U_y+X)/X$ in $W/X$. Make further cuts in either child, forming any finite binary tree $\mathcal T$. At each internal vertex $b$, with its current diagram and each $A$, write
+\[
+ \partial_{b,A}: H^0 K_A(U'')\longrightarrow H^1 K_A(U'),\qquad
+ I_{b,A}=\im\partial_{b,A}.
+\]
+These are the connecting maps of short exact sequences of complexes. For vector spaces one lifts a relation, adds its lifts and reduces the result modulo the lower column sum. Equivalently
+\begin{equation}\label{boundaryobject}
+ I_{b,A}\simeq
+ \frac{X\cap\sum_{y\in A}U_y}{\sum_{y\in A}(X\cap U_y)}.
+\end{equation}
+This description works also in the abelian category by taking the kernel of $H^1 K_A(U')\to H^1 K_A(U)$.
+
+\begin{theorem}[Signed comparison]\label{comparison}
+At each cut let $\phi_{b,\omega}:I_{b,Z}\to I_{b,T}$ be induced by $Z\su T$. For root rank $f$ and sum of leaf ranks $F_{\mathcal T}$ one has
+\begin{align}
+ s_\omega(f)-s_\omega(F_{\mathcal T})
+   &=\sum_{b}\big(\len I_{b,T}-\len I_{b,Z}\big)\label{lost}\\
+   &=\sum_{b}\big(\len\cok\phi_{b,\omega}-\len\ker\phi_{b,\omega}\big).\nonumber
+\end{align}
+The sums are over internal vertices. If $s_\omega(f)=1$ for every word and each leaf rank is a mixture of subspace ranks, then
+\begin{equation}\label{defect}
+ \EE_{\mu^n}\sum_b\big(\len\cok\phi_{b,\omega}-\len\ker\phi_{b,\omega}\big)
+        \ge 1-\beta^n\,\len(W)/d^n .
+\end{equation}
+\end{theorem}
+\begin{proof}
+For one cut, projecting $\sum_{y\in A}U_y$ to $W/X$ gives the upper sum. Its kernel contains the lower sum with quotient \eqref{boundaryobject}. Thus $f(A)=f'(A)+f''(A)+\len I_{b,A}$. Subtract at $T$ and $Z$ and telescope. Naturality of the connecting map gives $\phi$, whose image cancels in the difference. Total leaf span length is at most total leaf ambient length $\len(W)$. Apply \eqref{mean}.
+\end{proof}
+
+\subsection{Where the sign matters}
+Over any field take $W$ a plane, $X$ a line and $U_1,U_2$ two further distinct lines. With $Z=\{1\}$, $x=2$ the score drops from one to zero after the cut. With $Z=\{1,2\}$ and $U_x=X$ it rises from zero to one. These are elementary tests on column sets. In the second, the new lower column kills the old boundary. A sum of unsigned lengths cannot give the identity. If $U_{x_\omega}$ has length one at the root and originally survives in full, then the total leaf score lies in $[0,1]$ since cuts preserve the sum of individual column lengths.
+
+\subsection{How a tensor model enters}\label{root}
+The existence of a polymatroid on the words with cost $d^n$ and all scores one is the abstract part of the construction in \cite[Section 4]{P}. A polymatroid alone supplies no subobject $X$. For clarity we describe the stronger hypothesis under which one can start making actual cuts.
+
+Suppose an object $P$ of length one is given with maps $v_e:P\to P^d$ and $l_R:P^d\to P$ satisfying $l_R v_e=1$ and $l_R v_h=0$ for $h\in H$. These are the coordinate data used in the earlier draft \cite[Section 6]{Reg}. In that approach one takes a basis containing $e$ with complementary hyperplane $H$ and the corresponding row of its inverse. Our statements about a given diagram do not require the proposed construction of these data from $\UT$.
+
+
+Build the word column $v_{ey}$ by first applying the suffix column $v_y:P\to P^{d^{n-1}}$, then applying $v_e$ on each of the $d^{n-1}$ summands, reordering coordinates. For the corresponding row apply $l_R$ on these blocks, then the suffix row. At a matched position these operations cancel. At the first forbidden position the composite is zero. This gives the required scores one and length-one columns in ambient length $d^n$. Its span has full length by the identity subarray on any product of bases. The ordering uses no commutation assumption.
+
+A tree whose leaves are scalar mixtures always exists in this setup. Consider first cutting off one coordinate summand at a time. The columns in a final summand can themselves be arbitrary subobjects of $P$, so this observation alone does not give scalar leaves. Instead, in any current diagram choose a nonzero column as a cut, so that the other columns in the lower part are intersections with that column. Stop when all nonzero columns are the ambient object. A precise termination argument is as follows. Delete zero and full columns temporarily, recording them to restore as zero and full in each child. If the remaining list is nonempty, cut at one of its members. It becomes full in one child and zero in the other, so the list decreases along both branches. A terminal diagram with a nonempty set of full columns has the rank of a single line repeated on that set, scaled by the ambient length. The next section shows exactly why this easy construction is too expensive.
+
+\section{A dimension obstruction independent of representability}\label{small}
+
+For $\varnothing\ne S\su E$ let $u_S$ be the rank of one line repeated on $S$ and zero elsewhere. Define
+\begin{equation}\label{alpha}
+ \alpha=d\max_{S\ne\varnothing}\Pr_\mu(e\in S,\ H\cap S=\varnothing).
+\end{equation}
+This is the optimum one-letter ratio for rank one. For $d>1$ we have $0<\alpha<1$. Indeed equality in Lemma~\ref{rigid} would force the singleton values of $u_S$ to be $1/d$.
+
+\begin{theorem}[Small pieces]\label{smallpieces}
+Let $F=\sum_i a_i f_i$ with each $f_i$ an integer-valued polymatroid on $E^n$ of total rank at most $K$, where $K\ge1$. For every real $q\ge1$ we have
+\begin{equation}\label{smallbound}
+   \EE s_\omega(F)\le\frac{F(E^n)}{d^n}
+          K^{q-1}\big(\alpha+(1-\alpha)2^{1-q}\big)^n .
+\end{equation}
+Here and below expectations on words use $\mu^n$. If $K=\exp(o(n))$ and the total cost is at most $d^n\exp(o(n))$, then the mean is at most $\exp(n\log\alpha+o(n))$. At $K=1$ the factor $\alpha^n$ is optimal at every depth.
+\end{theorem}
+\begin{proof}
+At any nonzero node of \eqref{op}, normalize its grouped rank $u$ to total rank one. Set $p_R=s_R(u)$ and $S=\{i:u(\{i\})>1/2\}$. If $p_R>1/2$, then $e\in S$ and $H\cap S=\varnothing$, since $u(H)\le1-p_R$. Thus $d\,\EE[p_R\,\mathbf 1_{\{p_R>1/2\}}]\le\alpha$. Also $d\,\EE p_R\le1$. Splitting at $1/2$ gives
+\[
+                 d\,\EE p_R^q\le
+                    \alpha+(1-\alpha)2^{1-q}.
+\]
+The child mass is the parent mass times $p_R$. Applying the inequality conditionally at each node bounds the $q$-th moment of the terminal mass $s_\omega(f_i)$ by $f_i(E^n)^q$ times the $n$-th power of the displayed factor divided by $d^n$. The terminal mass is a nonnegative integer, hence at most its $q$-th power. Use $f_i(E^n)^q\le K^{q-1} f_i(E^n)$ and sum. For the rate, first hold $q$ fixed and then take the infimum over $q$.
+
+When $K=1$, take $q\to\infty$. For an attaining $S$ repeat a single line on $S^n$ and use zero elsewhere. Its score is one exactly when every letter satisfies the event in \eqref{alpha}. This attains the bound, allowing a positive weight to set the cost.
+\end{proof}
+
+For instance, with $q=2$ and $d>1$, subexponential loss requires
+\[
+                     K\ \ge\ \big(2/(1+\alpha)\big)^n\exp(-o(n))
+\]
+at cost $d^n\exp(o(n))$. This conclusion concerns the integer rank before applying the real weight. A bound on the ambient length alone supplies no such integrality. The result covers arbitrary mixtures of small integral polymatroids, even without realizability. It applies in particular to the terminal construction above, for which $K=1$.
+
+
+\subsection{The full exponential dimension is necessary}
+There is a stronger bound when $K$ itself grows exponentially. It comes from using a moment just above one. The size of the moment can be fixed independently of the depth and of all the division rings.
+
+\begin{theorem}[Dimension threshold]\label{threshold}
+If $d>1$, there is $\theta_M>0$ such that for every $F$ as in Theorem~\ref{smallpieces},
+\begin{equation}\label{thresholdineq}
+   \EE s_\omega(F)\ \le\
+     \frac{F(E^n)}{d^n}\left(\frac K{d^n}\right)^{\theta_M}.
+\end{equation}
+Consequently, at cost $d^n\exp(o(n))$, a score at least $\exp(-o(n))$ requires $K\ge d^n\exp(-o(n))$. For subspace mixtures the right side of \eqref{thresholdineq} can also be multiplied by $\beta^{n/2}$ if the exponent $\theta_M$ is halved.
+\end{theorem}
+\begin{proof}
+Consider the compact polytope $\QQ$ of normalized polymatroids $u(E)=1$ on $E$. The linear functional $d\,\EE_\mu s_R(u)$ has unique maximizer $r/d$ by Lemma~\ref{rigid}, which is therefore a vertex. Let $c<1$ be its largest value at another vertex. Take $\theta_M>0$ with $d^{\theta_M}c\le1$. At $r/d$ every $s_R$ equals $1/d$. At every other vertex use $s_R^{1+\theta_M}\le s_R$. Thus at every vertex
+\[
+             \EE_\mu (d\,s_R(u))^{1+\theta_M}\le 1.
+\]
+By convexity this holds on the entire polytope. In the recursion \eqref{op} it gives
+\[
+     \EE s_\omega(f_i)^{1+\theta_M}
+           \le \left(\frac{f_i(E^n)}{d^n}\right)^{1+\theta_M}.
+\]
+Use integrality at the endpoint as in Theorem~\ref{smallpieces}. For the last claim take the geometric mean of the two upper bounds \eqref{mean} and \eqref{thresholdineq}.
+\end{proof}
+
+One can take a completely explicit, small $\theta_M$. In the $N=2^v-1$ nonempty coordinates each row of the monotonicity, submodularity and normalization constraints has Euclidean norm at most two, using $u(\varnothing)=0$. At a vertex solve $N$ independent tight constraints. Hadamard's bound and Cramer's rule give a common denominator at most $2^N$. Since the average over bases has denominator $L$ before evaluation, $c\le 1-1/(L2^N)$. Thus $-\log(1-1/(L2^N))/\log d$ suffices. In small cases the exact choice can be much larger.
+
+The same argument without integrality gives a probability estimate for any polymatroid $f$ of cost $d^n$,
+\[
+           \Pr\{s_\omega(f)\ge t\}\le t^{-1-\theta_M}.
+\]
+In particular concentrating a large conditional rank on a very rare set cannot preserve a positive mean. For integral candidates in the information argument below one can use \eqref{thresholdineq} in place of \eqref{smallbound}.
+
+\section{Choosing the filtration after seeing the word}\label{information}
+
+Let $\Omega\sim\mu^n$. Select an index $J$ from a finite set by any randomized rule depending on $\Omega$. For each $j$ fix a candidate mixture $F_j$ of cost at most $B d^n$, $B\ge1$. Write $S=s_\Omega(F_J)$ and use natural logarithms. The following statement separates the dimension budget from the cost of adapting a cut to a test.
+
+\begin{theorem}[Information and retained rank]\label{info}
+Assume $S>0$ almost surely. Put $I=I(\Omega;J)$ and $h=\EE\log S$. One can extract an arrangement over a single division ring from the candidates, with normalized uniform rank error at most
+\begin{equation}\label{informationbound}
+                     \frac{C_M}{n}\left(\log B+I-h\right).
+\end{equation}
+In particular $I\ge n\log(1/\beta)+h-\log B$. If all candidates instead satisfy the hypotheses of Theorem~\ref{smallpieces}, then
+\begin{equation}\label{smallinfo}
+ I\ge h-\log B-(q-1)\log K
+              -n\log\big(\alpha+(1-\alpha)2^{1-q}\big).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $P$ be the joint law and $Q=P_\Omega P_J$ the independent law. On the support of $P$ put $L_0=P/Q$. Jensen's inequality gives
+\[
+    h-I=\EE_P\log(S/L_0)
+              \le\log\EE_P(S/L_0)\le\log\EE_Q S .
+\]
+The last inequality allows pairs outside the joint support. Under $Q$ the candidate is independent of the word. Some fixed candidate has mean at least $\exp(h-I)$. Apply Theorem~\ref{test} to it. For integral pieces apply \eqref{smallbound} under $Q$.
+\end{proof}
+
+There is also a version allowing failed trials. If $p=P(S\ge t)>0$ for $t>0$, then
+\begin{equation}\label{fail}
+ p\log\!\left(\frac{t}{B\beta^n}\right)\le I+H_2(p),
+ \qquad H_2(p)=-p\log p-(1-p)\log(1-p),
+\end{equation}
+using the continuous endpoint conventions. Indeed $Q(S\ge t)\le B\beta^n/t$ by Markov's inequality. Group the relative entropy $D(P\Vert Q)$ on the event and its complement using the log-sum inequality. This gives $I\ge p\log(1/Q(S\ge t))-H_2(p)$. In particular constant success probability, sublinear information and subexponential costs and inverse thresholds suffice. One may also use the same event argument with \eqref{smallbound}.
+
+\section{Sharp cost on the three-point line}\label{example}
+
+Take $M=U_{2,3}$, so $R=(e,\{h\})$ is uniform on six ordered pairs $e\ne h$. The event in \eqref{alpha} has probability $|S|(3-|S|)/6$. Thus $\alpha=2/3$. Represent the points by the lines of $(1,0),(0,1),(1,1)$ over $\mathbf F_2$. Use their ordinary tensor powers on words. Every prescribed marginal is one by the product of the corresponding row functionals. Each full flag of the $2^n$-dimensional ambient space gives one-dimensional graded pieces by successive cuts.
+
+
+\begin{proposition}\label{flags}
+Every fixed full flag retains mean score at most $(2/3)^n$. Among all randomized choices of full flags with score one almost surely the minimum mutual information with the word is exactly $n\log(3/2)$.
+\end{proposition}
+\begin{proof}
+The upper bound on the fixed mean follows from Theorem~\ref{smallpieces} with $K=1$, $B=1$. Apply \eqref{smallinfo} with $h=0$ and let $q\to\infty$ for the information lower bound.
+
+For equality pick an anchor $a_i$ from the three points in each position. Use the anchor as the first basis vector and a fixed other point as the second. In the product basis, order the binary index tuples lexicographically, with the first index smaller, and take the flag of initial spans. A word column contributes to just one grade. The largest basis index in its support has first index in position $i$ exactly when the word has letter $a_i$ there. Indeed a non-anchor has nonzero second coordinate, and the coefficient of the simultaneous largest index is the product of the nonzero leading coefficients.
+
+The score is one precisely when every $a_i\in\{e_i,h_i\}$. If the condition fails, replace $e_i$ by $h_i$ at that position alone. This forbidden column occupies the same grade. Conversely the first forbidden mismatch necessarily changes the grade when the condition holds. A fixed anchor tuple therefore has mean $(2/3)^n$. Choose each anchor independently and uniformly from $\{e_i,h_i\}$ conditional on the word. Its unconditional entropy is $n\log 3$ and its conditional entropy is $n\log 2$. Passing from anchors to flags cannot increase mutual information. This proves equality.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Depth & Ambient dimension & Words of tests & Successful tests per anchor flag\\
+\midrule
+1&2&6&4\\
+2&4&36&16\\
+3&8&216&64\\
+4&16&1296&256\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the uncut representation succeeds on every test. Even the best complete splitting loses an exponential fraction. Thus an exponential loss for one filtration method is compatible with exact representability.
+
+
+\begin{theorem}[Exact tradeoff on the line]\label{sharp}
+For $U_{2,3}$ one can take $\theta_M=\log_2(3/2)$ in \eqref{thresholdineq}. At cost at most $2^n$ and integral rank limit $K=2^k$, $0\le k\le n$, the largest mean is exactly
+\[
+                               (2/3)^{n-k}.
+\]
+The least information for almost sure score one under the same limits is $(n-k)\log(3/2)$. Both optima are attained by filtrations of the binary representation.
+\end{theorem}
+\begin{proof}
+Set $q=\log_2 3$. For any normalized polymatroid on the three points let $x_i=u(\{i\})$. Submodularity and the ambient bound give
+\[
+        \sum_{e\ne h}s_{(e,\{h\})}(u)^q
+               \le \sum_{e\ne h}\min(x_e,1-x_h)^q \le 2 .
+\]
+To verify the second inequality, divide the unit cube by the three planes $x_i+x_j=1$ with $i<j$. On each cell the sum is convex since the choices of the linear terms are fixed. The vertices are binary or $(1/2,1/2,1/2)$. Indeed if a cube face is active, two more independent equalities force the other variables to be binary, and otherwise all three pair equations are necessary. The binary values are at most two and the central value is $6/2^q=2$. Thus $\EE (2s_R)^q\le1$. The proof of Theorem~\ref{threshold} gives the asserted bound with $q-1=\log_2(3/2)$. Under the independent law of Theorem~\ref{info} the same bound implies the information lower bound for full recovery.
+
+For attainment apply the anchor flags of Proposition~\ref{flags} on the first $n-k$ factors only, tensoring every flag space with the last $k$ full factors. Each graded ambient space has dimension $2^k$. In the grade of a demanded prefix, a forbidden mismatch in that prefix cannot occur if the anchors all meet their pairs. The remaining forbidden columns with matched prefix are killed by the usual suffix row. If an anchor misses its pair, changing only that position to the forbidden letter gives the same graded column, including its suffix. Consequently the score is precisely the indicator of success on the first $n-k$ tests. Fixed anchors give the stated mean and conditional anchors give the matching information cost.
+\end{proof}
+
+\section{The remaining implication}
+For a tensor-compatible matroid, the desired conclusion follows if one can produce candidate leaf diagrams of total cost $d^n\exp(o(n))$, selected with $o(n)$ information and retaining $\exp(-o(n))$ on a fixed positive fraction of tests. By Corollary~\ref{mixtures} a positive answer also supplies such candidates without adaptation if no specific root is prescribed. Realization as cuts of a specified root is a stronger requirement and no converse for that requirement is claimed.
+
+For the coordinate model in Section~\ref{root}, the exact loss for each tree is \eqref{lost}. With scalar leaves and $d>1$, Theorem~\ref{smallpieces} forces near-total loss if the ranks of the unscaled pieces are subexponential. Theorem~\ref{threshold} extends this to any fixed exponential base below $d$. The unresolved step is to preserve the maps in much larger pieces while replacing their rank profiles by mixtures of realizable ones. The example rules out attempting this by refining all the way to lines and then forgetting the connecting maps. Neither a construction for arbitrary tensor towers nor a separating matroid is established here.
+
+\begin{thebibliography}{9}
+\bibitem{B} K. B\'erczi, B. Geh\'er, A. Imolay, L. Lov\'asz, C. Padr\'o and T. Schwarcz,
+\emph{Interaction between skew-representability, tensor products, extension properties, and rank inequalities}, \href{https://arxiv.org/abs/2507.10709v2}{arXiv:2507.10709v2}.
+\bibitem{BKL} A. Blasiak, R. Kleinberg and E. Lubetzky,
+\emph{Lexicographic products and the power of non-linear network coding}, \href{https://arxiv.org/abs/1108.2489}{arXiv:1108.2489}.
+\bibitem{I} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026}{\emph{Synthetic arithmetic cohomology I. Construction and Riemann--Roch}}, 2026.
+\bibitem{II} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026}{\emph{Synthetic arithmetic cohomology II. Comparison to Galois cohomology}}, 2026.
+\bibitem{Tri} MathSlop, \href{https://github.com/jacobalansussman/mathslop/tree/main/papers/recursive-sac}{\emph{The triangle term in synthetic arithmetic Riemann--Roch}}, research draft, 2026.
+\bibitem{P} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/matroid-towers/research/papers/Matroid-Powers.pdf}{\emph{Scalar minrank growth and matroid tensor compatibility}}, research draft, 2026.
+\bibitem{Reg} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/matroid-towers/research/papers/Regular-Towers.pdf}{\emph{Regular rings from tensor towers}}, research draft, 2026.
+\end{thebibliography}
+\end{document}

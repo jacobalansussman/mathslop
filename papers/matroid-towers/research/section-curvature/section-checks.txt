@@ -1,0 +1,18 @@
+F2^3, signed boundary comparisons 65536 [(-1, 3486), (0, 56842), (1, 5208)]
+U2,3 triples 4095 positive-cost diagrams, exact 42
+cube vertices 9 sharp moment values [(0, 2), (2, 7)]
+ordered quotient paths 400
+depth 1 K 1 flags 3 hits 4 / 6
+depth 1 K 2 flags 1 hits 6 / 6
+depth 2 K 1 flags 9 hits 16 / 36
+depth 2 K 2 flags 3 hits 24 / 36
+depth 2 K 4 flags 1 hits 36 / 36
+depth 3 K 1 flags 27 hits 64 / 216
+depth 3 K 2 flags 9 hits 96 / 216
+depth 3 K 4 flags 3 hits 144 / 216
+depth 3 K 8 flags 1 hits 216 / 216
+depth 4 K 1 flags 3 hits 256 / 1296
+depth 4 K 2 flags 3 hits 384 / 1296
+depth 4 K 4 flags 3 hits 576 / 1296
+depth 4 K 8 flags 3 hits 864 / 1296
+depth 4 K 16 flags 1 hits 1296 / 1296

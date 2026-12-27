@@ -4,6 +4,13 @@ These AI-generated research drafts concern [Section 8, Question 5(c) of Bérczi 
 
 **Status on 27 December 2026.** The unrestricted implication remains open in this project. The material includes exploratory reductions, candidate proofs for special cases and failed approaches. The earlier notes are preserved so dependencies can be audited. They have not received independent verification.
 
+## Two new papers on the word problem
+
+- [What a filtration loses in matroid tensor powers](section-curvature/) gives a single average test across division rings, a signed formula for the loss under a cut, and a sharp information cost on the three-point line. [Recursive SAC method note](../../recursive-sac/matroid-tensors/).
+- [The cost of permuting positions in matroid word completions](permutation/) gives a lower bound on invariant completions and a strict gap for the non-Pappus matroid, whose unrestricted completions attain the optimum.
+
+Each folder contains an AMS-LaTeX manuscript, a PDF, Python checks and a reproduction guide. The archive below preserves the preceding 80 papers.
+
 ## Start with the word problem
 
 - [Scalar minrank growth and matroid tensor compatibility](papers/Matroid-Powers.pdf) compares the cost of two optimizations on the same words. Section 4 gives the direct tower construction. Section 5 states the missing subexponential bound.
