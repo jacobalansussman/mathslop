@@ -1,5 +1,7 @@
 # Fractional tensor towers, disk diagrams and folded representations
 
+**[Research sequence and verification files](research/)** · [Word powers and the open implication](research/papers/Matroid-Powers.pdf) · [Uniform matrix approximation](research/papers/Critical.pdf)
+
 [Read the paper](Matroid-Towers.pdf) · [Download the review package](Matroid-Towers-review.zip) · [Browse the source and test instructions](source/)
 
 **Research draft, 26 December 2026.** AI-generated, awaiting independent mathematical review. Finite computations have been replayed. They do not verify the general arguments.
