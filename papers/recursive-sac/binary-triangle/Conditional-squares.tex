@@ -1,0 +1,125 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,array,xcolor}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.85in,centering,headsep=17pt,headheight=14pt]{geometry}
+\definecolor{ink}{RGB}{18,55,84}
+\definecolor{pine}{RGB}{6,94,90}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\predisplaypenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ord}{\mathcal R}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\subhead}[1]{\par\addvspace{.55\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\makeatletter
+\renewcommand{\@settitle}{\begin{center}\large\bfseries\color{ink}\baselineskip=16pt
+  \@title\par\end{center}}
+\makeatother
+\hypersetup{pdftitle={Conditional squares on independent paths},pdfsubject={Recursive SAC and inflation in the binary triangle}}
+\title[Conditional squares on independent paths]{Conditional squares on independent paths\\[3pt]\normalsize A recursive SAC method for finite network certificates}
+\date{27 December 2026}
+\keywords{independent sources, inflation, reflection positivity, conditional moments}
+\thanks{MathSlop research draft. AI-assisted. No formal verification or independent peer review is claimed.}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\law}{\operatorname{Law}}
+\begin{document}
+\begin{abstract}
+A finite inflation keeps track of repeated uses of each independent source in a network. We supplement exchangeability with a test for the underlying conditional sampling law. Pinning an observed column weights the law of the remaining columns. A pair of fresh columns then gives an expected square even though the observations within each column can be arbitrarily dependent. We describe the recursive matrix inequalities, their behavior under relabeling, and an exact integer certificate format. The companion paper applies them to the noisy W law.
+\end{abstract}
+\maketitle
+\section{Which information must survive?}
+The arithmetic problem in \cite{arithmetic} retains an operator on an open path before taking a trace. Its probability counterpart in \cite{path} retains a joint response table before choosing the closing rule. Here we keep a conditional distribution open through several independent redraws. Closing two redraws produces a square. The proof uses standard conditional independence and positivity of moment matrices. The connection to recursive SAC is methodological. No theorem of arithmetic cohomology enters the proof.
+
+Let $H$ be hidden data, $R$ an observed function of these data, and $V_1,V_2,\ldots$ conditionally independent with the same conditional law $q_H$ on a finite set $D$. The entire hidden environment can be kept in $H$ even when $R$ is a very coarse observation. For a string $\pi=(c_1,\ldots,c_k)$ let
+\[
+ W_{r,\pi}(H)=\one_{\{R=r\}}\prod_{j=1}^k q_H(c_j).
+\]
+These weights are unnormalized, so impossible observations cause no exceptional divisions.
+
+\begin{prop}\label{rec}
+With indices $i,j\in D$, let $M_{r,\pi}(i,j)$ be the probability that $R=r$, the first $k$ draws equal $\pi$, and the next two equal $i,j$. Then
+\[
+ M_{r,\pi}=\E[W_{r,\pi} q_H q_H^{\mathsf T}],\qquad
+ M_{r,\pi}=\sum_{c\in D}M_{r,\pi c}.
+\]
+In particular all matrices are positive semidefinite. For any real matrix $F_{r,\pi}$ with columns indexed by $D$,
+\begin{equation}\label{eq:main}
+ \sum_{r,\pi}\langle F_{r,\pi}^{\mathsf T}F_{r,\pi},M_{r,\pi}\rangle
+    =\E\sum_{r,\pi} W_{r,\pi}\|F_{r,\pi}q_H\|^2\ge0
+\end{equation}
+where the bracket is the entrywise inner product and the sum is finite.
+\end{prop}
+\begin{proof}
+Condition on $H$ and multiply probabilities. The recursion uses $\sum_c q_H(c)=1$. Taking the trace against each Gram matrix gives \eqref{eq:main}.
+\end{proof}
+
+\subhead{What pinning adds.}
+Even a positive pair matrix need not stay positive under a pin for a merely exchangeable law. Take three bits, all zero with probability $1/4$ and a uniformly chosen weight-two string with probability $3/4$. Every pair is uniform. After pinning the first bit to one, the unnormalized matrix for the other two is
+\[
+     M_1=\tfrac14\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+The vector $(1,-1)$ gives $-1/2$. Thus this law cannot arise from the common sampling scheme. The obstruction is invisible in the unpinned pair.
+
+\subhead{Higher levels.}
+A function $f$ of $m$ fresh draws can be applied to two disjoint groups of $m$ draws given the same hidden information and pins. Its product expectation, weighted by the pin event, is
+\[
+     \E\left[W_{r,\pi}
+        \left(\sum_{i_1,\ldots,i_m} f(i_1,\ldots,i_m)
+                        \prod_{j=1}^m q_H(i_j)\right)^2\right].
+\]
+Only the symmetric part of $f$ matters inside the square. This requires $k+2m$ available draws. Reusing the same draw in the two groups would change the calculation. When several hidden source families are redrawn together, the two whole groups must be independent conditional on what remains fixed.
+
+\section{Application to a three-copy triangle}
+Take independent copies $X_i,Y_j,Z_k$, $0\le i,j,k<3$, and form bits
+\[
+     A_{ij}=A(X_i,Y_j),\quad B_{ik}=B(X_i,Z_k),\quad C_{jk}=C(Y_j,Z_k).
+\]
+If private randomness is needed, use a fresh independent coin at each cell. Fix all $X_i,Y_j$ and the coins generating the $A$ plane. For the observed plane $R=(A_{ij})$ there are three conditionally iid six-bit columns
+\[
+           V_k=(B_{0k},B_{1k},B_{2k},C_{0k},C_{1k},C_{2k}).
+\]
+The same $Z_k$ is used in all six entries. In particular the two sides of a column generally do not factor. With one column pinned to $c$, Proposition~\ref{rec} gives the valid score
+\begin{equation}\label{gram}
+        G=\langle F_{R,V_0}(:,V_1),F_{R,V_0}(:,V_2)\rangle,
+             \qquad \E G\ge0 .
+\end{equation}
+The expectation is nonnegative for every mechanism, regardless of how the third observer partitions the hidden labels. This bypasses the agreement bounds used in \cite{path}. It does not assume that mechanisms are invariant under exchange of parties.
+
+\subhead{How symmetry enters.}
+For a permutation-symmetric target, a role permutation produces another admissible mechanism for the same target. Every copy-index permutation is admissible as well. Hence the sum of transformed valid scores has the same expectation inequality. In particular the score sum is constant on each orbit of arrays. This is a symmetry of the test. Averaging mechanisms using shared global randomness would require an extra source.
+
+For a fixed plane, permutations of its rows and columns and simultaneous transposition with exchange of the two halves of each column relabel the six-bit types. Under such a relabeling $g$ the matrix of a test changes by permutation congruence and its pin changes from $c$ to $gc$. Duplicate terms can be collected by adding their Gram matrices, then factoring the sum. Averaging the factors themselves before taking a Gram matrix would introduce cross terms.
+
+\subhead{A stringent equality condition.}
+If an identity forces equality in \eqref{eq:main}, every vector $F_{r,\pi}q_H$ vanishes almost surely on the corresponding positive-weight event. This also holds separately for every relabeling if all the nonnegative expectations sum to zero. In the three-copy problem a proposed certificate sharp at the known construction would have to pass this test for each conditional column law occurring there. Matching the single averaged column law is weaker. In particular, for any fixed $r,\pi$ the rows of $F_{r,\pi}$ must be orthogonal to the span of the active conditional laws at equality. This restriction can be imposed before optimizing the factors.
+
+\section{From a relaxation to a checkable inequality}
+Keep one variable per orbit of binary arrays. A putative law can be averaged on the level of inflated arrays for testing, so these variables are nonnegative masses summing to one. Centered scores from independent disjoint subarrays give linear equations. For each $(r,c)$ the empirical joint table of $V_1,V_2$ with that frame and pin is linear in the orbit masses. If it has a negative eigenvalue with eigenvector $f$, the inequality $f^{\mathsf T}M_{r,c}f\ge0$ cuts off those masses. Such inequalities can be aggregated with nonnegative weights. Multiple passes retain previous inequalities as well as the new ones.
+
+For numerical stability one may use a diagonal scaling $D$ and negative eigenpairs $(\lambda_j,u_j)$ of $DMD$. The rows $\sqrt{-\lambda_j}\,u_j^{\mathsf T}D$ give a combined score of $-\sum_{\lambda_j<0}\lambda_j^2$ on the candidate. The final validity test needs neither these eigenvalues nor any claim of optimality. Round the factors, form exact integer dot products, center the other scores using the target's rational probabilities, and evaluate the combined expression on every orbit. The strict sign of the largest value is the certificate.
+
+\subhead{What the test cannot establish.}
+Passing finitely many inequalities does not construct a consistent infinite sequence of draws. Individual positive matrices can have incompatible representing measures, and distinct source orientations must also come from the same network. Likewise, a failed numerical search at a lower visibility supplies no lower bound. The companion paper \cite{cert} reports only the exclusion that survived exact verification.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{arithmetic} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/recursive-sac/Triangle.pdf}{\emph{The triangle term in synthetic arithmetic Riemann--Roch}}, 2026.
+\bibitem{path} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/recursive-sac/binary-triangle/Path-comparison.pdf}{\emph{What survives closing a path in the binary triangle}}, 2026.
+\bibitem{cert} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/binary-triangle/noisy-w/Noisy-W.pdf}{\emph{An unrestricted upper bound for the noisy W law in the classical binary triangle}}, 2026.
+\bibitem{don} E. Don et al., \emph{Minimal example of quantum network Bell nonlocality}, \arx{2605.00981}, especially Appendix A.
+\end{thebibliography}
+\end{document}

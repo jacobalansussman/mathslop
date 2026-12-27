@@ -1,0 +1,30 @@
+First test, recentered test, deliberate negative control with all factors removed,
+Python checks of both tests, file digests, and separate equality calculations.
+The FAIL line is the expected result of the negative control.
+
+Testing v = 1233/2000
+Sum of pivot oscillations 3298303470652
+Gram blocks 756, factor rows 48287
+Orbits 123744, group size 1296
+Maximum without Gram term 17587854555663545424
+Maximum with Gram term -212262800457744 at array 805270
+PASS: no classical binary triangle model at this visibility.
+Testing v = 3082467/5000000
+Sum of pivot oscillations 3298303470652
+Gram blocks 756, factor rows 48287
+Orbits 123744, group size 1296
+Maximum without Gram term 43969895579554175848176
+Maximum with Gram term -4683547964560752 at array 511
+PASS: no classical binary triangle model at this visibility.
+Maximum with Gram term 17587854555663545424 at array 22063377
+FAIL no strict separation
+PASS 123744 -212262800457744
+PASS 123744 -4683547964560752
+331de4482ec7ec0a759a8355b4c2697976c9c816c276b7d432b002f2e0e5e3dd  W.bin
+09e66523db03b2a899953157613f27ab81100fe38391306f1c74f58eee72bb89  W.bin.xz
+bdb4ef5aca3ab9818775a894edfdda9e3a8d93dd3ecc031499d11eed36a89409  limit.bin
+
+Active (plane,pin) blocks 3704
+Ranks modulo 10007 [(1, 1128), (2, 900), (3, 394), (4, 330), (5, 300), (6, 36), (7, 45), (8, 138), (9, 39), (10, 54), (11, 39), (12, 90), (13, 36), (14, 18), (15, 70), (16, 15), (17, 18), (18, 18), (20, 6), (21, 9), (36, 6), (41, 6), (43, 6), (64, 3)]
+Sum of rank lower bounds 14826
+Array orbits with forced equality 416

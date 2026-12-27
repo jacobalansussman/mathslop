@@ -2,7 +2,13 @@
 
 Three independent pairwise sources feed three observers. Each observer reports one bit without a measurement input. Which permutation-symmetric output laws admit such a classical realization? The observable law is symmetric. The sources and response tables need not be.
 
-## New papers on rankings and noisy W
+## Unrestricted noisy W bound
+
+[Noisy-W.pdf](noisy-w/Noisy-W.pdf) · [LaTeX](noisy-w/Noisy-W.tex) · [Certificate and two verifiers](noisy-w/) · [Conditional squares](../recursive-sac/binary-triangle/Conditional-squares.pdf)
+
+The new computer-assisted argument bounds the classical visibility between the known quintic construction at 0.60632429357911… and a strict upper limit of 0.6164934. No agreement assumptions or source alphabet bounds are imposed. The exact threshold and 0.61 remain open. Section 6 proves which square terms must disappear at the construction.
+
+## Earlier papers on rankings and noisy W
 
 * [Eight-positions.pdf](Eight-positions.pdf) · [LaTeX](Eight-positions.tex) · [Exact decision code](profiles.py). A proposed sharp eight-position theorem for three independent rankings and a test of degree at most four in one variable. It decides the full classical face with 000 and 111 absent. For the symmetric mixture of W and flipped W, the coefficient of either must be at most 0.76300774383214 to the precision shown.
 * [Path-comparison.pdf](../recursive-sac/binary-triangle/Path-comparison.pdf) · [LaTeX](../recursive-sac/binary-triangle/Path-comparison.tex) · [Recursive SAC application](../recursive-sac/binary-triangle/). A second-order test, an unrestricted stability bound near the ranking face and a noisy W exclusion under explicit conditions on two observers. The third observer may be arbitrary.

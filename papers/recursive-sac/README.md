@@ -51,6 +51,10 @@ The outputs are [checks.txt](checks.txt) and [spectral.txt](spectral.txt). The l
 
 [Closing a path of probability kernels](ingleton/) applies the open-path calculation to the information lost in a conditional redraw. The signed triangle trace distinguishes two binary laws with equal pairwise mutual informations. The [Ingleton application](../ingleton/HistoryProfiles/) gives a corrected universal upper bound and identifies two intervals where adding more columns cannot improve the stated scalar relaxation.
 
+## Conditional squares in the binary triangle
+
+[Conditional squares on independent paths](binary-triangle/Conditional-squares.pdf) retains the same conditional column distribution through a pin and two redraws. This gives a nonnegative expected square. The [unrestricted noisy W application](../binary-triangle/noisy-w/) proves an upper bound below 0.6164934 by exact enumeration. Its equality test rules out three families of factors at the quintic construction.
+
 ## Independent rankings and the binary triangle
 
 [What survives closing a path in the binary triangle](binary-triangle/) keeps the four joint response probabilities of a common path, tracks the change in the closing marginal, and tests singular variations at the next order. The [ranking paper](../binary-triangle/Eight-positions.pdf) gives a sharp eight-position result and the symmetric W–flipped-W edge. The uniform-noise W threshold remains open here.

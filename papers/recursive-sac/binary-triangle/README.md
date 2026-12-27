@@ -1,4 +1,10 @@
-# Closing a path in the classical binary triangle
+# Conditional squares in the classical binary triangle
+
+[Conditional-squares.pdf](Conditional-squares.pdf) · [LaTeX](Conditional-squares.tex) · [Noisy W proof](../../binary-triangle/noisy-w/Noisy-W.pdf) · [Exact verifiers](../../binary-triangle/noisy-w/)
+
+Pin one redraw and evaluate a square on two more independent redraws of the same source. Summing these tests over all source and copy permutations rules out classical visibility at and above 0.6164934 without the earlier agreement hypotheses. Section 6 of the proof shows that three families of factors must vanish at the quintic construction. The exact visibility remains open.
+
+## Earlier path comparison
 
 [Path-comparison.pdf](Path-comparison.pdf) · [Path-comparison.tex](Path-comparison.tex) · [Exact constants](check_transfer.py) · [Joint review ZIP](../../binary-triangle/Triangle-ranking-review.zip)
 
