@@ -282,25 +282,14 @@ theorem closure (Q m V loss : R) (hloss : 0 ≤ loss) (X : Nat → Stage R)
 theorem comparison : (34 : Nat) * 30692449667663623017577378043 <
     5 * 209086518172743861009326103218 := by
   sorry
-
-/-- Addition of two certified slacks. -/
-theorem plusSlack {a b : R} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a + b := by
-  sorry
-
-/-- Scaling an inequality by a nonnegative coefficient. -/
-theorem timesSlack {a : R} (k : Nat) (ha : 0 ≤ a) : 0 ≤ (k : R) * a := by
-  sorry
-
 /-- Projection of the selected 6-column inequalities. -/
 theorem history6 (s : History R) (h : rows6 s) :
     34 * s.a + 248 * s.theta ≤ 1700 * s.eps + 62 * s.b := by
   sorry
-
 /-- Projection of the selected 7-column inequalities. -/
 theorem history7 (s : History R) (h : rows7 s) :
     462 * s.a + 3990 * s.theta ≤ 28014 * s.eps + 690 * s.b := by
   sorry
-
 /-- Projection of the selected 9-column inequalities. -/
 theorem history9 (s : History R) (h : rows9 s) :
     101910 * s.a + 1010730 * s.theta ≤ 8116320 * s.eps + 120330 * s.b := by

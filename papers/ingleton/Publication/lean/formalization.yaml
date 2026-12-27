@@ -1,0 +1,63 @@
+version: v0.4
+project:
+  name: Column inequalities and a recursive bound for Ingleton certificates
+  description: >-
+    Over a linearly ordered commutative ring, project 39, 49 and 69 specified
+    scalar constraints on histories of lengths six, seven and nine to three
+    inequalities on four parameters. A separate finite-depth argument bounds
+    the score of any sequence of scalar experiments satisfying an explicit
+    transfer, a two-stage inequality, an upper bound on incoming potential
+    and an Archimedean condition. It retains a first-stage slack and gives a
+    rational coefficient strictly below 5/34. Construction of the experiments
+    from probability distributions and proof of the two-stage hypothesis
+    lie outside the formal claims.
+  authors:
+    - Jacob A. Sussman
+  responsible_maintainers:
+    - Jacob A. Sussman
+  license: Apache-2.0
+classification:
+  arxiv: [cs.IT]
+  msc2020: ["94A17"]
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        OpenAI ChatGPT developed the mathematical argument, generated the
+        scalar projection proofs and wrote the Lean declarations and text.
+        The weighted identities were evaluated separately using BigInt.
+review:
+  status: unchecked
+  notes: >-
+    Draft. No successful Lean build, independent proof review, Comparator
+    or registry verdict is asserted. The scripting checks are arithmetic only.
+sources:
+  - title: Column comparisons and an upper bound for the normalized Ingleton violation
+    type: paper
+    relationship: formalizes
+    url: https://github.com/jacobalansussman/mathslop/tree/1ba177d61bde6b2b4751eed09ef8e0cfe66b70db/papers/ingleton/HistoryProfiles
+    note: Only the forward projection inequalities, not the interpolation converse.
+  - title: A sharper discount for the normalized Ingleton violation
+    type: paper
+    relationship: adapts
+    url: https://github.com/jacobalansussman/mathslop/tree/1ba177d61bde6b2b4751eed09ef8e0cfe66b70db/papers/ingleton/SharperDiscount
+    note: Replaces the infinite sum by bounded linear escape and keeps stage-zero slack.
+  - title: A bound for the Ingleton violation with dependent inputs
+    type: paper
+    relationship: background
+    url: https://github.com/jacobalansussman/mathslop/tree/1ba177d61bde6b2b4751eed09ef8e0cfe66b70db/papers/ingleton/InputDependence
+    note: Source of the transfer assumptions, including the correction by five times the input dependence.
+  - title: Improved Bounds on the Ingleton Score of Four Random Variables
+    type: paper
+    relationship: background
+    url: https://arxiv.org/abs/2610.05168
+  - title: PC-5403 certificate for the upper bound 5/34
+    type: web discussion
+    relationship: background
+    url: https://github.com/OpenRSI-Foundation/physics-commons/issues/1438
+alignment:
+  scope: Ordered-ring implications and coefficient comparison only.
+  limitations:
+    - No probability-space, binning, copy-lemma, or bounded-experiment construction.
+    - The history and recursion theorems have separate hypotheses. Their connection uses external arguments.
+    - No proof of sharpness or unrestricted entropy supremum.
