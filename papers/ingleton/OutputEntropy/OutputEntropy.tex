@@ -1,0 +1,288 @@
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,geometry}
+\geometry{textwidth=6.10in,textheight=8.85in,centering,headsep=17pt,headheight=14pt}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Output entropy near the Ingleton supremum},pdfsubject={Information theory, private research draft}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\bh}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\EX}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Bzero}{B_0}
+\newcommand{\La}{\Lambda}
+\newcommand{\indc}{\mathbf 1}
+\newcommand{\pc}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cmi}[3]{I(#1;#2\mid #3)}
+\newcommand{\iu}[2]{I(#1;#2)}
+\allowdisplaybreaks[1]
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\newcommand{\opcost}{\alpha_*}
+\title{Output entropy near the Ingleton supremum}
+\date{December 27, 2026}
+\keywords{information inequalities, entropy regions, conditional copies, alphabet size}
+\thanks{Private research draft. The accompanying archive includes the source and verification files. Independent mathematical review is pending.}
+\begin{document}
+\begin{abstract}
+We give lower bounds on the information each output carries about the two inputs when the normalized Ingleton violation is large. A binary tree argument also bounds the mean output entropy from above. We characterize the least asymptotic growth rate of one output alphabet along extremizing sequences by a derivative of a penalized supremum. These estimates constrain candidate extremizers while leaving the unrestricted supremum undetermined.
+\end{abstract}
+\maketitle
+\section*{Introduction}
+For finite discrete variables set
+\[
+ \begin{aligned}
+ V&=I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D),\\
+ Q&=H(ABCD),\qquad T=H(CD)-H(C\mid ABD)-H(D\mid ABC),\\
+ M&=\sup_{Q>0}V/Q .
+ \end{aligned}
+\]
+We call $A,B$ the outputs. Entropies use natural logarithms.
+
+\begin{theorem}\label{main} For every law and $X=A,B$,
+\[
+ \boxed{\begin{aligned}
+ 42 V&\le T+14I(X;CD),\\
+ 82 V+16(H(A)+H(B))&\le 16Q+17T.
+ \end{aligned}}                                                   \tag{1}
+\]
+\end{theorem}
+The first inequality is a specialization of the Mat\'u\v{s} family. The second follows by taking a complete binary tree of conditional copies in an exponential family of Dougherty, Freiling and Zeger. We derive both from one sampling rule.
+
+Consequently, whenever $V/Q\ge0.11168443260$,
+\[
+ \frac{I(A;CD)}{Q},\ \frac{I(B;CD)}{Q}>0.26362,\qquad
+ \frac{H(A)+H(B)}{2Q}<0.74506 .
+\]
+The same estimates with strict inequalities hold for the lower and upper limits respectively along every sequence approaching $M$. The lower bound in \cite{lower} exceeds the threshold used here.
+
+Theorem~\ref{thm:rate} gives an exact threshold $\opcost$ for the growth of one output alphabet per unit joint entropy along sequences approaching $M$. It lies between these numerical limits. We characterize it by a derivative of the function in \emph{Extraction}. The values of $\opcost$ and $M$ are still unknown.
+
+\section{One child or two}\label{sec:1}
+Fix a primary pair $X,Y$, and write
+\[
+ d(W)=I(X;Y\mid W),\qquad R(W)=I(X;W\mid Y)+I(Y;W\mid X).
+\]
+For an auxiliary pair $P,F$ use the signed violation in the displayed order
+\[
+ V(X,Y;P,F)=I(X;Y)-d(P)-d(F)-I(P;F).
+\]
+At a history $W$, draw $P,F$ jointly from their given conditional law knowing $XY$, independently of $W$ given $XY$. \begin{lemma} The following bounds hold for this same sample.
+\[
+ \begin{aligned}
+ V(X,Y;P,F)&\le d(W)+R(W)-d(WP)-d(WF),\\
+ V(P,X;Y,F)&\le d(W)+R(W)-d(WP),\\
+ R(WP)&\le R(W)+R(P),\qquad R(WF)\le R(W)+R(F).
+ \end{aligned}                                                    \tag{2}
+\]
+\end{lemma}
+The first and last lines follow from \cite[Section~1]{tree}. Exchange of $X,Y$ is also allowed. The middle line gives an alternative with just one child and a change of which pair occurs in the violation.
+
+\begin{proof}[Proof of the middle line of (2)] Write $V'=V(P,X;Y,F)$. By the chain rule,
+\[
+ V'=I(X;Y)-d(P)-I(P;X\mid F)-I(Y;F).
+\]
+Expansion using $I(W;P\mid XY)=0$ gives
+\[
+ \begin{aligned}
+ V'-d(W)+d(WP)={}&I(W;P)-I(W;P\mid X)-I(W;P\mid Y)\\
+                 &-I(P;X\mid F)-I(Y;F).
+ \end{aligned}
+\]
+Now $I(W;P)\le I(W;F)+I(W;P\mid F)$, and
+\[
+ \begin{aligned}
+ I(W;F)&\le I(Y;F)+I(W;X\mid Y),\\
+ I(W;P\mid F)&\le I(P;X\mid F)+I(W;Y\mid X).
+ \end{aligned}
+\]
+For the last bound use $I(W;P\mid XF)\le I(W;YPF\mid X)=I(W;Y\mid X)$. This proves the claim and allows retention of both subtracted terms in the expansion.\end{proof}
+
+\section{The cost of either output}\label{sec:2}
+\begin{proof}[Proof of the first inequality in Theorem~\ref{main}] The tree proof in \cite[Section~2]{tree}, now allows nodes with one or two children, using the corresponding line of (2). A path of $n\ge1$ contributions of the middle kind starting at an independent conditional copy of $P$ gives
+\[
+ nV(P,X;Y,F)\le I(X;Y\mid P)+\frac{n(n+1)}2 R(P).                 \tag{3}
+\]
+Indeed the initial $d$ is $d(P)$, each successive cost is at most $jR(P)$ for $j=1,\ldots,n$, and the last $d$ is nonnegative. This is the second Mat\'u\v{s} family in \cite[Remark~4]{b1}, after relabeling.
+
+Use the original letters $A,B,C,D$ again. Write
+\[
+ \begin{gathered}i=I(A;B),\quad z=I(C;D),\quad J=I(C;D\mid AB),\\
+ z_A=I(C;D\mid A),\quad z_B=I(C;D\mid B),\quad a=I(A;CD).\end{gathered}
+\]
+Set $l=I(A;B\mid CD)$. The chain rule gives
+\[
+ V=J-z_A-z_B-l,\qquad T=I(AB;CD)+J,\qquad 0\le T\le Q.
+\]
+Take $P=A$, $X=B$, and let $Y,F$ be $C,D$ in the two orders. Then
+\[
+ \begin{aligned}
+ \sum_{Y=C,D} I(B;Y\mid A)&=T-2J-a+z_A,\\
+ \sum_{Y=C,D}\big(I(A;B\mid Y)+I(A;Y\mid B)\big)
+       &=a-2V-z-z_A.
+ \end{aligned}                                                    \tag{4}
+\]
+For the first equality subtract $I(A;C)+I(A;D)=a+z-z_A$ from $I(AB;C)+I(AB;D)=T+z-2J$. The second uses $I(A;Y\mid B)=I(A;Y)-i+I(A;B\mid Y)$.
+
+Putting $N=n(n+1)/2$, summing (3) and using (4) yields
+\[
+ (n+1)(n+2)V+2(J-V)+(N-1)z_A+Nz\le T+(N-1)a .                 \tag{5}
+\]
+All terms after the first on the left are nonnegative. Take $n=5$ for the first line of (1). The argument with interchanged outputs proves the other orientation. Also (4) itself gives $2V\le a$.\end{proof}
+
+\section{The average cost of the two outputs}\label{sec:3}
+\begin{proof}[Proof of the second inequality in Theorem~\ref{main}] Return to the first line of (2) with $X,Y=A,B$ and $P,F=C,D$. The sum of the two edge costs is
+\[
+ R(C)+R(D)=T-i-V-2J\le T-i-3V.                                  \tag{6}
+\]
+Indeed $I(AB;C)=i-I(A;B\mid C)+R(C)$ and the analogous expression holds for $D$.
+
+Start with constant history and use the two-child rule at all vertices at depths $0,\dots,k-1$. Discard the nonnegative terms $d$ at depth $k$. At each level $j\ge1$, the total number of uses of each edge along paths to its vertices is $j2^{j-1}$. Therefore, with $f=(k-2)2^{k-1}+1$, the sum over all internal vertices gives
+\[
+ (2^k-1)V\le i+f(R(C)+R(D)),\qquad k\ge1.                       \tag{7}
+\]
+This is also immediate by using the two orientations of the complete-tree inequality in \cite[Section~5]{tree} at depth $k-1$ and adding the root identity. The exponential family is recorded in \cite[Remark~4]{b1}.
+
+At $k=4$ there are fifteen contributing vertices and the path counts are seventeen per edge. Consequently
+\[
+ 15V\le i+17(T-i-3V),\qquad 66V+16i\le17T.
+\]
+But
+\[
+ H(A)+H(B)=H(AB)+i=Q-H(CD\mid AB)+i\le Q-J+i\le Q-V+i.
+\]
+Substituting proves the second line of (1).\end{proof}
+
+\bh{Numerical consequence.} For a score $v=V/Q$ put
+\[
+ \ell(v)=3v-1/14,\qquad u(v)=(33-82v)/32 .
+\]
+The ratio $I(X;CD)/Q$ is at least $\ell(v)$ for either output. The mean of the two output entropies divided by $Q$ is at most $u(v)$. Evaluating at $v=0.11168443260$ gives $0.26362472637\ldots$ and $0.7450586414625$. The estimates in the introduction follow by monotonicity.
+
+
+\section{One compact set for both denominators}\label{sec:4}
+Define the compact set
+\[
+ \mathcal K=\overline{\{(V/Q,H(A)/Q):V>0,\ Q>0\}} \subset [0,1]^2.
+\]
+The closure is over all finite laws. The largest first coordinate is $M$. For $r>0$ use the limiting function of \emph{Extraction},
+\[
+ B(r)=\sup_{T>0}\frac{V}{T+H(A)/r}.
+\]
+We claim that
+\[
+ B(r)=\max_{(v,x)\in\mathcal K}\frac{rv}{r+x}
+     =\sup_{T>0}\frac{V}{T+I(A;CD)/r}.                            \tag{8}
+\]
+The expression with $Q$ is at most the one with $T$, which is at most the last. We describe why the reverse comparison holds, including the cost of the chosen output.
+
+\bh{The binning argument.} Take any law with $V>0$. As in \emph{Tilt}, Section~1, condition on a random bin of $A$ of rate $H(A\mid CD)$. This produces a limit of normalized entropy tables by taking long independent blocks. For any tuple $S$ the entropy subtracted by such conditioning at rate $t$ is $[t-H(A\mid S)]_+$. This follows from the conditional binning estimate in \emph{Residue}, Sections~2--3. Conditional averages can be realized by independent products of the conditional laws with multiplicities approximating the bin weights. Thus the limiting table need not be the entropy table of a single bin.
+
+Every set containing $A$ loses the full rate, and among sets missing $A$ only $BCD$ can lose entropy. Indeed
+\[
+ I(A;D\mid BC)=I(A;D\mid B)+J-z_B>l
+\]
+by $V>0$. Thus $H(A\mid BC)>H(A\mid CD)$, and likewise with $C,D$ exchanged. This gives the asserted rule since $CD$ itself loses nothing. Both $V,T$ are unchanged by direct expansion, and the output entropy becomes $a=I(A;CD)$.
+
+\section{The critical rate and its derivative}\label{sec:5}
+Repeat for $B$ at its current conditional entropy given $CD$. The entropy of $A$ stays $a$. Now $AB$ is determined by $CD$ in the limiting table. Next condition away the private entropies of $C$ and $D$ in turn. A private rate subtracts exactly from sets containing that letter, leaving $V,T,H(A)$ unchanged. Now $Q=T$. All replacements extend to the limits just used by continuity of the entropy formulas. This proves (8) by approximating the resulting table with finite laws.
+
+\begin{theorem}\label{thm:rate} Write $\opcost=\min\{x:(M,x)\in\mathcal K\}$. Then
+\[
+ \boxed{\displaystyle
+ \ell(M)\le\opcost\le u(M),\qquad
+ \lim_{r\to\infty}r\left(1-\frac{B(r)}M\right)=\opcost .}        \tag{9}
+\]
+Every sequence of positive-entropy laws with $V/Q\to M$ has
+\[
+ \liminf\frac{\log|\operatorname{supp} A|}{Q}\ge\opcost.
+\]
+There is such a sequence with $Q\to\infty$ and this ratio converging to $\opcost$.
+
+\end{theorem}
+\begin{proof}[Proof of the bounds and limit] The lower bound on $\opcost$ follows from (1) by closure. For the upper bound, on each law of a sequence approaching $M$ name the smaller-entropy output $A$ and pass to a convergent subsequence. Section 3 gives the upper bound.
+
+For the limit, let $(v_r,x_r)$ maximize (8). The pair $(M,\opcost)$ gives $B(r)\ge Mr/(r+\opcost)$, so $v_r\to M$. Every limit point of $x_r$ is therefore at least $\opcost$. Now
+\[
+ \frac{r x_r}{r+x_r}\le r\left(1-\frac{B(r)}M\right)
+              \le\frac{r\opcost}{r+\opcost}.
+\]
+This proves (9). Since $H(A)\le\log|\operatorname{supp} A|$, compactness gives the asserted lower limit on every sequence.
+
+\end{proof}
+\section{Realizing the threshold}\label{sec:6}
+\begin{proof}[Proof of the attainability assertion of Theorem~\ref{thm:rate}]
+Choose positive-entropy laws whose normalized coordinates approach $(M,\opcost)$. Approximate each on its own finite alphabet by rational probabilities with an additional error in the ratios tending to zero. For any one of the rational laws take words of length $n$ along multiples of its denominator, uniformly on the exact joint type. Every marginal is uniform on its exact type by coordinate permutations. By the multinomial formula its entropy is $n$ times the original entropy up to $O(\log n)$, with the implied constant allowed to depend on the law.
+
+In particular the new $H(A)$ equals the log of its support size. For the $j$th law choose a sufficiently large length to give joint entropy at least $j$ and to change each normalized coordinate by at most $1/j$. The resulting sequence has the asserted limit. This proves the last claim of Theorem 2.\end{proof}
+
+\bh{Consequences for the full problem.} For $r\ge1/14$,
+\[
+ \boxed{\displaystyle
+ \frac{Mr}{r+u(M)}\le B(r)\le\frac{Mr}{r+\ell(M)}.}               \tag{10}
+\]
+The first inequality uses (9), and the second uses that $rv/(r+3v-1/14)$ is nondecreasing in $v>0$. For example, if $b=B(100)$ were known, then
+\[
+ \frac{(100-1/14)b}{100-3b}\le M\le
+ \frac{(100+33/32)b}{100+(82/32)b}.
+\]
+These are comparisons between unknown optima. Neither bound evaluates $b$.
+
+For $0<s<M$, let $\beta_s=\sup_{H(A)>0}(V/s-T)/H(A)$ as in \emph{Extraction}. Equation (8), or its strict comparisons with $s$, gives
+\[
+ s\beta_s=\sup_{(v,x)\in\mathcal K,\,v>s}\frac{v-s}{x},
+ \qquad \lim_{s\uparrow M}\frac{s\beta_s}{M-s}=\frac1{\opcost}.
+\]
+Indeed $x\ge2v$ by (4). The maximizing face point gives the lower limit. For the upper limit all $v>s$ tend uniformly to $M$, so by compactness their $x$ values have lower limit at least $\opcost$.
+
+\section{The other end of the curve}\label{sec:7}
+From (4) and (8), $B(r)\le r/2$. There is also a strict estimate at every $r>0$. Indeed (5) gives for $n\ge2$ and $(v,x)\in\mathcal K$
+\[
+ (n+1)(n+2)v\le1+\left(\frac{n(n+1)}{2}-1\right)x .
+\]
+For any $r\le1/(n(n+1)/2-1)$, compare the two lower bounds on $x$ in (8). They intersect at $v=1/(2n+4)$. The bound using $2v$ increases up to that point, and the bound using the displayed line is nonincreasing thereafter. Hence
+\[
+ \boxed{\displaystyle B(r)\le \frac{r}{2+(2n+4)r}.}             \tag{11}
+\]
+For larger $r$ the elementary bound $V\le MT$ together with $H(A)\ge2V$ already gives $B(r)\le Mr/(2M+r)<r/2$. Taking the largest eligible $n$ for small $r$ gives
+\[
+ \liminf_{r\downarrow0}\frac{r/2-B(r)}{r^{3/2}}\ge1/\sqrt{2}.
+\]
+
+The first-order slope is exact. Take independent Bernoulli $p$ inputs and the AND and OR outputs, with $A$ the AND. Then $H(A)=h_2(p^2)$ and $V=p^2\log(1/p)+O(p^2)$ as in \emph{Masks}, Section~8. In particular $V/H(A)\to1/2$. Test each fixed law in $B(r)/r$ as $r\downarrow0$, then send $p$ to zero. This proves
+\[
+ \lim_{r\downarrow0} B(r)/r=1/2 .
+\]
+It does not prove sharpness of the second-order bound in (11).
+
+\section{Correction and verification}\label{sec:8}
+\bh{A comparison in the earlier packet.} The last page of \emph{Feedback} tests a particular five-variable table against several families of linear tests. To match the last two families to the usual Mat\'u\v{s} series \cite[proof of Theorem~2, (ii)--(iii)]{b2}, its common coefficient called $R$ should be
+\[
+ R_{\rm corr}= I(X;D\mid Y)+I(X;Y\mid D).
+\]
+Here $X,Y$ are the primary pair of \emph{Feedback} and $D$ is its second input. The first summand had $X,Y$ interchanged. The corrected tests use $(A,B,C,D,E)$ of \cite{b2} in the order of the two inputs, the two outputs and the auxiliary observation, respectively.
+
+The file \texttt{comparison.py} reruns the comparison with this correction. The $40$ positive quadruples and $656$ auxiliary tests still pass. The separate upper certificates use the auxiliary inequality (7) in \emph{Crossing}, corresponding to the first family at $n=1$. That identity is unchanged. Earlier files are retained without modifications so that the earlier replays remain reproducible.
+
+\bh{Verification.} Run \texttt{python3 -I check.py} and \texttt{python3 -I comparison.py} in \texttt{OutputCost}. The first program expands the entropy identities, checks signs and verifies the constants in exact rational arithmetic. In \texttt{Trees}, \texttt{lean Trees.lean} checks the binary induction and the entropy table identities for the related two-pair result. The extra one-child argument here, the passage to limits and the selection of words are analytic.
+
+The new inequalities constrain tables near $M$. We have no improvement to the unrestricted interval from these inequalities alone. The latest bounds in this series appear in \cite{lower,upper}.
+
+
+\begin{thebibliography}{9}
+\bibitem{b1} R.~Matveev and A.~Romashchenko, \emph{Structural Properties of Entropic Vectors and Stability of the Ingleton Inequality}, \ar{2512.02767}, Remark~4.
+
+\bibitem{b2} T.~Kaced and A.~Romashchenko, \emph{Conditional Information Inequalities for Entropic and Almost Entropic Points}, \ar{1207.5742}, Theorem~2.
+\bibitem{tree} \emph{Binary trees and Ingleton stability}, companion manuscript, 2026.
+\bibitem{lower} \emph{Lattice switches and a lower bound for the Ingleton score}, companion manuscript, 2026.
+\bibitem{upper} \emph{A recursive upper bound for the normalized Ingleton violation}, companion manuscript, 2026.
+\end{thebibliography}
+\end{document}

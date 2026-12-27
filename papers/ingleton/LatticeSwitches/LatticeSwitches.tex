@@ -1,0 +1,394 @@
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,geometry}
+\geometry{textwidth=6.10in,textheight=8.85in,centering,headsep=17pt,headheight=14pt}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lattice switches and a lower bound for the Ingleton score},pdfsubject={Information theory, private research draft}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\bh}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\EX}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Bzero}{B_0}
+\newcommand{\La}{\Lambda}
+\newcommand{\indc}{\mathbf 1}
+\newcommand{\pc}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cmi}[3]{I(#1;#2\mid #3)}
+\newcommand{\iu}[2]{I(#1;#2)}
+\allowdisplaybreaks[1]
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\title[Lattice switches and the Ingleton score]{Lattice switches and a lower bound for the Ingleton score}
+\date{December 27, 2026}
+\keywords{Ingleton inequality, entropy, random lattices, conditional hashing}
+\thanks{Private research draft. The proofs use computer-assisted calculations. The accompanying archive includes source files and exact arithmetic checks. Independent mathematical review is pending.}
+\begin{document}
+\begin{abstract}
+We construct a sequence of finite discrete laws whose normalized Ingleton violation exceeds $0.11168443305$. The construction uses a random lattice in dimension $56$. Two points in the same residue class can be interchanged while the compressed variables retain their common residue. We estimate the gain using a curvature bound, a truncation of the larger weights, and an orthogonal projection bound for interacting displacements. Integer interval arithmetic certifies the numerical estimates. The resulting lower bound rules out the Gaussian value $0.111684432071888\ldots$ as the exact supremum.
+\end{abstract}
+\maketitle
+\newcommand{\Mg}{\mathfrak m}
+\newcommand{\dd}{d_*}
+\newcommand{\kk}{\kappa}
+\newcommand{\gb}{\mathcal J}
+\newcommand{\pp}{p_0}
+\newcommand{\trr}{\mathfrak r}
+\newcommand{\err}{\mathcal E}
+
+\section*{Introduction}
+For a jointly distributed finite quadruple put
+\[
+\begin{aligned}
+ V&=I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D),\\
+ Q&=H(A,B,C,D),\qquad M=\sup_{Q>0} V/Q .
+\end{aligned}
+\]
+We use natural logarithms and the convention that a violation is positive. Conditional hashing is one way of producing large violations \cite{riis}. A Gaussian sum-and-difference construction \cite{difference} gives the limiting value $\alpha=0.111684432071888\ldots$. A small improvement can therefore decide whether this specific candidate is sharp.
+\begin{theorem}\label{thm:lower}
+There are finite discrete laws with $Q>0$ and
+\[
+ V/Q>0.11168443305.
+\]
+\end{theorem}
+The residue construction in \cite{residue} already gives a strict improvement on $\alpha$. Our previous lower endpoint was $0.11168443260$ \cite{radial}. The new calculation raises it by $4.5\cdot10^{-10}$. The recursive upper bound in \cite{recurse} still leaves a gap of about $0.035109$.
+
+The construction uses two interchangeable integer vectors. Their residues agree, but either vector can leave uncertainty about the other. After compression this uncertainty decreases the entropy charged to the violation. Its benefit competes with the changes in the information terms in the numerator. We estimate this competition by keeping curvature in a pair average and by using a geometric restriction on simultaneous switches.
+
+The proof extends the lattice estimates of \cite{radial}. We give the modified estimates here and include the previous proofs in the archive. Appendix~\ref{app:code} explains the passage from the auxiliary real source to ordinary finite laws. Appendix~\ref{app:check} describes the numerical certificate.
+\section{Source and comparison}\label{sec:1}
+Write $h$ for differential entropy. Set
+\[
+ \begin{gathered}
+ n=56,\quad \pp=n/2=28,\quad s=.11168443305,\quad r=2s,\quad
+ a=1+r,\quad b=4-a,\\
+ A_0=1/(2a),\quad B_0=1/(8sb),\quad
+ \beta=a/(4s),\quad\gamma=(2-2s)/(4s),\\
+ R=130,\quad T=143,\quad K=2.45,\quad c=1.79,\quad L=.000077 .
+ \end{gathered}
+\]
+For each growing prime $P$, take the lattice $\La$ of vectors $\epsilon z$, $z\in\zz^n$, with $z$ in the kernel of one uniform linear functional modulo $P$. Use $\epsilon^n=(2\pi a)^{\pp}/(LP)$. We average over the functional and then take limits. Write $\phi_j$ for the density of $N(0,jI_n)$, with entropy $h_j$.
+
+On a class modulo $2\La$ list the points $s_i$ with $|s_i|^2/a\le T$, and put $b_i=\phi_a(s_i)$. For $i\ne j$, write
+\[
+ u=(s_i+s_j)/2,\quad v=(s_i-s_j)/2,\quad t=|v|^2,\qquad
+ \lambda_{ij}=\min\{K,\exp(2(A_0-B_0)t)\}.
+\]
+In a nonempty class solve for its unique positive root
+\[
+ 1=\sum_i (b_i/\dd)^a+2\sum_{i<j}\lambda_{ij}b_i b_j/\dd^2.
+\]
+Assign density $b_i^a/\dd^r$ to $(S,J)=(s_i,0)$ and $\lambda_{ij}b_i b_j/\dd$ to $(S,J)=(u,v)$ for each ordered pair of different points. Use ordinary volume on the quotient. These parametrizations have unit Jacobian on each piece. The sum in the class equals $\dd$. If $B_*=\sum_i b_i$, then
+\[
+ B_*\le\dd\le c B_*.
+\]
+For the lower bound use $a<2$, $\lambda_{ij}\ge1$. For the upper use $\sum (b_i/B_*)^a\le z^r$ with $z=\sum(b_i/B_*)^2$. The tangent at $.08$ to $z^r/c^a+K(1-z)/c^2$ is below one at both endpoints of $[0,1]$.
+
+\section{The comparison to be certified}\label{sec:2}
+Normalize the densities by their total mass $\Mg$. Independently draw $Z\sim N(0,bI_n)$ and set
+\[
+ X=(S+Z+J)/2,\quad X'=X-J,\quad Y=S-X,\quad U=X\bmod\La,
+\]
+\[
+ \trr=h(U\mid Z)=h(S+J\bmod 2\La)-n\log2,\qquad
+ \eta=H(J\mid S,Z-J).
+\]
+For each lattice, $S$ is bounded, $J$ has finite support and is conditionally symmetric given $S$, and the densities are piecewise continuous after compact truncation. By Appendix~\ref{app:code}, it suffices to establish the following strict inequalities on average with weights proportional to $\Mg$.
+\[
+ \begin{split}
+ F&=h_b-h(S)-2I(X;Y)-2s(h_b-\trr-\eta)>0,\\
+ \trr&<h(U\mid Y),\qquad h_b>\max\{h(X),h(Y),h(S),\trr+\eta\}.
+ \end{split}                                                       \tag{1}
+\]
+In the last comparison take each average separately before the maximum. 
+
+Write $G=0$ on an empty list and otherwise
+\[
+ G=\min_{d>0}\left\{\frac d2+\frac{\sum_i b_i^a}{2r d^r}
+       +\frac{\sum_{i<j}\lambda_{ij}b_i b_j}{d}-\beta B_*\right\}.
+\]
+Its minimizer is $\dd$. With $F_0=\pp(a\log a+b\log b)-(2+r)n\log 2$, the entropy comparison of \cite[Sections 2--5]{radial} gives
+\[
+ \frac{\Mg(F-F_0)}{4s}\ge
+    \int G-\beta\Pr(\chi_n^2>T)-\err .                            \tag{2}
+\]
+The integral uses class volume. Sections~\ref{sec:7}--\ref{sec:9} specify the full error $\err$. To see the role of the minimum, differentiate in $d$ to obtain the defining equation for $\dd$. The surplus discarded on an edge is
+\[
+ \frac{\lambda_{ij} b_i b_j}{\dd}\big(2(A_0-B_0)t-\log\lambda_{ij}\big)\ge0.
+\]
+This follows from $b_i b_j=\phi_a(u)^2\exp(-2A_0t)$. The bound includes the loss of all omitted original points.
+
+\section{Counting the interactions}\label{sec:3}
+Insert the points in decreasing order of $b_i$. At a new point $s_0$, set $w=|s_0|^2/a$ and $x=\log(b_i/b_0)$ for an earlier point. Use the mean over lattices in (2), unfold at $s_0$ and divide by $L$. In an isolated pair term, homogeneity supplies the weight $b_0$. Thus $w$ has the $\chi^2_n$ law, tilted by the unnormalized factor $m(w)$, where
+\[
+ m(w)=(w/8)^{\pp}/\pp!,\qquad
+ \Pr(x\ge z\mid w)=(1-2z/w)_+^{\pp}\quad(z\ge0).                 \tag{3}
+\]
+Indeed the limiting mean number of earlier points is $Lm(w)$ and their intensity is uniform inside the ball of squared radius $aw$. This is the Riemann sum calculation of \cite[Sections 7--8]{radial}. The negative cosine $\theta$ between $s_i,s_0$ is conditionally independent of $x$ with the coordinate law on the unit sphere in dimension $n$. In particular its mean is zero and its second moment is $1/n$.
+
+\bh{Multiple earlier points.} For $w\le R$ we add the isolated pair gains and subtract their possible overcount. The excess of the sum of pair increments over the actual increment is nondecreasing in every $\lambda_{ij}$, since an edge derivative is $b_i b_j/\dd$ and enlarging a list increases $\dd$. We therefore use $K$ for the error. The bounds of \cite[Sections 5--9]{radial} apply using the constants below.
+\[
+ U_0=.69,\qquad C_0=.90,\qquad C_{\rm tail}=2.2,\qquad f=(n-2)/R .
+\]
+The function \texttt{triple} verifies the one-point maximum, three- and four-point comparisons and two-point rectangles, including their tail. Denote the resulting averaged bound by $\overline C$. With
+\[
+ J_{i,j}(t)=\EX[\indc_{w\le t}m(w)^i w^j],\qquad w\sim\chi_n^2
+\]
+the overcount in our units is at most
+\[
+ \frac L2\big[C_0 J_{2,0}(R)+(\overline C-C_0)(n/f)^2J_{2,-2}(R)\big]
+ +(\beta+2U_0)J_{1,0}(R)2^{-55}(1+2/54).
+\]
+This includes collinear displacements. The last term uses $\sum_{j\ge2}j^{-55}\le 2^{-55}(1+2/54)$.
+
+\section{Curvature in a single pair}\label{sec:4}
+Put $\kk=a(A_0-B_0)$, $l=\log K$, and
+\[
+ \mu=\kk(w-x+\sqrt{w(w-2x)}\,\theta),\qquad \nu=\min\{\mu,l\}.
+\]
+Then $\lambda_{0i}=\ee^\nu$. For $\ell\le x<y=\ell+h$, define
+\[
+ \begin{aligned}
+ B(u)&=\ee^u/2+\ee^{-ru}/(2r)-\beta\ge0,\\
+ H(z)&=\min_u\{\ee^\ell B(u)+\ee^{-ry-ru}/(2r)+\ee^{z-u}-\beta\}.
+ \end{aligned}
+\]
+The isolated pair contribution per unit $b_0$ is at least $H(\nu)$ by substituting $d/b_0=\ee^{x+u}$ into $G$ and rounding $x$ separately in two terms. Each bin uses its own function $H$.
+
+\begin{lemma}[Pair curvature]\label{lem:curv} For $0\le z,m\le l$,
+\[
+ H(z)\ \ge\ H(m)+H'(m)\big[(z-m)+.21(z-m)^2\big].                  \tag{4}
+\]
+\end{lemma}\begin{proof} The minimizing $u=u(z)>0$ satisfies $P+Q'=1$, where
+\[
+ P=(1+\ee^{-\ell-ry})\ee^{-au},\qquad Q'=2\ee^{z-\ell-2u}.
+\]
+Implicit differentiation gives $0\le u'=Q'/(aP+2Q')\le1/2$. Hence
+$H'=\ee^{z-u}$ and $H''\ge H'/2$. This makes $H(2\log t)$ convex in $t>0$. Its tangent at $\ee^{m/2}$ gives the factor $2(\exp((z-m)/2)-1)$ multiplying $H'(m)$. The cubic Taylor lower bound for the exponential proves (4) since $1/4-l/24>.21$.\end{proof}
+
+\subsection*{The variance term} Under the measure (3) restricted to $w\le R$ and normalized within a bin, put $\bar w=\EX w$, $w_2=\EX w^2$ and $m=\kk(\bar w-y)$. The verifier checks $0<m<l$ on every bin used. Then $\EX\mu\ge m$, and
+\[
+ \EX(\mu-m)^2\ge
+ \kk^2\big[w_2-\bar w^2-2h\bar w+(w_2-2y\bar w)/n\big].          \tag{5}
+\]
+Expand the square using the first two angular moments. The cross term in $(w-\bar w+y-x)^2$ is at least $-2h\bar w$ on average since $0\le y-x\le h$.
+
+\section{Clipping the edge weight}\label{sec:5}
+Substitution of $\nu$ in (4) instead of $\mu$ reduces the linear and quadratic contributions by exactly
+\[
+ H'(m)\big[(1+2b_*(l-m))(\mu-l)_++b_*(\mu-l)_+^2\big],
+ \qquad b_*=.21.                                                  \tag{6}
+\]
+Here we evaluate the polynomial in (4) at $\mu$ and subtract (6) before using (4). There is no assertion of a Taylor bound outside the interval.
+
+\bh{Binning.} Use $h=1/800$ up to $x=20$, then use $-\beta$ in the tail by $G$. For $j=0,1,2$ the mass with $x\ge\ell$ weighted by $w^j$ is
+\[
+ \frac{2^j\ee^{-\ell}}{4^{\pp}\pp!(\pp-1)!}
+ \sum_{i=0}^{\pp-1+j}\binom{\pp-1+j}{i}\ell^{\pp-1+j-i}
+       (\pp+i)!\,F_{\pp+i+1}(R/2-\ell),
+\]
+where $F_j(t)=1-\ee^{-t}\sum_{k=0}^{j-1}t^k/k!$ for $t\ge0$. This follows from (3) by substituting $w/2-\ell$. Differences give the moments in (5). We check a trial $u$ with $|1-P-Q'|<10^{-12}$ and $u>10^{-11}$. On the interval of radius $10^{-11}$ the derivative of $P+Q'$ has magnitude at least $a/2$, so the root is in that interval and the derivative $H'(m)$ has absolute error below $10^{-10}$. For $H(m)$ subtract $\ee^\ell(\ee^u(1-P-Q')/2)^2$ from the trial objective by its second derivative bound $\ee^\ell/2$ on the nonnegative half-line.
+
+\bh{Loss in (6).} Since $\kk R<l$, only $\theta>0$ matters. On each coarser bin $z\le x<z+1/4$ use maxima of the slope and linear factor. For $w\in(v-1/8,v]$ use $\mu\le\kk(v-z)(1+\theta)$. Bound the probability of the $x$ bin by its value at $v$ times $v/(v-1/8)$ by the density in (3). Bins that can contribute lie strictly inside $x<v/2$. Weight by differences of $J_{1,0}$. For $\theta$ use intervals of width $1/4096$, the density at the left endpoint and the increasing positive parts at the right endpoint. This gives both loss moments from three cumulative sums.
+
+\section{The outer region}\label{sec:6}
+Let $R<w\le T$ and let $S_1=\sum_i\ee^{x_i}$ over earlier points. Grow the new mass from zero to $b_0$. At fraction $h$ the root is at most $c b_0(h+S_1)$. Differentiating the minimized expression, the derivative with respect to the new mass is
+\[
+ \beta\big[(h b_0/\dd)^r-1\big]+\sum_i \lambda_{0i} b_i/\dd.
+\]
+Replace each $\lambda_{0i}$ in the lower estimate using $q=2.12$ and the shortfall $(q-\lambda_{0i})_+$. Integrate in $h$ and use $1/(1+S_1)\le(1+S_1)^{-r}$. The increment divided by $b_0$ is at least
+\[
+ -\beta+\frac qc+\left(\frac{\beta c^{-r}}a-\frac qc\right)(1+S_1)^{-r}
+   -\frac1c\sum_i(q-\lambda_{0i})_+ .                             \tag{7}
+\]
+The coefficient in parentheses is positive.
+
+\bh{Large weights.} For any $t\in[0,w/2]$ truncate each $x_i$ at $t$. The change in $\log(1+S_1)$ is at most $\sum_i(x_i-t)_+$. Thus by Jensen its limiting mean is at most
+\[
+ E_*=\log\left(1+N\left[1+\int_0^t\ee^x(1-2x/w)^{\pp}\,dx\right]\right)
+          +\frac{Nw}{n+2}(1-2t/w)^{\pp+1},\qquad N=L m(w).
+\]
+We used the first moment from (3) before taking the limit. A second Jensen bound gives $\ee^{-r E_*}$ for the lower limit of the mean of $(1+S_1)^{-r}$.
+
+\bh{Shortfalls.} Each is bounded by $q\kk(x-z)_+$ where $z=w(1+\min\{\theta,0\})-(\log q)/\kk$. Indeed $\mu\ge\kk(w-x+w\min\{\theta,0\})$ and $K>q$. At fixed angle the mean bound divided by $q\kk$ is
+\[
+ (-z)_+ + \frac w{n+2}\big(1-2z_+/w\big)_+^{\pp+1}.
+\]
+Multiply its angular average by $N q\kk$. No independence among the earlier points is assumed.
+
+For the preceding estimate use $w$ bins of width $1/8$. At the upper endpoint $v$ round $3.3+.54(v-R)$ up to the next multiple of $1/64$ for $t$ and use this fixed value on the bin. All terms in $E_*$ increase with $w$. Bound the integral at mesh $1/64$ using upper endpoints for the exponential and lower endpoints for the power. For the shortfall use $N(v)$. Write $x=wX_0$ with $X_0$ of fixed law. Then $z/w$ increases with $w$, so $(x-z)_+/w$ decreases. Evaluate the shortfall at the integer $v_0$ at or immediately below the left endpoint and multiply by $v/v_0$. For negative angles use the mesh in Section~\ref{sec:5}, rounding toward $-1$ in the shortfall and toward zero in the density. For the positive half use $\theta=0$. Weight by differences of $J_{0,0}$, dividing by $L$. The bound $-\beta$ on each increment, also accounting for omitted mass, allows Fatou's lemma.
+
+\section{The overlap of two displacements}\label{sec:7}
+ Let $\phi_a(u)p(u)$ be the original density for $J=0$ and $\phi_a(u)l_v(u)$ for $J=v\ne0$, before normalization. Put $\delta=\sum l_v$, $d_v=l_v\phi_b(z-v)/\phi_b(z)$, and $D(y)=y\log y-y+1$. Under independent reference Gaussians $u,z$ of variances $a,b$, the error of \cite[Section 3]{radial} is
+\[
+ \err=\gamma\EX D(1+\textstyle\sum d_v)+
+  (\gamma-\beta+1)\EX[\delta(-\log p)] .
+\]
+At $p=0$ we have $\delta=0$ and use zero for the product. Since $D''(1+y)\le1$ for $y\ge0$, the first term can be bounded by the individual terms plus $\gamma\sum_{v\ne v'}\EX d_vd_{v'}/2$. Integrating in $z$ yields $l_v l_{v'}\exp(v\cdot v'/b)$ in each cross term.
+
+\bh{The two-point root.} Write $t=|v|^2$, $x=|u\cdot v|/a$, $\lambda=\min(K,\ee^{2(A_0-B_0)t})$ and put
+\[
+ d_0=2\cosh x,\quad
+ d_{i+1}=\sqrt{2\cosh(ax)d_i^{1-r}+2\lambda},\quad
+ f_t(x)=\frac{\lambda\ee^{-2(A_0-B_0)t}}{d_2}.
+\]
+The root with just the two endpoints $u\pm v$, after removing the common factor $\phi_a(u)\ee^{-A_0t}$, is the fixed point of this iteration. It is at least $d_0$ by Section~\ref{sec:1}. Hence both iterates are lower bounds, and
+\[
+ l_v\le\ee^{-H t} f_t(x),\quad H=2B_0-A_0,\qquad
+ l_v=0\quad\text{if } |u|^2+t>aT .
+\]
+
+\section{Integrating the overlap}\label{sec:8}
+Let $H$ and $f_t$ be as in Section~\ref{sec:7}. Define $W=H^2-1/(4b^2)>0$ and write $\Gamma(j,k)$ for a gamma law with shape $j$ and rate $k$.
+\begin{lemma}\label{lem:cross}
+In units of $L$, the limiting contribution to the error from ordered noncollinear pairs is at most
+\[
+ \frac{\gamma L}2\left(\frac{A_0^2}{W}\right)^{\pp}
+ \frac{\pi a}8\frac{2\sqrt W}{n-2}
+ \EX_{t\sim\Gamma(\pp-1,W/H)}[J(t)^2P(t)],
+\]
+where
+\[
+ J(t)=\frac4\pi\int_0^\infty f_t(x)\,dx,\qquad
+ P(t)=F_{\pp-1}\big((T-t/a)_+/2\big).
+\]
+\end{lemma}
+\begin{proof}
+For noncollinear columns $N=[v\ v']$, the projections $u\cdot v/a,u\cdot v'/a$ have joint density at most $a/(2\pi\sqrt{\det(N^{\mathsf T}N)})$. Independently, $|u_\perp|^2/a$ on their orthogonal complement has the $\chi^2_{n-2}$ law. Both switches require
+\[
+ |u_\perp|^2/a\le T-\max(|v|^2,|v'|^2)/a.
+\]
+For $t=|v|^2,t'=|v'|^2$ the improvement factor on the old projection bound is at most
+\[
+ J(t)J(t')\min(P(t),P(t'))
+ \le \tfrac12[J(t)^2P(t)+J(t')^2P(t')].
+\]
+Indeed $\int_{\R}(2\cosh x)^{-1}dx=\pi/2$. Complete the square in the remaining column density
+$\exp(-H(t+t')+v\cdot v'/b)$. Its integral is $\pi^n/W^{\pp}$ and $t$ under its normalization is gamma with shape $\pp$ and rate $W/H$. Given $v$, the component of $v'$ perpendicular to $v$ is an independent normal in its subspace with variance $1/(2H)$. The reciprocal area factor therefore multiplies the marginal density of $t$ by a constant times $t^{-1/2}$, reducing its shape by $1/2$. Its full mean before this reweighting is
+\[
+ \sqrt{2H}\,\EX[1/\chi_{n-1}]\EX[t^{-1/2}]
+   =2\sqrt W/(n-2).
+\]
+Since $J^2 P$ is nonincreasing, dropping a further independent gamma summand of shape $1/2$ can only increase its expectation. The remaining constants come from the two projection integrals, their density bound, and lattice density $L/(2\pi a)^{\pp}$ for each displacement. This argument first takes the lattice limit with the bounded projection factors, as in \cite[Section 13]{radial}. The reciprocal area is introduced only in the resulting integral.
+\end{proof}
+
+\section{Individual displacements and the final estimate}\label{sec:9}
+Put $\xi=bA_0-1/2$ and $D_*=A_0+\xi^2/(2b)-2(A_0-B_0)(1+\xi)$. The individual cost in units of $L$ is bounded by
+\[
+ \frac{\gamma\sqrt{ab}}{\xi(1+\xi)\sin(\pi\xi)}
+ \frac{D_*}{\pp-1}\left(\frac{A_0}{D_*}\right)^{\pp}
+ \EX_{t\sim\Gamma(\pp-1,D_*)}\int_0^\infty f_t(x)^{1+\xi}\,dx .
+\]
+To see this, condition on $u$ and set $q=\ee^{-A_0t}$, $l_v=q l_v^*$. When $l_v>0$, the variable $y=\log d_v$ is Gaussian with mean $\log l_v^*-(1+\xi)t/b$ and variance $t/b$. Expand the negative square and drop the nonpositive term $-b(y-\log l_v^*)^2/(2t)$. The integral of $\ee^{-(1+\xi)y}D(1+\ee^y)$ is $\pi/(\xi(1+\xi)\sin(\pi\xi))$ by two integrations by parts and the beta integral. The remaining density bound is $q(l_v^*)^{1+\xi}\sqrt{b/(2\pi t)}\,\ee^{-\xi^2t/(2b)}$. Use $l_v^*\le \ee^{2(A_0-B_0)t} f_t(x)$ and bound the density of $x$ by $\sqrt{2a/(\pi t)}$. Integrating in $v$ gives the displayed expression.
+
+The checker uses $\sin(\pi\xi)\ge1-\pi^2(\xi-1/2)^2/2>0$. For both integrals use left sums on $[0,8]$ in $x$ with mesh $1/128$ and $f_t(x)\le\ee^{-x}$ for the tail. The estimates decrease in $t$, so use left endpoints on $[0,120]$ of mesh 2 and the value at 120 on the remaining interval. The program also evaluates the unchanged collinear and logarithmic estimates in \cite[Sections 14--15]{radial}.
+
+\bh{Coding margins.} The estimates of \cite[Section 16]{radial} now give mean mass in $(.999,1.001)$ and mass-weighted mean switch entropy below $.009$. The mean of $\log(1+\sum_{v\ne0}\ee^{-B_0|v|^2})$ with the same weighting is below $.0002$. The upper bounds on $h(S),h(X),h(Y)$ are $h_a+.01,h_1+.01,h_1+.01$. The margin in the lift estimate before subtracting the excess of $h(Y)$ over $h_1$ exceeds $.578$. These give the auxiliary inequalities in (1).
+
+\section{Numerical certificate}\label{sec:10}
+\begin{proof}[Proof of Theorem~\ref{thm:lower}] Combine (2) with the bound on the total mass, using the upper mass since $F_0<0$. In the following table the amounts are expressed in units of $4sL$ for the unnormalized average $\Mg F$. Every entry is rounded toward a lower bound.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Contribution & Signed bound\\
+\midrule
+Isolated pairs before clipping & $+.0123228$\\
+Clipping & $-.0004661$\\
+Shared points & $-.0043267$\\
+Outer region and omitted mass & $-.0014600$\\
+Noncollinear cross terms & $-.0014380$\\
+Individual displacements & $-.0010258$\\
+Collinear terms and logarithmic estimate & $-.0000275$\\
+Gaussian deficit & $-.0035161$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The displayed lower bounds sum to $0.0000626>0$. Thus for all sufficiently large primes the mass-weighted average of $F$ is positive. Together with (1) and Appendix~\ref{app:code} this proves the theorem.\end{proof}
+
+\appendix
+\section{Passage to finite laws}\label{app:code}
+
+We give the finite coding argument for one prime modulus. The full multistage version appears in \cite[Theorem 2]{residue}. In this appendix $m$ denotes a prime and $N$ denotes block length. Entropies in the finite argument are ordinary Shannon entropies.
+
+\begin{lemma}\label{lem:finite}
+Let $(S,X,X')$ have finite support in triples of integer vectors of the same dimension. Suppose that $X,X'$ are exchangeable given $S$ and agree modulo $m$. Write
+\[
+ Y=S-X,\quad Y'=S-X',\quad Z=X-Y',\quad U=X\bmod m,
+\]
+and set
+\[
+ d=H(Z),\quad f=H(S),\quad r_0=H(U\mid Z),\quad \eta=H(X\mid S,X').
+\]
+Suppose that $r_0\le H(U\mid Y)$ and $d>\max\{H(X),H(Y),f,r_0+\eta\}$. If $d-f>2I(X;Y)$, then
+\[
+ M\ge\frac{d-f-2I(X;Y)}{2(d-r_0-\eta)}.
+\]
+\end{lemma}
+\begin{proof}
+Write $T_0=H(CD)-H(C\mid ABD)-H(D\mid ABC)$. We use the implication
+\[
+ V>sT_0\quad\Longrightarrow\quad M>s\qquad(s\ge0).
+\]
+Here is a quick proof. When $V>0$,
+\[
+ I(B;D\mid AC)=I(B;D\mid A)+I(C;D\mid AB)-I(C;D\mid A)>I(A;B\mid CD).
+\]
+Hence $H(B\mid AC)>H(B\mid CD)$ and likewise with $C,D$ exchanged. Condition on a bin of $B$ of rate $H(B\mid CD)$ in long independent blocks. This subtracts that rate from each normalized entropy containing $B$ and leaves $AC,AD,CD$ and their subsets unchanged up to $o(1)$. Thus it preserves $V$. The private entropies of $A,C,D$ are also preserved since their conditioning sets contain $B$. After the operation the joint entropy minus these three private entropies is $T_0$ up to $o(1)$. Condition successively on bins of $A,C,D$ at their private rates. Each subtracts its rate from precisely the entropies containing the corresponding variable and preserves $V$. The resulting table is a limit of averages of finite conditional tables. A strict inequality survives in some positive-entropy fibre.
+
+For completeness, the bin rule follows by assigning each word independently and uniformly to $\lceil\exp(Nt)\rceil$ bins at rate $t$. A sampled word of conditional mass $p$ given side information has expected conditional bin mass at most $p+\exp(-Nt)$. Jensen's inequality for $-\log$ and the law of large numbers give normalized conditional entropy tending to the smaller of $t$ and the single-letter conditional entropy. Counting and determinism give the matching upper bounds. The same proof works for uniform linear maps on vectors over a prime field, using the pairwise collision probability. A single map works for finitely many tests by minimizing the sum of the nonnegative deficits. These operations extend to limits of averages by taking independent products of fibres in rational proportions.
+
+Apply a common linear map $F$ over the field of order $m$ to the residue words at rate $r_0$. Write $W=(FX^N,FY^N)$. Since $H(FX^N\mid Z^N)$ and $H(FX^N\mid Y^N)$ are $Nr_0+o(N)$, we have
+\[
+ H(W)=2Nr_0+o(N),\qquad H(W\mid Z^N)=Nr_0+o(N).
+\]
+Indeed, $H(FX^N\mid Y^N)$ is at most $H(FX^N\mid FY^N)$. Also $r_0=H(Y\bmod m\mid Z)$ by the congruence $X-Y\equiv Z\pmod m$, so we include $H(FY^N\mid Z^N)$ among the bin tests. This gives $H(FY^N)=Nr_0+o(N)$. The second identity now follows from $FZ^N=FX^N-FY^N$. Given any one of $X^N,Y^N,S^N,Z^N$, at most $\exp(Nr_0+o(N))$ values of $W$ are possible. The same holds for the primed words. Thus the normalized conditional entropy of any such word $L^N$ given $W$ is at most $H(L)-r_0+o(1)$, with equality for $Z$. Since $W$ is a function of $X^N,Y^N$, we also get
+\[
+ I(X^N;Y^N\mid W)\le NI(X;Y)+o(N).
+\]
+Swapping the two copies leaves $W$ fixed. In particular $H(X^N\mid S^N,X'^N,W)=N\eta$.
+
+Use a second common linear map over a prime field large enough to represent every original alphabet injectively. Its rate is $d-r_0$ and the bar denotes its application to a word. For each of the six letters $L$ above, $H(L^N\mid\bar L,W)=o(N)$. Indeed
+\[
+ -\log P(L^N\mid W)=-\log P(L^N)-\log P(W\mid L^N)+\log P(W).
+\]
+Dividing by $N$, the first term tends in probability to $H(L)$, and the second exceeds $r_0+\epsilon$ with probability tending to zero by counting. The last tends to $-2r_0$ since $H(W)$ is within $o(N)$ of log alphabet size and the surprisal has an exponential upper tail above that size. The normalized conditional surprisal is bounded by the rate for the smallest positive source atom. The preceding collision argument therefore gives the claimed recovery, also at equality of rates.
+
+Take $G$ uniform in the second output space independently of the words. Define
+\[
+ A=G,\qquad B=G+\bar S,\qquad C=G+\bar X,\qquad D=G+\bar Y'.
+\]
+Conditioning on $W$ and averaging, the contribution of the two unconditional informations to $V$ is $H(\bar Z\mid W)-H(\bar S\mid W)\ge N(d-f)-o(N)$. Each conditional information is $I(\bar X;\bar Y\mid W)$ by the exchange symmetry and uniform translation. Each private entropy of $C,D$ is at least $N\eta-o(N)$ by recovery and the first compression. Therefore
+\[
+ \EX_w V_w\ge N[d-f-2I(X;Y)]-o(N),\qquad
+ \EX_w (T_0)_w\le 2N(d-r_0-\eta)+o(N).
+\]
+For every nonnegative $s$ strictly below the displayed ratio of the lemma, a sufficiently long block has a fibre with $V_w>s(T_0)_w$. The first part of the proof applies.
+\end{proof}
+
+\begin{proof}[Justification of the continuous criterion (1)]
+At a fixed ensemble prime, approximate the weights proportional to $\Mg$ by rational numbers and take independent products in these proportions. The inequality for $F$ and the five auxiliary inequalities are additive, so all remain strict in the product. The product of the lattices is again a lattice. Truncate the Gaussian variable $Z$ on a symmetric box and sample in the coordinates $(S,X)$ on $(\La/m)^2$ for large primes $m$, preserving the finitely many $J$ values. We keep $X'=X-J$. This discretization is invariant under exchange of the copies, and $X,X'$ agree modulo $m$ after passing to integer coordinates in the scaled lattice basis.
+
+Write $v_m$ for the volume of one grid cell. Add $\log v_m$ per real vector to discrete entropies. On compact truncations the piecewise constant densities converge almost everywhere away from the cell and cutoff boundaries. The maps from $(S,X)$ to $(X,Y)$ and to $(X,Z)$ at fixed $J$ are unimodular, as is the map to $(S,X')$. Folding $X$ onto a lattice cell adds finitely many pieces on a compact set. Bounded convergence for $u\log u$ therefore gives the stated entropy limits, including $H(U\mid Z)+\log v_m\to\mathfrak r$ and $H(X\mid S,X')\to H(J\mid S,Z-J)$. The notation here uses the corresponding continuous quantities at the chosen truncation. Removing the truncation is justified by Gaussian envelopes, which have integrable square roots, as detailed in \cite[Sections 1--2]{radial}. The grid correction cancels in the comparisons. Choosing a sufficiently large truncation and then a sufficiently fine grid gives the strict hypotheses of Lemma~\ref{lem:finite} and a ratio strictly above $s$.
+\end{proof}
+
+\section{Verification}\label{app:check}
+From the directory \texttt{LatticeSwitches}, run \texttt{python3 -I check.py}. The computation uses only Python's standard library and the included interval arithmetic. Endpoints are integer multiples of $10^{-90}$. The checker computes the bounds from the constants in the paper and verifies a scaled surplus greater than $.00005$. This surplus is in the inequality for the unnormalized average. The score itself is bounded below by $s$.
+For the transcendental enclosures, \texttt{bounds.py} reduces the exponential argument to absolute value at most $1/2$ and uses a degree-$75$ Taylor polynomial. The logarithm uses the odd series for $2\operatorname{arctanh}((x-1)/(x+1))$ through degree $449$ for $1\le x\le4$. The respective tail bounds $2/(2^{76}76!)$ and $2(3/5)^{451}/(1-(3/5)^2)$ are below one grid unit. The two arctangents in Machin's formula for $\pi$ use the alternating series through degree $151$.
+
+The functions \texttt{pair}, \texttt{triple}, \texttt{outer}, \texttt{interference} and \texttt{code} check the isolated contribution, its overcount, the outer region, the interacting densities and the constraints in (1), respectively. Exact comparisons precede decimal display. A failed enclosure raises an exception. The passage to the ensemble limit, the entropy identities and the coding argument require mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{riis} S.~Riis, \href{https://sr123.github.io/conditional-parity-hashing/}{\emph{An almost-entropic Ingleton score below $-0.09738$}}, preprint, 2026.
+\bibitem{difference} \emph{An Ingleton violation above one ninth}, supporting note, \texttt{Difference}, 2026.
+\bibitem{residue} \emph{A residue switch improves the Gaussian Ingleton bound}, supporting note, \texttt{Residue}, 2026.
+\bibitem{radial} \emph{Radial bounds for the Ingleton score}, supporting note, \texttt{Radial}, 2026.
+\bibitem{recurse} \emph{A recursive upper bound for the normalized Ingleton violation}, companion manuscript, 2026.
+\end{thebibliography}
+\end{document}

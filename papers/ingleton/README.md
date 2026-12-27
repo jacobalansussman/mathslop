@@ -1,0 +1,47 @@
+# The normalized Ingleton violation
+
+Which finite joint laws make the Ingleton inequality fail by the greatest fraction of joint entropy?
+
+$$
+M=\sup_{H(ABCD)>0}\frac{I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D)}{H(ABCD)}.
+$$
+
+**The exact value remains open in this work.** The current drafts give
+
+$$
+0.11168443305 < M < \frac{110129091241757235941393826195924299}{750233638266245954198479160361844170}
+<0.146793059687727.
+$$
+
+These are AI-assisted research drafts for review. The original archival PDFs retain their drafting labels, including “private” on earlier copies. They are released here by authorization. Earlier bounds in the historical material are superseded by the current pair. No priority or peer review is claimed.
+
+## Start here
+
+| Paper | Result | Source |
+| --- | --- | --- |
+| [Overlapping conditional copies](SixCycle/SixCycle.pdf) | Cuts off the full old optimum at 5/34. Classifies all 64 overlap choices in one fixed three-table relaxation. Exactly the 16 sharing both endpoints improve its optimum. | [TeX](SixCycle/SixCycle.tex) |
+| [Recursive bound](RecursiveBound/RecursiveBound.pdf) | Upper bound for all finite alphabets. A record survives a change of experiment. A discounted sum carries the resulting inequality through arbitrarily many stages. | [TeX](RecursiveBound/RecursiveBound.tex) |
+| [Lattice switches](LatticeSwitches/LatticeSwitches.pdf) | Constructive lower bound via an average argument and finite-law approximation. | [TeX](LatticeSwitches/LatticeSwitches.tex) |
+| [Stability trees](StabilityTrees/StabilityTrees.pdf) | Stability inequalities with explicit arithmetic checks. | [TeX](StabilityTrees/StabilityTrees.tex) |
+| [Output entropy](OutputEntropy/OutputEntropy.pdf) | Refinements with a penalty for one output. | [TeX](OutputEntropy/OutputEntropy.tex) |
+
+The optimum of a relaxation need not be realized by a distribution. The numerical gap is about 0.035109. The first three papers give the main path through the problem.
+
+## Reproduce the calculations
+
+With a checkout of this directory, run `python3 -I verify.py`. It checks [SHA-256 digests](SHA256SUMS), extracts the [volumes](archives/) together in a temporary directory, compares the featured manuscripts and invokes the main arithmetic replay. Use Python 3.10 or later. Independent verification of the sampling, convergence, analytic inequalities and reductions still requires reading the proofs. The replay does not invoke a proof assistant or run every historical experiment.
+
+For manual inspection extract all volumes into a **single new directory**. Each is a standard ZIP. The first seven numbered groups together reproduce the 328-file main review set byte for byte. Later groups restore earlier work, retaining nested dependencies where an original script uses relative paths.
+
+| Volumes | Contents |
+| --- | --- |
+| 01 | Five main articles, comparison witnesses, table certificates, tree calculations and replay entry point |
+| 02–03 | Conditional copies, return paths, observation inequalities, nine-column history, feedback, coupling and discounting |
+| 04a–04b | Lattices, switches, coding, orbits, masks and random constructions |
+| 05–07 | Channels, recoupling, relaxation counterexamples, structural results and small-budget estimates |
+| 08a–08b | Early bounds, one-sided alphabets, packing and four-step tests |
+| 09 | Gaussian vector laws, one-alphabet approximation and necessary growth conditions |
+| 10 | Lattice limits, split kernels, projection and sampling |
+| 11a–12 | Posterior experiments, initial endpoint constraints and supporting certificates |
+
+The historical groups contain restricted results, failed approaches and intermediate bounds. A local statement in them should be read with the hypotheses of its own manuscript.

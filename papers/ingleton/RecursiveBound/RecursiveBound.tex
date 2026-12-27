@@ -1,0 +1,215 @@
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,geometry}
+\geometry{textwidth=6.10in,textheight=8.85in,centering,headsep=17pt,headheight=14pt}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A recursive upper bound for the normalized Ingleton violation},pdfsubject={Information theory, private research draft}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\bh}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\EX}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Bzero}{B_0}
+\newcommand{\La}{\Lambda}
+\newcommand{\indc}{\mathbf 1}
+\newcommand{\pc}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cmi}[3]{I(#1;#2\mid #3)}
+\newcommand{\iu}[2]{I(#1;#2)}
+\allowdisplaybreaks[1]
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\title[A recursive Ingleton bound]{A recursive upper bound for the normalized Ingleton violation}
+\date{December 27, 2026}
+\keywords{information inequalities, conditional independence, entropy cone, copy lemma}
+\thanks{Private research draft. The proofs use computer-assisted calculations. The accompanying archive includes source files and exact arithmetic checks. Independent mathematical review is pending.}
+\begin{document}
+\begin{abstract}
+For four finite discrete random variables, the normalized violation of Ingleton's inequality has supremum strictly below $0.146793059687727$. We attach an observation from a conditional sampling experiment to an output in the next experiment. The resulting sequence satisfies a transfer inequality which can be summed with geometric weights. The final cancellation uses two finite integer identities. We also give an inequality for records retained from two different stages. The argument uses auxiliary results and certificates supplied with the manuscript.
+\end{abstract}
+\maketitle
+\newcommand{\ub}{\frac{110129091241757235941393826195924299}{750233638266245954198479160361844170}}
+\newcommand{\dcal}{\mathcal D}
+\newcommand{\gcal}{\mathcal G}
+\newcommand{\Tcal}{\mathcal T}
+
+\section*{Introduction}
+Earlier conditional-copy certificates bound the positive Ingleton violation by a fixed fraction of the joint entropy \cite{aby,six}. The purpose of the recursion here is to make an observation at one stage available to subsequent experiments. The cost of keeping it then constrains every later stage.
+For a finite discrete joint law set
+\[
+\begin{aligned}
+ V&=I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D),\\
+ Q_0&=H(ABCD),\qquad T=H(CD)-H(C\mid ABD)-H(D\mid ABC).
+\end{aligned}
+\]
+Let $M$ be the supremum of $V/Q_0$ over laws with $Q_0>0$.
+
+\begin{theorem}\label{thm:main}
+Every finite law satisfies $V\le cT$, where
+\[
+ c=\ub.
+\]
+Moreover $M<c$.
+\end{theorem}
+Since $T=I(AB;CD)+I(C;D\mid AB)\le Q_0$, the first assertion already gives a universal upper bound on the original ratio. The strict assertion excludes even sequences of finite laws approaching $c$. The lower bound in \cite{lower} and the present result give
+\[
+ 0.11168443305<M<c=0.14679305968772647554\ldots .
+\]
+The exact supremum remains open. Both the normalization by $T$ in the proof and the strictness argument matter, since failure of finite attainment alone would not exclude a limiting value.
+
+\subsection*{Dependencies}
+The two-stage construction of \cite{coupled} is the starting point. We use a reduction of the original entropy table \cite{tilt}, the cycle and resampling experiments in \cite{cross,return}, and the history inequalities of \cite{nine}. All five companion notes and their dependencies are included. Two programs expand the final identities and check every coefficient. The construction of the random variables and the limiting steps are analytic.
+\section{An experiment that can be repeated}\label{sec:1}
+We use the reductions in \cite{tilt} and the six entropy tables of \cite{cross,return}. All table identities below are for rescaled limits of finite laws. An experiment $X$ means the six tables together, including the indicated auxiliary variables. The cell at its base has independent inputs $C,D$. They determine the cell, as does each triple. Output and input swaps are symmetries. Write
+\[
+\begin{aligned}
+ Q&=H(ABCD),\quad a=H(A),\quad b=H(AB),\quad e=H(AC),\\
+ V&=2a-b+3Q-4e,\qquad U=Q+2a-b-9V .
+\end{aligned}
+\]
+The initial reduction preserves $V$ for $V>0$ and gives $Q=T$ of the original law. Also $T=I(AB;CD)+I(C;D\mid AB)$ lies in $[0,Q_0]$. We need no reduction of the later cells, which may have either sign of $V$.
+
+\bh{Table 4.} Given $C$, form the stationary reversible path $E,A,B,G$ using the conditional pair law of $A,B$. Its edge marks are drawn from the law of $D$ given each edge and $C$. Given $C,E,G$, draw an independent second interior with marks, giving the path $E,L,K,G$. Advance the reading of the cycle $E,A,B,G,K,L$ and its marks by one place. In this reading use $F,D,H$ for the marks on $EA,AB,BG$. Redraw $CD$ as $IJ$ conditionally on $ABFH$. Set
+\[
+ \delta=I(EL;I),\quad \beta=I(L;I),\quad h=I(L;I\mid E),\quad R=18\beta-13\delta .
+\]
+Let $S=U-\dcal$, with $\dcal$ the table 4 functional on page 4 of \emph{Coupled}, reproduced in \texttt{local.json} by omitting the key \texttt{M}.
+
+\begin{lemma}[Transfer to the next experiment]\label{lem:transfer}
+From $X$ construct $X'$ by attaching $I$ to $E$ and an independently sampled reverse record to $L$ given $EL$. Use fresh inputs given those endpoints. Bin away private randomness, symmetrize, and rebuild the experiment as on pages 3--5 of \emph{Coupled}. The resulting tables satisfy
+\[
+ \boxed{Q'=Q,\quad b'=b,\quad a'=a+h,\quad e\le e'\le e+h,\quad S'\ge R.}\tag{1}
+\]
+\end{lemma}
+\begin{proof}
+These conclusions use the cell symmetries and determinations and the observation inequality of \emph{Tilt}. None requires positive violation in the successor. By the construction of \cite[pp.~3--5]{coupled}, the new record has entropy $\delta$ and mutual information at least $\beta$ with the opposite output. In particular the new observation term is at least $18\beta-13\delta$. Retaining the previous endpoint and adding the record increases its entropy by the conditional entropy rate $h$ left after private binning. Its joint entropy with one input increases by an amount in $[0,h]$ by conditioning. The private components of the new records have already been removed, so the joint entropy of the two endpoints is unchanged. These are the assertions of (1).\end{proof}
+
+\section{Summing all the transitions}\label{sec:2}
+Construct $X_0,X_1,\ldots$ recursively by (1). Each finite step is an existence assertion about approximating sequences, with fresh sampling on finite laws. We do not need a single joint probability space for the infinite sequence. For fixed $Q$ the entries are uniformly bounded, since each table uses a fixed number of variables with individual entropy at most $Q$. In particular $a_i,e_i$ converge and $\sum h_i\le b-a_0$.
+
+Fix $n=22139$, $k=100$, $t=n-k$ and $\lambda=k/n$. Write $X=X_0$ and take the coordinatewise average
+\[
+ Y=(1-\lambda)\sum_{i\ge1}\lambda^{i-1}X_i .
+\]
+The corresponding average of the predecessors is $(tX+kY)/n$. Every linear inequality valid on each $X_i$ remains valid on $Y$. We only use $Y$ in such linear tests. Summing (1) gives $Q_X=Q_Y$ and
+\[
+\begin{array}{rl}
+ L_1=& n S_Y-t R_X-kR_Y\ge0,\\
+ L_2=& t(e_X-e_Y)+t h_X+k h_Y\ge0,\\
+ L_3=& e_Y-e_X\ge0,\\
+ L_4=& b_X-b_Y=0,\\
+ L_5=& t(a_X-a_Y)+t h_X+k h_Y=0 .
+\end{array}\tag{2}
+\]
+Here $L_3,L_4$ have been divided by $t$ after clearing the common denominator.
+
+\bh{An equivalent argument using a single function.} For the coefficients in Section~\ref{sec:3} set
+\[
+ P=xR-(p+r)h-pe-ra-(q/t)b.
+\]
+The second certificate in Section~\ref{sec:3}, combined with $n$ times the transition inequality
+\[
+ x(S'-R)+p(e+h-e')+r(a+h-a')+(q/t)(b-b')\ge0,
+\]
+gives $nP(X_i)\le N_1Q+kP(X_{i+1})$. Iterating and using boundedness yields $tP(X_0)\le N_1Q$. This also explains why an infinite sequence contributes a finite rational bound. No assumption of eventual equality or periodicity enters either argument.
+
+\section{The two integer certificates}\label{sec:3}
+\begin{proof}[Proof of Theorem~\ref{thm:main}] Use the following integers. The archive stores them in \texttt{links.json} and the headers of the two stage files.
+\[
+\begin{array}{c|r}
+ D&297619184767496302522445079873864305927340\\
+ N_0&53491062107934620858343885437908845415482\\
+ N_1&-9802631354147041845921071798333284153584\\
+ x&162626856710802893959594086354240\\
+ p&622137406747495128954193021866548256\\
+ q&3402250921663853914897171686138289050432\\
+ r&-307647790202139897922890730485476736
+\end{array}
+\]
+The two nonnegative sums $B_0,B_1$ in \texttt{stage0.json} and \texttt{stage1.json} have 523 and 436 positive terms, respectively. The 233 and 196 signed identities are the sampling, symmetry and table identities of the preceding papers. Expanding gives
+\[
+\begin{aligned}
+ B_0(X)&=N_0Q-DV_X+tP(X),\\
+ B_1(Y)&=N_1Q-nx S_Y+kx R_Y-k(p+r)h_Y\\
+       &\hspace{16mm}{}+tp e_Y+q b_Y+tr a_Y .
+\end{aligned}
+\]
+Add $xL_1+pL_2+qL_4+rL_5$ from (2). All coefficients of inequalities are positive, and both signed terms multiply identities. Cancellation leaves
+\[
+ 0\le (N_0+N_1)Q-DV_X .
+\]
+This proves the claim on $T$, since $(N_0+N_1)/D=c$.
+
+\bh{Strictness.} If $V/Q_0\to c$, then $T/Q_0\to1$. Normalize $Q=1$ and pass to a convergent subsequence of the pairs $(X,Y)$. All positively weighted slacks must vanish. In particular the history inequality (9) of \emph{NineColumns} forces $I(A;E\mid BG)=0$ in table 5 of both layers and $I(A;E\mid BDG)=0$ in the first, in the local notation there. For the averaged layer only the linear discarded term is needed. For the first layer the positive remainder in (8) there applies to the limiting sequence.
+
+The elimination in \texttt{face.py} imposes these conditions, tight rows and equalities, and forces $Q=0$. This contradicts normalization, proving $M<c$. The two full expansions are checked separately in named and integer subset coordinates.
+\end{proof}
+
+\section{Retaining the coordinates from earlier stages}\label{sec:4}
+In constructing $X_{m+1}$, preserve the actual tuples at both endpoints of the preceding edge. This lets us read a record $W_i$ created at step $i$ at any later vertex. Finite alphabets may grow with the step. Only finitely many tuple coordinates are involved at each step.
+
+\bh{Persistence.} At every stage $j>i$ the record on the first endpoint satisfies
+\[
+ H(W_i)=\delta_i,\quad I(W_i;B)\ge\beta_i,\quad
+ I(W_i;C)=I(W_i;D)\le \delta_i/2 .
+\]
+Indeed the two private rates removed in the next step leave unchanged all old endpoint coordinates and all entropies involving only those coordinates. Enlarging the opposite endpoint cannot decrease the mutual information. Swaps move all old records with the endpoints. Input symmetry and independence imply the final bound. The same argument preserves the joint entropy of any previous records read at one endpoint. Applying the local identity of \emph{Coupled} with each old record gives
+\[
+ S_j\ge\max_{0\le i<j}R_i .\tag{3}
+\]
+
+\begin{theorem}\label{thm:records} For the retained construction, for every $0\le i<j<\ell$ and either $r=2$ or $r=4$,
+\[
+ \boxed{-\Tcal_{r,\ell}\ \ge\ R_i+R_j-\delta_i+\beta_i+\gcal_j .}\tag{4}
+\]
+\end{theorem} The file \texttt{gamma22.json} specifies $\gcal$. The files \texttt{two222.json} and \texttt{two224.json} give $\Tcal_2$ and $\Tcal_4$ respectively. Sum each integer coefficient times the entropy of its key, omitting \texttt{N} and assigning the empty set zero. Use table 4 for $\gcal$ and table $r$ for $\Tcal_r$. Table 2 keeps the original reading of the cycle before drawing $IJ$.
+
+\bh{Limit consequence.} For any subsequential limit $Z$ of the six tables, $h(Z)=0$, $S(Z)\ge\sup_i R_i$, and
+\[
+ -\Tcal_r(Z)\ge 2R(Z)-\delta(Z)+\beta(Z)+\gcal(Z).
+\]
+Use three increasing indices on the same convergent subsequence in (4). This does not require the whole sequence to converge. It does not identify the limiting score with the initial score.
+
+\section{Proof of the constraint from two records}\label{sec:5}
+\begin{proof}[Proof of Theorem~\ref{thm:records}] At step $j$, let $M$ and $N$ be the readings of $W_i$ at $E$ and $A$, respectively, in table 4. Put $\gamma=I(M;I)$. The cell $EA$ permits exchanging $C$ with $F$ while retaining the endpoints and their records. In particular $H(ACMN)=H(AFMN)$ and $H(CN)=H(FN)$. The 28 conditional mutual informations in \texttt{gamma22.json} sum to
+\[
+ H(N)-I(M;A)-\gamma-\gcal_j\ge0 .
+\]
+Thus $\gamma\le\delta_i-\beta_i-\gcal_j$. Inserting the new record preserves its information $\gamma$ with the old one. Indeed the private bin rate for $I$ is subtracted from both $H(I)$ and $H(IM)$ since $M$ is read from $E$. The reversed output has the same joint record table. The overlap remains $\gamma$ at step $\ell$.
+
+\bh{Two records at one vertex.} Now use $M,N$ for the readings of $W_i,W_j$ at $A$ in table $r$ of step $\ell$. Average the extended entropy table with the one interchanging $M,N$. This leaves the underlying table fixed. Write $d=H(M)=(\delta_i+\delta_j)/2$, $v=I(M;B)\ge(\beta_i+\beta_j)/2$ and $g=I(M;C)\le d/2$. Input exchange gives $I(MN;C)=I(MN;D)$. Put
+\[
+ J_*=10I(K;IMN)+10I(L;IMN)-18I(KL;IMN).
+\]
+The symmetric observation inequality of \emph{Tilt} gives $U-J_*\ge0$. The positive sum $F_r$ from the file for $\Tcal_r$ has 64 terms for table 2 and 63 for table 4. Its expansion gives
+\[
+ 0=F_r+(U-J_*)+36v-18d-16g-\gamma+\Tcal_{r,\ell}.
+\]
+Consequently $-\Tcal_{r,\ell}\ge36v-26d-\gamma\ge R_i+R_j-\gamma$. Substitution proves (4).\end{proof}
+
+\appendix
+\section{Certificate conventions}
+The directory \texttt{Discount} contains both expansions of Theorem~\ref{thm:main} in \texttt{check.py} and \texttt{independent.py}. The program \texttt{face.py} checks the elimination on the putative equality face. The program \texttt{records.py} checks the three expansions of Theorem~\ref{thm:records}. For the last calculation, each row $((P,Q',S,T'),w)$ represents
+\[
+ w\,[H(P)+H(Q')-H(S)-H(T')],\quad S=P\cap Q',\quad T'=P\cup Q'.
+\]
+The exchanges are those of \cite{cross}, extended to the records on the vertices they fix or interchange. They are functions of the finite vertices before taking limits. Run \texttt{python3 -I replay\_all.py} from \texttt{Discount} for this series of checks and the supporting calculations. The coefficients used for the final bound are integers. The argument does not require a claim of numerical optimality.
+
+\begin{thebibliography}{9}
+\bibitem{aby} Y.~S.~Abylkairov, \emph{An exact copy-lemma certificate for the normalized Ingleton violation}, \pc{1438}, 2026.
+\bibitem{six} \emph{Overlapping conditional copies and the normalized Ingleton violation}, companion manuscript, 2026.
+\bibitem{tilt} \emph{An asymmetric information inequality and the Ingleton score}, supporting note, \texttt{Tilt}, 2026.
+\bibitem{cross} \emph{Directional sampling and the Ingleton score}, supporting note, \texttt{Crossing}, 2026.
+\bibitem{return} \emph{Recovering a common input on two paths}, supporting note, \texttt{Return}, 2026.
+\bibitem{nine} \emph{Nine columns for the Ingleton bound}, supporting note, \texttt{NineColumns}, 2026.
+\bibitem{coupled} \emph{Coupled observations and the Ingleton score}, supporting note, \texttt{Coupled}, 2026.
+\bibitem{lower} \emph{Lattice switches and a lower bound for the Ingleton score}, companion manuscript, 2026.
+\end{thebibliography}
+\end{document}

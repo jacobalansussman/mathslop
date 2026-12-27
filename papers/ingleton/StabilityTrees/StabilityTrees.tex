@@ -1,0 +1,255 @@
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,geometry}
+\geometry{textwidth=6.10in,textheight=8.85in,centering,headsep=17pt,headheight=14pt}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Binary trees and Ingleton stability},pdfsubject={Information theory, private research draft}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\bh}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\EX}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Bzero}{B_0}
+\newcommand{\La}{\Lambda}
+\newcommand{\indc}{\mathbf 1}
+\newcommand{\pc}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cmi}[3]{I(#1;#2\mid #3)}
+\newcommand{\iu}[2]{I(#1;#2)}
+\allowdisplaybreaks[1]
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\newcommand{\ing}{\operatorname{ing}}
+\newcommand{\mcA}{\mathcal A}
+\newcommand{\mcB}{\mathcal B}
+\newcommand{\nn}{\mathcal N}
+\title{Binary trees and Ingleton stability}
+\date{December 27, 2026}
+\keywords{Ingleton inequality, conditional copies, stability, entropy}
+\thanks{Private research draft. The accompanying archive includes the source and verification files. Independent mathematical review is pending.}
+\begin{document}
+\begin{abstract}
+We bound the sum of two Ingleton violations with a common primary pair of random variables. A conditional copy at each vertex of a binary tree produces a telescoping inequality. Deleting a single leaf of a complete tree gives the proposed inequality (4) in both versions of a paper by Csirmaz. The coefficients in the two versions differ. We also determine the best estimate obtainable from the stated tree rule when edge costs are positive.
+\end{abstract}
+\maketitle
+\section*{Introduction}
+For finite random variables fix $X,Y$ and write
+\[
+\begin{aligned}
+ D(W)&=I(X;Y\mid W),\qquad R(W)=I(X;W\mid Y)+I(Y;W\mid X),\\
+ V(A,B)&=I(X;Y)-D(A)-D(B)-I(A;B),\\
+ U&=V(A,B),\qquad Z=V(C,D),\qquad
+ \mcA=R(A),\quad\mcB=R(B).
+\end{aligned}
+\]
+In $V(C,D)$ the second argument $D$ is a random variable. The function $D(\cdot)$ always has parentheses. The sign convention is $V=-\ing$.
+
+\begin{theorem}\label{main} For every integer $k\ge0$, let $p=2^k$ and $m=p-1$. Then
+\[
+ \boxed{\displaystyle
+ m(U+Z)\le D(A)+(k+1)m\,\mcA+\big((k-1)p+1\big)\mcB .}            \tag{1}
+\]
+The two auxiliary pairs need only share the same $XY$ marginal. No bound on any alphabet is required. The inequality extends by continuity and homogeneity to almost entropic tables.
+
+\end{theorem}
+This is equation (4) of the preprint \cite{b1}. It implies equation (4) of the journal article \cite{b2}, whose coefficients differ. In particular if both $\mcA,\mcB\le\epsilon I(X;Y)$ and $0<\epsilon\le1/2$, then
+\[
+ U+Z\le\big(2\lceil\log_2(1/\epsilon)\rceil+2\big)\epsilon I(X;Y).
+\]
+The estimates use ordinary conditional sampling. The argument keeps both children of every internal vertex, then omits one extreme leaf. The omitted path accounts for the asymmetry in (1).
+
+The main assertion concerns a sum of two violations for one primary pair. The unrestricted supremum of a single normalized violation is a separate problem. Section~\ref{sec:7} describes the scope of the Lean verification.
+
+\section{The inequality at one vertex}\label{sec:1}
+A history $W$ is an auxiliary variable with any prescribed joint law with $XY$. At this history, draw a fresh pair $A,B$ from its given conditional law knowing $X,Y$, independently of $W$ given $XY$. Write $V(A,B\mid W)$ for the expression with all four mutual informations conditioned on $W$.
+
+\begin{lemma} For this draw,
+\[
+ \begin{split}
+ U &\le D(W)+R(W)-D(WA)-D(WB),\\
+ R(WA)&\le R(W)+\mcA,\qquad R(WB)\le R(W)+\mcB.                 
+ \end{split} \tag{2}
+\]
+Also, for the other pair, using just its prescribed law with $XY$,
+\[
+                   Z\le D(W)+R(W).                              \tag{3}
+\]
+
+\end{lemma}
+\begin{proof} The exact difference for the first pair is
+\[
+\begin{aligned}
+ V(A,B\mid W)+R(W)-U
+  ={}& I(W;XY\mid AB)\\
+    &+\sum_{J\in\{A,B\}}\!\big[I(W;J\mid X)+I(W;J\mid Y)\big].
+\end{aligned}                                                     \tag{4}
+\]
+The two terms in the sum are counted with multiplicity. To see this, expand
+\[
+ \begin{aligned}
+ U={}&H(X)+H(Y)+H(XYA)+H(XYB)+H(AB)\\
+ &-H(XY)-H(XA)-H(YA)-H(XB)-H(YB).\end{aligned}
+\]
+Conditioning subtracts $I(W;S)$ from each $H(S)$. For $S=XYA,XYB$ this subtraction is $I(W;XY)$ by the sampling rule. Also $I(W;XY)-I(W;AB)=I(W;XY\mid AB)$. Grouping terms yields (4).
+
+Drop the nonnegative right side and the charge $I(A;B\mid W)$ to get the first line of (2). For the second line apply the chain rule, which gives
+\[
+ R(W)+R(A)-R(WA)=I(W;A\mid X)+I(W;A\mid Y)
+\]
+since $I(W;A\mid XY)=0$. The $B$ identity is the same with $B$ substituted. For (3) sample $C,D$ in place of $A,B$ and drop both child terms as well.\end{proof}
+
+\section{A tree with arbitrary choices of pairs}\label{sec:2}
+Consider any finite rooted binary tree in which each internal node has two children. Start with a history $W_0$. At each internal node $v$, choose a pair $A_v,B_v$ with the prescribed $XY$ marginal and give it value $U_v=V(A_v,B_v)$. Assign costs $R(A_v)$ and $R(B_v)$ to its left and right edges. Any selected leaves can also receive a value of the form $U_v=V(A_v,B_v)$.
+
+Let $\nn$ contain all the internal vertices and all selected leaves. For each vertex write $t_v$ for $R(W_0)$ plus the sum of edge costs on its path from the root.
+
+\begin{theorem}\label{tree} For every such choice,
+\[
+ \boxed{\displaystyle \sum_{v\in\nn}(U_v-t_v)\le D(W_0).}         \tag{5}
+\]
+At an internal vertex one can add the nonnegative right side of (4) and $I(A_v;B_v\mid W_v)$ to the left of (5), using the histories below. These terms can be kept at every internal vertex simultaneously.
+
+\end{theorem}
+\begin{proof} Given $XY$, draw the initial history and all the pair samples independently, each from its own conditional law. The two coordinates in each pair are drawn jointly. At zero-probability values of $XY$ the kernels are irrelevant. The history $W_v$ at $v$ consists of the initial history and the single coordinate taken on every edge leading to $v$. It is independent of the new pair given $XY$. The two children have histories $W_v A_v,W_v B_v$. By (2), $R(W_v)\le t_v$.
+
+Use (2) at each internal vertex and (3) at each selected leaf. At a leaf that is left out, use $0\le D(W_v)$. Summing cancels $D(W_v)$ at every vertex other than the root. This proves (5) and the assertion about retained terms follows from (4).\end{proof}
+
+Only the marginal laws given $XY$ were used. The tree can also be generated one path at a time. In particular, if $W_0$ has the law of $A$ given $XY$, it is a separate draw from every later $A$. Reusing the same draw in its place need not satisfy the independence in (4).
+
+\section{The missing leaf}\label{sec:3}
+\begin{proof}[Proof of Theorem~\ref{main}] Take the complete tree of depth $k$, using $A,B$ at every internal vertex and $C,D$ at the leaves. Levels start at zero. Use a fresh copy of $A$ as initial history. Leave out only the leaf reached by taking the left edge $k$ times. Then there are $m$ internal vertices and exactly $m$ selected leaves.
+
+Before the omission, each level $j\ge1$ has $2^j$ paths. At each of their $j$ positions exactly half go left. Thus the number of edges of each kind counted over all the paths to all vertices, with multiplicity, is
+\[
+ f_k=\sum_{j=1}^k j\,2^{j-1}=(k-1)2^k+1.
+\]
+The omission subtracts $k$ left edges and no right edges. The initial history costs $\mcA$ at each of the $2m$ retained vertices. Equation (5) now gives
+\[
+ m(U+Z)\le D(A)+(2m+f_k-k)\mcA+f_k\mcB.
+\]
+Since $2m+f_k-k=(k+1)m$, this proves Theorem 1. For $k=0$ the tree contributes no terms.\end{proof}
+
+\bh{An example.} At depth two there are three internal vertices. The retained leaves are $AB,BA,BB$, with letters recording the edge choices. The path counts across the six retained vertices are three left and five right. Including the cost of the initial history gives
+\[
+          3(U+Z)\le D(A)+9\mcA+5\mcB.
+\]
+
+\bh{Induction used in the verifier.} At arbitrary initial history $W$, write $r=R(W)$ and $d=D(W)$. With all leaves selected the bound is
+\[
+ mU+pZ\le d+(2p-1)r+f_k(\mcA+\mcB).
+\]
+With the all-left leaf deleted it is
+\[
+ m(U+Z)\le d+2mr+f_k(\mcA+\mcB)-k\mcA .
+\]
+Join two complete trees to prove the first, or a tree missing its all-left leaf on the left and a complete tree on the right to prove the second. The joining step is (2) and $f_{k+1}=2f_k+2^{k+1}-1$. At depth zero use (3) or $0\le d$ respectively.
+
+
+\section{Comparison with the two statements}\label{sec:4}
+The preprint \cite[p.~6]{b1} and the published article \cite[Section~6]{b2} each ask about inequality (4). They use different definitions of $\mathcal S$. Set $J=-U-Z$ and keep $\mcA,\mcB$ as above. After moving all terms to the left, their two proposed nonnegative expressions are
+\[
+\begin{aligned}
+ E_{\rm pre}&=m(J+\mcA-\mcB)+D(A)+km\mcA+kp\mcB,\\
+ E_{\rm pub}&=m(J+\mcB)+D(A)+((k+1)p-1)\mcA+(k-1)m\mcB .
+\end{aligned}
+\]
+The first is precisely the slack in (1). Moreover
+\[
+ E_{\rm pub}-E_{\rm pre}=k\mcA+(2^k-1-k)\mcB\ge0 .
+\]
+Thus (1) verifies both proposals for all $k$, including the ranges beyond the numerical tests reported by Csirmaz.
+
+\bh{Symmetry and an almost linear bound.} Start instead with a constant history and omit either extreme leaf. The stronger orientation gives
+\[
+ m(U+Z)\le I(X;Y)+f_k(\mcA+\mcB)-k\max(\mcA,\mcB).             \tag{6}
+\]
+Averaging the two orientations gives a symmetric linear inequality. Under the hypothesis in the introduction take $k=\lceil\log_2(1/\epsilon)\rceil$. In (6) the total coefficient on the two costs is $2f_k-k=2(k-1)m+k$, with both coefficients nonnegative. Since $1/m\le 2\epsilon$ and $k/m\le1$, we get
+\[
+ U+Z\le(2k+1)\epsilon I(X;Y).
+\]
+This proves a slightly stronger estimate than the one in the introduction. If both costs vanish, let $k$ grow to obtain $U+Z\le0$.
+
+The argument keeps the same primary pair $X,Y$ in all tests. It also permits the pair $C,D$ to vary from leaf to leaf and to depend on the path of left and right choices. These are fixed choices for each node, with no dependence on the random sample values.
+
+\section{Earlier inequalities from three tree shapes}\label{sec:5}
+The same accounting recovers several known bounds. This helps identify the additional step in (1). In the following examples $n,k\ge1$.
+
+\bh{A path.} Take $n$ internal vertices on an all-left path and no selected leaves. Start with a fresh copy of $A$. The internal costs are $\mcA,2\mcA,\ldots,n\mcA$. Equation (5) gives
+\[
+ U\le \frac{D(A)}n+\frac{n+1}{2}\mcA .
+\]
+This is a Mat\'u\v{s} inequality in the notation of \cite[Remark~4]{b3}.
+
+\bh{A path with the right leaves selected.} Start with a constant history, keep the same internal path and put $Z$ at each right leaf. The internal costs are $i\mcA$ and the leaf costs $i\mcA+\mcB$ for $0\le i<n$. Thus
+\[
+ U+Z\le \frac{I(X;Y)}n+(n-1)\mcA+\mcB ,
+\]
+the family in \cite[Theorem~4]{b2}. It gives a square root estimate when the two costs are small and comparable.
+
+\bh{A complete tree with no selected leaves.} Start with a fresh copy of $A$. Using only the internal nodes of the tree of depth $k$ gives
+\[
+ (2^k-1)U\le D(A)+ k2^{k-1}\mcA+
+                \big((k-2)2^{k-1}+1\big)\mcB .
+\]
+Indeed the path count is $f_{k-1}$ and the initial cost appears $2^k-1$ times. This is the exponential family of Dougherty, Freiling and Zeger recorded in \cite[Remark~4]{b3}, with index $k+1$.
+
+\bh{How the sum arises.} For a bound on $U$ alone one may discard the conditional mutual information at every leaf. For the sum $U+Z$ one instead uses each of those terms to pay for a new Ingleton expression via (3). The number of available terms is exactly one larger than needed. Deleting a path with high cost produces the asymmetric coefficients.
+
+\section{Optimization over tree shapes}\label{sec:6}
+\begin{proposition} Fix $X,Y$ and an internal pair with value $U$ and positive costs $a=\mcA,b=\mcB$. Let $K\ge U$ be an attainable leaf value, or the supremum of attainable leaf values. Take $K\ge0$. For any starting history put $r=R(W_0)$. The strongest lower bound on $D(W_0)$ given by (5) with these internal and leaf values has an explicit finite formula.
+
+Write $[s]_+=\max(s,0)$ and
+\[
+ \begin{split}
+ L(t)&=[K-t]_+,\\
+ G(t)&=\big[U-t+L(t+a)+L(t+b)-L(t)\big]_+ .
+ \end{split}
+\]
+Then
+\[
+ \boxed{\displaystyle D(W_0)\ \ge\
+ L(r)+\sum_{i,j\ge0}\binom{i+j}{i}G(r+ia+jb).}                    \tag{7}
+\]
+All terms with $r+ia+jb\ge K$ vanish. Supremal values follow by continuity from below, or by approximating the finite set of chosen leaves.
+
+\end{proposition}
+\begin{proof} A leaf with path cost $t$ gives $L(t)$ by choosing whether to include it. Expanding it to an internal vertex with two such leaves changes the bound by
+\[
+ g(t)=U-t+L(t+a)+L(t+b)-L(t).
+\]
+This function is nonincreasing. For $t<K$ the two linear terms outside the children combine to $U-K$, and for $t\ge K$ we have $g(t)=U-t\le0$. Thus any vertex with strictly positive gain has all its ancestors of strictly positive gain. Expanding exactly those vertices is feasible and optimal. Counting paths by the two edge counts yields (7).\end{proof}
+
+When $K=U$ the root and each of its descendants contribute $[U-t]_+$ exactly once. In this case the best lower bound becomes
+\[
+ \sum_{i,j\ge0}\binom{i+j}{i}[U-r-ia-jb]_+ .
+\]
+The same formula for the single value $U$ follows by choosing the same pair everywhere, regardless of the existence of a larger leaf value. This optimizes the stated tree estimates only. Additional constraints on the joint entropy tables may be stronger.
+
+\newpage
+\section{Verification and scope}\label{sec:7}
+\bh{Lean.} The file \texttt{Trees.lean} in the archive directory \texttt{Trees} runs with Lean 4.37.1 and its standard library. The theorems \texttt{preprintEq4} and \texttt{journalEq4} quantify over $k$ and over tables with entries in a linearly ordered commutative ring. The file uses no additional axioms or placeholders. The final dependency printouts contain only the usual Lean axioms for propositional extensionality, choice and quotients.
+
+A \texttt{Sheet} contains the five-variable entropy entries with nonnegative conditional mutual informations and the copy independences. The structure \texttt{Tables} links two such sheets at each history. Its hypotheses describe the fixed marginals, the two child histories and the initial copy. The proofs \texttt{movement}, \texttt{grow} and \texttt{convert} derive (2)--(3) from these data. The proofs \texttt{full} and \texttt{punctured} perform the two inductions of Section~\ref{sec:3}.
+
+The construction of the tables from probability laws and the Shannon inequalities themselves are ordinary mathematical inputs to that formalization. For all depths at once, take the history index set to be finite words in two letters. Each sheet needs only the initial copy, the draws along one finite path and a fresh pair. Marginalizing the last draw gives exactly the preceding history law, so the child identities hold for the whole index set without an infinite probability construction.
+
+\bh{Additional checks.} The standard-library program \texttt{check.py} expands the identities in entropy coordinates, tests the counting rules by direct enumeration and compares (7) with direct recursion. Neither numerical optimization nor a finite list of test depths is used to justify the induction.
+
+\bh{Relation to the original problem.} Taking $C,D=A,B$ is allowed, as is a new pair with a larger violation for the same $XY$. The estimates control such violations when the two costs are small. They do not determine the optimum of $V(A,B)/H(XYAB)$ over all positive-entropy laws.
+
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{b1} L.~Csirmaz, \emph{Revisiting the Stability of the Ingleton Inequality: A Tropicalization-Free Approach}, \ar{2607.16773}, p.~6, equation (4).
+
+\bibitem{b2} L.~Csirmaz, \href{https://doi.org/10.3390/math14163015}{\emph{Mathematics} 14 (2026), 3015}, section 6, equation (4).
+
+\bibitem{b3} R.~Matveev and A.~Romashchenko, \emph{Structural Properties of Entropic Vectors and Stability of the Ingleton Inequality}, \ar{2512.02767}, Remark~4.
+\end{thebibliography}
+\end{document}
