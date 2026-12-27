@@ -52,12 +52,13 @@
 \begin{abstract}
 We study a proposed inequality for seven flattening ranks of a
 six-party tensor. In a balanced invertible format, one minimal
-transversal rank suffices for the inequality. We classify the cases
-of two, three and four minima. We also construct invertible tensors
+transversal rank suffices for the inequality. We describe the structure
+forced by two, three and four minima. We also construct invertible tensors
 of local dimension $n=q^4$ for which the ratio in the proposed
 inequality tends to one, while all four local comparison ratios
 grow as $(1+o(1))n$. This constant is optimal for the minimum of
-the four ratios when the distinguished pair has full rank.
+the four ratios among tensors of the same format satisfying the
+inequality with the distinguished pair of full rank.
 Four low-rank perturbations suffice to impose eight maximal pair
 ranks on an invertible counterexample, should one exist. The
 unrestricted exponent-four inequality remains open.
@@ -131,7 +132,7 @@ does not impose $h=s^2$.
 The reduction of \cite[Theorem 1]{inv}, if invoked, removes the
 invertibility hypothesis on the initial violation. We keep this
 earlier result separate so the theorem as stated can be checked here.
-Four equalities in \eqref{eight} follow from invertibility. The other
+The four equalities for $AB,AC,DE,DF$ in \eqref{eight} follow from invertibility. The other
 four require an argument. Full rank on a pair means every matrix
 on that pair occurs as a linear combination of contractions. This is
 stronger than expansion of every proper subspace by a fixed factor
@@ -574,8 +575,8 @@ pair ranks and raises the new ratio to its eighth power.
 Write $D_1,\ldots,D_4$ for the four ratios on the right of
 Proposition~\ref{compare}, including its relabelings. These ratios
 can simultaneously grow on tensors that approach equality in
-\eqref{H}. In particular replacing their minimum by a fixed
-positive constant as an upper bound on all four ratios is impossible.
+\eqref{H}. Thus no constant independent of dimension can bound even the
+smallest of the four ratios on this family.
 
 \begin{theorem}\label{family}
 For every $q\ge2$ over any infinite field there is an isomorphism
@@ -604,8 +605,10 @@ substitution, since each numerator of $D_i$ is $n^4$.
 Finally in this format the product of the four ratios equals
 $n^{16}/(\prod_{I\in\TT}r_I)^2$ when the eight pair ranks are full,
 and is at most that quantity otherwise. Inequality \eqref{H} with
-$h=n^2$ gives $\prod_I r_I\ge n^6$, so $\min_i D_i\le n$. Equivalently, at least one of the two disjoint
+$h=n^2$ gives $\prod_I r_I\ge n^6$, so $\min_i D_i\le n$.
+For a direct proof of this last bound, one of the two disjoint
 products $r_{ABE}r_{ABF},r_{ACE}r_{ACF}$ is at least $n^3$.
+The associated numerator is at most $n^4$.
 \end{proof}
 
 The minors argument is an existence proof. It uses no assertion
@@ -644,7 +647,7 @@ also checks examples of the intermediate rank formula and the
 minimal cases. Its finite tests cannot settle \eqref{H}.
 
 \paragraph{Scope of the formalization.}
-The companion \href{https://github.com/jacobalansussman/mathslop/tree/schmidt-rank-formalization}{Lean project}
+The companion \href{https://github.com/jacobalansussman/mathslop/tree/2de26d392f0b0dd14a295be923ba51b450c9ee5b}{Lean development}
 uses ordinary finite-dimensional linear maps. In namespace
 \texttt{SchmidtRoutes}, \texttt{loss} gives the image--kernel identity,
 \texttt{twoOrders} proves the general comparison above,
