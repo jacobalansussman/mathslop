@@ -1,0 +1,225 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.35in,textheight=8.9in,centering,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={One group word for all primes},pdfauthor={Research draft for independent review}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\UT}{\mathsf{UTens}}
+\newcommand{\LS}{\mathsf{LimSRep}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\dd}{\dim_D}
+\newcommand{\kk}{\dim_K}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ol}{\overline}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+
+\newcommand{\EE}{\mathcal E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Endo}{\operatorname{End}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\GG}{\Gamma}
+\newcommand{\pr}{\mathsf P}
+\begin{document}
+\title[One word for all primes]{One group word for all primes\\[4pt]
+{\normalfont\itshape A matroid obstruction in every fixed positive characteristic}}
+\date{December 27, 2026}
+\thanks{AI-generated research draft prepared for Jacob A. Sussman. The proofs await independent review.}
+\begin{abstract}
+We construct a finitely presented group with an infinite-order word $h$ which becomes the identity modulo every Sylvester rank kernel in every positive characteristic. At each fixed prime this holds quantitatively for approximate representations over arbitrary division rings. In characteristic zero the regular action makes $1-h$ have full rank, while every exact finite-dimensional skew representation still kills $1-h$. The construction combines incidence certificates of Jaikin-Zapirain with conjugations of finite subgroups, then embeds a countable group into one finitely presented group. Applying earlier transfer results gives one connected rank-three matroid with all fractional tensor depths and no approximation in any fixed positive characteristic. The remaining alternatives are characteristic zero and positive characteristics tending to infinity.
+\end{abstract}
+\maketitle
+
+\section{The quantifiers}
+
+Let $\Gamma=\langle S\mid\mathcal R\rangle$ be a finite presentation. Given a tuple of invertible $d$ by $d$ matrices $A_s$ over a division ring $D$, evaluate a word $w$ as $w(A)$, and put
+\[
+    |B|_d=\frac{\rk_D B}{d},\qquad
+    \eta(A)=\max_{r\in\mathcal R}|r(A)-I|_d .
+\]
+Rank means right column rank. We use normalized Sylvester matrix ranks on unital rings, with value one on the unit, zero on zero, additivity on block diagonals, the product upper bounds by either factor and the lower bound by the diagonal sum on block triangular matrices. These imply invariance under invertible row and column operations and subadditivity on sums.
+
+\begin{theorem}\label{group}
+There is a finitely presented group $\Gamma$ with a specified word $h$ of infinite order having the following properties.
+\begin{enumerate}
+\item For every prime $p$ and every normalized Sylvester matrix rank $\rho$ on $\F_p[\Gamma]$, one has $\rho(1-h)=0$. For each $p$ there is a finite constant $C_p$ such that, over all division rings of characteristic $p$ and in all widths,
+\begin{equation}\label{gap}
+                 |I-h(A)|_d\le C_p\,\eta(A).
+\end{equation}
+\item Every homomorphism from $\Gamma$ to $\mathrm{GL}_d(D)$ kills $h$, including in characteristic zero.
+\item There is a unital algebra over $\Q$ with a normalized Sylvester matrix rank in which the defining relations hold and $1-h$ is invertible.
+\end{enumerate}
+\end{theorem}
+
+B\'erczi et al.\ \cite[Section 8, Question 5(c)]{B} ask whether $\UT=\LS$ for finite connected matroids. Here $\UT$ requires a chain of polymatroid tensor steps of every finite length starting at the matroid rank. A step from $f$ on $E$ to $g$ on $E\times\{0,1,2\}$ requires $g(X\times J)=f(X)\min(2,|J|)$. Membership in $\LS$ requires pointwise approximation by ranks of sums of finite-dimensional subspaces over division rings divided by positive integers. Write $\LS_p$ for the restriction to division rings of characteristic $p$. The division ring can still vary.
+
+\newpage
+\begin{theorem}\label{mat}
+Subject to the incidence and coordinate transfer in \cite{F,E}, there is a single simple connected rank-three matroid $M$ such that
+\[
+                M\in\UT,\qquad M\notin\bigcup_{p\ {\rm prime}}\LS_p .
+\]
+It admits no exact finite folded representation over any division ring. It can be chosen with five lines through a point, two of them ordinary, as in \cite{E}. For this $M$ one has
+\begin{equation}\label{test}
+ M\in\LS\quad\Longleftrightarrow\quad
+ \inf_{D,d,A}\left(\eta(A)+1-|I-h(A)|_d\right)=0 ,
+\end{equation}
+with $A$ as above for the presentation in Theorem~\ref{group}.
+\end{theorem}
+
+In particular, a sequence realizing the zero infimum in \eqref{test} would have a subsequence in characteristic zero or one in positive characteristics tending to infinity. In either case the widths must tend to infinity. We have no uniform positive lower bound in \eqref{test}. Even proving one for this particular group would suffice for a negative answer to Question 5(c). A zero infimum for this group alone would leave the general question open.
+
+\section{A prime-specific relation in a group algebra}
+
+\subsection{The external input}
+We specify exactly the part of Jaikin-Zapirain's adaptation of the OpenAI construction that is used here \cite[Propositions 3.1, 3.2, 4.1 and 4.8, Theorem 3.6 and the end of Section 4]{J}. For each prime $p$ there is a finite bipartite incidence graph on $V$ and $\mathcal F$ of girth at least fourteen, a prime $\ell\ne p$, an integer $m\ge1$ and matrices $W_v$ over a finite extension $k$ of $\F_p$ satisfying
+\begin{align}
+ \deg(v)&=\ell+1,\qquad
+ \sum_{v\in V} W_v=I_m,\qquad \sum_{v\in f} W_v=0\quad(f\in\mathcal F),\label{cert}\\
+ r&=\sum_{v\in V}\rk_k W_v < m\ell^2 .\label{strict}
+\end{align}
+The notation $v\in f$ denotes an edge. In particular $p\mid\ell+1$, by summing the edge equations. We may find such data by exhaustive search in order of bounded total description length. All tests in \eqref{cert}--\eqref{strict} and the girth bound are finite. The existence theorem ensures termination for every $p$. No computable threshold in the asymptotic estimates of that theorem is needed.
+
+Take $K_v=C_\ell^2$ at each vertex and a cyclic group of order $\ell$ at each $f$. Match the $\ell+1$ incident edges at $v$ bijectively to the order-$\ell$ subgroups in $K_v$, with a chosen generator in each. Form $N$ from the free product of the $K_v$ by identifying each chosen generator with the generator at its incident $f$. The local groups $K_v$ inject into $N$ by \cite[Proposition 3.1]{J}, using the girth bound and the trivial pairwise intersections at each vertex.
+
+For a finite subgroup $L$ of order prime to $p$ put $P_L=|L|^{-1}\sum_{x\in L}x$. In $M_m(k[N])$ there is the identity
+\begin{equation}\label{weighted}
+                     \sum_{v\in V}W_vP_{K_v}=I_m .
+\end{equation}
+Indeed each nonidentity element of $K_v$ occurs on one incident edge. Multiply the left side by $\ell^2$. All contributions away from the identity cancel by \eqref{cert}, and $\ell^2=1$ in $k$. This is the weighted identity of \cite[Proposition 3.2]{J}. The next step will force it to apply on precisely the part on which one chosen group element acts nontrivially.
+
+\subsection{Twisting by one cyclic generator}
+In $N\times\langle z\rangle$, where $z$ has order $\ell$, adjoin for each $v$ and each nonzero homomorphism $\psi:K_v\to\ZZ/\ell$ a stable letter $u_{v,\psi}$ acting by the indicated automorphism on $K_v\times\langle z\rangle$.
+\[
+             x\longmapsto xz^{\psi(x)},\qquad z\longmapsto z.
+\]
+Set $u_{v,0}=1$ for the zero homomorphism. This is a sequence of HNN extensions of groups along embedded subgroups. The starting group embeds by the normal form theorem \cite{HNN}. Denote the group obtained by $B_p$. Within $B_p$ the element $z$ is central. The role of the twists is related to the character twists in \cite[Section 3.3]{J}. Using a group element in the twist will let us identify a single word across primes.
+
+Work over any coefficient field in which $\ell$ is invertible, and put
+\[
+ e=1-P_{\langle z\rangle},\qquad
+ R_v=eP_{K_v},\qquad
+ R_{v,\psi}=u_{v,\psi}R_vu_{v,\psi}^{-1}.
+\]
+For each fixed $v$,
+\begin{equation}\label{split}
+          \sum_\psi R_{v,\psi}=e,\qquad
+          R_{v,\psi}R_{v,\phi}=0\quad(\psi\ne\phi).
+\end{equation}
+Indeed the two distinct graph subgroups together generate $K_v\times\langle z\rangle$, and their averages multiply to the average of that group, which $e$ kills. In the sum of averages, for each $x\ne1$ every value of $\psi(x)$ occurs equally often. Multiplying by $e$ kills all such contributions. The identity contributes exactly $e$. In particular these $\ell^2$ summands are conjugate idempotents. No primitive root in the coefficient field is required.
+
+\begin{lemma}\label{rect}
+In $k[B_p]$ there are rectangular matrices $U,V'$ of sizes $L$ by $r$ and $r$ by $L$, respectively, with $L=m\ell^2>r$, such that
+\[
+                  U(eI_r)V'=eI_L .
+\]
+\end{lemma}
+\begin{proof}
+Multiply \eqref{weighted} by $e$ and write $W_v=\sum_j a_{vj}b_{vj}$ as a sum of $\rk_k W_v$ column-row products. This factors $eI_m$ through the diagonal $D$ carrying one $R_v$ for each $(v,j)$. Take $\ell^2$ copies and permute the middle indices so that each $(v,j)$ contributes $\ell^2$ copies of $R_v$ together. Write $u_\psi=u_{v,\psi}$. The latter diagonal factors through one copy of $e$ using the column with entries $R_v u_\psi^{-1}$ and the row with entries $u_\phi R_v$. The $(\psi,\phi)$ entry of the product through $e$ equals
+\[
+       R_v u_\psi^{-1} e u_\phi R_v
+       =u_\psi^{-1}R_{v,\psi}R_{v,\phi}u_\phi
+       =\delta_{\psi\phi} R_v .
+\]
+Composing gives the claim.
+\end{proof}
+
+Pass from $k$ to $\F_p$ by regular matrices of size $a=[k:\F_p]$. This replaces $L,r$ by $aL,ar$ in the lemma and repeats $e$ on the diagonal. In particular in any larger group containing $B_p$, any normalized Sylvester rank in characteristic $p$ satisfies
+\[
+                    aL\,\rho(e)\le ar\,\rho(e).
+\]
+Thus $\rho(e)=0$. Since $1-z=(1-z)e$, this makes $\rho(1-z)=0$. In a larger group $e$ need no longer be central. The displayed matrix factorization continues to hold.
+
+\section{Combining the primes}
+
+For each $p$ form the free product $B_p*\langle t_p\rangle$ with an infinite cyclic group. Use the word
+\[
+                         h_p=z_p t_p z_p t_p^{-1}
+\]
+where the subscript on $z$ specifies the factor. It is cyclically reduced of length four in the free product, so it has infinite order. Amalgamate these groups over their infinite cyclic subgroups by identifying all $h_p$ with a common generator $h$. Each factor embeds by the normal form theorem, first on any finite subtree of the star and then in the union.
+
+This countable group has a recursively enumerable presentation. One enumerates the primes, runs the finite searches above, writes down the finite presentations of the factors and adjoins the identifications. Embed it in a finitely presented group $\Gamma$ by the Higman embedding theorem \cite{H}, using its countable recursive version. To recall the reduction to finitely many generators, let $a_i$ be the listed generators of the countable group $A$. Start with $A*F(b,c)$ and set $w_i=b^icb^{-i}$ for $i\ge1$. The $w_i$ freely generate their subgroup by reduced words, and so do the $a_iw_i$ by projection onto $F(b,c)$. One stable letter conjugating $w_i$ to $a_iw_i$ gives an embedding and expresses each $a_i$ in the three new generators. Substitution gives a recursively enumerable finite-generator presentation to which Higman's theorem applies.
+
+Fix a finite presentation of $\Gamma$ and a word for the image $h$. For every $p$ the preceding rank calculation gives $\rho(1-z_p)=0$. The product identity $1-xy=(1-x)+x(1-y)$ and invariance under conjugation imply $\rho(1-h)=0$. This proves the exact rank assertion in positive characteristic. In particular all finite group quotients kill $h$, by their faithful permutation matrices over any fixed prime field.
+
+\subsection{A quantitative form for each prime}
+We include the reason that a finite constant in \eqref{gap} suffices even for matrices over noncommutative division rings. In $\F_p[\Gamma]$, choose words for the elements occurring in Lemma~\ref{rect} after restriction of scalars and in the identity
+\[
+     1-h=(1-z_p)e+z_p t_p(1-z_p)e t_p^{-1}.
+\]
+Treat the chosen words as elements of the free group on $S$. Each entry of each asserted equality has discrepancy in the two-sided ideal generated by $r'-1$ for $r'\in\mathcal R$. Every such discrepancy is a finite sum of scalar multiples of $u(r'-1)v$ with $u,v$ words. This follows also by writing a null word as a product of conjugates of defining relators and their inverses and telescoping.
+
+Evaluate on the invertible tuple $A$, using the prime field in the center. Let $E$ be the evaluation of the chosen expression for $e$. Let $b_p$ count all terms in such a discrepancy expansion for the rectangular identity and $c_p$ count those for the word identity. Subadditivity over entries and the product bound give
+\[
+  a(L-r)|E|_d\le b_p\,\eta(A),\qquad
+  |I-h(A)|_d\le 2|E|_d+c_p\,\eta(A).
+\]
+Thus $C_p=c_p+2b_p/(a(L-r))$ works. No idempotence assumption on the evaluated $E$ was used. Given the presentation and word with the asserted embedding, a certificate for each prime can even be found by enumerating such finite identities and ideal expansions with a positive rectangular gap. No practical size estimate is asserted.
+
+\subsection{Characteristic zero}
+In an exact representation into matrices over a division ring of characteristic zero, \eqref{split} applies for every $p$. The image of $e$ has dimension divisible by $\ell^2$ since the summands are pairwise orthogonal conjugates. As $p$ ranges over all primes the corresponding $\ell$ are unbounded by $p\mid\ell+1$. For one with $\ell^2>d$ the image of $e$ must be zero. Then $z_p$ and hence $h$ act trivially. This proves part 2 of Theorem~\ref{group}.
+
+In contrast, take the left regular representation of $\Gamma$ on $\ell^2(\Gamma)$ and the group von Neumann algebra with its finite trace. Use the trace of the range projection for the rank of a matrix, with the unnormalized sum on matrix indices. This is a normalized Sylvester matrix rank \cite[Section 2]{J}. The unitary representing $h$ has no fixed vector, since a square-summable vector constant on an infinite $h$-orbit is zero there. By bounded spectral calculus one may invert $1-h$ on $\{|1-h|\ge1/j\}$ and take the inverse to be zero on the complementary spectral subspace. The traces of the latter projections decrease to zero by normality of the trace. In the product over $j$ modulo sequences of zero ultralimit rank, these partial inverses give an actual two-sided inverse. The quotient has the induced normalized Sylvester rank by the coordinatewise inequalities and subadditivity. This proves part 3.
+
+\section{From the word to the matroid}
+
+\subsection{A finite system}
+Use variables for the generators and their named two-sided inverses. Add all defining relators and a variable $Y$ with equations
+\[
+                     (1-h)Y=Y(1-h)=1 .
+\]
+Call this finite integer system $\EE$. It has a characteristic-zero ranked solution by Theorem~\ref{group}. For any division ring, allow approximate square matrices for all variables and measure each equation by the rank of its residual divided by the width.
+
+\begin{lemma}\label{equiv}
+The system $\EE$ admits arbitrarily accurate approximations if and only if the infimum in \eqref{test} vanishes. This holds also after specifying a set of allowed division rings.
+\end{lemma}
+\begin{proof}
+The inverse equations on each generator imply that its nullity divided by width tends to zero. By choosing complements to the kernel and image, repair it to an invertible matrix at rank cost equal to its nullity. The original named inverse differs from the new inverse by rank $o(d)$, by multiplying the corrected inverse equation by the true inverse. Replacing finitely many letters in fixed words now costs rank $o(d)$ by telescoping. The inverse equation on $1-h$ forces $|I-h(A)|_d\to1$. Conversely take true inverses of all generators and use as $Y$ a generalized inverse of $I-h(A)$, mapping its image back to a complement of its kernel and vanishing on an image complement. Both inverse residuals then have rank equal to the nullity.
+\end{proof}
+
+For fixed $p$ the right side of \eqref{test} has objective at least $1/\max(1,C_p)$ in that characteristic. Indeed $1$ is at most $1-|I-h(A)|_d+C_p\eta(A)$. Over any characteristics, bounded widths would eventually force exact satisfaction since any positive residual rank costs at least one divided by the width. This would contradict Theorem~\ref{group}.
+
+\subsection{The incidence construction}
+We detail the use of the earlier drafts to specify the scope of the transfer. Use the system $\EE$ over $\Q$ in the construction of \cite[Sections 2--4]{E}, with the two-letter encoding of \cite[Section 3]{F}. The construction is finite once the finite presentation and word are fixed. The following are the ingredients.
+\begin{enumerate}
+\item Two matrices store the data with polynomial decoding, after a fixed amplification in the forward direction. A cyclic list of positions evaluates all signed words using three registers, with alternate positions for the two data letters. In the forward direction take distinct positive integer labels greater than one with distinct squares. In the reverse direction the first corner carries the required polynomial identities and its cyclic translates copy the solution to the full ring.
+\item Choose the denominator $N$ of \cite{E} also divisible by all nonzero integer label powers and differences used in the fullness tests through exponent $40$. The equation $Nu=1$ is imposed. Two auxiliary inputs mask the designated products. Private additive shares and even cycles implement the remaining relations. The marked point is on three long lines and two ordinary lines, with the two extra points on a common transversal. One of the extra points has eighteen further triples off the marked point.
+\item The ranked solution of $\EE$ supplies the limiting ranked configurations by these amplifications and shifts. The coordinate-copy and diagonal construction at every tensor depth, followed by compactness at that depth, gives $M\in\UT$ as in \cite[Section 4]{E} and \cite[Appendices]{F}.
+\item If $M$ has a sequence of approximations, the basis inverses and span equations hold in the product of the matrix rings modulo sequences of vanishing normalized rank \cite[Proposition 1.2]{F}. The row construction uses its opposite. The clock and additive cycles recover $\EE$ there by the preceding decoding. Transposing representatives gives matrix approximations over the opposite division rings, preserving both width and characteristic. An exact finite folded representation likewise gives a solution in a finite matrix ring over a division ring. In particular \eqref{gap} rules out membership in each $\LS_p$.
+\end{enumerate}
+For the remaining implication, suppose the infimum is zero. By the fixed-prime lower bounds we may drop a finite initial segment to ensure that $N$ is invertible throughout. By Lemma~\ref{equiv} take approximations of $\EE$. Apply the forward construction to these matrices. The two-letter decoding identities are exact on the stored data. Fill the register rows with the actual values of the words. Only the polynomial tests need have errors, of normalized rank tending to zero. All fixed sums and left multiplications of the errors retain this property. When propagating heights around each additive cycle, leave the discrepancy at one edge. That edge has residual of vanishing normalized rank. The triangular restrictions used to check the undeclared incidences apply to arbitrary data, and changing one block by a residual changes any tested rank by at most its rank. The number of positions, labels, cycles and tests is fixed. Taking the auxiliary shift lengths to infinity therefore gives subspace approximations of $M$, using opposite rings for row coordinates if necessary. This proves Theorem~\ref{mat}.
+
+\section{What remains}
+
+For ordinary fields one can sharpen the description of the escaping characteristics. Suppose a fixed width in characteristic zero achieves a specified list of rank bounds on the word residuals and on $I-h$. Use generator and inverse variables, vanishing minors for upper bounds, and one nonvanishing minor for each lower bound. Adjoin inverses of the latter determinants. The resulting integer equations have a solution over a number field by the weak Nullstellensatz over $\overline{\Q}$. After inverting a single nonzero integer all its coordinates are integral over that localization of $\ZZ$. Reduction at a prime ideal above any rational prime outside that finite exceptional set preserves the required bounds, possibly over an extension of the prime field. Thus approximability over ordinary fields of characteristic zero would give approximations of each fixed accuracy over all sufficiently large prime characteristics. The excluded set can change with the accuracy. This specialization argument makes no assertion for general division rings.
+
+The central distinction is between an obstruction for each fixed prime and a uniform obstruction for all models in \eqref{test}. The rectangular identities depend on the prime. We do not have a positive lower bound independent of the prime, or a positive bound for approximate matrices of characteristic zero. The matroid is an existence construction through a finite presentation. We do not enumerate its points or give a separating example for $\UT$ and $\LS$.
+
+\subsection*{Checks}
+The accompanying integer calculation checks the graph-subgroup sums and orthogonality identities, the conjugate matrix decomposition and the rectangular factorization step on small examples. These are checks on the algebra in Section 2. They do not construct the large incidence certificates from \cite{J}, perform the Higman embedding or formally verify the matroid transfer.
+
+\begin{thebibliography}{9}
+\bibitem{B} K. B\'erczi, B. Geh\'er, A. Imolay, L. Lov\'asz, C. Padr\'o and T. Schwarcz,
+\href{https://arxiv.org/abs/2507.10709v2}{\emph{Interaction between skew-representability, tensor products, extension properties, and rank inequalities}}, arXiv:2507.10709v2, Section 8.
+\bibitem{J} A. Jaikin-Zapirain, \href{https://arxiv.org/abs/2611.08268}{\emph{A note on OpenAI's construction of counterexamples to Kaplansky's direct-finiteness conjecture}}, arXiv:2611.08268, Sections 2--4.
+\bibitem{HNN} G. Higman, B. H. Neumann and H. Neumann, \emph{Embedding theorems for groups}, J. London Math. Soc. \textbf{24} (1949), 247--254.
+\bibitem{H} G. Higman, \href{https://www.jstor.org/stable/2414348}{\emph{Subgroups of finitely presented groups}}, Proc. Roy. Soc. London Ser. A \textbf{262} (1961), 455--475.
+\bibitem{F} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/matroid-towers/research/five-lines/Five-Lines.pdf}{\emph{Four lines suffice for descent and five encode the full matroid tensor question}}, research draft, 2026.
+\bibitem{E} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/matroid-towers/research/eighteen/Eighteen.pdf}{\emph{Eighteen repeated incidences suffice}}, research draft, 2026.
+\end{thebibliography}
+\end{document}

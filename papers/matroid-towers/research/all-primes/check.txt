@@ -1,0 +1,5 @@
+ell 2 conjugates 4 ordered block tests 16 abelian regular e rank 4 abelian regular R rank 1
+ell 3 conjugates 9 ordered block tests 81 abelian regular e rank 18 abelian regular R rank 2
+ell 5 conjugates 25 ordered block tests 25 abelian regular e rank 100 abelian regular R rank 4
+Formal cancellation checked on K5 with girth condition omitted
+Two-term word identity checked in characteristics 2, 3, 5, 7, 11

@@ -4,6 +4,12 @@ These AI-generated research drafts concern [Section 8, Question 5(c) of Bérczi 
 
 **Status on 27 December 2026.** The unrestricted implication remains open in this project. The material includes exploratory reductions, candidate proofs for special cases and failed approaches. The earlier notes are preserved so dependencies can be audited. They have not received independent verification.
 
+## One group word for all primes
+
+[Paper, LaTeX and checks](all-primes/) · [Recursive SAC method note](../../recursive-sac/matroid-tensors/All-Primes.md)
+
+The draft gives a single candidate in UTens excluding approximations in every fixed positive characteristic, even over varying division rings. Exact finite folded representations are excluded in all characteristics. Equation (2) isolates two remaining possibilities for approximations of this candidate, namely characteristic zero and positive characteristics tending to infinity. The prime-specific estimates do not settle Question 5(c).
+
 ## Expansion in every direction
 
 [Paper, LaTeX and checks](expansion/) · [Recursive SAC method note](../../recursive-sac/matroid-tensors/Expansion.md)
