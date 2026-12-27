@@ -11,4 +11,4 @@ for name in json.load(open("comparator.json"))["theorem_names"]:
 PY
 lake env lean .lake/Report.lean
 lake env leanchecker Solution
-lake comparator --help
+lake comparator --config comparator.json --paranoid

@@ -6,6 +6,9 @@
     "SchmidtRoutes.kernelCopies",
     "SchmidtRoutes.twoOrders",
     "SchmidtRoutes.saturation",
+    "SchmidtRoutes.reshapedRank",
+    "SchmidtRoutes.routeBound",
+    "SchmidtRoutes.oneMinimum",
     "SchmidtRoutes.sharpBound"
   ],
   "definition_names": [],

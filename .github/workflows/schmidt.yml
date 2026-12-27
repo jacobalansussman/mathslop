@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   lean:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 32
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -15,6 +15,18 @@ jobs:
       - name: Install Elan and run the pinned build
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y elan
+          sudo apt-get install -y elan bubblewrap
           elan toolchain install "$(cat lean-toolchain)"
           bash verify.sh
+  prove2me:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile and extract the Prove2Me declarations offline from the service
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          bash stage-prove2me.sh "$RUNNER_TEMP/proof"

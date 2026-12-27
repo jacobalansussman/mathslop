@@ -120,6 +120,56 @@ theorem saturation {ι κ Y : Type*} [Fintype ι] [Fintype κ] [Nonempty ι]
   have hb := loss B (copies κ Z)
   omega
 
+/-- Apply X independently on a family indexed by F, then change coordinates
+so the next map can use a different spectator. This is the rank before Z. -/
+theorem reshapedRank {F E L : Type*} [Fintype F] [Fintype E]
+    [AddCommGroup L] [Module K L] [FiniteDimensional K U]
+    (X : U →ₗ[K] L) (σ : (F → L) ≃ₗ[K] (E → V)) :
+    finrank K (LinearMap.range (σ.toLinearMap.comp (copies F X))) =
+      Fintype.card F * finrank K (LinearMap.range X) := by
+  have hk : LinearMap.ker (σ.toLinearMap.comp (copies F X)) =
+      LinearMap.ker (copies F X) := by
+    ext x
+    rw [LinearMap.mem_ker, LinearMap.mem_ker]
+    change σ (copies F X x) = 0 ↔ _
+    exact ⟨fun h => σ.injective (h.trans (map_zero σ).symm), fun h => by rw [h, map_zero]⟩
+  have ht := (σ.toLinearMap.comp (copies F X)).finrank_range_add_finrank_ker
+  rw [hk, kernelCopies, Module.finrank_pi_fintype] at ht
+  simp only [Finset.sum_const, Finset.card_univ, smul_eq_mul] at ht
+  have hx := congrArg (fun n => Fintype.card F * n) X.finrank_range_add_finrank_ker
+  change Fintype.card F * (_ + _) = Fintype.card F * finrank K U at hx
+  rw [Nat.mul_add] at hx
+  exact Nat.add_right_cancel (ht.trans hx.symm)
+
+/-- A quantitative bound for two factorizations sharing Z.  The left
+composition has spectator I.  The right composition swaps F for E via σ.
+This is the unnormalized form, so no positivity hypotheses are needed. -/
+theorem routeBound {I F E L Y : Type*} [Fintype I] [Fintype F] [Fintype E]
+    [AddCommGroup L] [Module K L] [AddCommGroup Y] [Module K Y]
+    [FiniteDimensional K U] (X : U →ₗ[K] L)
+    (σ : (F → L) ≃ₗ[K] (E → V)) (Z : V →ₗ[K] W) (A : Y →ₗ[K] (I → V)) :
+    Fintype.card I * (Fintype.card F * finrank K (LinearMap.range X) -
+      finrank K (LinearMap.range ((copies E Z).comp
+        (σ.toLinearMap.comp (copies F X))))) ≤
+    Fintype.card E * (Fintype.card I * finrank K V -
+      finrank K (LinearMap.range ((copies I Z).comp A))) := by
+  have h := twoOrders Z A (σ.toLinearMap.comp (copies F X))
+  rw [reshapedRank X σ] at h
+  exact h
+
+/-- In the full-intermediate case the alternate rank equals the
+spectator multiplicity times the rank before copying and reshaping. -/
+theorem oneMinimum {I F E L Y : Type*} [Fintype I] [Nonempty I] [Fintype F] [Fintype E]
+    [AddCommGroup L] [Module K L] [AddCommGroup Y] [Module K Y]
+    [FiniteDimensional K U] (X : U →ₗ[K] L)
+    (σ : (F → L) ≃ₗ[K] (E → V)) (Z : V →ₗ[K] W) (A : Y →ₗ[K] (I → V))
+    (h : finrank K (LinearMap.range ((copies I Z).comp A)) =
+        Fintype.card I * finrank K V) :
+    finrank K (LinearMap.range ((copies E Z).comp
+      (σ.toLinearMap.comp (copies F X)))) =
+      Fintype.card F * finrank K (LinearMap.range X) := by
+  exact (saturation Z A (σ.toLinearMap.comp (copies F X)) h).trans (reshapedRank X σ)
+
 /-- Disjoint pairs of transversal ranks control the minimum of the four
 local ratios. Here a,b,c,d are in cyclic order and n^6 is the product
 threshold in the equal-site, full AD case. -/

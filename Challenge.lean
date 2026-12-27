@@ -65,6 +65,42 @@ theorem saturation {ι κ Y : Type*} [Fintype ι] [Fintype κ] [Nonempty ι]
       finrank K (LinearMap.range B) := by
   sorry
 
+/-- Apply X independently on a family indexed by F, then change coordinates
+so the next map can use a different spectator. This is the rank before Z. -/
+theorem reshapedRank {F E L : Type*} [Fintype F] [Fintype E]
+    [AddCommGroup L] [Module K L] [FiniteDimensional K U]
+    (X : U →ₗ[K] L) (σ : (F → L) ≃ₗ[K] (E → V)) :
+    finrank K (LinearMap.range (σ.toLinearMap.comp (copies F X))) =
+      Fintype.card F * finrank K (LinearMap.range X) := by
+  sorry
+
+/-- A quantitative bound for two factorizations sharing Z.  The left
+composition has spectator I.  The right composition swaps F for E via σ.
+This is the unnormalized form, so no positivity hypotheses are needed. -/
+theorem routeBound {I F E L Y : Type*} [Fintype I] [Fintype F] [Fintype E]
+    [AddCommGroup L] [Module K L] [AddCommGroup Y] [Module K Y]
+    [FiniteDimensional K U] (X : U →ₗ[K] L)
+    (σ : (F → L) ≃ₗ[K] (E → V)) (Z : V →ₗ[K] W) (A : Y →ₗ[K] (I → V)) :
+    Fintype.card I * (Fintype.card F * finrank K (LinearMap.range X) -
+      finrank K (LinearMap.range ((copies E Z).comp
+        (σ.toLinearMap.comp (copies F X))))) ≤
+    Fintype.card E * (Fintype.card I * finrank K V -
+      finrank K (LinearMap.range ((copies I Z).comp A))) := by
+  sorry
+
+/-- In the full-intermediate case the alternate rank equals the
+spectator multiplicity times the rank before copying and reshaping. -/
+theorem oneMinimum {I F E L Y : Type*} [Fintype I] [Nonempty I] [Fintype F] [Fintype E]
+    [AddCommGroup L] [Module K L] [AddCommGroup Y] [Module K Y]
+    [FiniteDimensional K U] (X : U →ₗ[K] L)
+    (σ : (F → L) ≃ₗ[K] (E → V)) (Z : V →ₗ[K] W) (A : Y →ₗ[K] (I → V))
+    (h : finrank K (LinearMap.range ((copies I Z).comp A)) =
+        Fintype.card I * finrank K V) :
+    finrank K (LinearMap.range ((copies E Z).comp
+      (σ.toLinearMap.comp (copies F X)))) =
+      Fintype.card F * finrank K (LinearMap.range X) := by
+  sorry
+
 /-- Disjoint pairs of transversal ranks control the minimum of the four
 local ratios. Here a,b,c,d are in cyclic order and n^6 is the product
 threshold in the equal-site, full AD case. -/
