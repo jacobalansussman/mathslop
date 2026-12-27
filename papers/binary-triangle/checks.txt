@@ -1,7 +1,0 @@
-Eight positions: scores, derivatives, determinant, kernel and positive quadratic term passed.
-Seven positions: inverse formulas, quartics, exact root counts and rational brackets passed.
-Noisy W identities, real-root bounds, geometry and sign margins passed.
-TV exclusion around 9/10 W + 1/10 flipped W passed.
-43 symmetric tests passed including a 1e-14 bracket
-240 generated exact profiles accepted [('cycle', 7), ('ray', 136), ('split', 35), ('zero', 45), ('zero-pair', 17)]
-360 relabeling and reversal decisions agree in 30 groups. 13 accepted groups.

@@ -1,2 +1,0 @@
-Subspaces by width [2,7,44,529,12278]
-Tests, proper tight, odd binary rank, mixed basis, transition bits [128600,77,3069,104463,36828]

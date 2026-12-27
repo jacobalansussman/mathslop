@@ -1,8 +1,0 @@
-Six-guess words 117649 minimum sum 300 words at minimum 5040
-n = 6 q = 9 profiles 11 min 15 capacity 14
-n = 7 q = 10 profiles 15 min 19 capacity 16
-n = 8 q = 11 profiles 22 min 24 capacity 18
-n = 9 q = 11 profiles 30 min 20 capacity 18
-Eight-color vectors 262144 unmatched 0
-Histogram of surviving pairs {0: 9976, 1: 36568, 2: 50960, 3: 51352, 4: 39648, 5: 37296, 6: 21728, 7: 10472, 8: 3584, 9: 560}
-Proper colorings 2612736 needing spine rescue 875000

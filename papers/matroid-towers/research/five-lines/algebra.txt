@@ -1,4 +1,0 @@
-g=1, layers=2, width=56, projectors=3, matrix units=196, recovered=1
-g=2, layers=3, width=96, projectors=3, matrix units=256, recovered=2
-g=5, layers=4, width=176, projectors=3, matrix units=484, recovered=5
-g=10, layers=5, width=320, projectors=3, matrix units=1024, recovered=10

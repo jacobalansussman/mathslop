@@ -1,0 +1,39 @@
+name: Check Schmidt ranks manuscript
+on:
+  push:
+    branches: [schmidt-rank-hexagon]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reproduce ranks
+        run: |
+          python3 check.py | tee actual.txt
+          diff -u <(sed 's/[[:space:]]*$//' expected.txt) <(sed 's/[[:space:]]*$//' actual.txt)
+      - name: Compile submission three times
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -qq -y texlive-latex-recommended lmodern poppler-utils > /dev/null
+          for i in 1 2 3; do
+            pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex > pass.log || { tail -50 pass.log; exit 1; }
+          done
+          grep -E 'Warning|Overfull|Underfull|Output written' main.log || true
+          if grep -E 'undefined references|undefined citations|Rerun to get|multiply defined' main.log; then exit 1; fi
+          pdfinfo main.pdf
+          pdftotext -layout main.pdf - | head -n 45 || true
+          sha256sum main.tex main.pdf
+      - name: Archive public typeset copy
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Schmidt-ranks
+          path: main.pdf
+          if-no-files-found: error
+      - name: Export reproducible public PDF for the research archive
+        run: |
+          base64 -w 2400 main.pdf | sed 's/^/PUBLICPDF /'
