@@ -1,0 +1,375 @@
+\input{head.tex}
+\newcommand{\cy}{\langle(ABCDEF)\rangle}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\GF}{\mathbb F}
+\newcommand{\HH}{\mathsf H}
+\title[Cyclic linear ranks and branch compatibility]{Six subspaces in cyclic order\\and the compatibility of quotient diagrams}
+\author[MathSlop]{MathSlop research notes}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+We show that shared dimension data and exact realizations of every individual diagram of contraction ranks can miss a six-variable linear rank facet. The obstruction persists after imposing exact realizability of the average under every nontrivial subgroup of label permutations, even over the binary field up to scaling. Two orbits of facets certify the failure. The proof uses a common quotient across branches. We also give a cyclic inequality from alternating triple intersections and construct two extreme rays of the cyclic section. The unrestricted polyhedrality question remains open.
+\end{abstract}
+\maketitle
+\draft
+
+\section{Two questions about six subspaces}
+Let $N=\{A,B,C,D,E,F\}$. Given six subspaces of a finite-dimensional vector space over a field, write
+\[
+ V_S=\sum_{j\in S} V_j,\qquad h(S)=\dim V_S,\qquad W=V_N .
+\]
+Set $h(\zero)=0$. Write $\Lr_6\subset\mathbb R^{63}$ for the closed conic hull of these tables, allowing the field to vary. We use juxtaposition for set union and, within linear forms, write $ABC$ for $h(ABC)$. Duality below means the linear transformation
+\begin{equation}\label{duality}
+ h^\vee(S)=h(N\setminus S)-h(N)+\sum_{j\in S}h(j).
+\end{equation}
+It preserves representability. We do not assume it is an involution on all tables.
+
+For background on linear rank inequalities see \cite{dfz}. For $G\leq S_6$ let $P_G$ be the average of its permutations of the coordinates. Since the cone is convex and invariant, $P_G\Lr_6=\Lr_6\cap\Fix(G)$. We start with $C_6=\cy$, retaining the orientation of the cyclic order. Use the following coordinates in the indicated order throughout.
+\begin{equation}\label{coords}
+\begin{gathered}
+ A,\quad AB,\quad AC,\quad AD,\quad ABC,\quad ABD,\quad ACD,\quad ACE,\\
+ ABCD,\quad ABCE,\quad ABDE,\quad ABCDE,\quad ABCDEF .
+\end{gathered}
+\end{equation}
+
+Let $\cC=\Lr_6\cap\Fix(C_6)$. To prove homogeneous linear inequalities on $\cC$, we may work with actual cyclic actions. For any arrangement take the direct sum of its six rotations over the same field. The result has rank table $6P_{C_6}h$ and an automorphism cycling the labels. Taking conic combinations and limits gives the claim.
+
+The first question is whether a common quotient of the two alternating triples can give more information than the ranks of the maps on each contraction diagram. We give such an inequality, and construct two extremal cyclic profiles in Section~\ref{cyclic}.
+
+The second question is how much of the full problem can be recovered by testing diagrams separately. Our precise relaxation $\cD$ is defined in Section~\ref{separate}. Its auxiliary dimensions are shared by all the diagrams and its map ranks include every comparable pair of contractions.
+\begin{thm}\label{mainbar}
+The following inclusion is strict:
+\[
+ \Lr_6\ \subsetneq\
+ \cD\ \cap\!
+ \bigcap_{\{1\}\ne G\le S_6}\!\{h:P_Gh\in\Lr_6\}.
+\]
+There are two disjoint orbits of $720$ facets each whose inequalities can separate points of the right side. For each such facet, the separating point can be taken rational with every displayed average in the relative interior of the corresponding section. In fact a single positive multiple of the point has all these averages representable over $\mathbb F_2$.
+\end{thm}
+
+These assertions concern different parts of the problem. A cyclic objective sees only thirteen coordinates. A facet with trivial stabilizer can be invisible to all the averages in Theorem~\ref{mainbar}. A finite number of such facets is consistent with polyhedrality.
+
+\section{A common system of dimensions}\label{complex}
+We give the details underlying the certificate rows so that the verification does not depend on a solver or on accepting a previous computation. They develop the quotient-map calculation in \cite{notes}.
+
+\subsection{Coordinates and exact sequences}
+Take an unordered list $L$ of $k\ge1$ nonempty pairwise disjoint blocks of labels, disjoint also from a contraction $T$. Choose an ordering for signs. Form the cochain complex
+\[
+ C^i(T,L)=\bigoplus_{\substack{J\subseteq L\\ |J|=i}}
+                 W/V_{T\cup\bigcup J}.
+\]
+The differentials are alternating sums of the quotient maps adding one block, with sign $(-1)^{\#\{\text{earlier blocks in }J\}}$. Write $H^i(T,L)$ for the cohomology, $b_i(T,L)$ for its dimension, and take absent degrees to be zero. Changing the order only changes basis signs. In degree zero this is the intersection of the images of all the blocks in $W/V_T$.
+
+Adding a block $u$ gives the long exact sequence with successive terms
+\begin{equation}\label{del}
+ H^i(T,L+u)\longrightarrow H^i(T,L)
+ \longrightarrow H^i(Tu,L)\longrightarrow H^{i+1}(T,L+u).
+\end{equation}
+Indeed the first complex is the shifted mapping cone of the quotient map between the other two. For one block only degree zero occurs, of dimension $h(Tu)-h(T)$. For two blocks the map on degree zero in \eqref{del} is onto. Induction now gives vanishing in degrees above $k-2$ for $k\ge2$.
+
+For a remaining list $R$ and blocks $u,v$, a second sequence has terms
+\begin{equation}\label{merge}
+\begin{aligned}
+ H^i(T,R+u+v)&\longrightarrow H^i(T,R+u)\oplus H^i(T,R+v)\\
+ &\longrightarrow H^i(T,R+(uv))\longrightarrow H^{i+1}(T,R+u+v).
+\end{aligned}
+\end{equation}
+To see this, take the difference of the two maps toward the merged complex. This map is termwise onto. In the two added directions the kernel complex has the original space in degree zero and the fiber product of the two single quotients over the double quotient in degree one. It embeds into the two-direction complex by the diagonal identification in degree zero and the kernel inclusion in degree one. The quotient is a contractible pair on the double quotient, compatibly with the remaining directions. This proves \eqref{merge}.
+
+In either sequence write $X_i,Y_i,Z_i$ for the three successive dimensions starting at the left of a fixed degree. The three map ranks are determined by
+\begin{equation}\label{ranks}
+ k_i=X_i-c_{i-1},\qquad r_i=Y_i-k_i,\qquad c_i=Z_i-r_i,\qquad c_{-1}=0.
+\end{equation}
+Require these and all dimensions to be nonnegative. The last dimension $b_{k-2}$ is eliminated by the alternating sum of \eqref{del}. For $k=2$ the nonnegativity condition gives submodularity on disjoint increments. We also require $h(N)\ge h(N\setminus j)$ for each $j$.
+
+\subsection{Complementary contractions}
+Let $D_U=\bigoplus_{j\in U}V_j$, and let $R$ be the kernel of the summation $D_N\to W$. The images of the coordinate duals in $R^*$ represent \eqref{duality}, by taking annihilators. For $k\ge2$, dualization of an arrangement gives
+\begin{equation}\label{degree}
+ b_i^\vee(T,L)=b_{k-2-i}(N\setminus(T\cup\bigcup L),L).
+\end{equation}
+In fact, transpose the dual quotient cube and replace $J$ by $L\setminus J$. This gives, up to the usual signs and degree reversal, the cube of $R\cap D_U$ with $U=T'\cup\bigcup J$ for the complementary contraction $T'$. Termwise we have
+\[
+ 0\to R\cap D_U\to D_U\to W\to W/V_U\to0 .
+\]
+The constant cube on $W$ is acyclic. The cube on $D_U$ is a sum of cubes constant in at least one direction because $k\ge2$. Breaking the sequence in two shifts the cohomology of the last cube up by two to give that of the first. This proves \eqref{degree}. In particular every valid row can also be imposed after these substitutions.
+
+\subsection{The ranks of diagram maps}
+Fix $L,i$ and let $T$ run through all subsets of $N\setminus\bigcup L$. The spaces $H^i(T,L)$ and quotient-induced maps form a commutative diagram. Denote the rank from $x$ to $y$ by $\rho(x,y)$ for $x\subseteq y$. The diagonal rank is $b_i(x,L)$ and all others follow from \eqref{del}--\eqref{ranks} with $u=y\setminus x$. For every chain $x\le y\le z\le w$ require
+\begin{equation}\label{paths}
+ \rho(y,z)+\rho(x,w)\ \ge\ \rho(x,z)+\rho(y,w).
+\end{equation}
+The drop in dimension on mapping from $z$ to $w$ is monotone under inclusion of the two incoming images. This proves \eqref{paths}. For the ordered test it suffices to generate the cases $x<y$, $z<w$.
+
+\subsection{Subspaces in the cochains}
+For the same $T,L$, let $S$ be a union of unused singleton labels and whole blocks of $L$. Write $F^i_S$ for the kernel on cochains of contracting $S$, $B^i$ for the boundaries in the source, and set
+\[
+ Y^i_S=(F^i_S+B^i)/B^i,\qquad
+ Q^i_S=dF^i_S,\qquad K^i_S=Y^i_S\cap H^i(T,L).
+\]
+Both $Y$ and $Q$ take unions to sums, since $F$ does so on each summand. Their dimensions $y,q$ are submodular. The dimensions of $Q,K$ are monotone in $S$ and $\dim K^i_S\le b_i(T,L)$. The target cube is acyclic if $S$ contains a block of $L$, having an identity direction. In that case take the kernel and cokernel dimensions on cohomology to be $k_i=b_i(T,L)$ and $c_i=0$. Otherwise use \eqref{ranks} for a nonempty $S$, with zero kernel and cokernel for the identity.
+Then
+\begin{align*}
+ \dim K^i_S&=k_i, &
+ y_i&=\dim F^i_S-q_{i-1}-c_{i-1}, & q_i&=y_i-k_i,\\
+ \dim F^i_S&=\sum_{|J|=i}\left[h(TS\cup\bigcup J)-h(T\cup\bigcup J)\right].
+\end{align*}
+Here and below values in degree $-1$ vanish. Indeed a cocycle made exact by the quotient can be adjusted by a lifted boundary to lie in $F$. Moreover $(F^i_S\cap B^i)/dF^{i-1}_S$ is the preceding cokernel by the long exact sequence of the kernel complex. These identities express every test above in our common coordinates.
+
+\subsection{A three-block projection bound}
+For a triple $M$ of labels put $U=N\setminus M$. The ordinary rank row used in the computation is
+\[
+ 4h(M)-h(U)-2\sum_{a\in M}h(M\setminus a)-2\sum_{b\in U}h(Mb)
+ +\sum_{a\in M,b\in U}h((M\setminus a)b)\ \ge0 .
+\]
+The map from $V_M$ to $\bigoplus_{a\in M} V_M/V_{M\setminus a}$ is onto, since each $V_a$ can supply its own coordinate independently. Its kernel $J$ has dimension $\sum_a h(M\setminus a)-2h(M)$. Modulo $J$, the contribution of $V_b$ has dimension at most
+\[
+ h(Mb)-h(M)+\sum_{a\in M}
+ \left[h((M\setminus a)b)-h(M\setminus a)-h(Mb)+h(M)\right].
+\]
+The summands in brackets count the projections of $V_b\cap V_M$. Summing over $b$ and adding $\dim J$ bounds $h(U)$ as claimed.
+
+Write $\Ord$ for the numerical system in this section together with its dual rows. For cyclic tables use a cyclically invariant lift, justified for actual tables by the direct sum over rotations. All row combinations below are finite homogeneous inequalities, so they pass to the closed cone without any assumption about choosing lifts at limits.
+
+\section{Compatibility of incoming and outgoing maps}\label{separate}
+Here are two further numerical conditions and the exact meaning of our relaxation. They illustrate the information available before introducing a shared quotient.
+
+\subsection{Two incoming images}
+Let $L$ consist of two blocks and let $p,q,r$ be three further nonempty disjoint blocks, all disjoint from $T$ and $L$. In degree zero let $m=Tpq$ and put $X,Y\subseteq H^0(m,L)$ equal to the images from $Tp,Tq$ respectively. Then
+\[
+ b_2(T,L+p+q)=b_0(m,L)-\dim(X+Y).
+\]
+Indeed compute the cohomology of the total cube first in the two $L$ directions. It is concentrated in degree zero in those directions, so the total degree two cohomology is the last cokernel in the $p,q$ square. Under the next map to $mr$, the dimension of the image of $Y$ modulo the image of $X$ is bounded by $\dim(X+Y)-\dim X$. We get
+\begin{equation}\label{meet}
+ b_0(m,L)-b_2(T,L+p+q)-\rho(Tp,m)-\rho(Tq,mr)+\rho(Tp,mr)\ge0 .
+\end{equation}
+
+\subsection{Removing the endpoints}
+For a diagram on a Boolean lattice with endpoints $0,1$, put $t=\rho(0,1)$ and
+\begin{equation}\label{remove}
+ R(x,y)=\rho(x,y)-\rho(0,y)-\rho(x,1)+t .
+\end{equation}
+On the interior vertices these are the actual induced ranks on $\ker f_{x1}/(\ker f_{x1}\cap\im f_{0x})$, where $f$ denotes the diagram maps. The image of the kernel at $y$ has dimension $\rho(x,y)-\rho(x,1)$ and contains $\ker f_{y1}\cap\im f_{0y}$ of dimension $\rho(0,y)-t$.
+
+For two singleton blocks in $L$, let the four unused labels in any order be $p,q,r,s$, and put $m=pq$, $a=mr$, $b=ms$. Write $P,Q$ for the incoming reduced images at $m$ from $p,q$ and $\alpha,\beta$ for the outgoing reduced maps to $a,b$. Then
+\[
+ \dim\beta Q\le \dim\alpha Q+\dim\beta(\ker\alpha)
+ \le \dim\alpha Q+\dim\beta P+\dim\ker\alpha-\dim(P\cap\ker\alpha).
+\]
+Equivalently
+\begin{equation}\label{fork}
+ R(m,m)-R(m,a)-R(p,m)+R(p,a)+R(q,a)+R(p,b)-R(q,b)\ge0 .
+\end{equation}
+
+\begin{defn}\label{D}
+Let $\cD$ be the closed conic hull of tables admitting integral lifts satisfying $\Ord$, \eqref{meet} and its dual, and \eqref{fork}, such that for every fixed $(L,i)$ there exists a commutative diagram with the specified dimensions and \emph{all} the specified comparable ranks. Require the diagrams of a lift to be over a common field, allowing this field to vary between generators. They share the same numerical variables. We impose no identifications of the vector spaces or maps for different lists or degrees. Actual arrangements supply such lifts.
+\end{defn}
+
+We record a useful test for small diagrams \cite{notes}. Suppose ranks are integral, nonnegative, nonincreasing under extension of a path, and satisfy \eqref{paths}. The ranks in \eqref{remove} are nonnegative by the chain $(0,x,y,1)$, and bounded by the two diagonal ranks by $(0,x,x,y)$ and $(x,y,y,1)$. If there are at most three free labels, no two strict arrows compose in the interior. Choose a matrix of each prescribed reduced rank independently. Extend by zero at the endpoints and add the following three diagrams by direct sum.
+\begin{itemize}
+\item constant identity maps of dimension $t$,
+\item coordinate projections between spaces of dimensions $\rho(0,x)-t$,
+\item coordinate inclusions between spaces of dimensions $\rho(x,1)-t$.
+\end{itemize}
+Their ranks add to the required values. A singleton lattice just requires one space. For $k=1$ the entire diagram is realized by nested coordinate projections, since all arrows are surjective with nonincreasing dimensions.
+
+\section{A cyclic quotient and two extremal examples}\label{cyclic}
+\begin{prop}\label{alternating}
+For every cyclic table in $\Lr_6$,
+\begin{equation}\label{s}
+ s=-2A+3AC-2AD+3ABC+3ABD-2ACE-3ABCD\ \ge0 .
+\end{equation}
+Its reflection, its dual and the dual of its reflection are valid as well.
+\end{prop}
+\begin{proof}
+A sum of nine nonnegative map ranks gives the preliminary inequality
+\[
+ g=-A+AC-AD+2ABC+2ABD-ACE-2ABCD\ge0 .
+\]
+For reproducibility Table~\ref{nine} gives the exact summands. A comma separates blocks. One block in the operation column means deletion as in \eqref{del}. Two mean merging as in \eqref{merge}. A star applies \eqref{duality} and \eqref{degree} to that row. Each entry occurs with coefficient one. Expanding \eqref{ranks} and the Euler sums cancels the auxiliary coordinates.
+\begin{table}[ht]
+\centering\small
+\caption{Map ranks for $g$}\label{nine}
+\begin{tabular}{ccccc}
+\toprule
+&$T$&$L$&Operation&Rank\\ \midrule
+&$\zero$&$A,B,D,EF$&$B$&$r_0$\\
+&$\zero$&$A,C,BD,E$&$BD,E$&$r_1$\\
+&$\zero$&$A,C,BDE$&$BDE$&$r_0$\\
+&$\zero$&$A,BC,D$&$BC$&$r_0$\\
+$\ast$&$A$&$B,C,D,E,F$&$C,D$&$c_1$\\
+$\ast$&$A$&$B,C,D,E,F$&$C,E$&$r_1$\\
+&$A$&$B,D,E,F$&$D$&$r_0$\\
+&$A$&$B,C,E,F$&$C$&$c_0$\\
+$\ast$&$A$&$B,C,E$&$B$&$r_0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Add submodularity on $ABC,ACF$ to obtain
+\[
+ \Psi=-A-AD+3ABC+3ABD-ACE-3ABCD\ge0.
+\]
+Take an actual arrangement with a cyclic action and put
+\[
+ P=V_A\cap V_C\cap V_E,\qquad Q=V_B\cap V_D\cap V_F,\qquad K=P+Q .
+\]
+Write $p=\dim P=\dim Q$, $t=\dim(P\cap Q)$, $k=2p-t$ and $a=\dim(V_A\cap Q)$. In the quotient by $K$ every mixed sum loses exactly $k$ dimensions, since it contains both intersections. The singleton loses $p+a-t$ and $ACE$ loses at most $k$. The sum of the mixed coefficients of $\Psi$ is two. Thus the cyclic quotient table $h'$ satisfies
+\[
+ 0\le\Psi(h')\le\Psi(h)+p+a-t+k-2k=\Psi(h)-p+a .
+\]
+We have $a\le 2A-AD$. The image of $V_C\cap V_E$ modulo $V_A$ is contained in the intersection of the two images. Hence
+\[
+ (2A-AC)-p\le 2AC-A-ACE,\qquad p\ge 3A-3AC+ACE.
+\]
+Substitution proves \eqref{s}. The direct sum argument and closure finish the proof.
+\end{proof}
+
+\begin{prop}\label{two}
+The following are extreme rays of $\cC$ in coordinates \eqref{coords}.
+\begin{align*}
+ x_6&=(6,12,12,12,16,15,16,18,18,18,18,18,18),\\
+ x_9&=(9,18,18,15,25,21,24,27,27,27,27,27,27).
+\end{align*}
+\end{prop}
+\begin{proof}
+Work over $\mathbb F_{101}$ in $U^3$, where $U$ has dimension $n=6$ or $9$ and standard basis $e_i$. Use the three axes as $A,C,E$. For $j=0,1,2$ use the images of the block columns with row $k$ equal to $M_{j-k\bmod 3}$ as $D,F,B$ in that order. List the maps by columns. For $n=6$ take
+\begin{align*}
+ M_0&=(0,0,e_1,e_2,e_4,e_3),\\
+ M_1&=(e_5,e_1,0,0,e_2,e_6),\\
+ M_2&=(-e_1,-e_3-e_5,e_1,e_3+e_5,0,e_4+2e_6).
+\end{align*}
+For $n=9$ take
+\begin{align*}
+ M_0&=(e_6,e_7,e_5-e_8,0,e_4+e_9,0,e_1,e_2,e_3),\\
+ M_1&=(e_1,e_2,e_3,e_4,e_5,e_6,0,0,0),\\
+ M_2&=(0,0,0,e_7,e_8,e_9,0,0,0).
+\end{align*}
+Direct elimination gives the displayed tables for all 63 nonempty sums, including rotations.
+
+For extremality, use the cyclic numerical lift with the rows of Definition~\ref{D}, dropping its diagram existence requirement. This finite polyhedral projection is closed and contains $\cC$. In the lift, start with the twelve equations that the observed coordinates are proportional to $x_n$. Successively take pairs of nonnegative rows whose remainders modulo the equations so far are opposite up to positive scale. Each pair must vanish, adding one independent equation. The exact lists in \texttt{check.js} have lengths $251$ and $257$. The ranks of all the selected rows, \emph{without} the starting equations, are at least $263$ and $269$ respectively by reduction modulo $101$. These are also upper bounds over $\mathbb Q$ since we started with twelve equations. Consequently the selected rows alone span the starting equations in both cases. If the table is written as a sum of two feasible tables, the sum of their lifts satisfies the starting equations and all selected rows vanish there. Nonnegativity forces them to vanish on both lifts. Each summand therefore projects to a multiple of the same ray.
+\end{proof}
+
+\section{A facet from a common quotient}
+For rank functions $q$ use $I_q(U;V\mid T)=q(UT)+q(VT)-q(T)-q(UVT)$ and omit an empty conditioning set. Consider the full six-label form
+\begin{equation}\label{full}
+\begin{aligned}
+ f={}&-A-2C-E+2AC-AD+CD+2AE-BE+2CE-CF\\
+     &+ABC+ABD-ACD+BCD-2ACE+ABF+ACF\\
+     &-BDF+CDF+BEF+DEF-ABCD-ABCF-ABEF-CDEF.
+\end{aligned}
+\end{equation}
+Let $f^\vee(h)=f(h^\vee)$.
+
+\begin{prop}\label{facets}
+Both $f$ and $f^\vee$ are nonnegative on $\Lr_6$. Each defines a facet, even for the cone obtained using only $\mathbb F_2$. Their two permutation orbits contain $1440$ distinct facets.
+\end{prop}
+\begin{proof}
+First contract $E$ in the \emph{dual} arrangement. In this space let $J$ be the intersection of the images of $F,C$. Take the further quotient by this one $J$ for all the sums under consideration. Its ranks are
+\[
+ q(S)=h^\vee(ES)-h^\vee(E)-
+ \begin{cases}
+ b_0^\vee(E,(F,C)), &S\cap\{F,C\}\ne\zero,\\
+ b_0^\vee(E,(F,C,S)), &S\cap\{F,C\}=\zero,\ S\ne\zero,\\
+ 0,& S=\zero.
+ \end{cases}
+\]
+This follows by intersecting the image of the sum with $J$. In this quotient, Ingleton's inequality gives the nonnegative form
+\begin{equation}\label{ing}
+ I_q(A;D\mid B)+I_q(A;D\mid F)+I_q(B;F)-I_q(A;D).
+\end{equation}
+Indeed the common intersection of the images of $A,D$ has dimension $I_q(A;D)$. Its projections modulo $B$ and $F$ have dimensions bounded by the respective conditional terms, and the kernel of the joint projection has dimension at most $I_q(B;F)$.
+
+To verify the rest of the identity write
+\[
+ \Delta_{x,y}u(S)=u(Sx)+u(Sy)-u(S)-u(Sxy),\qquad
+ \partial_xu(S)=u(Sx)-u(S).
+\]
+Use $Y,Q,K$ for their dimension functions at fixed $(T,L,i)$ in Section~\ref{complex}. The eleven rows of Table~\ref{eleven}, added to \eqref{ing}, give \eqref{full} with coefficient one on each summand. The chain row is the left side of \eqref{paths} minus the right side. The first two rows use the list before the indicated deletion. As above, a star means evaluation on the dual arrangement.
+\begin{table}[ht]
+\centering\small
+\caption{The other eleven summands of $f$}\label{eleven}
+\begin{tabular}{ccccc}
+\toprule
+&$T$&$L$&$i$&Form\\ \midrule
+&$B$&$A,C,E,F$&0&$r_0$ deleting $E$\\
+&$BD$&$A,C,F$&0&$r_0$ deleting $F$\\
+&$\zero$&$AB,C,DE$&0&$\Delta_{F,C}Q(\zero)$\\
+&$D$&$C,E,F$&0&$\partial_B K(A)$\\
+&$\zero$&$A,C,E,DF$&1&$\Delta_{C,E}Y(\zero)$\\
+&$\zero$&$A,C,E,BF$&1&$\Delta_{A,E}Y(\zero)$\\
+&$\zero$&$C,F$&0&chain $(\zero,B,AB,ABD)$\\
+$\ast$&$D$&$A,C,E$&1&$\Delta_{B,E}Q(F)$\\
+$\ast$&$B$&$A,C,E$&1&$\Delta_{D,A}Q(F)$\\
+$\ast$&$E$&$C,F$&0&$\partial_B K(D)$\\
+$\ast$&$\zero$&$AB,C,F$&1&$\partial_D K(E)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The identity can be checked by substitution. The companion checker expands it in 63 independent rank coordinates and the remaining $b_i$, using \eqref{ranks} to eliminate the last degree. Every auxiliary coefficient vanishes. This proves validity of $f$, hence also of $f^\vee$.
+
+The binary cone spans $\mathbb R^{63}$. For instance the tables $h_T(S)=\mathbf1_{S\cap T\ne\zero}$ for nonempty $T$ are realized on one line and are independent by inclusion-exclusion. For each form the checker gives 62 tight binary tables linearly independent modulo $101$, hence independent over $\mathbb Q$. For $f$ one table is the dual of a binary example. The input integers encode columns by their binary digits. Counting the permutations of the two primitive coefficient vectors gives two disjoint orbits of size $720$. This proves the proposition.
+\end{proof}
+
+\section{One table with realizable individual diagrams}
+In order \eqref{coords} put
+\begin{align*}
+ x&=(12,21,22,24,27,28,30,32,32,32,30,32,32),\\
+ x^\vee&=(12,24,24,22,31,34,32,36,37,38,40,40,40).
+\end{align*}
+The second table is given by \eqref{duality} and $x^{\vee\vee}=x$. Restricting \eqref{full} to cyclic tables gives
+\[
+ -4A+AB+6AC-3AD+4ABC+4ABD-ACD-3ACE-4ABCD .
+\]
+Thus $f(x)=f^\vee(x^\vee)=s(x)=-1$.
+\begin{prop}\label{separation}
+Both $2x$ and $2x^\vee$ admit integral lifts as in Definition~\ref{D} over every field. In particular no inequality valid on all those individual diagrams with the indicated numerical compatibility can imply $f\ge0$.
+\end{prop}
+\begin{proof}
+The certificate in \texttt{check.js} supplies the lift $z$ of $2x$, and applies \eqref{duality}, \eqref{degree} to obtain the second lift. The coordinates consist of 13 ranks and 265 auxiliary dimensions. For each lift the checker tests all $20\,987$ distinct primitive nonzero rows after rotation reduction. It also checks nonnegativity, monotonicity and the four-term comparisons directly on the diagram ranks. This covers all diagrams with at most three free labels by the construction following Definition~\ref{D}.
+
+Only $k=2$ can have four free labels among the remaining diagrams with $k\ge2$. Here the only degree is zero. For each pair of blocks with three or four free labels the certificate gives a sum of diagrams supported on order-convex subsets of the Boolean lattice. On such a subset use one copy of the ground field at every vertex and the identity for comparable supported vertices. Elsewhere use zero spaces or zero maps. Convexity ensures that every composite agrees with the prescribed map. The rank between $u\le v$ is therefore the sum of multiplicities of supports containing both. For each lift the checker verifies 131 weighted supports across the representative diagrams, testing convexity and every comparable rank. Rotations give all remaining cases.
+
+Each individual realization works over any field. The constructions specify neither the induced maps between different lists nor a common subspace arrangement producing the diagrams. Equation~\eqref{full} rules out such an arrangement even in the closed conic hull.
+\end{proof}
+
+\section{Why adding every symmetry average still fails}
+\begin{lem}\label{projection}
+Suppose a nonzero form $\ell$ supports the binary cone and there are 62 independent binary rank tables $h_j$ with $\ell(h_j)=0$. Let $v=\sum_j h_j$. For any finite family of rational linear maps $P$ with $\ker P\not\subseteq\ker\ell$ and any rational $w$, there is a positive integer $m$ such that for each map, $P(mv+w)$ belongs to the relative interior of the cone generated by the $Ph_j$ in $\im P$. When $P$ is a group average, some integer multiple of this vector is binary representable.
+\end{lem}
+\begin{proof}
+The tables span $\ker\ell$. For any $u$ one can add a multiple of an element of $\ker P$ to make $\ell$ vanish, so $P(\ker\ell)=\im P$. Thus $Pw$ is a rational linear combination of the $Ph_j$. Choose $m$ larger than all absolute coefficients in all these representations. Then $P(mv+w)$ is a strictly positive combination of a spanning family, as claimed. For group averages clear the denominators, including the group orders, and take direct sums over $\mathbb F_2$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{mainbar}]
+Take $\ell=f$ or $f^\vee$ and $w=2x$ or $2x^\vee$, respectively. The stabilizer of each form is trivial by Proposition~\ref{facets}. Since $P_G$ is the orthogonal projection onto $\Fix(G)$, the inclusion $\ker P_G\subseteq\ker\ell$ would force $\ell$ to be fixed by $G$. Thus Lemma~\ref{projection} applies to all the indicated groups at once. The table $mv+w$ lies in $\cD$ by direct sums over $\mathbb F_2$ using Proposition~\ref{separation}. Its value under $\ell$ is $-2$. There are only finitely many subgroups, so a common scaling works for all the averages. Permuting the construction proves the result for both orbits.
+\end{proof}
+
+The same argument allows any finite number of additional rational projections for which the detecting form does not factor through the projection. In particular the test may also inspect the exact projection obtained by dropping any one coordinate occurring in \eqref{full}, separately for each such coordinate.
+
+\subsection*{What would decide the full problem}
+There is a precise distinction between the symmetric and asymmetric parts of a possible infinite family. The following equivalent test follows from convex duality.
+\begin{cor}
+The full cone is polyhedral if and only if both of the following hold.
+\begin{enumerate}
+\item The fixed sections for the six cycle types $(2),(2,2),(2,2,2),(3),(3,3),(5)$ are polyhedral, where each section uses the cyclic group generated by a permutation of that type.
+\item There are only finitely many extreme rays of $\Lr_6^*$ with trivial stabilizer.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+The forward implication is immediate. For the converse, the fixed part of the dual identifies with the dual of the fixed section inside its fixed space, since invariant forms have the same value on a table and its average. Any extreme ray fixed by a subgroup is extreme in that fixed part. A nontrivial finite stabilizer contains an element of prime order, and those six types exhaust the possibilities. A group preserving a ray fixes its normalized generator. The first condition therefore covers all rays with nontrivial stabilizer, up to finitely many relabelings. The second covers the rest. The dual is closed and pointed since the primal spans the whole space. Taking a compact base and applying the finite-dimensional extreme point theorem finishes the proof.
+\end{proof}
+
+Our two orbits belong to the second class. Their existence supplies no infinite sequence. In particular neither the facet counts nor a finite calculation on the six-cycle section settles either condition.
+
+\subsection*{Reproducibility}
+The \repo\ contains the standalone \texttt{check.js} and its output. Run \texttt{node check.js} with a modern Node.js installation. No packages or solver are required. The computation uses integral substitutions, finite-field elimination and small integer row operations. The proof of extremality checks exact opposite remainders and uses modular rank only as a lower bound. This is a computer-assisted research draft. The arguments have not been independently peer reviewed or formalized.
+
+\begin{thebibliography}{9}
+\bibitem{notes} MathSlop, \href{https://github.com/jacobalansussman/mathslop/tree/33d8c629f3fb296e6c6c4f29afa7e400c9e156ad/papers/six-variable-linear-rank/sac}{\emph{Recursive SAC for rank inequalities} and \emph{Ordered quotient maps and six-variable linear rank facets}}, research drafts, 27 December 2026.
+\bibitem{dfz} R. Dougherty, C. Freiling and K. Zeger, \href{https://arxiv.org/abs/0910.0284}{\emph{Linear rank inequalities on five or more variables}}, arXiv:0910.0284.
+\end{thebibliography}
+\end{document}

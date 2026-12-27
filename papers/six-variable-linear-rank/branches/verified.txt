@@ -1,0 +1,9 @@
+Verified the nine-term identity and the correction for the cyclic inequality.
+Verified an extreme cyclic ray using 251 forced pairs and rank 263.
+Verified an extreme cyclic ray using 257 forced pairs and rank 269.
+Verified the 12-term identity.  f = -A-2C-E+2AC-AD+CD+2AE-BE+2CE-CF+ABC+ABD-ACD+BCD-2ACE+ABF+ACF-BDF+CDF+BEF+DEF-ABCD-ABCF-ABEF-CDEF
+Verified 5931 chain comparisons and 131 convex supports.
+Verified 5931 chain comparisons and 131 convex supports.
+Both witnesses pass all 20987 numerical rows. Both deficits are two after scaling.
+Verified two disjoint 720-element orbits and both binary tight spans of dimension 62.
+All checks passed.

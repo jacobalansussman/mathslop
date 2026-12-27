@@ -31,3 +31,13 @@ This is the rank on the kernel towards the top modulo its intersection with the 
 With at most three free labels the remaining interior has no two composable strict arrows. Every admissible assignment is realizable as an abstract diagram over every field. With four free labels, two incoming lines in a plane may be forced to coincide by one outgoing map and to differ by another. All path checks can still pass. Section 6 of the application exhibits the obstruction inside an actual numerical lift. A binary matrix realizes the same observed table.
 
 **Consequence for further recursion.** Compare incoming images against more than one outgoing kernel at a time. Then check whether the obstruction applies to every lift of the observed data. The binary example shows why both steps matter. The present calculation has no realization theorem across all diagrams, and the unrestricted six-variable polyhedrality question remains unresolved.
+
+## Compatibility between diagrams · 27 December 2026
+
+[Full proof in AMS-LaTeX](../../six-variable-linear-rank/branches/Branch-Compatibility.tex) · [Exact checker and data](../../six-variable-linear-rank/branches/check.js) · [Review bundle](../../six-variable-linear-rank/branches/Branch-Compatibility-review.zip)
+
+**A shared list of dimensions is insufficient.** Even assigning every comparable map rank and realizing each entire contraction diagram separately can leave an impossible table. This persists with the same 278 numbers used throughout, after checking 20,987 numerical conditions. The witness works with maps over any field. The common numerical data alone lose the relative positions of subspaces belonging to different diagrams.
+
+**What recovered the missing condition.** Contract E in the dual arrangement, take the intersection of the images of F and C once, and use that same intersection for every subsequent quotient. Applying Ingleton there and adding eleven map or subspace inequalities cancels all the hidden coordinates. The resulting six-label inequality cuts off the witness by one unit and supports a facet. With the dual and permutations this gives two orbits of 720. A second construction quotients by both alternating triple intersections at once in the cyclic section.
+
+**What remains.** Even testing every exact symmetry average can miss these asymmetric facets. A finite decision procedure would need a reason that some bounded collection of shared quotient constructions suffices, or an independent description of the cone. Failure at a given level does not prove that the hierarchy continues indefinitely.

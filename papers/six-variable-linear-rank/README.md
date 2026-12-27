@@ -4,6 +4,12 @@
 
 These are AI-assisted research drafts. No complete decision on polyhedrality is claimed. The proofs and priority of individual results are open to review.
 
+## Compatibility between branches · 27 December 2026
+
+[Proof summary (PDF)](branches/Branch-Summary.pdf) · [AMS-LaTeX paper](branches/Branch-Compatibility.tex) · [Exact checker](branches/check.js) · [Review bundle](branches/Branch-Compatibility-review.zip) · [Results and scope](branches/)
+
+One coherent assignment of dimensions admits all the individual diagrams of contraction ranks, yet fails a necessary common-quotient inequality. Two orbits of 720 facets witness this obstruction. The failure survives imposing the exact average under every nontrivial permutation subgroup simultaneously. The manuscript also proves a cyclic inequality and the extremality of two cyclic tables in ambient dimensions 18 and 27. The full polyhedrality question remains open.
+
 ## Ordered quotient maps · 27 December 2026
 
 [Six-variable results](sac/Six-Ordered-Maps.pdf) · [Recursive SAC method](sac/Recursive-SAC-Rank.pdf) · [LaTeX and exact checks](sac/) · [Review bundle](sac/Six-SAC-review.zip)
