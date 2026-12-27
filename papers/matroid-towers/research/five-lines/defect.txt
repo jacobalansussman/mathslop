@@ -1,0 +1,7 @@
+F_5, width 1, all 6 ordered pairs have defect 1, loss patterns [((258, 789), 3), ((367, 789), 3)]
+F_7, width 1, all 20 ordered pairs have defect 1, loss patterns [((258, 789), 3), ((367, 789), 3), ((789,), 14)]
+F_11, width 1, all 72 ordered pairs have defect 1, loss patterns [((258, 789), 9), ((367, 789), 9), ((789,), 54)]
+F_13, width 1, all 110 ordered pairs have defect 1, loss patterns [((258, 789), 9), ((367, 789), 9), ((789,), 92)]
+F_13, width 2, T=[[0, 1], [12, 0]], S=[[3, 11], [10, 11]], dim L=10, intersection dimensions {0: 51}
+F_5, width 2, 80 pairs, loss dimensions for 789 [(0, 72), (1, 1), (2, 7)]
+F_5, width 3, 80 pairs, loss dimensions for 789 [(0, 61), (1, 19)]

@@ -4,7 +4,13 @@ These AI-generated research drafts concern [Section 8, Question 5(c) of Bérczi 
 
 **Status on 27 December 2026.** The unrestricted implication remains open in this project. The material includes exploratory reductions, candidate proofs for special cases and failed approaches. The earlier notes are preserved so dependencies can be audited. They have not received independent verification.
 
-## Two new papers on the word problem
+## Four and five lines through a point
+
+[Paper, LaTeX and checks](five-lines/) · [Recursive SAC method note](../../recursive-sac/matroid-tensors/Point-lifting.md)
+
+The draft proves field descent when at most four lines pass through a point in simple connected rank three. It reduces the unrestricted question to five lines through one point, with all but two points on three concurrent lines. Proposition 2.5 gives the remaining test in two matrices. Can the relative intersection of each projected basis kernel with the sum of the forced relations be made simultaneously arbitrarily small? The non-Pappus calculation identifies a commutator in one of these intersections. The general five-line question remains open.
+
+## Two papers on the word problem
 
 - [What a filtration loses in matroid tensor powers](section-curvature/) gives a single average test across division rings, a signed formula for the loss under a cut, and a sharp information cost on the three-point line. [Recursive SAC method note](../../recursive-sac/matroid-tensors/).
 - [The cost of permuting positions in matroid word completions](permutation/) gives a lower bound on invariant completions and a strict gap for the non-Pappus matroid, whose unrestricted completions attain the optimum.

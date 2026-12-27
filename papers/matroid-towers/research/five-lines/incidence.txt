@@ -1,0 +1,3 @@
+points 475, prescribed lines 334
+long line sizes at V 165, 161, 149, ordinary 2
+triples 17749325, rank four 1958384, rank six 15790941
