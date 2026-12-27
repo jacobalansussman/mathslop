@@ -2,6 +2,16 @@
 
 Three independent pairwise sources feed three observers. Each observer reports one bit without a measurement input. Which permutation-symmetric output laws admit such a classical realization? The observable law is symmetric. The sources and response tables need not be.
 
+## New papers on rankings and noisy W
+
+* [Eight-positions.pdf](Eight-positions.pdf) · [LaTeX](Eight-positions.tex) · [Exact decision code](profiles.py). A proposed sharp eight-position theorem for three independent rankings and a test of degree at most four in one variable. It decides the full classical face with 000 and 111 absent. For the symmetric mixture of W and flipped W, the coefficient of either must be at most 0.76300774383214 to the precision shown.
+* [Path-comparison.pdf](../recursive-sac/binary-triangle/Path-comparison.pdf) · [LaTeX](../recursive-sac/binary-triangle/Path-comparison.tex) · [Recursive SAC application](../recursive-sac/binary-triangle/). A second-order test, an unrestricted stability bound near the ranking face and a noisy W exclusion under explicit conditions on two observers. The third observer may be arbitrary.
+* [Triangle-ranking-review.zip](Triangle-ranking-review.zip) · [Review guide](Review.md) · [Check output](checks.txt). The bundle includes both manuscripts and their sources, the exact rational decision program, symbolic identities, bounds and regression tests.
+
+The W–flipped-W line and the uniform-noise W line have different endpoints. The unrestricted uniform-noise problem is still open in this collection, including at visibility 0.61.
+
+## First six papers
+
 [Collected AMS manuscript](Triangle-Papers.pdf) · [LaTeX sources, individual papers, certificates and reproducibility files](Triangle-Papers-LaTeX.zip)
 
 | Part | Manuscript | Scope |

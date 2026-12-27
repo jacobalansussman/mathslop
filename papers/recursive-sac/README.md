@@ -43,3 +43,7 @@ The outputs are [checks.txt](checks.txt) and [spectral.txt](spectral.txt). The l
 ## Conditional resampling and information inequalities
 
 [Closing a path of probability kernels](ingleton/) applies the open-path calculation to the information lost in a conditional redraw. The signed triangle trace distinguishes two binary laws with equal pairwise mutual informations. The [Ingleton application](../ingleton/HistoryProfiles/) gives a corrected universal upper bound and identifies two intervals where adding more columns cannot improve the stated scalar relaxation.
+
+## Independent rankings and the binary triangle
+
+[What survives closing a path in the binary triangle](binary-triangle/) keeps the four joint response probabilities of a common path, tracks the change in the closing marginal, and tests singular variations at the next order. The [ranking paper](../binary-triangle/Eight-positions.pdf) gives a sharp eight-position result and the symmetric W–flipped-W edge. The uniform-noise W threshold remains open here.
