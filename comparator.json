@@ -3,6 +3,9 @@
   "solution_module": "Solution",
   "theorem_names": [
     "SchmidtRoutes.loss",
+    "SchmidtRoutes.kernelCopies",
+    "SchmidtRoutes.twoOrders",
+    "SchmidtRoutes.saturation",
     "SchmidtRoutes.sharpBound"
   ],
   "definition_names": [],
