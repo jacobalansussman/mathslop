@@ -23,7 +23,20 @@ jobs:
           mkdir -p "$RUNNER_TEMP/lean"
           curl --retry 2 -fsSL "https://github.com/leanprover/lean4/releases/download/v$v/lean-$v-linux.tar.zst" | tar -C "$RUNNER_TEMP/lean" -I zstd -xf - --strip-components=1
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Compare from a clean project
+        if: matrix.version == '4.37.1'
+        working-directory: papers/binary-triangle/noisy-w/release/palomar
+        run: |
+          set -eux
+          which bwrap || (sudo apt-get update -qq && sudo apt-get install -y bubblewrap)
+          lake update
+          cat lake-manifest.json
+          mkdir "$RUNNER_TEMP/review"
+          cp *.lean *.toml *.json lean-toolchain "$RUNNER_TEMP/review"
+          cd "$RUNNER_TEMP/review"
+          lake comparator --paranoid --json
       - name: Build proofs and report dependencies
+        if: always()
         working-directory: papers/binary-triangle/noisy-w/release/palomar
         run: |
           lean --version

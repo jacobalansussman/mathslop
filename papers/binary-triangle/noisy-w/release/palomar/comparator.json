@@ -3,7 +3,9 @@
   "solution_module": "Solution",
   "theorem_names": [
     "NoisyW.ones_plane",
-    "NoisyW.zeros_plane"
+    "NoisyW.zeros_plane",
+    "NoisyW.pinned_square",
+    "NoisyW.array_exclusion"
   ],
   "permitted_axioms": [
     "propext",
