@@ -64,4 +64,4 @@ jobs:
           path=papers/recursive-atg/schmidt/publication
           fetch_snapshot published jacobalansussman/mathslop d66187b0a7eda9534fe4966c82c803ae4a72a04f "$path"
           cp "$RUNNER_TEMP/published/$path"/{main.tex,Schmidt-ranks.pdf,Schmidt-Hexagon.zip,Schmidt-Prove2Me.zip} "$RUNNER_TEMP/"
-          /usr/bin/python3 archive-check.py "$RUNNER_TEMP"
+          /usr/bin/python3 -I archive-check.py "$RUNNER_TEMP"

@@ -5,7 +5,7 @@ dest="${1:?pass a new working directory}"
 mkdir "$dest"
 cp Solution.lean "$dest"/SchmidtRoutes.lean
 cp comparator.json "$dest"/targets.json
-cp platform.py nodes.json "$dest"/
+cp prepare_prove2me.py nodes.json "$dest"/
 cp Prove2Me.md "$dest"/README.md
 cd "$dest"
 echo 'leanprover/lean4:v4.33.1' > lean-toolchain
@@ -55,4 +55,4 @@ for z in g:
 for z in s:
     print("SPAN",json.dumps(z,separators=(",",":")))
 PY
-python3 platform.py
+python3 prepare_prove2me.py
