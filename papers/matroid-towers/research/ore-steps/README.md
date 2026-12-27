@@ -1,6 +1,6 @@
 # One missing transition over a division ring
 
-[AMS-LaTeX manuscript](Ore-Steps.tex) · [Recursive SAC note](../../../recursive-sac/matroid-tensors/Ore-steps.md) · [Previous five-line reduction](../five-lines/)
+[Paper](Ore-Steps.pdf) · [AMS-LaTeX manuscript](Ore-Steps.tex) · [Recursive SAC note](../../../recursive-sac/matroid-tensors/Ore-steps.md) · [Previous five-line reduction](../five-lines/)
 
 AI-generated draft for independent review. The general equality in [Bérczi et al., Section 8, Question 5(c)](https://arxiv.org/pdf/2507.10709v2) remains unresolved.
 
@@ -24,4 +24,4 @@ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error Ore-Steps.tex
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error Ore-Steps.tex
 ```
 
-The JavaScript checks ran under V8 without dependencies. The first evaluates every subspace through width five in ten actions over the field of four elements with the Frobenius twist. The ranks are computed over the binary field. The second recomputes every subset of the non-Pappus example through width ten and tests all 286 triples of the specialization example. The logs are deterministic. These finite checks do not establish the universal inequalities. This source release has been checked for balanced environments and references. A typeset build of this revision remains to be checked.
+The JavaScript checks ran under V8 without dependencies. The first evaluates every subspace through width five in ten actions over the field of four elements with the Frobenius twist. The ranks are computed over the binary field. The second recomputes every subset of the non-Pappus example through width ten and tests all 286 triples of the specialization example. The logs are deterministic. These finite checks do not establish the universal inequalities. The PDF was built from the accompanying source with three passes of pdfLaTeX. The logs matched a separate replay under Node.js.
