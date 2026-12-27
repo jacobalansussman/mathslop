@@ -1,3 +1,0 @@
-Page vectors 262144, no component with more edges than vertices
-Proper colorings 2612736, all pages miss 875000
-Surviving pairs through 9, frequencies 9976 36568 50960 51352 39648 37296 21728 10472 3584 560

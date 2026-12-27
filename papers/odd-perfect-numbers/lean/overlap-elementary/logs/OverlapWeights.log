@@ -1,1 +1,0 @@
-'OverlapElementary.original_weights_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]

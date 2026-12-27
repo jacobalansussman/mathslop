@@ -1,2 +1,0 @@
-Curvature +1. Half-edge derivative, change of variable and four counting identities pass.
-Curvature -1. Half-edge derivative, change of variable and four counting identities pass.
