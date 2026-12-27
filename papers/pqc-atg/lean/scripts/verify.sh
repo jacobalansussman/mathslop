@@ -83,6 +83,9 @@ for f in \
   PQCATG/FrobergDegreeFallUOV.lean \
   PQCATG/FaestPotluckSRAMFault.lean \
   PQCATG/BitcoinP521AndTensorRank.lean \
+  PQCATG/RecursiveSACHolonomyCFTVLA.lean \
+  PQCATG/RecursiveSACIsogenyHolonomy.lean \
+  PQCATG/RecursiveSACMatrixEquivAndK33.lean \
   PQCATG.lean; do
   echo "  Checking $f ..."
   lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
@@ -428,6 +431,21 @@ import PQCATG
 #print axioms PQCATG.BitcoinP521AndTensorRank.bitcoin_tripwire_optout_security_collapse
 #print axioms PQCATG.BitcoinP521AndTensorRank.rank1_three_tensor_vanish_and_bias_identity
 #print axioms PQCATG.BitcoinP521AndTensorRank.p384_p521_noncm_4d_vs_secp256k1_2d_witness
+#print axioms PQCATG.RecursiveSACHolonomyCFTVLA.sac_triangle_trace_gauge_invariant
+#print axioms PQCATG.RecursiveSACHolonomyCFTVLA.sac_triangle_trace_order_matters_nonabelian
+#print axioms PQCATG.RecursiveSACHolonomyCFTVLA.sac_triangle_holonomy_cauchy_schwarz_sharp_bound
+#print axioms PQCATG.RecursiveSACHolonomyCFTVLA.sac_3share_boolean_pairwise_blind_cycle_separation
+#print axioms PQCATG.RecursiveSACHolonomyCFTVLA.sac_triangle_generating_det_and_bridge59_witness
+#print axioms PQCATG.RecursiveSACIsogenyHolonomy.hamilton_sac_energy_eq_nrd_and_k22_kramers_saturation
+#print axioms PQCATG.RecursiveSACIsogenyHolonomy.hamilton_sac_triangle_trace_eq_quat_trd
+#print axioms PQCATG.RecursiveSACIsogenyHolonomy.hamilton_sac_4cycle_trace_eq_sqisign_trd
+#print axioms PQCATG.RecursiveSACIsogenyHolonomy.sqisignhd_4cycle_closed_gauge_invariance
+#print axioms PQCATG.RecursiveSACIsogenyHolonomy.sqisignhd_open_holonomy_signed_hadamard_cancels_trace
+#print axioms PQCATG.RecursiveSACMatrixEquivAndK33.sac_kmm_paired_spectrum_exact_elementary_sym
+#print axioms PQCATG.RecursiveSACMatrixEquivAndK33.sac_k33_unpaired_odd_rank_violates_negativity
+#print axioms PQCATG.RecursiveSACMatrixEquivAndK33.meds_alternating_4cycle_gl_conjugate_and_trace_invariant
+#print axioms PQCATG.RecursiveSACMatrixEquivAndK33.uov_balanced_oil_block_lower_triangular_trace_doubling
+#print axioms PQCATG.RecursiveSACMatrixEquivAndK33.uov_congruence_4cycle_s_invariant_and_bridge61_witness
 EOF
 lake env lean "$TMP_AX"
 

@@ -71,6 +71,9 @@ import bridge55_shamir_prime_leakage_cftvla
 import bridge56_froberg_degree_fall_uov_minrank
 import bridge57_faest_potluck_sram_and_fault_audit
 import bridge58_bitcoin_p521_4d_lhalf2_and_tensor_rank
+import bridge59_recursive_sac_holonomy_cftvla
+import bridge60_recursive_sac_isogeny_holonomy
+import bridge61_recursive_sac_matrix_equiv_and_k33
 
 
 def main():
@@ -145,7 +148,10 @@ def main():
     bridge56_froberg_degree_fall_uov_minrank.main()
     bridge57_faest_potluck_sram_and_fault_audit.main()
     bridge58_bitcoin_p521_4d_lhalf2_and_tensor_rank.main()
-    print("\nALL 71 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-58) PASSED.")
+    bridge59_recursive_sac_holonomy_cftvla.main()
+    bridge60_recursive_sac_isogeny_holonomy.main()
+    bridge61_recursive_sac_matrix_equiv_and_k33.main()
+    print("\nALL 74 PQC-ATG EXPERIMENTS (TARGETS 1-3 + BIG SWING #2 + FRONTS 1-3 + BRIDGES 1-61) PASSED.")
 
 
 if __name__ == "__main__":

@@ -68,6 +68,9 @@ public import PQCATG.ShamirPrimeLeakageCFTVLA
 public import PQCATG.FrobergDegreeFallUOV
 public import PQCATG.FaestPotluckSRAMFault
 public import PQCATG.BitcoinP521AndTensorRank
+public import PQCATG.RecursiveSACHolonomyCFTVLA
+public import PQCATG.RecursiveSACIsogenyHolonomy
+public import PQCATG.RecursiveSACMatrixEquivAndK33
 
 @[expose] public section
 
