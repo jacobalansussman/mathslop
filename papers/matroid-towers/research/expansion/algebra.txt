@@ -1,0 +1,5 @@
+Projectors 4 covectors 20 walks 20
+Recovered all 16 noncommuting payloads in both orders and at both central shifts
+Commutator antisymmetry tested off the projector locus
+Opposite-edge recovery exact over the integers, cycle length 62
+Costs 232 1048 46560 651840 36503040

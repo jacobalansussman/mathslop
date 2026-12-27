@@ -1,0 +1,317 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.35in,textheight=8.9in,centering,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Expansion in every direction of a five-line matroid},pdfauthor={Research draft for independent review}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\UT}{\mathsf{UTens}}
+\newcommand{\LS}{\mathsf{LimSRep}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\dd}{\dim_D}
+\newcommand{\kk}{\dim_K}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ol}{\overline}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+
+\newcommand{\EE}{\mathcal E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Endo}{\operatorname{End}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\title[Expansion in every direction]{Expansion in every direction of a five-line matroid\\[3pt]
+{\normalfont\itshape Why small common transition costs cannot settle the tensor question}}
+\date{December 27, 2026}
+\thanks{AI-generated research draft prepared for Jacob A. Sussman. The arguments await independent review.}
+\begin{abstract}
+A recent sufficient condition for finite approximation uses a family of comparison maps obtained at a chosen direction in a rank-three matroid. We construct an approximable matroid in which every direction at the marked point, every reference choice and every exact length representation yield uniform expansion for these maps. Two specific comparisons already suffice at one of the ordinary lines. The construction retains the unrestricted approximation problem even under this expansion requirement. It uses a symmetric encoding by two operators and a calculation on the opposite edges of an additive cycle. The expansion obstructs a particular transfer procedure. It gives no separation of the two matroid classes.
+\end{abstract}
+\maketitle
+
+\section{Question and result}
+
+For finite connected matroids write $\UT$ for the class whose ranks admit polymatroid tensor steps with the three-point line to every finite depth. A step takes $f$ on $E$ to a polymatroid $g$ on $E\times\{0,1,2\}$ satisfying $g(A\times J)=f(A)\min(2,|J|)$. Write $\LS$ for limits of subspace ranks divided by positive integers, over division rings allowed to vary. B\'erczi et al.\ \cite[Section 8, Question 5(c)]{B} give $\LS\subseteq\UT$ and ask whether equality holds.
+
+We consider simple connected rank-three matroids with five lines through a point $p$. Removing $p$ gives five classes. Three of the lines are long, meaning that they have at least three points. The two ordinary lines have extra points $X,Y$. The line $XY$ contains one point from each of the three other classes. Exactly eighteen further long lines through $Y$ miss $p$, each a triple. Call this the eighteen-incidence family, as in \cite{E}.
+
+\subsection{Comparison maps}
+Use an exact length representation as in \cite{O}. In an abelian category with faithful nonnegative real additive length, the columns $P\to P^3$ take every basis to an isomorphism and every line into the span of any two of its points. Here $\ell P=1$. Removing length-zero objects is understood. We use rows over $R=\End(P)^{\rm op}$ by transposition. This ring is directly finite since a split monomorphism $P\to P$ has zero cokernel.
+
+Project along $p$. Normalize the projected rows at the points of a class to the same direction $(a,b)$ and use height as the extra coordinate. This normalization uses only basis inverses and rescaling by units, see \cite[Section 5]{O}. On each long line $H$ missing $p$, its heights have the form
+\[
+                                a u_H+b v_H.
+\]
+Two projected directions on $H$ determine this expression uniquely. Fix a class $C$. For each point of $C$ on one or more such lines, choose one reference line through it. Differences of height forms on the other incidences and the reference vanish on the direction of $C$. Take a common complementary direction and evaluate these differences on it to obtain the list $F_i$. The complementary direction must complete the chosen direction to an invertible pair. Each $F_i$ is a unit. Indeed evaluate first on the direction of another point of one of the lines, which forms a basis with a pair on the other. Elimination gives a unit. Any change of complement multiplies all evaluations on the left by a single unit.
+
+Choose one index $*$ and use the \emph{comparison maps}
+\[
+                            z_i=F_i F_*^{-1},\qquad i\ne * .
+\]
+Allow $z_*=1$ and a zero value for a reference itself. These are the row versions of the maps of \cite{O}. A change of projected coordinates and height replaces the raw list by $a_0 F_i b_0$ with fixed units $a_0,b_0$. Indeed the common height shear cancels in differences, height scaling acts on the right, and the changed complement contributes on the left. Consequently the comparisons change by simultaneous conjugation. Within one point, the difference between the normalized values on any two lines uses at most two of the $z_i$, including scalar values.
+
+\subsection{Expansion and cost}
+For a unital action of $R$ by right-linear maps on a nonzero right space $M$ over a division ring $D$, write
+\[
+        \Delta_V(a)=\dd(V+aV)-\dd V\qquad (0<\dd V<\infty).
+\]
+There is no finiteness assumption on $M$. We suppress the action in this notation.
+
+\begin{theorem}\label{main}
+There is a subfamily of the eighteen-incidence family with the following properties.
+\begin{enumerate}
+\item In every exact length representation, for every choice of class $C$, references, pivot and action as above,
+\begin{equation}\label{unif}
+                \max_i\Delta_V(z_i)\ \ge\
+                              \frac{\dd V}{36\,503\,040}.
+\end{equation}
+At $Y$ two particular comparisons in a fixed normalization suffice with denominator $651\,840$.
+\item The subfamily contains a matroid in $\LS$, approximable over $\mathbb F_2$ alone. No member with an exact length representation has an exact finite folded representation over any division ring.
+\item Proving $\UT\subseteq\LS$ for this subfamily would prove it for all connected matroids.
+\end{enumerate}
+\end{theorem}
+
+The constants are convenient word counts. We do not claim sharpness. All assertions here are proof proposals relying on earlier drafts, with the precise dependencies indicated below.
+
+\begin{corollary}\label{cost}
+For the matroids in Theorem~\ref{main}, an output template of \cite{O} of width $d$ in any direction has cost at least $d/36\,503\,040$, even allowing division coefficients. The lower bound applies also to the largest individual cost when each transition has its own domain.
+\end{corollary}
+\begin{proof}
+Write $\mathcal D$ for the coefficient division ring. The template gives a left-linear map $g:W\to\Hom(P,Q)$ from a left $\mathcal D$-space of dimension $d$ to maps into an object with $\mathcal D$-action. Precomposition gives a unital action of $R$ on this Hom space as a right space over $\mathcal D^{\rm op}$. The common-kernel inequality
+\[
+        \ell\bigcap_{w\in J}\ker g(w)\le 1-\dim_{\mathcal D} J/d
+\]
+forces $g$ injective on vectors. On the domain for transition $i$ the relation $g(w)z_i^{\rm col}=g(b_i w)$ holds, where $z_i^{\rm col}$ denotes the endomorphism corresponding to the row-ring element $z_i$. Thus $\Delta_{g(W)}(z_i)$ is at most the codimension of that domain. Apply \eqref{unif}. In fact if the map has a kernel of dimension $r<d$, the same proof gives $(d-r)/36\,503\,040$ without the common-kernel inequality.
+\end{proof}
+
+The example in part 2 shows why a positive lower bound for the common transition cost, even uniformly over every realization and every direction, does not imply a positive gap for the matroid. The transfer theorem of \cite{O} remains a sufficient condition.
+
+\section{The expanding system and a symmetric encoding}
+
+\subsection{Earlier inputs}
+We use the fourteen-variable system of \cite[Sections 5--7]{S}, denoted by $\mathcal G$. We recall the presentation to specify the construction. There are four two-by-two matrix units $e_{ab}$, $a,b\in\{0,1\}$, with sum of the two diagonal units equal to one, together with $U,W,H,J,S$ and five named two-sided inverses. Put $e^j_{ab}=U^j e_{ab} U^{-j}$ and $P_s=\sum_{a,b}e^1_{ab}e^2_{ba}$. Impose
+\[
+\begin{gathered}
+ UW=WU,\quad [H,e_{ab}]=[J,e_{ab}]=[S,e_{ab}]=0,\quad
+ [e_{ab},e^1_{cd}]=0,\\
+ HUH^{-1}=U,\quad HWH^{-1}=UW,\quad
+ JUJ^{-1}=UW,\quad JWJ^{-1}=W,\quad S=P_s U S U^{-1}.
+\end{gathered}
+\]
+We use two conclusions of \cite[Theorem 1.1]{S}.
+\begin{enumerate}
+\item Over every field there are matrix approximations with the sum of normalized residual ranks tending to zero. The construction uses integral permutation and matrix-unit matrices on tori of side $L$. One exceptional sector of relative dimension $1/(L-1)$ suffices.
+\item In every exact action over any division ring, the fourteen named operators $s_j$ satisfy
+\begin{equation}\label{double}
+                 \dd\left(V+\sum_{j=1}^{14}s_j V\right)\ge2\dd V .
+\end{equation}
+\end{enumerate}
+The second result uses independent site variables and squarefree derivatives to associate finite subsets of the grid to a finite-dimensional subspace. The coordinate shears and the four translations force doubling after a toggle at the origin. This argument concerns exact modules over an arbitrary division ring. No statement of stability under small rank errors is used.
+
+The other inputs are the finite polynomial presentation of a connected matroid and its two-operator encoding from \cite[Proposition 1.2 and Section 3]{F}, and the program and incidence construction of \cite[Sections 2--4]{E}. We spell out the changes, including the support of every additional comparison that is used.
+
+
+\subsection{Two inputs, interchangeable}
+
+\begin{lemma}\label{symmetric}
+There are sixteen fixed integer polynomials $P_j(A,B)$ in two noncommuting letters with
+\[
+                            P_j(A,B)=P_j(B,A).
+\]
+Given any sixteen elements $s_j$ in a unital ring, a substitution in matrices of size $20$ over that ring gives $P_j(A,B)=s_j I_{20}$. One may replace $A,B$ by $A+rI,B-rI$ with any new central shift $r$. For an action on a right space with $\Delta_V(A),\Delta_V(B)\le 2h$ one has
+\[
+                           \Delta_V(P_j(A,B))\le46\,560h .
+\]
+\end{lemma}
+\begin{proof}
+For a central indeterminate $t$ use
+\[
+ q_1=t,\quad q_2=t-1,\quad q_3=1+t(t-1),\quad
+ q_4=1+t^7(t-1)^7 q_3 .
+\]
+They are pairwise comaximal in $\ZZ[t]$ by the displayed identities. Their degrees are $1,1,2,16$. Put $L=A+B$ and let $Q_i$ be representatives of degree at most $19$ of the four Chinese remainder projectors evaluated at $L$. The polynomials $Q_i$ need not be projectors on arbitrary substitutions. Consequently we use
+\[
+        C_{ij}=Q_i[A,Q_j]\quad(i\ne j),\qquad [A,Q_j]=A Q_j-Q_j A.
+\]
+Since $L$ commutes with $Q_j$, swapping $A,B$ negates every $C_{ij}$ as a literal polynomial identity. On the intended substitution the projectors are orthogonal, so $C_{ij}=Q_i A Q_j$.
+
+In the intended substitution take $L$ block diagonal with the four actions of $t$ on $\ZZ[t]/(q_i)$ in ascending power bases. In $A$ put first-entry links of value one in both directions on the edges of the triangle $1,2,3$ and on the edge $1,4$. Put the sixteen payloads down the column in block $(4,2)$. Use zeros elsewhere and set $B=L-A$. For every ordered pair of blocks, including equal ones, fix an even walk of length at most four between them on the link graph. Such walks exist by going through the triangle. Products of the selected $C_{ij}$ along a walk give the link between the first positions. Use a nonempty walk also for equal blocks.
+
+Left multiplication by powers of $L$ selects any output position in a block. The first covector and its right multiples by powers of $L$ give all input positions by integral linear combinations. For degree greater than one the first multiple is minus the last covector by constant coefficient one, and each next multiple recovers the preceding covector up to already obtained terms. Degrees at most $15$ suffice. This gives expressions $M_{ij}$ for all twenty-by-twenty matrix units.
+
+The payload block $C_{42}$ uses one off-diagonal factor. To obtain even parity for its extraction, use an \emph{odd} walk on one of the two sides for each summand below. Odd walks of length at most five always exist. In fact for the side involving block $2$ there is an odd walk of length at most three to or from every block, using a triangle for $2$ itself and the route through $3,1$ for $4$. Use this side for the odd walk. If $r_j$ is position $j$ in block $4$ and $s$ the position in block $2$, form
+\[
+            P_j=\sum_{i=1}^{20}
+                      M_{i r_j}C_{42} M_{s i}^{\rm odd}.
+\]
+The value is $s_j I_{20}$. Every summand has an even number of selected off-diagonal factors.
+
+Thus the expressions are invariant under swapping $A,B$ in the free algebra. A central shift of opposite sign on the two summands of $L$ preserves all commutators used here.
+
+For the estimate, $\Delta_V$ is subadditive under both addition and multiplication. For a product apply the left factor to a subspace complementing $V$ in the sum of $V$ and the right factor's image. Scalars cost zero. An invertible element and its inverse have the same cost, by applying the inverse to $V+aV$. Horner evaluation gives $\Delta_V(q(a))\le(\deg q)\Delta_V(a)$ for integer polynomials in one letter. In units of $h$ the costs of $L,Q_i,C_{ij}$ are therefore at most $4,76,232$. Each matrix-unit expression used in $P_j$ costs at most $4\cdot232+2\cdot15\cdot4=1048$. The twenty summands cost at most $20(2\cdot1048+232)=46\,560$ in total.
+\end{proof}
+
+
+\section{Placing the expanding pair on two triples}
+
+\subsection{System and requirements}
+Take any finite integer polynomial system $\EE$ with a solution over a ranked algebra over a prime field $K$. A ranked algebra has a normalized Sylvester matrix rank. We eventually use the coordinate system of a connected matroid in $\UT$, for which a prime-field solution follows by the length restriction in \cite[Section 1]{E}. Use the two-operator substitution of \cite[Section 3]{F} to express $\EE$ using two data operators. Let $\mathcal P(A,B)$ be the system obtained by imposing $\mathcal G$ on $P_1,\ldots,P_{14}$ and this two-operator system on $P_{15},P_{16}$ of Lemma~\ref{symmetric}. Every equation in $\mathcal P$ is unchanged by swapping the letters.
+
+For characteristic zero fix the label denominators as in \cite{E}, enlarging their common multiple to include all nonzero label powers and differences needed in the tests up to exponent $40$. Impose its invertibility in the same way as for the other denominators.
+
+The two systems before combining them can be solved simultaneously in a ranked algebra. Take matrix amplifications of the ranked solution of the two-operator system. Use the torus matrices of $\mathcal G$ on the new indices. Their residual ranks tend to zero by the exceptional-sector bound, valid also in these amplifications. Quotient a product by sequences of zero ultralimit rank and use the induced rank. This is a normalized Sylvester rank by the coordinatewise axioms. The sixteen-element solution now gives $\mathcal P$ by Lemma~\ref{symmetric}. Conversely any solution of $\mathcal P$ gives a solution of $\EE$.
+
+\subsection{The clock and the two exposed inputs}
+Use the clock construction of \cite[Section 2]{E} on $\mathcal P$ with its three registers and even number $n$ of positions. We recall the identities needed for the argument. The labels $Z=x^2$ have polynomial projectors $e_i$ for $0\le i<n$ summing to one. Left multiplication by $y$ on inputs $1,Z,Z^2$ enforces
+\[
+ T=(f(Z)-Z)^{-1}(yZ-Zy),\qquad TZ=f(Z)T,\qquad D_0=y-T .
+\]
+Here $f$ takes each square label to the next cyclically and $f(Z)-Z$ has a prescribed polynomial inverse. Thus $T e_{i+1}=e_i T$ and $D_0Z=ZD_0$. For any height $U_0$ one can compute $T U_0$ by the two inputs $U_0,ZU_0$. A height $b$ satisfies $T b=1$, hence $bT=1$ by direct finiteness. The imposed relation $T(T(yb))=yT$ gives $T^2D_0=D_0T^2$. Write
+\[
+    c=yb-1=D_0 b,\qquad D_0=c b^{-1},\qquad D_1=b^{-1}c=T D_0 b .
+\]
+Both $D_0,D_1$ commute with the projectors. Conjugation by $T$ interchanges them. The register computation enforces $\mathcal P$ on the pair $e_0D_0 e_0,e_0D_1 e_0$ in the initial corner. In detail, read each register $U_0$ at time $i$ as $T^i e_i U_0$. The update $e_i T U_0=e_i U_{\rm new}$ gives exactly the next transported register value, with either $D_0$ or $D_1$ in that corner according to parity. The clock has enough instructions for each signed word and every zero test in $\mathcal P$.
+
+Every equation on $D_0,D_1$ commutes with $T$ by polynomial symmetry. It commutes with the projectors and vanishes at $e_0$, hence vanishes at every $e_i$. We have proved in the full row ring
+\begin{equation}\label{decode}
+                        \mathcal P(c b^{-1},b^{-1}c)=0 .
+\end{equation}
+This is the reason for the symmetry. No polynomial whose degree grows with the clock length is needed to recover the fourteen operators.
+
+Keep the eighteen distinguished inputs of \cite[Section 3]{E} with two changes. Its thirteen inputs $U_j$ for $2\le j\le14$ include $U_2=b$ and $U_4=yb$. Instead of masking these two, present $b,c$ themselves to $y$. Recover $y(yb)=yc+y$. The complete list is now
+\begin{equation}\label{list}
+  1,\ Z,\ Z^2,\ R_*,\ ZR_*,\ b,\ c,\quad
+              U_j+Z^j R_*\quad(2\le j\le14,\ j\ne2,4).
+\end{equation}
+Here $R_*$ is the auxiliary height of \cite{E}. Recovery of the remaining inputs uses
+$yZ^j R_*=f(Z)^j T R_*+Z^j D_0 R_*$. Ordinary computations use the signed sums, $x$ multiplications and private shares of \cite{E}. Require three ordinary variables to equal $1,b,c$ respectively, by adding the corresponding signed equations, even if a copy was already present.
+
+\subsection{Incidence data}
+For use below we describe the rows, naming the three main classes $\mathcal A,\mathcal B,\mathcal C$. In coordinates with axes $u,v,w$ the marked point is $p=v$. The transversal has points $u,w,F_1,F_x,F_y$ where $F_a=u+aw$, and $X=F_x,Y=F_y$. Points in the main classes are
+\[
+ \begin{array}{ll}
+ \mathcal A & H_l=u-lv,\quad H_0=u,\\
+ \mathcal B & w,\quad G_g=w+gv,\quad\text{left vertices } w+t v,\\
+ \mathcal C & F_1,\quad\text{right vertices } u+w+t v .
+ \end{array}
+\]
+The inputs $g$ are distinguished inputs or ordinary shares. Include the long lines through $p$ and the transversal. Use triples $F_1,G_g,H_g$ for every input, $F_y,G_g,H_{yg}$ for distinguished inputs and $F_x,G_g,H_{xg}$ for ordinary shares. Values and product labels are formally separate, with the distinguished value $1$ used for the constant. Each signed equation is implemented by the separated cycle of \cite[Section 4]{E}. An edge of label $l$ joins left and right vertices with $H_l$, forcing $t_{\rm right}-t_{\rm left}=-l$. All remaining pairs are ordinary. Add three redundant signed cycles
+\begin{equation}\label{cycles}
+                     +1,\quad +g,\quad -1,\quad -g
+                              \qquad(g=1,b,c).
+\end{equation}
+The use of repeated labels in a signed list is allowed. The pads of a cycle are fresh. Thus none of these cycles adds a triple through $Y$. There are sufficiently many points on each main line that $p$ is the only point on five lines. Indeed each other point sees every point on a main line not containing it in a different direction. Each main line has at least six points already from the distinguished labels and cycles.
+
+\subsection{Fullness of the new tests}
+The standard checks of \cite[Section 4]{E} apply to the layout as soon as the eighteen distinguished inputs give full differences in the limit among zero and all formal products $ag$ for $a=1,x,y$. These tests include products that were deliberately omitted. We verify the changed cases.
+
+Use the forward construction with $x$ diagonal in the position index, with labels $\alpha_i$ and their squares as in \cite{E}. In finite characteristic a common finite extension acts by its regular matrices. Let $T$ be the backward position shift multiplied by a cyclic shift $s$ on additional layers. Let $b=T^{-1}$. Alternate $A,B$ down the diagonal of $D_0$. In the symmetric substitution first replace $A,B$ by $A+rI,B-rI$ with $r$ an independent forward shift on still other layers. Thus the leading coefficient of $D_0$ in $r$ is diagonal with entries $1,-1$. All matrix ranks are normalized by the total amplification size. Fullness in the limit means convergence to the block order as the shift lengths grow.
+
+We use twice the elementary observation that a polynomial in a shift with asymptotically full leading coefficient is full in the limit. For a cyclic shift and Laurent polynomial restrict to layers avoiding wraparound at both ends. Taking the output layers offset by the highest exponent gives a triangular submatrix with the leading coefficient on the diagonal. The same argument works at the lowest exponent and for an ordinary forward shift at the highest exponent.
+
+For the new inputs $b,c$, the six expressions have the following forms:
+\[
+             b,\quad xb,\quad 1+D_0 b,\quad
+             D_0 b,\quad xD_0 b,\quad D_1+D_0^2 b .
+\]
+At exponent $-1$ of $s$ the coefficients, suppressing the common position permutation on the right, are
+\[
+                    1,\quad x,\quad D_0,\quad D_0,\quad
+                    xD_0,\quad D_0^2.
+\]
+Here $D_1$ has no dependence on $s$. These coefficients and all differences except the identical pair are full in the limit by using $r$ and the units $x,x-1$. The two expressions with equal coefficient differ by one. Products on $1,Z,Z^2$ have no negative exponent in $s$. All remaining distinguished inputs have independent-mask contributions at $R_*$ with distinct power labels as in \cite{E}. Comparing those products with the six expressions uses the single mask coefficient. The argument uses the choices of $T$ and $D_0$ above only in the forward direction.
+
+For completeness, ordinary shares use independent shifts for three shares and their negative sum plus the ordinary value for the fourth. Two different shares have different supports. The limiting unit tests against a distinguished value use a private shift, even if the sum of the shares is that value. On a shortest arc of a cycle, two consecutive edges include a pad and three include two distinct pads. This proves the same-side difference and non-neighbor tests even for \eqref{cycles}. Distinct cycles use private starting shifts. The remaining plane and edge tests and the rank-to-tower step are exactly those of \cite[Section 4]{E}. Thus the constructed matroid belongs to $\UT$. Reading an exact length representation or a limiting matrix representation gives the row system above and hence \eqref{decode}. For the latter, the target is the opposite of a product of matrix rings modulo sequences of vanishing normalized rank. It is directly finite by equality of the nullities of $1-AB$ and $1-BA$ at every width.
+
+
+\section{Recovering the pair in every direction}\label{all}
+
+In this section the row ring always uses the coordinate normalization of the preceding construction. In these coordinates every height form is specified by the pair $(u_H,v_H)$ giving its value $a u_H+b'v_H$ at projected direction $(a,b')$. The transversal has pair $(0,0)$, a product triple at $F_a,G_g,H_{ag}$ has pair $(-ag,g)$, and a cycle edge of label $l$ with left height $L_j$ has pair $(-l,L_j)$.
+
+\begin{lemma}\label{bound}
+Fix any of the five classes and any references and pivot. Put $h=\max_i\Delta_V(z_i)$. Up to simultaneous conjugation, $b,c$ are expressions in these comparisons with individual costs at most $56h$ under $\Delta_V$. For class $Y$ with transversal reference and pivot the triple at input $1$, the pair consists of the comparisons themselves.
+\end{lemma}
+\begin{proof}
+Before dividing by a pivot we will construct three quantities $a g$ for $g=1,b,c$ and a common unit $a$. After a common change of complement and normalization, the three expressions have the form $a' g b'$ with common units $a',b'$. Right division by the expression for $1$ gives $a' g(a')^{-1}$. Throughout, one raw difference at a point costs at most $2h$ after normalization, since the chosen reference cancels.
+
+\lead{At $Y$ and at $\mathcal C$.}
+Use the triples at $F_y$ or $F_1$ for $g=1,b,c$ and subtract the transversal. Evaluate at direction $(0,1)$ to obtain $g$. The quotient cost is at most $4h$.
+
+\lead{At $X$ and at $\mathcal B$.}
+For $X$ subtract the transversal at $F_x$ for each ordinary share $s$ and evaluate at $(0,1)$ to obtain $s$. For $\mathcal B$ use at $G_s$ the difference between the $F_1$ and $F_x$ triples, evaluated at $(1,0)$, to obtain $(x-1)s$. This factor is a unit by the basis with $p,F_x,F_1$. Sum the four shares for each of the three ordinary copies. Right division by the expression for $1$ costs at most $16h$ including the numerator.
+
+\lead{At $\mathcal A$.}
+Use the cycle \eqref{cycles} for $g$, with $2m$ edges, $m=6\cdot4+7=31$. Index from zero with edge zero leaving a left vertex. The two positive labels occur at positions $2,8$, their opposites have label zero, and positions $3,\ldots,7$ are pads with the same label on opposite edges. Write $l_j$ for an edge label and
+\[
+ r_j=L_j-L_{j+m},\qquad d_j=r_j-l_j\quad(j=2,8\text{ for }d_j).
+\]
+For a pad, $r_j$ is one difference at $H_{l_j}$, evaluated at $(0,1)$. For $j=2,8$ compare the edge at $H_{l_j}$ with the $F_1$ triple at input $l_j$, and the opposite edge at $H_0$ with the transversal. Subtract these differences to obtain $d_j$. Thus $r_3,\ldots,r_7$ cost at most $2h$ each and $d_2,d_8$ at most $4h$ each, always after common normalization.
+
+Consecutive edges beginning at an even index have the same right vertex and satisfy $L_{j+1}-L_j=l_{j+1}-l_j$. At an odd index their left vertices agree. The opposite parity is reversed since $m$ is odd. Therefore
+\[
+  l_3=r_3-d_2,\qquad l_{j+1}-l_j=(-1)^j(r_{j+1}-r_j)\ \ (3\le j\le6),
+  \qquad r_8-r_7=l_7 .
+\]
+The last equality uses the opposite zero at $8+m$. In particular
+\begin{equation}\label{arc}
+        g=(r_3-d_2)+\sum_{j=3}^6(-1)^j(r_{j+1}-r_j)-d_8+r_7 .
+\end{equation}
+This calculation uses only linear combinations of differences. Its cost at most $28h$ per expression gives $56h$ after right division. All signs are integral, including in characteristic two.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For the first assertion, use Lemma~\ref{bound}. The recovered simultaneous conjugate of $b,c$ still satisfies \eqref{decode}. Its two data operators $c b^{-1},b^{-1}c$ cost at most $2\cdot56h$ each. By Lemma~\ref{symmetric} the fourteen operators in the expanding system each cost at most $46\,560\cdot56h$. Thus
+\[
+       \dd V\ \le\ \dd\left(V+\sum_{j=1}^{14}s_jV\right)-\dd V
+          \ \le\ \sum_{j=1}^{14}\Delta_V(s_j)
+          \ \le\ 36\,503\,040 h.
+\]
+For the two specified comparisons at $Y$ the factor $56$ drops out. This proves both estimates. An exact finite folded skew representation supplies a length representation with $P$ finite dimensional over a division ring, using normalized dimension. The row ring then acts on finite rows over the opposite division ring. Taking $V$ to be the whole row space contradicts the estimate.
+
+Take now the empty additional system over $K=\mathbb F_2$. Use the finite approximations of $\mathcal G$ directly, setting the last two data inputs to zero. The symmetric polynomial substitution is exact, and the register computation can use the actual word values, with errors only on the terminal polynomial tests. Each such error has vanishing normalized rank by the torus bound. The number of equations and positions is fixed. Left multiplications and fixed sums of these errors still have vanishing normalized rank. On each additive cycle close all but the last edge exactly. The remaining discrepancy is the equation residual up to sign, so every rank calculation using that edge changes by vanishing normalized rank. The forward fullness checks apply uniformly by the triangular restrictions. This gives matrix approximations of the matroid. All auxiliary extension scalars have regular matrices over $\mathbb F_2$. All operations and shifts therefore give approximations over this one field, proving part 2.
+
+For part 3 let $\EE$ be the coordinate presentation of any connected positive-rank member of $\UT$ as in \cite[Proposition 1.2]{F}. Construct the matroid above. If it belongs to $\LS$, read \eqref{decode} in the limiting row ring. Substitution of $P_{15},P_{16}$ and the earlier two-operator formulas recovers $\EE$ there. Transpose representatives over the opposite division rings to obtain matrix approximations of $\EE$. Hence the original matroid belongs to $\LS$. The reverse implication for a restriction of the problem is immediate.
+\end{proof}
+
+\section{A two-variable test that survives the obstruction}
+
+For the constructed instance use the polynomial system $\mathcal P$ above. In positive characteristic include the equation $p\cdot1=0$. In characteristic zero take the fixed integer $N$ from the clock denominators in \cite{E} and allow only division rings with $N$ invertible. Use the same restriction in the positive-characteristic case with $N=1$. These conditions are needed only for the program's coefficient formulas. They are automatic on a tail of any approximating sequence for the incidence matroid, by the constant equations and the imposed right inverse for $N$.
+
+\begin{proposition}\label{paircriterion}
+The constructed matroid belongs to $\LS$ if and only if, at some sequence of widths over the allowed division rings, there are square matrices $B,C$ with $B$ invertible such that
+\[
+               \mathcal P(CB^{-1},B^{-1}C)
+\]
+has all normalized residual ranks tending to zero. One may also require $C$ invertible.
+\end{proposition}
+\begin{proof}
+For necessity read the distinguished inputs in the limiting row ring. Both $b,c$ are units by the projected basis tests for $G_b,G_c$ against $w$ and a point off their line. Lift them to matrices over opposite division rings. Their nullities are sublinear in the width by the inverse equations, so repair both to units at sublinear rank cost by elimination. Their inverses now represent the prescribed inverses in the quotient. Equation \eqref{decode} gives the residuals.
+
+Conversely substitute the fourteen site expressions and the last two data expressions in the approximate pair. This gives approximate values of the sixteen inputs satisfying the separate systems. Encode them again by Lemma~\ref{symmetric} with the independent shift, using the clock labels specified by the instance. The argument for part 2 of Theorem~\ref{main} applies to these approximations over the given division rings. If a finite field extension is needed, use regular matrices with entries in the central prime field, and amplify the data identically over the new index. In the rational case use the chosen coefficients in $\ZZ[1/N]$. Include in $N$ the nonzero integer factors needed for distinct powers and unit differences of the chosen integer tags, as well as the interpolation denominators. This is an allowed choice in the construction, fixed before forming the matroid. All final equations have vanishing normalized residual rank. The resulting limiting row ranks give membership in $\LS$.
+\end{proof}
+
+The criterion still permits arbitrary polynomial complexity in the two matrices. Its point is that \eqref{unif} can be imposed while leaving the entire existence question intact. An exact action may expand every finite subspace uniformly and yet admit matrix approximations to the defining equations. A proof requiring small transition cost on some exact action would fail already on the fixed-field example. We have neither established the pair criterion for every ranked solution nor found a matroid for which the two sides of Question 5(c) differ.
+
+\subsection*{Scope of the computations}
+The script \texttt{algebra.py} checks the projectors, covectors and link walks over the integers. It decodes sixteen two-by-two matrix inputs in both orders, tests the commutators away from the intended substitutions, verifies \eqref{arc} with independent integer coefficient vectors, and recomputes the constants. The script \texttt{exposed.js} checks a separate small instance over $\mathbb F_{2048}$. Its program evaluates $AB+BA+1$ on a noncommuting pair with fourteen clock positions. At width $28$ it checks all $\binom{55}{2}=1485$ differences among zero and the three products on each of eighteen inputs. This example tests the modified input interface. It does not instantiate the full site program. Neither computation establishes the universal claims or checks the earlier transfer theorems.
+
+\begin{thebibliography}{9}
+\bibitem{B} K. B\'erczi, B. Geh\'er, A. Imolay, L. Lov\'asz, C. Padr\'o and T. Schwarcz,
+\href{https://arxiv.org/abs/2507.10709v2}{\emph{Interaction between skew-representability, tensor products, extension properties, and rank inequalities}}, arXiv:2507.10709v2, Section 8.
+\bibitem{F} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/matroid-towers/research/five-lines/Five-Lines.pdf}{\emph{Four lines suffice for descent and five encode the full matroid tensor question}}, research draft, 2026.
+\bibitem{E} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/matroid-towers/research/eighteen/Eighteen.pdf}{\emph{Eighteen repeated incidences suffice}}, research draft, 2026.
+\bibitem{O} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/matroid-towers/research/ore-steps/Ore-Steps.pdf}{\emph{One missing transition over a division ring}}, research draft, 2026.
+\bibitem{S} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/matroid-towers/research/papers/Site-Expansion.pdf}{\emph{Uniform expansion in every exact module}}, research draft, 2026.
+\end{thebibliography}
+\end{document}

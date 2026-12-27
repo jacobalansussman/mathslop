@@ -1,0 +1,4 @@
+Instructions reset B A add reset wait A B add reset add test clear
+Positions 14 minimal polynomial product degree 154
+Shift coefficient 1034 mask coefficient 253 full differences 1485 width 28
+All 16 outputs recovered, 18 inputs, 20 additional register and mask trials passed

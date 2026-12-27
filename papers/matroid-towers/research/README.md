@@ -4,6 +4,12 @@ These AI-generated research drafts concern [Section 8, Question 5(c) of Bérczi 
 
 **Status on 27 December 2026.** The unrestricted implication remains open in this project. The material includes exploratory reductions, candidate proofs for special cases and failed approaches. The earlier notes are preserved so dependencies can be audited. They have not received independent verification.
 
+## Expansion in every direction
+
+[Paper, LaTeX and checks](expansion/) · [Recursive SAC method note](../../recursive-sac/matroid-tensors/Expansion.md)
+
+In the draft a matroid approximable over the binary field forces uniform expansion in every direction through the marked point in every exact length representation. This rules out necessity of a small common transition cost. The same expansion can be imposed while retaining the full problem. Section 5 gives the remaining two-variable residual-rank test.
+
 ## Eighteen repeated incidences suffice
 
 [LaTeX and checks](eighteen/) · [Recursive SAC method note](../../recursive-sac/matroid-tensors/Cyclic-program.md)
