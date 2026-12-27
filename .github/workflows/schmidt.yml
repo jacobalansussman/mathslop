@@ -46,12 +46,22 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y python3-jsonschema
+          fetch_snapshot() {
+            local dest="$RUNNER_TEMP/$1"
+            git init --quiet "$dest"
+            git -C "$dest" remote add origin "https://github.com/$2.git"
+            git -C "$dest" config remote.origin.promisor true
+            git -C "$dest" config remote.origin.partialclonefilter blob:none
+            git -C "$dest" fetch --depth=1 --filter=blob:none origin "$3"
+            git -C "$dest" checkout FETCH_HEAD -- "$4"
+          }
+          fetch_snapshot template PalomarRegistry/PalomarTemplate 40509cb5b9a2721d6b662ad4f44dcb59e1b7d3b6 scripts/check-lean-sources.py
           mkdir -p scripts
-          curl -fsSL --retry 3 https://raw.githubusercontent.com/PalomarRegistry/PalomarTemplate/40509cb5b9a2721d6b662ad4f44dcb59e1b7d3b6/scripts/check-lean-sources.py -o scripts/check-lean-sources.py
+          cp "$RUNNER_TEMP/template/scripts/check-lean-sources.py" scripts/
           python3 scripts/check-lean-sources.py
-          curl -fsSL --retry 3 https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json -o "$RUNNER_TEMP/schema.json"
-          base=https://raw.githubusercontent.com/jacobalansussman/mathslop/d66187b0a7eda9534fe4966c82c803ae4a72a04f/papers/recursive-atg/schmidt/publication
-          for file in main.tex Schmidt-ranks.pdf Schmidt-Hexagon.zip Schmidt-Prove2Me.zip; do
-            curl -fsSL --retry 3 "$base/$file" -o "$RUNNER_TEMP/$file"
-          done
+          fetch_snapshot metadata mathlib-initiative/formalization.yaml 99c678e569c7c4c0772db297c5ddd5e4c9b6322e schema/v0.4.schema.json
+          cp "$RUNNER_TEMP/metadata/schema/v0.4.schema.json" "$RUNNER_TEMP/schema.json"
+          path=papers/recursive-atg/schmidt/publication
+          fetch_snapshot published jacobalansussman/mathslop d66187b0a7eda9534fe4966c82c803ae4a72a04f "$path"
+          cp "$RUNNER_TEMP/published/$path"/{main.tex,Schmidt-ranks.pdf,Schmidt-Hexagon.zip,Schmidt-Prove2Me.zip} "$RUNNER_TEMP/"
           /usr/bin/python3 archive-check.py "$RUNNER_TEMP"
