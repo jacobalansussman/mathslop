@@ -1,0 +1,700 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.32in,top=1.04in,bottom=1.00in,
+                headheight=17pt,headsep=13pt,footskip=27pt,centering]{geometry}
+\definecolor{PressInk}{HTML}{182D44}
+\definecolor{PressBlue}{HTML}{185773}
+\definecolor{PressGray}{HTML}{445364}
+\definecolor{PressRule}{HTML}{92A7B4}
+\usepackage[unicode,hypertexnames=false,colorlinks=true,
+    linkcolor=PressBlue,citecolor=PressBlue,urlcolor=PressBlue,
+    bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdfsubject={Six-party Schmidt ranks and tensor flattenings},
+    pdfkeywords={Schmidt rank, tensor geometry, quantum information}}
+\setcounter{secnumdepth}{3}
+\raggedbottom
+\setlength{\emergencystretch}{1.45em}
+\setlength{\parindent}{1.3em}
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=9500
+\predisplaypenalty=9500
+\allowdisplaybreaks[1]
+\newtheoremstyle{press}{.73\baselineskip plus .1\baselineskip}
+   {.68\baselineskip plus .1\baselineskip}{\itshape}{}%
+   {\color{PressInk}\bfseries}{.}{.55em}{}
+\theoremstyle{press}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\renewcommand{\bibliofont}{\small}
+
+\hypersetup{pdftitle={Intermediate spaces and sharp local bounds for six-party Schmidt ranks}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\old}[2]{\href{https://github.com/jacobalansussman/mathslop/blob/5a48ecc60fb65d34651d634cac39e59df758d80c/papers/recursive-atg/schmidt/#1.pdf}{#2}}
+\newtheorem*{transfer}{Rank transfer}
+\title[Local bounds for six-party Schmidt ranks]{Intermediate spaces and sharp local bounds for six-party Schmidt ranks}
+\author{Jacob A. Sussman}
+\date{December 27, 2026}
+\subjclass[2020]{15A69, 15A03, 81P45}
+\keywords{Schmidt rank, tensor flattenings, rank inequalities, tensor products}
+\hypersetup{pdfauthor={Jacob A. Sussman}}
+\begin{document}
+\begin{abstract}
+We study a proposed inequality for seven flattening ranks of a
+six-party tensor. In a balanced invertible format, one minimal
+transversal rank suffices for the inequality. We describe the structure
+forced by two, three and four minima. We also construct invertible tensors
+of local dimension $n=q^4$ for which the ratio in the proposed
+inequality tends to one, while all four local comparison ratios
+grow as $(1+o(1))n$. This constant is optimal for the minimum of
+the four ratios among tensors of the same format satisfying the
+inequality with the distinguished pair of full rank.
+Four low-rank perturbations suffice to impose eight maximal pair
+ranks on an invertible counterexample, should one exist. The
+unrestricted exponent-four inequality remains open.
+\end{abstract}
+\maketitle
+
+\section{The question}
+For a nonzero tensor on six finite-dimensional spaces let $r_I$ denote
+the matrix rank across $I$ and its complement. We use juxtaposition for
+tensor products and identify a label with its indexing space. Set
+\[
+ \TT=\{ABE,ABF,ACE,ACF\},\qquad R=r_{ABC},\qquad h=r_{AD}.
+\]
+We ask whether
+\begin{equation}\tag{H}\label{H}
+       R^4\ \le\ h\,r_{BC}r_{EF}\prod_{I\in\TT}r_I .
+\end{equation}
+Write $\delta$ for the left side divided by the right. Ranks, and
+hence $\delta$, multiply under sitewise grouped tensor products.
+A wire of size $v$ between two sites is $\sum_{i=1}^v e_i\otimes e_i$
+in chosen bases. In a product of wires the rank at a cut is the product
+of the sizes of the wires it separates. A single $AD$ wire shows that
+four is sharp if valid. In fact the $AD$ wire crosses
+each of the four triples and none of the three pair cuts on the right.
+
+\paragraph{Context and scope.}
+Cadney, Huber, Linden and Winter~\cite{cadney} studied four-party
+rank inequalities. Song, Chen, Sun and Hu~\cite[Theorem 9]{song}
+proved the missing four-party inequality, which yields the
+symmetric-difference bound below over $\mathbb C$ by grouping.
+Cohen~\cite[Theorem 1]{cohen} determined the five-party cone and
+gave a representation by maxima of weighted graph cuts.
+To see the motivation for \eqref{H}, each edge across $ABC\mid DEF$
+is separated by exactly four of the seven cuts on the right.
+Thus \eqref{H} holds for products of wires. The same log-rank
+inequality holds for coordinatewise maxima of graph cut functions
+by taking a graph attaining the target coordinate. The transfer
+to arbitrary tensors is the issue. The six-party reduction motivating
+this particular question is in the earlier research note~\cite{cone}.
+None of the local results below requires the asserted equivalence
+with the full cone problem.
+
+Our main example, Theorem~\ref{family}, keeps the ambient dimensions
+fixed during the perturbation. Its estimates retain the leading
+constant, which is lost on passing to a cone of log ranks.
+Theorem~\ref{opposite} is related to the unitary decomposition
+of Lorenz and Barrett~\cite[Theorem 3]{lorenz}. We explain the
+different hypotheses in Section~\ref{many}.
+
+Our balanced format is an isomorphism
+\begin{equation}\label{format}
+       T:D E F\longrightarrow A B C,\qquad
+       \dim A=\dim D=s,\quad
+       \dim B=\dim C=\dim E=\dim F=n.
+\end{equation}
+Here $D,E,F$ denote domain spaces, dual to the corresponding factors
+of the tensor. Thus $R=sn^2$, $r_{BC}=r_{EF}=n^2$. If the four
+ranks in $\TT$ equal $t$, then $\delta=s^4 n^4/(h t^4)$.
+
+\begin{theorem}\label{main}
+If an invertible target violates \eqref{H} over a field, then
+over its algebraic closure there is a violation
+in \eqref{format} with all four ranks in $\TT$ equal and
+\begin{equation}\label{eight}
+      r_{IJ}=sn\qquad(I\in\{A,D\},\ J\in\{B,C,E,F\}).
+\end{equation}
+In this class one can require arbitrarily large $\delta$. The assertion
+does not impose $h=s^2$.
+\end{theorem}
+
+The reduction of \cite[Theorem 1]{inv}, if invoked, removes the
+invertibility hypothesis on the initial violation. We keep this
+earlier result separate so the theorem as stated can be checked here.
+The four equalities for $AB,AC,DE,DF$ in \eqref{eight} follow from invertibility. The other
+four require an argument. Full rank on a pair means every matrix
+on that pair occurs as a linear combination of contractions. This is
+stronger than expansion of every proper subspace by a fixed factor
+up to a cutoff. We prove the theorem in Section~\ref{perturb}.
+
+\section{A bound using one intermediate space}\label{bounds}
+We first record the estimate that turns a single rank comparison
+into a proof of \eqref{H}. All the inequalities in this section apply
+over every field. Passing to an infinite extension preserves matrix ranks.
+
+\begin{lemma}\label{merge}
+For disjoint groups of sites $S,U,V$ and $M>0$, an endomorphism of
+the product space at $S$ of nullity at most $M$ produces a tensor with
+\[
+            r'_{SUV}\le r_{SU}r_{SV}/M.
+\]
+Also $r_{I\triangle J}\le r_I r_J$ for any sets of sites.
+\end{lemma}
+\begin{proof}
+Here are the contraction arguments used in \cite{cone,flags}.
+For a subspace $L$ of the dual at $S$, let $\partial_U L$
+be the image after contracting on $L$ and all of $U^*$.
+Minimize $\dim\partial_U L-\theta\dim L$ with
+$\theta=r_{SU}/M$. Comparison with the full dual bounds the
+codimension of a minimizer $L_0$ by $M$ for a nonzero tensor.
+For $L\subset L_0$ the increase of the image dimension is at most
+$\theta\dim(L_0/L)$. Accumulate the images of $L_0$ under basis
+contractions at $V$, one at a time. At each step take $L$ to be
+the preimage in $L_0$ of the preceding span. The increment has
+dimension $\dim(L_0/L)$. After contracting also at $U$ the
+increment is at most $\dim\partial_U L_0-\dim\partial_U L$,
+since the contractions commute. Summing gives
+$\dim\partial_{UV}L_0\le\theta r_{SV}$. Use a map whose dual image
+is $L_0$. Zero tensors are immediate.
+
+For the second assertion we give details of the auxiliary compression.
+A subspace of dimension $r$ in $P Q$ projects by separate maps
+onto a full product of dimension at least $r/(2(1+\log_2 r))$.
+In a basis of $P$ take the spaces of possible $Q$ coefficients at
+each position when earlier ones vanish. Their dimensions sum to
+$r$. One dyadic class $[j,2j)$ contains $i$ positions with
+$ij$ at least the claimed bound. Keep those positions and take
+a common map of $Q$ onto dimension $j$ that is surjective on each
+selected space. The product of witnessing minors is a nonzero
+polynomial. Prescribe the selected coefficients in order.
+
+Apply this on the support of $(I\setminus J)(J\setminus I)$
+in a grouped power, leaving those two spaces of dimensions $i,j$
+with full joint support. Call them $P,Q$, and put $U=I\cap J$,
+$V=(I\cup J)^c$, allowing trivial factors. Apply the first assertion
+with $S=P$, $M=i/2$. At least one nonzero functional at $P$
+survives, so the $Q$ support still has dimension $j$. Hence
+$ij\le2r_{PU}r_{PV}$ before that last projection. The two ranks
+are bounded by the original powered ranks at $I,J$.
+Taking roots removes the logarithmic and constant losses.
+\end{proof}
+
+\begin{proposition}\label{compare}
+For an arbitrary tensor,
+\begin{equation}\label{one}
+ \delta(T)\ \le\ \frac{r_{AC}r_{BD}}{r_{ACF}r_{ACE}} .
+\end{equation}
+There are four bounds, obtained by exchanging $B,C$ and by
+interchanging the two sides via $(A\,D)(B\,E)(C\,F)$.
+The other three numerators are $r_{AB}r_{CD}$,
+$r_{DF}r_{AE}$ and $r_{DE}r_{AF}$, with the corresponding
+denominators $r_{ABE}r_{ABF}$, $r_{ABE}r_{ACE}$ and
+$r_{ABF}r_{ACF}$ respectively.
+\end{proposition}
+\begin{proof}
+First suppose the target is invertible in dimensions $a,b,c,d,e,f$
+in alphabetical order, with $N=abc=def$. Apply Lemma~\ref{merge}
+at $D$ with $A,B$ and $M=d/4$, then at $AB$ with $E,F$
+and $M=ab/4$. The first operation leaves both triple bounds for
+the second intact. The second acts inside $ABD$. Thus the resulting
+$ABD,CD$ ranks are at most $4h r_{BD}/d$ and
+$4r_{ABE}r_{ABF}/(ab)$ respectively. The surviving target rank is
+at least $N/2$. Symmetric difference and the power trick give
+\[
+             N d a b\le h r_{BD}r_{ABE}r_{ABF}.
+\]
+Multiply by $r_{AC}r_{BC}r_{EF}=ac\cdot bc\cdot ef$ to get
+$N^4$ on the left, as required.
+
+For clarity, singular targets require no completion here.
+On each power of order $m$ compress first the row support and
+then the resulting column support onto full products by separate
+maps. For three factors, form the successive leading coefficient
+spaces on the last two factors along a basis of the first.
+Apply the two-factor argument separately to each nonzero coefficient
+space, rounding both output dimensions down to powers of two. There
+are polynomially many dimension pairs in $m$ for a fixed tensor.
+Keep one class carrying at least an inverse polynomial fraction of
+the original dimension sum. Common separate maps for that class
+exist by the product of minors argument. Prescribe the retained
+positions successively as before. Each loss is polynomial in $m$. Denote the resulting target
+rank by $N_m\ge R^m/\operatorname{poly}(m)$. Both ambient product
+dimensions are at most $R^m$. The two nullity allowances above
+can instead be chosen as $N_m/(4ef)$ and $N_m/(4c)$ in the new
+dimensions. Now the same computation gives
+\[
+ N_m^3 \le 32\,efc\, h' r'_{BD} r'_{ABE} r'_{ABF}.
+\]
+Here primes denote ranks of the compressed tensor before the two
+operations. Each pure-side rank is at least its ambient product
+dimension divided by a polynomial in $m$, since the full target
+rank is at least that fraction of either ambient dimension.
+In particular $r'_{AC}r'_{BC}r'_{EF}\ge N_m\,c\,ef/
+\operatorname{poly}(m)$. Multiply and take $m$th roots, using
+monotonicity under the separate compressions.
+\end{proof}
+
+\section{The two orders of contraction}
+Here we apply the ordered composition and trace calculation of
+\cite{ordered} to the actual intermediate space of a triple cut.
+There is no need to choose two compatible flags first.
+
+Use the map convention in \eqref{format}, allowing arbitrary
+dimensions and singular targets. Write $b=\dim B$, $e=\dim E$,
+$f=\dim F$. A rank factorization at $BDE\mid ACF$ gives
+\begin{equation}\label{route}
+ X:DE\longrightarrow B L,\qquad Z:L F\longrightarrow AC,\qquad
+ T=(1_B\otimes Z)(X\otimes 1_F),\quad \ell=\dim L=r_{ACF}.
+\end{equation}
+Permutations of factors in maps are implicit. Both lists of $\ell$
+coefficient tensors are independent. Form the reshaping
+$\widetilde X:B^*D\to L E^*$ and put
+\[
+     S=\im\widetilde X,\quad J=\ker Z,\quad
+     u=r_{BD},\quad v=r_{AC},\quad p=r_{ACE}.
+\]
+Then $\dim S=u$ and $\rk Z=v$, since the other half of a minimal
+factorization can be contracted to extract any coefficient.
+Reshaping the composite at $BDF\mid ACE$ now gives the identity
+\begin{equation}\label{loss}
+ p=fu-\dim\big((S F)\cap(J E^*)\big).
+\end{equation}
+Indeed the image at the intermediate step is $S F$ and the final
+map is $Z\otimes 1_{E^*}$. This is an ordinary rank computation.
+
+\begin{transfer}
+For the two orders in \eqref{route} and \eqref{loss} one has
+\begin{equation}\label{transfer}
+            b(fu-p)\ \le\ e(b\ell f-R).
+\end{equation}
+In particular $R=b\ell f$ implies $p=fu$.
+\end{transfer}
+\begin{proof}
+The loss in \eqref{loss} is at most $e\dim J$.
+The target factors through $b$ copies of $Z$, so that
+$R\le b\,\rk Z=b(\ell f-\dim J)$. Multiply the first inequality
+by $b$ and the second defect bound by $e$.
+\end{proof}
+
+More generally, write $Z^{[i]}$ for $i$ independent copies of a
+map $Z:V\to W$. Take arbitrary maps $A_0,B_0$ with targets
+$V^{\oplus b},V^{\oplus e}$ respectively. The same proof gives
+\[
+ b\big(\rk B_0-\rk(Z^{[e]} B_0)\big)
+ \le e\big(b\dim V-\rk(Z^{[b]} A_0)\big).
+\]
+In \eqref{transfer} take $V=LF$, $A_0=X\otimes 1_F$ after
+reordering, and $B_0=\sigma(\widetilde X\otimes 1_F)$ for the
+coordinate shuffle $\sigma$ from $(LE^*)F$ to $E^*(LF)$.
+This formulation isolates the linear algebra from the tensor notation.
+
+\begin{theorem}\label{tests}
+Each of the following conditions suffices for \eqref{H}.
+\begin{enumerate}
+\item The intersection in \eqref{loss} has dimension at most
+$u(\ell f-v)/\ell$.
+\item For every subspace $P\subset L$, one has
+$\dim Z(PF)\ge (v/\ell)\dim P$.
+\item For every subspace $P\subset L$, one has
+$\dim(S\cap P E^*)\le (u/\ell)\dim P$.
+\item $v=\ell f$, or $u=\ell e$, or $R=\ell bf$.
+\end{enumerate}
+In \eqref{format}, equality of any one of the four triple ranks
+with $s$ suffices. There are no restrictions on $h$ or on the
+other three triple ranks in this assertion.
+\end{theorem}
+\begin{proof}
+The first condition is $\ell p\ge uv$ by \eqref{loss}. Apply
+Proposition~\ref{compare}. For the second, order a basis of $E^*$
+and take the successive leading subspaces $P_i\subset L$ of $S$.
+An element of the intersection with earlier coefficients zero has
+its next coefficient in $J\cap P_i F$. Hence the intersection has
+dimension at most
+\[
+    \sum_i\dim(J\cap P_i F)
+          \le (f-v/\ell)\sum_i\dim P_i=(f-v/\ell)u .
+\]
+For the third, reverse the roles of $J,S$ by taking leading
+coefficients of $J$ along $F$. This gives the bound
+$(u/\ell)\dim J$. In the fourth condition the first two alternatives
+give $J=0$ or $S=L E^*$ respectively. If $R=\ell b f$, the
+intermediate space $B L F$ is fully used and $Z$ is injective.
+In \eqref{format}, $sn^2\le\ell n^2$ gives $\ell\ge s$, and equality
+is precisely this last case. Relabeling treats the other triples.
+\end{proof}
+
+\begin{corollary}\label{quant}
+For a violation with $\delta(T)=\Delta>1$, both density tests in
+Theorem~\ref{tests} fail quantitatively. There exist nonzero
+$P,Q\subset L$, possibly different, such that
+\[
+ \frac{\dim Z(PF)}{\dim P}\le\frac v{\ell\Delta},
+ \qquad
+ \frac{\dim(S\cap Q E^*)}{\dim Q}\ge
+ \frac u\ell\left(1+\frac{v(1-1/\Delta)}{\ell f-v}\right).
+\]
+These conclusions apply to all four choices of intermediate triple
+and also to the reversed presentations.
+\end{corollary}
+\begin{proof}
+We have $p\le uv/(\ell\Delta)$ and $\ell f>v$.
+The first leading coefficient argument gives
+$p\ge\sum_i\dim Z(P_iF)$, so take a weighted average. The second
+bounds the intersection by $\dim J$ times the largest density of
+$S$. Use \eqref{loss} and divide by $\ell f-v$.
+\end{proof}
+
+\paragraph{An ordered trace over the complex numbers.}
+Choose product inner products on $L,E^*,F$. Let $P_0,Q_0$ be
+the orthogonal projections onto $S,J$ respectively. Extend them
+by identities and write $K=P_0 Q_0 P_0$ on $L E^* F$.
+The intersection dimension in \eqref{loss} is
+$\lim_{j\to\infty}\Tr K^j$. Indeed $K$ is a positive contraction
+and equality in the two projection norm bounds characterizes its
+one-eigenspace. Put $M=\Tr_{E^*}P_0$ and $N=\Tr_F Q_0$ on $L$,
+where the partial traces are unnormalized. Taking the trace in
+product bases gives
+\begin{equation}\label{trace}
+ \Tr K-\frac{u\dim J}{\ell}
+  =\Tr\left[(M-uI/\ell)(N-(\dim J)I/\ell)\right].
+\end{equation}
+A nonpositive right side suffices for \eqref{H}. A positive right
+side can also suffice if the reduction from $\Tr K$ to the limiting
+trace pays for it. For example the first reduction is
+$\Tr(K-K^2)=\tfrac12\|P_0Q_0-Q_0P_0\|_{\rm HS}^2$, by expansion.
+Section~\ref{stress} exhibits positive excess that no number of
+iterations or changes of inner product can remove for these tests.
+
+
+\section{When more than one triple is minimal}\label{many}
+Call two members of $\TT$ adjacent when their labels after $A$
+agree in one position. Opposite members agree in neither.
+All classifications here are up to separate basis changes at
+the six sites, including a choice of factorization of a single
+site. We use \eqref{format} throughout.
+
+\begin{theorem}\label{adjacent}
+For two adjacent minima, relabel so that $r_{ACF}=r_{ACE}=s$.
+Then $n\mid s$ and a size-$n$ wire joins $D$ to $B$. The remaining
+map $D' E F\to A C$ is an arbitrary isomorphism, with $\dim D'=s/n$.
+If also $r_{ABF}=s$, there is a second size-$n$ wire from $F$ to $A$.
+The remainder is an arbitrary isomorphism $D'E\to A'C$, with
+$\dim D'=\dim A'=s/n$.
+
+All four ranks equal $s$ if and only if $n^2\mid s$ and the tensor
+consists of size-$n$ wires on $BD,CD,AE,AF$ and a size-$s/n^2$
+wire on $AD$. In this case $h=n^4$ and \eqref{H} is an equality.
+\end{theorem}
+\begin{proof}
+In \eqref{route}, $\ell=s$ forces $X,Z$ both invertible, so
+\eqref{loss} gives $s=n r_{BD}$. Let $W\subset B D^*$ be the
+$BD$ support. Contraction defines a surjection $B^*\otimes W\to D^*$
+by full support at $D$. Both dimensions are $s$, so it is an
+isomorphism. With $D^*=B^*\otimes W$ in this identification, the
+inclusion of $W$ in $B D^*$ sends $w$ to
+$\sum_i b_i\otimes b_i^*\otimes w$. This proves the first wire
+description. Conversely such a wire and any indicated isomorphism
+give both claimed ranks by taking complements and counting dimensions.
+
+The pair $ACF,ABF$ gives $r_{AF}=s/n$ by the same argument with the
+sides exchanged. Removing the $BD$ wire preserves this rank, so the
+same dimension argument factors out the $AF$ wire. Conversely any
+isomorphism $U:D'E\to A'C$ with these two wires gives the three
+minima. The remaining rank is $r_{ABE}=n^2 r_{A'E}(U)$. Its
+minimality gives $r_{A'E}(U)=s/n^2$, forcing the $AE$ wire since
+$A'$ has dimension $s/n$ and $E$ has dimension $n$. What remains
+is an isomorphism from $D'$ to a product of dimensions $s/n^2$
+and $n$. Choose a basis of $D'$ using this isomorphism. This gives
+the last two wires. Counting separated wires proves the converse
+and the claimed equality.
+\end{proof}
+
+For the two opposite minima the structure concerns algebras of
+operators on $D$. In the complex unitary case the two support
+inclusions in the following proof express the absence of influence
+from $F$ to $B$ and from $E$ to $C$. With inputs $(E,D,F)$ and
+outputs $(B,A,C)$, Lorenz and Barrett~\cite[Theorem 3]{lorenz}
+obtain a direct sum of tensor products after splitting the middle
+systems. The coefficient-algebra argument is related to the
+support algebras of Gross, Nesme, Vogts and Werner~\cite{gnvw}.
+Here conjugation uses an inverse. There is no assumption of
+closure under adjoints, so we pass to simple quotients. We give the details, since simultaneous changes
+on $B C$ or on $E F$ would not be allowable local operations.
+
+\begin{theorem}\label{opposite}
+Suppose $r_{ACF}=r_{ABE}=s$. Over an algebraic closure there are flags
+of $D,A$ of equal successive dimensions making $T$ block upper
+triangular. Every diagonal map is a product of isomorphisms
+\[
+             D_1 E\longrightarrow A_1 B,\qquad
+             D_2 F\longrightarrow A_2 C
+\]
+for suitable tensor factorizations of the corresponding source and
+target flag quotients at $D,A$. In particular if $T$ admits no
+nontrivial such triangular splitting, the whole map is this product.
+\end{theorem}
+\begin{proof}
+The first minimum gives the two invertible maps in \eqref{route}.
+Thus pulling an output endomorphism of $B$ back by $T$ gives an
+operator on $DE$ tensored with $I_F$. The other minimum gives the
+opposite order of interaction, so the pullbacks from $C$ act only
+on $DF$. Both families commute with one another. Expand them in
+matrix units at $E$ and $F$ respectively, and let $\mathcal B$ and
+$\mathcal C$ be the unital algebras generated by their respective
+coefficients on $D$. Comparing coefficients at $EF$ shows
+$[\mathcal B,\mathcal C]=0$.
+
+Take a composition series on $D$ for the algebra they generate.
+For every member $D_i$ the image of $D_i E F$ under $T$ is invariant
+under $\End(B C)$ and hence equals $A_i B C$ for some $A_i\subset A$.
+This follows by applying matrix units. Invertibility gives
+$\dim A_i=\dim D_i$. The pullback formulas pass to the successive
+quotients. On any one quotient, again called $D$, the two commuting
+algebras act jointly irreducibly.
+
+For completeness choose a simple $\mathcal B$-submodule $H$ in $D$.
+Its images under $\mathcal C$ are zero or isomorphic copies of $H$.
+Their sum is all of $D$ by joint irreducibility. A direct sum of
+such copies can be chosen by successively adjoining a copy outside
+the old sum. Over the algebraic closure $\End_{\mathcal B} H$
+consists of scalars, by taking an eigenvalue and its invariant
+eigenspace. Hence $D=H\otimes K$ with $\mathcal B$ acting only on $H$
+and $\mathcal C$ only on $K$.
+
+The pullback of the full matrix algebra of $B$ now acts on $H E$,
+and that of $C$ on $K F$. A unital action of $\End(B)$ on $H E$
+identifies $H E$ with $A_1 B$ by taking the image of a diagonal
+matrix unit for $A_1$ and transporting it by the other matrix units.
+Similarly $K F$ identifies with $A_2 C$. In these identifications
+the quotient map intertwines both full matrix algebras. It is
+therefore an isomorphism $A_1 A_2\to A$ tensored with $I_{BC}$,
+again by matrix units. Absorb it in the choice of factorization of
+the target quotient at $A$.
+\end{proof}
+
+\begin{remark}
+The conclusion is triangular. The proof does not remove upper
+off-diagonal blocks. In particular an arbitrary nonunitary
+isomorphism is not being treated as a unitary circuit.
+\end{remark}
+
+
+\section{Forcing all eight pair ranks}\label{perturb}
+For a singular starting target the additional completion result in
+\cite[Theorem 1]{inv} uses the noncommutative rank criterion
+\cite{iqs}. The seven weights $1/4$ satisfy the exact-cover hypothesis
+of that result by the edge count in Section~1.
+From an invertible violation take the
+product of the eight relabelings generated by $(B\,C),(E\,F)$ and
+$(A\,D)(B\,E)(C\,F)$. This preserves invertibility and raises
+$\delta$ to the eighth power. The group orbits of the sites are
+$\{A,D\}$ and $\{B,C,E,F\}$, and the four triples are transitive
+up to taking complements. We obtain \eqref{format} with common
+triple rank $t$. The rest of the proof is independent of completion.
+
+\begin{lemma}\label{basic}
+In this format $t\ge s$, $t\ge n$, and $h t^2\ge s^2n^2$.
+\end{lemma}
+\begin{proof}
+The first bound follows from \eqref{route}, and the second by
+symmetric difference of $ABE,ABF$. Project at $AB$ with $E,F$
+using $M=sn/2$ in Lemma~\ref{merge}. The target keeps at least
+half its rank. The $CD$ rank becomes at most $2t^2/(sn)$,
+and the $ABD$ rank stays at most $hn$ since the operation is
+inside $ABD$. Symmetric difference gives $sn^2/2\le2ht^2/s$.
+Apply this on powers and take roots.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $x=\min(s,n,h)$. Then
+\begin{equation}\label{budget}
+                    s\sqrt{n/x}\le t .
+\end{equation}
+For $x=n$ use $t\ge s$, for $x=s$ use $t\ge\max(s,n)$, and for
+$x=h$ use the third bound of Lemma~\ref{basic} and $n\ge1$.
+Take an even power $m$ and put
+\[
+       S=s^m,\quad N=n^m,\quad X_0=x^m,\quad w=\lceil S/X_0\rceil.
+\]
+We construct a correction with $BD$ rank $SN$. Use a product of
+the following wires, keeping $C$ at a single fixed vector.
+\[
+\begin{array}{c|ccc}
+ \text{pair}&AD&DE,\ DF&BE,\ BF\\ \midrule
+ \text{size of each wire}&w&\sqrt{X_0}&\sqrt N
+\end{array}
+\]
+The $A$ space used has dimension $w\le S$. The $E,F$ spaces
+used each have dimension $\sqrt{X_0N}\le N$. The $D$ space
+initially has dimension $wX_0\ge S$. Apply a surjection there to
+dimension $S$ and embed the remaining spaces at their own sites.
+Before the surjection all wires cross $BD$ and the row space is
+full. Thus the new $BD$ rank is exactly $SN$.
+Before or after the surjection the following upper bounds hold.
+\[
+     r_{AD}\le X_0,\qquad
+     r_I\le w\sqrt{X_0 N}\le 2t^m\quad(I\in\TT),\qquad
+     r_{ABC}\le w N .
+\]
+Indeed each transversal cuts the $AD$ wire and one of each
+of the two equal-size wire pairs in the table. The inequality uses
+$w\le2S/X_0$ and \eqref{budget}.
+
+Relabel to obtain one correction for each of $BD,CD,AE,AF$.
+Add independent scalar multiples of them to the power of the
+original tensor. The target determinant is nonzero at the zero
+parameter. For each of the four pairs a maximal minor has a nonzero
+pure leading coefficient in its own parameter. The product of these
+five polynomials is nonzero and the field is infinite. Thus there
+is a common choice keeping all five ranks full. The remaining
+four ranks in \eqref{eight} are automatic. By subadditivity,
+\[
+       h_{\rm new}\le5h^m,\qquad
+       r_{I,\rm new}\le9t^m,\qquad
+       \delta_{\rm new}\ge\frac{\delta(T)^m}{5\cdot9^4}.
+\]
+The total target rank of the corrections is at most $4wN$,
+a fraction at most $8/(nx)^m$ of $SN^2$. A violation needs
+$n>1$ by $t\ge s$. Finally repeat the eightfold symmetrization
+to equalize the four triple ranks. This preserves all the full
+pair ranks and raises the new ratio to its eighth power.
+\end{proof}
+
+\section{How far can the local comparisons fail?}\label{stress}
+Write $D_1,\ldots,D_4$ for the four ratios on the right of
+Proposition~\ref{compare}, including its relabelings. These ratios
+can simultaneously grow on tensors that approach equality in
+\eqref{H}. Thus no constant independent of dimension can bound even the
+smallest of the four ratios on this family.
+
+\begin{theorem}\label{family}
+For every $q\ge2$ over any infinite field there is an isomorphism
+in \eqref{format} with $s=n=q^4$, all pair ranks in \eqref{eight}
+full, $h=n^2$, and
+\begin{align}
+ n^{3/2}\le r_I&\le n^{3/2}+4n\qquad (I\in\TT),\label{range}\\
+ (1+4/\sqrt n)^{-4}\le\delta(T)&\le1,\qquad
+  \frac{n}{(1+4/\sqrt n)^2}\le D_i\le n\qquad(1\le i\le4).
+\end{align}
+The order and asymptotic leading constant of the last lower bound
+are sharp for $\min_i D_i$ among tensors of this format satisfying
+\eqref{H} with full $AD$ rank.
+\end{theorem}
+\begin{proof}
+Begin with a product of wires of sizes $q^2$ at $BD,CD,AE,AF$
+and $q$ at $BE,BF,CE,CF$. Every site has dimension $n$ and all
+wires cross the target. At each transversal two wires of each
+size are cut, giving $q^6=n^{3/2}$. The $AD$ rank is $q^8=n^2$.
+Use the four corrections of Section~\ref{perturb} with
+$S=N=X_0=n$ and $w=1$. Each costs exactly $n$ on every transversal.
+In addition to the earlier five minors preserve a maximal $AD$
+minor and a size-$q^6$ minor at each transversal by their nonzero
+constant terms. This proves \eqref{range}. The bounds follow by
+substitution, since each numerator of $D_i$ is $n^4$.
+Finally in this format the product of the four ratios equals
+$n^{16}/(\prod_{I\in\TT}r_I)^2$ when the eight pair ranks are full,
+and is at most that quantity otherwise. Inequality \eqref{H} with
+$h=n^2$ gives $\prod_I r_I\ge n^6$, so $\min_i D_i\le n$.
+For a direct proof of this last bound, one of the two disjoint
+products $r_{ABE}r_{ABF},r_{ACE}r_{ACF}$ is at least $n^3$.
+The associated numerator is at most $n^4$.
+\end{proof}
+
+The minors argument is an existence proof. It uses no assertion
+about the ranks of a random specialization. For any fixed instance
+with $D_i>1$ all four numbers on power $j$ are exactly $D_i^j$.
+By \eqref{loss} each corresponding intersection exceeds its test
+threshold on every power, even when the intermediate spaces are
+factored anew. Changing the inner products in \eqref{trace} cannot
+alter the limiting intersection. This obstruction concerns a
+different set of projections from the canonical flags in \cite{returns}.
+
+\section{Remaining question and checks}
+In the class of Theorem~\ref{main} the open inequality is
+$t\ge sn/h^{1/4}$. The new maximal pair ranks do not force it by
+Proposition~\ref{compare}. In particular, the examples of
+Theorem~\ref{family} show that a large local loss need not signal any
+violation. A remaining issue is to control the four intermediate
+factorizations together, including the $AD$ support shared by them.
+
+For $q=2$ take the wire order $BD,CD,AE,AF,BE,BF,CE,CF$
+for the base, and add the $BD,CD,AE,AF$ corrections with coefficients
+$2,3,5,7$ respectively. In each correction take the four edges in
+lexicographic order of their endpoints, first on the indicated pair
+and then on the disjoint pair used to receive the wires. Use
+lexicographic coordinates on every site and the first basis vector
+for each unused factor. The supplied elimination over $\mathbb F_{1009}$
+finds $R=4096$, each designated two-site rank equal to $256$
+and all four transversal ranks equal to $128$. Each is at its
+corresponding ambient or subadditive upper bound, so the same ranks
+hold over $\mathbb Q$ and $\mathbb C$. This gives $\delta=1/16$
+and $D_i=4$ for every $i$. Closeness to equality is an asymptotic
+statement as $q$ increases.
+
+The \href{https://github.com/jacobalansussman/mathslop/blob/a85de6ef34d9f00d0a73cbb67b6bebf7b1774fcb/papers/recursive-sac/schmidt/routes/check.py}{exact arithmetic program}
+also checks examples of the intermediate rank formula and the
+minimal cases. Its finite tests cannot settle \eqref{H}.
+
+\paragraph{Scope of the formalization.}
+The companion \href{https://github.com/jacobalansussman/mathslop/tree/2de26d392f0b0dd14a295be923ba51b450c9ee5b}{Lean development}
+uses ordinary finite-dimensional linear maps. In namespace
+\texttt{SchmidtRoutes}, \texttt{loss} gives the image--kernel identity,
+\texttt{twoOrders} proves the general comparison above,
+and \texttt{routeBound} and \texttt{oneMinimum} specialize it to a
+reshaped family of copies. The final disjoint-product estimate in
+Theorem~\ref{family} is \texttt{sharpBound}. Identifying these maps
+with tensor unfoldings, proving Proposition~\ref{compare}, constructing
+the tensors, and the classification arguments remain informal.
+
+\paragraph{Provenance.}
+This paper revises MathSlop research note 56.
+OpenAI's ChatGPT assisted with developing proofs, writing and revising
+the manuscript, searching the literature, and producing the numerical
+and Lean code under the author's direction. The manuscript has not
+undergone independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{cadney} J.~Cadney, M.~Huber, N.~Linden and A.~Winter,
+\emph{Inequalities for the ranks of quantum states},
+\href{https://arxiv.org/abs/1308.0539}{arXiv:1308.0539}.
+\bibitem{song} Z.~Song, L.~Chen, Y.~Sun and M.~Hu,
+\emph{A complete picture of the four-party linear inequalities in
+terms of the 0-entropy},
+\href{https://arxiv.org/abs/2105.07679}{arXiv:2105.07679}.
+\bibitem{cohen} O.~I.~Cohen, \emph{The five-party Schmidt-rank cone
+and four-party R\'enyi-0 inequalities},
+\href{https://arxiv.org/abs/2612.33726}{arXiv:2612.33726}.
+\bibitem{lorenz} R.~Lorenz and J.~Barrett,
+\emph{Causal and compositional structure of unitary transformations},
+\href{https://arxiv.org/abs/2001.07774}{arXiv:2001.07774}.
+\bibitem{gnvw} D.~Gross, V.~Nesme, H.~Vogts and R.~F.~Werner,
+\emph{Index theory of one dimensional quantum walks and cellular automata},
+\href{https://arxiv.org/abs/0910.3675}{arXiv:0910.3675}.\raggedright
+\bibitem{iqs} G.~Ivanyos, Y.~Qiao and K.~V.~Subrahmanyam,
+\emph{Constructive non-commutative rank computation is in deterministic
+polynomial time}, ITCS 2017, LIPIcs 67, 55:1--55:19,
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2017.55}{doi:10.4230/LIPIcs.ITCS.2017.55}.
+\bibitem{cone} MathSlop, \old{Three-by-three}{\emph{Three against three
+in the Schmidt-rank cone}}, Recursive ATG Note 31, December 2026.
+\bibitem{inv} MathSlop, \old{Invertible}{\emph{Invertible witnesses for
+tensor rank inequalities}}, Recursive ATG Note 34, December 2026.
+\bibitem{flags} MathSlop, \old{Flags}{\emph{Two filtrations of one
+invertible tensor}}, Recursive ATG Note 37, December 2026.
+\bibitem{returns} MathSlop, \old{Returns}{\emph{Pair symmetry and ordered
+traces for six-party Schmidt ranks}}, Recursive ATG Note 55, December 2026.
+\bibitem{ordered} MathSlop,
+\href{https://github.com/jacobalansussman/mathslop/blob/5a48ecc60fb65d34651d634cac39e59df758d80c/papers/recursive-sac/schmidt/Ordered.pdf}{\emph{Ordered products and moving quotients in finite dimension}},
+Recursive SAC methods, December 2026.
+\end{thebibliography}
+\end{document}

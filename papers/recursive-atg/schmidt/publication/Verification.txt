@@ -1,0 +1,63 @@
+Reproduction record for the six-party manuscript
+Selected lines from public GitHub Actions logs, with runner timestamps removed.
+
+https://github.com/jacobalansussman/mathslop/actions/runs/52143444148/job/161237511214
+four minima s,n,h 4 2 16
+four minima s,n,h 12 2 16
+four minima s,n,h 18 3 81
+three minima 16 4 4 4 delta 1
+opposite minima 4 16 16 4 delta 1/4
+rounding inequalities and 12-to-9 restriction passed
+minimal factorizations 197 nonzero losses 53 invertible targets 139
+q=2, n=16, ranks over F_1009 {'AB': 256, 'AC': 256, 'AE': 256, 'AF': 256, 'DB': 256, 'DC': 256, 'DE': 256, 'DF': 256, 'ABE': 128, 'ABF': 128, 'ACE': 128, 'ACF': 128, 'AD': 256, 'BC': 256, 'EF': 256, 'ABC': 4096}
+delta 1/16 four comparisons 4 4 4 4
+rational bounds q=2,...,100 passed
+Output written on main.pdf (9 pages, 348894 bytes).
+Pages:           9
+f8896492a7b58aeea199cbf7385113066e9573a3eca9b69b45738fa7ef7c20e3  main.tex
+a3812ac9803733717c5cc84f9ed7c640dd86cd7f9dc4f2c9f199da2afe6a6f32  main.pdf
+
+https://github.com/jacobalansussman/mathslop/actions/runs/52143371855/job/161237273383
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Build completed successfully (3449 jobs).
+'SchmidtRoutes.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtRoutes.kernelCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtRoutes.twoOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtRoutes.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtRoutes.reshapedRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtRoutes.routeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtRoutes.oneMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtRoutes.sharpBound' depends on axioms: [propext]
+Build completed successfully (3445 jobs).
+Build completed successfully (3445 jobs).
+Running con-ron kernel on solution
+con-ron: accepted 15244 declarations (--verified)
+con-ron kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+
+https://github.com/jacobalansussman/mathslop/actions/runs/52143371855/job/161237273095
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Build completed successfully (1576 jobs).
+'SchmidtRoutes.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtRoutes.kernelCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtRoutes.twoOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtRoutes.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtRoutes.reshapedRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtRoutes.routeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtRoutes.oneMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtRoutes.sharpBound' depends on axioms: [propext]
+Graph and source positions 12 56
+Build completed successfully (1591 jobs).
+TYPE MATCH SchmidtRoutes.loss
+TYPE MATCH SchmidtRoutes.kernelCopies
+TYPE MATCH SchmidtRoutes.twoOrders
+TYPE MATCH SchmidtRoutes.saturation
+TYPE MATCH SchmidtRoutes.reshapedRank
+TYPE MATCH SchmidtRoutes.routeBound
+TYPE MATCH SchmidtRoutes.oneMinimum
+TYPE MATCH SchmidtRoutes.sharpBound
+
