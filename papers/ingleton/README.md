@@ -11,8 +11,8 @@ $$
 **The exact value remains open in this work.** The current drafts give
 
 $$
-0.11168443305 < M \le \frac{204627895355917869148397924761}{1393988900340586077831107293614}
-<0.146793059332053.
+0.11168443305 < M \le \frac{30692449667663623017577378043}{209086518172743861009326103218}
+<0.146793059332051353.
 $$
 
 These are AI-assisted research drafts for review. The original archival PDFs retain their drafting labels, including “private” on earlier copies. They are released here by authorization. Earlier bounds in the historical material are superseded by the current pair. No priority or peer review is claimed.
@@ -21,9 +21,10 @@ These are AI-assisted research drafts for review. The original archival PDFs ret
 
 | Paper | Result | Source |
 | --- | --- | --- |
+| [Sharper discount](SharperDiscount/SharperDiscount.pdf) | **Current upper bound.** Exact improvement with a discount of $16/3539$, retaining the subtraction of input dependence. | [TeX](SharperDiscount/SharperDiscount.tex) |
 | [Dependent inputs](InputDependence/InputDependence.pdf) | Subtracts the full input mutual information from the earlier denominator. | [TeX](InputDependence/InputDependence.tex) |
 | [Deleting shifts](ShiftDeletion/ShiftDeletion.pdf) | Equivalent counting criterion for the unrestricted problem and a sharp deletion penalty at the current upper coefficient. | [TeX](ShiftDeletion/ShiftDeletion.tex) |
-| [Column comparisons](HistoryProfiles/HistoryProfiles.pdf) | **Current upper bound.** Corrected retirement step, three lengths of history and sharp scalar envelopes. | [TeX](HistoryProfiles/HistoryProfiles.tex) |
+| [Column comparisons](HistoryProfiles/HistoryProfiles.pdf) | Corrected retirement step, three lengths of history and sharp scalar envelopes. | [TeX](HistoryProfiles/HistoryProfiles.tex) |
 | [Closing a path of probability kernels](../recursive-sac/ingleton/ClosingPaths.pdf) | A trace test for the residual information. | [TeX](../recursive-sac/ingleton/ClosingPaths.tex) |
 | [Overlapping conditional copies](SixCycle/SixCycle.pdf) | Cuts off the full old optimum at 5/34. Classifies all 64 overlap choices in one fixed three-table relaxation. Exactly the 16 sharing both endpoints improve its optimum. | [TeX](SixCycle/SixCycle.tex) |
 | [Recursive bound](RecursiveBound/RecursiveBound.pdf) | Use with the [corrected history argument](ColumnLoss/). A record survives a change of experiment. A discounted sum carries the resulting inequality through arbitrarily many stages. | [TeX](RecursiveBound/RecursiveBound.tex) |
@@ -31,7 +32,7 @@ These are AI-assisted research drafts for review. The original archival PDFs ret
 | [Stability trees](StabilityTrees/StabilityTrees.pdf) | Stability inequalities with explicit arithmetic checks. | [TeX](StabilityTrees/StabilityTrees.tex) |
 | [Output entropy](OutputEntropy/OutputEntropy.pdf) | Refinements with a penalty for one output. | [TeX](OutputEntropy/OutputEntropy.tex) |
 
-The optimum of a relaxation need not be realized by a distribution. The numerical gap is about 0.035109. For the main numerical bounds, read Column comparisons and Lattice switches. The [dependent-input argument](InputDependence/) retains the same numerical ceiling. The [deletion criterion](ShiftDeletion/) leaves the critical exponent open. The [initial correction](ColumnLoss/) recovers the earlier nine-column bound separately.
+The optimum of a relaxation need not be realized by a distribution. The numerical gap is about 0.035109. For the latest numerical bounds, read [Sharper discount](SharperDiscount/) and [Lattice switches](LatticeSwitches/). The [dependent-input argument](InputDependence/) is used in the new certificate. The [deletion criterion](ShiftDeletion/) leaves the critical exponent open. The [initial correction](ColumnLoss/) recovers the earlier nine-column bound separately.
 
 ## Reproduce the calculations
 
