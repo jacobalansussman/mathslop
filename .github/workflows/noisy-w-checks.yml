@@ -6,14 +6,14 @@ permissions:
   contents: read
 jobs:
   formal:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 18
     strategy:
       fail-fast: false
       matrix:
         version: ["4.37.1", "4.33.1"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: papers/binary-triangle/noisy-w
@@ -23,8 +23,22 @@ jobs:
           mkdir -p "$RUNNER_TEMP/lean"
           curl --retry 2 -fsSL "https://github.com/leanprover/lean4/releases/download/v$v/lean-$v-linux.tar.zst" | tar -C "$RUNNER_TEMP/lean" -I zstd -xf - --strip-components=1
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
-      - name: Compare from a clean project
+      - name: Verify platform forms
+        if: matrix.version == '4.33.1'
+        working-directory: papers/binary-triangle/noisy-w/release/prove2me
+        run: |
+          for f in Theorems/*.lean Solutions/*.lean; do
+            echo "$f"
+            lean "$f" || exit 1
+          done
+      - name: Compile numerical replay
         if: matrix.version == '4.37.1'
+        working-directory: papers/binary-triangle/noisy-w/release/replay
+        run: |
+          lean -c Check.c Check.lean
+          leanc -O3 -o Check Check.c
+      - name: Compare from a clean project
+        if: always() && matrix.version == '4.37.1'
         working-directory: papers/binary-triangle/noisy-w/release/palomar
         run: |
           set -eux
@@ -44,7 +58,7 @@ jobs:
           lake env lean Audit.lean
           lake env leanchecker Solution
       - name: Check both exact arithmetic endpoints
-        if: matrix.version == '4.37.1'
+        if: always() && matrix.version == '4.37.1'
         working-directory: papers/binary-triangle/noisy-w
         run: |
           xz -dk W.bin.xz
@@ -53,3 +67,4 @@ jobs:
           python3 retest.py W.bin 0.6164934 limit.bin
           ./verify limit.bin
           python3 equality.py
+          if [ -x release/replay/Check ]; then time ./release/replay/Check W.bin; fi
