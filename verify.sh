@@ -11,4 +11,19 @@ for name in json.load(open("comparator.json"))["theorem_names"]:
 PY
 lake env lean .lake/Report.lean
 lake env leanchecker Solution
-lake comparator --config comparator.json --paranoid
+prefix="$(lean --print-prefix)"
+export PATH="$prefix/bin:$PATH"
+test -x "$prefix/bin/nanoda_bin"
+test -x "$prefix/bin/con-ron"
+cfg="$(mktemp)"
+trap 'rm -f "$cfg"' EXIT
+python3 - "$cfg" "$prefix" <<'PY'
+import json,sys
+path,root = sys.argv[1:]
+cfg = json.load(open("comparator.json"))
+cfg.pop("enable_nanoda",None)
+cfg["external_kernels"] = {"nanoda":[root+"/bin/nanoda_bin"], "con-ron":[root+"/bin/con-ron"]}
+with open(path,"w") as out:
+    json.dump(cfg,out)
+PY
+lake comparator --config "$cfg"

@@ -21,10 +21,9 @@ variable {K U V W : Type*} [Field K]
   [AddCommGroup U] [Module K U]
   [AddCommGroup V] [Module K V]
   [AddCommGroup W] [Module K W]
-  [FiniteDimensional K V]
 
 /-- Exact loss of rank when the second map is applied to the image of the first. -/
-theorem loss (X : U →ₗ[K] V) (Z : V →ₗ[K] W) :
+theorem loss [FiniteDimensional K V] (X : U →ₗ[K] V) (Z : V →ₗ[K] W) :
     finrank K (LinearMap.range (Z.comp X)) +
       finrank K ↥(LinearMap.range X ⊓ LinearMap.ker Z) =
     finrank K (LinearMap.range X) := by
@@ -38,7 +37,7 @@ theorem loss (X : U →ₗ[K] V) (Z : V →ₗ[K] W) :
 
 
 /-- Nullity scales by the number of copies. -/
-theorem kernelCopies (ι : Type*) [Fintype ι] (Z : V →ₗ[K] W) :
+theorem kernelCopies [FiniteDimensional K V] (ι : Type*) [Fintype ι] (Z : V →ₗ[K] W) :
     finrank K (LinearMap.ker (copies ι Z)) =
       Fintype.card ι * finrank K (LinearMap.ker Z) := by
   sorry
@@ -46,7 +45,7 @@ theorem kernelCopies (ι : Type*) [Fintype ι] (Z : V →ₗ[K] W) :
 /-- The rank lost in the second order of composition, weighted by the
 first spectator size, is bounded by the defect in the first order times
 the second spectator size. No surjectivity or genericity is required. -/
-theorem twoOrders {ι κ Y : Type*} [Fintype ι] [Fintype κ]
+theorem twoOrders [FiniteDimensional K V] {ι κ Y : Type*} [Fintype ι] [Fintype κ]
     [AddCommGroup Y] [Module K Y]
     (Z : V →ₗ[K] W) (A : U →ₗ[K] (ι → V)) (B : Y →ₗ[K] (κ → V)) :
     Fintype.card ι * (finrank K (LinearMap.range B) -
@@ -56,7 +55,7 @@ theorem twoOrders {ι κ Y : Type*} [Fintype ι] [Fintype κ]
   sorry
 
 /-- At full intermediate rank the other ordered composition loses no rank. -/
-theorem saturation {ι κ Y : Type*} [Fintype ι] [Fintype κ] [Nonempty ι]
+theorem saturation [FiniteDimensional K V] {ι κ Y : Type*} [Fintype ι] [Fintype κ] [Nonempty ι]
     [AddCommGroup Y] [Module K Y]
     (Z : V →ₗ[K] W) (A : U →ₗ[K] (ι → V)) (B : Y →ₗ[K] (κ → V))
     (h : finrank K (LinearMap.range ((copies ι Z).comp A)) =
@@ -77,7 +76,7 @@ theorem reshapedRank {F E L : Type*} [Fintype F] [Fintype E]
 /-- A quantitative bound for two factorizations sharing Z.  The left
 composition has spectator I.  The right composition swaps F for E via σ.
 This is the unnormalized form, so no positivity hypotheses are needed. -/
-theorem routeBound {I F E L Y : Type*} [Fintype I] [Fintype F] [Fintype E]
+theorem routeBound [FiniteDimensional K V] {I F E L Y : Type*} [Fintype I] [Fintype F] [Fintype E]
     [AddCommGroup L] [Module K L] [AddCommGroup Y] [Module K Y]
     [FiniteDimensional K U] (X : U →ₗ[K] L)
     (σ : (F → L) ≃ₗ[K] (E → V)) (Z : V →ₗ[K] W) (A : Y →ₗ[K] (I → V)) :
@@ -90,7 +89,7 @@ theorem routeBound {I F E L Y : Type*} [Fintype I] [Fintype F] [Fintype E]
 
 /-- In the full-intermediate case the alternate rank equals the
 spectator multiplicity times the rank before copying and reshaping. -/
-theorem oneMinimum {I F E L Y : Type*} [Fintype I] [Nonempty I] [Fintype F] [Fintype E]
+theorem oneMinimum [FiniteDimensional K V] {I F E L Y : Type*} [Fintype I] [Nonempty I] [Fintype F] [Fintype E]
     [AddCommGroup L] [Module K L] [AddCommGroup Y] [Module K Y]
     [FiniteDimensional K U] (X : U →ₗ[K] L)
     (σ : (F → L) ≃ₗ[K] (E → V)) (Z : V →ₗ[K] W) (A : Y →ₗ[K] (I → V))
