@@ -1,0 +1,25 @@
+Five labels, 24 DFZ and four Ingleton forms verified.
+Binary realization, impossible ordered lift and alternative lift passing 60 branching tests verified.
+D dimension 12 facets 52 rays 72 all certified.
+D zero 39 of 52
+D direct 47 of 52
+D both 52 of 52
+S dimension 15 facets 45 rays 120 all certified.
+S zero 39 of 45
+S direct 43 of 45
+S both 43 of 45
+Forced negative rank, unit coefficient (0, (1, 2, 4, 8, 16, 32), 1, 8, 'k', 2)
+Forced negative rank, unit coefficient ('dual', (0, (1, 2, 4, 8, 16, 32), 1, 8, 'k', 2))
+Five-row positive-degree repair verified.
+Two cyclic lifts verified, each with 278 coordinates and 19402 distinct constraints.
+464 single-intersection lifts and 1750 five-label certificates verified.
+F tight span 62, proof length 20
+K tight span 62, proof length 19
+G tight span 62, proof length 31
+H tight span 62, proof length 31
+Both cyclic tables pass every permutation of the 97 full rows.
+J and its dual have tight rank 62 and 1440 distinct relabelings together.
+Single composition term ('path', 0, (1, 2, 16, 32), 4, 0, 8, 1)
+Single composition term ('path', 0, (2, 4, 16, 32), 1, 0, 8, 1)
+Four orbits of 720 facets separated by ordered maps.
+All exact checks passed.

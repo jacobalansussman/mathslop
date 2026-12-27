@@ -51,3 +51,7 @@ The outputs are [checks.txt](checks.txt) and [spectral.txt](spectral.txt). The l
 ## Six-party Schmidt ranks
 
 [Ordered products and moving quotients](schmidt/) develops the finite-dimensional trace and first-derivative tests. [Note 55](../recursive-atg/schmidt/Returns.pdf) proves a symmetry reduction and exhibits positive overlap growing exponentially on recomputed tensor powers. The unrestricted exponent-four inequality remains open.
+
+## Six-variable linear rank inequalities
+
+[Ordered quotient maps and branching](six-variable-linear-rank/) applies the path calculation to cohomology of subspace arrangements. It separates two finite tests on 2,880 labeled facets and proves a realization theorem for individual diagrams with at most three free labels. A four-label example shows why branch compatibility has to be checked separately.

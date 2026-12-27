@@ -4,6 +4,12 @@
 
 These are AI-assisted research drafts. No complete decision on polyhedrality is claimed. The proofs and priority of individual results are open to review.
 
+## Ordered quotient maps · 27 December 2026
+
+[Six-variable results](sac/Six-Ordered-Maps.pdf) · [Recursive SAC method](sac/Recursive-SAC-Rank.pdf) · [LaTeX and exact checks](sac/) · [Review bundle](sac/Six-SAC-review.zip)
+
+Retaining the ranks of compositions recovers four orbits of 720 labeled facets missed by the preceding test. One composition term suffices in each of two 13-term proofs. The new calculation also identifies when individual diagrams can be realized and exhibits an impossible assignment above a genuine binary rank table. The full polyhedrality question remains open.
+
 ## Papers of 26 December 2026
 
 | Question | Draft | Reproduction |
