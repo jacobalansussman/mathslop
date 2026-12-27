@@ -1,0 +1,472 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.03in,textheight=8.74in,headheight=14pt,headsep=19pt,footskip=26pt]{geometry}
+\usepackage{xcolor,booktabs}
+\definecolor{MARINE}{RGB}{18,57,81}
+\definecolor{pine}{RGB}{0,95,91}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The triangle term in synthetic arithmetic Riemann--Roch},pdfauthor={MathSlop, AI-assisted research draft}}
+\allowdisplaybreaks[2]
+\emergencystretch=1.2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{exmp}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathcal E}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathfrak m}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\W}{\mathcal W}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\mass}{\operatorname{mass}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\srcbase}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex}
+\newcommand{\src}[2]{\href{\srcbase\#L#1}{#2}}
+\newcommand{\slab}[1]{\textsc{#1}}
+\newcommand{\sac}{\textsc{SAC\,I}}
+\newcommand{\fullpath}{a_1*\cdots*a_{k-1}}
+\newcommand{\thickbar}{\par\smallskip\noindent{\color{pine}\rule{\linewidth}{.65pt}}\par\smallskip}
+\title[Cycle traces in synthetic arithmetic Riemann--Roch]{\color{MARINE}The triangle term in synthetic arithmetic\\ Riemann--Roch}
+\author[MathSlop \quad $\cdot$ \quad Proof draft]{MathSlop \quad $\cdot$ \quad Recursive SAC, I}
+\date{27 December 2026 \quad $\cdot$ \quad Version 1 \quad $\cdot$ \quad AI-assisted proof draft}
+\begin{document}
+\begin{abstract}
+The forest formula for synthetic arithmetic cohomology leaves a constant on a triangle. We derive a candidate resolution from the published frame axioms. The additional term is the negative real trace of a product of three Fourier matrices, summed over the Artin zeros. Even for effective seams of equal energy and zero adjusted widths, the answer can have either sign or vanish. The main step compares an iterated restriction along a path with a pin on its last vertex. Subdivision and the polarized explicit formula then give a one-sided inequality. Positive interpolation forces equality. A second induction gives a formula on arbitrary finite graphs by summing over disjoint edges and cycles.
+\end{abstract}
+\maketitle
+\section{The three-axis question}\label{sec:one}
+In \cite{SAC}, the \src{859}{discussion following the main Riemann--Roch theorem} and the \src{9459}{end of \S13.9} ask for the part of the Euler characteristic that unary changes cannot see. We work with the individual real-width frames of that paper and take its results as inputs. This is a proposed proof for review. There is no claim of independent formal verification.
+
+Fix a common finite Galois level with group $G$. Give $Z=\R\times G$ product Haar measure $dx=dt\,dg$, with $G$ of mass one. A signed seam $p_{ij}(x)$ uses the relative label $x_i x_j^{-1}$ and units of the first vertex. Write
+\[
+ \mu(p)=\int_Z p(x)\,dx,\qquad
+ \nu(p)=\int_Z e^t p(x)\,dx .
+\]
+The balanced function $e^{t/2}p$ is real and smooth, with all derivatives decaying at some common exponential rate $>1/2$. A seam is effective if $p\ge0$. Its masses add to the two unary widths, respectively, giving the adjusted widths $w_i,w_j$. Imposing a vanishing condition of thickness $p\ge0$ adds the \emph{signed} seam $-p$. This sign matters for odd cycles.
+
+At $\xi=(\rho,\gamma)$, with $\rho$ unitary irreducible and $\gamma$ a zero ordinate of its completed Artin function, put
+\begin{equation}\label{eq:packet}
+ A_{ij}(\xi)=\int_Z e^{(1/2+i\gamma)t}p_{ij}(t,g)\rho(g)^{-1}\,dt\,dg,\qquad
+ E_{ij}=\tfrac12\sum_\xi\|A_{ij}(\xi)\|_{\hs}^2.
+\end{equation}
+Sum with the multiplicities of \cite{SAC}. Write $A(p)$ for this packet. Reversing the edge uses $p_{ji}(x^{-1})=e^t p_{ij}(x)$, hence $A_{ji}=A_{ij}^*$. A seam is null when its packet is zero. The scalar $\lambda\ge0$ is the length on the unit rectangle, equal to $1$ in the normalized section system. We compute $\chi=\sum_j(-1)^j\ell H^j$.
+
+\begin{theorem}[Triangle formula]\label{thm:triangle}
+For a three-axis frame satisfying the hypotheses of the forest formula in \cite{SAC},
+\begin{align}
+ \chi(D)&=\lambda\big(w_1w_2w_3-E_{12}w_3-E_{23}w_1-E_{13}w_2-\TT_{123}\big),\label{eq:tri}\\
+ \TT_{123}&=\sum_\xi\Rea\tr\big(A_{13}(\xi)^* A_{23}(\xi)A_{12}(\xi)\big).\label{eq:trace}
+\end{align}
+The proof in Sections~\ref{sec:inputs}--\ref{sec:triangle} uses no formula for graphs with more than three vertices.
+\end{theorem}
+
+The order in \eqref{eq:trace} follows from the inverse in \eqref{eq:packet}. Changing the initial vertex cyclically permutes the factors. Reversing the cycle takes the adjoint up to cyclic permutation. Both operations preserve the real trace. At each $\xi$, a unitary change $A_{ij}\mapsto U_j A_{ij}U_i^*$ at the vertices cancels along a path except at its endpoints. The closing edge cancels the two remaining changes. This symmetry is algebraic and requires no realization of arbitrary changes by seams.
+
+\subsection{Why energy alone is insufficient}
+The paper compares zero with $2E^{3/2}$ when the three $E_{ij}$ equal $E>0$ and the widths vanish. The following family distinguishes the actual question from a choice between those two numbers.
+
+\begin{corollary}\label{cor:sign}
+Assume $\lambda>0$. For each $E>0$ there are smooth compact effective seams with all three energies $E$, and unary data giving zero adjusted widths, for which $\chi$ is negative. Other such choices give zero and a positive value.
+\end{corollary}
+\begin{proof}
+Use seams independent of the group label. Choose a nonnegative real smooth compact bump $h$ whose Fourier transform is nonzero at a positive zeta zero ordinate. A sufficiently short interval makes this possible. Let $f=h*\widetilde h$, with $\widetilde h(t)=h(-t)$, so $f\ge0$ and $b_\gamma=\widehat f(\gamma)=|\widehat h(\gamma)|^2$. Scale $f$ to have energy $E$. On edges $12,23$ use balanced function $f$, and on $13$ use $f(t-u)$. Compensate the masses by unary changes. Only the trivial representation contributes. By \eqref{eq:tri},
+\[
+ \chi(u)=-\lambda F(u),\qquad F(u)=\sum_\gamma b_\gamma^3\cos(\gamma u).
+\]
+The series converges absolutely and uniformly by \eqref{eq:packet}. Its value at zero is positive. The symmetric interval mean of $F$ is zero since there is no zero at the real central point for the trivial type. The mean of $F^2$ is strictly positive by termwise averaging, since the coefficients are nonnegative and some diagonal term contributes. Were $F$ nonnegative everywhere, $F^2\le F(0)F$ would contradict those means. Continuity supplies a zero between opposite signs.
+\end{proof}
+
+\section{Inputs and the path operation}\label{sec:inputs}
+
+We cite \cite{SAC} by linked source locations to distinguish the hypotheses used here from the claims of this note. The exact tests check algebraic identities. A separate numerical experiment compares the local and spectral expressions.
+\subsection{Frames and restrictions}
+A twist $D$ indexes a cochain complex $R(D)$. Increases commute. For an effective cut $a$ the slot $K_aR(T)$ is the cone of $R(T-a)\to R(T)$. Write $K_L$ for iteration over a list $L$. For $\Delta_a h(D)=h(D+a)-h(D)$ we have
+\begin{equation}\label{eq:slot}
+ \prod_{a\in L}\Delta_a\chi(D)=
+     \chi\big(K_L R(D+\textstyle\sum_{a\in L}a)\big).
+\end{equation}
+In particular, the slot uses the \emph{top} twist. We use the following consequences of the \src{5695}{slot convention}, \src{5744}{inertia}, and \src{5783}{frame rules}.
+
+\begin{enumerate}
+\item At a wide twist only degree zero survives. Write $\Gamma(T)=H^0R(T)$ and $I_a(T)=\operatorname{im}(\Gamma(T-a)\to\Gamma(T))$. If all corners are wide, a slot has no positive cohomology and
+\begin{equation}\label{eq:quot}
+ H^0 K_L R(T)=\Gamma(T)\big/\textstyle\sum_{a\in L} I_a(T).
+\end{equation}
+Indeed the spectral sequence in the internal degree has one row. All objects used for lengths are in the length category by \src{5845}{finite \v Cech comparison}.
+\item A forest of compact seam cuts with at most one unary cut per component has no negative slot cohomology at \emph{any} twist, by the \src{6433}{forest bound}. In particular, all its cohomology on wide corners is in degree zero. The edges of the base twist may themselves form cycles.
+\item A guard $g$ kills the map on cohomology of a specified slot from $T-g$ to $T$. For a pair $a,b$ this implies, on wide corners of both slots,
+\begin{equation}\label{eq:guard}
+ I_g(T)\ \subseteq\ I_a(T)+I_b(T).
+\end{equation}
+This follows by passing through the source quotient in \eqref{eq:quot}. We only compose inclusions at the same top twist.
+\item For two incident compact edges, \src{5807}{Rule 4} gives a guard on their other endpoints if its thickness covers the sum wherever both edges are positive, in common units. For two disjoint compact cuts on the same pair, \src{5796}{Rule 3} gives a guard by a pin on the second endpoint subject to the \src{2491}{local costs}. A pin is a nonnegative finite choice of durations at places. Its mass is their sum weighted by local degrees as in \src{1068}{\S3.1}.
+\end{enumerate}
+
+For any fixed finite list of comparisons the required corners can be made wide by raising unary poles. We track below exactly which widths can be increased. A pair allowance in the width test depends only on the packet. At fixed level, for any $0<\eta<1/2$ there are $C,j$ such that if a packet has a balanced representative $f$, both entries of some allowance are at most
+\begin{equation}\label{eq:norm}
+ C\|f\|_{\eta,j},\qquad
+ \|f\|_{\eta,j}=\max_{0\le r\le j}\sup_{t,g}e^{\eta|t|}|\partial_t^r f(t,g)|.
+\end{equation}
+See the \src{8674}{allowance lemma}. Increase $j$ to at least two. Two integrations by parts and the fixed-level zero count bound the packet's square-sum norm by a constant times \eqref{eq:norm}. Norms tending to zero below refer to this fixed seminorm, with $j$ increased finitely if needed.
+
+\subsection{A path has a matrix at each frequency}
+Orient the path from $1$ to $k$ and use $1\to k$ for its closing edge. For two successive edges use the convolution
+\[
+ (a*b)(z)=\int_Z a(x)b(x^{-1}z)\,dx .
+\]
+The relative label on the path is $z=xy$. Since $e^t$ is multiplicative on $Z$,
+\begin{equation}\label{eq:prod}
+ \mu(a*b)=\mu(a)\mu(b),\quad \nu(a*b)=\nu(a)\nu(b),\quad
+ A(a*b)=A(b)A(a).
+\end{equation}
+Here convolution will be applied to smooth compact increments. For $r=\fullpath$ and a closing increment $c$, define
+\begin{equation}\label{eq:J}
+ J(r,c)=\mu(r)\nu(c)+\nu(r)\mu(c)
+             -\sum_\xi\Rea\tr\big(A(c)^*A(r)\big).
+\end{equation}
+This is the mixed difference of $\mu\nu-\E$ on one pair, since the factor $1/2$ in the energy cancels on polarization. For effective $r,c$ whose time supports have positive distance, the \src{8510}{polarized explicit formula} gives
+\begin{equation}\label{eq:kernel}
+ J(r,c)=\int_Z r(z)V_c(z)\,dz,\qquad
+ V_c=\sum_v\beta_v V_{v,c}.
+\end{equation}
+Here $v$ runs over the places on vertex $k$, $\beta_v$ is the place mass, and $V_{v,c}$ is the \src{8480}{kernel in \S13.4}. Only finitely many places contribute on a compact time range separated from $c$. We give the estimates needed to use this equality on a path.
+
+
+\section{Closing a path by a pin}\label{sec:pin}
+
+For a list $L$ let $\chi_L(T)=\chi(K_LR(T))$. Allow a fixed list $S$ of unary marks on distinct vertices \emph{off} the path, with no other marks for now. The case $S=\varnothing$, $k=3$ suffices for the triangle.
+
+\begin{lemma}[Recursive guard]\label{lem:tiny}
+Fix $k\ge3$, a compact time range for each path edge, and a smooth effective compact closing seam $c$. Assume the sum of the time ranges is a positive distance from $\supp_t c$. Take one nonzero smooth compact effective piece $a_i$ from each range, on a single color and with time diameter and height at most $\delta$. For all sufficiently small $\delta$ there is a pin $P$ on $k$ such that at a common sufficiently wide top $T$,
+\begin{align}
+ I_P(T)&\subseteq I_c(T)+\sum_{i=1}^{k-1} I_{a_i}(T),\label{eq:ideal}\\
+ \mass(P)&\le V_c(x_1\cdots x_{k-1})+o(1)
+          \quad(x_i\in\supp a_i).\label{eq:tiny}
+\end{align}
+The error is uniform in the pieces. Here $x_i$ denotes a relative label on edge $i$, with product taken in path order.
+\end{lemma}
+
+\begin{proof}
+Start with $g_1=a_1$. At step $j$, choose a smooth nonnegative $g_j$ on $(1,j+1)$ supported in the product color and a time interval of diameter $O_k(\delta)$ containing the sum of the first $j$ supports. At points $x,y$ where $g_{j-1}(x),a_j(y)>0$, require
+\begin{equation}\label{eq:units}
+ g_j(xy)\ \ge\ g_{j-1}(x)+e^{-t_x}a_j(y).
+\end{equation}
+One may take a bump constant on the sum of the preceding support interval and the next interval, enlarging by $\delta$ at either end. The needed height is $O(\delta)$ by induction because all partial times are bounded. The factor $e^{-t_x}$ expresses the second thickness in units of vertex $1$. Rule 4 and \eqref{eq:guard} give $I_{g_j}\subseteq I_{g_{j-1}}+I_{a_j}$. Thus $I_g\subseteq\sum I_{a_i}$ for $g=g_{k-1}$. This $g$ is a majorant on the composed labels. It need not be the convolution.
+
+The last guard $g$ and $c$ are time-separated. Apply Rule 3 to $(g,c)$ at their common endpoints. Its pin $P$ gives $I_P\subseteq I_g+I_c$. We check that the cost estimate of \src{8607}{the proof of comparison by propagation} applies uniformly to $g$. For $z=(t,b)$ in the product support, the kernels are
+\begin{align*}
+ V_{v,c}(z)&=\frac12\sum_{\sigma=\pm1}\int
+        \frac{c(y,bh_\sigma)}{|e^{-t}-\sigma e^{-y}|}\,dy
+                  &&(v\mid\infty),\\
+ V_{v,c}(z)&=l\sum_{m\ne0}e^{\min(t,t+ml)}
+       \frac{1}{|I_v|}\sum_{\alpha\in I_v\phi_v^m}c(t+ml,b\alpha)
+                  &&(v\mid q).
+\end{align*}
+Here $h_+=1$, $h_-$ is complex conjugation at $v$, $l=\log q$, $I_v$ is inertia and $\phi_v$ lifts arithmetic Frobenius. These uses of $I_v$ and $I_a(T)$ are distinct.
+
+Over infinity orient the active point of $g$ positively. Its color fixes the chart. In each red-blue test move a distance $\sqrt\delta$ from that point towards the other point. Time separation keeps the support of $c$ a fixed distance away in these coordinates. The whole first piece lies within $O(\delta)$ of the initial point and has integral $O(\delta^2)$. Its cost is $O(\delta^{3/2})$ and the other cost is at most $V_{v,c}(z)+O(\sqrt\delta)$.
+
+At a finite place only one point of $g$ lies in the active orbit for small $\delta$, by the time spacing $\log q$ and the single color. The time displacement to $c$ is nonzero. Only bounded $|m|\log q$ occur, leaving a fixed finite set of tests in $(q,m)$. The self contribution is capped at the contact with the second point and costs $O(\delta)$. All terms from $c$ are bounded by the second kernel, since capping can only lower them and no equal-time ramification term occurs. Take the supremum of the tests at each place, using zero for an empty test. Uniform continuity on the compact separated ranges permits evaluation at \emph{any} product label of the chosen pieces. Summing with the place masses proves \eqref{eq:tiny}. For each finite choice of pieces, all inclusions used here are at one top twist with every required corner wide.
+\end{proof}
+
+\begin{lemma}[The comparison step]\label{lem:compare}
+With the preceding choices, writing $L=(a_1,\ldots,a_{k-1})$, one has
+\begin{equation}\label{eq:comp}
+ \chi_{S,L,c}(T)\le \ell H^0 K_{S,L,c}R(T)
+       \le \ell H^0 K_{S,L,P}R(T)=\chi_{S,L,P}(T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The path and the off-path marks form a forest of cuts. Its slot has only degree zero at $T$ and $T-c$ when all corners are wide. Taking the last cone leaves at most degrees $-1,0$. This gives the first inequality, including the sign of the possible excess intersection. For the second, add $\sum_{a\in S,L} I_a(T)$ to both sides of \eqref{eq:ideal} and pass to quotients by \eqref{eq:quot}. The marked path with $P$ is a forest of cuts, proving the equality. This argument needs no regularity of the closed cycle.
+\end{proof}
+
+\subsection{Subdivision}
+For general smooth compact effective path increments, suppose
+\begin{equation}\label{eq:sep}
+ \operatorname{dist}\big(\supp_t a_1+\cdots+\supp_t a_{k-1},
+                                     \supp_t c\big)>0 .
+\end{equation}
+Suppose, for some constant $B\ge0$ independent of the subdivision and of translations by the path pieces, the pin side of \eqref{eq:comp} is
+\begin{equation}\label{eq:pinneeded}
+       B\,\mass(P)\prod_i\mu(a_i)
+\end{equation}
+for the small pieces. Suppose also that the mixed cycle difference on the left is unchanged by the unary increases used for wideness. Then
+\begin{equation}\label{eq:upper}
+       \Delta_{a_1}\cdots\Delta_{a_{k-1}}\Delta_c\,\chi_S(D)
+       \ \le\ B\,J(\fullpath,c).
+\end{equation}
+Indeed, partition each path increment by color and a smooth partition of unity in time, then divide into equal parts until the height bound holds. Telescope each difference using $\Delta_{u+v}h(D)=\Delta_u h(D)+\Delta_v h(D+u)$. Each resulting term is at a translated base and can be compared at the requisite wide top. Integrate \eqref{eq:tiny} against the product of its pieces. The error after summation is $o(1)B\prod_i\mu(a_i)$ with the original increments. Fubini identifies the remaining integral with \eqref{eq:kernel}. The proof used only compact increments. In particular, it required no uniform estimate on the widths needed on the path.
+
+\section{The triangle proof}\label{sec:triangle}
+
+Write $p,q,r$ for the signed seams on $12,23,13$. Put
+\[
+ \M=w_1w_2w_3-E_{12}w_3-E_{23}w_1-E_{13}w_2,\qquad
+ F=\chi-\lambda(\M-\TT_{123}).
+\]
+By \src{9459}{the cycle deletion argument}, $F$ is independent of all unary poles. It vanishes if one seam is null, by the forest formula. In the following argument a small packet means one \emph{represented} by a balanced function small in \eqref{eq:norm}. The original seam can have very large masses.
+
+\begin{lemma}[Control at a missing side]\label{lem:trianglebound}
+If one packet is small and the other two energies stay bounded, then $F$ tends to zero.
+\end{lemma}
+\begin{proof}
+Suppose the small side is $12$ and choose allowances $(u,v)$ for it tending to $(0,0)$ by \eqref{eq:norm}. Set $(w_1,w_2,w_3)=(u,v,0)$. Upper inertia on $\{1,2\}$ and lower inertia on $\{3\}$ leave only degree one, so $\chi\le0$. At $(-u,-v,0)$ the reversed tests leave only degree two, so $\chi\ge0$. Unary independence now gives
+\[
+ |\chi-\lambda\M|\le \lambda(E_{23}u+E_{13}v).
+\]
+The trace term also tends to zero since $|\TT_{123}|\le\prod_{ij}\sqrt{2E_{ij}}$ by Hilbert--Schmidt and sequence Cauchy--Schwarz.
+\end{proof}
+
+\begin{lemma}[Separated triangle increments]\label{lem:triineq}
+For smooth compact effective $a,b,c$ on $12,23,13$ satisfying \eqref{eq:sep}, at any signed base,
+\[
+                   \Delta_a\Delta_b\Delta_c F\le0 .
+\]
+\end{lemma}
+\begin{proof}
+Take $P$ on vertex $3$. The unary difference is
+$\Delta_P\chi=\lambda\mass(P)(w_1w_2-E_{12})$. Following with $\Delta_a\Delta_b$ gives $\lambda\mass(P)\mu(a)\mu(b)$ because $b$ changes only $w_2$ in this minor. This verifies \eqref{eq:pinneeded}. The mixed cycle difference of $\M$ comes only from $w_1w_2w_3$ and equals
+\[
+ \mu(a)\mu(b)\nu(c)+\nu(a)\nu(b)\mu(c).
+\]
+It is independent of unary data, as is the difference of $\chi-\lambda\M$. By trilinearity the difference of $\TT_{123}$ is the trace in \eqref{eq:J} for $a*b,c$. Thus \eqref{eq:upper} gives the claimed sign.
+\end{proof}
+
+\subsection{A one-edge completion argument}
+
+We record the last step independently, since it will also close longer cycles. All seams off the chosen cycle are fixed. We require the following two properties of a function $F$ of its $k$ signed seams.
+\begin{enumerate}
+\item[(i)] $F$ tends to zero whenever one packet has representatives tending to zero in \eqref{eq:norm} and the others have bounded representatives in that norm.
+\item[(ii)] At every signed base the full mixed difference of $F$ is nonpositive for all smooth compact effective increments satisfying \eqref{eq:sep}.
+\end{enumerate}
+\begin{lemma}[Completion]\label{lem:completion}
+Properties \textup{(i)} and \textup{(ii)} imply $F=0$.
+\end{lemma}
+\begin{proof}
+By \src{2283}{positive interpolation}, any packet of a signed seam has an effective representative supported on any prescribed right half-line, with balanced decay exponent $1$. Smooth compact truncations leave errors represented by the discarded balanced tails, tending to zero in \eqref{eq:norm}. We can use the same facts for the negative packet.
+
+Fix separated increments and their base. Let $p$ denote the base on the closing edge, $c$ its increment. Choose effective $U,V$ supported far to the right of the time sum of the path, with packets $A(p)$ and $-A(p+c)$ respectively. For compact truncations $U_N,V_N$, take three successive closing steps
+\[
+        p-U_N\ \longrightarrow\ p\ \longrightarrow\ p+c\
+                       \longrightarrow\ p+c+V_N .
+\]
+Let $D_L$ denote the product of the $k-1$ path differences. Each of the three changes of $D_LF$ is nonpositive by (ii). At both outer ends $D_LF$ tends to zero by (i) applied to its finitely many values, since the closing packets are signed tails. The fixed middle change is therefore zero. This proves equality for \emph{all} separated increments at \emph{every} signed base.
+
+Now begin at an arbitrary tuple of signed seams $p_i$. For each path edge choose a compact effective increment $a_i$ by truncating an interpolant for $-A(p_i)$ so that the packet left over has a representative of norm at most $\epsilon$. After those supports are fixed, choose the closing interpolant for the negative closing packet to the right of their time sum plus one. Truncate it sufficiently far to reach the same accuracy. The supports satisfy \eqref{eq:sep}. The cost of this last interpolation need not be uniform in $\epsilon$.
+
+In the alternating cube for the resulting mixed difference every corner except the original has at least one small packet. All other packets at such a corner are either unchanged or small. By (i), every one of those terms tends to zero. The mixed difference is exactly zero, so the original value is zero too.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:triangle}]
+Lemmas~\ref{lem:trianglebound} and \ref{lem:triineq} give (i) and (ii). Apply Lemma~\ref{lem:completion}.
+\end{proof}
+
+
+\subsection{A calibrated one-frequency family}
+There is an exact example in which the residual moves continuously between the two signed extremes. Use the \src{8887}{single-zero construction of \S13.7} of \cite{SAC} at a positive simple zeta ordinate $\gamma_0$ (one exists by \cite{PT}). For the trivial type this gives the two entries $1$ at $\pm\gamma_0$ and zero elsewhere. One may average the effective outcome over $G$ to retain just that type. Multiplying by $\sqrt E$ and translating the \emph{balanced} function on side $13$ by $u$ yields
+\begin{equation}\label{eq:phase}
+ \frac{\chi(u)}{\lambda}=-2E^{3/2}\cos(\gamma_0 u)
+          \qquad(w_1=w_2=w_3=0,\ \lambda>0).
+\end{equation}
+These seams may be noncompact. The two candidate numbers in the question occur at phases $\pi/2$ and $\pi$. Phase zero gives $-2E^{3/2}$. Replacing all three seams by their negatives changes the sign. The compact example in Corollary~\ref{cor:sign} did not need a simple zero.
+
+For label-independent seams the absolute value of the trace is at most $2\sqrt{E_{12}E_{23}E_{13}}$. Pair the positive and negative ordinates and use $\sum |abc|\le\|a\|_2\|b\|_2\|c\|_2$ on positive ordinates with repetitions. We return to the bound with group labels in Section~\ref{sec:range}.
+
+\section{Recursion on arbitrary finite graphs}\label{sec:graph}
+We now give a stronger result. Only this extension needs simultaneous control of marked diagrams under deletion. Throughout, an induced subgraph retains the \emph{original adjusted widths} on surviving vertices, including every contribution from edges to vertices removed.
+
+\subsection{Weights and recursion}
+Let $V$ be a finite set of vertices. Cover it by disjoint singletons, pairs and unoriented simple cycles of lengths at least three. Each cycle is counted once up to rotation and reversal. Assign weights
+\begin{align}
+ b(i)&=w_i,\qquad b(ij)=-E_{ij},\nonumber\\
+ b(i_1\cdots i_k)&=-\sum_\xi \Rea\tr
+       \big(A_{i_ki_1} A_{i_{k-1}i_k}\cdots A_{i_1i_2}\big),\qquad k\ge3 .
+ \label{eq:cycle}
+\end{align}
+The argument $\xi$ is suppressed in products. Absolute convergence follows by bounding each trace by the product of the Hilbert--Schmidt norms, taking two sequences in $\ell^2$ and the rest in $\ell^\infty$. The sum is multilinear over the reals and continuous in the square-sum norms. Define $Z_V$ as the sum of the weight products over covers. With $Z_\varnothing=1$ and any fixed $v\in V$ it satisfies
+\begin{equation}\label{eq:recur}
+ Z_V=w_v Z_{V-v}-\sum_{j\ne v}E_{vj}Z_{V-\{v,j\}}
+       +\sum_{\substack{C\ni v\\ |C|\ge3}}b(C)Z_{V-C}.
+\end{equation}
+Indeed a cover has one block containing $v$. The new operation is to retain the ordered matrix product on each open path and trace it when the path closes. Replacing the intermediate product by its norm would lose \eqref{eq:phase}.
+
+\begin{theorem}[Cycle expansion]\label{thm:graph}
+For every finite number of axes, under the individual frame and length hypotheses of \src{9207}{synthetic Riemann--Roch for a forest} in \cite{SAC}, one has
+\begin{equation}\label{eq:graph}
+                    \chi(D)=\lambda Z_V.
+\end{equation}
+The graph of nonnull seams may have chords and overlapping cycles. Only vertex-disjoint cycles can occur together in a summand.
+\end{theorem}
+
+\subsection{The induction state}
+Fix an ambient frame. On distinct inactive vertices take effective unary marks, one per vertex, and let $S$ denote their list. All other vertices are active, with set $V$. Inactive unary data and all seams meeting inactive vertices are arbitrary but fixed. Put
+\[
+       \lambda_S=\lambda\prod_{P\in S}\mass(P),\qquad
+       F_S=\chi_S-\lambda_S Z_V .
+\]
+We prove $F_S=0$ simultaneously for these states. The following base assertion is useful because seams touching marks need not form a forest.
+
+\begin{lemma}[Marked forest input]\label{lem:marked}
+When the active nonnull graph is a forest, $\chi_S=\lambda_S\M_V$, with $\M_V$ its weighted matching sum at the retained widths. In particular $F_S=0$.
+\end{lemma}
+\begin{proof}
+Take both paired inactive sets empty in the \src{9255}{active-diagram induction} in the proof of the forest theorem of \cite{SAC}. To spell out its use, take the shift $q=0$ there. The \src{9331}{star calculation} on $Y=K_SR$ permits arbitrary seams with an inactive endpoint. With the active seams fixed to zero, the coefficient on the unit active rectangle is the normalization of $Y$. Moving a vertex into $S$ with a mark of mass $t$ multiplies this coefficient by $t$. Indeed set the other active seams to zero except those incident with the moving vertex. The prior graph is a star. The only term depending on the width at its center in the star formula is the product of widths. Its difference is $t$ at remaining widths one, times the prior normalization. Iteration gives $\lambda_S$, also for the empty active set. The \src{9376}{leaf induction there} proves the matching formula with that normalization on $Y$. Finally all cycles in $Z_V$ have a null edge in this case.
+\end{proof}
+
+We induct first on $d=|V|$, then on the number of allowed active edges. Fix a simple graph $H$ of allowed pairs. On each other active pair allow any null seam. Prove the assertion uniformly over all such choices. This convention allows packets to become zero during the proof. For a forest use Lemma~\ref{lem:marked}. Otherwise fix a simple cycle on $W=\{1,\ldots,k\}\subseteq V$ in $H$, relabeling in cycle order. Write $O=V\setminus W$.
+
+\begin{lemma}[Unary changes and the marked path]\label{lem:unary}
+Assume the assertion for fewer active vertices. Then $F_S$ is independent of active unary poles. For a pin $P$ on $k$ and path increments $a_i$ on $(i,i+1)$,
+\begin{equation}\label{eq:marked}
+ \Delta_{a_1}\cdots\Delta_{a_{k-1}}\Delta_P\chi_S(D)
+   =\lambda_S\mass(P)\,Z_O \prod_{i=1}^{k-1}\mu(a_i).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any effective unary increase $P$ on $j\in V$, its difference is the marked slot with $j$ moved to the inactive list and the increase included at the top. The outer induction gives $\lambda_S\mass(P) Z_{V-j}$. This is also the difference of $\lambda_S Z_V$ by \eqref{eq:recur}. Signed changes follow by writing a pole as a difference of effective ones. For \eqref{eq:marked} first remove $k$. The last increment now acts only on $w_{k-1}$, by $\mu(a_{k-1})$. The singleton term deletes that vertex. Continue backwards along the path, leaving $Z_O$.
+\end{proof}
+
+\begin{lemma}[Control at a missing edge]\label{lem:bound2}
+Under both induction hypotheses, property \textup{(i)} of Lemma~\ref{lem:completion} holds for $F_S$ on the chosen cycle.
+\end{lemma}
+\begin{proof}
+Let $p$ be the small side. Choose effective seams $u_+$ and $u_-$ with packets $A(p)$ and $-A(p)$ respectively. By \src{2283}{positive interpolation} on a fixed half-line, using output rate $1$ and the small balanced representative as input, both masses of both seams tend to zero. They may be taken on $t\le0$, so the \src{6552}{one-sided forest variant} applies using \src{6268}{one-sided propagation} with the first endpoint as child.
+
+By Lemma~\ref{lem:unary} we may set the active widths to one fixed, sufficiently large value. The bounded representatives give bounded allowances by \eqref{eq:norm}. The two comparison twists $D-u_+$ and $D+u_-$ have a null seam on that side and their widths differ from the chosen ones by $o(1)$. Increase the inactive unary poles as needed over rational places disjoint from their marks. This does not change $\chi_S$ at any of the three twists. The difference is a slot containing disjoint unary cuts on the same vertex, acyclic by the Chinese remainder rule even after further cones. Thus all marked corners can be taken wide, with widths on active vertices still fixed.
+
+For the slot consisting of $S$ and either new seam, the one-sided rooted forest bound excludes negative degrees, and wideness excludes positive degrees. Its Euler characteristic is nonnegative. Consequently
+\begin{equation}\label{eq:squeeze}
+      \chi_S(D-u_+)\le\chi_S(D)\le\chi_S(D+u_-).
+\end{equation}
+The inner induction computes both outer terms since the allowed edge can be dropped. Each differs from $\lambda_S Z_V(D)$ by $o(1)$, by boundedness of the remaining widths and packet norms, continuity of \eqref{eq:cycle}, and finiteness of the cover sum. This proves the assertion without assuming that $\chi_S$ is continuous in the original seam masses.
+\end{proof}
+
+\begin{lemma}[Cycle differences of the cover sum]\label{lem:pol}
+For $r=\fullpath$ and closing increment $c$ on $1k$,
+\begin{equation}\label{eq:poly}
+ \Delta_{a_1}\cdots\Delta_{a_{k-1}}\Delta_c Z_V=Z_O J(r,c).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A cover term survives only if it depends on every changed edge. A singleton in $W$ can absorb at most one difference since its weight is linear. A pair touching $W$ absorbs at most one distinct edge difference if both endpoints lie in $W$, and none otherwise. A cycle block meeting $W$ in $s>0$ vertices, other than the chosen cycle, contains at most $s-1$ of the changed edges. Indeed these form a proper subgraph of the chosen cycle and hence a forest on those $s$ vertices. Thus to absorb $k$ differences one needs all singletons on $W$ or the chosen cycle. On the singletons the two assignments of edges to endpoints give $\mu(r)\nu(c)+\nu(r)\mu(c)$. The cycle block gives the negative trace by \eqref{eq:prod}. Both leave the same $Z_O$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph}]
+Fix the outside widths large enough for all allowances there, with slack, and so $Z_O>0$. This is possible because along equal large widths its leading term is their product. For $O=\varnothing$ take $Z_O=1$. The chosen widths stay fixed for every subdivision. Indeed all new increments, guards and the pin use only vertices in $W$. Every seam with an endpoint outside $W$ stays fixed. Fix its allowances once. We may raise the widths on $W$ as much as each comparison requires. We may raise the inactive vertices disjointly from their marks as in \eqref{eq:squeeze}.
+
+By Lemmas~\ref{lem:unary} and \ref{lem:pol}, the full mixed cycle difference of $\chi_S$ is invariant under those increases. The same is true after translating by earlier path pieces. Formula \eqref{eq:marked} supplies \eqref{eq:pinneeded} with $B=\lambda_S Z_O\ge0$. Applying \eqref{eq:upper} and subtracting $\lambda_S$ times \eqref{eq:poly} proves property (ii) for $F_S$ at all separated increments. Since $F_S$ is unary independent, it holds for arbitrary initial widths. Lemma~\ref{lem:bound2} and completion now prove $F_S=0$. This finishes both inductions. Take $S=\varnothing$.
+\end{proof}
+
+
+\section{Sharp range and checks}\label{sec:range}
+\subsection{A fourth-moment test using four vertices}
+Use the normalized arithmetic system, which supplies frames at every finite number of vertices by \src{22892}{the construction in \S35} of \cite{SAC}. The argument below only needs a four-axis frame with positive normalization for these packets.
+
+\begin{corollary}[Sharp range]\label{cor:range}
+In the normalized system, at fixed nonnegative energies the possible values of $\chi-\M$ on a triangle are exactly
+\[
+ [-2\sqrt{E_{12}E_{23}E_{13}},\ 2\sqrt{E_{12}E_{23}E_{13}}].
+\]
+Effective seams suffice to realize every value. The interval scales by $\lambda$ in a frame with the same packet data.
+\end{corollary}
+\begin{proof}
+On a square with bipartition $2+2$, use the same seam $p$ on each cross edge directed from left to right and zero on the two other pairs. Set all widths to zero. The two sides are independent, so inertia forces concentration in degree two. There are two perfect matchings and one four-cycle. Theorem~\ref{thm:graph} and nonnegativity imply
+\begin{equation}\label{eq:four}
+       \sum_\xi \tr\big((A(p)^* A(p))^2\big)\le 2\E(p)^2 .
+\end{equation}
+Write $A=A_{12}$, $B=A_{23}$, $C=A_{13}$. Hilbert--Schmidt Cauchy--Schwarz on the direct sum and \eqref{eq:four} give
+\[
+ \sum_\xi\|BA\|_{\hs}^2
+   =\sum_\xi\tr(B^*B\,AA^*)\le 2E_{23}E_{12}.
+\]
+Pair against $C$, whose squared norm is $2E_{13}$. This proves the bound. For attainment, give the three isolated packets in \eqref{eq:phase} amplitudes $\sqrt{E_{ij}}$ and vary the phase. A zero amplitude simply removes the corresponding edge.
+\end{proof}
+
+
+\subsection{A determinant with the packet data retained}
+There is a compact alternative to enumerating covers. Work in the commutative ring $\C[x_i:i\in V]/(x_i^2:i\in V)$. For each $\xi=(\rho,\gamma)$ form a block matrix $B_\xi$ with zero diagonal and $(j,i)$ block $A_{ij}(\xi)$. Thus $B_\xi$ is Hermitian. Set $X_\xi=\operatorname{diag}(x_i I_{\dim\rho})$.
+\begin{prop}\label{prop:generator}
+With square roots expanded at constant term one,
+\[
+ Z_V=\left[\prod_{i\in V} x_i\right]\!
+     \exp\!\left(\sum_i w_i x_i\right)
+     \prod_\xi\det(I-X_\xi B_\xi)^{1/2}.
+\]
+\end{prop}
+\begin{proof}
+The logarithm of each determinant factor is
+$-\tfrac12\sum_{m=2}^{|V|}\tr((X_\xi B_\xi)^m)/m$.
+The linear term vanishes by the zero diagonal. Terms with repeated vertices vanish because $x_i^2=0$. The $m$ choices of starting point cancel $1/m$. For $m=2$ one orientation survives, with weight $-\|A_{ij}\|_{\hs}^2/2$. For $m\ge3$ the two orientations have conjugate traces, giving the negative real trace once. Every coefficient in the log is absolutely summable over $\xi$ by the same bound as in \eqref{eq:cycle}. Exponentiation forms unordered disjoint blocks with unit multiplicity. The singleton terms come from the width exponential, proving the formula.
+\end{proof}
+
+This identity also clarifies the distinction between a scalar determinant and a family of determinants. The scalar matrix of square roots of energies retains the two-step returns. Closing a longer path requires the ordered product at a common frequency.
+\subsection{What the recursion contributes}
+In the recursive tensor project \cite{ATG} a path test tracks earlier symmetry reductions through repeated compositions. Here the transferable idea is to keep the data of the open ends until the final contraction. The operation \eqref{eq:prod} comes from the arithmetic Fourier convention. The new proof steps proposed here are the path comparison, the closing-edge completion, and the marked induction. We use \emph{recursive SAC} for this method of computing Euler characteristics. No new cohomology functor or general lifting theorem is assumed.
+
+To check \eqref{eq:recur}, sum over permutations. Weight a fixed point by $w_i$ and any directed cycle of length at least two by
+\[
+              -\tfrac12\sum_\xi\Rea\tr(A_{i_ki_1}\cdots A_{i_1i_2}).
+\]
+A transposition has only one orientation and contributes $-E_{ij}$. Longer cycles occur in two orientations of equal real trace. This explains why an extra factor of two in \eqref{eq:trace} would be incorrect.
+
+\subsection{Scope of the evidence}
+The companion \texttt{check.py} compares both computations, tests differences on graphs with chords, and checks convolution, basis changes and orientation. These exact tests do not construct arithmetic sections or prove \eqref{eq:comp} and Lemma~\ref{lem:completion}. Sections~\ref{sec:one}--\ref{sec:triangle} can be checked independently of the marked induction.
+
+
+\appendix
+\section{A numerical diagnostic for the path comparison}
+\label{app:num}
+Use the trivial Galois type. With $d=0.126$ choose the even function
+\[
+ f(t)=c_d\begin{cases}
+       \exp\!\left(-2/(1-(t/d)^2)\right),& |t|<d,\\
+       0,& |t|\ge d,
+      \end{cases}
+ \qquad \int_{\R} f(t)\,dt=1.
+\]
+Take the balanced inputs $f,f,f(\,\cdot-L)$ with $L=\log 2$. Here $3d<\log(3/2)$, so the path and closing supports are separated and the sole finite displacement is $\log 2$. Writing $M=\int f(t)\cosh(t/2)\,dt$ and $u=L+z-x-y$, the two expressions for \eqref{eq:J} become
+\begin{align*}
+ J_{\rm loc}&=\int_{\R^3}\frac{e^{-u/2} f(x)f(y)f(z)}{1-e^{-2u}}\,dx\,dy\,dz
+         +L e^{-L/2}\int_{\R^2} f(x)f(y)f(x+y)\,dx\,dy,\\
+ J_{\rm spec}&=2M^3\cosh(L/2)-
+            2\sum_{\gamma>0}\widehat f(\gamma)^3\cos(\gamma L).
+\end{align*}
+The first integrand comes from averaging the two archimedean signs. The second equality pairs conjugate zeros. The program \texttt{spectral.py} recomputes the ordinates with \texttt{mpmath}. Using 128 Gauss--Legendre nodes per variable gave $0.951179636135$ at infinity and $2.557294595614$ at the prime two.
+\begin{center}
+\begin{tabular}{@{}rcc@{}}
+\toprule
+Positive zeros used & Truncated $J_{\rm spec}$ & Difference from $J_{\rm loc}$\\
+\midrule
+40  & $3.508474274456$ & $+4.27\cdot 10^{-8}$ \\
+80  & $3.508474230642$ & $-1.11\cdot 10^{-9}$ \\
+160 & $3.508474231748$ & $-1.01\cdot 10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These differences have no certified error bounds. The test checks the normalization of an input identity and supplies no independent measurement of $\chi$.
+
+\begin{thebibliography}{99}
+\bibitem{SAC}
+OpenAI, \emph{Synthetic arithmetic cohomology I. Construction and Riemann--Roch}, 25 December 2026, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{manuscript}, commit \texttt{0364b3e}. Linked locations in the text point to this edition's \src{1}{source}. The source map in the accompanying repository records the inputs by line range.
+
+\bibitem{PT}
+D. J. Platt and T. S. Trudgian, \emph{The Riemann hypothesis is true up to $3\cdot10^{12}$}, Bull. Lond. Math. Soc. \textbf{53} (2021), \href{https://doi.org/10.1112/blms.12460}{doi:10.1112/blms.12460}. Used only to choose one simple zero.
+
+\bibitem{ATG}
+MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/8ec6dceb8abcea4715de3ac73f9a7f43749d1921/papers/recursive-atg/Crossing-cancellation.pdf}{\emph{When tensor crossings cancel}}, Recursive arithmetic tensor geometry, Note 13, 21 December 2026. Methodological background.
+\end{thebibliography}
+\end{document}

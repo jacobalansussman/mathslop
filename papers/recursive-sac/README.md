@@ -1,0 +1,41 @@
+# Recursive SAC · The triangle term in synthetic arithmetic Riemann–Roch
+
+**AI-assisted proof draft for independent review · 27 December 2026 · v1**
+
+[Paper](Triangle.pdf) · [LaTeX](Triangle.tex) · [Proof audit and source map](Audit.md) · [Exact checks](check.py) · [Numerical diagnostic](spectral.py)
+
+OpenAI's [question](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L9459-L9486) concerns the Euler characteristic of a three-axis complex after the width terms have been removed. It asks about an existing cohomology construction. The note uses that construction throughout.
+
+The proposed answer in the unit normalization is
+
+$$
+\chi=w_1w_2w_3-E_{12}w_3-E_{23}w_1-E_{13}w_2
+-\sum_\xi\operatorname{Re}\operatorname{tr}(A_{13}(\xi)^*A_{23}(\xi)A_{12}(\xi)).
+$$
+
+The matrices are the Fourier packets of the **signed** seams at a common Artin zero, counted with the source multiplicities. An effective vanishing condition enters the divisor with a minus sign. The three energies only record squared norms. The trace records how the three maps compose.
+
+## The equal-energy test
+
+For three equal energies $E$ at zero adjusted widths, the draft predicts the full interval $[-2E^{3/2},2E^{3/2}]$. Translating one balanced seam in a single conjugate frequency pair yields $-2E^{3/2}\cos(\gamma u)$. Even smooth compact effective examples allow both signs and zero. The exact endpoint construction allows noncompact support.
+
+## Reading order
+
+1. **Theorem 1.1 and Sections 1–4** address the three-axis question directly. Lemma 3.1 composes guards along a path. Lemma 3.2 bounds the possible contribution in degree minus one. Lemma 4.3 turns the inequality into equality using positive interpolation.
+2. **Section 5** gives a proposed extension to all finite graphs. The recursion keeps ordered matrices at open ends. Closing a path takes a trace, and the remaining vertices carry their original adjusted widths.
+3. **Section 6** gives the sharp bound using a square, and a generating formula in commuting square-zero variables. The independent algebra tests and Appendix A address conventions and numerical consistency.
+
+The [recursive ATG series](../recursive-atg/) motivated tracking information through compositions. The arithmetic inputs are the cited results of OpenAI. This draft introduces a recursive calculation inside that theory. It has not been peer reviewed or formalized in Lean. The tests do not compute the original cohomology groups.
+
+## Reproduction
+
+Use Python 3.10 or newer. The first command uses only the standard library. The second needs NumPy and mpmath, tested with 2.3.5 and 1.3.0. It computes 160 zeta ordinates locally. Build the paper with a current TeX Live installation including the AMS classes and Latin Modern.
+
+~~~sh
+python3 check.py
+python3 spectral.py
+pdflatex -halt-on-error -no-shell-escape Triangle.tex
+pdflatex -halt-on-error -no-shell-escape Triangle.tex
+~~~
+
+The outputs are [checks.txt](checks.txt) and [spectral.txt](spectral.txt). The last digits in the numerical check may vary.

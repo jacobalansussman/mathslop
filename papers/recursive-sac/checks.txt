@@ -1,0 +1,8 @@
+cover/permutation and vertex symmetry: 36
+unary deletion: 126
+cycle and marked path differences: 30 30
+instances detecting a reversed open product: 26
+inverse Fourier order on S3 (counting measure): 100, wrong order detected: 96
+square identity (formal data, no arithmetic positivity assumed): 80
+phase identity via rational rotations: 41
+All algebra checks passed.
