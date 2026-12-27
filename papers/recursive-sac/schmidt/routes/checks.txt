@@ -1,0 +1,10 @@
+four minima s,n,h 4 2 16
+four minima s,n,h 12 2 16
+four minima s,n,h 18 3 81
+three minima 16 4 4 4 delta 1
+opposite minima 4 16 16 4 delta 1/4
+rounding inequalities and 12-to-9 restriction passed
+minimal factorizations 197 nonzero losses 53 invertible targets 139
+q=2, n=16, ranks over F_1009 {'AB': 256, 'AC': 256, 'AE': 256, 'AF': 256, 'DB': 256, 'DC': 256, 'DE': 256, 'DF': 256, 'ABE': 128, 'ABF': 128, 'ACE': 128, 'ACF': 128, 'AD': 256, 'BC': 256, 'EF': 256, 'ABC': 4096}
+delta 1/16 four comparisons 4 4 4 4
+rational bounds q=2,...,100 passed

@@ -1,6 +1,6 @@
 # Recursive arithmetic tensor geometry
 
-**Six-party Schmidt ranks** · [Collected edition and individual papers](schmidt/) · [PDF](schmidt/Schmidt-ranks.pdf) · [LaTeX source](schmidt/Schmidt-ranks-source.zip). [Note 55](schmidt/Returns.pdf) extends the collection. Notes 30–55 address the seven-term inequality. The unrestricted exponent-four case remains open in these drafts.
+**Six-party Schmidt ranks** · [Collected edition and individual papers](schmidt/) · [PDF](schmidt/Schmidt-ranks.pdf) · [LaTeX source](schmidt/Schmidt-ranks-source.zip). [Note 55](schmidt/Returns.pdf) and [Note 56](schmidt/Routes.pdf) extend the collection. Notes 30–56 address the seven-term inequality. The unrestricted exponent-four case remains open in these drafts.
 
 These notes explore when many local parity checks can be replaced by a short, deterministic proof. Start with the latest note for the current results or follow the development in order. Each archive contains the finite checks for its PDF and a README with instructions.
 
@@ -64,3 +64,4 @@ See also [The Geometry of Mathematical Representations](../geometry-of-represent
 | 53 | [Two overlapping operators and the square-root bound for tensor filtrations](Pairs.pdf) | Proves (F) for invertible equivariant sums on irreducible factors in any dimension. Proves (H) in that family for full AD rank, AD rank through eleven, either maximal flag cost, or cancellation of the shared maps. | [Source and checks](Pairs-checks.zip) |
 | 54 | [Singlet contraction and a six-party Schmidt-rank inequality](Singlets.pdf) | Version 2 proves exponent four for positionwise equivariant qubit operators when one nonzero singlet contraction is symmetric in positions. Includes singular targets, joint interactions and arbitrary AD rank. | [Source and checks](Singlets-checks.zip) |
 | 55 | [Pair symmetry and ordered traces for six-party Schmidt ranks](Returns.pdf) | Reduces the unrestricted problem to three pair swaps and disproves a subexponential bound on normalized flag overlap. Includes a first-derivative bound. The original exponent remains open. | [Source and checks](Returns-checks.zip) |
+| 56 | [Intermediate spaces and equality cases for six-party Schmidt ranks](Routes.pdf) | Proves the seven-term inequality when one triple rank is minimal in the balanced invertible format. Reduces any violation to maximal ranks on eight pairs. Includes a sharp family of failures of four sufficient local comparisons. | [Source and checks](Routes-checks.zip) |

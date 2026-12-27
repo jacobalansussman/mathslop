@@ -7,7 +7,15 @@
 - [Returns-checks.zip](https://github.com/jacobalansussman/mathslop/raw/main/papers/recursive-atg/Returns-checks.zip) contains both papers, their LaTeX sources, the shared style, and the exact checks.
 - [The earlier collection](https://github.com/jacobalansussman/mathslop/tree/main/papers/recursive-atg/schmidt) contains Notes 30–54.
 
-## What is established
+## Intermediate spaces of triple cuts · Note 56
+
+[Paper](../../recursive-atg/schmidt/Routes.pdf) · [LaTeX](../../recursive-atg/schmidt/Routes.tex) · [Code and output](routes/) · [Review ZIP](../../recursive-atg/Routes-checks.zip)
+
+Factor the $BDE$ versus $ACF$ matrix through a space $L$ of its exact rank. After moving $E$ across the cut, the new rank is the input image dimension minus its intersection with the next kernel. Section 3 computes that intersection with repeated ordered projections and gives two sufficient subspace tests. The trace at the first step depends only on two partial traces on $L$.
+
+Theorem 9 gives a warning for using this method in other problems. Even the limiting intersections can exceed their individual thresholds on every power and for every choice of inner products. All four tests can miss by unbounded factors at once on a family approaching equality in the original inequality. The unresolved step is to use the common tensor linking the four factorizations.
+
+## What is established in Note 55
 
 The question remains whether every nonzero tensor on six finite-dimensional sites satisfies
 

@@ -10,6 +10,12 @@ $$
 r_{ABC}^4 \le r_{AD} r_{BC} r_{EF} r_{ABE} r_{ABF} r_{ACE} r_{ACF}.
 $$
 
+### Note 56 · Intermediate spaces and equality cases
+
+[Routes.pdf](Routes.pdf) · [Routes.tex](Routes.tex) · [Review ZIP](../Routes-checks.zip) · [Exact checks](../../recursive-sac/schmidt/routes/)
+
+For an invertible target in dimensions $(s,n,n,s,n,n)$, one of the four triple ranks equaling $s$ suffices. If all four equal $s$, separate changes of basis give five independent wires. For the general problem one may assume $r_{IJ}=sn$ when $I$ is $A$ or $D$ and $J$ is $B,C,E$ or $F$. The rank $r_{AD}$ is still free. Section 6 shows why four local comparisons alone can fail even close to equality.
+
 ### Note 55 · After the collected edition
 
 [Returns.pdf](Returns.pdf) · [Returns.tex](Returns.tex) · [Review ZIP](../Returns-checks.zip) · [Recursive SAC methods and tests](../../recursive-sac/schmidt/)
