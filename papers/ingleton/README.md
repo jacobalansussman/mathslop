@@ -6,11 +6,13 @@ $$
 M=\sup_{H(ABCD)>0}\frac{I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D)}{H(ABCD)}.
 $$
 
+**Correction, 27 December.** The [replacement proof and certificates](ColumnLoss/) correct a missing term in the archived history argument. Use that proof for every application of the nine-column bound, including the recursive upper bound. The old combined transition is withdrawn.
+
 **The exact value remains open in this work.** The current drafts give
 
 $$
-0.11168443305 < M < \frac{110129091241757235941393826195924299}{750233638266245954198479160361844170}
-<0.146793059687727.
+0.11168443305 < M \le \frac{432107668538204332251338463573}{2943651896491993647161785843222}
+<0.146793059686560.
 $$
 
 These are AI-assisted research drafts for review. The original archival PDFs retain their drafting labels, including “private” on earlier copies. They are released here by authorization. Earlier bounds in the historical material are superseded by the current pair. No priority or peer review is claimed.
@@ -20,7 +22,7 @@ These are AI-assisted research drafts for review. The original archival PDFs ret
 | Paper | Result | Source |
 | --- | --- | --- |
 | [Overlapping conditional copies](SixCycle/SixCycle.pdf) | Cuts off the full old optimum at 5/34. Classifies all 64 overlap choices in one fixed three-table relaxation. Exactly the 16 sharing both endpoints improve its optimum. | [TeX](SixCycle/SixCycle.tex) |
-| [Recursive bound](RecursiveBound/RecursiveBound.pdf) | Upper bound for all finite alphabets. A record survives a change of experiment. A discounted sum carries the resulting inequality through arbitrarily many stages. | [TeX](RecursiveBound/RecursiveBound.tex) |
+| [Recursive bound](RecursiveBound/RecursiveBound.pdf) | Use with the [corrected history argument](ColumnLoss/). A record survives a change of experiment. A discounted sum carries the resulting inequality through arbitrarily many stages. | [TeX](RecursiveBound/RecursiveBound.tex) |
 | [Lattice switches](LatticeSwitches/LatticeSwitches.pdf) | Constructive lower bound via an average argument and finite-law approximation. | [TeX](LatticeSwitches/LatticeSwitches.tex) |
 | [Stability trees](StabilityTrees/StabilityTrees.pdf) | Stability inequalities with explicit arithmetic checks. | [TeX](StabilityTrees/StabilityTrees.tex) |
 | [Output entropy](OutputEntropy/OutputEntropy.pdf) | Refinements with a penalty for one output. | [TeX](OutputEntropy/OutputEntropy.tex) |
