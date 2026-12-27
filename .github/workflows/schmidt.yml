@@ -6,7 +6,6 @@ permissions:
   contents: read
 jobs:
   lean:
-    if: ${{ !contains(github.event.head_commit.message, '[platform only]') }}
     runs-on: ubuntu-22.04
     timeout-minutes: 32
     steps:
@@ -25,7 +24,6 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           bash verify.sh
   prove2me:
-    if: ${{ !contains(github.event.head_commit.message, '[comparator only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -37,3 +35,23 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y elan
           bash stage-prove2me.sh "$RUNNER_TEMP/proof"
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check Lean source layout, metadata schema and exact publication artifacts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-jsonschema
+          mkdir -p scripts
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/PalomarRegistry/PalomarTemplate/40509cb5b9a2721d6b662ad4f44dcb59e1b7d3b6/scripts/check-lean-sources.py -o scripts/check-lean-sources.py
+          python3 scripts/check-lean-sources.py
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json -o "$RUNNER_TEMP/schema.json"
+          base=https://raw.githubusercontent.com/jacobalansussman/mathslop/d66187b0a7eda9534fe4966c82c803ae4a72a04f/papers/recursive-atg/schmidt/publication
+          for file in main.tex Schmidt-ranks.pdf Schmidt-Hexagon.zip Schmidt-Prove2Me.zip; do
+            curl -fsSL --retry 3 "$base/$file" -o "$RUNNER_TEMP/$file"
+          done
+          /usr/bin/python3 archive-check.py "$RUNNER_TEMP"

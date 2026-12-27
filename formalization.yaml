@@ -1,0 +1,144 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Rank transfer in two orders of contraction",
+    "description": "Two compositions use repeated copies of the same finite-dimensional linear map. The number of dimensions lost in one composition is bounded by the unused intermediate dimension in the other, with the two spectator multiplicities accounted for. At full rank this determines the alternate rank exactly after an arbitrary linear reshaping. A separate numerical lemma bounds the smaller of two local comparisons in the full-pair case.",
+    "authors": [
+      "Jacob A. Sussman"
+    ],
+    "license": "NOASSERTION",
+    "responsible_maintainers": [
+      "Jacob A. Sussman"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.RA",
+      "quant-ph"
+    ],
+    "msc2020": [
+      "15A03",
+      "15A69"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Intermediate spaces and sharp local bounds for six-party Schmidt ranks",
+      "authors": [
+        "Jacob A. Sussman"
+      ],
+      "type": "research manuscript",
+      "location": "https://github.com/jacobalansussman/mathslop/blob/6076d6da12be3b13ee9f5b1376de99f7317c0af4/main.tex",
+      "relationship": "formalizes",
+      "note": "Section 3 and the final numerical estimate of Theorem 9. The scope below describes exactly which steps are treated."
+    },
+    {
+      "title": "Intermediate spaces and equality cases for six-party Schmidt ranks",
+      "type": "research note",
+      "location": "https://github.com/jacobalansussman/mathslop/blob/a85de6ef34d9f00d0a73cbb67b6bebf7b1774fcb/papers/recursive-atg/schmidt/Routes.tex",
+      "relationship": "background",
+      "note": "Earlier MathSlop Note 56, including the original loss calculation."
+    }
+  ],
+  "related_formalizations": [],
+  "status": {
+    "scope": "Finite-dimensional operator statements and a numerical consequence only. No tensor flattening API, normal form classification, simultaneous perturbation construction, or proof of the unrestricted exponent-four conjecture is supplied.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI ChatGPT (GPT-6 family)"
+        ],
+        "framework": "Codex",
+        "tool_setup": "The agent wrote the statements, proofs, checks, and supporting text. The project uses Mathlib, Lean tactics including omega and ring, and GitHub Actions.",
+        "cost": {
+          "wall_time": "Single interactive research session",
+          "spend_usd": "not tracked",
+          "hardware": "Hosted GitHub Actions Linux runners"
+        },
+        "prompting_notes": "Prepare the Schmidt-rank research for mechanical verification and publication, identify overlap with previous work, and delimit the formal claim."
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "Jacob A. Sussman directed the mathematical project and requested the formalization. ChatGPT produced the Lean implementation and the accompanying manuscript draft. No independent human proof audit is represented."
+  },
+  "fidelity": {
+    "divergences": "The formal statements generalize the reshaping to any linear equivalence and treat the two input maps abstractly. The mathematical identification with the six-party tensor and the broader implications in the paper are not formalized."
+  },
+  "review": {
+    "status": "self-assessed",
+    "reviewers": [],
+    "notes": "Machine replay and comparison against the manuscript by the drafting agent. No independent peer review or registry decision is claimed."
+  },
+  "alignment": {
+    "namespace": "SchmidtRoutes",
+    "statements": [
+      {
+        "lean": "SchmidtRoutes.loss",
+        "module": "Solution",
+        "source": "Section 3, image and kernel calculation",
+        "status": "proved",
+        "note": "The first map is arbitrary. Its image can have smaller dimension than the intermediate space."
+      },
+      {
+        "lean": "SchmidtRoutes.kernelCopies",
+        "module": "Solution",
+        "source": "Rank transfer, proof",
+        "status": "proved",
+        "note": "The kernel of a coordinatewise map is the product of the individual kernels."
+      },
+      {
+        "lean": "SchmidtRoutes.twoOrders",
+        "module": "Solution",
+        "source": "Rank transfer, general formulation",
+        "status": "proved",
+        "note": "The result is stated as an inequality without division, including zero spectator counts."
+      },
+      {
+        "lean": "SchmidtRoutes.saturation",
+        "module": "Solution",
+        "source": "Rank transfer at equality",
+        "status": "proved",
+        "note": "Nonemptiness of the first index set is explicit."
+      },
+      {
+        "lean": "SchmidtRoutes.reshapedRank",
+        "module": "Solution",
+        "source": "Section 3, reshaping",
+        "status": "proved",
+        "note": "The coordinate shuffle may be any linear equivalence."
+      },
+      {
+        "lean": "SchmidtRoutes.routeBound",
+        "module": "Solution",
+        "source": "Rank transfer, displayed estimate",
+        "status": "proved",
+        "note": "Use the source identification of the two flattenings to interpret the abstract maps."
+      },
+      {
+        "lean": "SchmidtRoutes.oneMinimum",
+        "module": "Solution",
+        "source": "Section 3, full intermediate case",
+        "status": "proved",
+        "note": "The alternate rank formula is formal. The tensor specialization and the implication for the seven-term inequality are informal."
+      },
+      {
+        "lean": "SchmidtRoutes.sharpBound",
+        "module": "Solution",
+        "source": "Theorem 9, final disjoint products",
+        "status": "proved",
+        "note": "This is the numerical step with the product threshold assumed. The family of tensors is outside its scope."
+      }
+    ]
+  },
+  "acknowledgements": "Lean, Mathlib, the Palomar template, and the Prove2Me extraction scripts."
+}
