@@ -1,0 +1,148 @@
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,geometry}
+\geometry{textwidth=6.10in,textheight=8.85in,centering,headsep=17pt,headheight=14pt}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Closing a path of probability kernels in a conditional resampling experiment},pdfsubject={Information theory}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\bh}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\EX}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Bzero}{B_0}
+\newcommand{\La}{\Lambda}
+\newcommand{\indc}{\mathbf 1}
+\newcommand{\pc}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cmi}[3]{I(#1;#2\mid #3)}
+\newcommand{\iu}[2]{I(#1;#2)}
+\allowdisplaybreaks[1]
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\title[Closing a path of probability kernels]{Closing a path of probability kernels in a conditional resampling experiment}
+\date{December 27, 2026}
+\thanks{AI-assisted research draft for independent review. The accompanying exact checks verify the calculations. The analytic arguments are separate.}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\tc}{\operatorname{TC}}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\begin{abstract}
+In a recursive conditional resampling problem, the cost of dropping a column contains its mutual information with all retained columns after conditioning on the history. We compare this cost with the two pairwise readings of the retired column. Closing the two readings through the joint law of their endpoints gives a signed trace correction. Optimizing the edge matrices gives the exact lower bound implied by a cycle of pair marginals, including at the boundary of the probability simplex. A binary example has identical pairwise mutual informations for two laws with unequal joint costs.
+\end{abstract}
+\maketitle
+
+\section{Which information survives a composition?}
+The recursive SAC triangle manuscript \cite{triangle} tracks ordered maps on a path and takes a trace on closing the path. Our setting is finite probability. The transferable operation is to keep the two open ends until a third marginal identifies how they are coupled. The matrices below are normalized probability tables. The proofs use elementary relative entropy and linear algebra. They require no arithmetic Riemann--Roch theorem, and establish no comparison between Shannon entropy and arithmetic cohomology. We describe the connection explicitly since the two settings use different signs, normalizations and notions of size.
+
+All logarithms here are natural. Conditional assertions apply first on each fibre of positive mass, followed by averaging. For finite $C,X,Y$, let $p$ denote their law and let $q=p_Cp_{XY}$. We seek to bound
+\[
+ L=I(C;XY)=D(p\Vert q).
+\]
+This quantity occurs when $C$ is the retired column in \cite{history}, and $X,Y$ are two remaining columns. Keeping the three pair laws is stronger than keeping the three pair entropies.
+
+For letters $U,V$ let $s_U$ be the column vector with entries $\sqrt{p_U(u)}$, with zero-mass letters removed. Write
+\[
+ M_{UV}(u,v)=\frac{p_{UV}(u,v)}{\sqrt{p_U(u)p_V(v)}},\qquad
+ D_{UV}=M_{UV}-s_Us_V^{\mathsf T}.
+\]
+The direction of each map is specified by the order of its indices. Reversal takes a transpose.
+\begin{theorem}\label{cycle}
+The triangle of readings satisfies
+\begin{equation}\label{triangle}
+ L\ge I(C;X)+I(C;Y)
+ -\log\big(1+\tr(D_{CX}D_{XY}D_{YC})\big).
+\end{equation}
+The logarithm has a strictly positive argument. In fact the difference between the two sides is the relative entropy of $p$ from the normalized product of its three pair laws divided by the product of its three one-letter laws.
+\end{theorem}
+\begin{proof}
+For any nonnegative function $F$ positive on the support of $p$, with $Z=\mathbb E_q F>0$, the identity
+\begin{equation}\label{gibbs}
+ D(p\Vert q)=\mathbb E_p\log F-\log Z+D(p\Vert qF/Z)
+\end{equation}
+follows by expanding logarithms. Take
+\[
+ F(c,x,y)=\frac{p_{CX}(c,x)}{p_C(c)p_X(x)}
+          \frac{p_{YC}(y,c)}{p_Y(y)p_C(c)}.
+\]
+Then $Z=\tr(M_{CX}M_{XY}M_{YC})$. The relations $D_{UV}s_V=0$ and $s_U^{\mathsf T}D_{UV}=0$ eliminate all mixed products, leaving one plus the trace in \eqref{triangle}. The normalized measure in \eqref{gibbs} has exactly the indicated density. Since every supported triple contributes positively, $Z>0$.
+\end{proof}
+If the centered trace is negative, the bound exceeds the sum of the two individual readings. If it is positive, the same subtraction accounts for overlap. One can always retain the separate bounds $L\ge I(C;X),I(C;Y)$ as well.
+
+\section{A cycle of arbitrary length}
+Let $X_1,\ldots,X_m$, $m\ge3$, have law $p$ with prescribed adjacent pairs including $X_m X_1$. Let $p_i$ be the singleton laws, $\mu=\prod_i p_i$ and put $X_{m+1}=X_1$. For real edge functions $f_i$ form the matrices
+\[
+ K_i(x_i,x_{i+1})=
+ \sqrt{p_i(x_i)p_{i+1}(x_{i+1})}\exp f_i(x_i,x_{i+1}).
+\]
+The open path calculation starts at $K_1$ and successively multiplies on the right by $K_2,\ldots,K_m$. Summing the last diagonal gives
+\[
+ Z(f)=\tr(K_1\cdots K_m)=\mathbb E_\mu\exp\Big(\sum_i f_i\Big).
+\]
+The product rule follows by summing out one internal position at a time. No independence of the observed adjacent pairs is required.
+
+\begin{theorem}\label{opt}
+Let $\mathcal P$ be the set of all joint laws with the given cycle of pair marginals. Then
+\begin{equation}\label{dual}
+ \min_{r\in\mathcal P}\tc_r(X_1,\ldots,X_m)
+ =\sup_{f_1,\ldots,f_m}\left\{
+ \sum_i\mathbb E_p f_i-\log\tr(K_1\cdots K_m)\right\}.
+\end{equation}
+The left side uses $\tc_r=D(r\Vert\prod_i r_i)$. For $m=3$, subtracting $I(X;Y)$ from \eqref{dual} gives the best lower bound on $I(C;XY)$ determined solely by the three pair laws.
+\end{theorem}
+\begin{proof}
+Every feasible law has the same singletons and the same expectations of the edge functions. Apply \eqref{gibbs} with reference $\mu$ to prove one inequality. If a strictly positive feasible law exists, a minimizer $r_*$ is positive. Indeed mixing a zero entry toward that law gives right derivative $-\infty$ for the relative entropy. The first variation of $D(r\Vert\mu)$ at $r_*$ is zero on the kernel of the pair-marginal map. Its gradient therefore belongs to the range of the transpose of that map. In coordinates this gives
+\[
+ 1+\log(r_*/\mu)=\sum_i f_i(X_i,X_{i+1}).
+\]
+The constant is absorbed by normalization and equality follows.
+
+For the boundary case mix the target law with $\mu$ in proportion $\eta\in(0,1)$, keeping the same singletons, and write $b_\eta$ for the new minimum. Compactness and continuity yield $\liminf_{\eta\to0}b_\eta\ge b_0$. Mixing an original minimizer with $\mu$ gives the reverse upper limit. Let $f^\eta$ attain the mixed dual value and denote the expression on the right of \eqref{dual} with target $r$ by $J_r(f)$. Then
+\[
+ b_\eta=(1-\eta)J_p(f^\eta)+\eta J_\mu(f^\eta)
+ \le (1-\eta)J_p(f^\eta)
+\]
+by Jensen's inequality. Sending $\eta$ to zero finishes the argument. Finally $\tc(C,X,Y)=I(C;XY)+I(X;Y)$.
+\end{proof}
+This is the finite maximum-entropy dual written in a form where the last operation is a trace. Specializing each exponential to a pair likelihood ratio, by limits at zeros, gives a correction $-\log(1+\tr\prod_i D_{i,i+1})$ to the sum of the edge mutual informations. This single choice need not attain \eqref{dual}.
+
+\section{A sign that pairwise data can lose}
+For $a,b,c\in\{-1,1\}$ take the two laws
+\[
+ p_t(a,b,c)=\tfrac18(1+t(ab+bc+ca)),\qquad t=\pm\tfrac14.
+\]
+All singletons are uniform and each pair law has entries $5/16,5/16,3/16,3/16$ in some order. Thus all pair entropies and all three squared Hilbert--Schmidt norms of the centered matrices agree between the two laws. The centered map on the contrast vector $(1,-1)^{\mathsf T}$ has eigenvalue $t$, so the two closed products have normalizers $1+t^3$.
+\[
+\begin{array}{c|c|c|c}
+\toprule
+t&\|D_{AB}\|_{\rm HS}^2&Z&\exp(32I(A;BC))\\\midrule
+-1/4&1/16&63/64&9765625/531441\\
+ 1/4&1/16&65/64&494424620106921/95367431640625\\
+\bottomrule
+\end{array}
+\]
+These exact entries are verified by \texttt{trace.py}. For each sign, $p_t$ attains the minimum joint cost at its own three pair marginals. Indeed averaging any feasible joint law with its simultaneous sign reversal preserves all three pairs and increases entropy weakly. Its odd moments vanish. The constant and three specified pair moments then determine the averaged law by the binary Fourier expansion. This proves that the two minima differ even though the pairwise mutual informations coincide.
+
+\section{Return to the Ingleton certificate}
+Use the notation of \cite{history}, with $W=(A,D,B,Z,G)$ at step $i$. For any two different retained columns $X,Y$ the first remainder satisfies
+\[
+ I(C;R\mid W)\ge I(C;XY\mid W)\ge
+ I(C;X\mid W)+I(C;Y\mid W)
+ -\mathbb E_W\log\big(1+\tr(D_{CX}^W D_{XY}^W D_{YC}^W)\big).
+\]
+All matrices are built within the same conditional law. Averaging the log after closure matters. The second remainder $\tc(R\mid BDG)$ admits \eqref{dual} on every cycle of distinct retained columns of length at least three, conditional on $BDG$. The remaining positions can be dropped by monotonicity of total correlation. For example, for any chosen order and any finite edge potentials on each fibre, the positive part of the resulting dual value lower-bounds that remainder. These tests can be inserted with their positive integer multipliers in the quantitative remainder of \cite{history}. For finite experiments one first applies the inequalities, then takes rescaled limits. The technique requires no convergence of the matrices themselves.
+
+The numerical upper bound in \cite{history} already follows by retaining the full retired column and applying nonnegativity to both residuals. This paper provides additional tests on possible extremizers. An improvement from the traces alone would require a uniform positive lower bound for some weighted residual across all putative near-extremizers. The binary example only distinguishes the two local tests and does not establish such a uniform bound.
+
+\begin{thebibliography}{9}
+\bibitem{triangle}\emph{The triangle term in synthetic arithmetic Riemann--Roch}, Recursive SAC, Sections 1 and 5, \href{https://github.com/jacobalansussman/mathslop/tree/main/papers/recursive-sac}{MathSlop}, 2026. Research draft.
+\bibitem{history}\emph{Column comparisons and an upper bound for the normalized Ingleton violation}, companion paper, 2026.
+\end{thebibliography}
+\end{document}

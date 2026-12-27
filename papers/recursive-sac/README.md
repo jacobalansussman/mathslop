@@ -39,3 +39,7 @@ pdflatex -halt-on-error -no-shell-escape Triangle.tex
 ~~~
 
 The outputs are [checks.txt](checks.txt) and [spectral.txt](spectral.txt). The last digits in the numerical check may vary.
+
+## Conditional resampling and information inequalities
+
+[Closing a path of probability kernels](ingleton/) applies the open-path calculation to the information lost in a conditional redraw. The signed triangle trace distinguishes two binary laws with equal pairwise mutual informations. The [Ingleton application](../ingleton/HistoryProfiles/) gives a corrected universal upper bound and identifies two intervals where adding more columns cannot improve the stated scalar relaxation.

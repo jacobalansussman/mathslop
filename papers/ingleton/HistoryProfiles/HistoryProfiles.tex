@@ -1,0 +1,346 @@
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,geometry}
+\geometry{textwidth=6.10in,textheight=8.85in,centering,headsep=17pt,headheight=14pt}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Column comparisons and an upper bound for the normalized Ingleton violation},pdfsubject={Information theory}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\bh}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\EX}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Bzero}{B_0}
+\newcommand{\La}{\Lambda}
+\newcommand{\indc}{\mathbf 1}
+\newcommand{\pc}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cmi}[3]{I(#1;#2\mid #3)}
+\newcommand{\iu}[2]{I(#1;#2)}
+\allowdisplaybreaks[1]
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\title[Column comparisons for Ingleton violation]{Column comparisons and an upper bound for the normalized Ingleton violation}
+\date{December 27, 2026}
+\thanks{AI-assisted research draft for independent review. The accompanying exact checks verify the calculations. The analytic arguments are separate.}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\tc}{\operatorname{TC}}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\begin{abstract}
+We give a universal upper bound of $0.146793059332053$ for the normalized violation of Ingleton's inequality. The proof separates the information lost on retiring one column from the information carried to the next draw. This corrects an earlier chain-rule error. Two experiments of different lengths constrain the same discounted continuation. In the associated scalar relaxation we determine the exact upper envelope on two intervals, allowing arbitrarily many columns. The unrestricted supremum remains unknown.
+\end{abstract}
+\maketitle
+\section{The score}
+For four jointly distributed finite random variables let
+\[
+\begin{aligned}
+ V&=I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D),\\
+ Q_0&=H(ABCD),\qquad T=I(AB;CD)+I(C;D\mid AB).
+\end{aligned}
+\]
+Write $M=\sup_{Q_0>0} V/Q_0$. No uniform bound on alphabet size is assumed.
+\begin{theorem}\label{main}
+For every such law,
+\[
+ V\le cT,\qquad
+ c=\frac{204627895355917869148397924761}{1393988900340586077831107293614}.
+\]
+Consequently
+\[
+ 0.11168443305<M\le c<0.146793059332053 .
+\]
+\end{theorem}
+Indeed $T=H(CD)-H(C\mid ABD)-H(D\mid ABC)\le Q_0$. The lower bound uses the independent construction of \cite{lower}. No exclusion of equality at $c$ is claimed.
+
+\subsection*{Correction and dependencies}
+The last transition in (1) of \cite{nine} used an incomplete expansion. For $X$ a component of $R$ the correct formula is
+\[
+ I(N;R\mid YD)+I(N;D\mid YX)
+ =I(N;DR\mid Y)-I(N;X\mid Y)+I(N;X\mid YD).
+\]
+The last term cannot simply be discarded in an upper estimate. The same issue affects the fourth estimate of (7) in \cite{ledger}. We withdraw the combined step. Here we prove the history inequalities we use, including a stronger substitute for the conclusion (9) of \cite{nine}. We use the observation inequality of \cite{observe}, the underlying six tables and the record transfer in \cite{recursive}. These inputs precede or are independent of the faulty step. The two arithmetic checks for the old bound could not detect a mistake in one of their assumed inequalities.
+
+\section{A single transition}
+All quantities in this section may be conditioned on common data. Let $A,D$ be endpoints, $C$ the column about to be removed, $R$ the other columns, $Z$ a history containing $A$, and $B$ a pivot. Assume
+\[
+ C\perp R\mid AD,\qquad B\perp (Z,R)\mid ADC .
+\]
+Let $Y=ZB$ and draw $N$ from the conditional law of $A$ given $BDR$, independently of previous data given $BDR$. Suppose the components $X$ of $R$ are independent given $ABD$, each with $I(A;X\mid BD)=\eps$. Put
+\[
+ P=I(Z;CR\mid AD),\quad z=I(Z;C\mid AD),\quad
+ P'=I(Y;R\mid ND),\quad R'=I(N;Y\mid BD).
+\]
+Write $\tc(R\mid W)=\sum_{X\in R}H(X\mid W)-H(R\mid W)$, with the sum over positions.
+\begin{lemma}[Retiring a column]\label{retire}
+With $k$ components in $R$,
+\begin{equation}\label{residual}
+ P-z+k\eps-P'-R'
+ =I(C;R\mid ADBZ)+\tc(R\mid BD).
+\end{equation}
+If $B\perp R\mid AD$, then $R'+I(Y;X\mid ND)\ge\eps$ for each retained position $X$.
+\end{lemma}
+\begin{proof}
+The pivot hypothesis implies $B\perp R\mid ADC$ and $B\perp R\mid ADCZ$. Also $C\perp R\mid ADB$. Thus
+\[
+ P-z=I(Z;R\mid ADCB)
+     =I(Z;R\mid ADB)+I(C;R\mid ADBZ).
+\]
+On the other side, expand $I(YN;R\mid D)$ first at $N$ and then at $Y$. Since $A\in Z$, and $(N,B,D,R)$ has the same law as $(A,B,D,R)$, cancellation gives
+\[
+ P'=I(Z;R\mid ADB)+I(N;R\mid YD).
+\]
+Fresh sampling gives $I(N;R\mid YD)+R'=I(N;R\mid BD)$. Conditional independence of the columns given $NBD$ identifies the latter quantity with $k\eps-\tc(R\mid BD)$. This proves \eqref{residual}. For the final assertion, $B\in Y$ and $B\perp X\mid ND$ give
+\[
+ R'+I(Y;X\mid ND)=I(Y;NX\mid BD)\ge I(A;X\mid BD).
+\]
+\end{proof}
+The earlier estimate charged only $m=I(Z;B\mid AD)$. The gain $z-m=I(Z;C\mid ADB)$ retains the part of the retired column invisible at the pivot. The two further losses on the right of \eqref{residual} are measured before and after conditioning on the history. Their dependence on whole families of columns is studied in \cite{paths}.
+
+\section{A history with any number of columns}
+We now use the local letters of table 5, distinct from the original four variables. Suppress common conditioning on $G$. Conditional on $G$, the path $A,B,C,D$ is stationary, reversible and Markov. Independently redraw its interior as $F,E$ given $A,D$. Set
+\[
+\begin{aligned}
+ \sigma&=I(A;D),&\tau&=I(A;C\mid D),&r&=I(A;CE\mid D),\\
+ u&=I(B;F\mid D),&v&=I(C;E),&\gamma&=I(A;D\mid CE),\\
+ \eps&=I(A;E\mid BD),&\theta&=I(A;E\mid B).
+\end{aligned}
+\]
+For any observation $W$ of the experiment write $U=ABCDEF$. We require a number $d$ for which
+\begin{equation}\label{observation}
+ I(A;W)+I(D;W)+\tfrac12\sum_{i=B,C,E,F} I(i;W)\le 2I(U;W)+2d.
+\end{equation}
+This is the comparison in \cite{observe} at $G$ and $(G,W)$, as given in (2) of \cite{ledger}. We use it on actual finite laws, including the indicated finite errors in $d$, before passing to the rescaled limit. Write
+\[
+ \mathsf a=2(\tau+\sigma-d),\qquad
+ \mathsf b=u-r=v-2\tau-\sigma-\gamma .
+\]
+For the last equality expand $I(B;F\mid D)$ using $I(B;F)=v$, $I(B;D)=\sigma+\tau$ and $I(BF;D)=\sigma+r-\gamma$ by symmetry.
+
+Fix $n\ge3$. Start with $A_1,D$ of the endpoint law. Given these ends draw $B_0$ with the law of $B$ and $C_1,\ldots,C_n$ with the law of $C$, independently. For $1\le i<n$ set
+\[
+ \RR_i=(C_i,\ldots,C_n),\quad k_i=n+1-i,\quad
+ Y_1=B_0,\quad Z_i=(Y_i,A_i),\quad Y_{i+1}=(Z_i,B_i).
+\]
+Draw $B_i$ with the conditional law of $B$ given $A_i,C_i,D$, which depends only on $A_i,C_i$. For $i<n-1$ draw $A_{i+1}$ as in Lemma~\ref{retire} with $R=\RR_{i+1}$. Every draw uses fresh randomness. Inductively, given $A_i,D$ in their marginal, $B_{i-1}$ and the $k_i$ columns are independent draws of the stipulated types. The new endpoint preserves this property by its definition. The columns are exchangeable jointly with $Z_i,D$, since all previous instructions treat the remaining positions alike.
+
+At step $i$ abbreviate $A=A_i$, $B=B_i$, $Z=Z_i$, $X=C_{i+1}$. Define
+\[
+\begin{aligned}
+ P_i&=I(Z;\RR_i\mid AD),& L_i&=I(D;Z\mid X),\\
+ z_i&=I(Z;C_i\mid AD),& h_i&=I(Z;X\mid ADC_i),\\
+ m_i&=I(Z;B\mid AD),& J_i&=I(Z;B\mid ADX),\\
+ R_i&=I(A;Y_i\mid B_{i-1}D),& d_i&=I(D;A\mid Y_i),\\
+ f_i&=I(D;B\mid Z),& V_i&=I(B;Y_i\mid AX).
+\end{aligned}
+\]
+For $s=i+1<n$ let $U_s=I(A_s;Y_s\mid BX)$. Local $V_i$ differs from the original numerator.
+
+\begin{proposition}\label{basic}
+All these quantities are nonnegative. We have $P_1=R_1=0$, $L_1=\eps$ and
+\begin{equation}\label{simple}
+\begin{gathered}
+ d_i\le R_i\le k_i\eps,\quad  m_i\le z_i\le h_i,\quad
+ z_i+(k_i-1)h_i\le P_i,\quad J_i\le h_i+m_i-z_i,\\
+ R_i+z_i\ge\eps\quad(i\ge2).
+\end{gathered}
+\end{equation}
+When $s=i+1<n$,
+\begin{equation}\label{trans}
+\begin{aligned}
+ P_s+R_s&\le P_i-z_i+(k_i-1)\eps,\qquad z_s\ge z_i+J_i-m_i,\\
+ L_s-z_s&=L_i-z_i+\eps+m_i+R_s-\theta-U_s-V_i.
+\end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The initial identities follow by conditioning and reversing the path. In particular $I(D;A_1\mid X)=0$ and $I(D;B_0\mid A_1 X)=\eps$. The identity $R_i=d_i+I(A;Y_i\mid B_{i-1})$ follows from $I(A;D\mid B_{i-1})=0$. The upper bound on $R_i$ follows from fresh sampling through $\RR_i$ and conditional subadditivity. The increments in $P_i$ are nondecreasing by exchangeability and independence given the ends. The first two are $z_i,h_i$. Applying the pivot kernel gives $m_i\le z_i$ and
+\[
+ I(Z;X\mid ADB)=z_i+J_i-m_i\le h_i
+\]
+by replacing the pivot with its source. Lemma~\ref{retire} gives the remaining endpoint bound and the first transition. Its proof for a single retained position also gives
+\[
+ z_s=z_i+J_i-m_i+I(A_s;X\mid Y_sD).
+\]
+For $L$ the pivot adds $I(D;B\mid ZX)=\eps+J_i-V_i$ by expansion at $A,X$. The endpoint adds
+\[
+ d_s+I(A_s;X\mid Y_sD)-I(A_s;X\mid Y_s).
+\]
+Since $I(A_s;Y_s\mid B)+I(A_s;X\mid Y_s)=\theta+U_s$, the asserted equality follows. Here the positive term conditional on $Y_sD$ stays in the calculation.
+\end{proof}
+
+\section{The interval comparisons}
+Write $\Delta(p,q)=\sum_{i=p}^q(d_i+f_i)$ and take an empty sum to be zero. The following forms of the two interval estimates of \cite{nine} work unchanged at all lengths. We supply the proof to make the dependence on the corrected steps explicit.
+\begin{proposition}\label{int}
+For $2\le i<n$,
+\begin{equation}\label{mix}
+ \Delta(2,i)\le\mathsf b+2(L_i-z_i)+z_i+h_i+\eps+m_i-V_i.
+\end{equation}
+For $3\le t\le e<n$, put $E_t=L_{t-2}+\eps+m_{t-2}-z_{t-2}-V_{t-2}$ and $\delta_j=\Delta(t-1,j-1)+d_j$. Then
+\begin{equation}\label{joint}
+\begin{aligned}
+ (e-t+1)\mathsf a\le {}&
+ \mathsf b+3\eps+z_e+h_e-m_e+\sum_{i=t-1}^{e}(U_i+V_i)\\
+ &+\sum_{j=t}^e [R_j+E_t+2(h_j+z_j+\delta_j)+f_j].
+\end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+At step $i$ write $Y'=Y_{i+1}$ and retain the earlier local abbreviations. Expanding the information on the columns gives
+\[
+\begin{aligned}
+ I(Z;C_i)&=I(Z;D)+\tau+z_i-L_i,\\
+ I(Y';X)&=I(Y';D)+\tau+z_i-L_i-\eps-m_i+V_i,\\
+ I(Z;C_iX)&\le I(Z;D)+r+z_i+h_i-\gamma.
+\end{aligned}
+\]
+In the second line use $I(Y';X\mid D)=\tau+z_i+J_i-m_i$ and the pivot increment in $L_i$. In the third, the initial $A_1$ is part of $Z$, so $I(Z;D\mid C_iX)\ge\gamma$. Since the pivot uses only $A,C_i$,
+\[
+ I(Z;C_i)+I(Y';X)\le v+I(Z;C_i X).
+\]
+Also $I(Y_2;D)=\sigma+r$ by reversal of the two independent interiors at the initial step. Hence $I(Y';D)=\sigma+r+\Delta(2,i)$, proving \eqref{mix}.
+
+For the second estimate let $Y=Y_{t-1}$, $b=B_{t-2}$, $K=B_{t-1}$, $q_j=I(Y;A_j\mid D)$, $q'_j=I(Y;B_j\mid D)$. At each $j$ in the interval, independently draw the matching left interior for $C_{j+1}$ given $A_j,C_{j+1},D$. Apply \eqref{observation} to the resulting two paths with observation $Y$. By symmetry the four interior terms reduce to $I(Y;B_j)+I(Y;C_j)$. The right side is at most
+\[
+ 2\big[I(Y;D)+q_j+z_j+h_j+d\big]
+\]
+since the two pivots add nothing given the ends and columns. The second identity above applied at $t-2$ yields $I(Y;C_j)=I(Y;D)+\tau-E_t$. Moreover
+\[
+\begin{aligned}
+ I(Y;A_j)&\ge q_j+\sigma-\delta_j,\\
+ I(Y;B_j)&\ge q'_j+\tau+\sigma-\delta_j-f_j+I(D;K\mid YB_j).
+\end{aligned}
+\]
+Indeed $I(D;Z_j\mid Y)=\delta_j$ and adjoining $B_j$ adds $f_j$. Expanding instead at $B_j$ first leaves the contribution of $K\in Z_j$. Combining,
+\begin{equation}\label{local}
+ \mathsf a\le q_j-q'_j+E_t+2(z_j+h_j+\delta_j)+f_j-I(D;K\mid YB_j).
+\end{equation}
+
+Set $s=I(Y;K\mid bD)$. Adjoining $K$ gives $q_t\le u+s+R_t$, and $q_{j+1}\le q'_j+R_{j+1}$. At the other end put $F=B_e$, $X=C_{e+1}$, $T'=C_e X$, $g=I(D;K\mid YF)$ and $E'=I(Y;KF\mid bX)$. The chain rule gives
+\[
+\begin{aligned}
+ s&\le q'_e-I(b;F\mid D)+I(Y;K\mid bDF),\\
+ I(Y;K\mid bDF)&\le I(YK;X\mid bDF)+E'+g .
+\end{aligned}
+\]
+For the second line insert $X$, remove $D$ from the conditioning of the term involving $K$, and use $I(D;K\mid YFX)\le g+I(K;X\mid YFD)$. In addition,
+\[
+\begin{aligned}
+ I(b;F\mid D)&\ge I(b;T'\mid D)-I(b;T'\mid FD),\\
+ I(b;T'\mid D)&\ge r-2\eps,\\
+ I(b;T'\mid FD)+I(YK;X\mid bDF)&\le I(Z_e;T'\mid FD)
+ =\eps+z_e+h_e-m_e .
+\end{aligned}
+\]
+For the middle line condition on $A_{t-2}$ and use independence given the ends and the two single-column costs. For the equality, $I(A_e;T'\mid FD)=\eps$ since $C_e$ is independent of $(A_e,X)$ given $F,D$. The remaining contribution is $z_e+h_e-m_e$ by the pivot kernel. Finally $E'\le\sum_{i=t-1}^e(U_i+V_i)$ by adjoining each intervening endpoint and pivot successively, with the common $X$ in the conditioning. At each addition enlarge the first side to the whole preceding history except the most recent letter, which stays in the conditioning. Thus
+\[
+ q'_e+g\ge r-3\eps-z_e-h_e+m_e+s-E'.
+\]
+Sum \eqref{local}, keeping the final subtraction $-g$. The two occurrences of $s$ cancel and $u-r=\mathsf b$, as required.
+\end{proof}
+
+\section{Changing the length of the experiment}
+The following is a statement about an explicitly specified set of linear inequalities. All its lengths are available for one and the same underlying two-path marginal.
+\begin{theorem}\label{profile}
+Each row of the following table gives an inequality
+$u_0\eps-u_1\mathsf a+u_2\mathsf b-u_3\theta\ge0$.
+\[
+\begin{array}{c|rrrr|r}
+\toprule
+ n&u_0&u_1&u_2&u_3&\text{positive terms}\\\midrule
+6&1700&34&62&248&39\\
+7&28014&462&690&3990&49\\
+9&8116320&101910&120330&1010730&69\\\bottomrule
+\end{array}
+\]
+Consider the scalar relaxation with $\eps=1,\theta=0,\mathsf b=x$. For every $n\ge3$ allow separate nonnegative history variables subject to \eqref{simple}, \eqref{trans}, \eqref{mix}, \eqref{joint} and the initial conditions, using the $L$ transition with left side at most its right side and $L_1\le1$. On $[30,129/4]\cup[90,95]$ the maximum common $\mathsf a$ equals
+\begin{equation}\label{profileformula}
+ \min\left\{\frac{1700+62x}{34},\frac{28014+690x}{462},
+                  \frac{270544+4011x}{3397}\right\}.
+\end{equation}
+In the first interval the active length changes from six to seven at $x=1547/48$, where the maximum is $5221/48$. On the second interval the active length is nine.
+\end{theorem}
+\begin{proof}
+The three sums of inequalities are specified in \texttt{weights.json}. The exact summation and tests of all unit perturbations are in \texttt{history.py}. Intervals of length one are included. Dividing the last row by 30 and multiplying by 434 recovers (9) of \cite{nine} with a saving of $6801\eps+434\theta$. This proves the claimed replacement independently of the earlier combined transition.
+
+For the converse it suffices by linear interpolation to give feasible tables for the four endpoints and the switch point, with $\mathsf a$ given by \eqref{profileformula}. For $3\le n\le25$ the 115 witnesses in \texttt{witnesses.json} pass all 42,665 scalar inequality checks. The code interprets sparse dictionaries as assignments with unspecified history entries zero. A list specifies $f_2,\ldots,f_{n-1}$ with the remaining entries as below.
+
+For $n\ge26$, let $L_1=1$ and set, for $2\le j<n$,
+\[
+ R_j=d_j=k_j,\qquad f_j=k_j+2,\qquad
+ L_j=1+(j-1)(2n+2-j)/2 .
+\]
+All unlisted entries vanish. Then $L_j-L_{j-1}=k_j+1$ and $\Delta(2,j)=2(L_j-1)$. The elementary, transition and mixed inequalities follow. In \eqref{joint} the summand at $j=t$ is $4k_t+L_{t-2}+3+4(k_{t-1}+1)$. As a function of $t$ this is concave, so its minimum is at $3$ or $n-1$. Its value at $3$ is $8n-4$ and at $n-1$ it is $28+(n-4)(n+5)/2$. Both exceed $192$ for $n\ge26$. Subsequent summands increase by $4k_j$ from $j$ to $j+1$. Since $\mathsf a<192$ throughout, this proves feasibility. The linear pieces follow by comparison of the three fractions.
+\end{proof}
+In particular, extra lengths by themselves cannot improve this scalar calculation on the indicated ranges. These witnesses make no assertion of entropic realizability or consistency beyond the specified shared parameters.
+
+\section{From the comparison to the original problem}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $V\le0$ there is nothing to prove. For positive $V$ use the reduced tables of \cite{recursive}, Sections 1 and 2. In each stage the input pair and every triple determine the cell at the entropy scale. The base parameters are $Q=H(ABCD)$, $a=H(A)$, $b=H(AB)$ and $e=H(AC)$ in the global notation. Initially $Q=T$ of the original law and the numerator is unchanged. The gap $d$ in the local table, now displaying the common $G$, has limiting expression
+\[
+\begin{aligned}
+ d={}&H(ABCDEF)-2H(ABCDEFG)+2H(FG)+2H(DJ)\\
+ &-2H(F)-H(G)+2H(DEFG)-2H(DFG),
+\end{aligned}
+\]
+where $J$ is the mark on $CD$. This is the observation comparison of \cite{observe,ledger}. The local experiments above are run at finite stages before normalization and passage to the limit.
+
+For clarity we give the entire final cancellation. In global table 4 let
+\[
+ h=I(L;I\mid E),\quad R=18I(L;I)-13I(EL;I),\quad
+ S=Q+2a-b-9V-\mathcal D ,
+\]
+where $\mathcal D$ is the linear functional in \texttt{local.json}, omitting key \texttt{M}. The transfer in \cite{recursive} gives $S'\ge R$, $Q'=Q$, $b'=b$, $a'=a+h$, $e\le e'\le e+h$. It draws a fresh posterior on an edge, bins out its private randomness and carries the resulting record to the next experiment. Only this transfer and the underlying tables are used from that argument.
+
+Use $m=1106$, $k=5$, $t=m-k$, $\lambda=k/m$. Let $X$ be the initial table and $Y=(1-\lambda)\sum_{j\ge1}\lambda^{j-1}X_j$ the average of its successors. Uniform boundedness follows from the fixed table sizes and constant $Q$. The average predecessor is $(tX+kY)/m$. The following expressions satisfy $L'_1,L'_2\ge0$ and $L'_4=L'_5=0$.
+\[
+\begin{aligned}
+ L'_1&=mS_Y-tR_X-kR_Y,& L'_2&=t(e_X-e_Y+h_X)+k h_Y,\\
+ L'_4&=b_X-b_Y,&L'_5&=t(a_X-a_Y+h_X)+k h_Y.
+\end{aligned}
+\]
+These labels agree with the earlier certificate format, in which the unused third row has coefficient zero. Both stages admit all three history inequalities. The histories need only have their own prescribed marginals, so separate auxiliary experiments of different lengths are allowed.
+
+The stage files specify nonnegative sums $B_0(X),B_1(Y)$ of 514 and 424 terms with 221 and 203 signed identities, respectively. The first uses the nine-column row. The second uses both the six- and seven-column rows. The exact expansion gives
+\[
+ B_0(X)+B_1(Y)+x L'_1+p L'_2+q L'_4+r' L'_5
+ = NQ-DV_X ,
+\]
+with $Q_X=Q_Y$ and the following integers.
+\[
+\begin{array}{c|r}
+D&423599771079895934987005559954247864\\
+N&62181506329174898405338567784673636\\
+x&4637471871840710009701483008\\
+p&17726706661352466726209852618048\\
+q&4843284404990771563378399466579328\\
+r'&-8766593698342567017622177918208
+\end{array}
+\]
+The named-coordinate checker uses the displayed gap. The second checker computes it from seventeen local terms and the redraw identity. Both give $N/D=c$ exactly. The left side is nonnegative, proving the result.
+\end{proof}
+
+\subsection*{Quantitative remainder}
+Let $\Lambda_i$ be the right side of \eqref{residual} at step $i$ of the initial nine-column history. Use rescaled limits along a common subsequence. Since the initial history multiplier is $w=3359855795273284485010798008$, the same proof gives
+\[
+ cT-V\ \ge\ \frac{w}{D}\sum_{i=1}^7 w_i\Lambda_i,\qquad
+ (w_i)=(194070,194070,185110,169878,157125,138290,92520).
+\]
+Here $V>0$. Each $w_i$ is the multiplier of the first transition in \eqref{trans}. Thus a hypothetical sequence tending to $c$ forces every normalized remainder to vanish. The tests of \cite{paths} can be applied separately to these remainders. The remaining gap to the lower bound is about $0.0351086263$.
+
+\begin{thebibliography}{9}
+\bibitem{observe}\emph{Observations and local recovery on a six-cycle}, companion draft, directory \texttt{Observe}.
+\bibitem{ledger}\emph{Joint error accounting for a sharper Ingleton bound}, companion draft, directory \texttt{Ledger}. See the correction in Section 1 here.
+\bibitem{nine}\emph{Nine columns for the Ingleton bound}, historical draft. Its combined transition is withdrawn.
+\bibitem{recursive}\emph{A recursive upper bound for the normalized Ingleton violation}, companion paper, Sections 1--2. Use the present correction for its history input.
+\bibitem{lower}\emph{Lattice switches and a lower bound for the Ingleton score}, companion paper.
+\bibitem{paths}\emph{Closing a path of probability kernels in a conditional resampling experiment}, companion paper.
+\end{thebibliography}
+\end{document}

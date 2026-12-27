@@ -1,5 +1,5 @@
 """Run from a checkout with Python 3.10 or later. Extract and test in a clean temporary directory."""
-import hashlib, subprocess, sys, tempfile, zipfile
+import hashlib, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 root = Path(__file__).resolve().parent
 if not __debug__:
@@ -26,4 +26,10 @@ with tempfile.TemporaryDirectory() as tmp:
             for ext in ['.pdf','.tex']:
                 src=item.with_suffix(ext)
                 assert src.read_bytes()==(out/src.relative_to(root)).read_bytes()
+    for folder in ('ColumnLoss','HistoryProfiles'):
+        shutil.copytree(root/folder,out/folder)
+    for script in ('ColumnLoss/check.py','ColumnLoss/independent.py','HistoryProfiles/history.py',
+                   'HistoryProfiles/check.py','HistoryProfiles/independent.py'):
+        subprocess.run([sys.executable,'-I',script],cwd=out,check=True)
+    subprocess.run([sys.executable,'-I',str(root.parent/'recursive-sac'/'ingleton'/'trace.py')],check=True)
     subprocess.run([sys.executable, '-I', 'replay_ams.py'], cwd=out,check=True)
