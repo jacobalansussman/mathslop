@@ -1,0 +1,397 @@
+% Recursive ATG, Note 51. Run pdflatex three times in this directory.
+% This paper also compiles as part of Schmidt-ranks.tex.
+\ifdefined\CollectedNotes
+\else
+  \documentclass[11pt,reqno]{amsart}
+  \usepackage{schmidtnotes}
+  \hypersetup{pdftitle={Moving subspaces and the rank of a target flattening}}
+  \begin{document}
+\fi
+\begingroup
+\newcommand{\dd}{\dim}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bb}{\overline B}
+\newcommand{\cc}{\overline C}
+\newcommand{\bk}{\overline K}
+\newcommand{\bm}{\overline M}
+\newcommand{\supp}{\operatorname{supp}}
+
+\NoteTitle{51}{Moving subspaces}
+  {Moving subspaces and the rank of a target flattening}
+  {Moving subspaces and the rank\\of a target flattening}
+  {December 26, 2026}
+
+\begin{NoteAbstract}
+We bound the rank of a tensor flattening from two restrictions on
+overlapping input spaces. A moving quotient on the shared input
+introduces a derivative term. A signed lift shows that its private
+coefficients come from the evaluations of a single support space.
+Optimizing two filtrations then gives a dimension bound over any
+field. It excludes all kernels for the numerical family in Note 49
+and a range of other parameters. The unrestricted six-party
+Schmidt-rank inequality remains unresolved here.
+\end{NoteAbstract}
+
+\section{The bound}
+Let $T\in ABCDG$ over a field, writing products for tensor products
+in the indicated sites. Let $\dd A=\dd D=s$, $\dd B=b$, $\dd C=c$
+and $\dd G=bc$, all positive. Write $r_J$ for the flattening
+rank at $J$ versus the other sites, and $\supp_J T$ for the image
+in the space at $J$. Our target is the rank of
+\[
+      D^*G^*\longrightarrow ABC,\qquad d\otimes g\longmapsto T(d,g).
+\]
+All bounds apply to singular tensors too. Put
+\[
+ \rho=\frac{r_{ABC}}{sbc},\qquad r=\frac{r_{BCD}}{bc},\qquad
+ g_B=\frac{r_{BD}}b,\qquad g_C=\frac{r_{CD}}c,\qquad M=g_Bg_C.
+\]
+
+For arbitrary $U\subseteq(AC)^*$ and $W\subseteq(AB)^*$ put
+$K=U^\perp\subset AC$ and $N=W^\perp\subset AB$. Let $V_B\subseteq BD$
+contain all images of $U$ under $G^*$ contractions of $T$,
+and take $V_C\subseteq CD$ similarly for $W$. The restrictions
+are equivalent to the two conditions on every slice
+\begin{equation}\label{n51:restr}
+ T_g\in (AC\,V_B+KBD)\cap (AB\,V_C+NCD) .
+\end{equation}
+For example reduction modulo $V_B$ kills $U$, so the corresponding
+$AC$ coefficients belong to $K$. Set
+\[
+ u=\frac{\dd K}{sc},\quad v=\frac{\dd N}{sb},\quad
+ \beta=\frac{\dd V_B}b,\qquad \gamma=\frac{\dd V_C}c .
+\]
+
+\begin{theorem}\label{n51:main}
+For every integer $1\le k\le s$,
+\begin{equation}\label{n51:bound}
+ \boxed{\displaystyle
+ \rho\le u+v+k(\beta+\gamma)+
+             \sqrt{\frac{suv}{k}}+
+             \min\left\{kr,\sqrt{\frac{kM}{s}}\right\}.}
+\end{equation}
+\end{theorem}
+No symmetry, flag, irreducibility, or full $AD$-rank condition
+is imposed. When the target is invertible, the left side is one.
+The two square roots have different origins. The first measures
+an intersection after discarding some directions of $A$.
+The second bounds the cost of the derivative on those discarded
+directions through a separate optimization at $D$.
+
+\begin{corollary}\label{n51:applications}
+Suppose
+\begin{equation}\label{n51:data}
+ u,v\le m^{-6},\qquad \beta,\gamma\le m^{-4},\qquad M\le m^8 .
+\end{equation}
+The target is singular whenever $m\ge5$ is an integer and
+$1\le s\le m^{13}$. For every integer $m\ge3$ it is singular
+throughout $m^9\le s\le m^{10}$.
+\end{corollary}
+In particular this excludes the proposed profile at $s=m^{10}$
+in \cite[Section 6]{n51:Eval} even if the proposed $r$ is discarded.
+The earlier argument in \cite[Section 3]{n51:Moving} left open special
+kernels containing many low-rank matrices.
+
+\section{The derivative on the shared input}
+
+For this section allow $\dd D=d_0\le s$ and keep $s$ as the
+normalization. We will later reach this situation by a quotient
+of the original $D$. Assume $d_0>0$ and take $k$ generic directions
+$d_i\in D^*$, with entries algebraically independent over the ground
+field. Work over the rational function field of these entries.
+All original spaces are extended to this field. Nothing requires that
+the $k$ vectors be linearly independent over the extension.
+
+Define $B_0=\sum_i V_B(d_i)$ and $C_0=\sum_i V_C(d_i)$ by
+evaluation of the $D$ factor. Let $\bb=B/B_0,\ \cc=C/C_0$ and
+let $\pi:ABC\to A\bb\cc$ be the quotient. Write $\bk,\overline N$
+for the images of $K,N$ there on their respective pairs of sites.
+Fix any subspace $E\subseteq A$ over the rational function field.
+It may depend on all the directions. Set $A'=A/E$ and let
+$K',N'$ be the further images in $A'\cc,A'\bb$. Define
+\[
+   I_E=K'\bb\cap N'\cc\subseteq A'\bb\cc,\qquad
+   R=\supp_{BCD}T,\qquad R_*=\sum_{i=1}^k R(d_i)\subseteq BC .
+\]
+In particular $\dd R_*\le k\dd R$. The space discarded in the
+rank estimate will be
+\begin{equation}\label{n51:loss}
+ \mathcal L=KB+NC+AB_0C+ABC_0+EBC+A R_*\ \subseteq ABC .
+\end{equation}
+
+\begin{lemma}\label{n51:moving}
+For the quotient $q:ABC\to ABC/\mathcal L$ one has
+\begin{equation}\label{n51:quotient}
+     \rk(qT)\le \frac{d_0}{k}\dd I_E ,
+\end{equation}
+where $qT$ is the map on $D^*G^*$. Consequently
+\begin{equation}\label{n51:first}
+ \frac{r_{ABC}}{sbc}\le
+ u+v+k(\beta+\gamma)+\frac{\dd E}{s}
+   +\frac{\dd R_*}{bc}+\frac{\dd I_E}{kbc}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a tuple $(g_i)\in (G^*)^{\oplus k}$ put $X=\sum_i T(d_i,g_i)$.
+By \eqref{n51:restr} one has $X\in(AB_0C+KB)\cap(ABC_0+NC)$.
+Thus the image of $\pi X$ modulo $E$ defines a linear map
+$F:(G^*)^{\oplus k}\to I_E$. Suppose $(g_i)\in\ker F$.
+Then
+\begin{equation}\label{n51:double}
+        \pi X\in E\bb\cc\ \cap\ A\pi_{BC}R_*
+              = E\,\pi_{BC}R_* ,
+\end{equation}
+where $\pi_{BC}:BC\to\bb\cc$ is the private quotient. The last
+identity follows by choosing complements in the two factors.
+
+Choose splittings $B=B_0\oplus B_1$, $C=C_0\oplus C_1$ over the
+rational function field and let $X_{11}$ denote the component of
+$X$ in $AB_1 C_1$. Crucially the following lift retains the
+\emph{actual} surviving component, up to sign,
+\begin{equation}\label{n51:lift}
+      X=-X_{11}+Y+Z,\qquad Y\in KB+NC,\qquad Z\in AB_0 C_0 .
+\end{equation}
+Indeed the $B_1$ component of $X$ lies in $KB_1$ by the first
+description and its $C_1$ component lies in $NC_1$ by the second.
+Adding the two counts $X_{11}$ twice and misses just the $00$
+component. This proves \eqref{n51:lift} also in characteristic two.
+
+By \eqref{n51:double}, $X_{11}$ is a sum of products of vectors of $E$
+and vectors of the $B_1 C_1$ projection of $R_*$. The latter
+projection lies in $R_*+B_0 C+B C_0$. Differentiate the rational
+identity \eqref{n51:lift} with respect to one coordinate of $d_j$,
+corresponding to a basis vector $e\in D^*$. When differentiating
+$X_{11}$, each term either leaves its $E$ factor unchanged or
+leaves its private factor unchanged. Thus its derivative belongs to
+\[
+             EBC+A R_*+AB_0 C+AB C_0 .
+\]
+The derivative of $Y$ lies in the fixed space $KB+NC$. Writing
+$Z$ in products shows that at least one of its two private factors
+remains in $B_0$ or $C_0$ in every derivative term. The entire
+right hand side therefore vanishes under $q$.
+
+On the left the derivative is
+$T(e,g_j)+\sum_i T(d_i,\partial g_i)$. Each summand in the sum
+is killed by $q$ by \eqref{n51:restr}. This proves $qT(e,g_j)=0$ for
+every $e$ and every $j$. We applied $q$ only after differentiation.
+No derivative of $q$ is assumed to vanish.
+
+Let $w$ be the rank of $g\mapsto(e\mapsto qT(e,g))$.
+The kernel inclusion just proved gives $kw\le\rk F\le\dd I_E$.
+Evaluation on a basis of $D^*$ gives $\rk(qT)\le d_0w$, proving
+\eqref{n51:quotient}. Add the dimensions in \eqref{n51:loss}, using
+$\dd B_0\le k\beta b$, $\dd C_0\le k\gamma c$ and $d_0\le s$,
+to obtain \eqref{n51:first}.
+\end{proof}
+
+This is where varying the subspace at $A$ changes the argument
+of \cite[Theorem 1]{n51:Moving}. Dropping $A R_*$ from the quotient
+can make \eqref{n51:quotient} false. Section~\ref{n51:example} gives a
+small instance.
+
+\section{Optimizing both quotients}
+
+\begin{lemma}\label{n51:tail}
+Suppose $\dd P=n>0$, $X\subseteq PQ$ and $Y\subseteq PH$.
+For $J\subseteq P$ let $X^J,Y^J$ denote the images modulo $J$
+on the shared factor, and set
+\[
+               d(J)=\dd(X^J H\cap Y^J Q).
+\]
+For every real $t>0$ there exists $J$ with
+\begin{equation}\label{n51:tailineq}
+       \frac{\dd J}{n}+t\,d(J)\le
+       \sqrt{\frac{t\,\dd X\,\dd Y}{n}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The function $f(L)=\dd(X\cap LQ)$ is supermodular on subspaces
+of $P$, by comparing sums and intersections. Starting from zero,
+extend to a largest subspace maximizing the increase of $f$ per
+new dimension. Such a largest maximizer exists since the maximizers
+are closed under sums after subtraction of the optimal linear cost.
+The successive slopes decrease by taking weighted averages.
+This gives a flag ending at $P$.
+
+On a graded piece $P_i$ of this flag let $X_i,Y_i$ be the
+corresponding graded spaces, and $a_i=\dd X_i/\dd P_i$.
+For every $L\subseteq P_i$ one has $\dd(X_i\cap LQ)\le a_i\dd L$
+by lifting $L$ to an extension at that step. It follows that
+$\dd(X_i H\cap Y_i Q)\le a_i\dd Y_i$. To see this, take an
+ordered basis of $H$ and the spaces $L_j$ of possible leading
+coefficients of $Y_i$ at position $j$ with the earlier entries
+zero. Their dimensions sum to $\dd Y_i$. The corresponding
+leading spaces of the intersection lie in $X_i\cap L_jQ$.
+The free factor $Q$ allows the leading operation to commute with
+extension of $Y_i$.
+
+Repeat $a_i$ and $\dd Y_i/\dd P_i$ for $\dd P_i$ positions,
+obtaining lists $a_l,b_l$ indexed from $1$ to $n$. The first is
+nonincreasing and the sums are $\dd X,\dd Y$. For a flag vertex
+$J$ with $\dd J=j$, grading the quotient intersection gives
+\[
+                    d(J)\le\sum_{l>j} a_l b_l.
+\]
+Indeed the leading image of an intersection belongs to the
+intersection of the leading images. Quotienting by a flag vertex
+retains precisely the later graded pieces.
+
+Let $z$ be the minimum over vertices of
+$j/n+t\sum_{l>j}a_lb_l$. This is also the minimum over all integers
+$0\le j\le n$ since the expression interpolates linearly on
+each step. We have $0\le z\le1$. Put
+$f_l=\min(1,\max(0,nz-l+1))$. The definition gives the tail bounds
+\[
+      \sum_{l>j}a_lb_l\ge\frac{1}{nt}\sum_{l>j} f_l .
+\]
+A final run of zero $a_l$ has zero $f_l$ by the same bounds.
+Omit it, with the claim immediate when all $a_l$ vanish.
+Summation by parts with the nondecreasing weights $1/a_l$
+and Cauchy--Schwarz give
+\[
+ \dd Y\ge\frac1{nt}\sum_l\frac{f_l}{a_l}
+      \ge\frac{(\sum_l f_l)^2}{nt\sum_l f_l a_l}
+      \ge\frac{nz^2}{t\dd X},
+\]
+where $z=0$ is immediate and $\sum_l f_l=nz$.
+Some minimizing vertex proves \eqref{n51:tailineq}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{n51:main}]
+First use Lemma~\ref{n51:tail} at $A$ on $\bk,\overline N$ with
+$t=1/(kbc)$. Their dimensions are at most $suc$ and $svb$.
+We may choose $E$ after the directions, so
+\[
+              \frac{\dd E}{s}+\frac{\dd I_E}{kbc}
+                      \le\sqrt{suv/k}.
+\]
+Lemma~\ref{n51:moving} and $\dd R_*\le k\dd R$ give the branch with
+$kr$.
+
+For the other branch, before taking any directions, use
+Lemma~\ref{n51:tail} at the original $D$ on
+$X=\supp_{BD}T$, $Y=\supp_{CD}T$ with $t=k/(bc)$.
+Let $J$ be the vertex it gives and project $D$ modulo $J$.
+The target rank drops by at most $\dd J\cdot bc$ since the
+domain restricts to $J^\perp G^*$. The new $BCD$ support lies
+in $X^J C\cap Y^J B$ by the original support containments.
+The normalized loss of target rank plus the new $kr$ is at most
+\[
+             \frac{\dd J}{s}+\frac{k d(J)}{bc}
+                    \le\sqrt{\frac{kM}{s}} .
+\]
+The $U,W$ restrictions persist with projected image spaces of
+no larger dimensions. Apply the first argument to the projected
+tensor, still using $s$ to normalize as in Lemma~\ref{n51:moving}.
+If $J=D$, the bound already pays for the entire target.
+This proves both alternatives.
+\end{proof}
+
+\section{Excluding the profiles}
+\begin{proof}[Proof of Corollary~\ref{n51:applications}]
+For $m^9\le s\le m^{10}$ take $k=1$. The right hand side of
+\eqref{n51:bound} is at most
+\[
+        2m^{-6}+2m^{-4}+m^{-1}+m^{-1/2}<1
+                   \qquad (m\ge3).
+\]
+At $s=m^{10}$ the last term improves to $m^{-1}$.
+For $m^{10}\le s\le m^{13}$ take $k=\lceil s/m^{10}\rceil$.
+Then $k\le 1+m^3$ and $k\le2s/m^{10}$. The bound becomes
+\[
+    \rho\le 2m^{-6}+2(1+m^3)m^{-4}+(1+\sqrt2)/m<1
+                   \qquad (m\ge5).
+\]
+
+For completeness suppose $s<m^9$, $m\ge5$ and the target is
+invertible. Take $k=\min(s,2m^3)$. Set $p=\dd\bb/b$ and
+$h=\dd\cc/c$, both at least $1-2/m$. With $E=0$ the derivative
+of $X_{11}$ in Lemma~\ref{n51:moving} is zero, since $X_{11}=0$
+identically for a kernel tuple. Thus we may omit $A R_*$ from
+\eqref{n51:loss}. In $A\bb\cc$ the remaining relations have dimension
+at most $sbc(up+vh)$. Surjectivity and \eqref{n51:quotient}, now
+with $d_0=s$, imply
+\[
+          kbc(ph-up-vh)\le\dd I_E\le suc\,bp .
+\]
+This is the dimension test of \cite[Corollary 3]{n51:Moving}. Dividing
+by $bp c$ gives
+\[
+       su\ge k\left[h(1-v/p)-u\right]
+           \ge k(1-2/m-2m^{-6})>k/2.
+\]
+For $k=s$ this is impossible. For $k=2m^3$ it contradicts
+$su<m^3$.
+\end{proof}
+
+\paragraph{Scope for exponent four.}
+When $G$ splits into sites $E,F$ the question is
+\begin{equation}\tag{H}\label{n51:H}
+ r_{ABC}^4\le r_{AD}r_{BC}r_{EF}
+                 r_{ABE}r_{ABF}r_{ACE}r_{ACF}.
+\end{equation}
+Here $E$ as a site is unrelated to the moving subspace in the proof.
+The earlier two-layer example had $b=c=s=m^{10}$,
+$u=v=m^{-6}$, $\beta=\gamma=m^{-4}$ and $g_B=g_C=m^4$.
+The sums of square roots of the products of the layer increments
+would each be
+\[
+             \sqrt{(1-u)\beta}+\sqrt{u(g_B-\beta)}
+                           <m^{-2}+m^{-1} .
+\]
+Such numbers make the sufficient flag test of
+\cite[Lemma 3]{n51:Res} inconclusive even at full $AD$ rank.
+Corollary~\ref{n51:applications} shows that these restrictions
+cannot occur together for an invertible target. It does not show
+that every possible pair satisfies the flag test.
+
+For instance keep those same normalized numbers and take $s=m^{16}$.
+In \eqref{n51:bound}, if $k\ge m^4$ the image term alone is at least two.
+For $k\le m^4$ the first square root is at least one.
+Thus even optimizing the displayed scalar estimate cannot decide
+these data. This is a limitation of that estimate alone. We have
+no tensor realizing a violation of \eqref{n51:H}.
+
+\section{Why the moving term matters}\label{n51:example}
+Over the rationals take $A,B,C,D^*$ to be copies of a space $V$
+of dimension three. Take the example of \cite[Section 5]{n51:Moving},
+allowing $G^*=\operatorname{Sym}^2 V$ here. The proof of
+\eqref{n51:quotient} works for any $\dd G$. For $X$ symmetric let
+\[
+       T(d,X)=d_B X_{AC}+d_C X_{AB}-d_A X_{BC}.
+\]
+Take $K,N$ alternating on their pairs and $V_B,V_C$ the lines
+of identity maps. The two residuals are alternating as required.
+Use $k=1$ and $E=\langle d\rangle$, so $A',\bb,\cc$ all identify
+with $H=V/\langle d\rangle$. The intersection $I_E$ consists of
+totally alternating triples on $H$, hence is zero. Without $A R_*$
+the quotient would identify all permutations in $HHH$ and give
+$\operatorname{Sym}^3 H$. The target there is multiplication of a
+linear and a quadratic form, of rank four. With $A R_*$ retained,
+the projected private factors include every symmetric quadratic
+on $H$ by the last term of $T(d,X)$. The quotient rank becomes
+zero as \eqref{n51:quotient} requires.
+
+\paragraph{Checks.}
+The supplied script checks the scalar comparisons through $m=100$,
+2,000 tail computations, 150 binary space pairs with exhaustive
+choice of a maximizing subspace, and 112 moving examples in
+characteristics $2,3,5,101$. These are diagnostics. The proofs
+above have no claim of independent peer review or verification
+in a proof assistant.
+
+\begin{thebibliography}{3}
+\bibitem{n51:Res} MathSlop, \emph{Residual slices and symmetry in the six-party Schmidt-rank problem},
+\href{https://github.com/jacobalansussman/mathslop/blob/main/papers/recursive-atg/Residuals.pdf}{Note 47}, draft.
+\bibitem{n51:Eval} MathSlop, \emph{Evaluating two restrictions of a tensor and the six-party rank inequality in dimension nine},
+\href{https://github.com/jacobalansussman/mathslop/blob/625103e1325f7b94a31e1b8abd19ce4cea21bbec/papers/recursive-atg/Evaluation.pdf}{Note 49}, draft.
+\bibitem{n51:Moving} MathSlop, \emph{Moving quotients of two tensor restrictions},
+\href{https://github.com/jacobalansussman/mathslop/blob/abca66768e9ff9761e59a80b39a6320e248a29ca/papers/recursive-atg/Moving.pdf}{Note 50}, draft.
+\end{thebibliography}
+
+\clearpage
+\endgroup
+\ifdefined\CollectedNotes\expandafter\endinput\fi
+\end{document}

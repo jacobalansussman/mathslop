@@ -1,0 +1,851 @@
+% Recursive ATG, Note 41. Run pdflatex three times in this directory.
+% This paper also compiles as part of Schmidt-ranks.tex.
+\ifdefined\CollectedNotes
+\else
+  \documentclass[11pt,reqno]{amsart}
+  \usepackage{schmidtnotes}
+  \hypersetup{pdftitle={Rigidity and compatibility of nested tensor restrictions}}
+  \hypersetup{pdfkeywords={Schmidt rank, matrix spaces, subspace expansion, filtrations}}
+  \begin{document}
+\fi
+\begingroup
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\M}{\mathcal M}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\eps}{\varepsilon}
+
+\NoteTitle{41}{Rigidity of nested restrictions}
+  {Rigidity and compatibility of nested tensor restrictions}
+  {Rigidity and compatibility of\\nested tensor restrictions}
+  {December 22, 2026}
+
+\begin{NoteAbstract}
+We classify an equality case of the four-party rank inequality.
+For an injective product input, equality forces a product image.
+Applied to two overlapping families of maps, this forbids sharp
+nested restrictions in arbitrary dimension. We quantify the obstruction
+using the codimension of an image inside the product of its supports.
+We also combine restrictions on the shared input, the shared output
+and the space of slices. A finite rational calculation then proves
+the exponent-four inequality for full distinguished support through
+dimension six when each filtration has at most two layers.
+We separate what these arguments prove from a remaining stability problem.
+\end{NoteAbstract}
+
+\section{The problem and the two conclusions}
+
+All spaces are finite dimensional over an arbitrary field, with positive
+dimensions. Juxtaposition denotes tensor product. For a tensor on
+named sites, $r_I$ is its matrix rank across $I$ versus the remaining
+sites. Its support on $I$ is the image of the flattening into $I$.
+Over the complex numbers these ranks are Schmidt ranks.
+
+\begin{theorem}\label{n41:main}
+Suppose that the flattening $(DEF)^*\to ABC$ of a tensor $T$ is
+an isomorphism. Write $\dim A=\dim D=s$ and $h=r_{AD}$. Then
+\begin{equation}\tag{H}\label{n41:H}
+     r_{ABC}^{\,4}\ \le\
+       r_{AD} r_{BC} r_{EF} r_{ABE} r_{ABF} r_{ACE} r_{ACF}
+\end{equation}
+if $h=s^2$, $s\le6$ and the two flags defined below each
+have at most two layers. For balanced $AD$ support in any dimension,
+the criterion in Theorem~\ref{n41:criterion} also suffices.
+\end{theorem}
+
+The first statement extends the two-layer range of the method
+in~\cite{n41:Planes} to $s=5,6$. The previous arguments for $s\le3$
+and for $s=4$ with $h=16$ allow arbitrarily many layers.
+There is no bound here on $b=\dim B$, $c=\dim C$ or on the
+dimensions of $E,F$ beyond $bc=\dim E\dim F$.
+A separate result holds for every $s,h$ and all flag lengths.
+Theorems~\ref{n41:rigid} and~\ref{n41:nested} show why two restrictions
+can pass their individual dimension tests and still be incompatible.
+We apply this distinction in Section~\ref{n41:seven}.
+
+Put $G=EF$ and now allow any $G$ of dimension $bc$.
+We prove a stronger inequality for the following spaces of maps
+obtained by contracting $G$ against all of $G^*$,
+\[
+ \X_B:(AC)^*\longrightarrow BD,\qquad
+ \X_C:(AB)^*\longrightarrow CD .
+\]
+For a space of maps $\X$ and a subspace $U$ of its source, write
+$\X U$ for the span of all images. Both families have zero common
+kernel by injectivity of the transposed target $(ABC)^*\to DG$.
+
+Starting from zero, choose the largest successive subspace
+$U_i\supsetneq U_{i-1}$ minimizing
+\[
+ \frac{\dim\X U_i-\dim\X U_{i-1}}{\dim U_i-\dim U_{i-1}} .
+\]
+Stop at the entire source. Denote the successive dimension increments
+by $a_i,m_i$, and put
+\[
+ \Phi(\X)=\sum_i\sqrt{a_i m_i},\qquad
+ p_X=\frac{\Phi(\X_X)^2}{sbc}\quad(X=B,C).
+\]
+The stronger assertion, under the corresponding hypotheses, is
+\begin{equation}\tag{F}\label{n41:F}
+                         h\,p_Bp_C\ge s^2 .
+\end{equation}
+
+
+We first recall the rank tools, including their proofs so that
+the field of definition and the equality hypotheses are explicit.
+
+\section{Rank tools}
+
+For $\X_B$ use coordinates $x=\dim U_i/(sc)$ and
+$B(x)=\dim\X_B U_i/b$ at the vertices, interpolating linearly.
+Write $C(y)$ for the other polygon with $b,c$ exchanged.
+The letters $B,C$ with numerical arguments denote these functions.
+For an increasing convex polygon $P$ starting at zero set
+\[
+         L(P)=\int_0^1\sqrt{P'(x)}\,\dd x .
+\]
+Thus $L(B)=\sqrt{p_B}$ and $L(C)=\sqrt{p_C}$. Denote their initial
+slopes by $a,d$, respectively.
+
+\begin{lemma}\label{n41:poly}
+The flags exist with strictly increasing positive slopes.
+In each quotient layer, every input subspace expands by a factor
+at least $m_i/a_i$. Moreover $1/s\le a,d\le s$.
+\end{lemma}
+\begin{proof}
+Image dimension is submodular since images preserve sums and
+the image of an intersection lies in the intersection of the images.
+Subtract the minimum slope times the input increment. The resulting
+function is nonnegative on all extensions, including the base.
+Sums of minimizers therefore minimize. Positivity starts with the
+kernel condition, and a later slope no larger than its predecessor
+contradicts minimality or maximality by weighted averaging.
+The quotient assertion is the same minimum applied to inverse images.
+
+For any nonzero input in the first $B$ layer
+the induced map $B^*\to DG$ is injective. The corresponding image
+in $BD$ thus has full support on $B$ and dimension at least $b/s$.
+The average slope is at most $s$. Exchange $B,C$ for $d$.
+\end{proof}
+
+\begin{lemma}\label{n41:merge}
+For disjoint groups $S,I,J$ and $t>0$ there is a quotient at $S$
+losing at most $t$ dimensions with $r'_{SIJ}\le r_{SI}r_{SJ}/t$.
+\end{lemma}
+\begin{proof}
+Assume the tensor nonzero. For $U\subset S^*$ let $f(U)$ be the
+dimension of contractions by $U$ and all of $I^*$. Minimize
+$f(U)-\theta\dim U$ at $U_0$, where $\theta=r_{SI}/t$.
+Comparison with $S^*$ gives $\codim U_0\le t$. Take the quotient
+dual to $U_0$. Accumulate the images of $U_0$ under successive
+basis contractions at $J$. For each step let $U\subset U_0$
+be the preimage of the previous span under the current map.
+The increment is $\dim(U_0/U)$. After also contracting $I$ the
+increment is at most $f(U_0)-f(U)\le\theta\dim(U_0/U)$, since the
+contractions commute. Summing proves the bound.
+\end{proof}
+
+\begin{lemma}\label{n41:rank}
+For a tensor on $P,Q,D,G$ one has $r_{PQ}\le r_{PD}r_{QD}$.
+For the tensor in Theorem~\ref{n41:main},
+\[
+    r_{ACE}r_{ACF}\ge\Phi(\X_B)^2,\qquad
+    r_{ABE}r_{ABF}\ge\Phi(\X_C)^2 .
+\]
+Consequently~\eqref{n41:F} implies~\eqref{n41:H}.
+\end{lemma}
+\begin{proof}
+We give the field-independent argument of~\cite{n41:Layers} for the
+four-party bound of~\cite{n41:Song}. For this rank statement alone,
+extend to an infinite field if needed. A support of dimension $m>0$
+in $PQ$ maps by separate quotients onto a full product of dimension
+at least $m/(2(1+\lfloor\log_2 m\rfloor))$. Indeed, order the
+coordinates in $P$. The dimensions of possible leading $Q$ slices
+at the successive coordinates sum to $m$, by taking kernels.
+Group the positive dimensions in dyadic intervals $[q,2q)$.
+Some group of $l$ coordinates has $lq$ at least the claimed bound.
+A single projection of $Q$ to dimension $q$ is onto on all $l$
+slice spaces, by the nonvanishing of the product of witnessing
+minors. Keep those $l$ coordinates in $P$. Prescribe their images
+in order, correcting each with vectors zero at earlier coordinates.
+
+Apply this to the $k$th grouped power, $m=r_{PQ}^k$, obtaining
+dimensions $p',q'$. Merge at $P$ with $D,G$ and $t=p'/2$.
+The $Q$ support stays full because the $PQ$ support was full
+and the quotient at $P$ is nonzero. Thus
+$p'q'\le 2(r_{PD}r_{PG})^k$. Take roots and use $r_{PG}=r_{QD}$.
+
+For the second assertion set $S=AC$ and $V_i=\X_B U_i$.
+On $(U_i/U_{i-1})^*,V_i/V_{i-1},E,F$ take the quotient tensor,
+with ranks $p_i',q_i'$ across the first site together with $E,F$
+respectively. Projection modulo $V_{i-1}F$ kills the previous
+contractions by $U_{i-1},E^*$, so $\sum_i p_i'\le r_{SE}$.
+Likewise $\sum_i q_i'\le r_{SF}$. Expansion bounds survive tensoring
+with an identity by grading an arbitrary input along the auxiliary
+coordinates and summing the leading image bounds. Applying families
+on separate factors in turn therefore multiplies expansion bounds.
+On $k$ copies of the quotient tensor, merge at the first site with
+$E^{\otimes k},F^{\otimes k}$, taking $t=a_i^k/2$. Its remaining
+image has dimension at least $m_i^k/2$ by expansion and at most
+$2(p_i'q_i')^k/a_i^k$ by Lemma~\ref{n41:merge}. Thus $p_i'q_i'\ge a_i m_i$.
+Cauchy--Schwarz gives the first product bound. Exchange $B,C$ for
+the second. Now $r_{BC}=r_{EF}=bc$ and $r_{ABC}=sbc$, giving the claim.
+\end{proof}
+
+\section{Rigidity of an optimal restriction}
+
+\begin{theorem}\label{n41:rigid}
+Let $Z\in XYDG$ induce an injection $X^*Y^*\to DG$.
+Write $x_0=\dim X$, $y_0=\dim Y$, $r=r_{XD}$ and $z=r_{YD}$.
+If $x_0y_0=rz$, its image equals $D_0G_0$, where $D_0,G_0$
+are its individual supports on $D,G$.
+\end{theorem}
+
+\begin{proof}
+It suffices to prove $\dim D_0\dim G_0=x_0y_0$. Ranks are unchanged
+by scalar extension, so work over an algebraic closure. Let
+$R\subset XD$ and $S\subset YD$ be the two supports of sizes $r,z$.
+For $\delta\in D^*$ and $\eta\in G^*$ use maps
+\[
+ A_\delta:X^*\to R^*,\quad B_\delta:S\to Y,\quad
+ P_\eta:X^*\to S,\quad Q_\eta:R^*\to Y .
+\]
+Here $A_\delta(\xi)$ restricts $\xi\delta$ to $R$, and $B_\delta$
+contracts at $D$. The maps $P_\eta,Q_\eta$ contract $Z$ written
+in $XSG$ and $RYG$, respectively. Thus
+\begin{equation}\label{n41:inter}
+ B_\delta P_\eta=Q_\eta A_\delta,\qquad
+ \operatorname{span}_{\delta,\eta} B_\delta P_\eta=\Hom(X^*,Y).
+\end{equation}
+The span assertion is the transpose of the injection.
+
+\smallskip\noindent\textit{Expansion.}
+For a family $L=(L_\delta)$ write $LU=\sum_\delta L_\delta U$.
+Put $\lambda=r/x_0=y_0/z$. Restricting the injection to $UY^*$
+for $U\subset X^*$, the new $XD$ rank is $\dim AU$ and the
+new $YD$ rank is at most $z$. Lemma~\ref{n41:rank} yields
+$\dim AU\ge\lambda\dim U$. The exchanged argument gives expansion
+$1/\lambda$ for $B^*=(B_\delta^*)$. Thus $B$ expands by $\lambda$
+as well, since $B^*((BV)^\perp)\subset V^\perp$.
+Both families have target dimension exactly $\lambda$ times the
+source dimension. Call a subspace \emph{tight} if expansion is
+equality, and a family \emph{stable} if the whole source is tight
+and all nonzero proper subspaces expand strictly. Dualization
+preserves stability, with reciprocal factor, by the same annihilator
+argument. Indeed a nonzero proper tight subspace would yield one
+on the other side.
+
+\smallskip\noindent\textit{A stable summand.}
+For tight $U,V$, expansion on their sum and intersection shows both
+are tight and $L(U\cap V)=LU\cap LV$. Choose a minimal nonzero
+tight $U$ for $A$. Its family $H:U\to AU$ is stable. Consider any
+pair of maps $P:U\to S$, $Q:AU\to Y$ with $B_\delta P=QH_\delta$.
+For $K=\ker P$ we have $HK\subset\ker Q$ and
+\[
+ \lambda(\dim U-\dim K)\le \dim B(PU)=\rk Q
+       \le \lambda\dim U-\dim HK\le\lambda(\dim U-\dim K).
+\]
+Consequently $K$ is tight. The pair is zero or both maps are
+injective and $PU$ is a tight copy of $H$.
+
+Apply this to the restrictions in~\eqref{n41:inter}. The targets of
+these copies span $Y$, since the compositions on $U$ span
+$\Hom(U,Y)$. Take a maximal direct sum of the copies in the source
+of $B$. Its sum is tight, with direct target sum by equality of
+dimensions. Each further copy either lies inside this sum or has
+zero intersection with it, by tightness of intersections and
+stability. Maximality excludes the latter. Hence its target sum
+is $Y$ and by tightness its source sum is $S$. We have decomposed
+$B$ into copies of $H$. Transpose~\eqref{n41:inter} and start with
+one stable copy of $H^*$ in $B^*$. The same proof decomposes
+$A^*$ into copies of $H^*$.
+
+\smallskip\noindent\textit{Factorization.}
+Every endomorphism pair of $H$ is scalar. Subtract an eigenvalue
+of its source map times the identity pair and use the kernel
+argument above. In direct sum coordinates we therefore have
+\[
+ A_\delta=H_\delta\otimes I_m,\quad
+ B_\delta=H_\delta\otimes I_n,\quad
+ P_\eta=I_U\otimes K_\eta,\quad Q_\eta=I_{AU}\otimes K_\eta .
+\]
+Each block of the last pair is the same scalar on the two spaces.
+Thus the transpose of the original injection is, after reordering
+factors, the tensor product of $\delta\mapsto H_\delta$ and
+$\eta\mapsto K_\eta$. Dualizing gives the product image.
+\end{proof}
+
+\section{Nested restrictions and the cost of incompatibility}
+
+Take any nonzero subspaces $U\subset (AC)^*$ and $W\subset (AB)^*$.
+Use the notation
+\[
+ x=1-u=\frac{\dim U}{sc},\quad y=1-v=\frac{\dim W}{sb},
+ \quad V_B=\X_B U,\ V_C=\X_C W,\quad
+ \beta=\frac{\dim V_B}{b},\ \gamma=\frac{\dim V_C}{c}.
+\]
+For $Q\subset A^*$ of dimension $\ell$ let
+\[
+ W_Q=W\cap QB^*,\qquad C_Q=\{\zeta\in C^*:Q\zeta\subset U\},
+ \qquad w_Q=\dim W_Q,\quad c_Q=\dim C_Q .
+\]
+Write $Z_Q$ for the restriction of the injection $(ABC)^*\to DG$
+to $W_Q C_Q$. Write $D_Q,G_Q$ for its individual output supports
+and $R_Q,S_Q$ for the supports on $W_Q^*D,C_Q^*D$.
+We have
+\begin{equation}\label{n41:inc}
+ R_Q\subset\im(Q^*V_B\to W_Q^*D),\qquad
+ S_Q\subset\im(V_C\to C_Q^*D).
+\end{equation}
+Indeed, $QC_Q\subset U$ gives the first inclusion before restricting
+to $W_Q$, and $W_Q\subset W$ gives the second before restricting to
+$C_Q$. Since $w_Q\ge b(\ell-sv)_+$ and $c_Q\ge c(1-\ell su)_+$
+by counting equations, Lemma~\ref{n41:rank} gives the test of~\cite{n41:Planes}
+\begin{equation}\label{n41:middle}
+ \beta\gamma\ge (1-\ell su)_+(1-sv/\ell)_+,\qquad 1\le\ell\le s .
+\end{equation}
+
+\begin{theorem}\label{n41:nested}
+For $P\subset Q$ with $1\le k=\dim P<\ell$, put
+\[
+ d_B=\ell b\beta-\dim R_Q,\qquad d_C=c\gamma-\dim S_Q,\qquad
+ \Delta_Q=\dim D_Q\dim G_Q-w_Q c_Q .
+\]
+Then
+\begin{align}
+ w_P(c_P-c_Q)&\le \Delta_Q+d_B c\gamma+kb\beta d_C\label{n41:defect}\\
+ &\le\Delta_Q+(1+k/\ell)(\ell bc\beta\gamma-w_Qc_Q).\nonumber
+\end{align}
+If $u>0$ and equality holds in~\eqref{n41:middle} with positive
+right side, then $W_P=0$ for \emph{every} proper $P\subset Q$.
+In particular equality is impossible for $\ell\ge2$ and $sv\le\ell-1$.
+For $u+v>0$, two distinct positive tests cannot both be equalities.
+\end{theorem}
+
+\begin{proof}
+The sum $W_Q C_Q+W_P C_P$ has dimension $w_Q c_Q+w_P(c_P-c_Q)$,
+since $W_P\subset W_Q$ and $C_Q\subset C_P$. Project its image
+modulo $D_QG_Q$ by taking the pair of quotients at $D/D_Q$ and
+$G/G_Q$. The joint kernel is $D_QG_Q$. The first input summand
+vanishes in both quotients.
+
+For the second input summand, its $W_P^*D$ support comes from
+$Q^*V_B$ by restriction to $W_P$. Projecting also at $D/D_Q$
+kills the contribution from $R_Q$ in~\eqref{n41:inc}, so the remaining
+rank on this side is at most $d_B$. The other side has rank at
+most $c\gamma$. Thus the first quotient costs at most $d_B c\gamma$
+by Lemma~\ref{n41:rank}. For the second quotient, contract with any
+$\eta$ annihilating $G_Q$. On $W_Q$ this gives a map into $V_C$
+whose projection to $C_Q^*D$ vanishes. Its values lie in the fixed
+kernel of dimension at most $d_C$ by~\eqref{n41:inc}. Restrict to $W_P$
+and project to $C_P^*D$. The two ranks are at most $kb\beta$ and
+$d_C$. This proves the first line. For the second, each of
+$d_B c\gamma$ and $\ell b\beta d_C$ is at most
+$\ell bc\beta\gamma-w_Qc_Q$, since
+$w_Qc_Q\le(\dim R_Q)(\dim S_Q)$.
+
+At positive equality in~\eqref{n41:middle} both input dimension estimates
+are sharp, $d_B=d_C=0$, and Theorem~\ref{n41:rigid} gives $\Delta_Q=0$.
+As $c_P\ge c(1-ksu)>c_Q$ when $u>0$, we obtain $w_P=0$.
+Thus each nonzero member of $W_Q\subset QB^*$ has full row rank
+$\ell$. This holds even over the algebraic closure, by extending
+the original spaces and repeating the argument. For $\ell\ge2$
+we must have $w_Q<b$. Otherwise evaluation on either of two
+independent coordinates of $Q$ is an isomorphism $W_Q\to B^*$
+by injectivity and dimension. A nonzero linear combination of
+these evaluations is singular by the eigenvalue argument, a
+contradiction. Now $w_Q=b(\ell-sv)$ gives $sv>\ell-1$.
+A smaller positive test would require $sv<k\le\ell-1$. When $u=0$
+and $v>0$ the positive right sides increase strictly with $\ell$.
+\end{proof}
+
+\subsection*{Why support dimensions alone are fragile}
+Even for an injection, small relative slack in Lemma~\ref{n41:rank} need
+not make the product of the two output supports nearly full.
+Take inputs of size $n$ each. With independent output coordinates
+$d_0,\ldots,d_j$ and $\{g_{ab}\}_{a,b=1}^n,h_1,\ldots,h_j$ use
+\[
+  e_a^* f_b^* \longmapsto d_0 g_{ab}
+              +{\bf1}_{a=b=1}\sum_{i=1}^j d_i h_i .
+\]
+The two crossed ranks are $n+j$ by their disjoint coordinates.
+The output supports have dimensions $1+j,n^2+j$. Taking
+$j=\lfloor\sqrt n\rfloor$ makes the rank ratio $(n+j)^2/n^2$
+tend to one while the product of support dimensions divided by $n^2$
+diverges. This example concerns the local four-site problem.
+It leaves open estimates that exploit the extra nested spaces.
+
+\subsection*{Restricting the defect itself}
+There is a stronger estimate that lets us remove exceptional directions
+and test several smaller inputs at once. Write $L_Q=\im Z_Q$.
+Let $P_1,\ldots,P_m\subset Q$ be in direct sum, with $k_j=\dim P_j$.
+Choose any finite collection of pairs $J_i\subset D^*$,
+$H_i\subset G^*$. Their joint kernel is
+$K=(\sum_i J_i H_i)^\perp\subset DG$. Put
+\[
+ a_i'=\dim\im(R_Q\to W_Q^* J_i^*),\qquad
+ b_i'=\dim\operatorname{span}\{Z_Q(w,\eta):w\in W_Q,\ \eta\in H_i\}.
+\]
+Here $Z_Q(w,\eta)$ contracts the tensor on $W_Q^*$ and $G$,
+so the last span lies in $C_Q^*D$. No directness is needed for
+the observation spaces $J_i H_i$.
+
+\begin{proposition}\label{n41:trim}
+With the notation of Theorem~\ref{n41:nested}, let
+\[
+ A_{ij}=\min\{k_j b\beta,d_B+a_i'\},\qquad
+ B_i=\min\{c\gamma,d_C+b_i'\}.
+\]
+Then
+\begin{equation}\label{n41:trimineq}
+ \sum_j w_{P_j}(c_{P_j}-c_Q)
+ \le \dim K-\dim(K\cap L_Q)
+         +\sum_i\min\{\dim J_i\dim H_i,\ \sum_j A_{ij} B_i\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Modulo $W_Q C_Q$, the smaller inputs contribute
+the direct sum of $W_{P_j}(C_{P_j}/C_Q)$. Indeed they are disjoint
+in the first factor after projecting the second factor modulo $C_Q$.
+Injectivity preserves this dimension in $DG/L_Q$. The part in
+$(K+L_Q)/L_Q$ costs at most $\dim K-\dim(K\cap L_Q)$.
+The rest is bounded by the rank of the smaller images under all the
+observations together, since their joint kernel in $DG$ is $K$.
+
+For observation $i$ the $W_{P_j}^*J_i^*$ support has dimension
+at most $d_B+a_i'$ by~\eqref{n41:inc}. In fact the space from $Q^*V_B$
+on $W_Q^*D$ contains $R_Q$ with codimension at most $d_B$, and
+restriction and projection cannot increase this excess. The direct
+bound is $k_j b\beta$. On the other side, contract on $W_Q$
+and $H_i$ before restricting the $C$ input. The span in $V_C$ projects onto
+the space of dimension $b_i'$ above and the kernel costs at most
+$d_C$. Restricting $W_Q$ to $W_{P_j}$ and projecting to $C_{P_j}^*J_i^*$
+preserves this bound. Apply Lemma~\ref{n41:rank} for each smaller input
+and cap the sum by the observation dimension.
+\end{proof}
+
+Taking the two observations $(D_Q^\perp,G^*)$ and $(D^*,G_Q^\perp)$
+with a single $P$ recovers~\eqref{n41:defect}. In the four-site example,
+model the large cut by that injection with tight support budgets
+$\ell b\beta=c\gamma=n+j$. Take the single observation projecting
+away from $d_0$ at $D$ and retaining all $G$. Then $a_1'=j$ and
+$\dim K-\dim(K\cap L_Q)=j+1$ since the $d_0$ slice is an identity
+and the exceptional term depends on one input coordinate.
+Thus for any one nested extension obeying the same support
+conditions the bound is at most $j+1+j(n+j)$, which is $o(n^2)$
+for $j=\lfloor\sqrt n\rfloor$. This calculation uses only the
+local support bounds and assumes no global realization of the example.
+It illustrates why a choice of observations can repair a poor
+estimate from the full product of supports.
+
+\section{Combining three families of restrictions}
+Write $\M\subset AD$ for the $AD$ support of dimension $h$.
+For $V\subset BD$ put
+\[
+ I(\M,V)=(\M\otimes B)\cap(A\otimes V)\subset ABD .
+\]
+For $J\subset D^*$ use subscripts $J$ for projection to $J^*$
+at $D$ and put $p(J)=\dim\M_J$. Call $\M$ balanced at $D$ if
+$p(J)\ge(h/s)\dim J$ for every $J$. Equivalently
+$\dim(\M\cap AE)\le(h/s)\dim E$ for all $E\subset D$, by
+taking annihilators.
+
+\begin{lemma}\label{n41:join}
+If $\dim(\M\cap AE)\le q\dim E$ for every $E\subset D$, then
+$\dim I(\M,V)\le q\dim V$. More generally, suppose this condition
+holds with constant $q$ for $\M_J$ on $J^*$ and with constant $r$
+for $\M_0=\M\cap A J^\perp$ on $J^\perp$. Then
+\[
+          \dim I(\M,V)\le q\dim V_J+r(\dim V-\dim V_J).
+\]
+\end{lemma}
+\begin{proof}
+Order the coordinates of $B$. At coordinate $i$ let $E_i$ be
+the space of possible leading $D$ slices of vectors of $V$
+zero on preceding coordinates. The corresponding leading slices
+of $I$ lie in $\M\cap AE_i$, by contraction at $A$.
+Summing and using $\sum\dim E_i=\dim V$ proves the first claim.
+Project $I$ at $J$ and apply the first claim to the image and
+kernel, contained respectively in $I(\M_J,V_J)$ and
+$I(\M_0,V\cap B J^\perp)$.
+\end{proof}
+
+Put $T_0=s^2/h$. The three choices below are the common input
+directions at $A$, a quotient at $D$, and a subspace of slices at
+$G$. The input blocks need not use the same private directions.
+
+\begin{proposition}\label{n41:joint}
+Choose $J\subset D^*$, $H\subset G^*$, a direct sum of subspaces
+$P_i\subset A^*$, and $W_i'\subset P_i B^*$, $C_i'\subset C^*$.
+After projecting $D$ to $J^*$ require, for every $\eta\in H$,
+\[
+ \X_B(\eta)(P_i C_i')\subset (V_B)_J,\qquad
+ \X_C(\eta)(W_i')\subset (V_C)_J ,
+\]
+where the displayed maps include the projection. Let $\M_i$ be
+the projection of $\M$ to $P_i^* J^*$. Choose positive bounds
+\[
+ \dim I(\M_i,(V_B)_J)\le l_i b\beta,\qquad
+ \dim(V_C)_J\le m c\gamma .
+\]
+The following quantity is at most $\beta\gamma/T_0$.
+\begin{equation}\label{n41:jointtest}
+ \mathcal R=
+ \frac{\bigl[\sum_i\dim W_i'\dim C_i'-(sbc-\dim J\dim H)\bigr]_+}
+      {T_0\,bc\,m\sum_i l_i}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The input sum $\bigoplus_i W_i'C_i'$ injects into $DG$.
+The projection onto $J^*H^*$ loses at most $sbc-\dim J\dim H$
+dimensions on this entire sum. On block $i$ the support before
+restricting to $W_i'$ on the first side lies in $I(\M_i,(V_B)_J)$.
+After restriction the second side has support in the projection
+of $(V_C)_J$. Lemma~\ref{n41:rank} bounds the projected rank of this
+block by $l_i b\beta\,m c\gamma$. Sum and divide.
+\end{proof}
+
+The loss at the output is paid once, even with many blocks.
+With $J=D^*,H=G^*$ and one block $Q,W_Q,C_Q$, take
+$l_1=\ell,m=1$ to recover~\eqref{n41:middle} after normalizing.
+If $\M$ is balanced, taking the whole $A^*$ and $U=(AC)^*$
+allows $l_1=h/s$ by Lemma~\ref{n41:join}. For $W$ equal to the first
+positive $C$ prefix, and then exchanging the sides, we obtain
+\begin{equation}\label{n41:endpoints}
+ d\,B(1)\ge T_0,\qquad a\,C(1)\ge T_0 .
+\end{equation}
+If one flag has a single layer, these imply~\eqref{n41:F} since
+$L(B)^2\ge a$ and $L(C)^2\ge d$.
+
+\subsection*{Choosing slices along the flags}
+Henceforth $U,W$ are the first positive prefixes, so
+$\beta=ax,\gamma=dy$. Let $H_B\subset G^*$ consist of the slices
+taking the whole $(AC)^*$ into $V_B$, and set
+$\eps_B=\codim H_B/(bc)$. Define $H_C,\eps_C$ by exchange.
+Write $\alpha_i,\beta_i$ for the $B$ polygon's input and output
+increments, so $\alpha_1=x,\beta_1=\beta$, and set
+$E_B=\sum_{i>1}\sqrt{\alpha_i\beta_i}$.
+
+\begin{lemma}\label{n41:loss}
+We have
+\[
+ \eps_B\le s\sum_{2\le j\le i}\alpha_i\beta_j\le s E_B^2 .
+\]
+If $\M$ is balanced then
+\begin{equation}\label{n41:leak}
+ \frac{\beta\gamma}{T_0}\ge y-\eps_B,\qquad
+ \frac{\beta\gamma}{T_0}\ge x-\eps_C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In adapted bases the image of input layer $i$ modulo the first
+output is confined to layers $2$ through $i$. The number of
+entries is at most the sum of $(sc\alpha_i)(b\beta_j)$ over
+these pairs. Their common kernel is $H_B$. Increasing slopes give
+$\alpha_i\beta_j\le\sqrt{\alpha_i\beta_i\alpha_j\beta_j}$ for $j\le i$.
+For the first inequality in~\eqref{n41:leak} take
+$J=D^*,H=H_B$, one block $A^*,W,C^*$ and $l_1=h/s,m=1$
+in~\eqref{n41:jointtest}. Exchange the sides for the second.
+\end{proof}
+
+More generally one can impose the same constraints only up to
+a later prefix $i_0$, after projecting by $J$. The sum stops at
+$i_0$ and projection can only reduce the number of conditions.
+To impose both sets take the intersection of the two kernels.
+Its codimension is the rank of the combined system, which can be
+strictly smaller than the sum. Proposition~\ref{n41:joint} applies
+with any blocks meeting those prefix constraints.
+
+\section{A sufficient criterion with absolute constants}
+
+Suppose both flags have at least two layers. For the $B$ side define
+\[
+ f=\frac{L(B)}{\sqrt a},\qquad z_i=\sqrt{\frac{\beta_i}{a\alpha_i}},
+ \qquad e=f-1=\sum_{i>1}\alpha_i(z_i-1),\qquad
+ m_B=\frac{e^2}{\sum_{i>1}\alpha_i(z_i-1)^2}.
+\]
+Then $z_1=1$, $e>0$, $0<m_B\le u<1$ by Cauchy--Schwarz and
+\begin{equation}\label{n41:mom}
+ B(1)/a=1+2e+e^2/m_B,\qquad E_B=\sqrt a(e+u).
+\end{equation}
+Set
+\[
+ \rho_B=\frac{u/(1-u)}{m_B/(1-m_B)}\ge1,\qquad
+ K_B=\eps_B/E_B^2\le s .
+\]
+Use $g=L(C)/\sqrt d$ and $m_C,\rho_C,K_C$ on the other side.
+Here $\rho_B$ measures dispersion of the later slopes and $K_B$
+measures the number of independent slice constraints relative
+to their potential cost. A two-layer flag has $\rho_B=1$.
+
+\begin{theorem}\label{n41:criterion}
+Suppose $\M$ is balanced and both flags have at least two layers.
+Then~\eqref{n41:F} holds under the following hypotheses.
+\begin{enumerate}
+\item $T_0 K_B K_C\rho_B^2\rho_C^2\le36$.
+\item For each $r=1,2,6$ and in both orders of the flags, a choice
+in Proposition~\ref{n41:joint} gives
+\begin{equation}\label{n41:criterion2}
+ \mathcal R\ \ge\
+ xy\left(1-\frac{(6r-1)u}{\rho_B x}\right)_+
+   \left(1-\frac{(6/r-1)v}{\rho_C y}\right)_+ .
+\end{equation}
+\end{enumerate}
+The choices may differ from test to test.
+\end{theorem}
+
+The numerical ingredient is a two-variable inequality.
+
+\begin{lemma}\label{n41:finite}
+If $0<p\le q<1$ and $pq>1/36$, put
+\[
+ U_*=\frac{p^2(1-q)^2}{q(1+p)^2},\qquad
+ V_*=\frac{q^2(1-p)^2}{p(1+q)^2},\qquad
+ Z_*=\left(\frac{(1-p)(1-q)}{(1+p)(1+q)}\right)^2 .
+\]
+For some $r\in\{1,2,6\}$,
+\[
+ (1-(6r-1)U_*)_+(1-(6/r-1)V_*)_+\ge Z_* .
+\]
+\end{lemma}
+\begin{proof}
+Here is a complete finite rational test. For a box
+$[a_0,b_0]\times[c_0,d_0]$ discard it if $a_0>d_0$ or
+$36 b_0 d_0\le1$. Otherwise, if $a_0c_0>0$, evaluate $U_*$ at
+$(b_0,c_0)$, $V_*$ at $(a_0,d_0)$ and $Z_*$ at $(a_0,c_0)$.
+These are upper bounds by monotonicity. Accept at the first
+$r=1,2,6$ for which the displayed inequality holds on these
+bounds. In all remaining cases bisect the longer side, breaking
+ties in favor of the first. Start at $[0,1]^2$.
+The leaf counts, verifiable by this recursion with a depth
+limit of 17, are
+\[
+\begin{array}{c|rrrr|r}
+ &\text{discarded}&r=1&r=2&r=6&\text{total}\\ \hline
+ \text{boxes}&52&52&41&31&176 .
+\end{array}
+\]
+There are no undecided leaves. The accompanying certificate
+includes the subdivision and an integer checker.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{n41:criterion}]
+Suppose~\eqref{n41:F} fails, so that
+\[
+ t=\sqrt{T_0/(ad)}>fg,\quad w=t^2-1,\quad
+ U_0=\frac{(f-1)^2}{t^2-f^2},\qquad
+ V_0=\frac{(g-1)^2}{t^2-g^2}.
+\]
+By~\eqref{n41:endpoints} and~\eqref{n41:mom}, $1+2e+e^2/m_B\ge t^2$.
+Hence $m_B/(1-m_B)\le U_0$, giving $u/x\le\rho_B U_0$
+and likewise $v/y\le\rho_C V_0$. From~\eqref{n41:criterion2} and
+$\beta\gamma/T_0=xy/t^2$ we get
+\begin{equation}\label{n41:scaled}
+ t^{-2}\ge (1-(6r-1)U_0)_+(1-(6/r-1)V_0)_+ .
+\end{equation}
+
+By~\eqref{n41:leak}, $K_B a(e+u)^2\ge y(w+u)/t^2$, so in particular
+$K_B>0$. Write $O=u/x$ and consider
+\[
+ \frac{y}{K_B a t^2 x}\ \le\
+ \frac{(e+u)^2}{(w+u)x}
+ =F_B(O):=\frac{(e+fO)^2}{w+t^2O}.
+\]
+This function is increasing on $O\ge0$ since $2fw>t^2e$
+by $t>f>1$. Substitution gives $F_B(U_0)=U_0$. Therefore
+$F_B(O)\le F_B(\rho_B U_0)\le\rho_B^2 U_0$.
+Multiplying by the exchanged estimate and using $ad=T_0/t^2$
+yields
+\[
+ t^2 U_0 V_0\ge (T_0 K_B K_C\rho_B^2\rho_C^2)^{-1}\ge1/36.
+\]
+Decrease $t$ to $fg$. The quantities $U_0,V_0$ and $t^2U_0V_0$
+all increase strictly, the last because
+$t^2/((t^2-f^2)(t^2-g^2))$ decreases with $t$.
+Inequality~\eqref{n41:scaled} becomes strict. Set
+$p=(f-1)/(f+1)$ and $q=(g-1)/(g+1)$, interchanging the flags
+if necessary so $p\le q$. At this new value of $t$ the four
+quantities $t^2U_0V_0,U_0,V_0,t^{-2}$ equal $pq,U_*,V_*,Z_*$
+respectively. This contradicts Lemma~\ref{n41:finite}.
+\end{proof}
+
+\begin{corollary}\label{n41:full}
+For $2\le s\le6$ and $h=s^2$,~\eqref{n41:F} holds whenever both
+flags have at least two layers and $\rho_B\rho_C\le6/s$.
+\end{corollary}
+\begin{proof}
+Here $T_0=1$, balance is automatic and $K_B,K_C\le s$, giving
+the first hypothesis. For $r=1,2,6$ take $\ell=1,2,s$
+respectively in~\eqref{n41:middle}, using the single-block choices
+following Proposition~\ref{n41:joint}. Then
+\[
+ (s\ell-1)\rho_B\le 6r-1,\qquad (s/\ell-1)\rho_C\le6/r-1
+\]
+since each $\rho$ is at most $6/s$. Factoring $xy$ out of the
+two positive parts gives~\eqref{n41:criterion2} in either order.
+\end{proof}
+
+This proves Theorem~\ref{n41:main} by Lemma~\ref{n41:rank} and the
+one-layer case of~\eqref{n41:endpoints}. When $s=1$, the initial
+slope bounds in Lemma~\ref{n41:poly} and the upper bound of one on
+the average slopes force single layers.
+
+\subsection*{Recursion to unbounded shared dimension}
+One may also apply these results inside a decomposition of the
+$AD$ coefficient maps (the contractions outside $AD$). We include
+the argument of~\cite{n41:Planes} to clarify what is required of the
+individual flags.
+
+\begin{corollary}\label{n41:blocks}
+Suppose in some bases of $D^*$ and $A$ all coefficient maps are
+block upper triangular with matching diagonal sizes $s_i$. If each
+diagonal tensor satisfies~\eqref{n41:F}, then so does $T$. In particular
+one can take arbitrarily many diagonal blocks covered by
+Theorem~\ref{n41:main}, with no condition on the off-diagonal blocks.
+\end{corollary}
+\begin{proof}
+The target has invertible square diagonal blocks of sizes $s_i bc$.
+The two families have reverse triangular form. For any such family
+$\X$ with source dimension $n$, define
+\[
+ f_\X(t)=\min_U\{\dim\X U+t(n-\dim U)\}
+       =\sum_i a_i\min(t,m_i/a_i)\quad(t>0).
+\]
+For the equality, grade the input along its minimizing flag
+and use quotient expansion on each piece. The prefix through all
+slopes at most $t$ attains the bound. Grading by triangular blocks
+instead gives $f_\X(t)\ge\sum_i f_{\X^{(i)}}(t)$ for the diagonal
+families, since each graded output contains the image of its graded
+input under the diagonal family. Integration against
+$\frac14t^{-3/2}\dd t$ gives $\Phi(\X)\ge\sum_i\Phi(\X^{(i)})$
+by the integral of $\min(t,m_i/a_i)$. Each diagonal $AD$ rank is
+at most $h$. Thus Cauchy--Schwarz gives
+\[
+ \sqrt{\Phi(\X_B)\Phi(\X_C)}
+ \ge\sum_i\sqrt{\Phi(\X_B^{(i)})\Phi(\X_C^{(i)})}
+ \ge \sum_i s_i\sqrt{bc}\, h^{-1/4}.
+\]
+Since $\sum_i s_i=s$, this is~\eqref{n41:F}.
+\end{proof}
+
+\section{A dimension-seven obstruction}\label{n41:seven}
+
+Take $s=7$, $b=c=21$, $h=49$. Consider formal input and output
+dimension increments
+\[
+\begin{array}{c|cc|ccc}
+ &\text{first}&\text{second}&\text{input fraction}&
+     \text{first output}&\text{total output}\\ \hline
+ B&(140,14)&(7,43)&20/21&2/3&19/7\\
+ C&(133,7)&(14,23)&19/21&1/3&10/7 .
+\end{array}
+\]
+Both slopes increase. The first slopes $a=7/10,d=7/19$ give
+$ag_C=dg_B=1$ with $g_C=C(1),g_B=B(1)$. The two upper estimates
+for the losses in Lemma~\ref{n41:loss} are $43/63=y-2/9$ and
+$46/63=x-2/9$. Thus the scalar tests from~\eqref{n41:leak} with those
+upper estimates pass. All tests~\eqref{n41:middle} pass in both
+orders. In the displayed order $\ell=1,2$ both give $2/9$,
+exactly $\beta\gamma$. Larger tests in that order vanish.
+In the reverse order only $\ell=1$ is positive. Tests using a
+whole input follow from~\eqref{n41:endpoints}.
+Yet
+\[
+ p_B p_C=
+ \left(\frac{(\sqrt{1960}+\sqrt{301})(\sqrt{931}+\sqrt{322})}
+ {3087}\right)^2 < \frac{936}{1000}.
+\]
+For example round each radical up to the next multiple of $10^{-4}$.
+These numbers would violate~\eqref{n41:F}.
+
+Theorem~\ref{n41:nested} excludes them. For a line $P$ in a plane $Q$,
+$w_P\ge7$ and $c_P\ge14$, while sharpness on $Q$ requires
+$w_Q=28$, $c_Q=7$. Thus at least $49$ additional independent
+vectors would be needed inside an already full product image.
+In particular these increments cannot come from the required tensor.
+
+There is a distinction between excluding this example and proving
+the result at $s=7$. Increase both normalized first outputs by
+a sufficiently small rational amount, keeping the later increments
+fixed in normalized units. All the positive first-prefix tests just
+listed become strict, the upper estimates for the losses stay
+unchanged, and the strict failure of~\eqref{n41:F} persists by continuity.
+Scaling $b,c$ equally clears denominators. These perturbed numbers
+are formal too. We do not know that any tensor realizes them.
+
+\subsection*{A quantitative target for the perturbed data}
+Write $b=c=N$, and let $\delta>0$ denote that common increase of
+the two normalized outputs. Put $\xi=2(\delta+\delta^2)$.
+For a plane $Q$ and a line $P\subset Q$ we must have
+\[
+ w_Q\ge4N/3,\quad c_Q\ge N/3,\quad
+ w_Qc_Q\le (4/9+\xi)N^2,\qquad
+ w_P\ge N/3,\quad c_P\ge 2N/3 .
+\]
+Thus $c_Q\le(1/3+3\xi/4)N$. Take \emph{two} distinct lines
+$P_1,P_2$ spanning $Q$. Their extra inputs are independent modulo
+$W_Q C_Q$. Hence every choice of observations in~\eqref{n41:trimineq}
+must give a right side of at least
+\[
+ 2(N/3)(N/3-3\xi N/4)=(2/9-\xi/2)N^2 .
+\]
+In particular, take $(D_Q^\perp,G^*)$ and $(D^*,G_Q^\perp)$.
+The first term on the right is $\Delta_Q$. The remaining terms
+are at most $2d_B c\gamma+2b\beta d_C\le3\xi N^2$ by the second
+estimate of~\eqref{n41:defect} applied to each line. Consequently
+\[
+ \boxed{\displaystyle\frac{\Delta_Q}{N^2}\ \ge\ \frac29-\frac72\xi}
+ \qquad\text{on every plane }Q .
+\]
+At $\delta=10^{-5}$ the data still violate~\eqref{n41:F} as formal
+profiles by the rational radical bounds in the accompanying checks,
+while $\Delta_Q/N^2$ would have to exceed $0.22215$.
+The same two-line argument in the unperturbed example demands
+$98$ additional independent vectors in place of the $49$
+needed for a single line.
+
+\subsection*{Checks}
+Besides the integer verification of Lemma~\ref{n41:finite}, the bundle
+includes a finite-field test of Theorem~\ref{n41:rigid}. Over
+$\mathbb F_2$ with $\dim X=\dim Y=\dim D=2$, taking the $G$ slices
+up to a choice of basis amounts to choosing a subspace of $XYD$.
+In dimensions one through four there are $308\,992$ such subspaces.
+Among the injective cases, fifteen attain the rank equality and
+all fifteen have product image. These computations are supplementary
+to the proof.
+
+\subsection*{Scope}
+The nested estimate is dimension independent. The sufficient
+criterion has absolute numerical constants but still requires
+hypotheses on the three restrictions. A remaining task is to
+bound how much of the extra space measured by $\Delta_Q$ can
+actually be used by $W_P C_P$. The four-site example after
+Theorem~\ref{n41:nested} explains the need to keep the nested data.
+We have no proof of~\eqref{n41:H} in general or of~\eqref{n41:F} for
+arbitrary invertible targets. This AI-assisted research draft
+has not undergone independent review or formal proof checking.
+No priority claim is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\raggedright
+\bibitem{n41:Song} Z.~Song, L.~Chen, Y.~Sun and M.~Hu,
+\emph{A complete picture of the four-party linear inequalities in
+terms of the 0-entropy}, IEEE Trans.\ Inform.\ Theory \textbf{69}
+(2023), 2385--2399. \href{https://arxiv.org/abs/2105.07679}{arXiv:2105.07679}.
+\bibitem{n41:Layers} \emph{A seven-term flattening inequality at small target rank},
+research note 36, December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/51c7dde42da6a43f13de4bbeca8434f2f94b77a7/papers/recursive-atg/Layers.pdf}{\texttt{mathslop}}.
+\bibitem{n41:Planes} \emph{Shared subspaces and a six-party rank inequality},
+research note 40, December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/bfddf603cf779dfbb84b44d22df4783aec677f27/papers/recursive-atg/SharedPlanes.pdf}{\texttt{mathslop}}.
+\end{thebibliography}
+
+\clearpage
+\endgroup
+\ifdefined\CollectedNotes\expandafter\endinput\fi
+\end{document}

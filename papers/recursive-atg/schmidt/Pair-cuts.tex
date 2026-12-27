@@ -1,0 +1,445 @@
+% Recursive ATG, Note 30. Run pdflatex three times in this directory.
+% This paper also compiles as part of Schmidt-ranks.tex.
+\ifdefined\CollectedNotes
+\else
+  \documentclass[11pt,reqno]{amsart}
+  \usepackage{schmidtnotes}
+  \hypersetup{pdftitle={Pair cuts and fractional covers of tensor ranks}}
+  \hypersetup{pdfkeywords={Tensor flattenings, Schmidt rank, fractional covers, local projections}}
+  \begin{document}
+\fi
+\begingroup
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\AB}{\{A,B\}}
+
+\NoteTitle{30}{Pair cuts and fractional covers}
+  {Pair cuts and fractional covers of tensor ranks}
+  {Pair cuts and fractional covers\\of tensor ranks}
+  {December 22, 2026}
+
+\begin{NoteAbstract}
+We propose an exact criterion for bounding the rank of a tensor across a
+pair of sites by a product of powers of its other flattening ranks. Each
+edge from the pair to its complement must be separated with total weight
+at least one. The proof works over any field. It combines a recursive
+bound for balanced cuts with local projections onto a full tensor product.
+We give a seven-site inequality and an integer certificate separating it
+from all inequalities obtained by grouping into six sites, even with
+additional fractional-cover and split-cut inequalities.
+\end{NoteAbstract}
+
+\section{The criterion}
+
+Let $T\ne0$ be a tensor in $\bigotimes_{v\in V} U_v$ over a field $\F$,
+where the spaces are finite dimensional and $V=\{A,B\}\sqcup I$ with
+$d=|I|\ge1$. For each unordered cut $C=S\mid V\setminus S$ write
+$r_C=r_S$ for the rank of the matrix obtained by using the indices in $S$
+as rows. Write $x_S=\log_2 r_S$, omit braces on named sets, and set
+$r_\emp=1$. Over $\mathbb C$ these are the Schmidt ranks of a pure state
+after normalization. A cut separates $u,v$ if it places them on
+opposite sides.
+
+\begin{theorem}\label{n30:main}
+For fixed nonnegative real weights $\lambda_C$ the inequality
+\begin{equation}\label{n30:product}
+       r_{AB}\le \prod_C r_C^{\lambda_C}
+\end{equation}
+holds in all finite dimensions over $\F$ if and only if
+\begin{equation}\label{n30:cover}
+ \sum_{C\ \mathrm{separating}\ u,i}\lambda_C\ge1
+       \qquad (u\in\{A,B\},\ i\in I).
+\end{equation}
+\end{theorem}
+
+Necessity follows by putting $\sum_{j=1}^2 e_j\otimes e_j$ on a
+single edge $ui$ and one-dimensional factors elsewhere. Its only ranks
+larger than one occur on cuts separating the endpoints. The content of the
+theorem is that these individual tests suffice simultaneously.
+
+The four-site instance $r_{AB}\le r_{AC}r_{BC}$ was posed by Cadney,
+Huber, Linden and Winter~\cite{n30:CHLW} and proved over $\mathbb C$ by
+Song, Chen, Sun and Hu~\cite{n30:SCSH}. Cohen~\cite{n30:Cohen} describes the
+five-site cone using weighted graphs and proves his split inequalities
+by local filtering and strong subadditivity. His family (F11) is the
+$d=3$ case of the following consequence, for $d\ge2$,
+\begin{equation}\label{n30:family}
+              r_{AB}^{d-1}\le r_A^{d-2}\prod_{i\in I}r_{Bi}.
+\end{equation}
+Indeed, $Ai$ is separated by the $d-2$ copies of $A$ and by $Bi$.
+The edge $Bi$ is separated by the other $d-1$ factors in the product.
+
+For an example with both kinds of cut on $A,B,C,D,E,F,G$, the theorem gives
+\begin{equation}\label{n30:seven}
+ r_{AB}^{4}\le r_A r_{DE} r_{BCDE} r_{CF} r_{BCF} r_{AEF} r_{CDG}^{2} r_{CEF}.
+\end{equation}
+Here some cuts keep $A,B$ together. Section~\ref{n30:sec:sep} gives a
+certificate that exposes the effect of mixing the two types of cut.
+
+\section{Projection onto a full product}
+
+The first step converts the rank at a group of sites into individual
+dimensions. All logarithms below are to base two. We may extend the
+field to an infinite field, for instance $\F(t)$, since extension of
+scalars preserves the ranks of all matrices with entries in $\F$.
+
+\begin{lemma}\label{n30:box}
+Let $W\subseteq U_1\otimes\cdots\otimes U_d$ have dimension $R>0$
+over an infinite field. There are linear maps $P_i:U_i\to\F^{b_i}$
+with each $b_i$ a power of two such that
+\[
+   \Big(\bigotimes_i P_i\Big)W=\bigotimes_i\F^{b_i},\qquad
+   \prod_i b_i\ge\frac{R}{2^d(1+\lfloor\log R\rfloor)^{\binom d2}} .
+\]
+\end{lemma}
+
+\begin{proof}
+For $d=1$, project onto the largest power of two at most $R$.
+For the induction put $K=1+\lfloor\log R\rfloor$. Order a basis of $U_1$.
+Let $W_j$ be the space of $j$th slices of vectors of $W$ whose earlier
+slices vanish. The kernel of taking the $j$th slice on this subspace is
+the next subspace in the filtration. Hence $\sum_j\dim W_j=R$.
+
+For each nonzero $W_j$ apply induction to the remaining $d-1$ sites.
+There are at most $K^{d-1}$ possible tuples of output dimensions, since
+their product is at most $\dim W_j\le R$. One class of indices $J$
+with a common tuple has $\sum_{j\in J}\dim W_j\ge R/K^{d-1}$.
+Write $q$ for the common product. Then
+\[
+       |J|q\ge \frac{R}{2^{d-1}K^{d-1+\binom{d-1}{2}}}.
+\]
+
+The same maps on the last $d-1$ sites can be used for every $j\in J$.
+For each $j$, surjectivity is witnessed by a maximal minor which is a
+nonzero polynomial in the entries of the maps. Their product is nonzero
+and has a nonvanishing evaluation over the infinite field. Fix such maps.
+
+Keep the coordinates of any $b_1$ indices in $J$, with $b_1$ the largest
+power of two at most $|J|$. In increasing order, prescribe each retained
+output slice by adding a vector from $W$ vanishing at all earlier slices.
+Surjectivity on $W_j$ permits each correction. The image is therefore
+the full product, and $b_1q\ge |J|q/2$ proves the bound.
+\end{proof}
+
+For a set of sites $I$, apply Lemma~\ref{n30:box} to the image of the flattening
+into the factors on $I$. Applying these maps to the tensor makes its
+$I$-flattening surjective onto the reduced product, and every cut rank
+weakly decreases. Indeed, on every flattening the local maps multiply the
+matrix on its two sides. For $T^{\otimes N}$ we group corresponding
+sites. The original ranks become $r_S^N$, so the logarithmic loss for
+any fixed $I$ is $O(\log(N+1))$.
+
+\section{A balanced estimate for two separated sites}
+
+Write $AS=\{A\}\cup S$ for $S\subseteq I$. We will prove that
+\begin{equation}\label{n30:bal}
+   \sum_{S\subseteq I}\pi_S x_{AS}\ \ge\ \tfrac12 x_{AB}
+   \quad\text{if}\quad
+   \sum_S\pi_S=1,\quad \pi_S\ge0,\quad
+   \sum_{S\ni i}\pi_S=\tfrac12\quad(i\in I).
+\end{equation}
+The following dimension argument adapts the recursion in~\cite{n30:BC}.
+We give the details because the intermediate spaces may lose dimension
+when one restricts the source.
+
+For each $S\subseteq I$ take a vector space $V_S$. For every $i\in I\setminus S$
+there is a finite family of maps $V_S\to V_{S\cup\{i\}}$, indexed by
+the symbols at $i$. For fixed symbols, adding distinct sites commutes
+around every square. Write $\partial_J L$ for the span of all images of
+$L\subseteq V_S$ under the maps for $J$ disjoint from $S$.
+Assume $V_S=\partial_S V_\emp$ and write $v_S=\dim V_S$.
+
+\begin{lemma}\label{n30:growth}
+Let $m=v_\emp>0$, $D>0$, and suppose
+$\dim\partial_I H\ge D$ whenever $H\subseteq V_\emp$ has dimension
+at least $m/2$. Set $M\ge\max(2,\max_S v_S)$ and
+$K=1+\lceil\log M\rceil$. For any distribution in~\eqref{n30:bal},
+\[
+           \prod_S v_S^{\pi_S}\ge (4K)^{-d}\sqrt{mD}.
+\]
+\end{lemma}
+\begin{proof}
+First fix $i$ and $\theta>0$. Among subspaces of the current source
+choose $L$ minimizing $\dim\partial_i L-\theta\dim L$.
+Only finitely many dimension pairs are possible. For every $H\subseteq L$,
+\begin{equation}\label{n30:pet}
+ \dim\partial_i L-\dim\partial_i H\le\theta\dim(L/H).
+\end{equation}
+Consequently, for $J\subseteq I\setminus\{i\}$,
+\begin{equation}\label{n30:transport}
+   \dim\partial_{J\cup\{i\}} L\le\theta\dim\partial_J L .
+\end{equation}
+Indeed, add the images $f(L)$ for the symbols of $J$ one at a time.
+If the previous sum is $W$, take $H=L\cap f^{-1}(W)$.
+The dimension increases by $\dim(L/H)$. After adding $i$, commutation
+puts the corresponding image of $\partial_iH$ in $\partial_i W$.
+The increase on that side is bounded by the left side of~\eqref{n30:pet}.
+Summation proves~\eqref{n30:transport}. This is the minimum-growth argument
+of Petridis~\cite{n30:Petridis} for commuting linear maps.
+
+Induct on $d$ with the same $K$. For $d=0$ we have $D\le m$.
+Otherwise fix $i$ and set $F=I\setminus\{i\}$. In one attempt let $r$
+be the current dimension at $\{i\}$, and take $\theta=2Kr/m$, where
+$m$ always denotes the original source dimension. We justify $r>0$ below.
+Choose $L$ as above and restrict the source to $L$ and every space to
+the part it generates. Comparison with the current full source shows
+that this costs at most $r/\theta=m/(2K)$ source dimensions.
+
+Let $s=\dim\partial_i L$. If $s\le r/2$, restart. Otherwise, if some
+$H\subseteq\partial_i L$ satisfies
+\[
+       \dim H\ge s/2,\qquad \dim\partial_F H<D/(2K),
+\]
+quotient each space at $\{i\}\cup J$ by $\partial_JH$ for $J\subseteq F$,
+leave the other spaces unchanged, and restart. The maps descend by
+commutation. This loses less than $D/(2K)$ dimensions at the terminal
+space and leaves at most $r/2$ dimensions at $\{i\}$.
+
+Each restart halves $r$ or better. Through $K$ attempts the retained
+source has dimension at least $m/2$ and generates at least $D$ dimensions
+in the original terminal space. Its current terminal image has dimension
+at least $D/2$. Indeed, restrictions restrict the domain of the map
+from the original terminal image to the current one, and each quotient
+increases the kernel dimension by at most its terminal cost. Thus
+generation precludes a zero space at $\{i\}$. Since $2^K>M$, there must
+be a successful attempt.
+
+Use the face containing $i$ at success. Its source has dimension $s>r/2$,
+its threshold is $D/(2K)$, and its dimensions $v'_J$ satisfy
+\[
+       v'_J\le v_{J\cup\{i\}},\qquad v'_J\le\theta v_J
+\]
+by restriction, quotient and~\eqref{n30:transport}. Set
+$\pi'_J=\pi_J+\pi_{J\cup\{i\}}$. The remaining marginals are still
+one half. The induction hypothesis gives
+\[
+ \prod_S v_S^{\pi_S}
+ \ge\theta^{-1/2}\prod_{J\subseteq F}(v'_J)^{\pi'_J}
+ \ge(4K)^{-(d-1)}\sqrt{\frac{s}{\theta}\frac{D}{2K}}
+ \ge(4K)^{-d}\sqrt{mD},
+\]
+where $s/\theta\ge m/(4K)$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{n30:bal}]
+On the grouped power $T^{\otimes N}$ use Lemma~\ref{n30:box} on the pair
+$AB$ to obtain a tensor with full $AB$ image in dimensions $m,n$,
+where $\log(mn)\ge N x_{AB}-O(\log(N+1))$.
+For $V_S$ take the span of the arrays remaining after slicing $A$ and
+all sites of $S$. Its dimension is the new rank at $AS$, at most
+$r_{AS}^N$. The maps take further slices and commute.
+
+Full $AB$ image means that the matrices obtained by fixing all indices
+of $I$ span the entire $m$ by $n$ matrix space. Therefore the $A$ slices
+are independent and every nonzero linear combination of them generates
+the whole $n$-dimensional terminal space. Apply Lemma~\ref{n30:growth} with
+$D=n$ and $M=\max(2,\max_S r_{AS}^N)$. Since $K=O(N+1)$,
+\[
+       N\sum_S\pi_S x_{AS}\ge\tfrac12\log(mn)-d\log(4K).
+\]
+Divide by $N$ and let $N$ tend to infinity.
+\end{proof}
+
+\section{Rebalancing the cuts}
+
+\begin{proof}[Proof of Theorem~\ref{n30:main}, sufficiency]
+Orient each cut separating $A,B$ toward $A$, and let $c_S$ be its
+weight when that side is $AS$. Orient every other cut away from the
+pair, with weight $d_J$ on $J\subseteq I$. Set
+\[
+ c=\sum_S c_S,\qquad a_i=\sum_{S\ni i}c_S,\qquad
+ u_i=\sum_{J\ni i}d_J,\qquad \ell_i=\min(a_i,c-a_i).
+\]
+The two edge requirements at $i$ read $a_i+u_i\ge1$ and
+$c-a_i+u_i\ge1$. Equivalently, $\ell_i+u_i\ge1$.
+
+On $T^{\otimes N}$ apply Lemma~\ref{n30:box} to the image on $I$. Denote
+the compressed tensor by $Y$, its log ranks by $z$, and the logarithms of
+the output dimensions by $y_i=\log b_i$. Full image on $I$ implies
+\begin{equation}\label{n30:dims}
+ z_{AB}=\sum_i y_i\ge N x_{AB}-O(\log(N+1)),\qquad
+ z_J=\sum_{i\in J}y_i\quad(J\subseteq I).
+\end{equation}
+Indeed, slicing the full product on $I$ outside $J$ spans the full
+product on $J$. Also $z_C\le N x_C$ at every cut.
+
+Suppose $c>0$. Draw $S$ with probability $c_S/c$. Change membership at
+each $i$ in just one direction to produce $S'$ with all marginals
+$1/2$. If $p=a_i/c>1/2$, delete $i$ when present with probability
+$(p-1/2)/p$. If $p<1/2$, insert it when absent with probability
+$(1/2-p)/(1-p)$. A site with $p=1/2$ is left unchanged.
+The unconditional probability of a change is $|a_i/c-1/2|$.
+
+Moving $i$ across a cut changes its log rank by at most $y_i$.
+To see this, fix the index at $i$ and form the $b_i$ slice matrices.
+Horizontal and vertical concatenation each have rank between the
+largest slice rank and $b_i$ times that rank. Consequently
+\[
+ \tfrac c2 z_{AB}
+ \ \le\ c\,\EE z_{AS'}
+ \ \le\ \sum_S c_S z_{AS}+\sum_i |a_i-c/2|y_i ,
+\]
+where the first step uses~\eqref{n30:bal} on $Y$. Thus
+$\sum_S c_S z_{AS}\ge\sum_i\ell_i y_i$, which also holds for $c=0$.
+Adding the other cuts using~\eqref{n30:dims} gives
+\[
+ N\sum_C\lambda_C x_C
+ \ \ge\ \sum_S c_S z_{AS}+\sum_J d_J z_J
+ \ \ge\ \sum_i(\ell_i+u_i)y_i
+ \ \ge\ N x_{AB}-O(\log(N+1)).
+\]
+Division by $N$ and passage to the limit prove~\eqref{n30:product}.
+\end{proof}
+
+\begin{corollary}\label{n30:graph}
+Every log-rank vector admits a nonnegative weighted graph on
+$K_{\{A,B\},I}$ whose weight crossing any cut $C$ is at most $x_C$,
+with equality at $AB$.
+\end{corollary}
+\begin{proof}
+Maximize the sum of the edge weights subject to these cut bounds.
+The cut $AB$ bounds the optimum by $x_{AB}$. The dual minimizes
+$\sum_C\lambda_C x_C$ subject to~\eqref{n30:cover} and nonnegativity.
+Theorem~\ref{n30:main} and finite linear programming duality give equality.
+\end{proof}
+
+For a singleton target the analogous statement follows directly from
+Lemma~\ref{n30:box} applied to its complement on tensor powers. Use $y_i/N$
+as star weights and pass to a convergent subsequence. Thus, over every
+field, each cut of a tensor on at most five sites admits an attaining
+graph. The argument leaves open in this note the general target with
+at least three sites on each side.
+
+\section{What the smaller systems miss}\label{n30:sec:sep}
+
+For \eqref{n30:seven}, count the nine factors on the right with repetitions.
+The crossing multiplicities are
+\[
+\begin{array}{c|ccccc}
+       &C&D&E&F&G\\ \hline
+ A     &8&6&4&4&4\\
+ B     &4&4&4&4&4
+\end{array}
+\]
+so division by four gives a cover. The next comparison concerns
+implication between homogeneous linear inequalities in the log ranks.
+
+\begin{proposition}\label{n30:sep}
+Inequality~\eqref{n30:seven} does not follow from the following systems
+even taken together.
+\begin{enumerate}
+\item All universally valid homogeneous linear inequalities after merging
+any two of the seven sites.
+\item All nonnegative edge-cover bounds with a singleton target.
+\item All bounds of Theorem~\ref{n30:main} after grouping two disjoint
+nonempty blocks as the target pair, with a nonempty remainder, when
+every cut on the right separates the two blocks intact.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof with a finite certificate]
+Represent $A,\ldots,G$ by the bits of values $1,2,4,8,16,32,64$.
+Index each cut by the mask of its side omitting $G$. In order from
+mask $0$ through $63$, read the entries of this array row by row as a
+test vector $x$.
+\[
+\setlength{\arraycolsep}{3.5pt}
+\begin{array}{rrrrrrrrrrrrrrrr}
+0&5&14&19&9&12&11&16&6&11&14&19&9&14&11&16\\
+6&11&14&13&13&16&11&16&6&11&10&13&13&18&5&10\\
+4&9&16&15&7&12&7&12&10&15&16&15&11&14&13&12\\
+10&9&12&9&13&16&7&12&10&15&12&11&13&18&7&6
+\end{array}
+\]
+In log form the two sides of~\eqref{n30:seven} evaluate to
+\[
+              4\cdot19=76,\qquad
+              5+6+5+7+7+9+2\cdot9+13=70.
+\]
+In particular this vector cannot be the log ranks of a tensor.
+
+We recall why an attaining graph at every cut is sufficient for the
+first system, following~\cite{n30:Cohen}. Suppose a profile on six sites is
+the coordinatewise maximum of finitely many rational graph cut
+functions $g_h$. For a common multiple $L$ of the denominators, place a
+matrix of rank $2^{Lw_e}$ on each edge of weight $w_e$ in a graph,
+and tensor the matrices, grouping factors at each site. At a nontrivial
+cut $C$ this gives rank $2^{L g_h(C)}$. Take the direct sum of these
+tensors over $h$ using disjoint local summands at every site. The new
+rank is $\sum_h 2^{L g_h(C)}$ because both sides of the cut see the
+summand label. Its logarithm divided by $L$ tends to $\max_h g_h(C)$.
+Every valid homogeneous linear inequality therefore holds on this
+profile. The same reasoning covers further groupings.
+
+For the other two systems it suffices to have an attaining graph on the
+target edges with the required upper bounds only on the allowed cuts.
+Multiply each cut bound by its cover weight and sum. Every graph edge
+is counted at least once, giving the target value.
+
+The file \texttt{seven.json} gives the graph weights in sixths. The checker
+\texttt{verify\_seven.py} enumerates the tests independently of the search.
+For each target it verifies
+nonnegativity, equality of the total weight to six times the target entry,
+and the cut bounds in the same units.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+System & Graphs & Cut bounds checked\\
+\midrule
+All $21$ mergers, $31$ targets each & 651 & 20,181\\
+Singletons & 7 & 441\\
+Separated blocks & 903 & 6,006\\
+\bottomrule
+\end{tabular}
+\end{center}
+These exact integer checks establish membership in all three systems.
+The strict violation proves the separation.
+\end{proof}
+
+\begin{remark}
+The six-site case of~\eqref{n30:family} already escapes the grouped
+five-site inequalities and ordinary subset covers. A smaller certificate
+is given in \texttt{check.py}. That family also follows over $\mathbb C$
+by extending the filtering and subadditivity proof of~\cite{n30:Cohen} to
+more sites. The mixed example~\eqref{n30:seven} distinguishes the added
+role of local projection.
+\end{remark}
+
+\subsection*{Scope and provenance}
+This AI-assisted research draft develops the recursion of~\cite{n30:BC}
+in response to the graph formulation in~\cite{n30:Cohen}. The finite
+certificates check separation from specified systems. The general
+argument awaits independent review and has no proof-assistant
+certification. No priority claim is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{n30:BC}
+\emph{Balanced contractions}, research note 27, December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/d57f53db016c9468439c6188cc8d1bed8b6623a1/papers/recursive-atg/Balanced-contractions.pdf}{\texttt{mathslop}, recursive tensor geometry}, pp.~4--7.
+\bibitem{n30:CHLW}
+J.~Cadney, M.~Huber, N.~Linden and A.~Winter,
+\emph{Inequalities for the ranks of multipartite quantum states},
+Linear Algebra Appl. \textbf{452} (2014), 153--171. \arx{1308.0539}.
+\bibitem{n30:Cohen}
+O.~I.~Cohen, \emph{The five-party Schmidt-rank cone and four-party
+R\'enyi-0 inequalities}, \arx{2612.33726v1}.
+\bibitem{n30:Petridis}
+G.~Petridis, \emph{New proofs of Pl\"unnecke-type estimates for
+product sets in groups}, \arx{1101.3507}.
+\bibitem{n30:SCSH}
+Z.~Song, L.~Chen, Y.~Sun and M.~Hu,
+\emph{A complete picture of the four-party linear inequalities in terms
+of the 0-entropy}, \arx{2105.07679}.
+\end{thebibliography}
+
+\clearpage
+\endgroup
+\ifdefined\CollectedNotes\expandafter\endinput\fi
+\end{document}

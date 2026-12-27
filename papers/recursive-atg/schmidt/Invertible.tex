@@ -1,0 +1,746 @@
+% Recursive ATG, Note 34. Run pdflatex three times in this directory.
+% This paper also compiles as part of Schmidt-ranks.tex.
+\ifdefined\CollectedNotes
+\else
+  \documentclass[11pt,reqno]{amsart}
+  \usepackage{schmidtnotes}
+  \hypersetup{pdftitle={Invertible witnesses for tensor rank inequalities}}
+  \hypersetup{pdfkeywords={Schmidt rank, fractional covers, noncommutative rank, dimension expanders}}
+  \begin{document}
+\fi
+\begingroup
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\emp}{\varnothing}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\sep}{\operatorname{sep}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mat}{\operatorname{Mat}}
+
+\NoteTitle{34}{Invertible witnesses}
+  {Invertible witnesses for tensor rank inequalities}
+  {Invertible witnesses for tensor rank inequalities}
+  {December 22, 2026}
+
+\begin{NoteAbstract}
+We reduce exact fractional cover inequalities for flattening ranks to
+invertible matrices. A matrix of rank density $\rho$ in dimension
+$2^m$ has $O((m+1)^5/\rho)$ product translates and restrictions
+whose span has full noncommutative rank. The auxiliary dimension
+in a matrix blow-up cancels from the inequality. For invertible
+witnesses, equality of relative dimensions on any cross pair
+gives a recursive decomposition with no loss in the bound.
+For the six-site problem we can also impose arbitrarily strong
+fixed dimension expansion simultaneously on all nine pairs.
+Any violation forces a failure to lift simultaneous subspace constraints on almost all remaining slices of high tensor powers. The general
+seven-term inequality remains unresolved.
+\end{NoteAbstract}
+
+\section{From a cubic coefficient to a matrix problem}
+For a nonzero tensor on finite-dimensional spaces over a field $K$,
+write $r_S$ for its matrix rank at $S\mid S^c$ and $x_S=\log_2 r_S$.
+In the six-site question of~\cite{n34:Six,n34:Cubic}, put
+\[
+ L=ABC,\ R=DEF,\ \TT=\{ABE,ABF,ACE,ACF\},\quad
+ H(T)=4x_L-x_{AD}-x_{BC}-x_{EF}-\sum_{S\in\TT}x_S.
+\]
+The proposed bound is
+\begin{equation}\tag{H}\label{n34:h}
+               r_L^4\ \le\ r_{AD}r_{BC}r_{EF}\prod_{S\in\TT} r_S .
+\end{equation}
+The nine tests are the relabelings obtained by choosing one
+distinguished site on each side. In the reduced scalar problem
+of~\cite{n34:Cubic}, the minimum infinity norm of the vector of cubic
+Fourier coefficients is a quarter of the largest positive log
+deficit, taking zero if none is positive. Thus vanishing concerns
+the existence of a response with zero cubic term. Invertibility
+ensures that every pure-side log rank is exactly its log dimension,
+as required for those margins. All arguments below concern
+actual tensors.
+
+For a general bipartition $L\mid R$ of a finite set, both sides
+nonempty, let $\sep(i,j)$ denote the cuts separating $i,j$.
+An exact cover has weights $\lambda_S\ge0$ with
+\[
+ \sum_{S\in\sep(i,j)}\lambda_S=1\qquad(i\in L,\ j\in R).
+\]
+We count a cut and its complement once. The target inequality is
+\begin{equation}\label{n34:cover}
+      r_L(T)\le P(T):=\prod_S r_S(T)^{\lambda_S}.
+\end{equation}
+The seven weights in~\eqref{n34:h} are $1/4$. Write $d_i$ for local
+dimensions and $D_S=\prod_{i\in S}d_i$. Choose bases, viewing the
+target as a map from the right product to the left. Contracting all
+sites except $i\in L,j\in R$ gives a space
+$\XX_{ij}\subseteq\Hom(K^{d_j},K^{d_i})$ of dimension $r_{ij}$.
+Write $\XX U$ for the span of all images of $U$ under $\XX$.
+
+\begin{theorem}\label{n34:main}
+For a fixed exact cover and field $K$, the following tests for
+\eqref{n34:cover} are equivalent.
+\begin{enumerate}
+\item All nonzero tensors over $K$, in all dimensions.
+\item All tensors over $\bar K$ whose target is an isomorphism.
+\item The tensors in the second test satisfying, on every cross pair,
+\begin{equation}\label{n34:strict}
+       \frac{\dim\XX_{ij} U}{d_i}>\frac{\dim U}{d_j}
+       \qquad(0\ne U\subsetneq\bar K^{d_j}).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In the second test the target dimensions satisfy $D_L=D_R$.
+Individual dimensions may differ. We prove the transition to
+isomorphisms first and then give an exact splitting argument.
+Section~\ref{n34:strong} gives a second way to impose~\eqref{n34:strict}
+in the six-site problem that also keeps prescribed dimension
+symmetries.
+
+\section{Completing a dense matrix using local operations}
+
+In this section the field is algebraically closed. A matrix space
+$\mathcal M$ has a \emph{shrunk subspace} if
+$\dim\mathcal M U<\dim U$ for some $U$. We use the classical
+noncommutative rank criterion in the following form
+\cite[Theorems 2 and 3 and their consequence]{n34:IQS}.
+If $C_1,\ldots,C_k$ span a square matrix space without a shrunk
+subspace, then for some $d\ge1$ and some $d\times d$ matrices $B_i$,
+\begin{equation}\label{n34:blow}
+                         \sum_{i=1}^k C_i\otimes B_i
+                       \quad\text{is invertible}.
+\end{equation}
+The size $d$ will be unrestricted. The number $k$ matters.
+
+Identify each of two $N=2^m$ dimensional spaces with a product
+of $m$ two-dimensional spaces. Call an operator local here if it
+is a product of $m$ individual operators. Singular factors are allowed.
+
+\begin{lemma}\label{n34:dense}
+If an $N\times N$ matrix $M$ has rank $r>0$ and $\rho=r/N$,
+there are $O((m+1)^5/\rho)$ matrices $L_i M R_i$ with local
+$L_i,R_i$ whose span has no shrunk subspace.
+\end{lemma}
+
+\begin{proof}
+The case $m=0$ is immediate. For $m\ge1$ put $\eps=1/(8m)$ and
+$k=\lceil3\ln(8N)/(\rho\eps^2)\rceil$.
+
+\smallskip
+\noindent\emph{Step 1. Distribute the kernels and images.}
+We claim that $k$ local left and right translates $M_i$ by
+invertible operators can be chosen so that for all subspaces
+$U,V$ of the source and target respectively,
+\begin{align}
+ \sum_i\dim M_i U&\ge k\rho(1-\eps)\dim U,\label{n34:lower}\\
+ \sum_i\dim(V\cap\im M_i)&\le k\rho(1+\eps)\dim V,\label{n34:upper}
+\end{align}
+with both estimates also valid for the transposed family.
+
+First suppose the kernel and image are coordinate spaces.
+Translate them separately in the binary cube by independent uniform
+bit flips. Each coordinate belongs to the complement of a translated
+kernel with probability $\rho$ and to a translated image with
+probability $\rho$. The multiplicative Chernoff bound and a union
+bound give probability at most $4N\exp(-k\rho\eps^2/3)<1$ that
+any of the $2N$ counts lies outside $k\rho(1\pm\eps)$.
+Fix successful translations.
+For any subspace $W$, take the leading positions $P(W)$ of an
+echelon basis in binary integer order. For a coordinate set $S$,
+\[
+             \dim(W\cap K^S)\le |P(W)\cap S|,
+\]
+where $K^S$ here denotes the coordinate subspace. Indeed every
+leading position in a subspace is also a leading position in $W$.
+Summing proves both estimates using rank-nullity for~\eqref{n34:lower}.
+Annihilators interchange kernels and images for transposes, so the
+same counts work in reverse.
+
+For general $M$ let $D(t)=\operatorname{diag}(1,t,\ldots,t^{N-1})$.
+It is the product of the factors $\operatorname{diag}(1,t^{2^j})$,
+$0\le j<m$. For $W=\ker M$ and $W=\im M$, the spaces $D(t)W$
+extend regularly to $t=0$ with value the coordinate space on
+$P(W)$. Divide each transformed echelon vector of leading index
+$\ell$ by $t^\ell$ to see this directly. Apply the preceding
+choice of flips to these two limiting spaces. For $t\ne0$ use
+\[
+                M_i=\Pi_i D(t)M D(t)^{-1}\Sigma_i^{-1},
+\]
+with $\Pi_i$ the image flips and $\Sigma_i$ the kernel flips.
+The kernel and image families, including their annihilators, have
+the specified limits. We take no limit of $M_i$ itself.
+
+To see that the estimates persist simultaneously, fix the dimension
+of the test subspace. Failure of either estimate is an excessive
+sum of intersection dimensions, using the kernels in~\eqref{n34:lower}.
+It is a finite union of closed conditions on the parameter and
+the test subspace, by minors of concatenated bases. Projection
+off the Grassmannian is closed by projectivity. None of the
+finitely many resulting bad sets contains zero. Some common
+nonzero $t$ therefore works, including for the transposes.
+
+\smallskip
+\noindent\emph{Step 2. Expand small spaces.}
+Let $\mathcal E$ consist of the identity and the $2m$ operators
+applying either off-diagonal matrix unit on one bit and the
+identity elsewhere. It is closed under transpose. Put
+$W^+=\sum_{E\in\mathcal E}EW$. We claim
+\begin{equation}\label{n34:cube}
+            \dim W^+\ge(1+1/m)\dim W\qquad(\dim W\le N/2).
+\end{equation}
+Every neighbor of a pivot is a pivot of $W^+$, since a matrix
+unit flips the active half in order and kills the other half.
+A set of $w$ vertices has at least $\min(w,N-w)$ boundary edges.
+Indeed split it into two halves of sizes $a,b$ and put $n=N/2$.
+Induction gives at least
+$\min(a,n-a)+\min(b,n-b)+|a-b|\ge\min(w,N-w)$,
+starting with the one-vertex cube. Each outside vertex accounts
+for at most $m$ edges. This proves~\eqref{n34:cube}.
+
+\smallskip
+\noindent\emph{Step 3. Remove the relative error.}
+Use the family $E M_i E'$ for $E,E'\in\mathcal E$.
+If it sends $U$ into $V$ and $\dim U\le N/2$, then $M_i U^+\subseteq V$.
+Combining~\eqref{n34:lower}--\eqref{n34:cube} gives
+\[
+ \dim V\ge \frac{1-\eps}{1+\eps}(1+1/m)\dim U\ge\dim U .
+\]
+If $\dim U>N/2$, applying this to a half-dimensional subspace
+first gives $\dim V\ge N/2$. The transposed family sends
+$V^\perp$ into $U^\perp$, so the same small-space argument finishes
+the proof. The family size is $k(1+2m)^2$.
+\end{proof}
+
+\section{Passing to isomorphisms}
+
+\begin{lemma}[Local projection, cf.~\cite{n34:Six}]\label{n34:proj}
+Over an infinite field, a subspace of dimension $r>0$ in a product
+of $s$ tensor factors maps by individual linear maps onto a full
+product with dimensions powers of two and total dimension at least
+\[
+             r/(2^s J^{\binom s2}),\qquad J=1+\lfloor\log_2 r\rfloor.
+\]
+\end{lemma}
+\begin{proof}
+For one factor round down. Otherwise order a basis of the first
+factor and take the possible $j$th slices of vectors with all
+earlier slices zero. The resulting spaces have dimensions summing
+to $r$ by successive kernels. Apply induction to the nonzero ones.
+At most $J^{s-1}$ tail dimension tuples occur. Some class of $k$
+slices with common output product $b$ has
+$kb\ge r/(2^{s-1}J^{\binom s2})$. One choice of tail maps works
+for this entire class, since the product of the witnessing minors
+is a nonzero polynomial over an infinite field. Keep the largest
+power of two at most $k$ of the first-factor coordinates in this
+class. Prescribe these slices successively, using the vanishing
+on earlier coordinates.
+\end{proof}
+
+\begin{proof}[Equivalence of the first two tests of Theorem~\ref{n34:main}]
+Suppose $r=r_L(T)>P(T)$. Extend scalars to $\bar K$ and group
+$n$ copies at each site. Apply Lemma~\ref{n34:proj} to the left image
+and then to the new right image. Both side dimensions are powers
+of two at most $r^n$, and the final rank is at least
+$r^n/(n+1)^{O(1)}$ for fixed $T$. Pad the smaller side by an
+injection at one site to get equal dimensions $N=2^m$.
+All cuts still have ranks at most $r_S(T)^n$.
+
+In each local factor choose binary coordinates. By Lemma~\ref{n34:dense},
+$k=(n+1)^{O(1)}$ local images $C_\ell$ suffice for~\eqref{n34:blow},
+since $m=O(n)$ and the rank density is inverse polynomial or
+larger. Fix $i\in L,j\in R$. Attach the two indices of $B_\ell$
+to $i,j$ respectively. Denote the resulting tensor by $W$.
+Its target rank is $Nd$, and subadditivity of rank gives
+\[
+          r_S(W)\le k\,r_S(T)^n d^{\mathbf1_{S\in\sep(i,j)}} .
+\]
+Indeed a nonzero auxiliary matrix costs rank one on a cut
+keeping both of its indices together. With $\Lambda=\sum_S\lambda_S$,
+\begin{equation}\label{n34:ratio}
+       \frac{r_L(W)}{P(W)}
+         \ge \frac{Nd}{k^\Lambda P(T)^n d}
+         \ge (n+1)^{-O(1)}\left(\frac r{P(T)}\right)^n.
+\end{equation}
+Thus $W$ violates the bound for sufficiently large $n$. This step
+only needs exact coverage at the chosen pair.
+
+Conversely, any violation over $\bar K$ has entries in some finite
+extension $F/K$ of degree $f$. Group $q$ copies before replacing
+each scalar $x$ by its regular representation $\rho(x)$, the
+matrix over $K$ of multiplication by $x$ in $F$. Attach the indices
+again to $i,j$. Each separating cut, oriented with $i$ on the row
+side, has rank multiplied by $f$ by restriction of scalars. On
+a nonseparating cut with $i,j$ on the row side, each rank-one
+matrix $(a_u b_v)_{uv}$ over $F$ becomes a matrix over $K$ of
+rank at most $f$. Expand $b_v$ in a fixed $K$-basis of $F$ and
+use the linearity of $\rho$. Hence the new ratio is at least
+$f^{1-\Lambda}$ times the $q$th power of the original ratio.
+For large $q$ this gives a violation over $K$.
+\end{proof}
+
+\section{Recursion on the coefficient spaces}
+
+\begin{proposition}\label{n34:desc}
+Let the target be an isomorphism of dimension $N$.
+For each cross pair, $\dim\XX_{ij}U/d_i\ge\dim U/d_j$.
+If equality holds at a nonzero proper $U$, there are two local
+restrictions $T_1,T_2$ with invertible targets of smaller dimensions
+$N_1,N_2$ such that
+\[
+             N_1+N_2=N,\qquad P(T_1)+P(T_2)\le P(T).
+\]
+In particular some child has ratio $N_a/P(T_a)\ge N/P(T)$.
+\end{proposition}
+\begin{proof}
+Put $V=\XX_{ij}U$. Restricting the input at $j$ to $U$ confines
+the output at $i$ to $V$. Injectivity gives
+\[
+           (N/d_j)\dim U\le (N/d_i)\dim V.
+\]
+In the equality case take bases adapted to $U,V$. The target is
+block upper triangular with square diagonal blocks. These are the
+two claimed isomorphisms, obtained by keeping the first local blocks
+at $i,j$ or the second ones. Every cut separating $i,j$ is also
+block upper triangular, orienting $i$ on the row side. Its diagonal
+blocks may be rectangular, but their ranks still add to at most
+the total rank, by taking minors in the two diagonal blocks. For
+every other cut each child has rank at most the parent's.
+
+Write $J=\sep(i,j)$. Weighted H\"older and $\sum_{S\in J}\lambda_S=1$
+give
+\[
+ \sum_{a=1}^2 P(T_a)
+ \le \prod_{S\notin J}r_S(T)^{\lambda_S}
+     \prod_{S\in J}\big(r_S(T_1)+r_S(T_2)\big)^{\lambda_S}
+ \le P(T).
+\]
+The ratio assertion follows by summing. This proves the proposition.
+\end{proof}
+
+Following a violating child strictly decreases the positive integer
+$N$. At termination every pair satisfies~\eqref{n34:strict}. This
+proves the remaining implication of Theorem~\ref{n34:main}. The
+procedure permits a different pair at each step. In particular
+any tree that reaches valid inequalities at every leaf certifies
+the inequality at its root.
+
+\begin{corollary}\label{n34:pencil}
+Suppose $ABC\mid DEF$ is invertible, $d_A=d_D=s$, and the space
+$\XX_{AD}$ is simultaneously upper triangular in some choice of
+left and right bases over $\bar K$. Then
+\begin{equation}\label{n34:stronger}
+               r_{ABC}^4\le r_{BC}r_{EF}\prod_{S\in\TT} r_S .
+\end{equation}
+This conclusion always holds in these dimensions if $r_{AD}\le2$.
+\end{corollary}
+\begin{proof}
+Split along the flag until $s=1$ in each leaf. The argument of
+Proposition~\ref{n34:desc} applies with the $AD$ factor omitted since
+the four triples still separate $A,D$ with total weight one.
+Each leaf is an isomorphism $EF\to BC$ of dimension $b=d_Bd_C$.
+The four triple ranks are $p,p,q,q$ up to order, with
+$p=r_{BE}$ and $q=r_{BF}$. We need $pq\ge b$.
+
+Here is a direct argument. For $J\subseteq B^*$ let $\partial_E J$
+denote the span after contraction by $J$ and all functionals at $E$.
+Define $\partial_F,\partial_{EF}$ similarly. Choose $U\ne0$
+minimizing $\theta=\dim\partial_E U/\dim U\le p/d_B$.
+Accumulate the contractions of $U$ by successive basis functionals
+at $F$. At each step let $J\subseteq U$ be the preimage of the old
+span. The increment is $\dim U-\dim J$. After contraction also at
+$E$, the increment is at most
+$\dim\partial_E U-\dim\partial_E J\le\theta(\dim U-\dim J)$,
+since the new $F$ contraction of $\partial_E J$ already belongs
+to the old contracted span. Summing gives
+\[
+       d_C=\dim\partial_{EF} U
+           \le\theta\dim\partial_F U\le pq/d_B.
+\]
+The first equality uses full $BC$ support and $U\ne0$.
+
+Finally, for $s>1$ and a two-dimensional coefficient space
+spanned by $X,Y$, some nontrivial combination has determinant
+zero over $\bar K$, by homogeneity in two variables. At a nonzero
+kernel vector $v$, the images $Xv,Yv$ span at most one dimension.
+Injectivity forces exactly one, giving a split. For one coefficient
+the same conclusion is immediate. The diagonal spaces still have
+dimension at most two, so induction gives a full flag.
+\end{proof}
+
+For example, when the space contains an invertible matrix $X_0$,
+normalizing it to the identity turns a tight subspace into a
+common invariant subspace of the matrices $X_0^{-1}X$.
+This reasoning has a sharp limitation. For $s\ge2$ the span of
+the identity, a diagonal matrix with distinct entries and a cyclic
+shift has no common proper nonzero invariant subspace. It occurs
+as $\XX_{AD}$ for an invertible tensor: pair the identity with
+the identity on a four-dimensional $BC=EF$ product, and the other
+two matrices with two distinct strictly upper triangular matrix
+units. The resulting map is block triangular in the latter indices.
+Hence the flag argument can stop at three coefficients. This example
+only shows the stopping condition at $AD$.
+
+\section{Strong expansion at all nine pairs}\label{n34:strong}
+
+A different reduction shows why improving the strictness of a
+single-pair test faces a difficulty. Work over $\bar K$. For an integer
+$Q\ge3$ put
+\[
+                 f_Q(u)=\min\{Qu,1-1/Q\},\qquad 0\le u\le1.
+\]
+We say that a pair satisfies the expansion bound if
+\begin{equation}\label{n34:expand}
+    \frac{\dim\XX_{ij}U}{d_i}\ge f_Q\left(\frac{\dim U}{d_j}\right)
+\end{equation}
+for all $U$, and the same holds for the transposed space with the
+dimensions interchanged. This implies~\eqref{n34:strict}. Indeed, if
+a proper tight pair $U,V=\XX_{ij}U$ existed, both its fraction
+$u$ and the complementary fraction $1-u$ would be at least
+$1-1/Q$, using $\XX_{ij}^{\,t}V^\perp\subseteq U^\perp$.
+
+\begin{theorem}\label{n34:flags}
+Fix any integer $Q\ge3$. If~\eqref{n34:h} fails over $K$, there is a
+violation over $\bar K$ with all of the following properties.
+\begin{enumerate}
+\item The target is invertible, with local dimensions
+$(s,n,n,s,n,n)$ in alphabetical order.
+\item All four ranks in $\TT$ are equal to some $t$.
+\item Every one of the nine cross pairs satisfies~\eqref{n34:expand}
+in both directions with this $Q$.
+\end{enumerate}
+Thus it suffices, for any one fixed $Q$, to prove
+\begin{equation}\label{n34:small}
+                        h\,t^4\ge s^4 n^4,\qquad h=r_{AD},
+\end{equation}
+on this class. A violating member must have $h\ge3$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{n34:main} start with an invertible violation. Tensor
+together the eight relabelings generated by $(B\,C)$, $(E\,F)$ and
+$(A\,D)(B\,E)(C\,F)$. Each preserves $H$ and invertibility, and
+grouping the copies adds the deficits. The result has the stated
+dimension pattern and is carried to itself by the group up to local
+basis changes, by permuting the copies. Take a further grouped
+power of order $m$, calling the result $M$. Its positive deficit
+grows linearly in $m$.
+
+\smallskip
+\noindent\emph{Local expansion.}
+For each dimension $a$ there exist $k=2Q+1$ endomorphisms $G_\ell$
+of the $a$-space such that
+\begin{equation}\label{n34:dimexp}
+             \dim\sum_\ell G_\ell W\ \ge\ a f_Q(\dim W/a)
+                        \qquad\text{for all }W.
+\end{equation}
+For completeness, for fixed subspaces of dimensions $u>0,v$ the
+condition that all maps send the first into the second costs
+$ku(a-v)$ independent linear conditions. The pair of subspaces
+varies in dimension $u(a-u)+v(a-v)$. If $v<Qu$ and
+$v<(1-1/Q)a$, then
+\[
+ \frac{u(a-u)+v(a-v)}{u(a-v)}
+                  =\frac{a-u}{a-v}+\frac vu<2Q.
+\]
+Thus the incidence variety for each bad dimension pair has smaller
+dimension than the parameter space of the maps. The finite union
+cannot fill it. This is a dimension expander argument, cf.~\cite{n34:LZ}.
+
+\smallskip
+\noindent\emph{Auxiliary indices.}
+Use a list $M_0=M,M_1,\ldots,M_{l-1}$ with $l=1+6k$.
+For each of the six sites include $k$ copies obtained by applying
+the local endomorphisms above at that site alone, in tensor
+coordinates. Thus the list includes left multiplication
+by $G_\ell$ when the modified site is a row, and the analogous
+operation after transposition when it is a column.
+Choose $p$ with $p^2\ge l$. Append an auxiliary index of
+dimension $p$ at every site and set
+\begin{equation}\label{n34:sum}
+               Z=\sum_{\nu=0}^{l-1} M_\nu\otimes F_\nu,
+               \qquad F_\nu\in(\bar K^p)^{\otimes6}.
+\end{equation}
+We may impose all of the following generic requirements together.
+\begin{itemize}
+\item The target of $Z$ is invertible. Its determinant is nonzero
+for the choice $F_0$ an isomorphism and all other $F_\nu=0$.
+\item For each pair $i,j$, stack the $l$ flattenings of $F_\nu$
+with $i,j$ on the row side. The $lp^2$ rows are independent,
+since for any fixed pair these are unrestricted matrices with
+$p^4\ge lp^2$ columns.
+\item Each of the four triple ranks is maximal in the parameter
+family, allowing both the local endomorphisms and the $F_\nu$
+to vary. The four maxima agree because the family is invariant
+up to local basis changes under the above group, which acts
+transitively on the four cuts modulo complementation.
+\end{itemize}
+Indeed each requirement holds on a nonempty open set in the
+common affine parameter space, as does~\eqref{n34:dimexp} by the
+incidence count (one may remove the closures of the bad sets).
+Their intersection is nonempty.
+
+\smallskip
+\noindent\emph{Checking every subspace.}
+Independence of the stacked rows allows contractions on the four
+other auxiliary sites to select any single summand with any
+particular pair of auxiliary coordinates. Consequently
+\[
+ \XX_{ij}(Z)\ \supseteq\
+       \left(\sum_\ell G_\ell\XX_{ij}(M)\right)\otimes\Mat_p(\bar K)
+\]
+using the maps at $i$. For $U\subseteq\bar K^{d_j}\otimes\bar K^p$
+write $U_0$ for its span of slices on the original $j$-space,
+where $d_i,d_j$ denote the dimensions before adjoining indices.
+Then $\dim U_0\ge\dim U/p$. The full auxiliary matrix space
+makes the output contain
+$(\sum_\ell G_\ell\XX_{ij}(M)U_0)\otimes\bar K^p$.
+Proposition~\ref{n34:desc} for $M$, followed by~\eqref{n34:dimexp}, gives
+\[
+ \frac{\dim\XX_{ij}(Z)U}{p d_i}
+   \ge f_Q\left(\frac{\dim\XX_{ij}(M)U_0}{d_i}\right)
+   \ge f_Q\left(\frac{\dim U}{p d_j}\right).
+\]
+Using the maps at $j$ gives the transpose bound.
+
+Finally $r_S(Z)\le lp^3r_S(M)$ for every cut, and the target
+rank is multiplied by $p^3$. Thus $H(Z)\ge H(M)-7\log_2(lp^3)$.
+The cost depends on $Q$ alone, so a large enough $m$ gives a
+violation. With the new dimensions named $s,n$ we have
+$r_L=sn^2$ and $r_{BC}=r_{EF}=n^2$, giving~\eqref{n34:small}.
+Corollary~\ref{n34:pencil} excludes $h\le2$.
+\end{proof}
+
+\section{What the reduction decides}
+
+There is a useful quantitative version of the flag test. Suppose
+the target is invertible with $d_A=d_D=s$ and
+$d_Bd_C=d_Ed_F=b$. If $\XX_{AD}$ admits a common upper block
+triangular form with $j$ square diagonal blocks, then
+\begin{equation}\label{n34:many}
+               H(T)\le 4\log_2(s/j)-\log_2 r_{AD}.
+\end{equation}
+In particular the desired bound holds whenever the mean block
+size is at most $r_{AD}^{1/4}$. To prove this, each diagonal
+tensor has full $BC$ support. The contraction proof of
+Corollary~\ref{n34:pencil} uses only that support. Apply it with
+the other two factors grouped as $AE,DF$ to get
+$r_{ABE}r_{ACE}\ge b$ on each block. Using $AF,DE$ gives
+$r_{ABF}r_{ACF}\ge b$. Thus each block contributes at least
+$\sqrt b$ to the geometric mean of the four ranks, by the same
+triangular rank estimate and H\"older as in Proposition~\ref{n34:desc}.
+The parent has geometric mean at least $j\sqrt b$.
+Substitute $r_L=sb$ and $r_{BC}=r_{EF}=b$ to obtain~\eqref{n34:many}.
+
+For the numerical profile of~\cite{n34:Cubic}, the singles have value
+one, the pairs two, and the four triple cuts in $\TT$ have value
+$\tau=3\sqrt3/4$. The target has value three. In a hypothetical
+equal-dimensional realization at scale $\log_2 n$, if all pair ranks are full we would have
+$s=n$, $h=n^2$, $t=n^{\tau+o(1)}$.
+Inequality~\eqref{n34:small} asks for $t\ge n^{3/2}$ in that case.
+A full pair space already takes every nonzero subspace onto the
+entire output. It passes every expansion bound above. Moreover,
+full rank exponents alone need not give full pair spaces.
+
+Theorem~\ref{n34:flags} preserves the existence of a violation. It
+need not preserve the particular normalized profile. We next quantify a compatibility condition that any such violation must break.
+
+\section{How much simultaneous lifting must fail}\label{n34:lift}
+
+The next argument applies the same contraction estimate twice,
+first to the tensor and then to the space of candidate lifts.
+In this section letters also denote the corresponding spaces and
+juxtaposition of spaces denotes tensor product.
+
+\begin{lemma}[Discarding a small subspace]\label{n34:discard}
+For disjoint blocks $S,U,V$ of a tensor $Y$, put $d=\dim S$.
+For $0<\delta<1$ there is a quotient on $S$ with kernel of
+dimension at most $\delta d$ for which
+\[
+                 r_{SUV}(Y')\le
+                 \frac{r_{SU}(Y)r_{SV}(Y)}{\delta d}.
+\]
+One may alternatively use an endomorphism of the same nullity.
+\end{lemma}
+\begin{proof}
+The proof is the affine version of the contraction argument in
+Corollary~\ref{n34:pencil}, as in~\cite{n34:Six}. Minimize
+$\dim\partial_U J-\theta\dim J$ over $J\subseteq S^*$,
+where $\theta=r_{SU}/(\delta d)$, assuming $Y\ne0$.
+A minimizer $J_0$ has codimension at most $\delta d$ by comparison
+with $S^*$. For $J\subseteq J_0$ the difference of the two image
+dimensions is at most $\theta(\dim J_0-\dim J)$.
+Accumulating contractions of $J_0$ at $V$ one basis functional at
+a time as before gives $\dim\partial_{UV}J_0\le\theta\dim\partial_V J_0$.
+Quotient $S$ by the annihilator of $J_0$. Embedding back into $S$
+gives the last assertion. The zero tensor is immediate.
+\end{proof}
+
+Assume the target is invertible with dimensions $(s,n,n,s,n,n)$.
+Write $h=r_{AD}$ and let $t$ now be the geometric mean of the
+four triple ranks. Put
+\[
+              \alpha=\frac{t h^{1/4}}{sn},
+              \qquad H(T)=-4\log_2\alpha .
+\]
+For $0<\delta<1/2$ choose kernels $J_{AB}\subset AB,J_{AC}\subset AC$
+by applying Lemma~\ref{n34:discard} at $AB$ and $AC$ \emph{separately}
+on the original tensor, in each case with $U=E,V=F$. Write
+$V_{CD}$ and $V_{BD}$ for the respective supports on the complementary
+pair after each operation. Let $V_{AD}$ be the original $AD$ support.
+The two bounds give
+\begin{equation}\label{n34:vprod}
+ \dim V_{CD}\dim V_{BD}\le \frac{t^4}{\delta^2 s^2 n^2}.
+\end{equation}
+Define the following quotient and three spaces in $ABCD$,
+\[
+ \begin{split}
+      Y&=ABC/(J_{AB}C+J_{AC}B),\qquad
+      \pi:ABCD\longrightarrow YD,\\
+      G_A&=V_{AD}BC,\qquad
+      G_B=V_{BD}AC,\qquad G_C=V_{CD}AB,\qquad G=G_A\cap G_B\cap G_C .
+ \end{split}
+\]
+The $EF$ contractions of the projected tensor span a space $W\subseteq YD$.
+Since $\pi$ factors through both separate quotients, we have
+\[
+       W\subseteq\pi G_A\cap\pi G_B\cap\pi G_C.
+\]
+A slice in $W$ admits a common lift precisely when it belongs to
+$\pi G$. Measure the failure by
+\[
+          \kappa=\dim W-\dim(W\cap\pi G).
+\]
+
+\begin{theorem}\label{n34:defect}
+For any choices satisfying the kernel bounds and~\eqref{n34:vprod}
+with the stated support containments,
+\begin{equation}\label{n34:defeq}
+              \frac{\kappa}{n^2}\ge 1-4\delta-\frac{\alpha^4}{\delta^4}.
+\end{equation}
+In particular if $\alpha<1$ then on grouped powers of order $m$,
+taking $\delta=\alpha^{4m/5}$ for sufficiently large $m$, we have
+\[
+                  \kappa_m\ge (1-5\alpha^{4m/5})n^{2m}.
+\]
+\end{theorem}
+\begin{proof}
+Encode a basis of $G$ as the slices of a tensor on $ABCD$ and
+one extra index. Its $AD,BD,CD$ ranks are bounded by
+$h,\dim V_{BD},\dim V_{CD}$ respectively. Apply Lemma~\ref{n34:discard}
+at $D$ with $A,B$, then at the same $D$ with $AB,C$. Use
+endomorphisms, so the ambient dimension is still $s$ and the first
+operation cannot increase the $CD$ rank. Their composite $P$ has
+nullity at most $2\delta s$. The $ABCD$ rank after both operations
+is exactly the dimension of the transformed space. Therefore
+\begin{equation}\label{n34:trans}
+       \dim P G\le \frac{h\dim V_{BD}\dim V_{CD}}{\delta^2s^2}
+                 \le\frac{\alpha^4}{\delta^4}n^2 .
+\end{equation}
+Here $P$ acts on the $D$ factor only. The assertion also holds
+for $G=0$.
+
+On the other hand the quotient on $ABC$ has removed at most
+$2\delta sn^2$ dimensions. The target after that quotient is
+surjective onto $Y$. Applying $P$ on $D$ loses at most another
+$2\delta sn^2$ in rank. The surviving target rank is thus at
+least $(1-4\delta)sn^2$. It is at most $s\dim PW$ since each
+$EF$ slice has at most $s$ columns at $D$. Finally $P$ commutes
+with the quotient, and a complement of $W\cap\pi G$ in $W$ has
+dimension $\kappa$. Hence
+\[
+     (1-4\delta)n^2\le\dim PW\le\dim PG+\kappa .
+\]
+Substitute~\eqref{n34:trans}. On powers $\alpha$ is replaced by
+$\alpha^m$, giving the stated exponent.
+\end{proof}
+
+\begin{corollary}\label{n34:positive}
+Suppose that for arbitrarily large powers there are admissible
+choices with $\delta_m\to0$, $\log_2(1/\delta_m)=o(m)$ and
+\[
+        \dim(W_m\cap\pi_m G_m)\ge 5\delta_m n^{2m}.
+\]
+Then~\eqref{n34:h} holds. For example, $\delta_m=1/m^2$ only requires
+a fraction $5/m^2$ of the $n^{2m}$ original slice directions.
+\end{corollary}
+\begin{proof}
+Since $\dim W_m\le n^{2m}$, the assumption implies
+$\kappa_m\le(1-5\delta_m)n^{2m}$. Inequality~\eqref{n34:defeq} gives
+$\alpha^{4m}\ge\delta_m^5$. Taking $4m$th roots gives $\alpha\ge1$.
+More generally any constant strictly greater than four works in
+place of five, with a constant factor on the right of the power bound.
+\end{proof}
+
+\subsection*{Complete failure of lifting for a permutation}
+All six dimensions are two. Use $e_{abcd}$ for basis vectors on
+$ABCD$. In $EF$ order $00,10,01,11$, take the four slices
+\[
+  e_{0110}+e_{0001},\quad e_{1000}+e_{1011},\quad
+  e_{1110}+e_{1101},\quad e_{0100}+e_{0011}.
+\]
+Each $ABC$ word occurs once and each slice uses each $D$ index once.
+Thus the target is a permutation over every field. Put $\delta=1/4$,
+$J_{AB}=\langle e_{00}-e_{01}\rangle$ and
+$J_{AC}=\langle e_{10}\rangle$. Both kernels have dimension one.
+Direct substitution gives
+\[
+ V_{BD}=\langle e_{10},e_{01}\rangle,\qquad
+ V_{CD}=\langle e_{10}+e_{01},e_{00}+e_{11}\rangle .
+\]
+These meet the two individual bounds of Lemma~\ref{n34:discard}:
+each denominator is one and each triple rank is at least two,
+as can be checked by minors.
+For any fixed $A,B$, membership in $G_B$ allows only $D\ne B$,
+whereas every nonzero vector in $V_{CD}$ uses both $D$ indices.
+Hence $G_B\cap G_C=0$. In the common quotient the four slices
+are independent, witnessed respectively by coordinates
+$0010,1011,1110,0000$ after replacing $01$ on $AB$ by $00$
+and killing $10$ on $AC$. Thus $\dim W=\kappa=4$.
+
+This tensor satisfies~\eqref{n34:h}. Indeed its four triple ranks are
+$6,4,6,6$ and its three pair ranks are all four. The example
+rules out automatic lifting for arbitrary choices meeting the
+bounds, even for a permutation. We do not assert that these
+kernels arise from the minimizing construction, or that they
+obstruct better choices on powers.
+
+The remaining problem is to exploit the freedom to choose the
+quotients jointly. Theorem~\ref{n34:defect} gives a necessary condition
+on a counterexample. We have no general lower bound of the kind
+required in Corollary~\ref{n34:positive} for the number of liftable
+directions.
+
+\subsection*{Verification status}
+AI-assisted research draft for independent review. The accompanying
+code checks finite examples of the local operations, rank counts
+and block recursion. It verifies the ranks in the permutation example
+by matching bounds and unit minors. It is not a formal verification of the
+general arguments. We make no claim of priority.
+
+\begin{thebibliography}{9}
+\raggedright
+\raggedright
+\bibitem{n34:IQS} G.~Ivanyos, Y.~Qiao and K.~V.~Subrahmanyam,
+\emph{Constructive non-commutative rank computation is in deterministic
+polynomial time}, ITCS 2017, LIPIcs 67, 55:1--55:19.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2017.55}{doi:10.4230/LIPIcs.ITCS.2017.55}.
+\bibitem{n34:LZ} A.~Lubotzky and E.~Zelmanov, \emph{Dimension expanders},
+\href{https://arxiv.org/abs/0804.0481}{arXiv:0804.0481}.
+\bibitem{n34:Six} \emph{Three against three in the Schmidt-rank cone},
+research note 31, 22 December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/a4a2cf9f506c0ca17e9a20d3ced81638e9d94955/papers/recursive-atg/Three-by-three.pdf}{\texttt{mathslop}, recursive tensor geometry}.
+\bibitem{n34:Cubic} \emph{The cubic Fourier coefficient in the six-party
+Schmidt-rank problem}, research note 33, 22 December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/6ac1672adc1b0f0772f2a03b66936b126302a99c/papers/recursive-atg/Cubic.pdf}{\texttt{mathslop}, recursive tensor geometry}.
+\end{thebibliography}
+
+\clearpage
+\endgroup
+\ifdefined\CollectedNotes\expandafter\endinput\fi
+\end{document}

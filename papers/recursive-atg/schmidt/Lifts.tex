@@ -1,0 +1,881 @@
+% Recursive ATG, Note 46. Run pdflatex three times in this directory.
+% This paper also compiles as part of Schmidt-ranks.tex.
+\ifdefined\CollectedNotes
+\else
+  \documentclass[11pt,reqno]{amsart}
+  \usepackage{schmidtnotes}
+  \hypersetup{pdftitle={Common lifts and a six-party rank inequality in dimension eight}}
+  \hypersetup{pdfkeywords={Schmidt rank, tensor flattenings, subspace intersections, linear representations}}
+  \begin{document}
+\fi
+\begingroup
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\posi}[1]{[#1]_+}
+\newcommand{\lift}{\mathcal R}
+\newcommand{\scale}{\eta}
+
+\NoteTitle{46}{Common lifts in dimension eight}
+  {Common lifts and a six-party rank inequality in dimension eight}
+  {Common lifts and a six-party rank inequality\\in dimension eight}
+  {December 22, 2026}
+
+\begin{NoteAbstract}
+We prove an exponent-four inequality for six-party tensors with an
+invertible three-against-three flattening, two distinguished sites of
+dimension eight, full joint rank at those sites and at most two layers
+in each of two matrix-space filtrations. The other dimensions and
+both first-layer sizes are free. A normalized dispersion bound allows
+more layers. We impose all linear tests for two residual descriptions
+to lift to the same tensor. The dimension of the space of lifts is
+bounded on the output side, then charged against concentration on the
+input side. The geometric estimates are independent of the number of
+layers. An exact rational certificate completes the numerical step.
+\end{NoteAbstract}
+
+\section{Statement and context}
+
+Write products of spaces without tensor signs. All site spaces have
+finite positive dimension over an arbitrary field. All subspaces, including zero, are allowed
+where the displayed quantities are defined. For a tensor on
+six named sites let $r_I$ be the rank of its flattening at $I$ versus
+the complementary sites. Put $G=EF$. Suppose the tensor induces
+an isomorphism
+\[
+       T:(ABC)^*\longrightarrow DG,\qquad
+       \dim A=\dim D=s,\quad \dim B=b,\quad \dim C=c,
+       \quad \dim G=bc .
+\]
+Contraction by $g\in G^*$ gives the two families
+\[
+    \X_B(g):(AC)^*\to BD,\qquad \X_C(g):(AB)^*\to CD .
+\]
+For a family $\B$, $\B U$ is the span of all images of $U$.
+Starting at $U_0=0$, successively choose the largest strict
+extension $U_i$ minimizing
+\[
+    \frac{\dim\B U_i-\dim\B U_{i-1}}
+         {\dim U_i-\dim U_{i-1}} .
+\]
+Each step is called a layer. Write $a_i,m_i$ for the successive
+input and image dimension increments and put
+$\Phi(\B)=\sum_i\sqrt{a_i m_i}$ and $p_X=\Phi(\X_X)^2/(sbc)$
+for $X=B,C$.
+\begin{theorem}\label{n46:main}
+If $s=8$ and each family has at most two layers, then $p_Bp_C\ge1$.
+If in addition $r_{AD}=64$, then
+\begin{equation}\tag{H}\label{n46:H}
+     \boxed{\quad r_{ABC}^4\le r_{AD}r_{BC}r_{EF}
+                r_{ABE}r_{ABF}r_{ACE}r_{ACF}.\quad}
+\end{equation}
+\end{theorem}
+
+The theorem still holds with arbitrarily many layers if the dispersion
+parameters of Section~\ref{n46:square} are at most $201/200$ on both sides.
+With just one layer on either side the other family is unrestricted.
+
+Note~\cite{n46:Seven} treated dimension seven. In dimension eight,
+Note~\cite{n46:Joint} excluded one family of numerical profiles using one
+or two output directions. Here the starting point is the exact
+combination of tests from that note. Given two remainders after the
+first images have been discarded, we ask whether they can come from
+one slice. We impose all linear conditions for this to happen. What
+matters for the estimate is the dimension of the space of possible
+common lifts, including the part invisible from one side.
+Theorem~\ref{n46:joint} gives the resulting inequality. We include the
+earlier linear algebra so the proof can be read independently.
+
+\section{Linear algebra for two factorizations}\label{n46:linear}
+
+We recall the method of~\cite{n46:Budget}. For any matrix space
+$\B:U\to V$, the function $f(H)=\dim\B H$ is submodular, by
+preservation of sums and the inclusion for intersections.
+Subtracting the minimum slope times the input increment leaves a
+nonnegative function on extensions of the current input, zero at
+the current input. Its zeros are closed under sums. This gives
+the largest minimizer. Weighted averaging of consecutive increments
+shows that the slopes $\lambda_i$ strictly increase.
+Put $V_i=\B U_i$. On $U_i/U_{i-1}\to V_i/V_{i-1}$ every subspace
+expands by a factor at least $\lambda_i$, by minimality.
+For $H\subseteq U_i$ this also gives
+\begin{equation}\label{n46:upper}
+ \dim V_i-\dim\B H\le\lambda_i(\dim U_i-\dim H).
+\end{equation}
+Indeed, grade $H$ by the flag. Each graded image contains the image
+of the corresponding graded piece. Subtract the resulting sum of
+lower bounds from $\dim V_i$ and use $\lambda_j\le\lambda_i$ for
+$j\le i$. Tensoring a family with an identity preserves a lower
+expansion factor, by grading along the auxiliary coordinates.
+Applying two families successively on separate factors shows that
+their independent tensor product multiplies lower expansion factors.
+
+Let $E_0,F_0$ be test spaces, which may have dimension zero. Use row maps $a_w:E_0\to R$ and
+$p_w:F_0\to S$, linear in $w\in X$. Output forms on $E_0 F_0$
+have two expressions, with column maps $q_y:R\to F_0^*$ and
+$b_y:E_0\to S^*$,
+\begin{equation}\label{n46:eq}
+                   q_y a_w=p_w^* b_y\qquad(w\in X).
+\end{equation}
+Denote the row families by $\A,\PP$ and put
+$\M=\A\otimes\PP=\spn\{a_u\otimes p_v:u,v\in X\}$.
+The indices in this auxiliary family vary independently.
+For a space of forms $L$, let $\rho_JL$ denote restriction to $J$.
+
+\begin{lemma}\label{n46:budget}
+For the span $L$ of any forms as in~\eqref{n46:eq} there is
+$K\subseteq E_0F_0$ such that $L$ vanishes on $K$ and, for every
+$J\subseteq E_0 F_0$,
+\begin{equation}\label{n46:split}
+ \dim\M J\ge\dim\M(J\cap K)+\dim J-\dim(J\cap K).
+\end{equation}
+In particular $\dim\rho_J L\le\dim\M J$.
+\end{lemma}
+\begin{proof}
+Use the two flags $E_i,F_j$ for $\A,\PP$, with image flags $R_i,S_j$
+and slopes $\lambda_i,\mu_j$. Take
+$K=\sum_{\lambda_i\mu_j<1} E_iF_j$.
+Restrict~\eqref{n46:eq} to $E_i,F_j$, giving
+$q_0:R_i\to F_j^*$ and $b_0:E_i\to S_j^*$.
+Since $\A\ker b_0\subseteq\ker q_0$,~\eqref{n46:upper} gives
+$\rk q_0\le\lambda_i\rk b_0$. Transposition gives
+$\rk b_0\le\mu_j\rk q_0$. Both ranks vanish below product one.
+
+Order the pairs of layers compatibly with the coordinatewise order,
+placing the lower ideal of products below one first. Grade source
+and target by successive sums of $E_i F_j$ and $R_i S_j$.
+Choosing complements along each flag shows that the new piece
+is the product of the two layer quotients. Its induced map space
+is the independent product of the two induced families. Each
+piece after $K$ expands by at least one. Since
+$\M K=\sum_{\lambda_i\mu_j<1}R_i S_j$, the image of $(J+K)/K$
+modulo $\M K$ has dimension at least $\dim J-\dim(J\cap K)$.
+Add the image of $J\cap K$ inside $\M K$. The last assertion
+follows from vanishing.
+\end{proof}
+
+\subsection*{From profiles to flattening ranks}
+Here is a short transfer argument. For a tensor on $P,Q,E,F$
+whose $EF$ slices expand every subspace of $P^*$ by at least
+$\lambda>0$ into $Q$, put $n=\dim P$. We claim
+$r_{PE}r_{PF}\ge\lambda n^2$.
+Let $f(H)$ be the dimension obtained by contracting $H\subset P^*$
+and all of $E^*$. Minimize $f(H)-2r_{PE}\dim H/n$ at $H_0$.
+Comparison with $P^*$ gives $\dim H_0\ge n/2$. Accumulate the
+images of $H_0$ under successive basis contractions at $F$ into
+$QE$. At each step let $H\subseteq H_0$ be the inverse image of
+the preceding span. The increment is $\dim H_0-\dim H$.
+After contracting also at $E$, the increment is at most
+$f(H_0)-f(H)$ because the contractions commute. Minimality bounds
+this by $2r_{PE}(\dim H_0-\dim H)/n$. Summation gives
+$\lambda n/2\le 2r_{PE}r_{PF}/n$. Apply this to tensor powers
+and take roots to remove the factor four.
+
+Apply the claim to each layer of $P^*=(AC)^*\to Q=BD$, with
+$P^*$ replaced by its layer quotient and $Q$ by the image layer.
+The layer ranks at $PE$ sum to at most $r_{ACE}$, by grading the
+source with $E^*$ and target with $F$. The analogous sum at $PF$
+is at most $r_{ACF}$. Cauchy--Schwarz yields
+$r_{ACE}r_{ACF}\ge\Phi(\X_B)^2$ and likewise
+$r_{ABE}r_{ABF}\ge\Phi(\X_C)^2$. Now $r_{ABC}=sbc$ and
+$r_{BC}=r_{EF}=bc$ by invertibility. Thus $p_Bp_C\ge1$ implies
+\eqref{n46:H} when $r_{AD}=s^2$.
+
+\section{The space of compatible descriptions}\label{n46:compat}
+
+Suppose a vector in a space $Z$ has two descriptions. Description $i$
+requires the vector to lie in $H_i\subset Z$ and records its class
+modulo $L_i\subseteq H_i$. The allowed classes form a subspace
+$P_i\subset H_i/L_i$. Put $H=H_1\cap H_2$. This is a linear version
+of the simultaneous representation question in~\cite{n46:Geometry}.
+
+\begin{proposition}[All common tests]\label{n46:exact}
+Let $a_i:P_i\to Z/(L_1+L_2)$ be the natural maps. A pair
+$(p_1,p_2)$ has a common lift if and only if $a_1p_1=a_2p_2$.
+The space of possible first descriptions has codimension
+\begin{equation}\label{n46:exactloss}
+ \dim a_1^*(\ker a_2^*)=\rk a_1-\dim(\im a_1\cap\im a_2)
+\end{equation}
+in $P_1$. Every nonempty fiber of the joint recording map is a
+translate of $L_1\cap L_2$. In particular, restricting attention to
+a chosen family of common tests is exact for pairs precisely when
+the restrictions of those tests span the dual of $\im a_1+\im a_2$.
+\end{proposition}
+\begin{proof}
+For representatives $z_i\in H_i$, equality says $z_1-z_2=l_1+l_2$
+for $l_i\in L_i$. Then $z_1-l_1=z_2+l_2$ belongs to $H$.
+All other lifts differ by a vector in both kernels. The possible first
+descriptions form $a_1^{-1}(\im a_2)$, whose annihilator gives
+\eqref{n46:exactloss}. The possible differences of answers fill
+$\im a_1+\im a_2$, proving the last statement.
+\end{proof}
+
+For the tensor, let $U\subseteq(AC)^*$ and $W\subseteq(AB)^*$
+be nonzero subspaces, eventually the first layers. Define
+\[
+ \begin{array}{lll}
+ K=U^\perp\subset AC,&V_B=\X_B U,&\widehat V_B=\X_B((AC)^*),\\
+ M=W^\perp\subset AB,&V_C=\X_C W,&\widehat V_C=\X_C((AB)^*).
+ \end{array}
+\]
+The following normalization will be used throughout.
+\begin{align*}
+ x=1-u&=\dim U/(sc),&\alpha&=su=\dim K/c,&
+ \beta&=\dim V_B/b,&g_B&=\dim\widehat V_B/b,\\
+ y=1-v&=\dim W/(sb),&\nu&=sv=\dim M/b,&
+ \gamma&=\dim V_C/c,&g_C&=\dim\widehat V_C/c .
+\end{align*}
+Set $P=\beta\gamma$, $t_B=g_B-\beta$, $t_C=g_C-\gamma$.
+Write $X_B=\widehat V_B/V_B$, $X_C=\widehat V_C/V_C$.
+Reduction of each slice $T_g$ gives the two residual maps
+\[
+ \Lambda_B:G^*\to K X_B,\quad
+ \Lambda_C:G^*\to M X_C,\qquad
+ \epsilon_i=\rk\Lambda_i/(bc)\quad(i=B,C).
+\]
+Indeed the map into $X_B$ kills $U$, and likewise for the other side.
+Put
+\begin{equation}\label{n46:lift}
+ \lift=(\widehat V_B C)\cap(B\widehat V_C)\subset BCD,\quad
+ r=\dim\lift/(bc),\qquad
+ \lift_B=\im(\lift\longrightarrow X_B C).
+\end{equation}
+
+Apply Proposition~\ref{n46:exact} with $Z=ABCD$,
+$H_1=A\widehat V_B C$, $H_2=AB\widehat V_C$,
+$L_1=AV_B C$, $L_2=ABV_C$ and $P_1=KX_B$, $P_2=MX_C$.
+Every test is a linear form vanishing on $L_1+L_2$. For example
+contraction by $e\in D^*$ followed by reduction modulo $V_B(e)$
+and $V_C(e)$ gives such tests. The full set of linear tests is expressed by
+the quotient in Proposition~\ref{n46:exact}. This is exact for individual
+slices. Invertibility of the whole tensor is a further requirement.
+
+Two consequences will be used together,
+\begin{equation}\label{n46:reserve}
+ \im\Lambda_B\subseteq K X_B\cap A\lift_B,\qquad
+ \frac{\dim\lift_B}{bc}\le r-\frac{1-\epsilon_B}{s}.
+\end{equation}
+In fact $T_g\in A\lift$ for all $g$. The slice map is injective
+by surjectivity of $T$. Therefore $r\ge1/s$ and the
+$(1-\epsilon_B)bc$ slices in $\ker\Lambda_B$, counted by dimension,
+lie in $A\ker(\lift\to\lift_B)$. This proves the second estimate.
+The subtraction in~\eqref{n46:reserve} will matter in the numerical proof.
+
+\section{Controlling the possible lifts}\label{n46:output}
+
+We recall the estimate of~\cite{n46:Joint} for two subspaces with one shared
+factor. Given $X\subseteq AC'$ let $f_X(E)=\dim(X\cap EC')$
+for $E\subseteq A$. Let $u$ be any nondecreasing concave polygon
+on $[0,\dim A]$ with $u(0)=0$ and $u(\dim E)\ge f_X(E)$.
+For $Y\subseteq AB'$ use $v$ in the same way.
+Write $\Delta u_i=u(i)-u(i-1)$.
+
+\begin{proposition}\label{n46:dot}
+The common space satisfies
+\[
+             \dim(XB'\cap YC')\ \le\ \sum_i\Delta u_i\Delta v_i .
+\]
+For integral nonnegative decreasing increments within the private
+dimensions, the bound can be attained for the given polygons.
+\end{proposition}
+\begin{proof}
+The function $f_X$ is supermodular, since sums of the two
+intersections are contained in the intersection for the sum.
+Starting at zero, take the largest extension maximizing the slope
+of the increment in $f_X$. Supermodularity gives closure of maximizers
+under sums and weighted averaging gives decreasing slopes. Write
+$A_i$ for this flag, $D_i=A_i/A_{i-1}$, and $\lambda_i$ for its slopes.
+Project $X\cap A_iC'$ and $Y\cap A_iB'$ to the quotients, obtaining
+$X_i,Y_i$. For $E\subseteq D_i$,
+$\dim(X_i\cap EC')\le\lambda_i\dim E$ by lifting $E$ to its preimage.
+
+Grading the shared space along this flag puts its pieces in
+$X_iB'\cap Y_iC'$. To estimate such a piece, grade $Y_i$ by an
+ordered basis of $B'$. Its successive leading coefficient spaces
+$E_j\subseteq D_i$ have dimensions summing to $\dim Y_i$.
+The corresponding leading coefficients of the intersection lie in
+$X_i\cap E_jC'$. This follows by intersecting with the first $j$
+coordinates and projecting to coordinate $j$, an operation commuting
+with the free factor $C'$ in $Y_i C'$. The piece has dimension
+at most $\lambda_i\dim Y_i$.
+
+Now $\sum_{h\le i}\dim Y_h=f_Y(A_i)\le v(\dim A_i)$.
+Summation by parts bounds $\sum_i\lambda_i\dim Y_i$ by the dot
+product of the repeated slopes $\lambda_i$ (each used $\dim D_i$
+times) with $\Delta v$. The cumulative sums of the repeated slopes
+are bounded by $u$ at flag dimensions, hence everywhere by concavity.
+A second summation by parts proves the claim.
+
+For equality, choose a basis of $A$ and let $X$ have independent
+fibers in $C'$ of dimensions $\Delta u_i$ on its basis vectors.
+Use dimensions $\Delta v_i$ in $B'$ for $Y$ in the same order.
+Projection to suitable $\dim E$ coordinates is injective on $E$,
+so the polygon bounds hold. The intersection is the direct sum of
+the paired products of fibers.
+\end{proof}
+
+\begin{lemma}\label{n46:outputbound}
+Write $\Delta_B=\gamma g_B-y$, $\Delta_C=\beta g_C-x$.
+These numbers are nonnegative, and
+\begin{equation}\label{n46:epslower}
+             \epsilon_B\ge y-P,\qquad\epsilon_C\ge x-P .
+\end{equation}
+For $s\ge2$ we have
+\begin{equation}\label{n46:rr}
+ r\le R=\frac{s-2+(1-\nu)_+(1-\alpha)_+
+                    +(1+s\Delta_B)(1+s\Delta_C)}{s^2 P}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $E\subset D$ of dimension $i$, let $J=E^\perp\subset D^*$.
+Project $T(WC^*)$ to $(D/E)G$. Its dimension is at least
+$(s-i-\nu)bc$ since $T$ is an isomorphism and $WC^*$ has
+codimension $\nu bc$. On $J,G^*$ take rows $\zeta\in C^*$,
+columns $w\in W$, and use
+\[
+ a_\zeta(e)=(\zeta e)|_{V_C},\qquad
+ p_\zeta(g)=T_g(\zeta)|_W\bmod E\in W^*(D/E).
+\]
+The two witnesses are pairing with $\X_C(g)w$ and evaluation on $we$.
+Before restriction to $W$ the second map takes values in
+$A\widehat V_B^{\,E}$, with superscript denoting projection to $B(D/E)$.
+Lemma~\ref{n46:budget} gives
+\[
+          (s-i-\nu)bc\le\gamma c\cdot s\dim\widehat V_B^{\,E}.
+\]
+At $i=0$ this gives $\Delta_B\ge0$. Taking $E=0$ and restricting
+the second test space to $\ker\Lambda_B$ instead gives
+\[
+ [s(1-\epsilon_B)-\nu]bc\le\gamma c\cdot s\beta b ,
+\]
+by the same codimension argument. This proves~\eqref{n46:epslower}
+after exchange.
+
+For $1\le i<s$, the projection estimate bounds
+$\dim(\widehat V_B\cap BE)/b$ by
+$(i+s\Delta_B)/(s\gamma)$.
+Thus a concave majorant in Proposition~\ref{n46:dot}, divided by $b$,
+can use increments
+\[
+ \frac{1}{s\gamma}
+  \big(1+s\Delta_B,\underbrace{1,\ldots,1}_{s-2},(1-\nu)_+\big).
+\]
+Their sum is at least $g_B$ even if $\nu>1$. Use the exchanged
+list divided by $c$ for the other space. Their dot product at the
+shared factor $D$ proves~\eqref{n46:rr}.
+\end{proof}
+
+\section{Input concentration from restricted arrays}\label{n46:input}
+
+The following argument from~\cite{n46:Seven} only requires injectivity
+of $T$. This will let us run the array bound again after restricting
+the input to a subspace of $C^*$.
+
+Suppose $R=\bigoplus_{i=1}^k R_i$ with $k\ge2$.
+Write $R_{-i}$ for the sum omitting index $i$. Use row spaces
+$X_i\subseteq X$ whose maps $a_w$ have image in $R_{-i}$.
+There is a common space of columns $Y$, extended to $Y_i\supseteq Y$
+on rows $X_i$. Assume the subspaces $Y_i/Y$ are in direct sum
+in the ambient quotient. Suppose the outputs define a linear injection
+on $XY+\sum_i X_iY_i$ with the common row maps in~\eqref{n46:eq}.
+The column witnesses for a new column need only work on its own
+row space.
+
+\begin{theorem}[Overlapping branches]\label{n46:pack}
+With $x=\dim X$, $x_i=\dim X_i$, $y=\dim Y$ and $y_i=\dim Y_i$,
+\begin{equation}\label{n46:packing}
+        xy+\frac1{k-1}\sum_i x_i(y_i-y)
+               \le\dim\M(E_0 F_0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take $K$ of Lemma~\ref{n46:budget} for the common rectangle.
+The image of that rectangle lies in $K^\perp$, occupying $xy$
+dimensions. Choose complements of $Y$ in the $Y_i$. By directness
+and injectivity the extra outputs are independent modulo the
+common image. Upon restriction to $K$ the sum of their dimensions
+decreases by at most $\codim K-xy$. In particular, writing $L_i$
+for the extra outputs,
+\[
+ \sum_i x_i(y_i-y)\le \codim K-xy+\sum_i\dim\rho_K L_i .
+\]
+Use Lemma~\ref{n46:budget} on each branch with the test space $K$.
+The $i$th cost is at most $\dim(\M K\cap R_{-i}S)$.
+For any subspace $H\subset RS$, summing the ranks of its
+coordinate projections gives at least $\dim H$, since the
+joint projection is injective. Thus
+$\sum_i\dim(H\cap R_{-i}S)\le(k-1)\dim H$.
+Divide by $k-1$, use $xy\le\codim K$, and
+apply~\eqref{n46:split} to the full test space.
+\end{proof}
+
+\begin{lemma}\label{n46:arrays}
+For $km\le s$ write $l_i=(1-m\nu/i)_+$ and $h_i=(1-i\alpha/m)_+$.
+Then
+\begin{equation}\label{n46:array}
+        P\ge l_kh_k+l_{k-1}(h_{k-1}-h_k),
+\end{equation}
+omitting the second term for $k=1$.
+\end{lemma}
+\begin{proof}
+Take $km$ independent directions $a_{ij}\in A^*$ in a $k$ by $m$
+array. The row space $X$ consists of tuples $\xi\in(B^*)^k$
+with $\sum_i a_{ij}\xi_i\in W$ for each $j$. The column space
+$Y$ consists of tuples $\zeta\in(C^*)^m$ with
+$\sum_j a_{ij}\zeta_j\in U$ for each $i$. Let $X_i$ require also
+$\xi_i=0$, and let $Y_i$ omit the $i$th equation defining $Y$.
+The map recording the $k$ residuals modulo $U$ identifies the
+quotient by $Y$ with a subspace of a direct sum, with $Y_i/Y$
+in the $i$th coordinate. Our output is
+\[
+       T\left(\sum_{i,j}a_{ij}\xi_i\zeta_j\right).
+\]
+The map on the whole product of tuple spaces is injective by
+independence of the $a_{ij}$ and injectivity of $T$.
+
+Use $E_0=D^*$, $F_0=G^*$, $R=(V_B^*)^k$, $S=V_C^m$.
+For $e\in D^*,g\in G^*$, the row maps are
+\[
+ a_\xi(e)=((\xi_i e)|_{V_B})_i,\qquad
+ p_\xi(g)=\left(\X_C(g)\left(\sum_i a_{ij}\xi_i\right)\right)_j .
+\]
+The second factorization pairs each component with $\zeta_j e$.
+For the first, pair component $i$ with
+$\X_B(g)(\sum_j a_{ij}\zeta_j)$. For $\zeta\in Y_i$ on $X_i$,
+set the missing component to zero. This proves~\eqref{n46:eq}.
+The target has dimension $kmbcP$.
+
+Apply Theorem~\ref{n46:pack}, or Lemma~\ref{n46:budget} if $k=1$.
+Counting equations gives $\dim X\ge kb l_k$,
+$\dim Y\ge mc h_k$ and, for $k\ge2$,
+$\dim X_i\ge(k-1)b l_{k-1}$, $\dim Y_i\ge mc h_{k-1}$.
+Decrease the row dimensions first. The remaining coefficient
+of $\dim Y$ is $kb(l_k-l_{k-1})\ge0$. Substitute the column
+bounds and divide by $kmbc$.
+\end{proof}
+
+For $3m\le s$ and $m\nu<3$ put
+\[
+ h=1-m\nu/3,\quad n=2/m-\nu/2,\quad
+ \lambda=h/n,\quad d=\alpha+(P-h)/n .
+\]
+Here $0<\lambda\le m/2$. We use $m=1,2$.
+At $k=3$ equation~\eqref{n46:array} gives
+\begin{equation}\label{n46:poly}
+            P\ge h-n\alpha=1-2\alpha/m-m\nu/3+\alpha\nu/2 .
+\end{equation}
+Indeed for $2\alpha\le m$ first decrease $l_2$ to $1-m\nu/2$,
+then $h_3$ to $1-3\alpha/m$ since its new coefficient is
+nonnegative. For $2\alpha>m$ the right side is nonpositive.
+In particular $d\ge0$.
+
+\begin{lemma}\label{n46:affine}
+For every $C_0\subseteq C$,
+\[
+             \dim(K\cap AC_0)\le\lambda\dim C_0+dc .
+\]
+\end{lemma}
+\begin{proof}
+Set $w=\dim C_0/c$, $l=\dim(K\cap AC_0)/c$.
+For $w<1$ restrict the input at $C$ to $C_0^\perp$ and take
+$U'=U\cap A^* C_0^\perp$. Its annihilator in $A(C/C_0)$
+is the image of $K$. Thus the new $\alpha$ is $(\alpha-l)/(1-w)$.
+The space $W$ and $\nu$ are unchanged. The first $B$ image can
+only shrink and the first $C$ image is projected, so the new product
+is at most $P/(1-w)$. Applying~\eqref{n46:poly} gives
+$P\ge h(1-w)-n(\alpha-l)$ as required. This also covers $U'=0$
+since the array proof allows zero inputs. At $w=1$ use
+$d+\lambda=\alpha+P/n$.
+\end{proof}
+
+\begin{theorem}[Common lifts]\label{n46:joint}
+For $m\in\{1,2\}$, $3m\le s$, $m\nu<3$, we have
+\begin{equation}\label{n46:jointbound}
+ y-P\le\epsilon_B\le
+ \lambda\left(R-\frac{1-\epsilon_B}{s}\right)+d\,t_B,
+ \qquad \epsilon_B\le\alpha t_B .
+\end{equation}
+The exchanged inequalities hold with their own admissible choices of $m$.
+These inequalities apply to arbitrary nonzero $U,W$.
+\end{theorem}
+\begin{proof}
+Grade $\lift_B\subset X_B C$ by an ordered basis of $X_B$.
+Write $C_j\subseteq C$ for its successive leading coefficient spaces.
+Their dimensions sum to $\dim\lift_B$. By~\eqref{n46:reserve}, the
+corresponding leading spaces of $\im\Lambda_B$ lie in $K\cap AC_j$.
+Sum Lemma~\ref{n46:affine} over the $t_B b$ coordinates to obtain
+\[
+             \epsilon_Bbc\le\lambda\dim\lift_B+d\,t_Bbc .
+\]
+Now use~\eqref{n46:reserve} and Lemma~\ref{n46:outputbound}.
+The last inequality in~\eqref{n46:jointbound} counts the target dimension.
+\end{proof}
+
+Notice that two different shared factors were used. Restrictions
+on $D$ bounded the full space of possible lifts. Running the
+array inequality on quotients of $C$ controlled how many of these
+dimensions could carry the residual. The same procedure applies on $B$.
+
+\section{From a hypothetical failure to two pairs of variables}\label{n46:square}
+
+Take the first layers for $U,W$, and put $a=\beta/x$ and
+$d_0=\gamma/y$. Increasing slopes imply $p_B\ge a$ and $p_C\ge d_0$.
+If the $B$ family has a single layer, $p_B=g_B$ and $d_0g_B\ge1$
+by Lemma~\ref{n46:outputbound}. The other single-layer case follows by
+exchange. Suppose both have at least two layers. Put
+\[
+ O=u/x,\qquad N=v/y,\qquad f=\sqrt{p_B/a},\qquad g=\sqrt{p_C/d_0}.
+\]
+Both $f,g$ exceed one. For the $B$ family let $\alpha_i,\beta_i$
+be the successive input and image increments divided by $sc,b$
+respectively. Write $t_i=\sqrt{\beta_i/(a\alpha_i)}$. Then
+$t_1=1$, $f=\sum_i\alpha_i t_i$ and $g_B/a=\sum_i\alpha_i t_i^2$.
+Define the dispersion
+\begin{equation}\label{n46:disp}
+ \rho_B=\frac{O(g_B/a-f^2)}{(f-1)^2}
+ =1+\frac{O}{(f-1)^2}\sum_{i>1}\alpha_i(t_i-\bar t)^2 ,
+\end{equation}
+where $\bar t$ is the weighted mean on $i>1$. The identity follows
+by separating the variance between the first layer and the rest.
+Use $\rho_C$ by exchange. In particular both dispersions are one
+for two layers. From here assume
+\[
+            s=8,\qquad \rho_B,\rho_C\le\eta=201/200 .
+\]
+
+Suppose $p_Bp_C<1$ and write $t=(a d_0)^{-1/2}>fg$.
+Then $P=xy/t^2$. The endpoint bound $\gamma g_B\ge y$
+reads $f^2+\rho_B(f-1)^2/O\ge t^2$. Hence
+\begin{equation}\label{n46:U}
+ O\le\eta U_t,\qquad N\le\eta V_t,\qquad
+ U_t=\frac{(f-1)^2}{t^2-f^2},\qquad
+ V_t=\frac{(g-1)^2}{t^2-g^2}.
+\end{equation}
+In a basis respecting both flags of the first family,
+$\Lambda_B$ uses only blocks with input $i$ and output
+$2\le j\le i$. Since $\beta_j/\alpha_j\le\beta_i/\alpha_i$,
+\[
+ \epsilon_B\le s\sum_{2\le j\le i}\alpha_i\beta_j
+ \le s\left(\sum_{i>1}\sqrt{\alpha_i\beta_i}\right)^2
+ =sa(f-1+u)^2 .
+\]
+Here each summand is bounded by
+$\sqrt{\alpha_i\beta_i}\sqrt{\alpha_j\beta_j}$.
+Using $y-P\le\epsilon_B$ gives
+\[
+ \frac{\gamma}{sx}
+ \le\frac{(f-1+fO)^2}{t^2-1+t^2O}\le\eta^2 U_t .
+\]
+The fraction is increasing in $O\ge0$ since
+$2f(t^2-1)>t^2(f-1)$. At $U_t$ it equals $U_t$, and replacing
+$U_t$ by $\eta U_t$ increases it by at most a factor $\eta^2$.
+Multiply by the exchanged estimate and use $P=xy/t^2$ to obtain
+$1\le64\eta^4t^2 U_tV_t$.
+
+Set $p=(f-1)/(f+1)$, $q=(g-1)/(g+1)$, ordering the families so
+$0<p\le q<1$. The function $t^2U_tV_t$ decreases for $t>fg$
+and equals $pq$ at $fg$. Thus
+\begin{equation}\label{n46:outer}
+ 1<64\eta^4pq,\quad O<U=\eta\,\frac{p^2(1-q)^2}{q(1+p)^2},
+ \quad N<V=\eta\,\frac{q^2(1-p)^2}{p(1+q)^2}.
+\end{equation}
+Here and in the numerical proof $U,V$ denote scalar bounds.
+Write $Z=(fg)^{-2}$, so $P<P_*=xy Z$.
+
+
+\section{Eliminating the unknown product}\label{n46:relax}
+
+We explain why the last tests only need $p,q,O,N$. Put
+$Y_B=y-P$, $Y_C=x-P$, and $S_B=Y_B/t_B$, $S_C=Y_C/t_C$.
+All four numbers are positive. Rearranging~\eqref{n46:jointbound}
+and using $\epsilon_B\ge Y_B$ and $1-\lambda/s>0$ gives
+\begin{equation}\label{n46:cap}
+ S_B\le\alpha,\qquad
+ S_B\left[1-\lambda\frac{R-(1-Y_B)/s}{Y_B}\right]\le d .
+\end{equation}
+The product has a useful expression,
+\begin{equation}\label{n46:floor}
+ S_B S_C=\frac{P}{(1+\Delta_B/Y_B)(1+\Delta_C/Y_C)} .
+\end{equation}
+Indeed $\gamma t_B=Y_B+\Delta_B$ and $\beta t_C=Y_C+\Delta_C$.
+
+\begin{lemma}\label{n46:replacement}
+Assume $\alpha<1$, $\nu<2$. In the right side of~\eqref{n46:floor},
+substitute $P_*$ for $P$ and $\eta$ for both dispersions,
+recomputing all dependent quantities. This gives a lower bound.
+The same substitutions on the right side of~\eqref{n46:rr} give
+an upper bound for $R$. At the new point the endpoint excesses are
+\begin{equation}\label{n46:excess}
+ \Delta_B^*=y(1-g^{-2})(U/O-1),\qquad
+ \Delta_C^*=x(1-f^{-2})(V/N-1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Hold $p,q,O,N$ fixed. Write $e_B=g_B/\beta$ and $e_C=g_C/\gamma$,
+so $e_B=(f^2+\rho_B(f-1)^2/O)/x$ and likewise for $e_C$.
+The right side of~\eqref{n46:floor} equals
+\[
+            \frac{(y-P)(x-P)}{P(e_B-1)(e_C-1)}.
+\]
+It decreases with $P$ up to $P_*$ and with each dispersion.
+For $R$ use $\Delta_B=e_B P-y$, $\Delta_C=e_C P-x$.
+Increasing the dispersions only increases $R$. For fixed $e_B,e_C$
+let $a'=1+8\Delta_B$, $b'=1+8\Delta_C$ and
+$C'=6+(1-\alpha)_+(1-\nu)_+$. The derivative of
+$(C'+a'b')/P$ has the sign of
+\[
+ a'b'+(8y-1)b'+(8x-1)a'-C'.
+\]
+Throughout the increase of $P$, $a',b'\ge1$, $C'\le7$,
+$x>7/8$ and $y>3/4$. Thus the sign is positive.
+Equation~\eqref{n46:excess} follows from~\eqref{n46:outer} by substitution.
+\end{proof}
+
+\section{A rational certificate for dimension eight}\label{n46:certificate}
+
+All interval endpoints and tests below are rational. An outer
+rectangle $[p_0,p_1]\times[q_0,q_1]$ passes immediately if
+$p_0>q_1$ or $64\eta^4p_1q_1\le1$. If $p_0q_0>0$, put
+\[
+ U_+=U(p_1,q_0),\quad V_+=V(p_0,q_1),\qquad
+ Z_+=Z(p_0,q_0),\quad Z_-=Z(p_1,q_1).
+\]
+The signs indicate upper and lower bounds by monotonicity.
+Pass if, for any $k\in\{1,2,3,4,8\}$,
+\begin{equation}\label{n46:rect}
+ (1-(8k-1)U_+)_+(1-(8/k-1)V_+)_+\ge Z_+ .
+\end{equation}
+This follows from the first term of~\eqref{n46:array} at $m=1$
+after dividing by $xy$.
+
+\subsection*{Restricting the odds}
+For each $m=1,2$ use both orientations of~\eqref{n46:poly}.
+Write $D(o)=8o/(1+o)$, so $\alpha=D(O)$ and $\nu=D(N)$.
+In the direct orientation require $2D(U_+)\le m$ and
+$m D(V_+)\le3$ and put $l=2/m$, $h=m/3$.
+For the reverse orientation interchange the arguments in these
+requirements and interchange $l,h$. Put
+\[
+ L=8l-1,\quad H=8h-1,\quad J=31-L-H,\qquad
+ C(o,n)=1-Lo-Hn+Jon .
+\]
+The boundary case $m\nu=3$ is harmless since the right side of
+\eqref{n46:poly} is then nonpositive. We have
+$C(O,N)\le P/(xy)<Z_+$. Retain the test when
+$L>JV_+$ and $H>JU_+$, so $C$ decreases in both arguments.
+Pass if $C(U_+,V_+)\ge Z_+$ for any retained test.
+Otherwise every possible pair satisfies
+\begin{equation}\label{n46:oddslower}
+ O>U_-=\max\frac{1-Z_+-HV_+}{L-JV_+},\qquad
+ N>V_-=\max\frac{1-Z_+-LU_+}{H-JU_+},
+\end{equation}
+where the maxima are over retained tests. This follows by solving
+$C(O,V_+)<Z_+$ and $C(U_+,N)<Z_+$.
+
+\subsection*{The inner rectangle}
+Use the next test when $U_-,V_-,Z_->0$, $D(U_+)<1$ and
+$D(V_+)<2$. An empty interval already excludes the box.
+Consider any subrectangle
+$[u_0,u_1]\times[v_0,v_1]$ of the resulting odds rectangle.
+Use $\alpha_i'=D(u_i)$, $\nu_i'=D(v_i)$ for $i=0,1$.
+Define the following bounds on the \emph{enlarged} product,
+\[
+ P_-=\frac{Z_-}{(1+u_1)(1+v_1)},\qquad
+ P_+=\frac{Z_+}{(1+u_0)(1+v_0)},\qquad
+ Y=\frac1{1+v_1}-P_+,\qquad X=\frac1{1+u_1}-P_+ .
+\]
+Thus $P_-\le P_*\le P_+$ and $Y_B\ge Y$, $Y_C\ge X$
+even at the enlarged point. $P_-$ need not bound the original
+product from below. Require $X,Y>0$.
+By~\eqref{n46:excess} and Lemma~\ref{n46:replacement}, set
+\begin{align*}
+ b_+&=\frac{4q_1}{(1+q_1)^2(1+v_0)}(U_+/u_0-1),&
+ c_+&=\frac{4p_1}{(1+p_1)^2(1+u_0)}(V_+/v_0-1),\\
+ R_+&=\frac{6+(1-\alpha_0')_+(1-\nu_0')_+
+                  +(1+8b_+)(1+8c_+)}{64P_-},&
+ F_-&=\frac{P_-}{(1+b_+/Y)(1+c_+/X)} .
+\end{align*}
+Here $b_+,c_+$ bound the enlarged excesses from above, so $R\le R_+$
+and $S_BS_C\ge F_-$.
+
+Start the upper bound $B_+$ on $S_B$ at $\alpha_1'$.
+For $m=1,2$ with $m\nu_1'<3$ put
+\[
+ h_i=1-m\nu_i'/3,\quad n_i=2/m-\nu_i'/2,\quad
+ D_m=1-\frac{h_0}{n_0}\frac{R_+-(1-Y)/8}{Y}.
+\]
+Whenever $D_m>0$, reduce $B_+$ by taking its minimum with
+\begin{equation}\label{n46:uppercap}
+              \frac{\alpha_1'+(P_+-h_1)/n_1}{D_m}.
+\end{equation}
+Indeed $h/n$ decreases with $\nu$, and $(P_+-h)/n$ increases,
+by differentiation. Also $(R-1/8)/Y_B+1/8$ is nondecreasing
+in $R$ and nonincreasing in $Y_B$ since $R\ge r\ge1/8$.
+Thus~\eqref{n46:cap} proves the claimed upper bound.
+Compute $C_+$ on $S_C$ by exchange, using $X$ in place of $Y$.
+Pass this inner rectangle if
+\[
+                        (B_+)_+(C_+)_+<F_- .
+\]
+
+
+\begin{lemma}\label{n46:cover}
+These tests cover the unit square of $(p,q)$.
+\end{lemma}
+\begin{proof}
+The exact calculation is specified by the following recursion.
+At each outer rectangle apply the tests above, skipping any with
+unmet prerequisites. Use an inner tree only when the retained tests
+also have $\max C(U_+,V_+)>0$. In the inner tree test a rectangle
+before splitting. If needed bisect its first coordinate when
+$(u_1-u_0)V_+>(v_1-v_0)U_+$, otherwise its second. Stop an unsuccessful
+inner attempt at depth six. If both children pass, their parent passes.
+When the outer rectangle has not passed, bisect it, alternating the
+first and second coordinates starting with the first. The resulting
+counts are
+\[
+\begin{array}{lrr}
+\toprule
+ \text{Test}&\text{Outer leaves}&\text{Inner leaves}\\
+\midrule
+ \text{Ordering or product}&194&\\
+ \text{Rectangles in~\eqref{n46:rect}}&175&\\
+ \text{Three rows, one column}&6&\\
+ \text{Three rows, two columns}&120&\\
+ \text{Common lifts}&1642&12252\\
+\midrule
+ \text{Total}&2137&12252\\
+\bottomrule
+\end{array}
+\]
+The largest outer depth is $24$. There are no undecided leaves.
+The bundle contains the full certificate \texttt{cover.txt} and two
+rational implementations. The file \texttt{audit.py} checks prefix
+freeness and total area one of the outer paths, reconstructs the
+bounds by evaluating the array expressions at corners, and checks
+that the inner trees are complete with every leaf certified. It
+does not import the generator.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{n46:main} and its extension]
+Any failure of $p_Bp_C\ge1$ would give a point satisfying
+\eqref{n46:outer} and all the necessary geometric inequalities.
+Lemma~\ref{n46:cover} excludes every such point. The transfer in
+Section~\ref{n46:linear} yields~\eqref{n46:H} when $r_{AD}=64$.
+\end{proof}
+
+\section{Examples and limits of the argument}
+
+\subsection*{An example with two layers on both sides}
+Let every site have dimension eight with indices $0,\ldots,7$ and
+write $d_i,e_i,f_i$ for output basis vectors. On the input dual
+basis define a permutation
+\[
+ (i,j,k)\longmapsto
+ \begin{cases}
+ d_j e_i f_k,& i<4,\\
+ d_k e_i f_j,& i\ge4 .
+ \end{cases}
+\]
+The image indices recover the inputs in either half. Fixing the
+other four indices $B,C,E,F$ can isolate every $AD$ basis vector,
+so $r_{AD}=64$. Both families have increments $(32,1),(32,63)$.
+
+Indeed on the first half the $B$ family sends every nonzero subspace
+onto the line spanned by $\sum_j b_j d_j$ as the slices vary.
+On the second half any subspace of dimension $w$ has image $BL$,
+where $L\subset D$ spans the four component projections to the
+$k$ coordinate and $w\le4\dim L$. Modulo the line this image has
+dimension $8\dim L$ for $L\ne D$ and $63$ otherwise. Thus the second
+quotient expands by at least $63/32$. Grading an arbitrary input
+subspace by the two halves proves that the first half is the
+largest minimizer, and the full second quotient attains its bound.
+For the $C$ family exchange the halves and $j,k$.
+The bundle also computes all eight ranks in~\eqref{n46:H} over
+the binary field.
+
+
+
+\subsection*{When extra tests are redundant}
+Proposition~\ref{n46:exact} gives a useful distinction between obtaining
+every common lift and bounding its dimension. Suppose that $V_B$ and
+$V_C$ are spanned by coordinate vectors in product bases using a
+common basis on $D$. Every coordinate form annihilating
+$AV_B C+AB V_C$ then factors through a single basis contraction on
+$D$ followed by both quotient maps. These forms span the full
+annihilator. In this situation combining the basis tests already
+gives the exact compatibility condition.
+
+The opposite behavior can occur for general subspaces. Over any field $\FF$, let $B=D=\FF^2$ with bases $b_i,d_i$, take $A,C$
+one dimensional, $V_C=0$ and let $V_B$ be the hyperplane in $BD$
+annihilated by $b_1^*d_1^*+b_2^*d_2^*$. Every nonzero $e\in D^*$
+has $V_B(e)=B$, since the annihilator contains no nonzero
+decomposable form. Every single-direction quotient test is zero.
+The full quotient still has dimension one. With both full ambient
+spaces available and all classes allowed, this gives a strict
+difference even after using every direction. This example concerns
+the linear test model alone.
+
+\subsection*{A numerical test at nine}
+At $s=9$, consider the symmetric data
+\[
+ b=c=200,\quad
+ \alpha=\nu=18/25,\quad \beta=\gamma=8/25,\quad g_B=g_C=23/8,
+ \qquad\epsilon_B=\epsilon_C=9/10 .
+\]
+Each input has layer sizes $1656,144$ with output increments
+$64,511$. The slopes increase and $\Delta_B=\Delta_C=0$.
+The largest right side in~\eqref{n46:array} over $km\le9$ is $49/625$,
+below $P=64/625$. We have $y-P=511/625$ and $R=187/192$.
+For $m=2$, $\lambda=13/16$ and $d=27/400$, giving
+\[
+ \frac{13}{16}\left(\frac{187}{192}-\frac1{90}\right)
+                 +\frac{27}{400}\frac{511}{200}>\frac9{10}.
+\]
+The $m=1$ test is weaker here. Thus the data pass the scalar tests
+of Theorem~\ref{n46:joint}, yet
+\[
+ \sqrt{p_B}=\sqrt{p_C}=\sqrt{184/625}+\sqrt{511/2500}<1.
+\]
+This is a limitation of the estimates. No tensor realizing these
+numbers is asserted. A next question is whether near equality in
+the bound on $\lift$ permits the concentration on $C$ needed for
+near equality in~\eqref{n46:jointbound}.
+
+The general six-party inequality, arbitrary dispersion, and removal
+of the full $AD$ and invertibility assumptions remain open in this
+argument. This AI-assisted draft has not had independent review or
+proof-assistant verification. No priority claim is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\raggedright
+\bibitem{n46:Geometry}\emph{The Geometry of Optimal Representations},
+geometry of representations, note 4,
+\href{https://github.com/jacobalansussman/mathslop/blob/main/papers/geometry-of-representations/Optimal-representations.pdf}{\texttt{mathslop}}.
+\bibitem{n46:Budget}\emph{A sharp rank bound for nested tensor restrictions},
+recursive ATG, note 43,
+\href{https://github.com/jacobalansussman/mathslop/blob/main/papers/recursive-atg/RankBudget.pdf}{\texttt{mathslop}}.
+\bibitem{n46:Seven}\emph{Overlapping restrictions and a six-party rank
+inequality in dimension seven}, recursive ATG, note 44,
+\href{https://github.com/jacobalansussman/mathslop/blob/main/papers/recursive-atg/Seven.pdf}{\texttt{mathslop}}.
+\bibitem{n46:Joint}\emph{Shared linear observations and a dimension-eight
+rank obstruction}, recursive ATG, note 45,
+\href{https://github.com/jacobalansussman/mathslop/blob/9e27b1f166a59108cc7a127722f740d1cfd99fc5/papers/recursive-atg/Joint.pdf}{\texttt{mathslop}}.
+\end{thebibliography}
+
+\clearpage
+\endgroup
+\ifdefined\CollectedNotes\expandafter\endinput\fi
+\end{document}

@@ -1,0 +1,588 @@
+% Recursive ATG, Note 33. Run pdflatex three times in this directory.
+% This paper also compiles as part of Schmidt-ranks.tex.
+\ifdefined\CollectedNotes
+\else
+  \documentclass[11pt,reqno]{amsart}
+  \usepackage{schmidtnotes}
+  \hypersetup{pdftitle={The cubic Fourier coefficient in the six-party Schmidt-rank problem}}
+  \hypersetup{pdfkeywords={Schmidt rank, Boolean Fourier analysis, transportation, tensor geometry}}
+  \begin{document}
+\fi
+\begingroup
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\emp}{\varnothing}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\Del}{\mathcal D}
+
+\NoteTitle{33}{The cubic Fourier coefficient}
+  {The cubic Fourier coefficient in the six-party Schmidt-rank problem}
+  {The cubic Fourier coefficient in the\\six-party Schmidt-rank problem}
+  {December 22, 2026}
+
+\begin{NoteAbstract}
+On a three-against-three cut we compute the whole polytope of
+cubic Fourier coefficients permitted by the scalar sign and projection
+inequalities. The minimum infinity norm is one quarter of the largest
+positive seven-term deficit. For arbitrary tensors the deficits of
+any two distinct tests sum to at most zero. This gives the desired
+coefficient four whenever the minimum is tied. We also construct a
+single seminorm on placements that passes the geometric tests while
+forcing a positive cubic coefficient. The unrestricted rank inequality
+remains open in this analysis.
+\end{NoteAbstract}
+
+\section{The nine tests}
+
+Let $T$ be a nonzero tensor over any field on six finite-dimensional
+spaces. Write $x_S=\log_2 r_S$ for the log matrix rank at
+$S\mid S^c$. Fix the target $L=ABC$, $R=DEF$ and $z=x_L$.
+Juxtaposition denotes disjoint union. Bars denote complements within
+the indicated side, so $\bar i=L\setminus\{i\}$ for $i\in L$ and
+$\bar j=R\setminus\{j\}$ for $j\in R$. Put
+\begin{equation}\label{n33:K}
+ K_{ij}(x)= x_{ij}+x_{\bar i}+x_{\bar j}
+        +\sum_{u\in\bar i,\ v\in\bar j} x_{iuv},
+        \qquad (i,j)\in L\times R .
+\end{equation}
+For example $K_{AD}=x_{AD}+x_{BC}+x_{EF}+x_{ABE}+x_{ABF}+x_{ACE}+x_{ACF}$.
+We seek $K_{ij}\ge4z$ for each of these nine choices. Every test
+separates each edge of $L\times R$ exactly four times. The question
+arises in extending Cohen's five-party graph description~\cite{n33:Cohen}
+to six sites~\cite{n33:Six}.
+
+\begin{theorem}\label{n33:paired}
+For any two distinct choices $(i,j),(u,v)$ at the same target,
+\[
+                     K_{ij}(x)+K_{uv}(x)\ge 8z .
+\]
+In particular, if the minimum of the nine sums occurs at least twice,
+all nine inequalities $K_{ij}\ge4z$ hold. More quantitatively, if
+$K_{(1)}\le K_{(2)}$ are the two smallest sums with multiplicity,
+\[
+           (4z-K_{(1)})_+\le (K_{(2)}-K_{(1)})/2 .
+\]
+\end{theorem}
+
+A symmetry of the rank profile preserving the split and moving
+every candidate pair suffices for the tie. For instance, a cycle on
+$A,B,C$ fixing the right sites works. Swapping just $B,C$ and $E,F$
+leaves $AD$ fixed and need not suffice. The proof uses the exact
+Fourier calculation below. Appendix~\ref{n33:app} includes the tensor
+input, so the theorem can be read independently of the earlier drafts.
+
+\section{Reduced profiles and the sign problem}\label{n33:reduced}
+
+A reduced profile $y$ is symmetric under complementation, has
+$y_\emp=0$, and satisfies
+\begin{equation}\label{n33:margins}
+ y_P=a(P)\ (P\subseteq L),\qquad y_Q=b(Q)\ (Q\subseteq R),\qquad
+ a(L)=b(R)=z .
+\end{equation}
+Here $a,b$ are nonnegative vertex weights and parentheses denote sums.
+Use $\triangle$ for symmetric difference. We assume
+$y_{P\triangle Q}\le y_P+y_Q$ for all cuts, and the star inequalities
+\begin{equation}\label{n33:star}
+                  \sum_{j\in R}y_{Sj}\ge z+a(S)
+                  \quad(\emp\ne S\subseteq L)
+\end{equation}
+in both orientations. We also assume the following two inequalities
+and their relabelings within and between sides,
+\begin{align}
+ y_{BE}+y_{BF}+y_{CE}+y_{CF}+y_{BCD}
+      &\ge 3z-a_A-b_D,\tag{I}\label{n33:I}\\
+ y_{BD}+y_{CD}+y_{BCE}+y_{BCF}
+      &\ge 2z-a_A+b_D.\tag{II}\label{n33:II}
+\end{align}
+Every tensor profile $x$ admits such a $y\le x$ at the specified
+target, with $y_L=x_L$, by Appendix~\ref{n33:app}.
+
+For each $\sigma\in\{-1,1\}^L$ put $p_i=a_i\sigma_i$ on $L$
+and $p_j=-d_j(\sigma)$ on $R$. Require that the responses $d_j$
+are odd under simultaneous sign reversal. This costs nothing for
+existence, by averaging with the negative response at $-\sigma$.
+Write $p(S)=\sum_{v\in S}p_v$. The scalar tests of~\cite{n33:Overlap}
+are
+\begin{align}
+   p(LR)&=0,\qquad |p(S)|\le y_S\quad\text{for every cut},\label{n33:polar}\\
+  (k-1)|p(S)|+|p(SU_1\cdots U_k)|
+       &\le\sum_{r=1}^k y_{SU_r}.\label{n33:rec}
+\end{align}
+In~\eqref{n33:rec}, $\emp\ne S\subseteq L$ and the $U_r$ are pairwise
+disjoint nonempty sets outside $S$. We optimize over these numerical
+conditions. Additional requirements on which responses can arise from
+a particular tensor are outside this optimization.
+
+Each response has the unique expansion
+\[
+    d_j(\sigma)=\sum_{i\in L} c_{ij}\sigma_i+
+                   \delta_j\sigma_A\sigma_B\sigma_C,
+    \qquad
+    \delta_j=\tfrac18\sum_\sigma\sigma_A\sigma_B\sigma_C d_j(\sigma).
+\]
+The nonlinear term vanishes exactly when the response is linear.
+Let $\Del(y)$ be the set of attainable vectors $\delta=(\delta_D,
+\delta_E,\delta_F)$.
+
+\begin{lemma}\label{n33:redundant}
+For scalar responses~\eqref{n33:polar} implies~\eqref{n33:rec} under the
+stated assumptions. The implication can fail for vector responses.
+\end{lemma}
+\begin{proof}
+For $k=2$, put $s=p(S)$ and $v=p(SU_1U_2)$. The left side
+$|s|+|v|$ equals $\max(|s+v|,|s-v|)$. Bound $s+v$ using
+$p(SU_1)+p(SU_2)$, and $|s-v|$ by $y_{U_1U_2}\le y_{SU_1}+y_{SU_2}$.
+The case $k=1$ is immediate. A block $U_r\subseteq L$ may be
+removed inductively, since adding it back increases the left side
+by at most $a(S)+a(U_r)=y_{SU_r}$. If at least three blocks remain,
+each meets $R$, so there are exactly three of the form $jV_j$
+with $V_j\subseteq L\setminus S$. Write $V=\bigcup_j V_j$.
+The right side is at least $z+a(S)-a(V)$ by~\eqref{n33:star} and
+symmetric difference. The left side is at most
+$2a(S)+a(L\setminus(SV))$, the same quantity.
+
+For a vector example use the numerical profile of Section~\ref{n33:body}
+with $\tau=1$, which satisfies the assumptions as checked there.
+Take $p_A=e$, $p_B=p_C=f$, $p_D=-e$, $p_E=p_F=-f$
+for orthogonal unit vectors $e,f$. Every transversal sum has norm
+one and the other cuts satisfy the norm bounds. The test at $AB$
+with $E,F$ requires $2\sqrt2\le2$.
+\end{proof}
+
+\section{Exact Fourier optimization}\label{n33:opt}
+
+Define the lower and upper bounds
+\begin{equation}\label{n33:pq}
+ P_{ij}=\frac{a_i+b_j-y_{ij}}2,\qquad
+ Q_{ij}=\frac{y_{i\bar j}-z+a_i+b_j}2 .
+\end{equation}
+Symmetric difference gives $0\le P_{ij}\le Q_{ij}\le\min(a_i,b_j)$.
+For example $y_{ij}+y_{i\bar j}\ge z$, and $y_{i\bar j}$ is at
+most each of $a_i+z-b_j$ and $z-a_i+b_j$. By~\eqref{n33:star},
+\[
+              \sum_jP_{ij}\le a_i\le\sum_j Q_{ij},
+             \qquad \sum_iP_{ij}\le b_j\le\sum_i Q_{ij}.
+\]
+For each $j$ put
+\begin{align*}
+  l_j&=\sum_i\max\{P_{ij},\ a_i-\sum_{k\ne j}Q_{ik}\},\\
+  u_j&=\sum_i\min\{Q_{ij},\ a_i-\sum_{k\ne j}P_{ik}\}.
+\end{align*}
+These are the extreme column totals when each row is constrained
+separately. Put $\Delta=\max_{ij}(4z-K_{ij}(y))_+$.
+
+\begin{theorem}\label{n33:poly}
+The full feasible set and the optimal costs are
+\begin{align}
+ \Del(y)&=\{\delta:\ \textstyle\sum_j\delta_j=0,\quad
+                   l_j\le b_j+2\delta_j\le u_j\quad(j\in R)\},
+                       \label{n33:polygon}\\
+ \min_{\delta\in\Del(y)}\norm{\delta}_\infty&=\Delta/4,\qquad
+ \min_{\delta\in\Del(y)}\norm{\delta}_1=\Delta/2.\label{n33:cost}
+\end{align}
+At most one of the nine deficits $4z-K_{ij}(y)$ is positive.
+A graph with nonnegative weights across $L\mid R$, cut sums at
+most $y$, and total weight $z$ exists exactly when $0\in\Del(y)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Rows.} At the all-positive input, balance and the singleton
+bounds force $d_j=b_j$. For each $i$ let $\sigma^i$ have its only
+positive sign at $i$. Define
+\[
+        m_{ij}=(b_j+d_j(\sigma^i))/2.
+\]
+The right singleton bounds and balance give $0\le m_{ij}\le b_j$
+and $\sum_j m_{ij}=a_i$. For $J\subseteq R$ we have
+\[
+       p(iJ)=a_i+b(J)-2m_i(J)\ge0.
+\]
+The upper bounds on these quantities for one- and two-element $J$
+are precisely $P_{ij}\le m_{ij}\le Q_{ij}$.
+
+Conversely choose any such row independently for each $i$.
+The displayed cut bounds hold, including the empty and full $J$.
+For a different left singleton $k$ let $r$ be the third left site.
+Then $p(kJ)=b(J)-2m_i(J)-a_k\le y_{kJ}$ by symmetric difference.
+Also
+\[
+    -p(kJ)=a_k-b(J)+2m_i(J)
+       \le y_{i(R\setminus J)}-a_r
+       = y_{krJ}-a_r\le y_{kJ}.
+\]
+The first inequality uses the bound on $p(i(R\setminus J))$.
+Complementation and the pure-side bounds finish~\eqref{n33:polar}.
+At the all-positive input use $|a(S)-b(J)|\le y_{SJ}$ for $S\subseteq L$.
+Opposite inputs follow by oddness. Lemma~\ref{n33:redundant}
+now gives all the projection tests. Taking the Fourier coefficient,
+\begin{equation}\label{n33:column}
+       4\delta_j=b_j+\sum_i d_j(\sigma^i)
+                  =2\left(\sum_i m_{ij}-b_j\right).
+\end{equation}
+Thus zero cubic coefficients are exactly the prescribed column sums.
+With both margins fixed, the graph cut at $iJ$ has value
+$a_i+b(J)-2m_i(J)$. These and the pure cuts exhaust the tests.
+
+\smallskip
+\noindent\emph{Columns.}
+For a proposed column vector $c$ summing to $z$, the bounded
+table with row totals $a$ exists exactly when
+\begin{equation}\label{n33:flow}
+ a(S)+c(J)-z\le Q(S,J)-P(L\setminus S,R\setminus J)
+ \quad(S\subseteq L,\ J\subseteq R),
+\end{equation}
+where rectangles indicate sums. Subtract the lower bounds and
+apply max-flow min-cut with the residual supplies and demands and
+capacities $Q-P$. The cut has rows $S$ and columns $R\setminus J$
+on the source side. The inequalities include the nonnegativity of
+all residual margins.
+
+For $J=\bar j$, maximizing the required lower bound on $c_j$
+over $S$ selects the larger of the two terms in each summand
+of $l_j$. Similarly $J=\{j\}$ gives $c_j\le u_j$.
+The empty and full cases hold by the row conditions. This list
+is exhaustive because there are only three columns. Substitution
+of~\eqref{n33:column} proves~\eqref{n33:polygon}.
+
+\smallskip
+\noindent\emph{Which constraints can fail?}
+At $c=b$ the boundary cases of~\eqref{n33:flow} follow from the margin
+bounds. Among the interior cases, sizes $(1,1)$ give~\eqref{n33:I},
+and $(1,2),(2,1)$ give~\eqref{n33:II} in the two orientations.
+For sizes $(2,2)$ put $S=\bar i,J=\bar j$. Twice the left side
+minus twice the right side is
+\[
+   2z+a_i+b_j-y_{ij}
+       -\sum_{r\in\bar i,\ s\in\bar j}y_{irs}
+                       =4z-K_{ij}(y).
+\]
+In particular
+\begin{equation}\label{n33:minima}
+      u_j\ge b_j,\qquad
+      (l_j-b_j)_+=\tfrac12\max_i(4z-K_{ij}(y))_+ .
+\end{equation}
+Two distinct columns cannot have $l_j>b_j$, since the remaining
+column has an attainable total at least its prescribed one and
+all totals sum to $z$. Transpose the table. The bounds transpose
+by complementation and $K_{ij}$ is unchanged on swapping the
+sides and the distinguished pair. The same argument excludes two
+different offending rows. This proves uniqueness.
+
+If $\Delta=0$, zero is feasible. Otherwise one component is
+forced to be at least $\Delta/4$. Set it equal to this minimum
+and make the other two nonpositive with total $-\Delta/4$.
+This is possible since $\sum l_j\le z$ and $l_j\le b_j\le u_j$
+in the other columns. Both norms now attain the stated bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{n33:paired}]
+If any two strict violations occurred for $x$, they would survive
+compression to the same $y$ since the target stays fixed and
+the other coordinates do not increase. This contradicts
+Theorem~\ref{n33:poly}. For the stronger sum claim, take an involution
+$\pi$ exchanging the two index pairs by swapping their left entries
+and their right entries, omitting identity swaps. The grouped
+tensor $T\otimes\pi T$ has target value $2z$ and both tests
+equal to $K_{ij}(x)+K_{uv}(x)$. A sum below $8z$ would produce two
+strict violations. The quantitative estimate follows by rearranging.
+\end{proof}
+
+\begin{corollary}[Exact cost of relaxing cut bounds]\label{n33:repair}
+Keep the two margins fixed for a reduced $y$. The least total
+increase in the mixed cut bounds needed to admit a supporting
+graph is $\Delta$, counting complementary cuts once. If positive,
+the entire increase may be assigned to any one of the four triple
+terms in the offending test.
+\end{corollary}
+\begin{proof}
+An attaining graph satisfies each seven-term test by fourfold
+coverage. Hence the total increase must be at least $\Delta$.
+Increasing any indicated triple by $\Delta$ raises the corresponding
+upper bound $Q$ by $\Delta/2$ and changes no other entry. This
+repairs the only failed instance of~\eqref{n33:flow} without tightening
+any other instance. This is a change to capacities only. There is no
+assertion that the altered data are tensor ranks.
+\end{proof}
+
+\section{A single seminorm for all placements}\label{n33:body}
+
+The individual placement tests leave open whether one can find
+one price function across all placements. The following example
+addresses that objection at the level of convex geometry. The
+Euclidean prices in~\cite{n33:OAI} have additional algebraic properties,
+including additivity under tensor products and monotonicity under
+local maps. We do not construct a spectral price system here.
+
+Designate the pairs $AD,BC,EF$. A transversal takes one index
+from each. For $1\le\tau\le3$ let
+\begin{equation}\label{n33:example}
+  w_S=\begin{cases}
+     \tau & S\text{ a transversal},\\
+     \min(|S|,6-|S|) & \text{otherwise}.
+      \end{cases}
+\end{equation}
+At the target $ABC$ the margins all equal one. The profile satisfies
+the hypotheses of Section~\ref{n33:reduced}. For symmetric difference,
+two nontrivial terms cost at least two in total. A right side below
+three and a left side larger than two could only involve two
+singletons, two transversals or one of each, up to complements.
+In each case the symmetric difference has even cardinality.
+The star tests for $|S|=1,2,3$ have left sides respectively
+$6$, at least $3+2\tau$, and $6$. For $|S|=2$ the choice
+$S=BC$ gives nine. The left sides of~\eqref{n33:I} and~\eqref{n33:II}
+are at least nine and six, and their required bounds are seven
+and six. The same argument applies after interchanging sides.
+
+\begin{theorem}\label{n33:bodythm}
+Put $\tau_*=3\sqrt3/4$. For $\tau_*\le\tau\le3$ there is
+a family of translation- and isometry-invariant seminorms
+$F(X)$ on placements of the six indices, consistent under Euclidean
+embeddings and nonincreasing under simultaneous linear contractions,
+with these properties.
+\begin{enumerate}
+\item $F(\mathbf1_S v)=w_S\norm v$ on every cut.
+\item Whenever the three indices in a nontransversal triple are
+placed arbitrarily and the others at the origin, $F$ equals the sum
+of the three distances to the origin.
+\item Every supporting functional obeys the vector versions of
+\eqref{n33:polar} and~\eqref{n33:rec}, using Euclidean norms, even for
+blocks $S$ on either side or crossing the target.
+\end{enumerate}
+At $\tau=\tau_*$ the minimum infinity norm of the cubic vector
+for the scalar tests is $(6-3\sqrt3)/4>0$. Thus these common
+seminorm conditions do not imply cancellation.
+\end{theorem}
+
+\begin{proof}
+For a Euclidean space let $\mathcal B$ consist of six vectors
+$p_i$ summing to zero with $\norm{p_i}\le1$,
+$\norm{p(S)}\le\tau$ on transversals, and
+\begin{equation}\label{n33:pair}
+             \norm{p(P)}+\norm{p(Q)}\le2\tau
+\end{equation}
+whenever $P,Q$ partition two designated pairs into two
+crossed pairs. For example $AB,CD$ and $AC,BD$ are the two
+crossings of $AD,BC$. Define
+\[
+             F(X)=\max_{p\in\mathcal B}\sum_i\ip{p_i}{X_i}.
+\]
+This is the support function of a compact centrally symmetric
+convex set. In particular, all supporting functionals belong to
+$\mathcal B$. The set is preserved by linear contractions, giving
+the corresponding property for $F$ by taking adjoints. Embedding
+and projecting back give consistency under changes of dimension.
+Balance gives translation invariance.
+
+\smallskip
+\noindent\emph{Attaining all triple contacts.}
+By symmetry it suffices to extend arbitrary unit vectors $u,v,w'$
+at $A,B,C$. Put $X_1=u+v$, $X_2=u+w'$. As in~\cite{n33:Overlap},
+there is a point $m$ on $[X_1,X_2]$ satisfying
+\[
+   \norm{X_i}+\norm{X_i-m}\le2\tau_*\quad(i=1,2).
+\]
+Indeed the triangle with vertices $-u,v,w'$ has perimeter at most
+$3\sqrt3$, since its squared side lengths sum to
+$9-\norm{-u+v+w'}^2$. The two allowed distances from the endpoints
+are nonnegative and sum to at least the segment length.
+Set
+\[
+          p_E=p_F=-m/2,\qquad p_D=m-u-v-w'.
+\]
+Both $m-u$ and $-p_D$ are on $[v,w']$, giving the individual
+bounds. Every transversal containing $A$ has sum $X_i-m/2$,
+of norm at most $\tau_*$ by the segment inequalities. The same
+inequalities give~\eqref{n33:pair} for $AB,CD$ and $AC,BD$.
+
+For the crossings of $AD,EF$, write $r=m-u$.
+The sum of the two norms is bounded above by
+\[
+              1+\tfrac12(\norm{u-r}+\norm{u+r})\le1+\sqrt2.
+\]
+For $BC,EF$ the sum is $\norm{v-m/2}+\norm{w'-m/2}$.
+It is convex in $m$, so it suffices to check the endpoints.
+At $m=u+v$ it is at most
+$1+(\norm{u-v}+\norm{u+v})/2\le1+\sqrt2$, and likewise at
+the other endpoint. Since $1+\sqrt2\le2\tau_*$, all six
+crossings hold. This proves the contact assertion by taking unit
+vectors along the three given positions. Zero positions allow
+arbitrary directions.
+
+\smallskip
+\noindent\emph{All cuts.}
+The contacts include every singleton, pair and nontransversal
+triple cut. To attain a transversal cut in direction $e$ of unit
+length, assign $\tau e/3$ on it and $-\tau e/3$ on the complement.
+Each pair sum has norm at most $2\tau/3$, so~\eqref{n33:pair} holds.
+This proves the exact cut values.
+
+\smallskip
+\noindent\emph{All projection tests.}
+For $k=1$ the cut bounds suffice. For $k\ge2$ discard any
+term of ordinary value $|S|+|U_j|\le3$ by induction. Adding it
+back costs at most that much on the left. For $|S|\ge3$ all
+terms with nonempty blocks have value $6-|S|-|U_j|$, and
+bounding both norms by the sizes of their complements suffices.
+If $|S|=1$, the remaining blocks have size at least two, so there
+are at most two. The left side is at most two, as required.
+For $|S|=2$, the remaining singleton blocks give transversal
+terms. All other blocks have size at least two. If there are two
+singleton blocks and no others, the required estimate is
+\eqref{n33:pair}. For the other possible size lists
+$(1,2),(1,3),(2,2),(1,1,2)$ the left sides are at most
+$3,2,2,4$ and the right sides are at least $3,2,4,4$, respectively.
+There cannot be three singleton blocks making transversals with
+the same pair. This proves the third assertion.
+
+Finally $K_{AD}=6+4\tau$, while each other test is at least
+this large, since its three pair terms cost six and each triple
+costs at least $\tau$. Apply~\eqref{n33:cost} at $\tau_*$.
+At a scalar contact on $ABC$ any supporting functional has the
+prescribed three signs by equality in the individual norm bounds.
+To see directly that the same minimum
+is also attainable among supports of $F$, take
+$d_D(+,-,-)=-1$ and $d_D(-,+,-)=d_D(-,-,+)=3-2\tau_*$
+with $d_D(+,+,+)=1$. Split the remaining response equally
+between $E,F$ by balance and use oddness. Direct substitution
+gives all six inequalities~\eqref{n33:pair} and the cut bounds, and
+the cubic coefficient at $D$ is $(6-4\tau_*)/4$.
+\end{proof}
+
+\section{What remains}
+
+The scalar optimization is exact within the stated inequalities.
+The profile at $\tau_*$ gives $K_{AD}/z=2+\sqrt3$ even with
+the shared seminorm. We have no tensor realizing this profile.
+The construction concerns one putative object and its placements.
+It does not assign prices consistently to products, sums and
+restrictions of different tensors. The open step is to use
+tensor structure to exclude the one possible excess column.
+This draft makes no improvement to the universal individual
+coefficient $3.442269$ of~\cite{n33:Overlap}. The paired bound in
+Theorem~\ref{n33:paired} is independent of the Euclidean pricing theorem.
+
+\appendix
+\section{Passage from tensors to reduced profiles}\label{n33:app}
+
+We include the projection arguments of~\cite{n33:Six} in compact
+form. Scalar extension preserves ranks, so work over an infinite
+extension when necessary.
+
+\subsection*{Compression}
+A subspace of dimension $m>0$ in a product of $s$ tensor factors
+can be mapped by separate linear maps onto a full tensor product
+of dimensions powers of two and product at least
+\[
+       m\big/\left(2^s(1+\lfloor\log_2m\rfloor)^{\binom s2}\right).
+\]
+For $s=1$ round down. Otherwise order a basis in the first factor
+and consider the possible $j$th slices among vectors with the
+earlier slices zero. By successive kernels their dimensions sum
+to $m$. Apply induction to each nonzero slice space. With
+$M=1+\lfloor\log_2m\rfloor$ there are at most $M^{s-1}$ tail
+dimension tuples. Some class of $k$ slices with the same output
+product $q$ has $kq\ge m/(2^{s-1}M^{\binom s2})$. A common choice
+of tail maps exists since the product of their witnessing minors
+is a nonzero polynomial. Retain the largest power of two at most
+$k$ of those coordinates in the first factor. Prescribe these
+slices successively, using the vanishing on earlier coordinates.
+
+Project first the left and then the right flattening image in the
+grouped power $T^{\otimes N}$. Each step costs $O(\log(N+1))$
+in log rank. In the resulting tensor $Y_N$ let $m_N$ be the
+target rank and $D_S$ the product of local dimensions on $S$.
+We obtain
+\[
+  \log_2 m_N=Nz-O(\log(N+1)),\qquad
+  m_N\le D_L,D_R\le m_N(N+1)^{O(1)} .
+\]
+Take a subsequence on which all log ranks and log dimensions divided
+by $N$ converge. Their limits give $y\le x$ and the margins in
+\eqref{n33:margins}. Indeed, for $S\subseteq L$ one has
+$m_N\le r_S(Y_N)D_{L\setminus S}$ and $r_S(Y_N)\le D_S$.
+The same holds on the right.
+
+\subsection*{One more projection}
+If $S,U,W$ are disjoint, one can apply an endomorphism on $S$
+of nullity at most $\eta D_S$, $0<\eta<1$, to produce
+\begin{equation}\label{n33:merge}
+           r_{SUW}(Y')\le\frac{r_{SU}(Y)r_{SW}(Y)}{\eta D_S}.
+\end{equation}
+For a subspace $J$ of the dual on $S$, let $\partial_U J$
+be the span after contracting by $J$ and all functionals on $U$.
+Minimize $\dim\partial_U J-\theta\dim J$ with
+$\theta=r_{SU}(Y)/(\eta D_S)$. A minimizer $J_0$ has codimension
+at most $\eta D_S$ by comparison with the entire dual. For
+$J\subseteq J_0$,
+\[
+     \dim\partial_U J_0-\dim\partial_U J\le\theta\dim(J_0/J).
+\]
+Accumulate the images of $J_0$ under contraction by one basis
+functional on $W$ at a time. If $J$ is the preimage of the old
+span, the increment is $\dim(J_0/J)$. Contracting also at $U$,
+the increment is at most the left side of the display, since
+contractions commute and the image from $J$ is already included.
+Summing gives~\eqref{n33:merge} for the transpose of a projection
+onto $J_0$.
+
+For $k$ fixed projections on blocks within either
+side take $\eta=m_N/(2k\max(D_L,D_R))$. At most $m_N/2$ target
+dimensions are lost in total, and $\log_2(1/\eta)=o(N)$.
+All pure-side rates therefore persist. Any cut keeping the block
+intact retains its previous upper bound. In rates we call
+\eqref{n33:merge} combining $U,W$ at $S$. Pass to further subsequences
+for intermediate rates as necessary.
+
+\subsection*{The required inequalities}
+For arbitrary cuts $P,Q$ the inequality
+$x_{P\triangle Q}\le x_P+x_Q$ follows by doing compression at
+$P\triangle Q$, then combining $P\cap Q$ and the complement of
+$P\cup Q$ at $P\setminus Q$. The two input cuts are $P$ and
+the complement of $Q$. The output is complementary to
+$Q\setminus P$. The two difference blocks have rates summing
+to the target. Empty blocks are scalars and a trivial target
+requires no argument. Apply the resulting universal inequality to
+each $Y_N$ to get it for $y$.
+
+Combining $D,E$ at $S$ then $DE,F$ at $S$ gives~\eqref{n33:star},
+since $SF$ keeps $S$ intact and the final cut has rate $z-a(S)$.
+For~\eqref{n33:I} combine $E,F$ first at $B$ and then at $C$.
+The two outputs $BEF,CEF$ then combine at $EF$. The paid
+block rates total $z-a_A+z-b_D$ and the last output has cut
+$AD$ up to complementation. The cut $BCD$ keeps each block
+intact. Its upper bound plus the last output rate is at least
+$z$ by symmetric difference, giving~\eqref{n33:I}.
+For~\eqref{n33:II} combine $B,C$ at $D$ and $E,F$ at $BC$.
+The second operation preserves the first output bound, and
+the first keeps the second inputs intact. The block rates total
+$b_D+z-a_A$ and the two outputs $BCD,AD$ up to complements
+have rates summing to at least $z$. This proves~\eqref{n33:II}.
+
+\subsection*{Verification status}
+AI-assisted draft for independent review. The accompanying code
+checks finite examples, exact arithmetic and separate numerical
+optimizations. There is no proof-assistant verification or claim
+of priority.
+
+\begin{thebibliography}{9}
+\raggedright
+\raggedright
+\bibitem{n33:Cohen} O.~I.~Cohen, \emph{The five-party Schmidt-rank cone and
+four-party R\'enyi-0 inequalities},
+\href{https://arxiv.org/abs/2612.33726v1}{arXiv:2612.33726v1}, 2026.
+\bibitem{n33:OAI} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors},
+\href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{OpenAI Math Release}, 24 November 2026.
+\bibitem{n33:Six} \emph{Three against three in the Schmidt-rank cone},
+research note 31, 22 December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/a4a2cf9f506c0ca17e9a20d3ced81638e9d94955/papers/recursive-atg/Three-by-three.pdf}{\texttt{mathslop}, recursive tensor geometry}.
+\bibitem{n33:Overlap} \emph{Overlapping projections and the six-party
+Schmidt-rank cone}, research note 32, 22 December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/a7ab955412f7d9175866e090882918dd5897531e/papers/recursive-atg/Overlap.pdf}{\texttt{mathslop}, recursive tensor geometry}.
+\end{thebibliography}
+
+\clearpage
+\endgroup
+\ifdefined\CollectedNotes\expandafter\endinput\fi
+\end{document}

@@ -1,0 +1,811 @@
+% Recursive ATG, Note 36. Run pdflatex three times in this directory.
+% This paper also compiles as part of Schmidt-ranks.tex.
+\ifdefined\CollectedNotes
+\else
+  \documentclass[11pt,reqno]{amsart}
+  \usepackage{schmidtnotes}
+  \hypersetup{pdftitle={A seven-term flattening inequality at small target rank}}
+  \hypersetup{pdfkeywords={Schmidt rank, matrix spaces, filtrations, tensor inequalities, R\'enyi divergence}}
+  \begin{document}
+\fi
+\begingroup
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\emp}{\varnothing}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Ent}{\mathrm D}
+
+\NoteTitle{36}{Small target rank}
+  {A seven-term flattening inequality at small target rank}
+  {A seven-term flattening inequality\\at small target rank}
+  {December 22, 2026}
+
+\begin{NoteAbstract}
+We prove that $r_{ABC}^4$ is at most the product of the seven
+flattening ranks at $AD$, $BC$, $EF$, $ABE$, $ABF$, $ACE$ and $ACF$ whenever the
+target rank $r_{ABC}$ is at most eight, in arbitrary local
+dimensions over any field. In particular this gives the sharp
+exponent for three qubits on one side and unrestricted dimensions
+on the other. A separate argument handles $r_{BC}\le2$ or
+$r_{EF}\le2$ at any target rank.
+The main estimate replaces an averaged logarithmic bound by
+a sum of square roots of integral dimension increments. Matrix
+pencils resolve the small exceptional cases. We also show why
+the resulting entropy estimate alone can fall short of a joint
+filtration certificate.
+\end{NoteAbstract}
+
+\section{The result}
+
+Write $r_S$ for the matrix rank across $S\mid S^c$ of a nonzero
+tensor in a product of finite-dimensional vector spaces. We
+identify sets of sites with their tensor products when convenient.
+Over $\mathbb C$ these are Schmidt ranks. Relations between
+such ranks are studied in~\cite{n36:CHLW,n36:SCSH}. The seven-term
+question below arises in the graph description discussed
+in~\cite{n36:Six}. We first prove a local version by hand.
+Theorem~\ref{n36:eight} then removes the local assumptions at
+target rank at most eight by a finite calculation.
+
+\begin{theorem}\label{n36:main}
+Over any field, if $r_A,r_B,r_C\le2$, then
+\begin{equation}\tag{H}\label{n36:h}
+          r_{ABC}^4\le r_{AD}r_{BC}r_{EF}
+                        r_{ABE}r_{ABF}r_{ACE}r_{ACF}.
+\end{equation}
+The same holds if $r_D,r_E,r_F\le2$. There is no hypothesis
+on the ranks of the three other single sites.
+\end{theorem}
+
+Swapping the sides by $(A\,D)(B\,E)(C\,F)$ preserves the inequality
+up to complementation. To see that the exponent is sharp even here, take a
+rank-two tensor on $AD$ and product vectors elsewhere. The result
+is about individual tensors. Grouping copies increases the local
+ranks, so a general higher-dimensional theorem does not follow
+from this case alone.
+
+Throughout, the support on $S$ is the image of the flattening
+into $S$. Replace each site by its support. We may extend the
+field to its algebraic closure as ranks are unchanged. Logs are
+binary. The proof uses two elementary compression arguments,
+included to make the field dependence explicit.
+
+\section{Projection tools}
+
+\begin{lemma}\label{n36:box}
+Over an infinite field a subspace of dimension $m>0$ in a
+product of $k$ spaces maps by separate linear maps onto a full
+tensor product of dimension at least
+\[
+         m/(2^k J^{\binom k2}), \qquad J=1+\lfloor\log m\rfloor.
+\]
+The output dimensions can be powers of two.
+\end{lemma}
+\begin{proof}
+For one space round down. Otherwise order the coordinates of
+the first factor. Take the possible $i$th slices of elements
+whose earlier slices vanish. The dimensions of the resulting
+spaces sum to $m$ by successive kernels. Apply induction to each
+nonzero space. There are at most $J^{k-1}$ tail dimension tuples.
+One class of $l$ slices with the same tail product dimension $q$
+therefore has $lq\ge m/(2^{k-1}J^{\binom k2})$.
+A common choice of tail maps works for all these slices. Multiply
+the nonzero polynomials given by witnessing minors and use the
+infinite field. Keep the largest power of two at most $l$ of
+the indicated coordinates at the first factor. One can prescribe
+the retained slices successively since the corrections vanish
+on earlier slices.
+\end{proof}
+
+\begin{lemma}\label{n36:merge}
+For disjoint blocks $S,U,V$ and $0<\delta<1$, there is an
+endomorphism at $S$ of nullity at most $\delta\dim S$ giving
+a tensor $Y'$ with
+\[
+       r_{SUV}(Y')\le r_{SU}(Y)r_{SV}(Y)/(\delta\dim S).
+\]
+\end{lemma}
+\begin{proof}
+For $J\subseteq S^*$ write $\partial_U J$ for the span of
+contractions of $Y$ by $J$ and all functionals at $U$.
+Assume $Y\ne0$ and minimize $\dim\partial_U J-\theta\dim J$
+where $\theta=r_{SU}/(\delta\dim S)$. Comparing a minimizer
+$J_0$ to $S^*$ bounds its codimension by $\delta\dim S$.
+Accumulate the images of $J_0$ under consecutive basis
+functionals at $V$. At each step let $J\subseteq J_0$ be the
+preimage of the old span. The increment is $\dim J_0-\dim J$.
+After also contracting at $U$, the increment is at most
+$\dim\partial_U J_0-\dim\partial_U J\le\theta(\dim J_0-\dim J)$
+because the contractions commute. Summing gives
+$\dim\partial_{UV}J_0\le\theta r_{SV}$. Use an endomorphism
+with dual image $J_0$. The zero case is immediate.
+\end{proof}
+
+\begin{corollary}\label{n36:xor}
+For a four-site tensor on $B,C,E,F$ one has $r_{BC}\le r_{BE}r_{BF}$.
+\end{corollary}
+\begin{proof}
+In a grouped $m$th power use Lemma~\ref{n36:box} at $B,C$ to get
+full support on a product of dimensions $b',c'$ with
+$b'c'\ge r_{BC}^m/(m+1)^{O(1)}$. Apply Lemma~\ref{n36:merge}
+at $B$ with $E,F$ and $\delta=1/2$. The remaining support
+at $C$ is still full, since the map at $B$ is nonzero and
+the $BC$ support was full. Thus $c'\le2(r_{BE}r_{BF})^m/b'$.
+Take $m$th roots. This recovers the four-party
+inequality of~\cite{n36:SCSH} in the needed form.
+\end{proof}
+
+\begin{lemma}\label{n36:triv}
+If any nontrivial cut has rank one then~\eqref{n36:h} holds,
+without local dimension assumptions.
+\end{lemma}
+\begin{proof}
+A rank-one cut factors the tensor into two tensors, each with
+a trivial site upon padding. All cut ranks multiply. By the
+symmetries it suffices to treat trivial $A$ or trivial $B$.
+
+If $A$ is trivial, $r_{ABC}=r_{BC}$ and $r_Dr_{EF}\ge r_{BC}$
+by containment of supports. The four remaining triples reduce
+to $BE,BF,CE,CF$. Applying Corollary~\ref{n36:xor} twice at the
+common sites $E,F$ gives product at least $r_{BC}^2$.
+The corollary allows grouping the unused sites together.
+
+If $B$ is trivial put $R=r_{AC}=r_{DEF}$. We need
+\[
+       r_Cr_{AD}r_{AE}r_{AF}\ge R^2,\qquad
+       r_{DE}r_{DF}r_{EF}\ge R^2 .
+\]
+For the second use Lemma~\ref{n36:box} on $D,E,F$ in a grouped
+power. All three pairs then have full support, and their rank
+product is the square of the resulting total dimension. Take
+roots. For the first use the same argument at $A,C$, obtaining
+full support of dimensions $a',c'$. Apply Lemma~\ref{n36:merge}
+at $A$ with $D,E$, then at $A$ with $DE,F$, using $\delta=1/4$
+each time. The composite is nonzero, so the final $C$ support
+is full. Thus $(r_{AD}r_{AE}r_{AF})^m\ge (a')^2c'/16$.
+Multiply by $r_C^m\ge c'$ and take roots.
+\end{proof}
+
+\section{An integral bound from the entropy layers}
+
+Consider a tensor on $S,R,E,F$ with $r_S=a$, $r_R=g$,
+$r_{SE}=p$, $r_{SF}=q$, $r_{EF}=c$. Use the supports of
+$S,R$. Contracting $E,F$ gives a matrix space
+$\XX\subseteq\Hom(S^*,R)$. For $U\subseteq S^*$ write
+$\XX U$ for the span of the images. There is no common kernel.
+
+Starting at $U_0=V_0=0$, choose $U_i$ as the largest minimizer
+over $U\supsetneq U_{i-1}$ of
+\[
+       \frac{\dim\XX U-\dim V_{i-1}}{\dim U-\dim U_{i-1}},
+       \qquad V_i=\XX U_i .
+\]
+Stop at $S^*$. Write $a_i,b_i$ for the successive dimension
+increments of $U_i,V_i$. To see the choice exists, subtract the
+minimum slope times the denominator from the numerator. The
+result is nonnegative, including at the base, and submodular
+because images preserve sums and the image of an intersection
+lies in the intersection of the images. Sums of minimizers
+therefore minimize. The slopes $b_i/a_i$ are positive and
+strictly increasing, by taking weighted averages of successive
+slopes and using maximality. Each quotient family of maps
+$U_i/U_{i-1}\to V_i/V_{i-1}$ expands every subspace by a factor
+at least $b_i/a_i$ by the minimizing property.
+
+\begin{theorem}[Integral layer bound]\label{n36:layer}
+There are positive integers $p_i,q_i$ with
+\[
+       \sum_i p_i\le p,\qquad\sum_i q_i\le q,\qquad
+       p_iq_i\ge a_i b_i.
+\]
+In particular
+\begin{equation}\label{n36:root}
+             pq\ge \left(\sum_i\sqrt{a_i b_i}\right)^2.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Represent the quotient family by a tensor on
+$(U_i/U_{i-1})^*, V_i/V_{i-1}, E,F$. Take its two corresponding
+ranks as $p_i,q_i$. For $p_i$ the contractions by $U_i$ and
+$E^*$ lie in $V_i F$. Projection onto $(V_i/V_{i-1})F$ kills
+the contractions by $U_{i-1}$ and $E^*$. Thus $p_i$ is at most
+the increase in their span dimension, giving the first sum.
+Interchange $E,F$ for the second.
+
+An expansion lower bound $\lambda$ for a family survives
+tensoring with an identity. Filter the auxiliary space by
+coordinate prefixes, and in each successive layer the output
+contains the images of the leading components of the input
+subspace. Sum the dimensions. Applying families in distinct
+factors successively multiplies the bounds. Hence on $m$ copies
+the quotient family expands by at least $(b_i/a_i)^m$.
+Lemma~\ref{n36:merge} on the first site of that power, with $E,F$
+and $\delta=1/2$, leaves an input of dimension at least $a_i^m/2$,
+so the resulting last image has dimension at least $b_i^m/2$.
+The upper bound is $2(p_i q_i)^m/a_i^m$. Take roots. Finally
+apply Cauchy--Schwarz to the lists $\sqrt{p_i},\sqrt{q_i}$.
+\end{proof}
+
+An extra constraint couples the layers through the same $EF$
+support. For a list of pairs $(x_t,y_t)$ of positive integers put
+\[
+        \mathcal A=\sum_{r=1}^{\max_t x_t}
+                      \max\big(\{y_t:x_t\ge r\}\cup\{0\}\big),
+\]
+with value zero for an empty list. This counts the area of the
+union of rectangles with one corner at the origin.
+
+\begin{proposition}[Common support]\label{n36:rect}
+Using the actual quotient ranks in the proof of
+Theorem~\ref{n36:layer}, list $(a_i,b_i)$ whenever $p_i=1$ and
+$(b_i,a_i)$ whenever $q_i=1$. Then $c\ge\mathcal A$.
+\end{proposition}
+\begin{proof}
+Each quotient tensor is obtained by maps at $S,R$ alone,
+so its $EF$ support lies in the original $EF$ support. Its
+first two supports are full by positive expansion and the
+definition of $V_i$. If $p_i=1$ it is a product of two matrices
+at the $SE$ and $RF$ sites of ranks $a_i,b_i$. Thus its $EF$
+support is a product of subspaces of dimensions $a_i,b_i$.
+For $q_i=1$ the dimensions are reversed.
+
+For any collection of such products $E_t F_t$, take them
+in decreasing order of $y_t=\dim F_t$. If the previous maximum
+of $x_s=\dim E_s$ is $m$ (initially zero), keep a subspace
+of $E_t$ of dimension $(x_t-m)_+$ independent of all the
+previously kept subspaces. This is possible since their sum
+has dimension $m$. The kept products are in direct sum, and
+their total dimension equals $\mathcal A$. Nested coordinate
+subspaces in each factor attain this area for the abstract
+product-space problem.
+\end{proof}
+
+\begin{corollary}\label{n36:arith}
+For $a,g\ge2$,
+\begin{equation}\label{n36:integer}
+ pq\ge \left\lceil(\sqrt{a-1}+\sqrt{g-1})^2\right\rceil.
+\end{equation}
+For $a=4$, $g\ge3$, $c=3$, we have $pq\ge12$.
+\end{corollary}
+\begin{proof}
+For one layer use $ag\ge(\sqrt{a-1}+\sqrt{g-1})^2$.
+With $l\ge2$ layers, fix the $b_i$ and minimize the concave
+sum in~\eqref{n36:root} over $a_i\ge1$ of sum $a$. A minimum
+occurs with all but one equal to one. Repeat on the other side.
+Putting the two largest entries at different indices minimizes
+the sum, which is thus at least
+$l-2+\sqrt{a-l+1}+\sqrt{g-l+1}$. This increases with $l$, since
+each square-root decrease is at most $\sqrt2-1$. This proves
+\eqref{n36:integer}.
+
+For the refinement only $g=3$ needs attention. Both $p,q$ are
+at least two in the application. More generally, if either is
+one then the tensor factors across that cut and $pq=ag$.
+If $pq<12$, the integer bound forces $(p,q)=(2,5)$ up to
+swapping $E,F$. There must be two layers, since one gives
+$12$ and each consumes at least one unit of $p$. Thus
+$p_1=p_2=1$ and $a_1b_1+a_2b_2\le5$.
+The only positive splits of $4,3$ with this property in increasing
+slope order are $(a_1,b_1)=(3,1)$ and $(a_2,b_2)=(1,2)$.
+
+Proposition~\ref{n36:rect} now gives $c\ge 3+2-1=4$,
+a contradiction.
+\end{proof}
+
+\section{The matrix pencil cases}
+
+We will use a two by two pencil observation over the algebraic
+closure. A two-dimensional space of $2\times2$ matrices with
+full row and column supports contains an invertible element.
+Otherwise two independent rank-one generators have either a
+common image or common row line, since independent factors on
+both sides would make their sum invertible. Normalize an
+invertible generator to the identity, then use Jordan form
+on a second generator. Changing the generating pair gives
+either the two diagonal matrix units, or $I$ and the upper
+off-diagonal unit.
+
+\begin{lemma}\label{n36:c2}
+In the notation of Theorem~\ref{n36:layer}, if $c=2$ and
+$r_E,r_F\ge2$, then $p,q\ge\max(a,g)$.
+\end{lemma}
+\begin{proof}
+Write the tensor as a sum of two independent $SR$ matrices
+paired with two independent $EF$ matrices. Project $E,F$ to
+two dimensions each, retaining independence of the matrices
+and full supports on both sides. For independence, two entries
+suffice to witness it and use at most two row and two column
+positions. For full row support, two independent columns from
+the pair suffice and use at most two column positions, followed
+by a suitable row map. Similarly for column support. The three
+nonvanishing minor conditions can be imposed together over an
+infinite field. This preserves $a,g$ and cannot increase $p,q$.
+The pencil observation now makes the two crossing flattenings
+either block diagonal or, up to permutations, of the form
+$\left(\begin{smallmatrix}Y&Z\\0&Y\end{smallmatrix}\right)$.
+In the triangular case the top block row and last block column
+have ranks $a,g$ in some order. In the diagonal case the sum
+of the two ranks dominates each joint support dimension.
+\end{proof}
+
+Return to six sites and assume no nontrivial cut has rank one.
+Write
+\[
+ \begin{gathered}
+  R=r_{ABC},\quad b=r_{BC},\quad u=r_{AB},\quad v=r_{AC},\quad
+  c=r_{EF},\quad D_0=r_D,\\
+  h=r_{AD},\quad j=r_{BD},\quad k=r_{CD},\qquad
+  P=r_{ABE}r_{ABF}r_{ACE}r_{ACF}.
+ \end{gathered}
+\]
+The desired bound is $R^4\le bchP$. From now on $A,B,C$
+have dimension two.
+
+\begin{lemma}\label{n36:smallD}
+Suppose $D_0=2$. If $h=2$, either~\eqref{n36:h} holds or
+\[
+                P\ge16\,\max(0,R-\min(b,c))^2 .
+\]
+If $R=8$ and one of $h,j,k$ is two, the other two are four.
+\end{lemma}
+\begin{proof}
+For $h=2$ use the pencil observation on the $AD$ support.
+In the diagonal case let $Y_1,Y_2$ be the remaining four-site
+blocks and $y_i=r_{BC}(Y_i)$. Then $R=y_1+y_2$ and $y_i\le
+\min(b,c)$. Each of the four triple ranks adds across blocks.
+By Corollary~\ref{n36:xor}, their geometric mean within a block
+is at least $\sqrt{y_i}$. H\"older gives
+$P^{1/4}\ge\sum_i\sqrt{y_i}\ge R/(bc)^{1/4}$.
+
+In the Jordan case the target has repeated diagonal block $Y$
+and upper block $Z$. Write $y=r_{BC}(Y)$. The top block row
+and last block column have ranks at most $b,c$ respectively,
+so $R\le y+\min(b,c)$. Each triple separates $A,D$, so its
+rank is at least twice the corresponding rank of $Y$ by
+diagonal minors. Corollary~\ref{n36:xor} gives $P\ge16y^2$.
+
+For the last statement take the rank-two pair to be $AD$
+by permuting $A,B,C$. When $R=8$ both diagonal blocks have
+full $BC$ support. In the triangular case the bottom row has
+rank four and the two blocks are identical. In the diagonal
+case both ranks must be four. At the $BD$ and $CD$ cuts
+the site $D$ separates from $A$ and the diagonal block ranks
+are two each, proving the claim.
+\end{proof}
+
+\begin{lemma}\label{n36:largeD}
+Suppose $D_0\ge3$. At most one of $h,j,k$ is two. When
+$R=8$ and one is two, the other two are either both at
+least five, or one is at least three and the other at least six.
+\end{lemma}
+\begin{proof}
+Relabel $A,B,C$ so that $h=2$. Parametrize the $AD$ support
+by a two-dimensional space $G$. Thus the tensor is obtained
+from $Y\in GBCEF$ by applying an injection $G\to AD$, and
+$Y$ has full $G$ support. Reshape the injection into a
+surjection $\psi:A^*G\to D$. Surjectivity follows from full
+$D$ support. In particular $D_0=3$ or $4$, so the kernel is
+a line $\langle z\rangle$ or zero.
+
+For $X=B,C$ let $M_X$ be the $XG$ support of $Y$, of dimension
+$m_X$. The $XD$ support of the original tensor is the image of
+$A^*M_X$ by $1_X\otimes\psi$, up to reordering. Hence
+\[
+          r_{XD}=2m_X-l_X,\qquad
+          l_X=\dim\{x\in X:x\otimes G_z\subseteq M_X\}
+\]
+in the line case, where $G_z$ is the $G$ support of $z$.
+Indeed, kernel elements have the form $x\otimes z$, and
+membership in $A^*M_X$ is tested by all $A$ contractions.
+In the zero-kernel case put $l_X=0$.
+
+We have $m_X\ge2$, since $m_X=1$ would give a rank-one cut
+at $XAD$. Always $l_X\le2$. If $m_X=2$, equality $l_X=2$
+would force $M_X$ to be $X$ tensored with a line, contradicting
+full $G$ support. This proves $r_{XD}\ge3$.
+
+Now assume $R=8$. If $m_X=3$ and $l_X=2$, then $z=\xi\otimes g$
+and $M_X$ contains $X\otimes g$. Contract the original tensor
+by $\xi$ at $A$. The resulting map $G\to D$ kills $g$, so the
+image of $M_X$ has dimension at most one. This contradicts full
+$BC$ support after any nonzero $A$ contraction, a consequence
+of full $ABC$ support. Thus $m_X\ge3$ implies $r_{XD}\ge5$,
+and $m_X=4$ gives $r_{XD}\ge6$.
+
+Finally, if $m_B=2$, apply the pencil observation to $M_B$
+on $BG$. The $BC$ support of $Y$ is full since the injection
+on $G$ preserves it. In the diagonal case both $C$ versus $EF$
+blocks have rank two. In the triangular case the repeated block
+has rank two by the bottom block row. Exchanging $B$ and $G$
+transposes the block pattern, so the $CG$ rank is four in
+either case. Thus $m_C=4$. Interchanging $B,C$ finishes the
+proof.
+\end{proof}
+
+\section{Closing the seven-term inequality}
+
+\begin{proof}[Proof of Theorem~\ref{n36:main}]
+By Lemma~\ref{n36:triv} assume all proper nonempty cuts have rank
+at least two. We have $R\le8$, $2\le b,u,v\le4$ and
+$R\le2\min(b,u,v)$. If $R=2b$, the $ABC$ support equals $A$
+times the $BC$ support. Thus $u=v=4$, since $B,C$ have full
+support. Similarly, equality for $u$ or $v$ forces the other
+two pair ranks to be four.
+
+Apply Corollary~\ref{n36:arith} twice, with $(S,\text{output})$
+equal to $(AB,CD)$ and $(AC,BD)$. Writing $F(a,g)$ for the
+right side of~\eqref{n36:integer}, we obtain
+\[
+   P\ge F(u,k)F(v,j),\qquad P\ge16,\qquad
+   P\ge u^2v^2\quad\text{if }c=2
+\]
+by Lemma~\ref{n36:c2} for the last estimate. Here are lower bounds
+for the individual factors. The last column uses monotonicity.
+\[
+ \begin{array}{c|rrrrr}
+ a\backslash g&2&3&4&5&\ge6\\ \midrule
+ 2&4&6&8&9&11\\
+ 3&6&8&10&12&14\\
+ 4&8&10&12&14&16
+ \end{array}
+\]
+For $c=3$ replace the bottom-row entry at $g=3$ by $12$.
+We check $bchP\ge R^4$ in increasing order of $R$.
+
+\smallskip\noindent
+\textit{Ranks two through five.}
+For $R\le3$ the product is at least $128$.
+For $R=4$, if $b=2$ then $u=v=4$ gives $P\ge64$.
+If $b\ge3$ and $bc\ge8$ then $P\ge16$ suffices.
+The remaining case $b=3,c=2$ has $u,v\ge3$ and $P\ge81$.
+For $R=5$ we have $b,u,v\ge3$. When $c=2$ use $P\ge81$.
+Otherwise $bchP\ge3\cdot3\cdot2\cdot36=648>625$.
+
+\smallskip\noindent
+\textit{Rank six.}
+Here $b,u,v\ge3$. For $c=2$ use $P\ge81$ if $b=4$ and
+$P\ge256$ if $b=3$. Suppose $c\ge3$.
+For $b=3$ we have $u=v=4$ and $P\ge64$, enough if $h\ge3$.
+For $b=4$ the estimate $P\ge36$ suffices if $h\ge3$.
+If $h=2$ and $D_0=2$, Lemma~\ref{n36:smallD} settles the claim or
+gives $P\ge144,64$ for $b=3,4$ respectively. If $h=2$ and
+$D_0\ge3$, then $j,k\ge3$ by Lemma~\ref{n36:largeD}, giving
+$P\ge100,64$ respectively. These bounds suffice.
+
+\smallskip\noindent
+\textit{Ranks seven and eight.}
+Now $b=u=v=4$ and $P\ge64$. We may assume $c\ge3$, since
+$c=2$ gives $P\ge256$. If $D_0=2$, then $c\ge4$ since
+$R\le D_0c$. For $h=2$ apply Lemma~\ref{n36:smallD}, giving
+the claim or $P\ge16(R-4)^2$. For $h\ge3$ we already have
+enough at $R=7$. At $R=8$, either $h=4$ and $hc\ge16$, or
+$h=3$ forces $j,k\ge3$ by the same lemma, giving $P\ge100$.
+
+It remains to consider $D_0\ge3$. For $R=7$ and $h\ge3$,
+at least one of $j,k$ is at least three. Thus $P\ge80$
+and $4hcP\ge2880$. For $h=2$ both $j,k$ are at least
+three. This gives $P\ge100$, sufficient for $c\ge4$.
+At $c=3$ the unrefined calculation gives just
+$4\cdot2\cdot3\cdot100=2400<2401$. The refinement gives
+$P\ge144$, resolving this case.
+
+For $R=8$ we need $hcP\ge1024$.
+If $h,j,k\ge3$, then $P\ge100$ suffices for $hc\ge11$.
+Otherwise $h=c=3$ and $P\ge144$.
+If $h=2$, Lemma~\ref{n36:largeD} gives either $P\ge14^2$
+or $P\ge10\cdot16$. In the latter case use $12\cdot16$
+when $c=3$.
+
+Finally, suppose one of $j,k$ is two, say $j=2$.
+If $h=3$, then $k\ge6$ and $hcP\ge9\cdot8\cdot16$.
+If $h,k\ge4$, use $hcP\ge12\cdot8\cdot12$.
+If $k=3$, then $h\ge6$ and $hcP\ge18\cdot8\cdot10$.
+This exhausts the alternatives and proves~\eqref{n36:h}.
+\end{proof}
+
+\section{Removing the local hypothesis at small target rank}
+
+\begin{theorem}\label{n36:eight}
+Over any field,~\eqref{n36:h} holds if $r_{ABC}\le8$, with no
+local dimension restrictions. It also holds for arbitrary
+$r_{ABC}$ if $\min(r_{BC},r_{EF})\le2$.
+\end{theorem}
+
+The proof uses a small finite elimination, given explicitly
+below. We first record what a single contraction forces.
+For three sites $X,Y,Z$ with an arbitrary remaining block,
+write $W$ for the $XYZ$ support, $r=\dim W$ and
+$(l,m,n)=(r_{XY},r_{XZ},r_{YZ})$. We will use
+\begin{equation}\label{n36:cover}
+            r^2\le lmn,\qquad n\le lm,\qquad r\le lm .
+\end{equation}
+The first follows by projecting $XYZ$ to a full product in a
+grouped power as in Lemma~\ref{n36:triv}. The second follows from
+Corollary~\ref{n36:xor} and these imply the third.
+
+\begin{lemma}[One contraction]\label{n36:slice}
+Assume every proper nonempty cut has rank at least two.
+For a generic $x\in X^*$ let $y=\dim(xW)$ and let $t,z$
+be the dimensions of the $Y,Z$ supports of $xW$. Then
+\[
+   2\le t\le l,\quad 2\le z\le m,\quad
+   y\le\min(n,tz),\qquad r-y\le(l-t)(m-z).
+\]
+If $y=n$ then $r_Y=t$ and $r_Z=z$.
+\end{lemma}
+\begin{proof}
+Take $x$ attaining all three maxima simultaneously by the
+nonvanishing of minors. The $XY$ support $L$ maps by $x$
+onto the $Y$ support of $xW$. If all the maps $L\to Y$ thus
+obtained had rank at most one they would share an image line
+or a common functional up to scale. Indeed, two rank-one
+matrices differing in both factor lines have sum of rank two.
+If two independent matrices share one line, every further
+matrix must share that same line by comparison with both.
+This would give $r_Y=1$ or a nonzero common kernel in $L$,
+since $l\ge2$. Both are impossible. Likewise $z\ge2$.
+
+The kernel $W_0$ of $x$ on $W$ has $XY$ support contained in
+the kernel of $x$ on $L$, and similarly for $XZ$. Apply the
+last bound of~\eqref{n36:cover} to $W_0$, represented by a basis
+with a new label site, to get the inequality for $r-y$.
+Finally $xW$ lies in the $YZ$ support, so equality of dimensions
+makes these spaces identical.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{n36:eight}]
+Lemma~\ref{n36:triv} excludes rank-one cuts. Retain the
+notation $R,b,c,h,j,k,u,v,P$ from Section 4, now without the
+binary restrictions. If $c=2$, then Lemma~\ref{n36:c2} gives
+$P\ge u^2v^2$. Since $b\le hc$ by containment and
+$R^2\le buv$ by~\eqref{n36:cover}, this proves~\eqref{n36:h}.
+Exchange the two sides if $b=2$. We can now assume
+$3\le b\le c$, $2\le u\le v$, by the side swap and the
+exchange of $B,C$.
+
+\smallskip\noindent
+\textit{Necessary conditions.}
+Corollary~\ref{n36:xor} and the projection method give
+\begin{equation}\label{n36:dstar}
+     hj\ge u,\quad hk\ge v,\quad jk\ge b,\quad chjk\ge R^2 .
+\end{equation}
+For the last bound apply Lemma~\ref{n36:box} on $D,EF$ in a
+grouped $s$th power, getting full support on dimensions $d',c'$
+with $d'c'\ge R^s/(s+1)^{O(1)}$. The joint map on $EF$
+cannot increase $h^s,j^s,k^s$. Apply Lemma~\ref{n36:merge} twice
+at the new $D$, first with $A,B$, then with $AB,C$, using
+$\delta=1/4$. The composite at $D$ is nonzero, leaving
+full support at the new $EF$. Thus $(d')^2c'\le16(hjk)^s$.
+Use $c'\le c^s$ and take roots.
+
+For a crossing product $pq$ of Section 3 let $d_0=\max(a,g)$.
+We have $pq\ge c$ by Corollary~\ref{n36:xor} and $cpq\ge d_0^2$
+by applying~\eqref{n36:cover} on $REF$ and $SEF$, with $R$ here
+denoting the output block of Section 3. If either crossing rank
+is two, apply Lemma~\ref{n36:c2} using that crossing pair as the
+pencil, and then using its complement. This gives $c\ge d_0$.
+For instance if $r_{SE}=2$, use the pencils on $SE$ and on
+$RF$ to obtain $c\ge g$ and $c\ge a$, respectively.
+
+Let $G(a,g,c)$ be the least product of two integers each at
+least $3$ if $d_0>c$ and at least $2$ otherwise, subject to
+the product being at least
+\[
+      \max\{F(a,g),\ c,\ \lceil d_0^2/c\rceil\}.
+\]
+Then $P\ge G(u,k,c)G(v,j,c)$. Each factor is at least four
+and at least both of its first two arguments. The function
+is nondecreasing in each of those two arguments.
+
+\smallskip\noindent
+\textit{Finite elimination.}
+For clarity the entire loop specification follows. All loop
+variables are integers. For $R=2,\ldots,8$ put $T=R^4-1$.
+\begin{enumerate}
+\item Take $3\le b\le c$, $h\ge2$ with $16bch\le T$.
+Set $L=\lfloor T/(bch)\rfloor$ and $M=\lfloor L/4\rfloor$.
+For any violation, all of $u,v,j,k$ are at most $M$ by the
+two factor bounds. Even at $R=8$ we have $M\le56$.
+\item Take $2\le u\le v\le M$ with $buv\ge R^2$.
+Sort $b,u,v$ as $l\le m\le n$. Keep the pair only if some
+$2\le t\le l$, $2\le z\le m$ have
+$\min(n,tz)+(l-t)(m-z)\ge R$, by Lemma~\ref{n36:slice}
+at the common site of the first two pairs.
+\item Take $2\le j,k\le M$ satisfying~\eqref{n36:dstar}.
+Record $(b,c,h,u,v)$ if $G(u,k,c)G(v,j,c)\le L$.
+\end{enumerate}
+The resulting distinct tuples are listed below. The accompanying
+\texttt{targets.py} implements these loops with integer arithmetic.
+\[
+\begin{array}{c|l}
+R & (b,c,h,u,v)\\ \midrule
+2\text{ through }7 & \text{none}\\
+8 & (3,3,2,5,6),\ (3,3,3,5,6),\ (3,4,2,3,8),\ (4,4,2,4,4)\\
+  & (4,4,2,4,5),\ (4,4,3,4,4),\ (4,5,2,4,4),\ (4,6,2,4,4)
+\end{array}
+\]
+
+\noindent
+\textit{The patterns $(b,u,v)=(4,4,4),(4,4,5)$.}
+Apply Lemma~\ref{n36:slice} with $l=m=4$ and $n=4$ or $5$.
+Since $r=8$, we must have $t=z=2$ and $y=4$. Indeed any
+larger $t$ or $z$ leaves at most two dimensions in the kernel.
+Thus every generic contraction gives a full product of two
+planes in the $YZ$ support. Distinct such products intersect
+in dimension at most two, by projecting to a factor where the
+planes differ. Their sum would have dimension at least six.
+Consequently the products are identical. Generic functionals
+span $X^*$, so $n=4$. With all pair ranks four, repeat the
+argument at each site to get $r_A=r_B=r_C=2$. Theorem~\ref{n36:main}
+applies.
+
+\smallskip\noindent
+\textit{The pattern $(3,3,8)$.}
+Use $l=m=3,n=8$ at $X=B$. The only possibility is $t=z=3$,
+$y=8$. The contraction identifies both $XY$ and $XZ$ supports
+isomorphically with $Y$ and $Z$, each three-dimensional.
+For every other functional on $X$ the two identifications
+therefore give endomorphisms $M_Y,M_Z$, with
+$M_Y\otimes I-I\otimes M_Z$ vanishing on the eight-dimensional
+$xW$. Such a difference has rank at least three unless both
+maps are the same scalar. Indeed for a nonscalar $M_Y$ choose
+$w$ with $w,M_Y w$ independent and reduce the image of
+$w\otimes Z$ modulo $w\otimes Z$. The other case is symmetric,
+and unequal scalars give full rank. Thus every contraction
+is proportional to the fixed one on $W$, forcing $r_X=1$,
+a contradiction.
+
+\smallskip\noindent
+\textit{The pattern $(3,5,6)$ with $c=3$.}
+We need slightly better lower bounds for the two crossing
+products. For the four-site notation of Section 3 with $c=3$
+they are
+\[
+ \begin{array}{c|cc}
+ &g\ge2& g\ge3\\ \midrule
+ a=5&12&15\\
+ a=6&16&18
+ \end{array}
+\]
+Indeed $p,q\ge3$ as $a>c$. Apply Lemma~\ref{n36:slice} to the
+three sites consisting of the output block and $E,F$, whose
+joint support has dimension $a$ and whose pair ranks are
+$c,p,q$. With pair ranks $(3,3,3)$ we have $a\le4$.
+With $(3,3,4)$ and $a=5$, taking $l=m=3$ forces $t=z=2$,
+$y=n=4$, so the output block has rank two. With $(3,3,5)$
+we have $a\le5$. With $(3,4,4)$ and $a=6$ choose $l=3,m=4$
+at $E$ or $F$. This again forces $t=z=2$, $y=n=4$, so
+the output block has rank two. These exhaust the small products
+up to interchanging $p,q$.
+
+When $h=2$,~\eqref{n36:dstar} forces $j,k\ge3$ and
+$bchP\ge18\cdot15\cdot18>4096$. When $h=3$ use
+$bchP\ge27\cdot12\cdot16>4096$. This eliminates every
+remaining tuple.
+\end{proof}
+
+\section{What the entropy dual can detect}
+
+Here we relate the proof to the optimization in~\cite{n36:Comp}.
+For a single filtration set $\alpha_i=a_i/a$ and $\beta_i=b_i/g$.
+Define
+\[
+ D=\sum_i\alpha_i\log(\alpha_i/\beta_i),\qquad
+ D_{1/2}=-2\log\sum_i\sqrt{\alpha_i\beta_i}.
+\]
+These are the relative entropy and the order-one-half R\'enyi
+divergence. By~\eqref{n36:root} and concavity of the logarithm,
+\begin{equation}\label{n36:slack}
+      \log(pq/a)\ \ge\ \log g-D_{1/2}
+          \ \ge\ \log g-D
+          \ =\ \log a+\sum_i\alpha_i\log(b_i/a_i).
+\end{equation}
+The last expression is the optimal separate rate of~\cite[Theorem 4]{n36:Comp}
+in its setting. The gain $D-D_{1/2}$ is strict when the slopes
+vary. This estimate retains every layer before taking logarithms.
+
+\subsection*{A necessary condition in unrestricted dimensions}
+Suppose the target is invertible with site dimensions
+$(s,n,n,s,n,n)$ and put $d=sn$. Use $(S,R)=(AC,BD)$ for $X=B$
+and $(AB,CD)$ for $X=C$, with first ranks $a=d$ and second
+ranks $g_B=j,g_C=k$. Write $L_X=\log(p_Xq_X/d)$.
+Here $b=c=n^2$, and~\eqref{n36:h} is equivalent to
+$L_B+L_C\ge2\log d-\log h$.
+Thus every violation requires
+\begin{equation}\label{n36:necessary}
+         D_{1/2,B}+D_{1/2,C}>\log(hjk/d^2)\ge0 .
+\end{equation}
+Indeed the first inequality follows from~\eqref{n36:slack}.
+For the second, merge at $D$ in a grouped $m$th power, first
+with $A,B$ and then with $AB,C$, each with $\delta=1/4$.
+The remaining $EF$ support is full by invertibility since the
+composite at $D$ is nonzero. Hence
+$n^{2m}\le16(hjk)^m/s^{2m}$. Take roots.
+
+Let $J$ be the infimum of the joint cost $R'_B+R'_C+\omega$
+over the increasing weights on the two canonical flags, allowing
+limits. Here $R'_X$ is the weighted single-flag cost and $\omega$
+is the mean level of an adapted slice basis in the simultaneous
+filtration of~\cite[Theorems 5 and 8]{n36:Comp}. That joint bound
+gives $2\log d-\log h\le J$. Thus a sufficient test is
+\[
+ J-\sum_{X=B,C}(\log g_X-D_X)
+       \ \le\ \sum_{X=B,C}(D_X-D_{1/2,X}).
+\]
+This compares the extra joint cost with the guaranteed gain
+over the two individual rates. It uses only the continuous
+lower bound, before integer rounding.
+
+\subsection*{A small gap that survives optimization}
+Take the binary permutation in~\cite[Proposition 6]{n36:Comp}.
+In $EF$ order $00,10,01,11$ its four slices, in $ABCD$ notation,
+are
+\[
+  e_{0000}+e_{0101},\quad e_{1000}+e_{1111},\quad
+  e_{0110}+e_{0011},\quad e_{1100}+e_{1011}.
+\]
+Both flags have increments $(3,2),(1,2)$, with $d=g_B=g_C=4$.
+For gaps $x,y\ge0$, the calculation in~\cite{n36:Comp} gives the
+joint cost $f(x)+f(y)+\min(x,y)$ with
+$f(x)=x/4+\log(2+2^{1-x})$. For $x\le y$, $f(x)+x$ is increasing
+and $f(y)$ is minimized at $\log3$. By symmetry
+$J=2+f(\log3)=5-\tfrac34\log3$. The two continuous bounds
+from~\eqref{n36:slack} and their integer roundings satisfy
+\[
+ \underbrace{2\log(2+\sqrt3)}_{3.79994\ \mathrm{bits}}
+    <\underbrace{J}_{3.81128\ \mathrm{bits}}
+    <\underbrace{2\log(15/4)}_{3.81378\ \mathrm{bits}}.
+\]
+Indeed $(2+\sqrt3)^8<2^{20}/27<(15/4)^8$, and
+$\lceil(\sqrt6+\sqrt2)^2\rceil=15$.
+So the continuous estimate alone cannot always certify the
+optimized joint cost on these flags. Rounding already covers
+it in this example. The actual products are $18$ each. Failure
+of the sufficient test is compatible with invertibility and
+does not imply failure of~\eqref{n36:h}.
+
+\subsection*{Scope and verification}
+Both main results are independent of the earlier duality argument.
+The common-support constraint and~\eqref{n36:necessary} apply
+beyond it under their respective hypotheses. In general we
+still lack a bound on the cost of fitting both sets of graded
+images inside the same tensor. Integer rounding alone has no
+guaranteed positive gain per copy on large tensor powers.
+
+This AI-assisted draft is for independent review. The accompanying
+programs audit the finite rank cases and test the layer and
+support estimates over $\mathbb F_2$. The proofs have not been
+formally verified. No priority claim is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\raggedright
+\bibitem{n36:CHLW} J.~Cadney, M.~Huber, N.~Linden and A.~Winter,
+\emph{Inequalities for the ranks of quantum states},
+\href{https://arxiv.org/abs/1308.0539}{arXiv:1308.0539}.
+\bibitem{n36:SCSH} Z.~Song, L.~Chen, Y.~Sun and M.~Hu,
+\emph{A complete picture of the four-party linear inequalities in
+terms of the 0-entropy},
+\href{https://arxiv.org/abs/2105.07679}{arXiv:2105.07679}.
+\bibitem{n36:Six} \emph{Three against three in the Schmidt-rank cone},
+research note 31, 22 December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/a4a2cf9f506c0ca17e9a20d3ced81638e9d94955/papers/recursive-atg/Three-by-three.pdf}{\texttt{mathslop}, recursive tensor geometry}.
+\bibitem{n36:Comp} \emph{Compatible projections in the six-party rank problem},
+research note 35, 22 December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/dbac35d39a6a0f6bf2d23d80ad07d8f5023195e4/papers/recursive-atg/Compatible.pdf}{\texttt{mathslop}, recursive tensor geometry}.
+\end{thebibliography}
+
+\clearpage
+\endgroup
+\ifdefined\CollectedNotes\expandafter\endinput\fi
+\end{document}

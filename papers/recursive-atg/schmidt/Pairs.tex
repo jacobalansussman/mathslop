@@ -1,0 +1,374 @@
+% Recursive ATG, Note 53. Run pdflatex three times in this directory.
+% This paper also compiles as part of Schmidt-ranks.tex.
+\ifdefined\CollectedNotes
+\else
+  \documentclass[11pt,reqno]{amsart}
+  \usepackage{schmidtnotes}
+  \hypersetup{pdftitle={Two overlapping operators and the square-root bound for tensor filtrations}}
+  \begin{document}
+\fi
+\begingroup
+\newcommand{\dd}{\dim}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Hom}{\operatorname{Hom}}
+
+\NoteTitle{53}{Two overlapping operators}
+  {Two overlapping operators and the square-root bound for tensor filtrations}
+  {Two overlapping operators and the\\square-root bound for tensor filtrations}
+  {December 26, 2026}
+
+\begin{NoteAbstract}
+We prove the square-root layer inequality for an invertible sum
+of two operators, each leaving a different private factor unchanged.
+The four underlying spaces are assumed irreducible for a common group.
+There is no dimension bound. A proper step of a canonical flag
+determines a unique map on the shared factor. Comparing these maps
+for the two flags reduces the bound to a rank estimate for writing
+an identity as a matrix plus a partial transpose. This includes
+the uncompleted swap polynomials of Note 52 whenever their sum
+with the scalar term is invertible. When the two shared maps sum to zero the application to six sites
+also works without full distinguished rank. The unrestricted six-party
+inequality is still open in this work.
+\end{NoteAbstract}
+
+\section{Setup and result}
+Work over $\mathbb C$ and omit tensor product signs between spaces.
+Let $H,K,V,W$ be finite-dimensional irreducible representations
+of a common group, with
+\[
+       \dd H=\dd K=s,\qquad \dd V=\dd W=n,\qquad N=sn.
+\]
+Write $I$ for an identity on a private factor. Let
+$X:HV\to KV$ and $Y:HW\to KW$ be equivariant and take
+\begin{equation}\label{n53:form}
+  T:HVW\longrightarrow KVW,\qquad
+  T(h,v,w)= X(h,v)\otimes w+Y(h,w)\otimes v ,
+\end{equation}
+with outputs reordered as shown. Assume $T$ is invertible.
+Use the six sites $(A,B,C,D,E,F)=(K,V,W,H^*,V^*,W^*)$.
+Write $r_J$ for rank across the cut at the sites $J$.
+
+Fixing $v,w$ in \eqref{n53:form} and contracting $K,W$ gives a family
+$\XX_B:(KW)^*\to VH^*$. Exchange $V,W$ for $\XX_C$.
+For a family $\XX$ put $\XX U=\sum_{M\in\XX} MU$. Starting at zero,
+choose the largest strict extension of the current subspace
+minimizing the increment of image dimension divided by
+the increment of input dimension. Continue to the full input.
+Let $(a_i,b_i)$ be the successive input and image increments. Put
+\[
+             L=\frac{\sum_i\sqrt{a_i b_i}}{n\sqrt s}.
+\]
+We use subscripts $B,C$ for the two values.
+
+\begin{theorem}\label{n53:main}
+For every invertible sum \eqref{n53:form} under the stated irreducibility
+and equivariance assumptions one has
+\begin{equation}\tag{F}\label{n53:F}
+                            L_B L_C\ge1 .
+\end{equation}
+The following six-site inequality holds when $r_{AD}=s^2$.
+It also holds at any $r_{AD}$ if a flag has $L=\sqrt{s}$ or if
+the maps of Lemma~\ref{n53:step} both exist and have sum zero.
+\begin{equation}\tag{H}\label{n53:H}
+    r_{ABC}^4\le r_{AD}r_{BC}r_{EF}r_{ABE}r_{ABF}r_{ACE}r_{ACF}.
+\end{equation}
+\end{theorem}
+
+In particular \eqref{n53:F} does not require full $AD$ rank. The group need not act irreducibly on $VW$.
+The key additional hypothesis compared with general tensors is the
+sum in \eqref{n53:form}. It lets us extract one shared map from each
+flag, even when the flags are defined on different spaces.
+
+\section{A rank estimate for two descriptions of the identity}
+
+For $R:HV\to KV$ the partial transpose $R^\Gamma:HV^*\to KV^*$
+interchanges the two private indices. More precisely if
+$R=\sum_l J_l\otimes M_l$ then $R^\Gamma=\sum_l J_l\otimes M_l^*$,
+where star is the linear dual. Write $JI=J\otimes I$.
+
+\begin{lemma}\label{n53:tri}
+Suppose $R,Q$ are nonzero equivariant maps with
+$R+Q^\Gamma=JI$ for an equivariant isomorphism $J:H\to K$.
+Writing $r=\rk R$, $q=\rk Q$, one has
+\[
+              r\ge\sum_{k=1}^s(n-kq)_+,\qquad
+              rq\ge n^2/4 .
+\]
+Here $z_+=\max(z,0)$. The first inequality needs no equivariance.
+\end{lemma}
+\begin{proof}
+Let $h_1,\ldots,h_s$ be a basis of $H$. Write $Q$ as $q$ rank-one
+maps, with input functionals in $H^*V$. Evaluating these functionals
+on $h_1,\ldots,h_k$ gives a subspace $V_k\subset V$ of dimension at
+most $kq$. Thus $Q^\Gamma(h_i,V)\subset KV_k$ for $i\le k$.
+Modulo
+\[
+        \langle Jh_1,\ldots,Jh_{k-1}\rangle V+K V_k
+\]
+the first $k-1$ blocks of $R$ vanish, and the $k$th is $Jh_k$
+times the quotient map on $V$. Its contribution to the rank is
+at least $(n-kq)_+$. Add these contributions.
+
+Since $Q$ is nonzero and equivariant, $V_s=V$ by irreducibility.
+Indeed $V_s$ is the private support of the input functionals
+spanning $\im Q^*$. Hence $sq\ge n$, and likewise $sr\ge n$.
+We can interchange $R,Q$ by partial transposition. If both ranks
+are at least $n/2$ we are done. Otherwise take $q<n/2$ and put
+$x=n/q>2$. With $l=\lfloor x\rfloor\le s$ the sum is
+\[
+ q\left(lx-l(l+1)/2\right)
+ =\tfrac q2\left(x^2-x+(x-l)(1-x+l)\right)
+ \ \ge\ q x^2/4 .
+\]
+This proves the product assertion.
+\end{proof}
+
+We recall the other rank bound used here in order to specify
+the constants exactly.
+
+\begin{lemma}\label{n53:expand}
+For a tensor on $PZEF$, suppose the $EF$ slices from $P^*$ to $Z$
+satisfy $\dd\XX U\ge\lambda\dd U$ for all subspaces.
+Then $r_{PE}r_{PF}\ge\lambda(\dd P)^2$.
+In particular for any nonzero equivariant $R:HV\to KV$,
+\[
+                     \rk R\,\rk R^\Gamma\ge n^2 .
+\]
+\end{lemma}
+\begin{proof}
+Here is the argument of \cite[Lemma 2]{n53:Res}. Set $p=\dd P$,
+and let $f(U)$ be the image dimension after contraction by
+$U$ and $E^*$, with image in $ZF$. For a nonzero tensor minimize
+$f(U)-2r_{PE}\dd U/p$ at $U_0$. Comparison with the full space
+gives $\dd U_0\ge p/2$. Now use a basis of $F^*$ one vector at a
+time, applying $U_0$ at each step and accumulating the images in
+$ZE$. If $U'$ is the preimage in $U_0$ of the previous span at
+this step, the increment is $\dd U_0-\dd U'$. After further
+contraction by $E^*$ the increment in $Z$ is at most
+$f(U_0)-f(U')$, since the current contractions on $U'$ are old.
+This is at most $2r_{PE}(\dd U_0-\dd U')/p$ by minimality.
+Summing gives $\lambda p/2\le2r_{PE}r_{PF}/p$.
+The expansion factor multiplies on independent tensor powers.
+Indeed extending the family by an identity preserves the lower
+factor by filtering the auxiliary space in a basis and adding
+leading dimensions, then one acts on each factor in turn.
+Apply the estimate to powers and take roots.
+
+For the second assertion use the two private sites as $P,Z$
+and the two shared sites as $E,F$. The total private image is full
+by irreducibility. The function $\dd\XX U-\dd U$ is submodular
+because images preserve sums and the image of an intersection is
+contained in the intersection of images. Its largest minimizer
+is invariant and hence zero or full. Both give value zero.
+Thus $\lambda=1$ works.
+\end{proof}
+
+\section{Extracting the shared map}
+
+The image dimension is submodular as above. Subtracting the
+minimum slope times input dimension on each extension shows
+that minimizers are closed under sums. The largest minimizer is
+therefore unique, and slopes strictly increase by weighted
+averaging. Both flags have positive first slope by invertibility.
+Equivariance makes all their steps and images invariant.
+
+\begin{lemma}\label{n53:step}
+Either $L_B=\sqrt{s}$, or there is an equivariant $J_B:H\to K$
+such that, on putting
+\[
+   a=\frac{\rk(Y-J_B I)}{N},\qquad
+   b=\frac{\rk(X^\Gamma+J_B I)}{N},
+\]
+one has
+\begin{equation}\label{n53:ab}
+  a+b<1,\qquad
+  L_B=\sqrt s\left(\sqrt{(1-a)b}+\sqrt{a(1-b)}\right).
+\end{equation}
+The exchanged result holds with $J_C$ and
+$c=\rk(X-J_C I)/N$, $d=\rk(Y^\Gamma+J_C I)/N$.
+\end{lemma}
+\begin{proof}
+Let $U\ne0$ be a step on the $B$ side with image $Z\ne VH^*$,
+and put $P=Z^\perp\subset V^*H$. For $u\in U$, $z\in P$,
+$w\in W$, $v\in V$, write
+\[
+ \alpha=u(w)\in K^*,\quad \beta=(Y^*u)(w)\in H^*,\qquad
+ h=z(v)\in H,\quad k=(X^\Gamma z)(v)\in K.
+\]
+Here $X^\Gamma$ acts after reordering the private and shared
+factors. Contracting \eqref{n53:form} gives exactly
+\begin{equation}\label{n53:eq}
+                         \alpha(k)+\beta(h)=0 .
+\end{equation}
+The $\alpha$ span $K^*$ and the $h$ span $H$ by invariance and
+irreducibility. Hence every relation among the $h$ is a relation
+among the $k$, by testing against every $\alpha$. There is a unique
+$J_B$ with $k=-J_B h$ for all $z,v$. Then
+$\beta=\alpha J_B$ for all $u,w$. Uniqueness implies equivariance.
+
+In particular $U\subseteq\ker(Y-J_B I)^*$ and
+$P\subseteq\ker(X^\Gamma+J_B I)$. Enlarging either space to the
+indicated kernel preserves \eqref{n53:eq}. For $P$ equality follows
+from its definition as the whole annihilator. For $U$, a strict
+enlargement would preserve the image while increasing the input
+increment at a positive-slope minimizing step. Thus
+\[
+                   \dd U=N(1-a),\qquad \dd Z=Nb .
+\]
+Two such steps determine the same $J_B$ since the smaller $U$
+already supplies all $\alpha$, and $\beta=\alpha J_B$ holds
+on both. Hence there is at most one step with proper image.
+If it is the final step, $a=0$, $b<1$. Otherwise the next step
+has full input and full image, with $b/(1-a)<(1-b)/a$.
+In both cases we obtain \eqref{n53:ab}. If no such step exists, the
+first step already has full image and must have full input.
+\end{proof}
+
+\section{Comparing the two flags}
+\begin{proof}[Proof of Theorem~\ref{n53:main}]
+For any nonzero input to $\XX_B$ the $V$ support of its images
+is all of $V$, since otherwise the missing covector times this
+input would contradict invertibility. Each vector of $VH^*$ uses
+at most $s$ private directions. Thus the first nonzero image
+has dimension at least $n/s$ and the first raw slope is at least
+$1/s^2$. All slopes are at least as large, so
+$L_B\ge 1/\sqrt{s}$, and likewise for $C$. This settles the case
+where either cost is $\sqrt{s}$.
+
+Otherwise use both pairs from Lemma~\ref{n53:step}. For $a+b\le1$,
+\[
+      \left(\sqrt{(1-a)b}+\sqrt{a(1-b)}\right)^2\ge a+b
+\]
+by $(1-a)(1-b)\ge ab$. Consequently
+\[
+        L_B L_C\ge s\sqrt{(a+b)(c+d)}
+                 \ge s\left(\sqrt{ad}+\sqrt{bc}\right).
+\]
+The map $J=J_B+J_C$ is either zero or invertible by irreducibility.
+In the zero case $X-J_C I$ and $X^\Gamma+J_B I$ are partial
+transposes. The latter has positive rank since $b>0$.
+Lemma~\ref{n53:expand} gives $bc\ge1/s^2$.
+
+If $J$ is invertible, write
+\[
+  (J_B I-Y)+(Y^\Gamma+J_C I)^\Gamma=JI,\qquad
+  (J_C I-X)+(X^\Gamma+J_B I)^\Gamma=JI .
+\]
+All four terms are nonzero since their normalized ranks are
+strictly less than one and each sum is invertible.
+Lemma~\ref{n53:tri} gives $ad,bc\ge1/(4s^2)$, proving \eqref{n53:F}.
+
+Finally filter the $ACE$ and $ACF$ flattenings along the $B$
+flag. They are block triangular between the input flag tensored
+by the corresponding auxiliary site and the image flag tensored
+by the other site. Their ranks dominate the sums of the diagonal
+block ranks. On each diagonal block minimality gives expansion
+at least $b_i/a_i$, so the product of its two ranks is at least
+$a_i b_i$ by Lemma~\ref{n53:expand}. Cauchy--Schwarz gives
+\[
+        r_{ACE}r_{ACF}\ge sn^2 L_B^2,\qquad
+        r_{ABE}r_{ABF}\ge sn^2 L_C^2 .
+\]
+Since $r_{ABC}=sn^2$ and $r_{BC}=r_{EF}=n^2$, full $AD$ rank
+now gives \eqref{n53:H}. We finish the remaining cases below.
+\end{proof}
+
+\section{Allowing a smaller distinguished rank}
+Set $h=r_{AD}$. By the rank bounds just proved it suffices to show
+\[
+                    (L_B/\sqrt s)^2 (L_C/\sqrt s)^2\ge 1/h .
+\]
+For a nonzero equivariant $R:HV\to KV$ write $h_R$ for the
+dimension of its coefficient span on $KH^*$, obtained by contracting
+both private factors. We have
+\[
+                    \rk R\cdot h_R\ge N,\qquad
+                    \rk R^\Gamma\cdot h_R\ge N .
+\]
+Indeed apply Lemma~\ref{n53:expand} to the sites $P=K$, $Z=V^*$,
+with the two remaining sites $V,H^*$ playing the auxiliary roles.
+The expansion factor is at least $n/s$ by the same invariant
+minimizer argument, subtracting $(n/s)\dd U$. Apply this also
+to the partial transpose. The assertion works equally for $W$.
+
+For any equivariant shift $J_0:H\to K$, both $X+J_0 I$ and
+$Y-J_0 I$ have coefficient span of dimension at most $h+1$.
+Indeed in the ordering $KH^*,VV^*,WW^*$ the tensor is
+\[
+                  (X+J_0 I) I_W + I_V (Y-J_0 I).
+\]
+Contracting with arbitrary private functionals on the $V$ pair
+and one fixed functional taking value one on $I_W$ recovers each
+coefficient of the first summand up to a multiple of one fixed
+coefficient of the second. Exchange the pairs for the other assertion.
+
+Consider a flag as in \eqref{n53:ab}. If $a>0$, both $a,b$ are at
+least $1/(h+1)$, so $L_B^2/s\ge a+b\ge1/h$.
+If $a=0$, the shifted $Y$ vanishes and the shifted $X$ has
+coefficient span of dimension exactly $h$. Thus $b\ge1/h$.
+This proves the theorem whenever the other flag has cost $\sqrt{s}$,
+including the analogous cases with sides exchanged.
+
+Suppose both maps exist and $J_B+J_C=0$. In this case
+$T$ is the sum of the two residual operators of ranks $aN,cN$,
+each extended by an identity. Invertibility gives $a+c\ge1$.
+All four residual ranks are positive, as $b,d>0$ and the pairs
+are related by partial transpose. Therefore
+\[
+ (a+b)(c+d)\ge \frac{(\sqrt a+\sqrt c)^2}{h+1}
+      \ge\frac{1+2/(h+1)}{h+1}\ge\frac1h .
+\]
+The first step uses Cauchy--Schwarz as above and the lower bounds
+on $b,d$. The last follows from $h\ge1$. This completes the proof.
+
+\paragraph{A small-rank consequence.}
+In the remaining case all four fractions are at least $1/(h+1)$.
+The function $\sqrt{(1-a)b}+\sqrt{a(1-b)}$ increases in either
+variable on $a+b\le1$, by differentiation or by writing it as
+$\sin(\arcsin\sqrt{a}+\arcsin\sqrt{b})$. Thus both normalized
+costs $L/\sqrt s$ are at least $2\sqrt{h}/(h+1)$. This proves
+\eqref{n53:H} as well for $1\le h\le 11$, since
+$16h^3\ge(h+1)^4$ for these integers. For two proper images with
+nonzero sum of shared maps and $11<h<s^2$, the argument here
+does not give a general conclusion.
+
+\paragraph{Application and limits.}
+For $s=n=2^m$, let the group $\mathrm{GL}_2(\mathbb C)^m$ act by
+the external tensor product of the defining representations on
+each register. This is irreducible since the linear span of the
+action contains every tensor product of matrix units. Swapping
+the two copies of any individual bit commutes with the action
+on paired registers. Thus \eqref{n53:F} holds for every invertible
+sum of arbitrary swap polynomials on the two pairs, with a scalar
+term absorbed into one polynomial. In particular this tests the
+seed of \cite{n53:Swap} whenever invertible. The later translations
+and rank-one addition in that note need not preserve \eqref{n53:form}.
+A general tensor may contain terms acting jointly on both private
+sites. Equation~\eqref{n53:eq} then has an extra term, and the shared
+map need not exist.
+
+\paragraph{Checks.}
+Over $\mathbb F_3$ the script enumerates all 212 subspaces of
+the four-dimensional flag input for each invertible one-bit
+example in its list. Over $\mathbb F_{101}$ it checks prefixes
+of dimensions $15$ and $16$ with images of dimensions $6$ and $4$,
+respectively, in two larger examples with nonzero and zero
+shared sums. It also checks 216 instances of the rank estimates.
+These finite calculations test the formulas. No
+formal verification or independent peer review is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{n53:Res} MathSlop, \emph{Residual slices and symmetry in the six-party Schmidt-rank problem},
+\href{https://github.com/jacobalansussman/mathslop/blob/main/papers/recursive-atg/Residuals.pdf}{Note 47}, draft.
+\bibitem{n53:Swap} MathSlop, \emph{Failure of the geometric-mean bound for two tensor filtrations},
+\href{https://github.com/jacobalansussman/mathslop/blob/c226a678d7f2de65af6ad7a763db618b7fda802c/papers/recursive-atg/Swaps.pdf}{Note 52}, draft.
+\end{thebibliography}
+
+\clearpage
+\endgroup
+\ifdefined\CollectedNotes\expandafter\endinput\fi
+\end{document}

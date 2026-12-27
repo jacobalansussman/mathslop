@@ -1,0 +1,703 @@
+% Recursive ATG, Note 42. Run pdflatex three times in this directory.
+% This paper also compiles as part of Schmidt-ranks.tex.
+\ifdefined\CollectedNotes
+\else
+  \documentclass[11pt,reqno]{amsart}
+  \usepackage{schmidtnotes}
+  \hypersetup{pdftitle={Quantitative compatibility for nested tensor restrictions}}
+  \hypersetup{pdfkeywords={Schmidt rank, tensor flattening, matrix spaces, subspace expansion}}
+  \begin{document}
+\fi
+\begingroup
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\M}{\mathcal M}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sp}{\operatorname{span}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\pr}{\operatorname{pr}}
+
+\NoteTitle{42}{Quantitative compatibility}
+  {Quantitative compatibility for nested tensor restrictions}
+  {Quantitative compatibility for\\nested tensor restrictions}
+  {December 22, 2026}
+
+\begin{NoteAbstract}
+We bound the extra independent inputs of a nested tensor restriction by
+the excess in a four-party rank inequality. The estimate is linear
+in the excess. Its constant depends only on the dimension of the
+shared output. All input dimensions, the slice dimension and the
+ratio of the two crossed ranks are unrestricted. We encode a basis
+of a large input subspace as a single vector in a direct sum.
+The associated image nearly fills a product space that controls
+every coordinate at once. A tensor product with the exchanged
+map removes the rank-ratio hypothesis of the intermediate result.
+In shared dimension seven the bound excludes an interval of
+numerical profiles that pass the separate rank tests strictly.
+\end{NoteAbstract}
+
+\section{The statement}
+
+Suppose a bilinear map sends a rectangle of inputs injectively into
+$D\otimes G$. A second rectangle uses fewer rows and more columns.
+If both must respect common support constraints, how much new space
+can the second rectangle occupy? Counting all unused dimensions in
+the product of the output supports can overestimate this quantity
+by an arbitrarily large factor~\cite{n42:Nested}. We instead count
+directions reachable from the same row.
+
+All spaces have finite dimension over a field $\mathbb F$.
+Juxtaposition denotes tensor product. Write
+\[
+ Z:X Y\longrightarrow DG,\qquad
+ x=\dim X,\quad y=\dim Y,\quad d=\dim D,\qquad L=Z(XY),
+\]
+where $x,y,d>0$ and $Z$ is injective. Regard the tensor as an
+element of $X^*Y^*DG$. Give it support spaces
+\[
+ R\subset X^*D,\qquad S\subset Y^*D,\qquad r=\dim R,\quad z=\dim S.
+\]
+They may contain the actual supports strictly. This freedom matters
+for applications, since the same spaces must budget for other inputs.
+The four-party rank bound gives $xy\le rz$. Define
+\[
+ \sigma=rz-xy,\qquad \eps=\sigma/(xy).
+\]
+
+For each $w\in X$ define two subspaces. The first is
+$D_w=\{R_0(w):R_0\in R\}\subset D$.
+For $\eta\in G^*$, write $P_\eta w\in S$ for the contraction of $Z$
+by $w$ and $\eta$. We may allow lifts to a larger abstract space $S$,
+as specified below. Let
+\[
+ G_w=\bigl\{\eta\in G^*:P_\eta w=0\bigr\}^{\perp}\subset G .
+\]
+The subspace $D_wG_w$ contains all the outputs that a compatible
+extension can use at row $w$. Its dimension outside the original
+image is measured by
+\[
+                 h(w)=\dim\big((D_wG_w+L)/L\big).
+\]
+Define the integer
+\begin{equation}\label{n42:constant}
+ K_d=\max_{1\le m\le d}
+   \{m^2+d\big((m-1)(d-m)-m\big)_+\},\qquad t_+=\max(t,0).
+\end{equation}
+In particular $K_d\ge d^2$ and $K_d\le d^2+d^3/4$.
+
+\begin{theorem}[Extra input dimension]\label{n42:main}
+Let $X_1\subset X$, $Y\subset Y_1$, with $x_1=\dim X_1>0$,
+$y_1=\dim Y_1$. Suppose there is a common linear injection on the sum
+$XY+X_1Y_1$ extending $Z$, using the same two support maps
+as in~\eqref{n42:compatible} below. Then
+\begin{equation}\label{n42:bound}
+ \boxed{\quad x_1(y_1-y)\ \le\ 3K_{d^2}\,(rz-xy).\quad}
+\end{equation}
+If $r\ge x$ and $z\ge y$, the coefficient $3K_{d^2}$ can be
+replaced by $K_d$. In that case, when $\eps<1/d$, one has the
+stronger alternative
+\begin{equation}\label{n42:alternative}
+ x_1\le (d-1)\eps x
+          \qquad\text{or}\qquad y_1-y\le K_d\eps y .
+\end{equation}
+\end{theorem}
+
+The bounds apply also to an extension defined only on
+the indicated sum. We will prove a stronger row estimate before
+passing to individual extensions. The factor in~\eqref{n42:bound}
+is uniform in $x,y,r,z$ and $\dim G$. Its dependence on $d$
+is a remaining limitation. No dimension-free constant for all
+five spaces is asserted.
+
+\subsection*{Why the restriction on the extra columns matters}
+For any $j\ge1$ take $x=y=n$ and an injection on basis vectors
+\[
+ e_a f_b\longmapsto d_0 g_{ab}
+                  +{\bf1}_{a=b=1}\sum_{i=1}^j d_i h_i ,
+\]
+using independent coordinates on each output. The crossed ranks
+are $n+j$ and the output supports have sizes $1+j,n^2+j$.
+For $j=1$ the slack is $2n+1$, while the product of the supports
+has $n^2+2$ unused dimensions. An arbitrary extension could use
+all of these. A compatible extension is constrained by the original slice maps. This is the distinction used below.
+
+\section{The common linear data}
+
+We give the exact assumptions allowing support spaces to be lifted.
+Use abstract $R,S$ of dimensions $r,z$. For $\delta\in D^*$
+and $\eta\in G^*$ take maps
+\[
+ A_\delta:X\to R^*,\qquad B_\delta:S\to Y^*,\qquad
+ P_\eta:X\to S,\qquad Q_\eta:R^*\to Y^*
+\]
+linear in the indicated parameters. Require
+\begin{equation}\label{n42:commute}
+    \langle \delta\eta,Z(w,v)\rangle
+       =(B_\delta P_\eta w)(v)=(Q_\eta A_\delta w)(v)
+           \qquad(w\in X,\ v\in Y).
+\end{equation}
+For actual supports $A_\delta$ is dual to evaluation on $R$
+at $\delta$, $B_\delta$ evaluates $S$ at $\delta$, and
+$P_\eta,Q_\eta$ are the two descriptions of the same slice.
+In the abstract formulation define
+$D_w=\{\delta:A_\delta w=0\}^{\perp}$ and keep the definition of
+$G_w$ using $P_\eta$. No minimality or faithfulness is assumed.
+One may use redundant coordinates, including elements of $S$
+invisible on $Y$ that act on the additional columns.
+For the second rectangle we require maps
+$B_\delta^+:S\to Y_1^*$ and $Q_\eta^+:R^*\to Y_1^*$ linear in
+their parameters such that the extended injection $Z^+$ satisfies
+\begin{equation}\label{n42:compatible}
+ \langle\delta\eta,Z^+(w,v)\rangle
+   =(B^+_\delta P_\eta w)(v)=(Q^+_\eta A_\delta w)(v)
+       \quad (w\in X_1,\ v\in Y_1).
+\end{equation}
+This is the precise common support condition. It implies
+$Z^+(w,Y_1)\subset D_wG_w$ since the two descriptions vanish
+on the respective annihilators. It is this linear factorization
+that we carry through tensor products.
+
+For a subspace $U\subset X$ write
+$AU=\sum_\delta A_\delta U$, $PU=\sum_\eta P_\eta U$.
+We include the rank argument for this injective setting.
+
+\begin{lemma}\label{n42:rank}
+For $U\subset X$ one has
+\[
+           y\dim U\le \dim(AU)\dim(PU).
+\]
+In particular $xy\le rz$. On any restricted rectangle the same
+inequality holds with the corresponding projected support dimensions.
+\end{lemma}
+\begin{proof}
+For nonzero $U$ minimize $\dim AV/\dim V=\lambda$ over nonzero
+$V\subset U$. For a basis $\eta_i$ of $G^*$ accumulate the spaces
+$P_{\eta_i}V$ inside $S$. At step $i$ let $V_i\subset V$ be the
+preimage of the previous sum under $P_{\eta_i}$. The dimension
+increment is $\dim V-\dim V_i$. Accumulate in parallel the spaces
+$Q_{\eta_i}AV=\sum_\delta B_\delta P_{\eta_i}V$. Their increments
+are at most
+\[
+ \dim AV-\dim AV_i\le\lambda(\dim V-\dim V_i),
+\]
+since $Q_{\eta_i}AV_i$ belongs to the preceding sum.
+The final target is $Y^*$ by injectivity on $VY$. Thus
+$y\le\lambda\dim PV\le(\dim AU/\dim U)\dim PU$.
+Restriction of the input and projection of its dual give the
+last assertion. This is the part of the four-party inequality
+of~\cite{n42:Song} needed here.
+\end{proof}
+
+\section{A large subspace of rows}
+
+Work over an infinite extension field if necessary. The ranks,
+the common injection and~\eqref{n42:commute}--\eqref{n42:compatible} persist
+under this extension. All subspaces obtained by a generic choice
+in this section may be taken over that field. The conclusions about
+the original dimensions therefore hold over any field.
+
+\begin{lemma}\label{n42:anchor}
+Suppose $r\ge x$ and $z\ge y$. Choose $\delta_0$ simultaneously
+maximizing the two ranks $a=\rk A_{\delta_0}$ and $b=\rk B_{\delta_0}$.
+Write $A_0,B_0$ for these maps. Then
+\[
+        r-a\le\eps x,\qquad \kappa:=z-b\le\eps y .
+\]
+\end{lemma}
+\begin{proof}
+The choice is possible since a product of two nonzero witnessing
+minors is a nonzero polynomial. For every $\delta$,
+$B_\delta\ker B_0\subset\im B_0$. In bases putting $B_0$ in
+identity and zero blocks, the linear coefficient of each bordered
+$(b+1)$-minor of $B_0+tB_\delta$ forces the bottom right block
+to vanish. If $a<x$, choose $0\ne w\in\ker A_0$.
+Then $P_\eta w\in\ker B_0$ for all $\eta$, and all
+$B_\delta P_\eta w$ lie in $\im B_0$. They span $Y^*$, so $b=y$.
+
+Restriction to $\ker A_0$ gives
+$(x-a)y\le r(z-b)$ by Lemma~\ref{n42:rank}.
+Restriction to the annihilator of $\im B_0$ likewise gives
+$x(y-b)\le z(r-a)$ since $Q_\eta A_0=B_0P_\eta$.
+If $a<x$, use $b=y$ in the first inequality. If $a=x$, use the
+second. In each case $r\ge x$, $z\ge y$ give the claimed bounds.
+\end{proof}
+
+Define
+\begin{equation}\label{n42:clean}
+ C=\{w\in X:A_\delta w\in\im A_0\text{ for every }\delta\},\quad
+ t=\dim PC,\quad
+ N=\{\delta:A_\delta C=0\},\quad m=\codim_{D^*}N .
+\end{equation}
+The letter $C$ denotes a subspace in this proof only.
+Completing $\delta_0$ to a basis gives
+\begin{equation}\label{n42:large}
+ \codim_X C\le(d-1)(r-a)\le(d-1)\eps x,\qquad
+ z-t\le z-\frac{y\dim C}{r}\le d\eps y .
+\end{equation}
+The second estimate uses Lemma~\ref{n42:rank} and $r\ge x$.
+
+\begin{theorem}[Accessible directions]\label{n42:rows}
+Suppose $r\ge x$, $z\ge y$ and $\eps<1/d$.
+For every $w\in C$,
+\begin{equation}\label{n42:row}
+ h(w)\le m\big(t-y+(m-1)\kappa\big)
+               +(m-1)(d-m)(z-t)\ \le\ K_d\eps y .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The subspace $C$ is nonzero. Moreover $\delta_0\notin N$.
+Otherwise $PC\subset\ker B_0$, so for any nonzero $w\in C$
+the span of $B_\delta P_\eta w$ has dimension at most
+$d\kappa<y$. Choose $\delta_0,\ldots,\delta_{m-1}$ representing
+a basis modulo $N$ and set $D'=N^\perp$.
+
+\smallskip\noindent\textit{Encoding all rows in one vector.}
+Take a basis $w_1,\ldots,w_n$ of $C$ starting with any desired
+nonzero $w$. Use the direct sum map
+\[
+ Z^{[n]}:X^{\oplus n}Y\to D G^{\oplus n},\qquad
+       ((v_j)_j,v)\longmapsto \big(Z(v_j,v)\big)_j .
+\]
+It is injective. Put $u_0=(w_1,\ldots,w_n)$. For $1\le i<m$
+choose $u_i\in X^{\oplus n}$ satisfying
+\[
+ A_0^{\oplus n}u_i=A_{\delta_i}^{\oplus n}u_0 .
+\]
+These vectors exist by~\eqref{n42:clean}. The $m$ vectors including
+$u_0$ are independent, since a relation after applying
+$A_0^{\oplus n}$ would give a combination of the $\delta_i$
+annihilating the entire basis of $C$. Write $U$ for their span.
+
+\smallskip\noindent\textit{Controlling the slice directions.}
+For $\eta=(\eta_j)\in(G^*)^{\oplus n}$ put
+$P^{[n]}_\eta((v_j)_j)=\sum_j P_{\eta_j}v_j$. From~\eqref{n42:commute},
+\[
+ B_0 P^{[n]}_\eta u_i=B_{\delta_i}P^{[n]}_\eta u_0 .
+\]
+The tuple $(P^{[n]}_\eta u_i)_{0\le i<m}$ therefore ranges over
+a space of dimension at most $t+(m-1)\kappa$. Its first component
+ranges over $PC$, and after that each component is determined
+modulo $\ker B_0$. Let $F\subset G^{\oplus n}$ be the annihilator
+of the kernel of this tuple map. Then
+\begin{equation}\label{n42:small}
+ Z^{[n]}(UY)\subset DF,\qquad \dim F\le t+(m-1)\kappa.
+\end{equation}
+
+\smallskip\noindent\textit{Controlling the shared output.}
+For $\delta\in N$, $B_\delta$ kills $PC$ by~\eqref{n42:commute}
+and therefore has rank at most $z-t$. The contracted map from
+the $u_0$ copy of $Y$ is zero, and on each other copy its rank
+is at most $z-t$ by transposition. Taking a basis of $N$ shows
+that the projection of $Z^{[n]}(UY)$ modulo $D'F$ has rank at most
+$(m-1)(d-m)(z-t)$. Equivalently
+\[
+ \dim\big(Z^{[n]}(UY)\cap D'F\big)
+        \ge my-(m-1)(d-m)(z-t).
+\]
+Here the intersection is taken in $DF$. The codimension in
+$D'F$ is at most the first expression in~\eqref{n42:row}.
+
+\smallskip\noindent\textit{Returning to the chosen row.}
+Projection to the first copy of $G$ sends $Z^{[n]}(UY)$ into $L$.
+It sends $F$ onto a space containing $G_w$, since already
+the dual of $\eta\mapsto P^{[n]}_\eta u_0$ projects onto $G_w$.
+Also $D_w\subset D'$. Thus the dimension of $D_wG_w$ modulo $L$
+cannot exceed the preceding codimension. The zero row is immediate.
+Finally rewrite the bound as
+\[
+ m(z-y)+m(m-1)\kappa+
+       \big((m-1)(d-m)-m\big)(z-t).
+\]
+Use $z-y\le\eps y$, Lemma~\ref{n42:anchor} and~\eqref{n42:large}.
+\end{proof}
+
+\section{Exchanging the two inputs}
+
+\begin{proof}[Proof of Theorem~\ref{n42:main}]
+First let $r\ge x$ and $z\ge y$. If $\eps<1/d$ and
+$x_1>(d-1)\eps x$, equation~\eqref{n42:large} gives a nonzero
+$w\in X_1\cap C$. The images of this row on a complement of
+$Y$ in $Y_1$ are independent modulo $L$, by injectivity on the
+sum. By~\eqref{n42:compatible} and Theorem~\ref{n42:rows},
+$y_1-y\le h(w)\le K_d\eps y$. This is~\eqref{n42:alternative}.
+
+If instead $x_1\le(d-1)\eps x$ and $\eps<1/d$, then
+$y_1\le dz$ by using any nonzero row and $\dim G_w\le z$.
+Consequently $y_1-y\le d y$, since $z\le(1+\eps)y$.
+Thus $x_1(y_1-y)\le d(d-1)\sigma$. For $\eps\ge1/d$ and $d\ge2$,
+Lemma~\ref{n42:rank} on the second rectangle gives
+$x_1y_1\le rz\le (d+1)\sigma$. When $d=1$ use $y_1\le z$ and
+$x(z-y)\le\sigma$. This proves the sharper product bound in
+all cases with the two dimension comparisons.
+
+Now use the exchanged map $Z^{\rm op}:YX\to DG$, defined by
+$Z^{\rm op}(v,w)=Z(w,v)$. Its two supports have budgets $z,r$,
+by transposing~\eqref{n42:commute}. Form $Z^+\otimes Z^{\rm op}$
+and group the two row sites, the two column sites and each pair
+of outputs. The resulting two rectangles have data
+\[
+\begin{array}{c|cc|cc|c}
+ &\text{rows}&\text{columns}&\text{first budget}&\text{second budget}
+ &\text{shared output}\\ \hline
+ \text{base}&xy&yx&rz&zr&d^2\\
+ \text{extension}&x_1y&y_1x&rz&zr&d^2 .
+\end{array}
+\]
+In this table the budgets are common upper dimensions.
+The factorizations tensor on decomposable parameters and extend
+linearly. In particular the same row maps work even on rows of
+$X_1Y$ that are sums of simple tensors. The input sum is just the
+old sum tensored with $YX$ up to permutation, so injectivity persists.
+
+Both new budgets are at least $xy$. The sharper product bound gives
+\[
+ (xy)x_1(y_1-y)\le K_{d^2}\big((rz)^2-(xy)^2\big).
+\]
+Dividing by $xy$ gives a coefficient $(2+\eps)K_{d^2}$ multiplying
+$\sigma$. If $\eps\le1$ this is at most $3K_{d^2}$. Otherwise
+$x_1y_1\le rz<2\sigma$ suffices.
+\end{proof}
+
+The exchange gives more information than the product bound. Put
+$\theta=2\eps+\eps^2$. When $\theta<1/d^2$,
+\begin{equation}\label{n42:swap}
+ \frac{x_1}{x}\le(d^2-1)\theta
+ \qquad\text{or}\qquad \frac{y_1-y}{y}\le K_{d^2}\theta .
+\end{equation}
+In numerical applications one can instead pad the two budgets
+separately to $\max(x,r)$ and $\max(y,z)$ and use~\eqref{n42:alternative}
+with the resulting excess. Padding simply adjoins unused coordinates.
+
+\subsection*{Simultaneous extensions}
+Suppose subspaces $X_j\subset X$ are in direct sum and
+$Y_j\supset Y$ belong to a common column space. Assume an injection
+on the whole sum with~\eqref{n42:compatible} on every rectangle, using
+the same $A_\delta,P_\eta$. The total additional dimension is
+\[
+                 E=\sum_{j=1}^n x_j(y_j-y).
+\]
+Indeed projecting the columns modulo $Y$ leaves independent row
+blocks. Theorem~\ref{n42:main} gives $E\le3nK_{d^2}\sigma$.
+One can avoid charging the full constant on every block.
+When $\theta<1/d^2$, put $I=\{j:x_j/x\le(d^2-1)\theta\}$.
+Equation~\eqref{n42:swap} gives
+\begin{equation}\label{n42:many}
+ \frac E{xy}\le K_{d^2}\theta
+       +\left(\max_j\frac{y_j-y}{y}\right)\sum_{j\in I}\frac{x_j}{x}.
+\end{equation}
+Here $\sum_{j\in I}x_j/x\le\min(1,n(d^2-1)\theta)$ and
+$y_j/y\le d^2(1+\eps)$ since $x\le dr$ by~\eqref{n42:commute}.
+For $r\ge x$, $z\ge y$ and $\eps<1/d$ one may use $d,\eps$
+in place of $d^2,\theta$ throughout~\eqref{n42:many} and its definition
+of $I$. In particular the estimate for large blocks is independent
+of their number.
+
+\section{Application to overlapping input restrictions}
+
+Return to the notation of~\cite{n42:Nested}. This section uses $C$
+as a tensor site. Let $T:(ABC)^*\to DG$ be an isomorphism with
+$\dim A=\dim D=s$, $\dim B=b$, $\dim C=c$, $\dim G=bc$.
+For $\eta\in G^*$ the slice of the tensor gives maps
+\[
+ \X_B(\eta):(AC)^*\to BD,\qquad
+ \X_C(\eta):(AB)^*\to CD .
+\]
+Choose $U\subset(AC)^*$ and $W\subset(AB)^*$ with codimensions
+$scu$ and $sbv$. Write
+\[
+ V_B=\sum_\eta\X_B(\eta)U,\quad V_C=\sum_\eta\X_C(\eta)W,\quad
+ \beta=\dim V_B/b,\qquad\gamma=\dim V_C/c.
+\]
+For $P\subset Q\subset A^*$ of dimensions $k<\ell$ use
+\[
+ W_Q=W\cap QB^*,\qquad
+ C_Q=\{\zeta\in C^*:Q\zeta\subset U\},
+\]
+and similarly $W_P,C_P$. Write their dimensions as $w_Q,c_Q,w_P,c_P$.
+We have $W_P\subset W_Q$, $C_Q\subset C_P$.
+
+\begin{corollary}\label{n42:application}
+For $w_Qc_Q>0$,
+\begin{equation}\label{n42:nested}
+ w_P(c_P-c_Q)\le3K_{s^2}\big(\ell bc\beta\gamma-w_Q c_Q\big).
+\end{equation}
+The sharper estimates of Theorem~\ref{n42:main} and~\eqref{n42:many} also
+apply with $x=w_Q,y=c_Q,r=\ell b\beta,z=c\gamma$. In particular,
+for any direct sum of nonzero $P_j\subset Q$, the sum of the
+left sides of~\eqref{n42:nested} is at most $3sK_{s^2}$ times the
+same excess.
+\end{corollary}
+\begin{proof}
+Take $X=W_Q,Y=C_Q,X_1=W_P,Y_1=C_P$ and restrict $T$.
+Use $R=Q^* V_B$, $S=V_C$. Evaluation of $R$ on $w$ followed
+by contraction at $\delta$ defines $A_\delta w$.
+Use $P_\eta w=\X_C(\eta)w$ before restricting columns. Thus
+$B_\delta,B_\delta^+$ contract at $\delta$ and restrict to $C_Q,C_P$.
+For fixed $\eta$ and $\zeta\in C_Q$ the map
+$q\mapsto\X_B(\eta)(q\zeta)$ belongs to $Q^*V_B$.
+This defines $Q_\eta$ by duality. For $\zeta\in C_P$ use
+the corresponding map on $P$ and extend it to $Q$ using a fixed
+projection $Q\to P$. Its values on $W_P$ are unchanged. This
+defines $Q^+_\eta$ and verifies~\eqref{n42:compatible}.
+Zero extra row spaces contribute zero. For the simultaneous
+claim the $W_{P_j}$ are in direct sum and their number is
+at most $\ell\le s$.
+\end{proof}
+
+This removes the product-support codimension term of~\cite{n42:Nested}
+from the bound, at the expense of a constant depending on $s$.
+The proof also works with smaller rectangles inside these input
+spaces as long as the stated inclusions are preserved.
+
+\subsection*{A numerical test before constructing the tensor}
+For $0<su<1/\ell$ and $0<sv<k$ set
+\[
+ x=b(\ell-sv),\quad x_1=b(k-sv),\qquad
+ y=c(1-\ell su),\quad y_1=c(1-ksu).
+\]
+These are integer lower bounds by counting equations.
+Choose subspaces attaining just these dimensions, first the smaller
+space in each nested pair and then an extension inside the larger.
+With
+\[
+ e=\max\left(1,\frac{\ell\beta}{\ell-sv}\right)
+       \max\left(1,\frac{\gamma}{1-\ell su}\right)-1,
+\]
+the padded alternative implies the necessary condition
+\begin{equation}\label{n42:filter}
+ e\ \ge\ \min\left\{\frac1s,\ 
+  \frac{k-sv}{(s-1)(\ell-sv)},\
+  \frac{(\ell-k)su}{K_s(1-\ell su)}\right\}.
+\end{equation}
+The individual dimension tests alone give only
+$\beta\gamma\ge(1-\ell su)_+(1-sv/\ell)_+$ for each $\ell$,
+by applying Lemma~\ref{n42:rank} to a single rectangle.
+
+\section{An interval excluded in shared dimension seven}
+
+Consider the profiles from~\cite{n42:Nested} with $s=7$, $b=c=N$ and
+\[
+ u=1/21,\qquad v=2/21,\qquad
+ \beta=2/3+\delta,\qquad\gamma=1/3+\delta .
+\]
+Here $\delta\ge0$ denotes an increase in each first output.
+The two input increments are normalized by $sN$ and the output
+increments by $N$. The formal profiles are
+\[
+\begin{array}{c|cc|cc}
+ &\text{first input}&\text{later input}&\text{first output}&\text{later output}\\ \hline
+ B&20/21&1/21&2/3+\delta&43/21\\
+ C&19/21&2/21&1/3+\delta&23/21 .
+\end{array}
+\]
+One may clear denominators for rational $\delta$.
+
+\begin{corollary}\label{n42:seven}
+No tensor as in Corollary~\ref{n42:application} realizes even the two
+first prefixes of these profiles when
+\[
+ \boxed{\quad 0\le\delta<
+ \frac{\sqrt{1+8/459}-1}{2}=0.0043384761\ldots\quad } .
+\]
+\end{corollary}
+\begin{proof}
+Take a line in a plane, $k=1,\ell=2$. The reduced rectangle sizes are
+$x=4N/3$, $x_1=N/3$, $y=N/3$, $y_1=2N/3$.
+The seven candidate values in~\eqref{n42:constant} are
+$1,25,44,51,46,36,49$.
+Thus $K_7=51$. The two budgets are $r=(4/3+2\delta)N$ and
+$z=(1/3+\delta)N$. Equation~\eqref{n42:filter} gives
+\[
+ (1+3\delta/2)(1+3\delta)-1
+      =\tfrac92(\delta+\delta^2)
+      \ge \min\{1/7,1/24,1/51\}=1/51.
+\]
+Solving for $\delta$ proves the claim.
+\end{proof}
+
+For perspective, the two-layer expression relevant to the
+stronger filtration inequality in~\cite{n42:Nested} at full distinguished
+support is
+\[
+ p_Bp_C=
+ \left[
+ \left(\sqrt{20\beta/21}+\frac{\sqrt{43}}{21}\right)
+ \left(\sqrt{19\gamma/21}+\frac{\sqrt{46}}{21}\right)
+ \right]^2 .
+\]
+It would have to be at least one for that stronger inequality.
+The expression increases with $\delta$. At $\delta=1/200$ it
+is less than $0.950$ by rounding the four square roots up to
+multiples of $10^{-6}$. Yet for every $0<\delta\le1/200$ all
+individual first-prefix dimension tests in both orders hold strictly.
+At zero, only the tests of sizes one and two in the given order
+and size one in the reverse order attain positive equality.
+Their right sides stay fixed while $\beta\gamma$ increases.
+The endpoint and slice-loss tests of~\cite{n42:Nested} also become
+strict because
+\[
+ \begin{aligned}
+ \beta(\gamma+23/21)&>20/21,&
+ \gamma(\beta+43/21)&>19/21,\\
+ \beta\gamma+43/63&>19/21,&
+ \beta\gamma+46/63&>20/21 .
+ \end{aligned}
+\]
+Thus the interval excluded by Corollary~\ref{n42:seven} includes
+profiles with strict slack in every one of those separate tests.
+At $1/200$ the new necessary test for this line and plane itself
+passes. Realizability there is unresolved by this calculation.
+
+\section{A sharp bound on a single row}
+
+We can improve the coefficient to one in a special case.
+We recall how the injective rank argument gives the full four-party
+inequality over arbitrary fields.
+
+\begin{lemma}\label{n42:proj}
+For a linear map $M:XY\to DG$ of rank $l$ whose two crossed
+ranks are at most $r,z$, one has $l\le rz$ even without injectivity.
+\end{lemma}
+\begin{proof}
+Work over an infinite field and assume $l>0$. For the image
+of $M^*$ in $X^*Y^*$, order the $X^*$ coordinates. The dimensions
+of the possible leading $Y^*$ coefficients at successive positions
+sum to $l$ by taking successive kernels. Group the nonzero dimensions
+in intervals $[q,2q)$ with $q$ a power of two. Some group of $p$
+positions has $pq\ge l/(2(1+\lfloor\log_2 l\rfloor))$.
+A single quotient of $Y^*$ onto dimension $q$ is onto on all
+these leading spaces, by nonvanishing of a product of minors.
+Keep just the $p$ positions in $X^*$. The projected image is a
+full product since one can prescribe values in order, correcting
+each with a vector zero at the earlier positions. Dually $M$ is
+injective on an input rectangle of size $pq$, so $pq\le rz$
+by Lemma~\ref{n42:rank}. Apply this to each grouped tensor power,
+where $l,r,z$ are replaced by their respective powers. Taking
+roots removes the logarithmic loss.
+\end{proof}
+
+\begin{proposition}\label{n42:one}
+Fix $w\ne0$ and put $a_w=\dim D_w$, $b_w=\dim G_w$.
+Then
+\[
+ h(w)\le\min\{a_w b_w-y,\ \sigma+(r-a_w)(z-b_w)\}.
+\]
+If $a_w=1$ or $a_w=d$, then $h(w)\le\sigma$.
+In particular the latter estimate holds on every row for $d=2$.
+\end{proposition}
+\begin{proof}
+The image $Z(w,Y)$ contributes $y$ dimensions to the intersection.
+Projection at $G/G_w$ uses only $\eta$ with $P_\eta w=0$.
+For such $\eta$, $Q_\eta$ kills the $a_w$-dimensional span
+of the $A_\delta w$. Thus the projected crossed ranks are at most
+$r-a_w$ and $z$. Likewise projection at $D/D_w$ has ranks at most
+$r$ and $z-b_w$, since $B_\delta$ then kills the span of the
+$P_\eta w$. The joint kernel is $D_wG_w$. By Lemma~\ref{n42:proj},
+\[
+ h(w)\le a_w b_w-xy+(r-a_w)z+r(z-b_w).
+\]
+This yields the second bound. If $a_w=d$, the $D$ projection is
+zero, so omit the last term to get $h(w)\le\sigma$.
+
+If $a_w=1$, the map $S\to Y^*D$ induced by the $B_\delta$ has
+rank exactly $y$ on the span of the $P_\eta w$. Indeed it maps
+that span onto the $Y^*D$ support of $Z(w,Y)$, whose dimension
+is $y$ since the $D$ factor is a line and the row is injective.
+Removing the common kernel of the $B_\delta$ therefore gives
+$xy\le r(z-b_w+y)$. Hence $h(w)\le b_w-y\le\sigma/r$.
+\end{proof}
+
+For a single row, $h(w)$ is attainable with the abstract support
+condition. Choose representatives in $D_wG_w$ of a basis modulo
+$L$ and assign them to the new columns on this row.
+For each representative and fixed $\delta$, its contraction factors
+through $\eta\mapsto P_\eta w$ because it vanishes on the kernel.
+Extend the resulting functional to $S$ by a fixed linear splitting.
+The other factorization uses $\delta\mapsto A_\delta w$ in the
+same way. This gives~\eqref{n42:compatible}. For several rows a single
+pair of linear maps must work on them all.
+
+\section{Sharp order and limitations}
+
+\subsection*{Finite checks}
+Over $\mathbb F_2$ with $x=y=d=2$ the accompanying program
+enumerates all subspaces of $X^*Y^*D$ of dimensions one through
+four as possible independent $G$ slices. It checks all three nonzero
+rows of each injective case using minimal supports. There are
+$815\,196$ row tests. The largest observed ratio $h(w)/\sigma$
+for $\sigma>0$ is one, consistent with Proposition~\ref{n42:one}.
+The program computes the dimensions directly by binary elimination.
+
+
+\begin{proposition}\label{n42:sharp}
+Already with $d=2$ and minimal supports, the additional dimension
+can be asymptotic to $\sigma$ while $\eps\to0$.
+\end{proposition}
+\begin{proof}
+In the example in Section 1 use $x=n,y=n^2$ in place of equal
+input sizes and take $j=1$. In detail the map on the base is
+\[
+ e_a f_b\longmapsto d_0 g_{ab}
+                  +{\bf1}_{a=b=1}d_1 h,
+\]
+where all $g_{ab},h$ are independent. On the row $e_1$ add
+$y$ columns $f'_b$ with $Z^+(e_1,f'_b)=d_1g_{1b}$. The sum is
+injective by the $d_0$ coordinates of the original rectangle and
+the independence of the added outputs. The minimal supports are
+\[
+ R=X^*d_0+\langle e_1^*d_1\rangle,\qquad
+ S=Y^*d_0+\langle f_1^*d_1\rangle .
+\]
+For the new columns, $B_\delta^+$ reads the $f_b^*d_0$ coefficient
+of the slice and multiplies by $\delta(d_1)$.
+On $R^*$, $Q_\eta^+$ pairs with $e_1^*d_1$ and multiplies by
+$\eta(g_{1b})$. Use the original maps for the original columns.
+This verifies~\eqref{n42:compatible}. Now
+\[
+ \sigma=(x+1)(y+1)-xy=n^2+n+1,\qquad
+ \eps=\frac{n^2+n+1}{n^3},\qquad x_1(y_1-y)=n^2 .
+\]
+The ratio of the last quantity to $\sigma$ tends to one.
+\end{proof}
+
+The example establishes the order of the estimate. It leaves open
+whether the coefficient in~\eqref{n42:bound} can be absolute, possibly
+even one. The main losses in the present proof come from imposing
+one condition per shared direction in~\eqref{n42:large}, then bounding
+the ranks on the remaining directions separately in~\eqref{n42:row}.
+The exchange also squares the shared dimension.
+
+For the original six-site problem, the target is
+\[
+ r_{ABC}^4\le r_{AD}r_{BC}r_{EF}r_{ABE}r_{ABF}r_{ACE}r_{ACF}
+\]
+with $r_I$ the flattening rank across the indicated cut. Ruling
+out the numerical profiles above does not prove this inequality
+throughout dimension seven or in general. This AI-assisted draft
+has not undergone independent or formal proof verification.
+The accompanying exact checks supplement the proofs. No priority
+claim is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\raggedright
+\bibitem{n42:Song} Z.~Song, L.~Chen, Y.~Sun and M.~Hu,
+\emph{A complete picture of the four-party linear inequalities in
+terms of the 0-entropy}, IEEE Trans.\ Inform.\ Theory \textbf{69}
+(2023), 2385--2399. \href{https://arxiv.org/abs/2105.07679}{arXiv:2105.07679}.
+\bibitem{n42:Nested} \emph{Rigidity and compatibility of nested tensor restrictions},
+research note 41, December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/a08214cb4aceddfec248816970b382eeef42f026/papers/recursive-atg/NestedCuts.pdf}{\texttt{mathslop}}.
+\end{thebibliography}
+
+\clearpage
+\endgroup
+\ifdefined\CollectedNotes\expandafter\endinput\fi
+\end{document}

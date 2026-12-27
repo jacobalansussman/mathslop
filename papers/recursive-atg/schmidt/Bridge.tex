@@ -1,0 +1,832 @@
+% Recursive ATG, Note 38. Run pdflatex three times in this directory.
+% This paper also compiles as part of Schmidt-ranks.tex.
+\ifdefined\CollectedNotes
+\else
+  \documentclass[11pt,reqno]{amsart}
+  \usepackage{schmidtnotes}
+  \hypersetup{pdftitle={Lifting two filtrations through a shared tensor factor}}
+  \hypersetup{pdfkeywords={Schmidt rank, matrix spaces, commuting projections, Pauli weight, tensor powers}}
+  \begin{document}
+\fi
+\begingroup
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\emp}{\varnothing}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Ent}{\mathrm D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\geo}{\mathcal R}
+\newcommand{\sat}{\mathcal S}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\spa}{\operatorname{span}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hc}{H_2}
+\newcommand{\fee}{\mathcal P}
+\newcommand{\dx}{\Delta}
+
+\NoteTitle{38}{Lifting through a shared factor}
+  {Lifting two filtrations through a shared tensor factor}
+  {Lifting two filtrations through\\a shared tensor factor}
+  {December 22, 2026}
+
+\begin{NoteAbstract}
+Two input flags on overlapping pairs can be used simultaneously
+when they act on complementary factors within each summand of
+the overlap. We give an exact formula for the optimal individual
+compression rates subject to such a decomposition. A second
+filtration bounds the cost of the shared output. In particular,
+commuting input projections suffice for the proposed inequality
+when the shared pair has full rank. We then give an invertible
+eight by eight example. On every tensor power an exact split of
+its flags is impossible. Even compatible subspaces of relative
+dimension tending to one incur an exponential loss if charged
+for the entire canonical output prefixes containing their images.
+Using the actual images still misses the proposed budget for
+every product of one-copy splits.
+The proof bounds mean Pauli degrees by entropy production.
+The example satisfies the original inequality. The general
+inequality remains unresolved.
+\end{NoteAbstract}
+
+\section{The lifting problem}
+
+We continue the investigation of~\cite{n38:Flags}. A tensor $T$ on
+$A,B,C,D,G$ of dimensions $s,n,n,s,n^2$ has an invertible flattening
+$D^*G^*\to ABC$. Juxtaposition denotes tensor product and
+$r_I$ denotes flattening rank at $I$. Set $d=sn$, $h=r_{AD}$.
+The $G$ slices give two spaces of maps
+\[
+ \XX_B:(AC)^*\to BD,\qquad \XX_C:(AB)^*\to CD.
+\]
+The notation $\XX U$ means the span of all images. For a space
+$\XX$ with source dimension $a$ and zero common kernel, start at
+$U_0=0$. Successively take the largest $U_i\supsetneq U_{i-1}$
+minimizing
+\[
+  (\dim\XX U_i-\dim\XX U_{i-1})/(\dim U_i-\dim U_{i-1}).
+\]
+Stop at the full source. For the dimension increments $a_i,b_i$
+of input and image and slopes $\lambda_i=b_i/a_i$ set
+\[
+  \Phi(\XX)=\sum_i\sqrt{a_i b_i},\qquad
+  \geo(\XX)=a\prod_i\lambda_i^{a_i/a}.
+\]
+Use subscripts $B,C$ for our two families. Put $P_X=\Phi_X^2/d$.
+Our question and a stronger version are
+\begin{equation}\tag{F}\label{n38:F}
+         h P_B P_C\ge d^2,
+ \qquad\qquad h\geo_B\geo_C\ge d^2\quad\text{(strong form)}.
+\end{equation}
+Indeed $\geo_X\le P_X\le r_{XD}$ by weighted means.
+When $G=EF$ with both dimensions $n$, the layer bound
+of~\cite{n38:Layers} gives $r_{ACE}r_{ACF}\ge d P_B$ and
+$r_{ABE}r_{ABF}\ge d P_C$. Thus the first inequality of~\eqref{n38:F}
+would imply
+\[
+ r_{ABC}^4\le r_{AD} r_{BC} r_{EF}
+                 r_{ABE} r_{ABF} r_{ACE} r_{ACF}
+\]
+in this format. The reduction in~\cite{n38:Inv} explains its relevance
+to the general problem. All logarithms are binary except $\ln$.
+
+\smallskip
+The two source flags overlap at $A^*$. Projections there can undo
+one another's rank estimates. We allow any isomorphism
+\begin{equation}\label{n38:split}
+ A^*=\bigoplus_i L_i R_i,\qquad
+ \ell_i=\dim L_i,\quad r_i=\dim R_i,\quad u_i=\ell_i r_i,
+ \quad \tau_i=u_i/s .
+\end{equation}
+Write $\E=\bigoplus_i\End(L_i)\otimes I_{R_i}$ and
+$\E'=\bigoplus_i I_{L_i}\otimes\End(R_i)$, mutual commutants.
+A compatible pair of input spaces has the form
+\begin{equation}\label{n38:forms}
+ U_B=\bigoplus_i L_i K_i,\quad K_i\subset R_i C^*,
+ \qquad U_C=\bigoplus_i J_i R_i,\quad J_i\subset L_i B^*.
+\end{equation}
+Equivalently they are invariant under $\E,\E'$ respectively.
+This follows by applying central and local matrix units. In each
+summand the two actual restrictions are on the disjoint inputs
+$R_i C^*$ and $L_i B^*$. They need not split further. No triangular
+decomposition of the map at $AD$ is required.
+
+\section{The price of a specified split}
+
+\begin{lemma}\label{n38:powers}
+The slopes are positive and strictly increasing. Both $\Phi$ and
+$\geo$ multiply under grouped products. On power $m$ of a fixed
+family the minimum output dimension on inputs of relative
+dimension at least $\rho$ is $2^{o(m)}\geo^m$ for every fixed
+$0<\rho<1$. The upper estimate can be achieved with relative
+dimension tending to one.
+\end{lemma}
+\begin{proof}
+We recall the argument from~\cite{n38:Comp}. Image dimension is
+submodular because images preserve sums, and the image of an
+intersection lies in the intersection of the images. Thus
+minimizers of the dimension difference at a fixed slope are
+closed under sums. Zero common kernel gives positivity. A later
+equal or smaller slope contradicts the preceding largest minimum
+by weighted averaging. On the $i$th quotient every subspace has
+image dimension at least $\lambda_i$ times its dimension.
+
+An expansion lower bound survives tensoring with the identity by
+grading along initial coordinate spans of the auxiliary factor.
+Applying two families successively gives the product bound.
+Order the product layers by increasing slope product. Maps send
+each layer into itself and earlier layers, with the quotient
+product family on the diagonal. Grading an arbitrary input along
+this flag bounds the image from below by the sum of its graded
+dimensions times the corresponding slopes. Prefixes attain the
+bound since diagonal images span their targets. This proves
+the product rule, combining tied slopes. It also gives both
+multiplicativities. On powers, dimension weighting makes log
+slopes sums of independent variables with mean per letter
+$\log(\geo/a)$. All but $o(1)$ of the input mass is within
+$m^{2/3}$ of the mean sum by Chebyshev. Take the prefix through
+the upper endpoint for the upper bound. For the lower bound,
+at least $\rho-o(1)$ of total dimension must occur at or above
+the lower endpoint.
+\end{proof}
+
+For the split~\eqref{n38:split} enlarge the two families by
+precomposition on $A^*$,
+\[
+ \widehat{\XX}_B=\spa\{X(e\otimes I):X\in\XX_B,\ e\in\E\},
+ \qquad
+ \widehat{\XX}_C=\spa\{X(e\otimes I):X\in\XX_C,\ e\in\E'\}.
+\]
+Put $\widehat\geo_X=\geo(\widehat{\XX}_X)$.
+
+\begin{theorem}\label{n38:cost}
+The two optimal output rates on compatible sources for the
+repeated split are exactly $\widehat\geo_B,\widehat\geo_C$.
+They are achieved simultaneously with both source fractions
+tending to one. Moreover $\widehat\geo_X\ge\geo_X$, with equality
+precisely when every original input stage on that side is invariant
+under its prescribed algebra.
+\end{theorem}
+\begin{proof}
+Saturating an input by its prescribed algebra preserves its
+enlarged image and increases or preserves dimension. Consequently
+each enlarged flag stage is invariant, by induction from zero
+and positivity of successive slopes. On invariant spaces the
+two images agree. The enlarged family on a repeated split is
+the corresponding power of the enlarged family. Lemma~\ref{n38:powers}
+therefore gives both bounds, with compatible witnesses.
+
+For the equality assertion use
+\[
+ f_{\XX}(t)=\min_U\{\dim\XX U+t(a-\dim U)\}
+      =\sum_i a_i\min(t,\lambda_i).
+\]
+This follows by grading as in Lemma~\ref{n38:powers}. The enlarged
+function dominates the original one. The difference integrates
+against $t^{-2}\,dt$ on $(0,\infty)$ to
+$a\ln(\widehat\geo/\geo)$, by integrating the two truncated
+linear functions for each pair of slopes, or subtracting the
+reference $a\min(t,1)$. Equality forces equality everywhere.
+At a parameter strictly between successive original slopes the
+unique minimizer is the corresponding prefix, by the graded lower
+bound. It must therefore be invariant. Conversely, if all original
+stages are invariant they witness equality of the two functions.
+\end{proof}
+
+The rates can be bounded without refiltering. Take each original
+stage $U_j$ and its largest invariant subspace $U_j^-$. On the
+$B$ side this is obtained by taking all $v\in R_i C^*$ with
+$L_i\otimes v\subset U_j$, then summing the corresponding products.
+Write $p_j^-=\dim(U_j^-/U_{j-1}^-)/d$ and keep the original
+output increments $b_j$. For any increasing weights $w_j$,
+\begin{equation}\label{n38:simple}
+ \log\widehat\geo_X\le
+   \sum_j p_j^- w_j+\log\sum_j b_j2^{-w_j}.
+\end{equation}
+Indeed retain words of weight at most the mean plus $m^{2/3}$ in
+the inner flag. They have relative dimension tending to one, and
+their images are in the corresponding original output prefix.
+The sum of its graded dimensions is at most the exponential of
+the threshold times $(\sum b_j2^{-w_j})^m$. Apply
+Theorem~\ref{n38:cost}. For $w_j=\log\lambda_j$, the additional
+log cost over $\geo_X$ is bounded by
+\begin{equation}\label{n38:delay}
+ \sum_{j<k}\frac{\dim U_j-\dim U_j^-}{d}
+          \log(\lambda_{j+1}/\lambda_j)
+\end{equation}
+for a flag of length $k$, by summation by parts. This quantifies
+the loss from delaying directions until they fit.
+
+For a two-layer flag put $x=\dim U_1^-/d$, $y=b_1/(b_1+b_2)$.
+Optimizing~\eqref{n38:simple} yields
+$\widehat\geo_X\le (b_1+b_2)2^{-D_+(x\Vert y)}$,
+where $D_+$ is binary relative entropy for $x>y$ and zero
+otherwise. The optimal nonnegative gap is
+$\max\{0,\log(x(1-y)/(y(1-x)))\}$, with zero gap when $x=0$.
+
+\section{Two simultaneous estimates at the shared output}
+
+For the row restriction $T_i$ to $L_iR_i$ write $z_i=r_D(T_i)$.
+For each summand define two more rates
+\[
+ a_{L,i}=\geo(R_i C^*\to L_i^*D),\qquad
+ a_{R,i}=\geo(L_i B^*\to R_i^*D).
+\]
+The first space uses the $BG$ slices of $T_i$, the second the
+$CG$ slices. There is no common kernel by invertibility of the
+original target. In particular $a_{L,i}\le r_{L_i^*D}(T_i)$,
+and similarly for $R$. A bar over a positive list denotes its
+weighted geometric mean with weights $\tau_i$. Define
+\begin{equation}\label{n38:charge}
+ \Gamma=\bar z^2
+   \min\left(1,\frac{\bar a_L}{\bar u\,\bar\ell}\right)
+   \min\left(1,\frac{\bar a_R}{\bar u\,\bar r}\right).
+\end{equation}
+In one summand of size $s$, $z=s$ and this simplifies to
+$\Gamma=a_L a_R/s$. We will show
+\begin{equation}\label{n38:main}
+            d^2\le \Gamma\widehat\geo_B\widehat\geo_C .
+\end{equation}
+This supplies a checkable sufficient condition for~\eqref{n38:F}.
+
+\begin{lemma}\label{n38:aux}
+We use three rank facts.
+\begin{enumerate}
+\item $r_{P\triangle Q}\le r_P r_Q$ for two cuts $P,Q$.
+\item For disjoint groups $D,X,Y$ a quotient at $D$ of nullity
+at most $t>0$ can make $r_{DXY}\le r_{DX}r_{DY}/t$.
+\item Given supports $V_X\subset XD$ of dimensions $v_X>0$
+for $X=B,C$, a single quotient $D\to D'$ losing at most a
+quarter of $D$ gives projected supports $V'_X$ with
+$\dim(V'_X\cap XE)\le8v_X\dim E/\dim D$ for all $E\subset D'$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first assertion is the four-region inequality, see~\cite{n38:Song}
+over $\mathbb C$ and~\cite[Corollary 4]{n38:Layers} over any field.
+For the second, let $f(J)$ count the dimension after contracting by
+$J\subset D^*$ and all $X^*$. Minimize $f(J)-\theta\dim J$
+with $\theta=r_{DX}/t$. Comparison with $D^*$ gives
+$\codim J\le t$ for a nonzero tensor. Accumulate the images
+of $J$ under successive basis contractions at $Y$. If $K$ is
+the preimage in $J$ of the span already accumulated, the increase
+is $\dim(J/K)$. After also contracting $X$, the increase is at
+most $f(J)-f(K)\le\theta\dim(J/K)$. Sum and use the quotient
+dual to $J$. The zero tensor is immediate.
+
+For the third, let $f_X(J)$ be the dimension of the projection
+of $V_X$ to $XJ^*$. Minimize $\sum_X f_X(J)/v_X-8\dim J/\dim D$.
+Comparison with $D^*$ bounds the codimension by $\dim D/4$.
+Set $D'=J^*$. Compare with the annihilator of $E$ in $J$.
+Each dimension drop is nonnegative and is precisely the indicated
+intersection dimension. This proves the assertion.
+\end{proof}
+
+\begin{theorem}\label{n38:bridge}
+Inequality~\eqref{n38:main} holds over any field. Consequently
+\eqref{n38:F} holds whenever
+\begin{equation}\label{n38:test}
+ \log(\Gamma/h)+\sum_{X=B,C}\log(\widehat\geo_X/\geo_X)
+    \le \sum_{X=B,C}\log(P_X/\geo_X).
+\end{equation}
+In particular, commuting orthogonal projections onto the two
+families of input stages, extended by identities to $(ABC)^*$,
+suffice over $\mathbb C$ for the strong form when $h=s^2$.
+\end{theorem}
+\begin{proof}
+On $m$ copies choose the compatible inputs in Theorem~\ref{n38:cost},
+with image sizes $v_X\le2^{o(m)}\widehat\geo_X^m$. Use
+Lemma~\ref{n38:aux}(3) on these two images at $D^{\otimes m}$.
+The target retains rank at least $3(sn^2)^m/4$.
+
+For a word $w$ in the summands of~\eqref{n38:split}, use subscripts
+$w$ for tensor products of spaces or products of numbers.
+With probabilities $u_w/s^m$, at least half of the mass has
+row block rank at least $u_w n^{2m}/2$ after this quotient,
+since the sum of row ranks dominates total rank. The mean
+relative codimensions of $K_w,J_w$ from~\eqref{n38:forms} tend
+to zero. Choose a word meeting the rank bound with both
+relative codimensions $o(1)$ and all the numerical products
+within $2^{o(m)}$ of the corresponding barred values to power
+$m$. This is possible by Markov's inequality and concentration
+of letter frequencies. Intersect $K_w,J_w$ with the typical
+inputs for the two auxiliary rates $a_{L,w},a_{R,w}$.
+The input fractions still tend to one. Lemma~\ref{n38:powers}
+applies to these nonidentical factors by the same variance
+bound, since there are finitely many letter families.
+
+Restrict first only to $K_w$ in this word. Use $B,C$ to denote
+their powers. The $BD'$ support lies both in the projected
+global output and in $BE_w$, where $E_w$ is the projected
+$D$ support of the block, of dimension at most $z_w$.
+Hence its rank is at most $b=8v_B z_w/s^m$.
+The $L_w^*D'$ rank is at most $2^{o(m)}a_{L,w}$.
+The $L_w^*BD'$ rank is at most $\ell_w b$ by containment.
+Alternatively apply Lemma~\ref{n38:aux}(2) at $D'$ with
+$t=u_w/16$ to bound it by $16\cdot 2^{o(m)}a_{L,w}b/u_w$.
+
+Separately start with just $J_w$. The analogous bounds for
+$R_w^*CD'$ are $r_w c$ and $16\cdot 2^{o(m)}a_{R,w}c/u_w$,
+where $c=8v_Cz_w/s^m$. Both estimates hold together after
+passing to the quotient by the sum of the two additional
+kernels at $D'$ and imposing both input restrictions. Indeed
+$J_w$ acts within $L_w^*B$, and $K_w$ within $R_w^*C$.
+Each of these two operations preserves the opposite rank bound.
+
+The last quotients lose at most $u_w n^{2m}/8$ target rank,
+and the two input restrictions cost $o(u_w n^{2m})$. Apply
+Lemma~\ref{n38:aux}(1) to the two indicated cuts. Their symmetric
+difference is the row side, with rank at least $u_w n^{2m}/4$.
+Consequently
+\[
+ \frac{u_w n^{2m}}4\le 2^{o(m)} u_w b c
+ \min\left(1,\frac{a_{L,w}}{u_w\ell_w}\right)
+ \min\left(1,\frac{a_{R,w}}{u_w r_w}\right).
+\]
+Substitute $b,c$ and take roots to obtain~\eqref{n38:main}.
+Inequality~\eqref{n38:test} simply asks that this upper bound on
+$d^2$ be at most $hP_BP_C$.
+
+Finally, expand the two families of orthogonal projections in
+matrix units on $C^*$ and $B^*$. The coefficient matrices on
+$A^*$ commute across the two families by linear independence.
+The unital algebra generated by the coefficients of the $C$-flag
+projections is closed under adjoints. Its irreducible summands
+grouped by equivalence yield~\eqref{n38:split}, with this algebra
+acting on the $L_i$ and its commutant on the $R_i$ by the
+finite-dimensional structure theorem, as in~\cite{n38:BV}.
+The $B$-flag projections thus act on $R_i C^*$ and the
+$C$-flag projections on $L_i B^*$. This gives~\eqref{n38:forms}
+at every stage. Apply Theorem~\ref{n38:cost} and $\Gamma\le s^2$.
+\end{proof}
+
+\subsection*{Recursion and approximation}
+The criterion can be tested on any grouped power. Choose one
+of the four options in~\eqref{n38:charge} by fixing which of the
+two quotients to use. Call the resulting expression $\Gamma_e$,
+where $e\subseteq\{L,R\}$ specifies the quotients. For each
+fixed $e$ let $c_{m,e}$ be the infimum of
+$\log(\Gamma_e\widehat\geo_B\widehat\geo_C)$ over all splits
+on $m$ copies. The product of two splits multiplies the barred
+quantities and rates. Consequently $c_{m,e}$ is subadditive
+in $m$ for fixed $e$, and
+\[
+  2\log d\le \lim_{m\to\infty}\min_e c_{m,e}/m
+   =\min_e\inf_m c_{m,e}/m .
+\]
+The limit follows by division with remainder and finiteness of
+the four options. Fixing the option before taking products
+avoids an invalid interchange of minima and multiplication.
+If the last quantity is at most $\log(hP_BP_C)$, then~\eqref{n38:F}
+follows. Thus even an excess of $o(m)$ in~\eqref{n38:test} on a
+sequence of powers would suffice. For the simpler upper bound
+\eqref{n38:delay}, a uniform $o(1)$ bound on the lost fractions
+of all stages gives $o(m)$ excess in the two input rates,
+since the log slope ranges on power $m$ are $O(m)$.
+
+\subsection*{A positive example with a genuinely shared site}
+Let $A=A_1A_2$, $D=D_1D_2$, and let these four constituent
+spaces and $B,C$ all have dimension $q\ge2$. Take $G$ of dimension
+$q^2$. Write $I_{XY}$ for the sum of corresponding basis pairs.
+Over the reals or complex numbers take
+\[
+ T= I_{AG} I_{BD_1} I_{CD_2}
+           +t I_{A_1 B} I_{A_2 C} I_{DG},\qquad 0<t<1 .
+\]
+In the ordering $BC,A$ versus $D,G$, the target is the identity
+plus $t$ times the outer square of the vectorized identity.
+The $AD$ support spans $e_i e_j+t e_j e_i$ over all pairs,
+so $h=s^2$. For the $B$ flag the first source is
+$A_1^*\otimes\ker(\operatorname{tr}_{A_2 C})$, where trace
+denotes contraction with $I_{A_2 C}$. It maps onto
+$I_{BD_1}D_2$. For a subspace of this source with image in
+$I_{BD_1}E$ the input is contained in $A^*\otimes E$
+under the coordinate identification $C^*=D_2$.
+Its intersection with the indicated trace kernel has dimension
+$q(q\dim E-1)$ when $E\ne0$. This is at most
+$(q^2-1)\dim E$. The remaining source quotient is a copy
+of $B$ mapping, over the slices, to $BD$ modulo $I_{BD_1}D_2$.
+A proper subspace of dimension $a$ gives image dimension
+$aq^2$, since the intersection with the removed space vanishes.
+Thus the two slopes are $1/(q^2-1)$ and $q^2-1$.
+The other side is obtained by exchange. The two trace
+conditions use different factors, so Theorem~\ref{n38:bridge}
+applies while the full $AD$ space has no proper square
+triangular split. The example illustrates the geometry of the
+criterion. It is not needed to prove it.
+
+\section{A failure of exact splitting on every power}
+
+Hereafter work over $\mathbb C$. Index each of $A,B,C,D$ by
+$0,1$, and let $G$ have dimension four. Set
+\[
+ X=I_2,\qquad Y=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+ D_0=I_2,\qquad E_0=\begin{pmatrix}1&1\\1&-2\end{pmatrix}.
+\]
+Write $x_c,y_b,d_b,e_c$ for the corresponding columns,
+$\delta_{bc}=\det[d_b,e_c]$. With independent parameters
+$p_0,p_1,q_0,q_1$, specify a slice by its $AD$ entries
+at $b,c$,
+\begin{equation}\label{n38:toy}
+ W_{bc}=\frac{p_b x_c\otimes e_c+q_c y_b\otimes d_b}{\delta_{bc}} .
+\end{equation}
+
+\begin{proposition}\label{n38:ex}
+The target is invertible, $h=4$, and both flags have increments
+$(3,2),(1,2)$. Each first input is a hyperplane annihilated
+by a rank-two matrix. No split of the form~\eqref{n38:split}
+makes both flags compatible on any positive power.
+\end{proposition}
+\begin{proof}
+In lexicographic rows $abc$ and columns ordered first by
+$p_0,p_1,q_0,q_1$, then by $D$, direct substitution gives
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{pmatrix}
+1&1&0&0&1&0&0&0\\
+0&0&0&0&0&0&-1/2&0\\
+0&0&-1&-1&0&-1&0&0\\
+0&0&0&0&0&0&0&-1\\
+0&0&0&0&1&0&0&0\\
+-1/2&1&0&0&0&-1/2&0&0\\
+0&0&0&0&0&1&0&0\\
+0&0&-1&2&0&0&0&1
+\end{pmatrix}
+\]
+of determinant $9/4$. The four $AD$ vectors $x_c e_c,y_b d_b$
+are independent. At $B$, taking determinant against $d_b$
+kills the $q$ term, leaving $p_b$ times the same functional
+$\sum_c z_c(x_c)$ on $AC$ inputs $z=(z_0,z_1)$.
+On its kernel the image is contained in the two lines
+$\langle b\otimes d_b\rangle$, summed over $b$.
+The $q$ coefficients in these two coordinates give the matrices
+$M_{bc}=z_c(y_b)/\delta_{bc}$. They fill a hyperplane with
+annihilator $((Y^{-1}X)_{bc}\delta_{bc})_{bc}$ of rank two.
+For the opposite flag the same calculation uses the transpose
+of $((X^{-1}Y)_{cb}\delta_{bc})_{bc}$ up to sign, also of rank
+two. A hyperplane in $2$ by $2$ matrices with invertible normal
+intersects the space of matrices with image in any fixed line
+in dimension one. Thus the first stage expands by at least
+$2/3$ and spans its two outputs. The remaining quotient expands
+by two by the free parameters in the determinant test. Grading
+gives the asserted flags.
+
+If a first input hyperplane is $U$ with invertible normal, the
+endomorphisms on $A^*$ preserving $U$ are exactly the scalars.
+For $U^{\otimes m}$ the same holds. Expand such an endomorphism
+in one position against independent endomorphisms of the
+remaining positions. Its action on the remaining
+$U^{\otimes(m-1)}$ is faithful as a linear map from the
+endomorphism space into a space of maps, since that input
+has full support on the remaining $A^*$ factors.
+Projecting the first position modulo $U$ therefore forces
+every first coefficient to be scalar. Repeat at every position.
+By Lemma~\ref{n38:powers}, $U^{\otimes m}$ is the first stage.
+Both mutual commutants would have to be scalar, impossible
+in dimension $2^m$.
+\end{proof}
+
+\section{An exponential loss for approximate inner lifts}
+
+We specify the rule whose limitation we prove. On power $m$
+choose any split of $A^{*\otimes m}$, allowing arbitrary
+changes of basis and interaction between copies. For
+$X=B,C$ choose a canonical source prefix $F_X(k_X)$, the sum
+of words with at least $k_X$ first-layer letters, where
+$0\le k_X\le m$. Inside these prefixes choose compatible
+inputs as in~\eqref{n38:forms}, each of relative dimension at
+least $199/200$ in the entire source. Charge the full image
+dimension of each prefix,
+\begin{equation}\label{n38:price}
+ V_m(k_X)=\dim\XX_X^{\otimes m}F_X(k_X)
+          =2^m\sum_{j=k_X}^m\binom mj .
+\end{equation}
+This is the bound from the product flag, before checking whether
+the smaller compatible inputs use the whole available output.
+
+\begin{theorem}\label{n38:negative}
+For~\eqref{n38:toy} all such choices satisfy $k_B+k_C<1.30m$ and
+\begin{equation}\label{n38:gap}
+  \liminf_{m\to\infty}\frac1m
+    \log\frac{V_m(k_B)V_m(k_C)}{(P_BP_C)^m}
+   \ \ge\ 2+\hc(3/4)+\hc(11/20)-2\log(2+\sqrt3)
+   \ >\ 0.004 .
+\end{equation}
+Here $\hc$ denotes binary entropy. The example satisfies
+\eqref{n38:F}. The lower bound is on the full-prefix charge
+\eqref{n38:price}. It leaves open the cost of using the actual
+images in Theorem~\ref{n38:cost}.
+\end{theorem}
+
+We need a degree estimate for subspaces of matrices. Identify a
+qubit with $\mathbb C^2$. Let $\mathcal B_j$ be the span of
+products of the identity and the three Pauli matrices on $m$
+qubits with at most $j$ nonidentity factors. Equivalently it
+is the sum of the full matrix algebras on sets of at most $j$
+positions, with identities elsewhere. For a unital algebra
+$\mathcal M\subseteq\End((\mathbb C^2)^{\otimes m})$ define
+\[
+  f_j(\mathcal M)=\dim\spa(\mathcal M\mathcal B_j),\qquad
+  b(\mathcal M)=\frac1{4^m}\sum_{j=0}^m j(f_j-f_{j-1}),
+  \quad f_{-1}=0 .
+\]
+Thus $b$ is the mean degree at which the entire matrix space
+is generated, counted by dimension increments.
+
+\begin{lemma}\label{n38:degree}
+For the two complementary algebras in~\eqref{n38:split} on $m$
+qubits, even in nonorthogonal coordinates,
+\[
+          b(\E)+b(\E')< 2(0.646)m .
+\]
+\end{lemma}
+
+\subsection*{From complementary algebras to states}
+Choose any matrix $S$ implementing the identification of the
+qubits with the direct sum of $L_iR_i$. Left multiplication
+by $S$ changes none of the dimensions defining $b$. The rows
+of $S\E$ in block $i$ then consist of $\ell_i$ independent
+choices from a subspace
+\[
+ W_i\subset\mathbb C^{r_i}\otimes (\mathbb C^2)^{\otimes m},
+                      \qquad \dim W_i=\ell_i .
+\]
+Indeed write the rows of $S$ in this block as $v_{ab}$ for
+$1\le a\le\ell_i$, $1\le b\le r_i$. Then $W_i$ is spanned
+by the row tuples $(v_{ab})_b$ indexed by $a$. The rows of
+$S\E'$ use the transposed arrangement with $\ell_i,r_i$
+exchanged. Right Pauli action on rows is action by transposed
+Paulis on the qubits. Transposition preserves the Pauli spaces.
+Consequently $b(\E)$ is the $\tau_i$-weighted mean of the
+degrees for the row-tuple filtrations $W_i\mathcal B_j$,
+normalized by $r_i2^m$. Likewise for $\E'$.
+
+For one such tuple space write $l=\ell_i$, $r=r_i$.
+We may arrange the normalized projection onto $W_i$ to have
+marginal $I_r/r$ on the first factor. Here is a justification
+including nonorthogonal coordinates. Form the pure vector with
+coefficients $v_{ab}$ on $\mathbb C^l\otimes\mathbb C^r$
+and the qubits. Its reduced matrix $P$ on the first two sites
+is positive definite by independence of the rows. Minimize
+$\tr P(X\otimes Y)$ over positive definite matrices with
+$\det X=\det Y=1$. A minimum exists since the objective
+dominates $\lambda_{\min}(P)\tr X\tr Y$, which bounds all
+eigenvalues above and away from zero on sublevel sets.
+At a minimum the vector scaled by $X^{1/2},Y^{1/2}$ has both
+individual marginals proportional to the identity. Indeed
+vary either positive matrix by sandwiching $\exp(tH)$ between
+its two square roots for arbitrary traceless Hermitian $H$.
+The first factor change only changes generators. The second
+acts invertibly on the tuple coordinate and commutes with all
+Pauli actions, preserving every filtered dimension. The scaled
+tuples are orthogonal of equal norm, proving the assertion.
+
+Let $H$ be the Hermitian operator with value $j$ on the
+orthogonal difference of the $j$th and $(j-1)$st filtered
+spaces of these scaled tuples. Begin with the normalized
+projection $\rho_0$ onto the scaled $W_i$. Depolarize the
+qubits successively by averaging conjugation over their four
+Paulis, including the identity. After $m$ steps the state is
+$I/(r2^m)$ by the marginal normalization. Thus the total
+increase of $\tr H\rho$ equals the mean degree in this block.
+The increase of the von Neumann entropy is exactly
+$\log(r2^m/l)$. On the opposite side the latter number is
+$\log(l2^m/r)$. Averaging equally over the two sides, with
+weights $\tau_i$ on the blocks and $1/m$ on the steps, gives
+mean entropy increase exactly one bit per step.
+
+\subsection*{An entropy bound on degree increase}
+For one step write $\rho$ for the incoming state,
+$\rho_j=U_j\rho U_j^*$ for its four Pauli translates
+($U_0=I$), and $\sigma=\frac14\sum_{j=0}^3\rho_j$.
+Each $U_j$ sends the degree-$k$ prefix into degree at most $k+1$.
+Hence $\|U_j^*HU_j-H\|\le1$ in operator norm. To see this,
+write $H$ as the sum of the projections onto complements of
+prefixes $0,\dots,m-1$ and compare with the shifted prefixes
+in both directions. The difference changes sign under
+conjugation by $U_j$. By trace duality,
+\begin{equation}\label{n38:increment}
+ \tr H(\sigma-\rho)\le \frac14\sum_{j=1}^3
+                   \tfrac12\|\rho-\rho_j\|_1 .
+\end{equation}
+
+For two density matrices define
+\[
+ K(P,Q)=\sum_{a,b}\frac{2p_a q_b}{p_a+q_b}
+                 |\langle a\mid b\rangle|^2 ,
+\]
+using their respective orthonormal eigenbases and zero for
+a zero denominator. We use two properties with short proofs.
+First,
+\begin{equation}\label{n38:td}
+  (\tfrac12\|P-Q\|_1)^2\le1-K(P,Q).
+\end{equation}
+In $\tr M(P-Q)$ use the sign unitary $M$ of $P-Q$ (choose
+one on the kernel). Expand in the two bases and apply
+Cauchy--Schwarz with weights $p_a+q_b$. The first squared
+factor is $\sum_{a,b}(p_a+q_b)|\langle b|M|a\rangle|^2=2$.
+The second is
+$\sum_{a,b}(p_a-q_b)^2|\langle a|b\rangle|^2/(p_a+q_b)
+=2-2K(P,Q)$.
+Second, $K$ extends to a positive semidefinite kernel on
+positive matrices with $K(P,P)=\tr P$. A feature vector is
+the matrix-valued function $\sqrt2 P\exp(-tP)$ on $t\ge0$,
+with the integrated Hilbert--Schmidt inner product.
+
+Let $A_0=\frac14\sum_{j=0}^3 K(\rho,\rho_j)$ and
+$B_0=K(\rho,2\sigma)/\sqrt2$.
+The squared norm of the mean of the four feature vectors is
+$A_0$ by Pauli symmetry. Its inner product with the
+feature vector of $2\sigma$ normalized by $\sqrt2$ is $B_0$,
+since $\sigma$ is invariant. Thus $A_0\ge B_0^2$.
+Here and below the averages concern this single step until
+an expectation $\mathbb E$ is written.
+
+For eigenvalues $p_a$ of $\rho$ and $q_b$ of $\sigma$, put
+probabilities $p_a|\langle a|b\rangle|^2$ on pairs and take
+$x=p_a/q_b$ on their positive support. There $q_b>0$ since
+$\sigma\ge\rho/4$. Under these probabilities
+\[
+ B_0=\mathbb E_{a,b}\frac{2\sqrt2}{x+2},\qquad
+ \mathbb E_{a,b}(1/x)\le1,\qquad
+ \mathbb E_{a,b}\ln x=(\ln2)\big(H_{\rm vN}(\sigma)-H_{\rm vN}(\rho)\big).
+\]
+The last identity follows from $\tr\rho\ln\sigma=\tr\sigma\ln\sigma$
+by averaging on the support. For $x>0$ we have
+\begin{equation}\label{n38:numeric}
+      \frac{2\sqrt2}{x+2}+0.35\ln x+0.05/x>0.96 .
+\end{equation}
+Replace $2\sqrt2$ by $2.828$ from below. The derivative has
+the sign of $(0.35x-0.05)(x+2)^2-2.828x^2$. Its three
+roots lie in $(0.226,0.227)$, $(0.78,0.79)$ and
+$(3.210,3.211)$ by endpoint signs. The two minima exceed
+$0.969$ and $0.966$ by bounding each term at its smaller
+endpoint value. The accompanying script certifies these
+comparisons with rational intervals.
+
+\begin{proof}[Conclusion of Lemma~\ref{n38:degree}]
+Now use the block, side and step average defined above.
+By~\eqref{n38:numeric},
+$\mathbb E B_0\ge0.96-0.35\ln2-0.05>0.667$.
+Thus $\mathbb E A_0\ge(\mathbb E B_0)^2>0.667^2$.
+In~\eqref{n38:increment} only the three nonidentity terms
+contribute. Using~\eqref{n38:td} and Cauchy--Schwarz gives
+\[
+ \frac{b(\E)+b(\E')}{2m}
+ \le \sqrt{\tfrac34(1-\mathbb E A_0)}
+ <\sqrt{\tfrac34(1-0.667^2)}<0.646 .
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{n38:negative}]
+Independently change bases on $B^*,C^*$ so that each first
+stage is the traceless matrices under the identification of
+the input with matrices having rows indexed by $A^*$.
+This is possible since both normals are invertible. No basis
+change at $A^*$ is needed. In Hilbert--Schmidt coordinates
+the orthogonal complement of $F_X(k)$ is exactly
+$\mathcal B_{k-1}$, with $\mathcal B_{-1}=0$.
+An $\E$-invariant subspace contained in $F_B(k_B)$ is
+orthogonal to $\E^*\mathcal B_{k_B-1}$, where $*$ denotes
+the adjoint algebra. Hence
+$f_{k_B-1}(\E^*)\le4^m/200$ and
+$b(\E^*)\ge(199/200)k_B$. Similarly
+$b((\E')^*)\ge(199/200)k_C$. These adjoint algebras are
+again complementary in a common decomposition. Apply
+Lemma~\ref{n38:degree} to obtain $k_B+k_C<1.30m$.
+
+Take any subsequential limit $x_B,x_C$ of the threshold
+fractions. Each is at most $3/4$, by concentration of the
+input dimensions with letter masses $3/4,1/4$. By~\eqref{n38:price}
+and the binomial estimate, the output rates in bits are
+$1+\hc(\max\{1/2,x_X\})$. Their sum is at least
+$2+\hc(3/4)+\hc(11/20)$ by concavity and monotonicity on
+$[1/2,3/4]$, using $x_B+x_C\le1.30$. Finally
+$P_B=P_C=(\sqrt6+\sqrt2)^2/4=2+\sqrt3$.
+Subtracting the log budget proves~\eqref{n38:gap}.
+\end{proof}
+
+\section{Testing the actual images on the example}
+
+For this particular tensor we can optimize~\eqref{n38:main} exactly
+over all one-copy splits, including nonorthogonal ones. This
+step uses the enlarged families themselves.
+
+\begin{proposition}\label{n38:onecopy}
+For~\eqref{n38:toy} write $R=4(16/27)^{1/4}$. Then
+\[
+ \min_{\text{one-copy splits}}\Gamma\widehat\geo_B\widehat\geo_C
+   =4\cdot 4R>4(2+\sqrt3)^2=hP_BP_C .
+\]
+On $m$ copies the minimum over products of arbitrary one-copy
+splits is exactly $(4\cdot 4R)^m$.
+\end{proposition}
+\begin{proof}
+The graded lower bound for either original family forces an
+input of dimension one, two or four to have image dimension
+at least its own dimension, using integrality. An input of
+dimension three different from the first hyperplane has at
+least two dimensions on that hyperplane and one on the final
+quotient, giving image dimension at least $2+2=4$.
+Thus the first hyperplane is the only space with strictly
+smaller image. Its stabilizer on the shared site consists of
+scalars. For a nonscalar prescribed algebra the enlarged
+family therefore has one layer and rate four. For the scalar
+algebra the original rate is $R$. One algebra must be nonscalar.
+
+There are two types of split. For one block, take $L=A^*$
+and $\dim R_1=1$, or interchange sides. In the first orientation
+the family $C^*\to AD$ has full image on the entire source.
+On any line it has image dimension at least two. Indeed,
+fix a nonzero $C$ coordinate of the functional and use the
+matching $q_c$ parameter at both $B$ coordinates. This
+produces the two independent $y_b d_b$ directions. Thus
+$a_L=4$. The other family $(AB)^*\to D$ has rate two,
+since an input of dimension $a$ with image dimension $b$
+satisfies $2a\le4b$ by the injective target on that input
+times $C^*$. Interchanging sides uses the $p_b$ parameters
+and the independent $x_c e_c$ instead. Both ratios inside
+the minima of~\eqref{n38:charge} equal one.
+
+For two line blocks every nonzero $A^*$ functional leaves
+both an $e_c$ and a $d_b$ direction, independent by
+$\delta_{bc}\ne0$. Thus each $z_i=2$. Both auxiliary families
+have source and image dimension two and zero common kernel,
+so each rate is two. The two ratios in~\eqref{n38:charge} are
+now two. Hence $\Gamma=4$ for every one-copy split.
+Both ratios stay at least one on arbitrary products, so
+$\Gamma=4^m$ there. The enlarged rates multiply and the
+one-block choice attains the lower bound. Finally
+$4R>14$ while $(2+\sqrt3)^2<14$.
+\end{proof}
+
+This is a limitation of the sufficient test~\eqref{n38:test}.
+Passing to its lower bound $d^2$ is already quite loose for
+this example. A proof that uses the slack directly can succeed
+even if this test fails.
+
+\section{What remains}
+
+The positive result replaces a request for simultaneous
+triangularization by a quantitative test on the two enlarged
+families and the shared output. It applies in arbitrary length.
+The negative result rules out universally meeting the $P_BP_C$
+budget by fitting large compatible subspaces into canonical
+prefixes and charging the full outputs of those prefixes.
+It applies even when the common decomposition is chosen afresh
+on every power. When charging actual images the one-copy
+obstruction persists for product splits. The tensor in~\eqref{n38:toy} has substantial slack
+in~\eqref{n38:F}. One can verify the inequality there by direct
+arithmetic. The obstruction is to a proof procedure.
+
+The next test is to estimate the actual enlarged-family rates
+together with $\Gamma$ for splits that mix copies. Two potential savings are a strict drop
+in the image upon passage to compatible inputs and a gain from
+the auxiliary projections at $D$. Neither saving is proved to
+be universally sufficient here.
+
+This is an AI-assisted research draft. The calculations in the
+bundle test finite examples and numerical margins. The general
+proofs await independent review and proof-assistant verification.
+No priority claim is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\raggedright
+\bibitem{n38:BV} S.~Bravyi and M.~Vyalyi, \emph{Commutative version of
+the $k$-local Hamiltonian problem and common eigenspace problem},
+\href{https://arxiv.org/abs/quant-ph/0308021}{arXiv:quant-ph/0308021}.
+\bibitem{n38:Song} Z.~Song, L.~Chen, Y.~Sun and M.~Hu,
+\emph{A complete picture of the four-party linear inequalities in
+terms of the 0-entropy},
+\href{https://arxiv.org/abs/2105.07679}{arXiv:2105.07679}.
+\bibitem{n38:Inv} \emph{Invertible witnesses for tensor rank inequalities},
+note 34, December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/83da573f52244b047c774b0632ed59b00546fcb6/papers/recursive-atg/Invertible.pdf}{\texttt{mathslop}}.
+\bibitem{n38:Comp} \emph{Compatible projections in the six-party rank problem},
+note 35, December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/dbac35d39a6a0f6bf2d23d80ad07d8f5023195e4/papers/recursive-atg/Compatible.pdf}{\texttt{mathslop}}.
+\bibitem{n38:Layers} \emph{A seven-term flattening inequality at small target rank},
+note 36, December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/51c7dde42da6a43f13de4bbeca8434f2f94b77a7/papers/recursive-atg/Layers.pdf}{\texttt{mathslop}}.
+\bibitem{n38:Flags} \emph{Two filtrations of one invertible tensor},
+note 37, December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/d2022b740c8adeb4aea44a3c54e729cc05ade31c/papers/recursive-atg/Flags.pdf}{\texttt{mathslop}}.
+\end{thebibliography}
+
+\clearpage
+\endgroup
+\ifdefined\CollectedNotes\expandafter\endinput\fi
+\end{document}

@@ -1,0 +1,490 @@
+% Recursive ATG, Note 54. Run pdflatex three times in this directory.
+% This paper also compiles as part of Schmidt-ranks.tex.
+\ifdefined\CollectedNotes
+\else
+  \documentclass[11pt,reqno]{amsart}
+  \usepackage{schmidtnotes}
+  \hypersetup{pdftitle={Singlet contraction and a six-party Schmidt-rank inequality}}
+  \begin{document}
+\fi
+\begingroup
+\newcommand{\dd}{\dim}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\SL}{\mathrm{SL}_2(\mathbb C)}
+
+\NoteTitle{54}{Singlet contraction}
+  {Singlet contraction and a six-party Schmidt-rank inequality}
+  {Singlet contraction and a six-party\\Schmidt-rank inequality}
+  {December 26, 2026\enspace\textperiodcentered\enspace v2}
+
+\begin{NoteAbstract}
+We prove the exponent-four inequality for a class of operators on
+three $m$-qubit registers. The operator commutes with independent
+simultaneous changes of basis at each qubit position. Only one
+nonzero four-site contraction must be symmetric in the positions.
+The operator itself can be singular and can act jointly on all
+three registers. Three expansions of a binary form control the
+ranks. A change of orientation and a covering argument supply
+an additional bound when one expansion is concentrated at low
+degrees. We give a finite certificate and an obstruction to
+using the same estimates for nonsymmetric contractions.
+The unrestricted inequality remains open in this work.
+\end{NoteAbstract}
+
+\section{Result}
+Take $m\ge1$, $V=\mathbb C^2$, $R=V^{\otimes m}$,
+$n=2^m$ and $N=n^2=4^m$. Regard an operator
+$T:R^{\otimes3}\to R^{\otimes3}$ as a tensor with output sites
+$A,B,C$ and dual input sites $D,E,F$ in that order. Juxtaposition
+denotes tensor products. Let $r_J$ be the rank across the cut at
+sites $J$. Let $S$ denote the tensor obtained by inserting
+$m$ singlets $e_0\otimes e_1-e_1\otimes e_0$ at $E,F$, one per
+position. Thus $S$ is a map from the first input register
+to all three output registers.
+
+\begin{theorem}\label{n54:main}
+Assume that $T$ commutes with $g^{\otimes3}$ for all
+$g=g_1\otimes\cdots\otimes g_m$ with $g_i\in\SL$.
+If $S$ is nonzero and invariant under simultaneous permutations
+of the $m$ positions on its four sites, then
+\begin{equation}\tag{H}\label{n54:H}
+ r_{ABC}^4\le r_{AD}r_{BC}r_{EF}r_{ABE}r_{ABF}r_{ACE}r_{ACF}.
+\end{equation}
+\end{theorem}
+
+In particular this applies to invertible $T$ commuting also with
+common permutations of positions, the case of the first version
+of this note. No symmetry between registers is required.
+Set
+\[
+ P=r_{ABE}r_{ABF},\quad Q=r_{ACE}r_{ACF},\quad h=r_{AD},
+ \qquad \rho=r_{ABC}/n^3 .
+\]
+Since $r_{BC},r_{EF}\ge r_{ABC}/n$, it suffices to show
+\begin{equation}\label{n54:goal}
+                  (P/\rho)(Q/\rho)h\ge N^4.
+\end{equation}
+The argument allows all three registers to interact. For example,
+let $U=2S_{12}-\id$ on one position, with $S_{ij}$ the swap of
+registers $i,j$. The operator
+\[
+           U^{\otimes m}+2(US_{23})^{\otimes m}
+\]
+in position order satisfies both symmetries and is invertible,
+since $U$ is invertible and $S_{23}^{\otimes m}$ is an involution.
+The second term contains a three-cycle. The $AD$ rank is $3^m$:
+the single-position $AD$ coefficients of $U$ span the traceless
+matrices, and right multiplication by the invertible operator
+$\id+2S_{23}^{\otimes m}$ acts entirely off $AD$.
+This example is outside the two-term description of \cite{n54:Pairs}.
+With $\mathbf 0,\mathbf 1$ the constant strings, the coefficient
+from $(\mathbf 0,\mathbf 1,\mathbf 0)$ to
+$(\mathbf 0,\mathbf 0,\mathbf 1)$ is two. Both private
+registers change, so a sum of terms each leaving one of them
+unchanged cannot give that coefficient.
+
+\section{A rank bound from one slice}
+We recall and slightly refine the transfer used in \cite{n54:Res}.
+For a tensor on $XYZW$ consider the maps $X^*\to Y$ obtained by
+contracting $Z,W$, and denote their family by $\mathcal M$.
+The space $\mathcal M U$ is the sum of their images on $U$.
+
+\begin{lemma}\label{n54:slice}
+If $\dd X=N$ and the family has zero common kernel and contains
+a map of rank $r\ge1$, then
+\[
+                r_{XZ}r_{XW}\ge
+                   \big(r-1+\sqrt{N-r+1}\big)^2 .
+\]
+\end{lemma}
+\begin{proof}
+First, if $\dd\mathcal M U\ge\lambda\dd U$ for all $U$, then
+$r_{XZ}r_{XW}\ge\lambda N^2$. Here is a proof. Write $f(U)$ for
+the image dimension in $YW$ after contracting with $U$ and $Z^*$.
+Minimize $f(U)-2r_{XZ}\dd U/N$ at $U_0$. For a nonzero tensor,
+comparison with the full space shows $\dd U_0\ge N/2$.
+Accumulate the images of $U_0$ in $YZ$ by taking basis contractions
+at $W$ one at a time. If $U'$ is the preimage in $U_0$ of the
+previous span, the current increment is $\dd U_0-\dd U'$.
+After also contracting $Z$, the increment in $Y$ is at most
+$f(U_0)-f(U')$, since all current contractions on $U'$ are old.
+Minimality thus bounds the accumulated dimension in $Y$ by
+$2r_{XZ}r_{XW}/N$. This gives the assertion up to a factor four.
+Expansion factors multiply as lower bounds on tensor products.
+Extending a family by an identity preserves expansion, by grading
+any input along a basis flag of the extra space and adding the
+leading image dimensions. Apply the two extended families successively.
+Taking powers and roots removes the factor four.
+
+Starting at zero, repeatedly take the largest strict extension
+minimizing the ratio of image increment to input increment.
+Such a largest minimizer exists since image dimension is submodular.
+Indeed images preserve sums and carry intersections into intersections,
+so after subtracting the optimal linear cost the minimizers are
+closed under sums. The slopes $\lambda_i=b_i/a_i$, for input
+and image increments $a_i,b_i$, strictly increase by comparing
+two successive steps with their union. The induced family on each
+graded piece expands by at least $\lambda_i$ by minimality.
+The two flattenings are block triangular on these flags. Their
+ranks dominate the sums of their diagonal ranks, whose pairwise
+products are at least $a_i b_i$ by the preceding paragraph.
+Cauchy--Schwarz gives $\sqrt{r_{XZ}r_{XW}}\ge\sum_i a_i\sqrt{\lambda_i}$.
+
+The polygon of cumulative input and image dimensions lies above
+the polygon with slopes $1/(N-r+1)$ for length $N-r+1$, then $1$
+for length $r-1$. Indeed at each nonzero vertex of input size $u$
+its height is at least $\max(1,u-N+r)$, by the two hypotheses.
+The comparison extends between vertices by convexity of the lower
+polygon. For every $t>0$ this also compares the sums
+$\sum_i a_i\min(t,\lambda_i)$ in the same direction, since each
+is the minimum over the polygon of height plus $t$ times remaining
+length. Integrate against $dt/(4t^{3/2})$ to compare the sums
+with square roots instead. This proves the lemma.
+\end{proof}
+
+\section{Three expansions of a binary form}
+Use the alternating form $[u,v]=u_0v_1-u_1v_0$ to identify each
+dual copy of $V$ with $V$. The tensor $S$ on $ABCD$ is fixed
+by both the positionwise group and the permutation group in
+Theorem~\ref{n54:main}. Write $x_1,x_2,x_3$ for its ranks at $AB,AC,AD$.
+Then
+\begin{equation}\label{n54:simple}
+ P/\rho\ge G(x_1),\qquad Q/\rho\ge G(x_2),\qquad h\ge x_3,\qquad
+ G(t)=\big(t-1+\sqrt{N-t+1}\big)^2 .
+\end{equation}
+Indeed restrict $AB$ to its support of dimension $d=r_{AB}$,
+so the family of $EF$ contractions now has zero common kernel.
+The last operation preserves $P$ and the slice rank $x_1$.
+Lemma~\ref{n54:slice} gives the bound with $d$ in place of $N$.
+For fixed $t\ge1$ the function
+\[
+       \frac{(t-1+\sqrt{d-t+1})^2}{d}
+       =\frac{(t-1+u)^2}{t-1+u^2},\qquad u=\sqrt{d-t+1},
+\]
+is nonincreasing in $d\ge t$, by differentiation. Since
+$N\ge d\ge r_{ABC}/n=\rho N$, this proves the first inequality.
+Exchange $B,C$ for the second. The last is immediate by contraction.
+
+At one position the invariant four-leg space has basis given by
+any two of the forms
+\[
+ p=[A,B][C,D],\quad q=[A,C][D,B],\quad r=[A,D][B,C].
+\]
+Here letters inside brackets denote the corresponding vector
+variables. Expansion gives $p+q+r=0$. To see the dimension and
+the rank structure, the two-qubit space is the sum of its
+alternating line and its irreducible three-dimensional symmetric
+space $\Sym^2 V$. In particular invariant pairings between two
+such pairs have one scalar on each summand. At the $AB$ cut
+$p$ pairs the lines, and $q-r$ is symmetric on both pairs
+and nonzero, hence pairs the two three-dimensional summands
+nondegenerately. The bases at the three cuts are consequently
+\begin{equation}\label{n54:bases}
+          (p,q-r),\quad(q,r-p),\quad(r,p-q).
+\end{equation}
+All six lines are distinct. For independent groups at different positions, tensor products of
+these irreducibles are irreducible. Indeed simultaneous weight
+spaces are lines and one can raise and lower separately at each
+position. Different lists of highest weights are inequivalent.
+The single-position assertions
+follow in the binary-form model of $\Sym^d V$: the
+diagonal torus separates the monomials, and the raising and
+lowering operations of the two unipotent subgroups connect them.
+
+Taking invariants for each position separately and then imposing
+permutation symmetry identifies $S$ with a nonzero homogeneous
+binary form $f$ of degree $m$. Use the symmetric tensor convention
+in which a monomial is the average of all reorderings of its factors.
+In basis $j$ of \eqref{n54:bases} let $I_j$ be the set of exponents
+of the second variable having nonzero coefficient. Then
+\begin{equation}\label{n54:ranks}
+         x_j=\sum_{i\in I_j} w_i,\qquad w_i=\binom mi 3^i .
+\end{equation}
+Indeed each subset of $i$ positions specifies a different diagonal
+block of rank $3^i$ in the corresponding pair flattening.
+
+Two elementary facts about these supports will be useful.
+\begin{enumerate}
+\item If $I_j\subseteq[0,k]$, each other support has at least
+$m+1-k$ indices. The form is divisible by the $(m-k)$th power
+of the first basis element. In another basis this gives a root of
+multiplicity at least $m-k$ at a finite nonzero point after
+dehomogenization. A polynomial with $d$ nonzero terms cannot have
+such a root of multiplicity $d$, by the Vandermonde matrix of
+the exponents obtained with powers of $x\,d/dx$.
+\item If each of two supports is contained in a union of initial and
+final intervals, the sum of the sizes of the two allowed sets
+must be at least $m+2$. Indeed an end interval of length $d$
+spans forms divisible by the corresponding linear form to power
+$m-d+1$. Such spaces for distinct lines are in direct sum
+whenever their total dimension is at most $m+1$. Dually these
+spaces are spanned by the first $d$ evaluation jets of the
+degree-$m$ Veronese curve at each point. Their independence follows
+from interpolation with multiplicities: choose a finite chart and
+reduce polynomials modulo the pairwise coprime powers
+$(x-t_i)^{d_i}$. Formally the end space is spanned by the first
+$d$ derivatives of $(L_i+tM_i)^m$ at zero for any independent
+$M_i$, which gives the stated dual description.
+\end{enumerate}
+
+\section{Changing the orientation of the last two legs}
+
+\begin{lemma}\label{n54:spin}
+We have
+\[
+         P\ge N\sum_{k\in I_1} 2^k\binom mk,\qquad
+         Q\ge N\sum_{k\in I_2} 2^k\binom mk .
+\]
+More generally, without any position permutations, the first
+sum can be replaced by $\sum_{J\in\mathcal J}2^{|J|}$, where
+$\mathcal J$ consists of the individual nonzero subset blocks
+of $S$ at $AB$. The second has the analogous form.
+\end{lemma}
+\begin{proof}
+Fix one such subset $J$. Project both $AB$ and $CD$ onto
+the symmetric pair space at positions in $J$ and the alternating
+line elsewhere. The resulting tensor is nonzero because its
+contraction with the alternating forms at $E,F$ is the specified
+nonzero block. These projections are local for both $ABE$ and $ABF$.
+
+For $ABE$ versus $CDF$, an active position has on each side
+the space
+\[
+        \Sym^2 V\otimes V=\Sym^3 V\oplus V
+\]
+of dimensions four and two. Indeed symmetrization is onto and
+the kernel is a copy of $V$ obtained by inserting the alternating
+tensor and symmetrizing the first two factors. At every inactive
+position each side is just $V$. Use the invariant pairings
+to regard the active invariant space as the two-dimensional
+space spanned by the two projections $P_4,P_2$ onto these
+summands. A nonzero coefficient with $l$ occurrences of $P_4$
+therefore has rank $2^m2^l$ on that summand by irreducibility.
+
+On exchanging $E,F$ the active basis changes by a matrix with
+no zero entries. Indeed up to a common sign this operation is
+the partial transpose on the final $V$ conjugated by the alternating
+form. On a two-dimensional matrix it is
+$M\mapsto\operatorname{tr}(M)\id-M$, by direct multiplication.
+The partial traces of $P_4,P_2$ are $4\id/3,2\id/3$ on
+$\Sym^2 V$ by equivariance and total trace. Hence the images are
+\[
+        P_4\longmapsto (P_4+4P_2)/3,\qquad
+        P_2\longmapsto (2P_4-P_2)/3 .
+\]
+Index each orientation's coefficient array by subsets of $J$,
+recording the positions with $P_4$. Write the two arrays as
+$u,v$ with $v=M^{\otimes |J|}u$ using the change above, up to
+a nonzero scalar. Choose an inclusion-maximal $L\subseteq J$
+with $u_L\ne0$. Then some $L'\subseteq J$ with $v_{L'}\ne0$
+contains $J\setminus L$. Indeed apply the row of $M^{-1}$
+selecting $P_4$ on the positions of $L$, and select $P_4$
+in the new basis everywhere else. In terms of $u$ only the
+entry at $L$ can contribute by maximality. It is multiplied by
+nonzero entries of $M$. Thus
+\begin{equation}\label{n54:cover}
+                              L\cup L'=J .
+\end{equation}
+
+Return to the unprojected tensor. Each full three-leg space
+is $\Sym^3 V\oplus V\oplus V$. Different subsets carrying the
+four-dimensional summand give inequivalent representations
+of the product group. Each flattening is block diagonal by
+these subsets. Our pair projections preserve them. Let
+$\mathcal L,\mathcal L'$ be the nonzero block labels for $ABE$
+and $ABF$. Each block is an identity on the irreducible factor
+times a multiplicity matrix, up to the fixed identifications.
+Thus
+\[
+  P\ge N\sum_{L\in\mathcal L,\,L'\in\mathcal L'} 2^{|L|+|L'|}
+     \ge N\sum_{J\in\mathcal J}2^{|J|}.
+\]
+The last step selects one pair in \eqref{n54:cover} for each $J$.
+Different $J$ cannot select the same pair. When $S$ is symmetric
+all $\binom mk$ subsets of each active size occur. Exchange
+$B,C$ to finish.
+\end{proof}
+
+\section{The rank comparison}
+Put $x=\min_j\max_{i\in I_j} w_i$ and choose a minimizing channel.
+All $x_j$ are at least $x$. Suppose the two other ranks are at
+least $y\ge x$. If the minimizing channel is $AD$, it suffices
+that $xy^4\ge N^4$. If it is $AB$ or $AC$, it suffices that
+$b y^3\ge N^4$ where $b$ bounds from below the corresponding
+normalized product $P/\rho$ or $Q/\rho$. We can always take $b=x^2$ by
+\eqref{n54:simple}. When $x<3^m$, unimodality of $w_i$ implies the
+allowed indices are exactly an initial interval $0,\ldots,k$,
+with $w_k=x$ and $k$ active. By Lemma~\ref{n54:spin} and $\rho\le1$ take
+\begin{equation}\label{n54:b}
+                 b=\max\{x^2,N\,2^k\binom mk\}.
+\end{equation}
+
+\subsection*{At least 512 positions}
+We give uniform estimates for $m\ge512$. With binary entropy
+$H_2$, put $\phi(u)=H_2(u)+u\log_2 3$. Then
+\[
+       w_i\ge 2^{m\phi(i/m)}/(m+1).
+\]
+Indeed $i$ is a mode of the binomial distribution with parameter
+$i/m$. We use $2(m+1)\le 2^{m/50}$, true at 512 and preserved
+by the ratio of consecutive terms.
+
+If $x\ge 2^{8m/5}$ then $x^5\ge N^4$, as needed. Suppose
+$2^{3m/2}\le x<2^{8m/5}$. Every index with
+$11/25\le i/m\le24/25$ has $w_i>2^{5m/3}$, by concavity
+and the endpoint comparisons $\phi>5/3+1/50$.
+Two channels with all active weights below $2^{5m/3}$
+would have at most $2(12m/25+2)<m+2$ allowed indices in total,
+contrary to the interpolation argument. Thus we can take
+$y=2^{5m/3}$. Both comparisons follow.
+
+In the remaining case $x<2^{3m/2}$, the initial interval above
+has $k<3m/8$, since $\phi(3/8)>3/2+1/50$ and $\phi(1)>3/2+1/50$.
+Both other supports omit at most $k$ indices. Take $y$ to be
+the sum of the $m+1-k$ smallest weights, or $x$ if larger.
+For $k=0$ this gives $y=N$ and \eqref{n54:b} suffices.
+
+For $1\le k\le m/10$ put $j=\lfloor3(m+1)/4\rfloor$,
+a mode of the weights. Among $j-k,\ldots,j+k$ at least $k+1$
+indices remain. Each has weight at least $2^{-k}w_j$, since
+the adjacent ratios in either direction are at least $1/2$
+on that interval. This follows from
+$w_{i+1}/w_i=3(m-i)/(i+1)$ and $m\ge512$.
+For $k=1,2$ the ratios are at least $4/5$ there. Since at most
+$k w_j$ is removed, $N/y\le1+2^k\le(9/4)^k$ for $k\ge3$,
+and $N/y\le1+(5/4)^k\le(9/4)^k$ for $k=1,2$.
+Now $\binom mk\ge(m/k)^k$ by comparing the individual factors.
+Thus $x\ge30^k$ and $b/N\ge20^k$, which prove both comparisons.
+
+For $m/10<k<3m/8$, take $k+1$ consecutive indices starting
+nearest to $3m/4-k/2$. At least one remains. Their fractions
+$u=i/m$ lie in $[14/25,47/50]$, where
+$\phi(u)\ge2-|u-3/4|$ by concavity on each side of $3/4$
+and the two endpoint comparisons $\phi\ge181/100$.
+Consequently
+\[
+      y\ge \frac{N\,2^{-k/2-1}}{m+1}\ge N\,2^{-7k/10}.
+\]
+Here $x\ge8^k$ and $b/N\ge(16/3)^k$, again sufficient.
+All the displayed rational comparisons involving $\phi$ can
+be checked by clearing denominators and exponentiating to base
+two, as in the certificate.
+
+\subsection*{Finite certificate through 511 positions}
+Here are the details to reproduce or replace the finite part.
+Sort the $m+1$ weights as $v_0\le\cdots\le v_m$. For each
+distinct $x=v_i$ take the last index with that value.
+The other two ranks are each at least
+$y=\max(x,v_{m-i})$. Indeed if the other maximum were less than
+$v_{m-i}$, its allowed set would have size at most $m-i$,
+while that of the minimizing channel has size $i+1$. Both
+are unions of end intervals by unimodality. This contradicts
+the required total $m+2$. For $x<3^m$ also take the maximum
+with $\sum_{l=0}^{m-i}v_l$ by the missing-coefficient bound.
+Use \eqref{n54:b} in that case and $b=x^2$ otherwise.
+
+The two integer comparisons $xy^4\ge N^4$ and $b y^3\ge N^4$
+leave 49 cases, the largest at $m=22$. A case specifies
+$m,x$ and the minimizing channel, taking $AB$ for either of
+the first two channels by exchanging $B,C$. The following exact
+search checks each remaining case.
+
+In variables $p,q$, write $f$ in the monomial basis. The
+three coefficient lists in \eqref{n54:bases} are linear functions
+of this list. With $(u,v)$ denoting the basis elements at that
+channel, substitute for $(2p,2q)$ respectively
+\[
+                  (2u,v-u),\quad(-u-v,2u),\quad(v-u,-u-v).
+\]
+This scales all coefficients by $2^m$. Process the coefficient
+rows in decreasing order of weight. Branch between imposing a zero
+row value and charging its weight in the corresponding channel.
+The second branch is disallowed above $x$ in the minimizing channel.
+For cumulative charges $c_j$ put $t_j=\max(c_j,x)$ and prune if
+\[
+        g(t_1)g(t_2)t_3\ge N^4,\qquad
+ g(t)=\max\{N,(t-1+\lfloor\sqrt{N-t+1}\rfloor)^2\}.
+\]
+This is valid by \eqref{n54:simple} and monotonicity of $G$.
+Also prune when the imposed rows have full column rank.
+
+Elimination modulo 1009 suffices. Any complex counterexample
+would give a nontrivial kernel for its zero rows, which are
+integer rows. Their rank cannot increase modulo a prime.
+Take a nonzero modular kernel vector and follow its support through
+the search. Its nonzero positions are a subset of the original
+support, so every cumulative charge and the floor $x$ still
+bound the original ranks from below. Even when modular vanishing
+forces an extra zero, the branch for that vector is available.
+It can meet neither pruning condition. The supplied code finds
+no surviving branch, with 1,137 calls including the roots.
+A repeat modulo 1013 has the same count. This proves
+\eqref{n54:goal} and hence Theorem~\ref{n54:main}.
+
+\section{Which symmetry is still used?}
+
+Consider $m=2$. The projection onto the alternating line of
+the first private pair $E_1,F_1$, followed by the standard
+identification of inputs with outputs, acts as the identity
+on every other factor. It has rank 16 out of 64, is not invariant
+under exchanging the two positions, and has the same singlet
+contraction as the identity. Theorem~\ref{n54:main} applies.
+
+The rank transfer and the individual-subset version of
+Lemma~\ref{n54:spin} do not use permutation symmetry. The following
+example shows why these estimates alone do not suffice once
+the contraction is allowed to be nonsymmetric.
+
+Let $J:R\to R^{\otimes3}$ insert the two normalized singlets in
+the last two registers, with the standard inner product. Let $U_i$
+swap the first two registers at position $i$ only. Take
+\[
+                           T=U_1-U_2 JJ^* .
+\]
+It commutes with the stipulated basis changes because the singlet
+projection is equivariant. This operator is invertible. In fact
+$J^*U_1^{-1}U_2 J=\id/4$, since contraction of a single swap with
+a normalized singlet on the private registers gives $\id/2$,
+as can be checked on the two basis vectors. If $Tx=0$ then
+$x=U_1^{-1}U_2 JJ^*x$, so applying $J^*$ gives $J^*x=0$
+and $x=0$.
+
+Up to scalar the contraction is $U_1J-U_2J$. Locally the
+unchanged singlet gives the $AD,BC$ pairing and the swapped one
+gives the $BD,AC$ pairing. These are independent. Consequently
+the contraction is a nonzero alternating tensor in two copies of
+the two-dimensional invariant space. In any one of the three
+bases it has precisely the two singleton subsets as support.
+This gives $x_1=x_2=x_3=6$, and the lower estimates on $P,Q$
+are only $\max(G(6),16(2+2))=G(6)$. They give
+\[
+                     6(5+\sqrt{11})^4<16^4 .
+\]
+This is a failure of these lower bounds to certify \eqref{n54:goal}.
+It is not a counterexample to \eqref{n54:H}. For instance elimination
+on $4T$ modulo 1009 gives $h\ge7$ and triple rank lower bounds
+$64,64,28,20$ in the order $ABE,ABF,ACE,ACF$, already sufficient.
+Indeed $4T$ has integer entries, so nonzero modular minors
+remain nonzero over $\mathbb C$.
+
+The script also checks the examples from Section 1 for
+$m=1,2,3$ and the singular example above. The reduction from
+arbitrary six-party tensors to the hypotheses of this paper is
+not known here. The proof has not been independently peer
+reviewed or formalized in a proof assistant.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{n54:Res} MathSlop, \emph{Residual slices and symmetry in the six-party Schmidt-rank problem},
+\href{https://github.com/jacobalansussman/mathslop/blob/main/papers/recursive-atg/Residuals.pdf}{Note 47}, draft.
+\bibitem{n54:Pairs} MathSlop, \emph{Two overlapping operators and the square-root bound for tensor filtrations},
+\href{https://github.com/jacobalansussman/mathslop/blob/e94432d1f68d0e87fa8ea6a1d27c6a985be0034a/papers/recursive-atg/Pairs.pdf}{Note 53}, draft.
+\end{thebibliography}
+
+\clearpage
+\endgroup
+\ifdefined\CollectedNotes\expandafter\endinput\fi
+\end{document}

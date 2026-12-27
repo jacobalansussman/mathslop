@@ -1,0 +1,895 @@
+% Recursive ATG, Note 37. Run pdflatex three times in this directory.
+% This paper also compiles as part of Schmidt-ranks.tex.
+\ifdefined\CollectedNotes
+\else
+  \documentclass[11pt,reqno]{amsart}
+  \usepackage{schmidtnotes}
+  \hypersetup{pdftitle={Two filtrations of one invertible tensor}}
+  \hypersetup{pdfkeywords={Schmidt rank, matrix spaces, filtrations, tensor powers, entropy}}
+  \begin{document}
+\fi
+\begingroup
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\emp}{\varnothing}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Ent}{\mathrm D}
+\newcommand{\geo}{\mathcal R}
+\newcommand{\e}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\wt}{\widetilde}
+
+\NoteTitle{37}{Two filtrations of one tensor}
+  {Two filtrations of one invertible tensor}
+  {Two filtrations of one invertible tensor}
+  {December 22, 2026}
+
+\begin{NoteAbstract}
+We study a sufficient inequality for the seven-term six-party
+flattening problem. We prove it for a class of simultaneous block
+decompositions, for targets equivalent to unitary matrices by
+specified changes of basis, and when either filtration has one
+layer. If a hyperplane maps into a line, invertibility forces the
+opposite filtration to have one layer. A common restriction proves a further two-layer case with no
+bound on dimension. We also settle all profiles through input
+dimension eleven in the invertible format. We give a recursive rule for
+triangular blocks and show that reducing tensor powers to a single
+binary split can lose an exponential factor even on permutation
+tensors. The unrestricted two-layer inequality remains open here.
+\end{NoteAbstract}
+
+\section{The question}
+
+Let $T$ be a tensor over a field on sites $A,B,C,D,G$ of dimensions
+$s,n,n,s,n^2$, respectively. Suppose its flattening
+\[
+             D^*\otimes G^*\longrightarrow ABC
+\]
+is an isomorphism. Juxtaposition denotes tensor product. Let
+$d=sn$, $N=sn^2$ and $h=r_{AD}$, where $r_I$ is the matrix rank
+at $I$ versus its complement. The support on a set of sites is
+the image of the flattening into those sites. The $G$ slices span
+a space $W\subset ABCD$ of dimension $n^2$. We use its members as
+maps in two different ways,
+\[
+ \begin{array}{c|cc}
+ X & S_X^*& R_X\\ \midrule
+ B & (AC)^*& BD\\
+ C & (AB)^*& CD
+ \end{array}
+ \qquad
+ \XX_X U=\operatorname{span}\{w(u): w\in W,\ u\in U\}.
+\]
+Write $g_X=\dim\XX_X S_X^*=r_{XD}$. There is no common kernel.
+The discussion is invariant under invertible changes of basis on
+the five sites, including arbitrary changes on the grouped site $G$.
+
+For either family write $\XX$ for the matrix space. Start with
+$U_0=V_0=0$. Choose $U_i$ as the largest minimizer over
+$U\supsetneq U_{i-1}$ of
+\[
+        \frac{\dim\XX U-\dim V_{i-1}}{\dim U-\dim U_{i-1}},
+         \qquad V_i=\XX U_i.
+\]
+Stop at the whole source. With dimension increments $a_i,b_i$,
+put $\lambda_i=b_i/a_i$. A layer means one strict step of this
+canonical flag. The two quantities of interest are
+\[
+  \Phi_X=\sum_i\sqrt{a_i b_i},\qquad
+  \geo_X=d\prod_i\lambda_i^{a_i/d},\qquad
+             \geo_X\le \Phi_X^2/d\le g_X .
+\]
+The comparisons follow from the weighted geometric, arithmetic
+and quadratic means of $\sqrt{\lambda_i}$. All logs are binary.
+Our question is
+\begin{equation}\tag{F}\label{n37:F}
+                  h\Phi_B^2\Phi_C^2\ \ge\ d^4 .
+\end{equation}
+Several results below give the stronger estimate
+\begin{equation}\tag{G}\label{n37:G}
+                  h\geo_B\geo_C\ \ge\ d^2 .
+\end{equation}
+
+To see the motivation, split $G=EF$ with both dimensions $n$.
+The integral layer estimate of~\cite[Theorem 6]{n37:Layers} gives
+$r_{S_X E}r_{S_X F}\ge\Phi_X^2$. As $r_{BC}=r_{EF}=n^2$,
+\eqref{n37:F} would imply
+\begin{equation}\tag{H}\label{n37:H}
+        r_{ABC}^4\le r_{AD}r_{BC}r_{EF}
+                           r_{ABE}r_{ABF}r_{ACE}r_{ACF}.
+\end{equation}
+The reduction in~\cite{n37:Inv} explains why proving this in the stated
+invertible format would suffice for unrestricted~\eqref{n37:H}.
+No converse from~\eqref{n37:H} to~\eqref{n37:F} is assumed.
+
+\section{The cost of compressing one side}
+
+We recall the tools from~\cite{n37:Comp,n37:Layers} to fix the conventions.
+In particular the multiplicativity below is needed for any
+asymptotic argument. We may work over an infinite algebraic
+extension. For clarity, the canonical dimension sequence is
+unchanged by extension. Indeed the minimum of
+$\dim\XX U-t\dim U$ for rational $t$ determines the lower
+polygon of the flag. One can also see invariance by taking a
+finite extension containing the coordinates of a candidate
+subspace, restricting scalars and using the coordinate
+filtration on the copies of the original space. The objective
+on the restricted space is at least the sum of the objectives
+on its successive coordinate pieces, while restriction multiplies
+the objective by the extension degree.
+
+\begin{lemma}\label{n37:power}
+The slopes are positive and strictly increasing. On grouped
+tensor products the slopes multiply with their source
+multiplicities, and equal products are combined. Both $\Phi_X$
+and $\geo_X$ multiply. For every fixed $\e>0$ on an $m$th power
+there is an input subspace of codimension $o(d^m)$ with output
+dimension at most $(2^\e\geo_X)^m$. It is a sum of tensor products
+of the original flag spaces.
+\end{lemma}
+\begin{proof}
+The image dimension is submodular because images preserve sums
+and the image of an intersection lies in the intersection of
+the images. Subtracting the minimum slope times the dimension
+increment shows that sums of minimizers minimize. Positivity
+starts with the zero common kernel. A subsequent smaller or
+equal slope would contradict minimality or maximality by taking
+a weighted average. Each quotient family expands every subspace
+by at least its slope, by the minimization defining its layer.
+
+An expansion lower bound survives tensoring with an identity.
+Filter the auxiliary space by initial coordinate spans. The
+leading components of each input piece give at least the claimed
+dimension in the corresponding output piece. Applying the
+two families successively therefore multiplies expansion bounds.
+Split the flags and order the product layers by increasing
+slope product. Every layer maps into its own and earlier layers.
+On the diagonal the quotient family spans the indicated output
+and expands by at least the product slope. Grading any input
+subspace gives the resulting lower bound on its image by summing
+over its pieces. Thus the largest first minimizer is the entire
+first group, and induction in the quotient proves the product
+rule. This argument also shows that the lower polygon used
+above has exactly the indicated successive slopes.
+
+In a power choose the initial segment whose average log slope
+is at most $\sum_i(a_i/d)\log\lambda_i+\e$, where the average for
+a word is over its letters. With letter probabilities $a_i/d$,
+the law of large numbers gives the claimed source fraction.
+Each retained slope product is at most $(2^\e\geo_X/d)^m$.
+Sum the output dimensions. The segment is downward closed in
+each coordinate, giving the last assertion.
+\end{proof}
+
+We use two elementary rank estimates. For disjoint groups $L,I,J$
+a map at $L$ of nullity at most $\delta\dim L$ can be chosen with
+\begin{equation}\label{n37:merge}
+       r'_{LIJ}\le r_{LI}r_{LJ}/(\delta\dim L).
+\end{equation}
+Indeed write $\partial_I U$ for the span of contractions by
+$U\subset L^*$ and $I^*$. Minimize
+$\dim\partial_I U-\theta\dim U$ with
+$\theta=r_{LI}/(\delta\dim L)$. Comparison with $L^*$ bounds
+the codimension of a minimizer $U_0$. Accumulate the images of
+$U_0$ under successive basis contractions at $J$. At each step
+let $U$ be the preimage of the previous span. After additionally
+contracting at $I$, the dimension increase is at most
+$\dim\partial_I U_0-\dim\partial_I U\le\theta\dim(U_0/U)$.
+Sum and take a map with dual image $U_0$. We also use
+$r_{P\triangle Q}\le r_P r_Q$ for cuts $P,Q$, the four-site
+rank inequality after grouping the four regions. See
+\cite{n37:Song} for the complex case and~\cite[Corollary 4]{n37:Layers}
+for a field-independent proof.
+
+\begin{theorem}\label{n37:single}
+Over every field,
+\[
+                h\geo_B g_C\ge d^2,\qquad
+                h g_B\geo_C\ge d^2 .
+\]
+In particular one single-layer flag suffices for~\eqref{n37:G},
+regardless of the length of the other flag.
+\end{theorem}
+\begin{proof}
+On $m$ copies merge at $D$ with $A,C$ by~\eqref{n37:merge}, with
+$\delta=1/4$. The $ACD$ rank becomes at most $4(hg_C/s)^m$.
+Then keep the typical input of Lemma~\ref{n37:power} at $AC$.
+This preserves that upper bound. The $BD$ rank is at most
+$(2^\e\geo_B)^m$ since the map at $D$ commutes with the one
+at $AC$. At least $(3/4-o(1))N^m$ of the target rank survives.
+Apply the four-region inequality to $ACD,BD$, take roots, and
+send $\e$ to zero. Exchange $B,C$ for the other inequality.
+\end{proof}
+
+For a numerical version define
+\[
+ \begin{gathered}
+ \alpha_i=a_i/d,\quad \beta_i=b_i/g_X,\quad S=\log(hg_Bg_C/d^2),
+\\[3pt]
+ D_X=\sum_i\alpha_i\log(\alpha_i/\beta_i),\quad
+ J_X=-2\log\sum_i\sqrt{\alpha_i\beta_i}.
+ \end{gathered}
+\]
+Then $\geo_X=g_X2^{-D_X}$ and $\Phi_X^2/d=g_X2^{-J_X}$.
+Theorem~\ref{n37:single} gives $S\ge\max(D_B,D_C)$, while~\eqref{n37:F}
+asks for $S\ge J_B+J_C$. In particular the conjecture holds if
+$J_B+J_C\le\max(D_B,D_C)$. Both sides of this last test
+are explicit for every pair of binary profiles. The next result
+rules out some formal profiles that escape this test altogether.
+
+\section{A rigid corner of the two-layer problem}
+
+\begin{theorem}\label{n37:corner}
+Suppose $n>1$, $d>1$, and a hyperplane of $(AC)^*$ has
+one-dimensional image in $BD$. Then $s=n$, $h=n^2$ and
+the $AB$ to $CD$ family contains an invertible matrix over the
+algebraic closure. Consequently the $C$ flag has only one layer
+and~\eqref{n37:G} holds. The statement is symmetric in $B,C$.
+\end{theorem}
+\begin{proof}
+Let $U\in AC$ span the annihilator of the hyperplane and let
+$v\in BD$ span its image. Every slice has the form
+\[
+                  X\otimes v+U\otimes Y,
+             \qquad X\in AC,\quad Y\in BD.
+\]
+The map $W\to AC/\langle U\rangle$ taking $X$ modulo $U$ is
+onto. Otherwise a nonzero functional on the quotient gives
+a common kernel vector. Projecting the target isomorphism onto
+$(AC/\langle U\rangle)B$ shows that $v:D^*\to B$ is onto.
+Thus $s\ge n$ and $sn-1\le n^2$, forcing $s=n$.
+Normalize $v$ to $I$. The kernel on $W$ is one-dimensional,
+say $\langle U\otimes Z\rangle$. The target isomorphism
+restricted to $D^*$ times this line is injective, so $Z$ is
+invertible.
+
+Choose a slice for which $X$ is invertible, possible because
+any representative can be prescribed by modifying $Y$.
+Orient $X,U$ as maps $A^*\to C$ and $Y,Z$ as maps $B^*\to D$.
+On the opposite flattening the available pencil is
+\[
+                 X\otimes I + U\otimes(Y+tZ).
+\]
+Multiply out the invertible $X$ factor and triangularize
+$X^{-1}U$. For each eigenvalue $\lambda$ the diagonal block
+has determinant $\det(I+\lambda Y+t\lambda Z)$, a nonzero
+polynomial. It is one at $\lambda=0$ and has invertible
+leading matrix otherwise. Thus a generic $t$ works. Replacing
+$X,U$ by their transposes gives the same conclusion for
+$BC$ to $AD$, hence $h=n^2$. An invertible member gives
+expansion at least one on all subspaces, with equality on
+the full space. Apply Theorem~\ref{n37:single}.
+\end{proof}
+
+For example take $s=n=4$, $h=g_B=g_C=16$ and assign to each
+flag the two increments $(15,1),(1,15)$. These numbers pass
+Theorem~\ref{n37:single} since $D_X=(7/8)\log 15<4=S$. Yet
+$2^{-(J_B+J_C)}=(15/64)^2<1/16$, which would violate~\eqref{n37:F}.
+Theorem~\ref{n37:corner} excludes this pair of profiles. This is a
+test of the numerical relaxation only.
+
+\begin{corollary}\label{n37:wider}
+Suppose $s=n$ and a nonzero subspace has image a line on the
+$B$ side. Normalize the line to $I$ as above. For a basis
+$U_1,\ldots,U_k$ of the input annihilator write the slices
+as $X\otimes I+\sum_i U_i\otimes Y_i$. The conclusion about
+the opposite flag holds if all coefficient matrices $Y_i$
+over all slices are simultaneously upper triangular. It also
+holds if all $U_i$ are strictly upper triangular in common
+row and column bases.
+\end{corollary}
+\begin{proof}
+Write $K=\langle U_i\rangle$. The kernel $W_0$ of the quotient
+map has dimension $k$, with $D^*W_0\to KB$ an isomorphism,
+where here $D^*W_0$ denotes the tensor product. In the first
+case, on $W_0$ choose $X=0$. At each diagonal position $j$
+the map $w\mapsto((Y_i(w))_{jj})_i$ is onto the $k$-space
+by block triangularity and invertibility. Thus for each $j$
+the block $X+\sum_i(Y_i)_{jj}U_i$ ranges over all matrices.
+Its determinant is not identically zero, so a single generic
+slice works at every position. In the second case choose
+$X=I$ in the indicated bases. The opposite flattening is
+block triangular with identity diagonal.
+\end{proof}
+
+\section{A simultaneous block estimate}
+
+We now allow any number of layers, and genuinely different
+flags on the two sides. We need a way to control the use of a
+common $D$ space by many different restrictions.
+
+\begin{lemma}\label{n37:thin}
+Given $L_X\subset XD$ of dimensions $v_X>0$ for $X=B,C$ and
+$r=\dim D$, there is a quotient $\pi:D\to D'$ losing at most
+$r/4$ dimensions such that, simultaneously for every $E\subset D'$,
+\[
+         \dim\big((1_X\otimes\pi)L_X\cap XE\big)
+                      \le 8(v_X/r)\dim E .
+\]
+\end{lemma}
+\begin{proof}
+For $J\subset D^*$ let $f_X(J)$ be the dimension of the
+restriction of $L_X$ to $XJ^*$. Minimize
+$\sum_X f_X(J)/v_X-8\dim J/r$. Comparing with $D^*$ gives
+$\codim J\le r/4$. Put $D'=J^*$. Compare $J$ with the
+annihilator of $E$ in $J$. Each dimension drop is nonnegative,
+and the sum of the normalized drops is at most $8\dim E/r$.
+Each drop is exactly the intersection dimension in the claim.
+\end{proof}
+
+Decompose $A^*=\bigoplus_i P_i$ and write $\ell_i=\dim P_i>0$,
+$\tau_i=\ell_i/s$. Let $T_i$ denote restriction of the $A^*$
+input to $P_i$. Write $r_i=r_D(T_i)$, $h_i=r_{AD}(T_i)$,
+where the restricted $A$ factor is $P_i^*$. Put
+\[
+      r_\circ=\prod_i r_i^{\tau_i},\quad
+      h_\circ=\prod_i h_i^{\tau_i},\quad
+      \ell_\circ=\prod_i\ell_i^{\tau_i}.
+\]
+
+\begin{theorem}\label{n37:blocks}
+Suppose every input stage of the $B$ flag is a direct sum
+$\bigoplus_i P_i\otimes C_{i,j}$ with $C_{i,j}\subseteq C^*$.
+Suppose every input stage of the $C$ flag splits as a direct
+sum over the same $P_i$, with arbitrary subspaces of $P_i B^*$.
+Then
+\begin{equation}\label{n37:block}
+       \geo_B\geo_C\ \ge\
+       \frac{d^2}{r_\circ^2}\,\frac{\ell_\circ^2}{h_\circ}.
+\end{equation}
+If also the second flag has product pieces $P_i\otimes B_{i,j}$,
+then
+\begin{equation}\label{n37:blockboth}
+       \geo_B\geo_C\ \ge\
+       \frac{d^2}{r_\circ^2}
+                        \max\{1,\ell_\circ^2/h_\circ\}.
+\end{equation}
+In particular~\eqref{n37:G} holds in each of the following cases.
+\begin{enumerate}
+\item One flag has all stages $A^*\otimes C_j$ or $A^*\otimes B_j$,
+with the other arbitrary.
+\item Both flags split over the same lines of $A^*$ and
+$r_\circ\le\sqrt h$. This includes $h=s^2$ with that splitting.
+\item The first block hypotheses hold and $r_i=\ell_i$ for each $i$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Take typical source spaces on $m$ copies as in Lemma~\ref{n37:power}.
+Let $L_X$ denote the corresponding outputs and $v_X$ their
+dimensions. Apply Lemma~\ref{n37:thin} at $D^m$ with $r=s^m$.
+The resulting target retains rank at least $3N^m/4$.
+
+For a word $w=(i_1,\ldots,i_m)$ write $P_w=\bigotimes_j P_{i_j}$,
+and $\ell_w,r_w,h_w$ for the respective products. The
+typical spaces split over these words, by the final statement
+of Lemma~\ref{n37:power}. In word $w$ they have the form
+$P_w\otimes C_w$ and $J_w\subseteq P_w(B^*)^{\otimes m}$.
+Under word probabilities $\ell_w/s^m$ the means of the relative
+codimensions tend to zero. Also the mean relative target rank
+loss on the row blocks $P_w$ is at most $1/4$, since the sum of
+the block ranks dominates the total rank. Hence there is a word
+with target rank at least $\ell_w n^{2m}/2$ after the quotient,
+both relative codimensions $o(1)$, and
+\[
+ (\ell_w,r_w,h_w)=
+   \big(2^{o(m)}\ell_\circ^m,2^{o(m)}r_\circ^m,2^{o(m)}h_\circ^m\big).
+\]
+Indeed the first condition holds on at least half the mass and
+the others hold with probability tending to one.
+
+Work on this block. Its $D'$ support $E_w$ has dimension at
+most $r_w$. Restrict the input at $C$ to $C_w$. The $BD'$ rank
+is at most $b_w=8v_B r_w/s^m$. The block's corresponding output
+lies both in the projected $L_B$ and in $B^{\otimes m}E_w$.
+Separately, restriction to $J_w$ on $AB$ gives $CD'$ rank
+at most $c_w=8v_C r_w/s^m$ by the same argument. The further
+restriction to $C_w$ cannot increase this second rank.
+
+After the $C_w$ restriction the $AD'$ rank is at most $h_w$.
+Merge at $D'$ with $A,B$ using~\eqref{n37:merge} with allowed
+nullity $\ell_w/8$. This is legitimate since
+$\dim D'\ge3s^m/4$. The $ABD'$ rank becomes at most
+$8h_w b_w/\ell_w$. Now restrict $AB$ to $J_w$, preserving
+this bound and obtaining $CD'$ rank at most $c_w$. The two
+source restrictions cost $o(\ell_w n^{2m})$ target rank. The
+last operation at $D'$ loses at most $\ell_w n^{2m}/8$.
+Using the symmetric difference of $ABD'$ and $CD'$ gives
+\[
+         \ell_w n^{2m}/4 \ \le\ 8h_w b_w c_w/\ell_w .
+\]
+Substitute the bounds, take $m$th roots and let $\e$ decrease
+to zero. This proves~\eqref{n37:block}.
+
+In the second situation $J_w=P_w\otimes B_w$. Simply restrict
+to $B_w,C_w$ with no merge. The two rank bounds $b_w,c_w$
+survive simultaneously. The $BC$ support has dimension at
+least $n^{2m}/4$ by dividing surviving target rank by $\ell_w$.
+It is at most $b_wc_w$ by the four-region inequality.
+Taking roots gives the other bound. For the first application
+take just one block, where $\ell_1=r_1=s$ and $h_1=h$.
+For the last use $h_i\le h$.
+\end{proof}
+
+\section{Exact recursion when the maps split}
+
+For any of our matrix spaces define
+\[
+    F_{\XX}(t)=\min_U\{\dim\XX U+t(d-\dim U)\}
+                       =\sum_i a_i\min(t,\lambda_i).
+\]
+The equality follows by grading $U$ along the filtration and
+using expansion on each quotient. A minimizing prefix takes
+all layers of slope at most $t$.
+
+\begin{theorem}\label{n37:recursion}
+Suppose $A,D$ have corresponding decompositions into blocks of
+sizes $s_i$, with all $AD$ coefficient matrices upper block
+triangular as maps $D^*\to A$. Write $T_i$ for the diagonal
+tensors and $d_i=s_i n$. For each $X=B,C$,
+\[
+     \Phi_X(T)\ge\sum_i\Phi_X(T_i),\qquad
+     \log\frac{\geo_X(T)}{d}
+       \ge \sum_i\frac{d_i}{d}\log\frac{\geo_X(T_i)}{d_i}.
+\]
+Thus~\eqref{n37:F}, respectively~\eqref{n37:G}, passes from the
+diagonal tensors to the original tensor. This can be repeated
+at any depth, interspersed with grouped tensor products.
+\end{theorem}
+\begin{proof}
+The target is block triangular with square diagonal blocks,
+so each $T_i$ has an invertible target. The two families in
+Section 1 are triangular in the reverse orientation on these
+blocks. For any $U$ grade the source along the invariant block
+flag. In the corresponding target pieces its image contains
+the images of the input pieces under the diagonal families.
+This gives $F_{\XX}(t)\ge\sum_i F_{\XX_i}(t)$ even though
+the diagonal maps are parametrized by the same slice space.
+Use
+\[
+ \sqrt{x}=\frac14\int_0^\infty \min(t,x)t^{-3/2}\,dt,\qquad
+ \ln x=\int_0^\infty\big(\min(t,x)-\min(t,1)\big)t^{-2}\,dt
+\]
+to obtain both claims. For~\eqref{n37:F} use Cauchy--Schwarz,
+\[
+  \sqrt{\Phi_B(T)\Phi_C(T)}
+   \ \ge\ \sum_i\sqrt{\Phi_B(T_i)\Phi_C(T_i)}
+   \ \ge\ \sum_i d_i h^{-1/4}=d h^{-1/4},
+\]
+since each diagonal $AD$ rank is at most $h$. For~\eqref{n37:G}
+sum the two log bounds. Tensor products use Lemma~\ref{n37:power}.
+\end{proof}
+
+A consequence is that any failure of~\eqref{n37:F} over an
+algebraically closed field admits a witness with no proper
+nonzero $J\subset D^*$ for which the $AD$ coefficient space
+sends $J$ into a space of dimension $\dim J$. Indeed such an
+inclusion gives two square diagonal blocks, one of which must
+still fail. A smaller image is impossible by invertibility on
+$J\otimes G^*$. In particular $h\le2$ suffices for~\eqref{n37:G}.
+For $s>1$ two spanning matrices have a singular nontrivial
+linear combination over the algebraic closure, by homogeneity
+of the determinant. On a kernel line their joint image has
+dimension one. If there is only one matrix, any line works.
+Repeat and apply Theorem~\ref{n37:recursion}. At $s=1$ the whole
+$BC$ is the slice space, so both flags have a single layer.
+
+\section{A separate entropy test over the complex numbers}
+
+Equip the sites with Hilbert space structures. For a flag on
+$S_X^*$ identify the dual with its conjugate using the inner
+product. Let $P_i$ in $S_X$ and $Q_i$ in $R_X$ denote the
+orthogonal successive differences of the input and output
+flags in this convention. Define the allowed subspace
+\[
+       \mathcal L_X=\bigoplus_{j\le i} P_i\otimes Q_j
+                    \ \subset ABCD
+\]
+in the appropriate site order. Here a projection is identified
+with its range. The slice space $W$ lies in both allowed
+subspaces. Let $H_\rho$ denote von Neumann entropy in bits.
+
+\begin{proposition}\label{n37:ent}
+For a single flag there is the exact formula
+\[
+       2\log\Phi_X=
+       \max_{\rho:\,\operatorname{supp}\rho\subseteq\mathcal L_X}
+                    \big(H_\rho(S_X)+H_\rho(R_X)\big)
+\]
+over density matrices on $ABCD$. Consequently~\eqref{n37:F} holds
+if a single state supported on $\mathcal L_B\cap\mathcal L_C$
+has the sum of the four indicated entropies at least
+$4\log d-\log h$.
+\end{proposition}
+\begin{proof}
+Measuring the two block labels gives a joint distribution on
+$j\le i$ with marginals $u_i,v_j$. Entropy is bounded above
+by that of the state uniform inside each block with the same
+block masses, by averaging over block unitary matrices.
+The classical log-sum inequality with reference probabilities
+$\sqrt{a_i b_i}/\Phi_X$ now gives
+\[
+ H_\rho(S_X)\le\log\Phi_X-\tfrac12\sum_i u_i\log\lambda_i,
+ \qquad
+ H_\rho(R_X)\le\log\Phi_X+\tfrac12\sum_j v_j\log\lambda_j .
+\]
+The slope terms have nonpositive sum. Equality is attained
+by mixing the normalized identities on $P_i\otimes Q_i$
+with the reference probabilities. This assertion is for one
+allowed subspace at a time.
+\end{proof}
+
+\begin{theorem}\label{n37:unit}
+If the target is a scalar multiple of a unitary in some product
+bases of the five sites, then~\eqref{n37:G} holds, with arbitrary flags.
+\end{theorem}
+\begin{proof}
+Use those bases as orthonormal. Normalize the tensor to a unit
+vector and trace out $G$ to obtain $\rho$. Both $ABC$ and $DG$
+marginals of the original pure state are maximally mixed.
+For each flag the input probabilities are $\alpha_i=a_i/d$.
+The output inequality in the preceding proof can be sharpened
+by using reference probabilities $\alpha_i$ directly. Since
+$j\le i$ we get
+\[
+ H_\rho(XD)\le\sum_j v_j\log(b_j/\alpha_j)
+       \le\log d+\sum_i\alpha_i\log\lambda_i=\log\geo_X .
+\]
+Strong subadditivity~\cite{n37:LR} applied twice gives
+\[
+  H_\rho(AD)+H_\rho(BD)+H_\rho(CD)
+   \ \ge\ 2H_\rho(D)+H_\rho(ABCD)
+   \ =\ 2\log d .
+\]
+Use $H_\rho(AD)\le\log h$. A joint basis change on $G$ is
+allowed because it preserves $W$. A joint change on $DG$
+would generally change the two flags and $h$.
+\end{proof}
+
+\section{What happens when a long flag is cut in two}
+
+The distinction between splitting the actual tensor and grouping
+the numbers of a flag is essential. Write
+$L(\alpha,\beta)=\sum_i\sqrt{\alpha_i\beta_i}$.
+For any partition of the layer labels into groups, Cauchy--Schwarz
+shows that the new affinity is at least $L$. On powers an exact
+calculation describes the best binary grouping.
+
+\begin{theorem}\label{n37:binary}
+Take a strictly positive finite pair of profiles $\alpha,\beta$.
+Let $L_m^{(2)}$ be the least affinity after grouping their
+$m$-fold products into two bins. Then
+\[
+  \lim_{m\to\infty}-\frac2m\log L_m^{(2)}
+     =-\log\min_{0\le t\le1}\sum_i\alpha_i^t\beta_i^{1-t}.
+\]
+A threshold in the ordered slopes achieves the same rate. For
+distinct profiles this rate is strictly smaller than
+$-2\log L(\alpha,\beta)$, the rate without grouping.
+\end{theorem}
+\begin{proof}
+Write $p,q$ for the product distributions and $e_m=\sum_w
+\min(p_w,q_w)$. For a binary grouping put $x,y$ for the
+two probabilities of its first bin, swapping distributions so
+$x\ge y$. Its squared affinity is at least
+$xy+(1-x)(1-y)\ge(1-x+y)/2\ge e_m/2$.
+The middle inequality follows on setting $u=1-x,v=y$ and
+using $4uv\le(u+v)^2\le u+v$.
+For the likelihood split $p_w\ge q_w$ we have $1-x+y=e_m$,
+and the squared affinity is at most $2e_m$. This split is
+a slope threshold since $\beta_i/\alpha_i$ is proportional
+to $\lambda_i$.
+
+Let $Z(t)=\sum_i\alpha_i^t\beta_i^{1-t}$. We have
+$e_m\le Z(t)^m$. For distinct profiles a minimizer $t_*$ is
+interior by strict H\"older. Under probabilities proportional
+to $\alpha_i^{t_*}\beta_i^{1-t_*}$ the log likelihood ratio
+has mean zero by differentiation. On a set of probability
+$1-o(1)$ its sum has magnitude at most $m^{2/3}$ by Chebyshev.
+Thus $e_m\ge(1-o(1))Z(t_*)^m 2^{-m^{2/3}}$, proving the limit.
+Finally Cauchy--Schwarz gives
+$Z(1/2)^2\le Z(t_*)Z(1-t_*)<Z(t_*)$. Identical profiles
+give zero rates directly.
+\end{proof}
+
+The obstruction concerns coarsening a power to just two layers.
+A recursive partition into $O(\sqrt m)$ bins of log-slope
+width at most $\sqrt m$ loses only $o(m)$ in log affinity.
+Indeed the log slopes have total range $O(m)$. In each bin,
+the square root of the average slope is at most $2^{\sqrt m/2}$
+times the average square root, with the source weights. Such
+a partition can be formed by a balanced binary tree of depth
+$O(\log m)$. This is an approximation of the numbers. It
+does not produce invertible diagonal tensors at the nodes,
+which is the extra hypothesis needed by Theorem~\ref{n37:recursion}.
+
+\subsection*{A permutation with two active flags}
+Let $n\ge2$, $s=2n$. Index $A,D$ by a bit and an $n$-letter,
+and $G$ by two $n$-letters. Take the permutation from $ABC$
+to $DG$ given by
+\[
+  ((0,i),b,c)\longmapsto ((0,b),(i,c)),\qquad
+  ((1,i),b,c)\longmapsto ((1,c),(i,b)).
+\]
+Here $h=2n^2$. Indeed the bit is preserved, and fixing unequal
+$b,c$ and choosing the second $G$ letter isolates either block's
+matrix units. Each flag has increments
+$(n^2,1),(n^2,n^2)$. For $B$ the bit-zero input maps to a
+single identity line and has zero common kernel there.
+In the bit-one quotient the family contains an isomorphism,
+since it consists of arbitrary matrices on one letter tensored
+with the identity on the other. This proves the slope assertion
+by the same grading argument as in Lemma~\ref{n37:power}. For $C$
+the two bits exchange roles. Thus $\geo_B=\geo_C=2n$, and
+$h\geo_B\geo_C=2d^2$. The two first input spaces occupy disjoint
+$A$ blocks, so pairing the two low layers with each other would
+miss the entire target.
+
+At $n=3$ both flags have source fractions $(1/2,1/2)$ and
+output fractions $(1/10,9/10)$. The full exponent is
+$\log(5/4)$, about $0.322$ bits. The best single binary split
+of powers has exponent about $0.162$ bits by Theorem~\ref{n37:binary}.
+The example obeys~\eqref{n37:G} and illustrates the loss from that
+coarsening operation.
+
+\section{Filtering the shared output}
+
+There is a useful further recursion on $D$ itself. For
+$Z=A,B,C$ let $V_{ZD}$ denote the original support, of dimension
+$g_Z$, with $g_A=h$. Form a new matrix space from $D^*$ into
+$V_{ZD}^*$, with maps
+\[
+        f\longmapsto (z\otimes f)|_{V_{ZD}},\qquad z\in Z^*.
+\]
+Its image on $J\subset D^*$ has dimension $f_Z(J)$ equal
+to the rank of the $ZD$ support after restriction to $J$,
+by transposition. Its common kernel is zero. Let $c_i,e_i$
+denote its canonical dimension increments and put
+\[
+       Q_Z=s\prod_i(e_i/c_i)^{c_i/s},\qquad
+       m_Z=\max_i e_i/c_i.
+\]
+
+\begin{theorem}\label{n37:central}
+For either $(X,Y)=(B,C)$ or $(C,B)$ one has
+\begin{equation}\label{n37:second}
+            \geo_X Q_A Q_Y\ge d^2 .
+\end{equation}
+For any $a$-dimensional input on the $X$ side of Section 1
+with output dimension $b$,
+\begin{equation}\label{n37:prefix}
+     an\le b\, r_{XG}\le
+       b\min\{hn,g_Ys,m_A g_Y,m_Y h\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take typical source spaces at $D$ on $m$ copies for both new
+families $A,Y$. Their intersection still has relative dimension
+$1-o(1)$. Restrict $D$ there, so the two remaining ranks are
+bounded by $(2^\e Q_A)^m$ and $(2^\e Q_Y)^m$. Merge them
+on this restricted $D$ with $\delta=1/4$ as in
+Theorem~\ref{n37:single}. The $AYD$ rank is at most
+$(4+o(1))(2^{2\e}Q_A Q_Y/s)^m$. Now keep the typical input
+at $AY$ for the $X$ family. As before this preserves the
+$AYD$ estimate while giving $XD$ rank at most
+$(2^\e\geo_X)^m$. The symmetric difference is $ABC$ and
+at least $(3/4-o(1))N^m$ of target rank survives. Taking roots
+proves~\eqref{n37:second}.
+
+For~\eqref{n37:prefix}, restrict the original input at $AY$ to
+the chosen subspace. The new $DG$ rank is $an$ by invertibility.
+The $XD$ rank is now $b$ and $XG$ rank did not increase.
+Apply the symmetric difference inequality. The original $XG$
+rank equals the $AYD$ rank, at most both $hn$ and $g_Ys$ by
+containment. Finally grading $J$ shows that
+\[
+         g_Z-f_Z(J)\le m_Z(s-\dim J).
+\]
+Thus in the transport proof of~\eqref{n37:merge} we may use all
+of $D^*$ and $\theta=m_Z$ without losing any dimension,
+since precisely this difference inequality is used there.
+Take $Z=A$ or $Y$ to get the last two bounds.
+\end{proof}
+
+\begin{proposition}\label{n37:swap}
+Suppose $s=n$ and an $a$-dimensional input on the $B$ side
+has image dimension two, with $a>n(n-1)$. Then
+$h\ge a$ and $g_C\ge a$.
+\end{proposition}
+\begin{proof}
+Restrict to that input. A basis of its $BD$ support gives two
+matrices $M,N:B^*\to D$. The pencil must contain an invertible
+matrix over the algebraic closure. Otherwise, solving over the
+rational function field and clearing denominators gives a
+nonzero polynomial vector $u(t)$ killed by $M+tN$. Remove any
+common power of $t$ so $u(0)\ne0$. The span $J$ of its
+coefficients satisfies $MJ=NJ$ by the coefficient equations,
+and $M$ has a nonzero kernel on $J$. Thus the target
+is injective on an input of dimension $a\dim J$ mapping
+into a space of dimension at most $n^2(\dim J-1)$, impossible.
+
+Normalize the pencil to $I,L$. In the restricted tensor,
+exchanging $B,D$ replaces $L$ by its transpose, similar to $L$
+by reversing each Jordan block. This exchange therefore preserves
+the flattening rank between the restricted input together with
+$B$ and the complementary $DG$. Consequently the restricted
+$BG$ rank also equals $an$. Use~\eqref{n37:prefix} and $s=n$.
+\end{proof}
+
+\section{All flags through source dimension eleven}
+
+\begin{theorem}\label{n37:small}
+In the invertible format of Section 1,~\eqref{n37:F} holds over
+every field for $d=sn\le11$, with any number of layers.
+\end{theorem}
+\begin{proof}
+If $s=1$ use Section 5. If $n=1$ both families contain an
+isomorphism. We can take $s,n\ge2$, with $h\ge3$ by the
+triangular recursion. Put $j=g_B$, $k=g_C$.
+The following is the complete finite part of the proof.
+The program \texttt{profiles.py} uses integers and fractions,
+and \texttt{recheck.py} performs a second enumeration using
+ordered compositions.
+\begin{enumerate}
+\item Form every list of positive pairs $(a_i,b_i)$ of length
+at least two, with $\sum a_i=d$, $\sum b_i\le d$ and strictly
+increasing ratios $b_i/a_i$. Require
+$\max(a_i,b_i)\le n^2\min(a_i,b_i)$ since at most $n^2$
+maps span a quotient family with full output and zero common
+kernel. Require $b_1s\ge n$ by full $X$ support on any nonzero
+input restriction. Exclude $(a_1,b_1)=(d-1,1)$ by
+Theorem~\ref{n37:corner}. Single-layer flags were already treated.
+\item For each unordered pair of lists with repetition and
+$3\le h\le s^2$ use the first two upper bounds in~\eqref{n37:prefix}
+on both first layers and both inequalities of
+Theorem~\ref{n37:single}. Discard cases where~\eqref{n37:F} follows
+after rounding each radical in $\Phi_X$ down to a multiple
+of $10^{-12}$ by integer square root. This can only enlarge
+the remaining list.
+\item For $Z=A,B,C$ take all positive lists $(c_i,e_i)$
+with sums $s,g_Z$, strictly increasing slopes and
+$e_i\le\max(s,n)c_i$. This last restriction follows by counting
+the maps generating each quotient family. Keep the case if
+some common choice of the three lists satisfies~\eqref{n37:second}
+in both directions and the remaining bounds of~\eqref{n37:prefix}
+at both first layers. Test rate inequalities to the power $d$,
+using that $s$ divides $d$.
+\end{enumerate}
+Here are the counts. The last two rows count unordered pairs
+with $h$, before and after step 3.
+\[
+\begin{array}{c|rrrrrrrr}
+(s,n)&(2,2)&(2,3)&(3,2)&(2,4)&(4,2)&(3,3)&(2,5)&(5,2)\\ \midrule
+\text{lists}&5&21&52&111&223&593&211&857\\
+\text{before}&0&0&0&0&4&47&10&63\\
+\text{after}&0&0&0&0&0&4&0&0
+\end{array}
+\]
+In all four cases $s=n=3$ and each list has increments
+$(8,2),(1,r)$. The remaining $(h,r_B',r_C')$, where the
+primes denote the two values of $r$, are
+\[
+       (4,5,5),\quad (4,5,6),\quad (5,4,4),\quad (6,3,3).
+\]
+Proposition~\ref{n37:swap} forces $h\ge8$ in every case, a
+contradiction.
+\end{proof}
+
+For example $s=2,n=5$ has target rank $50$. This conclusion
+uses invertibility in the stated dimensions. It does not
+establish~\eqref{n37:H} for arbitrary tensors of rank up to $50$.
+
+\section{Large first layers without a common decomposition}
+
+There is another two-layer regime with no dimension cap. Here
+we do not require the flags to split over $A$. Take a nonzero
+first stage of each flag, of codimension $k_X<n$ in its source
+and of output dimension $b_X$. Define the normalized contribution
+of the remaining layers by
+\[
+              t_X=d^{-1/2}\sum_{i\ge2}\sqrt{a_{X,i}b_{X,i}} .
+\]
+
+\begin{theorem}\label{n37:fibres}
+The two first stages satisfy
+$b_B b_C\ge(n-k_B)(n-k_C)$. More generally
+\[
+ \sqrt{\Phi_B\Phi_C/d}\ \ge \big[(1-k_B/d)(1-k_C/d)(n-k_B)(n-k_C)\big]^{1/4}
+                  +\sqrt{t_B t_C}.
+\]
+Thus~\eqref{n37:F} holds if the right hand side is at least
+$\sqrt{d}/h^{1/4}$. In particular it holds in all dimensions
+under the following three assumptions.
+\begin{enumerate}
+\item $h=s^2$ and both flags have two layers.
+\item $k_B=k_C=k\le n/4$.
+\item the output dimension of each second layer is at least $d/4$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Fix any nonzero $a\in A^*$. The $c\in C^*$ for which $a\otimes c$
+belongs to the first $B$ stage form a subspace of dimension
+at least $n-k_B$. Similarly obtain a subspace of $B^*$ of
+dimension at least $n-k_C$. Restrict the target to the line
+through $a$ and these two subspaces. The $BC$ rank is at least
+$(n-k_B)(n-k_C)$ by invertibility. The $BD$ and $CD$ ranks
+are at most $b_B,b_C$, respectively. Apply the symmetric
+difference inequality. Now use
+$\Phi_X/\sqrt d=\sqrt{(1-k_X/d)b_X}+t_X$ and
+Cauchy--Schwarz on the two pairs of contributions.
+
+For the stated two-layer case $t_X\ge\sqrt k/2$. The lower
+bound is at least
+\[
+    \sqrt{(1-k/d)(n-k)}+\sqrt k/2
+    \ \ge\ \sqrt n-k/\sqrt n+\sqrt k/2
+    \ \ge\ \sqrt n .
+\]
+This is precisely the required threshold when $h=s^2$.
+\end{proof}
+
+When $k>1$ the displayed bound with $t_X$ applies to any number
+of layers. Treating their sum as a single rectangle could increase
+the estimate without justification.
+
+
+\section{Scope and remaining problem}
+
+The results leave a specific test. For two layers let $x_X$
+and $y_X$ be the fractions of the input and output occupied
+by the first layer. Then $0<y_X<x_X<1$. A counterexample
+would require
+\[
+       \max(D_B,D_C)\ \le\ S\ <\ J_B+J_C,\qquad
+       J_X=-2\log\big(\sqrt{x_Xy_X}
+                     +\sqrt{(1-x_X)(1-y_X)}\big).
+\]
+It must also evade the compatibility and rigidity results above.
+The missing argument must use that the two pairs of spaces
+arise from one $W$ with $D^*\otimes W\to ABC$ invertible.
+The formal profiles in Section 3 show why the individual estimates alone cannot suffice. A triangular splitting
+gives such an argument recursively, but the canonical flags
+live on $AC$ and $AB$, so their successive quotients need not
+be square blocks at $AD$. Neither the unrestricted two-layer
+case nor the general conjecture is settled here.
+
+This AI-assisted draft has no proof-assistant certification or
+independent referee review. The accompanying code tests finite
+examples, arithmetic identities and the asymptotic calculation.
+No priority claim is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\raggedright
+\bibitem{n37:Song} Z.~Song, L.~Chen, Y.~Sun and M.~Hu,
+\emph{A complete picture of the four-party linear inequalities in
+terms of the 0-entropy},
+\href{https://arxiv.org/abs/2105.07679}{arXiv:2105.07679}.
+\bibitem{n37:LR} E.~H.~Lieb and M.~B.~Ruskai, \emph{A fundamental
+property of quantum-mechanical entropy}, Phys. Rev. Lett.
+\textbf{30} (1973), 434--436.
+\href{https://doi.org/10.1103/PhysRevLett.30.434}{doi:10.1103/PhysRevLett.30.434}.
+\bibitem{n37:Inv} \emph{Invertible witnesses for tensor rank inequalities},
+research note 34, December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/83da573f52244b047c774b0632ed59b00546fcb6/papers/recursive-atg/Invertible.pdf}{\texttt{mathslop}}.
+\bibitem{n37:Comp} \emph{Compatible projections in the six-party rank problem},
+research note 35, December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/dbac35d39a6a0f6bf2d23d80ad07d8f5023195e4/papers/recursive-atg/Compatible.pdf}{\texttt{mathslop}}.
+\bibitem{n37:Layers} \emph{A seven-term flattening inequality at small
+target rank}, research note 36, December 2026,
+\href{https://github.com/jacobalansussman/mathslop/blob/51c7dde42da6a43f13de4bbeca8434f2f94b77a7/papers/recursive-atg/Layers.pdf}{\texttt{mathslop}}.
+\end{thebibliography}
+
+\clearpage
+\endgroup
+\ifdefined\CollectedNotes\expandafter\endinput\fi
+\end{document}

@@ -1,5 +1,7 @@
 # Recursive arithmetic tensor geometry
 
+**Six-party Schmidt ranks** · [Collected edition and individual papers](schmidt/) · [PDF](schmidt/Schmidt-ranks.pdf) · [LaTeX source](schmidt/Schmidt-ranks-source.zip). Notes 30–54 address the seven-term inequality. The unrestricted exponent-four case remains open in these drafts.
+
 These notes explore when many local parity checks can be replaced by a short, deterministic proof. Start with the latest note for the current results or follow the development in order. Each archive contains the finite checks for its PDF and a README with instructions.
 
 **Status** — AI-assisted mathematical drafts, 21 December 2026. Please treat the general arguments as open for review. The examples do not establish an unrestricted complexity class collapse.

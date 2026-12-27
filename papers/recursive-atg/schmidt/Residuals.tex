@@ -1,0 +1,520 @@
+% Recursive ATG, Note 47. Run pdflatex three times in this directory.
+% This paper also compiles as part of Schmidt-ranks.tex.
+\ifdefined\CollectedNotes
+\else
+  \documentclass[11pt,reqno]{amsart}
+  \usepackage{schmidtnotes}
+  \hypersetup{pdftitle={Residual slices and symmetry in the six-party Schmidt-rank problem}}
+  \hypersetup{pdfkeywords={Schmidt rank, tensor flattenings, subspace expansion, filtrations}}
+  \begin{document}
+\fi
+\begingroup
+\newcommand{\dd}{\dim}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Vh}{\widehat V}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\NN}{\mathcal N}
+
+\NoteTitle{47}{Residual slices and symmetry}
+  {Residual slices and symmetry in the six-party Schmidt-rank problem}
+  {Residual slices and symmetry in the\\six-party Schmidt-rank problem}
+  {December 26, 2026}
+
+\begin{NoteAbstract}
+We bound the dimension required to realize two overlapping descriptions of the same
+tensor. Filtering the kernel of the first description gives a cost for each remaining slice.
+The second description supplies lower bounds on the number of slices still visible after
+every quotient. This excludes the dimension-nine data of Note 46 and a family with
+strict endpoint slack. In an invertible format we prove the seven-term inequality for
+arbitrary flag lengths under full distinguished support, irreducibility and a bound on a product of two normalized ranks,
+with no dimension cap. We also prove it through distinguished dimension nine under
+irreducibility and full distinguished support, using an exact rational certificate
+for unequal profiles.
+The unrestricted exponent remains open.
+\end{NoteAbstract}
+
+\section{The problem and results}
+Let $T$ be a nonzero tensor on six finite-dimensional spaces $A,B,C,D,E,F$
+over a field. We omit tensor product signs. Let $r_I$ be the matrix rank across
+$I$ and its complement. We study
+\begin{equation}\tag{H}\label{n47:H}
+ r_{ABC}^4\le r_{AD}r_{BC}r_{EF}r_{ABE}r_{ABF}r_{ACE}r_{ACF}.
+\end{equation}
+Cohen describes the five-party log-rank cone over the complex numbers \cite{n47:Cohen}.
+The reduction in \cite{n47:Three} motivates this six-party question. Neither that
+reduction nor a passage from arbitrary tensors to invertible ones is used below.
+
+Except in the general residual estimate, assume
+\begin{equation}\label{n47:iso}
+ T:(ABC)^*\overset{\sim}{\longrightarrow}DG,\quad
+ G=EF,\quad \dd A=\dd D=s,\quad \dd B=b,\quad \dd C=c,\quad \dd G=bc .
+\end{equation}
+Contractions by $g\in G^*$ give families
+$\cB:(AC)^*\to BD$ and $\cC:(AB)^*\to CD$.
+Set
+\[
+ g_B=r_{BD}/b,\qquad g_C=r_{CD}/c,\qquad M=g_Bg_C,\qquad h=r_{AD}.
+\]
+A group of changes of basis on $A,B,C,D,G$ preserving the line of $T$ is called
+a symmetry group here. It may act jointly on $G$. We require irreducibility of
+its representations on $B,C,D,G$ individually. This concerns invariant
+subspaces. Equality of ranks under permutations alone does not imply it.
+\begin{theorem}\label{n47:main}
+Under \eqref{n47:iso} and this irreducibility hypothesis, \eqref{n47:H} holds in each of
+the following cases.
+\begin{enumerate}
+\item $h=s^2$ and $M\le25/2$, for any $s,b,c$.
+\item $h=s^2$ and $s\le9$, allowing different profiles on the two sides.
+\end{enumerate}
+Neither case restricts the number of layers. More generally, with $z=1/M$,
+\eqref{n47:H} holds if
+\begin{equation}\label{n47:test}
+ \frac{h}{s^2}\,z\left(1-z+\sqrt{1-z+z^2}\right)^4\ge1.
+\end{equation}
+\end{theorem}
+The proof uses irreducibility to control the maps induced on successive quotients.
+Theorem~\ref{n47:cost} is a separate estimate without any symmetry assumption.
+Section~\ref{n47:data} applies it and gives numerical data that still escape the tests.
+
+\section{Rank bounds and filtrations}
+For a family $X:P^*\to Q$ write $XU$ for the span of the images of $U$.
+Start at $U_0=0$ and take the largest extension $U_i$ of $U_{i-1}$ minimizing
+the positive-denominator ratio
+\[
+ \lambda_i=\frac{\dd XU_i-\dd XU_{i-1}}{\dd U_i-\dd U_{i-1}}.
+\]
+The numerator as a function of the extension is submodular, since the image
+preserves sums and takes intersections into intersections. After subtracting the
+minimum times the denominator its zeros are closed under sums. This proves
+existence and uniqueness. Consecutive ratios increase strictly by taking their
+weighted average and using maximality. The quotient family between successive
+layers expands every subspace by at least $\lambda_i$, by the same minimization.
+For our two families there is no common kernel, by \eqref{n47:iso}.
+For $\cB$ normalize the consecutive input and image increments by $sc$ and
+$b$ respectively, giving pairs $(x_i,\beta_i)$. Define
+\[
+ L_B=\sum_i\sqrt{x_i\beta_i},\qquad \sum_i x_i=1,\quad
+ \sum_i\beta_i=g_B .
+\]
+Exchange $B,C$ for $(y_j,\gamma_j)$ and $L_C$. 
+We give the rank arguments behind the transfer in \cite{n47:Lifts} for completeness.
+
+\begin{lemma}\label{n47:four}
+For a four-site tensor on $PQEF$,
+$r_{PQ}\le r_{PE}r_{PF}$. If its $EF$ slices expand every subspace of $P^*$
+by at least $\lambda$, then $r_{PE}r_{PF}\ge\lambda(\dd P)^2$.
+\end{lemma}
+\begin{proof}
+Put $n=\dd P$. For $H\subset P^*$ let $f(H)$ count the dimension after
+contracting by $H$ and $E^*$. Minimize $f(H)-2r_{PE}\dd H/n$ at $H_0$.
+For a nonzero tensor, comparison with $P^*$ gives $\dd H_0\ge n/2$.
+Collect the images of $H_0$ under successive basis contractions at $F$ into
+$QE$. If $H\subset H_0$ is the preimage of the preceding span under the
+current map, the increment is $\dd H_0-\dd H$. Contracting also at $E$ gives
+increment at most $f(H_0)-f(H)$, since all contractions from $H$ are old.
+Thus the final dimension is at most $2r_{PE}r_{PF}/n$. Expansion gives a
+lower bound $\lambda n/2$. Expansion factors multiply on independent tensor
+products. Indeed tensoring with the identity preserves a lower expansion
+bound by grading along the auxiliary basis and adding leading dimensions.
+Then apply the families on separate factors successively. Taking powers and
+roots removes the factor four.
+
+For the first assertion pass to an infinite extension, preserving ranks. A
+subspace of $PQ$ of dimension $m$ projects by separate maps onto a full
+product of dimension at least $m/(2(1+\lfloor\log_2 m\rfloor))$.
+Order the $P$ coordinates. The spaces of possible leading $Q$ coefficients
+at these coordinates have dimensions summing to $m$. Some dyadic class
+$[q,2q)$ contains $l$ of these spaces with $lq$ at least the stated bound.
+Keep those $l$ coordinates. A common projection to dimension $q$ is onto on
+all selected spaces, by the product of the witnessing nonzero minors.
+Prescribe the retained coordinates in order, correcting by vectors vanishing
+on earlier ones. Apply this to the $PQ$ support on a tensor power.
+On the projected tensor every nonzero input subspace has the full $Q$
+image, so the second assertion bounds the product of the two new dimensions
+by the two crossing ranks multiplied together. The projections cannot
+increase either rank. Take roots and pass to the limit.
+\end{proof}
+
+\begin{lemma}\label{n47:transfer}
+In \eqref{n47:iso}, $r_{ACE}r_{ACF}\ge sbc L_B^2$ and
+$r_{ABE}r_{ABF}\ge sbc L_C^2$. Hence $h L_B^2 L_C^2\ge s^2$
+suffices for \eqref{n47:H}. Every $\cB$ prefix of normalized size $x$ with
+normalized output $\beta$ obeys $x\le\beta g_C$. The exchanged assertion
+also holds. In particular $M\ge1$.
+\end{lemma}
+\begin{proof}
+View the first family as slices on $P=AC$, $Q=BD$.
+In the $PE$ flattening, layer $i$ of the input tensored with $E^*$ maps into
+image layer $i$ and earlier layers tensored with $F$. The diagonal ranks sum
+to at most the whole rank by block triangularity. The same holds with $E,F$
+exchanged. On each diagonal block Lemma~\ref{n47:four} gives product at least
+$(sc x_i)(b\beta_i)$. Apply Cauchy--Schwarz to the two lists of ranks.
+Now $r_{BC}=r_{EF}=bc$ and $r_{ABC}=sbc$.
+For any $U\subset(AC)^*$ restrict $T$ to $U B^*$. The rank is $sbc x$.
+On $U^*, B,D,G$ the ranks at $BD$ and $U^*D$ are at most $b\beta$ and
+$s c g_C$ respectively. The latter support comes by restricting the original
+$ACD$ support inside $A\,\cC((AB)^*)$. Use Lemma~\ref{n47:four} and divide.
+\end{proof}
+
+\section{Filtering the residual on the shared factor}
+If $K\subset AC$ and $Z\subset XC$ are subspaces, their extensions
+$KX$ and $AZ$ meet in $AXC$. The following estimate accounts for information
+lost at each quotient of $C$. All dimensions here are unnormalized.
+\begin{theorem}\label{n47:cost}
+Let $k=\dd K>0$, $c=\dd C$, $s=\dd A$, and $S\subset KX\cap AZ$.
+For $C_0\subset C$ let $e(C_0)$ be the dimension of the projection of $S$
+modulo $AXC_0$. Suppose a piecewise linear nonincreasing function
+$F:[0,c]\to\mathbb R_{\ge0}$ has $F(c)=0$ and
+$e(C_0)\ge F(\dd C_0)$ for every $C_0$. Then
+\begin{equation}\label{n47:general}
+ \dd Z\ \ge\ \frac{\dd S-F(0)}s+
+    \frac1k\left(\int_0^c\sqrt{-F'(t)}\,dt\right)^2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The function $f(C_0)=\dd(K\cap AC_0)$ is supermodular. From zero repeatedly
+take the largest extension maximizing the incremental slope of $f$.
+The same argument as in Section 2 with signs reversed gives a flag
+$0=C_0\subsetneq\cdots\subsetneq C_m=C$, dimensions $d_i$ and decreasing
+slopes $s\ge l_1>\cdots>l_m\ge0$. Put $n_i=d_i-d_{i-1}$.
+On $D_i=C_i/C_{i-1}$ the graded part $K_i$ satisfies
+$\dd(K_i\cap AJ)\le l_i\dd J$ for all $J\subset D_i$. Indeed take the
+preimage of $J$ in $C_i$ and use the maximizing property.
+
+Grade $Z,S$ by the same flag, obtaining pieces of dimensions $z_i,e_i$.
+The graded piece of $S$ lies in $K_iX\cap AZ_i$. To see the first inclusion,
+intersect $KX$ with $AXC_i$ before projecting, which commutes with the free
+factor $X$. The second follows in the same way. Filter $Z_i\subset XD_i$
+along a basis of $X$. Its leading coefficient spaces $J$ have dimensions
+summing to $z_i$. The corresponding leading coefficients of the piece of $S$
+belong to $K_i\cap AJ$. Thus
+\[
+ e_i\le l_i z_i,\qquad \sum_{j>i}e_j=e(C_i)\ge F(d_i).
+\]
+Put $f_i=F(d_{i-1})-F(d_i)$. A zero slope occurs only last, and there both
+$e_i,f_i$ vanish. Omit that index. The weights $1/l_i-1/s$ are nonnegative
+and increasing. Summation by parts on the tail inequalities now gives
+\[
+ \dd Z\ge \sum_i e_i/l_i\ge
+ \frac{\dd S-F(0)}s+\sum_i f_i/l_i
+ \ge\frac{\dd S-F(0)}s+
+ \frac{(\sum_i\sqrt{n_i f_i})^2}{\sum_i n_i l_i}.
+\]
+The denominator is $k$. Cauchy--Schwarz on each interval bounds the
+integral in \eqref{n47:general} by $\sum_i\sqrt{n_i f_i}$.
+\end{proof}
+
+\subsection*{Application to both descriptions}
+Return to \eqref{n47:iso}. Take any $U\subsetneq(AC)^*$ and $W\subset(AB)^*$.
+Use
+\[
+ x=\frac{\dd U}{sc},\quad y=\frac{\dd W}{sb},\quad
+ V_B=\cB U,\quad V_C=\cC W,\quad
+ \beta=\frac{\dd V_B}b,\quad\gamma=\frac{\dd V_C}c,\quad
+ \alpha=s(1-x).
+\]
+Use hats for full images. Let $R$ be the actual $BCD$ support of $T$.
+Alternatively any intermediate space in the following inclusions works
+as $R$,
+\[
+ \operatorname{supp}_{BCD} T\subseteq R\subseteq
+       (\Vh_B C)\cap (B\Vh_C),\qquad r=\dd R/(bc).
+\]
+Set $X=\Vh_B/V_B$, $Z=\im(R\to XC)$ and $K=U^\perp\subset AC$.
+Project the $G^*$ slices of $T$ into $AXC$ and call their span $S$.
+They kill $U$ after projection, so $S\subset KX\cap AZ$. Also
+\begin{equation}\label{n47:hidden}
+ \dd R\ge\dd Z+(bc-\dd S)/s.
+\end{equation}
+Indeed the original slice map is injective and slices lost by projection
+belong to $A\ker(R\to Z)$.
+
+\begin{corollary}\label{n47:res}
+For $y>0$ put $Y=(y-\beta\gamma)_+$. Then
+\begin{equation}\label{n47:scalar}
+ \boxed{\displaystyle r\ \ge\ \frac{1-Y}s+\frac{Y^2}{\alpha y}.}
+\end{equation}
+One can use all opposite prefixes simultaneously. Let
+$H(w)=\max_W\{y(1-w)-\beta\gamma\}$ on $[0,1]$, including $W=0$. Then
+\begin{equation}\label{n47:integral}
+ r\ge\frac{1-H(0)}s+
+         \frac1\alpha\left(\int_0^1\sqrt{-H'(w)}\,dw\right)^2.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Fix $C_0$ of dimension $cw$ and let $J\subset G^*$ be the kernel of the
+map to the projected slices modulo $AXC_0$. Its codimension is $e(C_0)$.
+Restrict the input to $W C_0^\perp$ and project $G$ to $J^*$.
+The rank is at least $sbc\,y(1-w)-s e(C_0)$ by injectivity before projection.
+In the resulting four-site tensor the support at $W^* D$ has dimension
+at most $sb\beta$. Indeed for these slices the restriction to $C_0^\perp$
+takes values in $A V_B$ before restricting at $W$. The support at
+$(C/C_0)D$ has dimension at most $c\gamma$ from the other description.
+Lemma~\ref{n47:four} yields
+\[
+ e(C_0)\ge bc\,[y(1-w)-\beta\gamma].
+\]
+Use $F(t)=bc\,H(t/c)$ in Theorem~\ref{n47:cost}, add \eqref{n47:hidden} and divide
+by $bc$. Only finitely many dimension pairs enter $H$. For $\beta>0$ the
+maxima occur at flag prefixes by grading a subspace in the expanding
+quotients of Section 2. The optimum includes precisely the layers with
+positive $y_j(1-w)-\beta\gamma_j$, with ties optional. The case $\beta=0$
+is immediate. With just $W$ and zero, the integral is $Y/\sqrt y$.
+\end{proof}
+
+The scalar bound can be sharp with two nonzero summands. Take $c=s$ and
+the permutation $(a,b',c')\mapsto(c',a,b')$ into $D,E,F$.
+For $U=A^*C_1$ with $0<\dd C_1<s$ and $W=(AB)^*$, we have
+$\beta=\dd C_1$, $\gamma=1/s$, $Y=1-x$, $r=1/s$ for the actual support.
+The $CD$ factor is a single entangled pair and the $B$ support is full.
+Both terms of \eqref{n47:scalar} are necessary for equality.
+
+\section{Symmetry on the quotient maps}
+For $V\subset XD$ call $V$ balanced at $D$ if
+$\dd(V\cap XJ)\le (\dd V/\dd D)\dd J$ for all $J\subset D$.
+If $V$ is invariant and $D$ irreducible, it is balanced. The largest first
+maximizer of the supermodular flag in Theorem~\ref{n47:cost} is invariant by
+uniqueness, so it must be all of $D$. The same proof works at $C$.
+In particular, for $V\subset XD$ balanced at $D$ and $V'\subset YD$,
+\begin{equation}\label{n47:balanced}
+ \dd(VY\cap XV')\le \dd V\dd V'/\dd D .
+\end{equation}
+This is the leading coefficient argument in Theorem~\ref{n47:cost} with one
+layer, after relabeling.
+
+\begin{lemma}\label{n47:last}
+Under the irreducibility hypotheses of Theorem~\ref{n47:main}, every diagonal
+layer obeys $s x_i\beta_i\ge1$ and $s y_j\gamma_j\ge1$.
+The last input fraction of each flag is at least $1/M$.
+\end{lemma}
+\begin{proof}
+All flag terms and their images are invariant by uniqueness, so the maps
+from $G^*$ into the spaces of diagonal blocks have invariant kernels.
+The maps are nonzero by the positive slopes. Irreducibility of the dual
+forces injectivity, even if the line of $T$ transforms by a character.
+Counting entries gives $bc\le sc x_i\, b\beta_i$ and its exchange.
+
+Take $U$ just before the last layer, of residual fraction $u=1-x$.
+The projection defining $S$ retains the last block, whence $\dd S=bc$.
+The annihilator $K$ is balanced at $C$, so \eqref{n47:balanced} gives
+$bc\le su\dd Z\le su\dd R$. Balance at $D$ gives
+$\dd R\le bc M/s$ by the other application of \eqref{n47:balanced}.
+Thus $uM\ge1$. Exchange $B,C$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{n47:main} up to the two-layer case]
+By Lemma~\ref{n47:transfer} and increasing slopes, every slope
+$\beta_i/x_i$ is at least $1/g_C$. Normalize by $g_B$ so the slopes now
+have mean one and minimum at least $z=1/M$. Write the normalized slopes
+as $z+v_i$ with $v_i\ge0$. Let $u$ be the last input fraction. Then
+\[
+ \frac{L_B}{\sqrt{g_B}}=\sum x_i\sqrt{z+v_i}
+ \ge (1-u)\sqrt z+\sqrt{u(1-z+uz)} .
+\]
+Indeed $v_i\le v_{\rm last}\le (1-z)/u$, and the chord between the two
+endpoints minorizes the square root. The case $z=1$ follows directly.
+The right side increases with $u$, since the derivative of
+$\sqrt{u(1-z+uz)}$ is at least $\sqrt z$ by squaring. Use $u\ge z$
+on each side to obtain
+\[
+ L_B L_C\ge \sqrt z\, (1-z+\sqrt{1-z+z^2})^2.
+\]
+This proves \eqref{n47:test}. When $2/25\le z\le1$ this last lower bound is at
+least one. With $t=z^{1/4}$ the equivalent polynomial test after squaring is
+$t^6-2t^5+2t-1\ge0$. The polynomial is concave on $[0,1]$, positive at
+$5317/10000$ and zero at one. The fourth power of the rational endpoint
+is below $2/25$.
+
+For the second case, assume $M>25/2$. Then $s\ge4$ as $M\le s^2$.
+If one flag has only one layer, say the first, then $L_B=\sqrt{g_B}$
+and every slope of the second is at least $1/g_B$, as required.
+If both have at least three layers then Lemma~\ref{n47:last} gives
+$L_B L_C\ge 9/s\ge1$. It remains to handle a two-layer flag against
+an arbitrary flag. The following certificate completes this step.
+\end{proof}
+
+\subsection*{Comparing unequal profiles}
+Suppose the $\cC$ flag has two layers. Let $v$ be its last input fraction
+and $y=1-v$, $\gamma$ its first input and output. Put
+\[
+ w=\frac{y}{\gamma g_B},\qquad
+ Q=\sqrt{g_B}\,L_C=\frac{1-v}{\sqrt w}+
+         \sqrt{v(1/z-(1-v)/w)}.
+\]
+Here $z\le v,w\le1$ by Lemmas~\ref{n47:transfer} and~\ref{n47:last} and
+$\gamma/y\le g_C$. The expression for $Q$ decreases in $z,w$ and
+increases in $v$. Indeed $Q\sqrt z=(1-v)\sqrt a+\sqrt{v(1-a+av)}$
+with $a=z/w\le1$. This increases in $a$ by differentiation, and in $v$
+by the derivative argument above. Monotonicity in $z$ uses $Q$ directly.
+
+Let $P(x)$ interpolate the $\cB$ flag points $(x,\beta/g_B)$, with
+$x,\beta$ cumulative. It is convex, starts at zero, ends at one, and
+$P(x)\ge zx$. We need
+\[
+ Q\,I(P)\ge1,\qquad I(P)=\int_0^1\sqrt{P'(x)}\,dx=L_B/\sqrt{g_B}.
+\]
+If a convex increasing polygon $J$ with the same endpoints lies under
+$P$, then $I(J)\le I(P)$. In fact on the common subdivision, the tangent
+bound for the square root at each slope of $P$ bounds $I(J)-I(P)$ by
+the sum of the increments of $J-P$ weighted by $1/(2\sqrt{P'})$.
+The weights decrease, so summation by parts proves the claim.
+
+Use $S=5$ for $s=4,5$ and $S=9$ for $6\le s\le9$. For $km\le s$ put
+\[
+ l_i=(1-m b'/i)_+,\quad h_i=(1-i a'/m)_+,\qquad
+ D_{km}(a',b')=l_k h_k+l_{k-1}(h_{k-1}-h_k)
+\]
+with the second term omitted for $k=1$.
+The array inequality of \cite[Lemma 7]{n47:Lifts} gives
+$\beta\gamma\ge D_{km}(s(1-x),sv)$ and its exchange at every prefix.
+This is the only previous draft result needed for the certificate.
+The function decreases weakly in both arguments and is convex in each
+separately. For the first argument use
+$(l_k-l_{k-1})h_k+l_{k-1}h_{k-1}$, for the second use the original
+expression. Thus both bounds extend by linear interpolation, even at
+points between successive prefixes.
+
+\paragraph{Rational verification.}
+Cover $1/S^2\le z\le2/25$, $z\le v,w\le1$ by boxes with endpoints
+$z_0,z_1$, $v_0,v_1$, $w_0,w_1$. At every node first decrease $z_1$ to
+$\min(z_1,v_1,w_1)$ and raise $v_0,w_0$ to at least $z_0$.
+Use $Q_-=Q(z_1,v_0,w_1)$. A lower polygon starts with $z_0 x$.
+For the stronger test take its maximum with both orientations of
+\[
+ \frac{w_0}{1-v_0}D_{km}(S(1-x),Sv_1),\quad
+ (k,m)\in\{(1,1),(1,2),(2,1),(1,3)\},
+\]
+adding $(3,2)$ for $S=9$. This is valid since $1/(\gamma g_B)=w/(1-v)$.
+In either test replace the last interval $[1-z_0,1]$ by the chord from
+the lower polygon at $1-z_0$ to $(1,1)$. The result $J$ is convex since
+the old endpoint was at most one. It remains below $P$ because $P$ is
+linear on that interval by Lemma~\ref{n47:last}. Accept if $Q_- I(J)\ge1$.
+
+Try the basic line first, then the array test. On failure bisect the
+coordinate of largest width divided by its lower endpoint, breaking ties
+in order $z,v,w$. Use rational arithmetic, rounding each square root down
+to a multiple of $10^{-12}$. For the integral use interval width times
+the square root of the slope, or $\sqrt{\text{width}\cdot\text{rise}}$.
+The complete counts are
+\[
+\begin{array}{c|rrr}
+ S&\text{basic leaves}&\text{array leaves}&\text{maximum depth}\\
+ \hline
+ 5&8&12&7\\
+ 9&169&689&22
+\end{array}
+\]
+The file \texttt{certify.py} constructs these two covers. The separate
+\texttt{audit.py} checks that every branch is present, evaluates the
+array functions at their breakpoints, and subdivides at all line
+intersections. It rounds roots of products down to multiples of $10^{-10}$.
+All 878 leaves pass, proving $L_B L_C\ge1$ and completing the second case.
+
+\paragraph{Scope of the symmetry assumption.}
+Only the layer sizes and the last fraction in Lemma~\ref{n47:last} are needed
+in the numerical proof, so those conditions may instead be checked directly.
+For \eqref{n47:test} only the last fractions are needed. The two balances in
+the proof act on different spaces, first $C$ in the annihilator and then
+$D$ in the full output. An exchange of $B,C$ alone implies neither one.
+In particular, averaging over relabelings does not justify the irreducibility
+hypothesis. The test is nonempty. For $s=b=c$ the identity matching
+$AE,BF,CD$ has $h=s^2$ and $M=1$. Independent general linear groups
+acting on the matched pairs by dual actions have the required irreducibility
+over the complex numbers, including the external tensor product on $G$.
+
+\section{The dimension-nine test}\label{n47:data}
+No symmetry is assumed in this section. To give upper bounds independent of
+the actual $BCD$ rank, put
+$\nu=s(1-y)$, $\Delta_B=\gamma g_B-y$, $\Delta_C=\beta g_C-x$ and
+$P=\beta\gamma>0$. For $s\ge2$, the estimate of \cite[Lemma 5]{n47:Lifts} is
+\begin{equation}\label{n47:upper}
+ r\le R_+=
+ \frac{s-2+(1-\nu)_+(1-\alpha)_++(1+s\Delta_B)(1+s\Delta_C)}{s^2 P}.
+\end{equation}
+Here is a verification. Project away a subspace $J\subset D$ of dimension
+$i$. On $W C^*$ the remaining rank is at least $(sy-i)bc$.
+The crossing ranks are at most $c\gamma$ and
+$s(\dd\Vh_B-\dd(\Vh_B\cap BJ))$. Lemma~\ref{n47:four} bounds the dimension
+of that intersection divided by $b$ by $(i+s\Delta_B)/(s\gamma)$.
+Thus the concave majorant for its intersection dimensions has available
+increments
+\[
+ (1+s\Delta_B,1,\ldots,1,(1-\nu)_+)/(s\gamma).
+\]
+This list majorizes at full dimension too. Use the exchanged list on the
+other side. The intersection in $BCD$ divided by $bc$ is bounded by
+the dot product of the lists. Indeed filter $D$ by the maximizing flag for
+$\Vh_B$ as in Theorem~\ref{n47:cost}. The leading coefficient argument bounds
+the normalized intersection by the sum of the first repeated normalized
+slopes times the corresponding normalized increments of the second space.
+The slopes decrease, so summation by parts allows replacement of the latter
+increments by their majorant. The concave polygon of the first slopes is
+below its majorant at flag vertices, hence everywhere. Summation by parts
+again proves the dot product bound, giving \eqref{n47:upper}.
+
+Take $s=9$, $b=c=200$, and symmetric numerical lists
+\[
+ x=y=23/25,\quad \alpha=\nu=18/25,\quad \beta=\gamma=q,\quad g_B=g_C=g.
+\]
+The second pair of increments is $(1-x,g-q)$. The table compares the
+lower bound $R_-$ in \eqref{n47:scalar} with \eqref{n47:upper}. Values are rounded.
+\[
+\begin{array}{cccrrrl}
+\toprule
+q&g&\Delta_B& L_B^2&R_-&R_+&\text{Comparison}\\
+\midrule
+.32&2.875&0&.989413&1.029430&.973958&\text{excluded}\\
+.32&2.910&.0112&.995562&1.029430&.999489&\text{excluded}\\
+.30&3.100&.0100&.997289&1.058895&1.133951&\text{undecided}\\
+\bottomrule
+\end{array}
+\]
+In fact every $q=8/25$ and $23/8\le g\le291/100$ is excluded, at every
+common scale giving integer dimensions. The lower bound is constant and
+the upper bound increases on this interval. All three rows pass the array
+bounds and scalar common-lift tests of \cite[Lemma 7 and Theorem 9]{n47:Lifts}
+with proposed residual fractions $9/10$. For the third row the full opposite
+prefix contributes zero to $H$ at the first positive prefix since
+$qg>x$ and the full contribution decreases faster. At the zero prefix,
+$H(w)=1-w$ and \eqref{n47:integral} gives only $r\ge1/s$. Thus the nontrivial
+one-copy prefix tests in both directions still leave a gap.
+These are dimension lists. They do not furnish tensors violating \eqref{n47:H}.
+
+\paragraph{Finite checks.}
+Over $\mathbb F_2$ with $s=b=c=2$, the program verifies \eqref{n47:scalar}
+for all input subspaces in both orientations of all $8!$ permutation
+isomorphisms and 1,024 seeded invertible binary matrices. It uses
+1,680 permutation representatives under the free relabeling of the four
+$G$ coordinates. It also checks \eqref{n47:integral} with square roots rounded
+down to multiples of $10^{-12}$. These checks use actual $BCD$ ranks.
+The scalar comparisons and the dimension-nine exclusions use exact rational
+arithmetic.
+
+\paragraph{What remains.}
+An arbitrary tensor can have a proper invariant kernel on a quotient layer.
+The residual estimate uses its whole sequence of projected ranks, but the
+numerical example shows why the bounds on these ranks still matter.
+A useful next step would bound the two residual kernels as subspaces of
+the same $G^*$, including the rank of their joint recording map.
+The results here give neither an unrestricted proof nor a counterexample.
+The proofs have not been independently reviewed or formally verified.
+
+\begin{thebibliography}{3}
+\bibitem{n47:Cohen} O. I. Cohen, \emph{The five-party Schmidt-rank cone and
+four-party R\'enyi-0 inequalities}, \href{https://arxiv.org/abs/2612.33726}{arXiv:2612.33726} (2026).
+\bibitem{n47:Three} MathSlop, \emph{Three against three in the Schmidt-rank cone},
+\href{https://github.com/jacobalansussman/MathSlop/blob/main/papers/recursive-atg/Three-by-three.pdf}{Note 31} (2026), draft.
+\bibitem{n47:Lifts} MathSlop, \emph{Common lifts and a six-party rank inequality
+in dimension eight},
+\href{https://github.com/jacobalansussman/MathSlop/blob/main/papers/recursive-atg/Lifts.pdf}{Note 46} (2026), draft.
+\end{thebibliography}
+
+\clearpage
+\endgroup
+\ifdefined\CollectedNotes\expandafter\endinput\fi
+\end{document}

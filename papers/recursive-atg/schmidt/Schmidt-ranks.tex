@@ -1,0 +1,194 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{schmidtnotes}
+\def\CollectedNotes{1}
+\hypersetup{pdftitle={The six-party Schmidt-rank problem. Recursive ATG, Notes 30-54}}
+\newcommand{\GuideTitle}[1]{\par\vspace{1.12\baselineskip}%
+ {\noindent\bfseries\color{PressInk}\fontsize{20.74}{25}\selectfont #1\par}%
+ \nobreak\vspace{.8\baselineskip}}
+\newcommand{\GuideHead}[1]{\par\addvspace{.88\baselineskip}%
+ {\noindent\color{PressBlue}\bfseries\large #1\par}\nobreak\vskip3pt\noindent\ignorespaces}
+\newcommand{\TOCentry}[2]{\noindent\hyperref[start#1]{%
+   \makebox[2.4em][l]{\textbf{#1}}#2}\nobreak\hfill
+   \hyperref[start#1]{\pageref*{start#1}}\par}
+\begin{document}
+\begingroup
+\linespread{1.09}\selectfont
+\thispagestyle{opening}
+\pdfbookmark[0]{The original question}{question}
+\SeriesLine{Recursive ATG\enspace\textperiodcentered\enspace Notes 30--54}{27 December 2026}
+\GuideTitle{The six-party Schmidt-rank problem}
+\noindent{\large\itshape Can seven cuts control an eighth with exponent four?}\par
+\vskip1.2\baselineskip
+\noindent Fix six finite-dimensional vector spaces $A,B,C,D,E,F$ over a field and a
+nonzero tensor $T\in A\otimes B\otimes C\otimes D\otimes E\otimes F$.
+Place the indices in $S$ on the rows of a matrix and the remaining indices
+on its columns. Write $r_S$ for its rank. Over $\mathbb C$ this is the
+Schmidt rank across $S\mid S^c$. For example, $r_{ABC}$ counts the fewest
+terms needed to write $T$ as $\sum_i u_i^{ABC}\otimes v_i^{DEF}$.
+
+\GuideHead{The original question}
+Does every such tensor satisfy the following inequality?
+\begin{equation}\tag{H}\label{guide:H}
+  \boxed{\displaystyle\quad r_{ABC}^{\,4}\ \le\
+    r_{AD}\,r_{BC}\,r_{EF}\,r_{ABE}\,r_{ABF}\,r_{ACE}\,r_{ACF}\quad}
+\end{equation}
+There is no bound on dimension and no assumption of invertibility, symmetry
+or a particular decomposition. A single tensor whose eight ranks violate
+\eqref{guide:H} would settle the question negatively. A positive solution
+has to cover all tensors, either directly or by a proved reduction.
+
+\GuideHead{Why four is the exact target}
+Choose independent vectors $a_1,\ldots,a_d$ in $A$ and $d_1,\ldots,d_d$
+in $D$, with $d>1$. Fix nonzero $b,c,e,f$ at the remaining sites. Set
+\[
+ T=\sum_{i=1}^{d} a_i\otimes b\otimes c\otimes d_i\otimes e\otimes f .
+\]
+A cut separating $A$ from $D$ has rank $d$. Every other cut has rank one.
+The target cut and the last four cuts on the right separate this pair.
+The first three keep it together. Both sides therefore equal $d^4$.
+Any exponent larger than four fails already on this example.
+
+\GuideHead{Why graphs suggest the bound}
+Represent an edge by its cut indicator, equal to one when a cut separates
+its endpoints and zero otherwise. Each edge crossing $ABC\mid DEF$ crosses
+exactly four of the seven cuts on the right. Thus every nonnegative
+weighted graph obeys the logarithmic inequality. So does a coordinatewise
+maximum of finitely many graph cuts. Choose a graph attaining the maximum
+at $ABC$ and use it to bound the seven other coordinates from below.
+The challenge is to justify the same conclusion for tensor ranks.
+
+\GuideHead{Where the project stands}
+Write $x_S=\log_2 r_S$ and let $K$ be the sum of the seven logarithms
+on the right. \SeeNote{32} derives $K\ge 3.442269\,x_{ABC}$ using the
+Euclidean pricing theorem. \SeeNote{54} obtains $K\ge 4x_{ABC}$ under
+additional symmetry hypotheses. \textbf{The unrestricted case remains
+open in this collection.}
+
+\par\vfill
+{\color{PressRule}\hrule height .4pt}\smallskip
+\noindent{\small\color{PressGray}%
+\hyperref[guide:map]{Guide to the results}\enspace\textperiodcentered\enspace
+\hyperref[guide:contents]{Linked contents}\enspace\textperiodcentered\enspace
+\SeeNote{31} gives the connection to the six-party cone.}\par
+\clearpage
+
+\pdfbookmark[0]{Guide to the results}{guide}
+\phantomsection\label{guide:map}
+\GuideTitle{Which steps preserve the problem?}
+\noindent The ranks on the right of \eqref{guide:H} arise from seven ways
+of flattening the \emph{same} tensor. A decomposition that is efficient
+for one cut can constrain the choices available for another. The recursive
+arguments in these notes study what is left after imposing both choices.
+
+\GuideHead{The cone and the universal inequality}
+\SeeNote{31} reduces the proposed description of the six-party log-rank
+cone by maxima of weighted graph cuts to \eqref{guide:H}. That note also
+explains a pitfall in checking fewer parties. One can assign $x_{ABC}=4$,
+give each right-hand cut value $2$, and assign $3$ to every other nontrivial
+cut, identifying complementary cuts. The resulting numbers give $16>14$
+despite passing the five-party grouping tests. Realizing those numbers
+by one tensor would be a separate mathematical result.
+
+\GuideHead{A reduction that preserves a violation}
+\SeeNote{34} reduces the test to invertible targets over an algebraic closure.
+For an invertible witness define $\Delta=4x_{ABC}-K$.
+Tensor together the eight relabelings generated by
+$(B\,C)$, $(E\,F)$ and $(A\,D)(B\,E)(C\,F)$, grouping all copies of
+each site. Each relabeling preserves $\Delta$. Ranks multiply across
+tensor products, so the new deficit is $8\Delta$. This supplies a finite
+permutation symmetry and preserves any strict violation.
+
+\GuideHead{Two filtrations and a failed strengthening}
+The two slice families in \SeeNote{37} give nested sequences of subspaces.
+Notes 38--51 examine how the two sequences can coexist. For example,
+\SeeNote{49} treats two layers in shared dimension nine with an invertible
+target and full $AD$ rank. In the format of \SeeNote{52}, the implications are
+\[
+ \underbrace{\eta_B\eta_C\ge1}_{\text{geometric mean (G)}}
+ \quad\Longrightarrow\quad
+ \underbrace{L_B L_C\ge1}_{\text{square-root bound (F)}}
+ \quad\Longrightarrow\quad
+ \underbrace{4x_{ABC}\le K}_{\text{original bound (H)}} .
+\]
+The tensors in Note~52 violate (G) and satisfy both (F) and (H).
+\SeeNote{53} proves (F) for a class of equivariant operator sums.
+
+\GuideHead{The additional symmetry in Note 54}
+Let $R=(\mathbb C^2)^{\otimes m}$. The operator $T$ on $R^{\otimes3}$
+must commute with $g^{\otimes3}$ for every $g=\bigotimes_{i=1}^m g_i$,
+$g_i\in\mathrm{SL}_2(\mathbb C)$. Inserting one singlet per position on
+$E,F$ must give a nonzero contraction invariant under permutations of
+the $m$ positions. The operator itself may be singular. The finite
+relabeling argument above supplies neither of these extra hypotheses.
+For a concrete test of the distinction, see the final section of
+\SeeNote{54}. Its $64\times64$ operator defeats the lower estimates
+used in that proof while satisfying \eqref{guide:H}.
+\clearpage
+
+\linespread{1.25}\selectfont
+\renewcommand{\EditionRight}{Contents}
+\pdfbookmark[0]{Contents}{contents}
+\phantomsection\label{guide:contents}
+\GuideTitle{Contents}
+\noindent Each entry opens the corresponding paper in this volume. Theorem, equation and
+reference numbers restart in each note. The dates on the papers are those
+of the original drafts.\par
+\GuideHead{I.\enspace From cuts to a single inequality}\par
+\TOCentry{30}{Pair cuts and fractional covers}
+\TOCentry{31}{Three against three and the six-party cone}
+\TOCentry{32}{Overlapping projections}
+\TOCentry{33}{The cubic Fourier coefficient}
+\TOCentry{34}{Invertible witnesses}
+\GuideHead{II.\enspace Decompositions of one tensor}\par
+\TOCentry{35}{Compatible projections}
+\TOCentry{36}{Small target rank}
+\TOCentry{37}{Two filtrations of one invertible tensor}
+\TOCentry{38}{Lifting through a shared tensor factor}
+\TOCentry{39}{Two distinguished qubits}
+\TOCentry{40}{Shared subspaces}
+\TOCentry{41}{Rigidity and compatibility of nested restrictions}
+\TOCentry{42}{Quantitative compatibility}
+\TOCentry{43}{A sharp rank bound for nested restrictions}
+\GuideHead{III.\enspace Restrictions in dimensions seven, eight and nine}\par
+\TOCentry{44}{Overlapping restrictions in dimension seven}
+\TOCentry{45}{Shared linear observations in dimension eight}
+\TOCentry{46}{Common lifts in dimension eight}
+\TOCentry{47}{Residual slices and symmetry}
+\TOCentry{48}{Two kernels in dimension nine}
+\TOCentry{49}{Evaluating two restrictions in dimension nine}
+\GuideHead{IV.\enspace Variation, obstructions and symmetry}\par
+\TOCentry{50}{Moving quotients}
+\TOCentry{51}{Moving subspaces and the rank of the target}
+\TOCentry{52}{Failure of the geometric-mean bound}
+\TOCentry{53}{Two overlapping operators and the square-root bound}
+\TOCentry{54}{Singlet contraction}
+\clearpage
+\endgroup
+
+
+\input{Pair-cuts.tex}
+\input{Three-by-three.tex}
+\input{Overlap.tex}
+\input{Cubic.tex}
+\input{Invertible.tex}
+\input{Compatible.tex}
+\input{Layers.tex}
+\input{Flags.tex}
+\input{Bridge.tex}
+\input{TwoCuts.tex}
+\input{SharedPlanes.tex}
+\input{NestedCuts.tex}
+\input{AccessibleSpace.tex}
+\input{RankBudget.tex}
+\input{Seven.tex}
+\input{Joint.tex}
+\input{Lifts.tex}
+\input{Residuals.tex}
+\input{Kernels.tex}
+\input{Evaluation.tex}
+\input{Moving.tex}
+\input{Shared.tex}
+\input{Swaps.tex}
+\input{Pairs.tex}
+\input{Singlets.tex}
+\end{document}
