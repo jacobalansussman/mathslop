@@ -41,7 +41,7 @@
 \newcommand{\cert}{\href{https://github.com/jacobalansussman/mathslop/tree/14692e8743291072d57735ba9972f2edbadf6679/papers/binary-triangle/noisy-w}{certificate directory}}
 \begin{document}
 \begin{abstract}
-How much uniform noise allows three independent pairwise sources to simulate a single excitation shared by three observers? We prove the upper bound $v_{\cl}<0.6164934$ on the classical visibility by an integer certificate on the three-copy inflation. Conditional on two source families, the remaining three columns have a common sampling law. We use one column to select a quadratic form on the other two. The resulting tests apply to arbitrary source spaces and asymmetric stochastic mechanisms. Three exact implementations check the inequality on all $123\,744$ orbits of arrays. At the known lower construction we show that three families of quadratic tests must vanish in a sharp certificate. The exact threshold remains open.
+How much uniform noise allows three independent pairwise sources to simulate a single excitation shared by three observers? We prove the upper bound $v_{\cl}<0.6164934$ on the classical visibility by an integer certificate on the three-copy inflation. Conditional on two source families, the remaining three columns have a common sampling law. We use one column to select a quadratic form on the other two. The resulting tests apply to arbitrary source spaces and asymmetric stochastic mechanisms. Three exact implementations check the inequality on all $123\,744$ orbits of arrays. At the known lower construction we show that three families of quadratic tests must vanish in a sharp certificate. Together with known realizations, the exclusion gives a quantum--classical separation throughout $[0.6164934,0.6245]$. The exact classical threshold remains open.
 \end{abstract}
 \maketitle
 
@@ -70,6 +70,13 @@ Every classical law $P$ also satisfies $\TV(P,W_{0.6165})>\mbox{$1.03\cdot10^{-6
 \end{theorem}
 
 The lower construction is due to Eve and Nowicki \cite{now}. Don et al.\ \cite{don} exclude $v=0.622070$ by inflation. Our contribution is a smaller upper bound and an explicit separation margin. Neither bound settles $v=0.61$. The W--flipped-W mixture, supported entirely off $000$ and $111$, is a different line.
+
+\subhead{Quantum consequence.}
+By the quantum realization at $0.6245$ and visibility descent in \cite{don,now}, the interval
+\[
+                      0.6164934\ \le v\ \le 0.6245
+\]
+consists of quantum realizable laws with no classical triangle model. Indeed, the independent signs in Lemma~\ref{down} can be appended to the corresponding quantum sources as classical registers, and the final stochastic channels act on local outcomes. The upper end of this interval is a convenient attained visibility. No quantum optimality claim is needed. The contribution here is the extension of the classical exclusion at the lower end.
 
 \subhead{Relation to previous work.}
 The inflation technique of Wolfe, Spekkens and Fritz \cite{wsf} supplies the replicated networks. Navascu\'es and Wolfe \cite{nw} prove completeness in the limit. The present inequality uses only three copies per source. The direct numerical comparison is with the three-copy integer test of Don et al.\ \cite[Appendix A]{don}. For classical constructions in this scenario see also \cite{silva,now}.

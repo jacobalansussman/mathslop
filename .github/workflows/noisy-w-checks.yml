@@ -16,7 +16,38 @@ jobs:
       - name: Install pdfLaTeX
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-fonts-recommended lmodern poppler-utils python3-pil
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-fonts-recommended lmodern poppler-utils python3-pil python3-yaml python3-jsonschema
+      - name: Check metadata and make review archives
+        working-directory: papers/binary-triangle/noisy-w/release
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import yaml,json,jsonschema,base64,hashlib,zipfile,io
+          from pathlib import Path
+          schema = json.loads(Path("schema.json").read_text())
+          meta = yaml.safe_load(Path("palomar/formalization.yaml").read_text())
+          jsonschema.validate(meta,schema)
+          report=json.loads(Path("palomar/comparator-report.json").read_text())
+          assert report["judgement"]=="accepted" and report["sandboxed"]
+          items=json.loads(Path("prove2me/items.json").read_text())
+          assert set(items) == set(report["report"]["config"]["theorem_names"])
+          for key,d in items.items():
+              suffix=key.replace('.','_')+'.lean'
+              assert Path('prove2me/Solutions/Sol_'+suffix).read_text()==d['solution']
+              assert Path('prove2me/Theorems/Thm_'+suffix).read_text()==d['preamble']+'\n'+d['formal_statement']
+          for name in ('hexagon','prove2me','palomar'):
+              root=Path(name)
+              data=io.BytesIO()
+              with zipfile.ZipFile(data,'w',zipfile.ZIP_DEFLATED) as z:
+                  for f in sorted(root.rglob('*')):
+                      if f.is_file(): z.write(f,f.relative_to(root))
+              b=data.getvalue()
+              z=zipfile.ZipFile(io.BytesIO(b))
+              assert z.testzip() is None
+              if name=='hexagon': assert z.namelist()==['main.tex']
+              print('ARCHIVE',name,len(b),hashlib.sha256(b).hexdigest(),hashlib.sha1(('blob %d'%len(b)).encode()+bytes([0])+b).hexdigest())
+              for p in range(0,len(b),6000):
+                  print("ZIPDATA",name,p,base64.b64encode(b[p:p+6000]).decode())
+          PY
       - name: Compile and inspect the camera copy
         working-directory: papers/binary-triangle/noisy-w/release/hexagon
         run: |
