@@ -14,6 +14,7 @@ The program has three foundational pillars. **Representation** asks what informa
 
 | Note | Files | Status |
 | --- | --- | --- |
+| [Classical binary triangle](papers/binary-triangle/) | [Six papers](papers/binary-triangle/Triangle-Papers.pdf) · [LaTeX and checks](papers/binary-triangle/Triangle-Papers-LaTeX.zip) | Positive covariance, finite reduction and restricted W thresholds. Full explicit boundary open. |
 | [Six-variable linear rank cone](papers/six-variable-linear-rank/) | [Papers, constructions and exact checks](papers/six-variable-linear-rank/README.md) | Open problem · 27 Dec 2026 |
 | [The greedy product tree contains every positive integer](papers/greedy-product-tree/) | [PDF](papers/greedy-product-tree/Greedy-product-tree.pdf) · [Browse source](papers/greedy-product-tree/source/) | Proof draft · 21 Dec 2026 |
 | [Three Greek constructions across geometries and topoi](papers/greek-constructions/) | [PDF](papers/greek-constructions/Greek-constructions.pdf) · [Source ZIP](papers/greek-constructions/Greek-constructions-source.zip) · [Browse source](papers/greek-constructions/source/) | Proof draft · 21 Dec 2026 |
