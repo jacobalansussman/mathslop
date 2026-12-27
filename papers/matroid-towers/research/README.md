@@ -4,6 +4,12 @@ These AI-generated research drafts concern [Section 8, Question 5(c) of Bérczi 
 
 **Status on 27 December 2026.** The unrestricted implication remains open in this project. The material includes exploratory reductions, candidate proofs for special cases and failed approaches. The earlier notes are preserved so dependencies can be audited. They have not received independent verification.
 
+## Eighteen repeated incidences suffice
+
+[LaTeX and checks](eighteen/) · [Recursive SAC method note](../../recursive-sac/matroid-tensors/Cyclic-program.md)
+
+The five-line reduction can be restricted further. One extra point has the common transversal and exactly eighteen additional long lines missing the marked point. Its seventeen comparison operators after normalization must still be handled simultaneously. The second extra point can have arbitrarily many incidences.
+
 ## Rounding a skew polynomial action
 
 [LaTeX and checks](ore-steps/) · [Recursive SAC method note](../../recursive-sac/matroid-tensors/Ore-steps.md)

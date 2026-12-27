@@ -1,0 +1,238 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.35in,textheight=8.9in,centering,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Eighteen repeated incidences suffice},pdfauthor={Research draft for independent review}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\UT}{\mathsf{UTens}}
+\newcommand{\LS}{\mathsf{LimSRep}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\dd}{\dim_D}
+\newcommand{\kk}{\dim_K}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ol}{\overline}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+
+\newcommand{\EE}{\mathcal E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\title[Eighteen repeated incidences suffice]{Eighteen repeated incidences suffice\\[3pt]
+{\normalfont\itshape A cyclic encoding for the unrestricted matroid tensor question}}
+\date{December 27, 2026}
+\thanks{AI-generated research draft prepared for Jacob A. Sussman. The arguments await independent review.}
+\begin{abstract}
+Starting with the earlier five-line reduction of the matroid tensor question, we bound the number of long lines through one extra point independently of the original matroid. A cyclic list of polynomial labels stores an arbitrarily long calculation in sixteen applications of a single multiplier. A two-input masking identity preserves the incidence pattern. It suffices to handle eighteen repeated incidences at one extra point, or equivalently nineteen long lines there missing the marked point. We do not bound the number at the second extra point. The general approximation problem remains open.
+\end{abstract}
+\maketitle
+\section{Statement and dependencies}
+
+Write $\UT$ for the finite connected matroids admitting arbitrarily long chains of polymatroid tensor steps with the three-point line. A step takes $f$ on $E$ to $g$ on $E\times\{0,1,2\}$ with $g(A\times J)=f(A)\min(2,|J|)$. Write $\LS$ for limits of subspace ranks normalized by positive integers, allowing the division ring to vary. The known inclusion is $\LS\subseteq\UT$ \cite[Section 8, Question 5(c)]{B}.
+
+\begin{theorem}\label{main}
+The inclusion $\UT\subseteq\LS$ is equivalent to its restriction to the following simple connected rank-three matroids.
+\begin{enumerate}
+\item The point $p$ lies on five lines, two ordinary lines $pX,pY$ and three long lines. Long means having at least three points.
+\item The line $XY$ also contains one point of each long line through $p$.
+\item Exactly nineteen long lines through $Y$ miss $p$. Besides $XY$ these are eighteen triples.
+\end{enumerate}
+\end{theorem}
+
+The other point $X$ may have arbitrarily many incidences. The earlier sufficient condition \cite[Sections 5--6]{O} covers at most three long lines missing $p$ through either extra point. Theorem~\ref{main} is an upper bound on a sufficient test family, with no assertion of minimality.
+
+We use three ingredients of the earlier draft \cite{FL}.
+\begin{enumerate}
+\item Proposition 1.2 there converts membership in $\UT$ into solvability of a finite system $\EE$ of integer noncommutative polynomial equations over a unital ring carrying a normalized Sylvester matrix rank. It converts membership in $\LS$ into approximability of the same system by square matrices over division rings, with each residual of rank divided by width tending to zero. Rank-zero connected cases have zero subspaces.
+\item The two-operator lemma in Section 3 there converts $\EE$ to a system $\mathcal P(A,B)$ in just two operators. For the forward implication use its matrix units in a finite amplification, taking the extra shift there to be zero. Only the exact polynomial recovery is needed here. Conversely a solution of $\mathcal P$ in any unital ring gives a solution of $\EE$ by polynomial substitution.
+\item Sections 4--5 there supply the separated cycles for additive equations, the passage from limiting ranked configurations to fractional tensor towers and the reverse reading of matrix approximations. We give the layout and the modifications needed for our shared labels in Section~\ref{layout}.
+\end{enumerate}
+
+We may assume a ranked solution over a prime field $K$. As in \cite{O}, use the additive length object of \cite[Lemma 2.1]{RT} and remove zero-length objects. If a rational prime has a kernel of positive length on this object, restrict all maps to that kernel and normalize length there. Otherwise all nonzero integers are invertible, since their kernel and cokernel lengths agree. This gives respectively a prime characteristic or a rational action. Image length on matrices is a normalized Sylvester rank by additivity and projection to a diagonal block for the triangular inequality. The choice of $K$ is existential. We construct a test matroid for any putative counterexample, without needing an algorithm that determines its characteristic.
+
+\section{A cyclic calculation}\label{program}
+
+Expand $\mathcal P(A,B)$ into signed sums of words, repeating terms for integer coefficients. Make a finite program with three registers $W,H,L$. Start at $(1,1,0)$. Keep $W$ fixed. The allowed instructions are
+\[
+ \begin{array}{ll}
+ H\gets W,& H\gets AH\ \text{or}\ H\gets BH,\\
+ L\gets L\pm H,& L\gets0,\quad \text{test }L=0,\quad\text{wait}.
+ \end{array}
+\]
+One instruction changes only the indicated register, and a test changes none. To evaluate each word reset $H$ and multiply from the last letter to the first. Add or subtract the word, test after each polynomial and clear the sum. Insert waits so every $A$ multiplication is at an even position and every $B$ multiplication at an odd position, numbering from zero. Use $n$ positions with $n$ even and at least two, leaving the last position for a final state. All updates go from $i$ to $i+1$ with $0\le i<n-1$. There is no update across the last edge.
+
+\subsection{Labels for the positions}
+Choose nonzero $\alpha_i$ with pairwise distinct squares, and write $\beta_i=\alpha_i^2$. In characteristic zero take distinct positive integers greater than one. In characteristic $p$ choose them in $\mathbb F_{p^l}$ with $l$ a sufficiently large prime so that their squares have degree $l$ and are in disjoint Frobenius orbits. Require the multiplicative orders of the $\alpha_i$ to exceed $40$. Indeed the number of elements of order at most $40$ is bounded by $\sum_{j=1}^{40}j$, at most $2p$ elements have square in the prime field, and choosing one orbit forbids at most $2l$ elements. Thus there are enough for fixed $n$.
+
+Let $m_i$ be the minimal polynomial of $\beta_i$ over $K$, $m=\prod_i m_i$, and let $e_i(z)$ be the Chinese remainder projectors. Choose $f(z)$ over $K$ with $f(\beta_i)=\beta_{i+1}$ cyclically. This is possible because $K[\beta_i]$ contains all labels. Modulo $m$, $f(z)-z$ is a unit and $e_j(f(z))=e_{j-1}(z)$ by evaluation at the chosen roots. Use representatives for these polynomials and an inverse of $f(z)-z$ modulo $m$.
+
+All formulas below stand for finite integer equations. In positive characteristic impose $p\cdot 1=0$ and lift coefficients to integers. Over $\Q$ clear denominators and impose $Nh=1$ with a new height $h$, for a common positive multiple $N$ of all needed denominators. Include those in the polynomial certificates modulo $m$ for the projector, permutation and inverse identities, using polynomial divisions by monic $m$. Equivalently work over $\Z[1/N]$. This makes the same identities valid on decoding even if a target has positive characteristic prime to $N$.
+
+\subsection{Permitted operations}
+There are two left multipliers $x,y$. Heights can be added, subtracted, set equal, or multiplied on the left by $x$ as many times as desired. Constants start from $1$. More generally $a(x)H$ for an allowed coefficient polynomial costs no occurrence of $y$, by successive powers and addition. A use of $y$ means forming $yH$ for one designated height $H$. The same output can be reused. All equations therefore expand to signed sums of
+\[
+                         1,\quad h,\quad xh,\quad yh .
+\]
+Only the number of different designated inputs to $y$ is counted.
+
+Set $Z=x^2$, impose $m(Z)=0$ and abbreviate $e_i=e_i(Z)$, $F=f(Z)$. With the three inputs $1,Z,Z^2$ define
+\[
+           T=(F-Z)^{-1}(yZ-Zy),\qquad D=y-T,
+                \qquad TZ=FT .
+\]
+Here the last identity is imposed, expanding $TZ=(F-Z)^{-1}(yZ^2-ZyZ)$. Thus $DZ=ZD$ and $T e_{i+1}=e_i T$. On any height $U$ the two inputs $U,ZU$ give
+\begin{equation}\label{action}
+          TU=(F-Z)^{-1}\big(y(ZU)-Z(yU)\big),\qquad DU=yU-TU .
+\end{equation}
+
+Choose a height $b$ and impose $Tb=1$. The reverse argument takes place in a directly finite ring, so $bT=1$ too. Impose
+\begin{equation}\label{period}
+                T(T(yb))=yT .
+\end{equation}
+Right multiplication by $T$ yields $T^2 y=yT^2$ and consequently $T^2D=DT^2$. This is the condition making each of the two data operators recur at its scheduled positions.
+
+Use three more heights $W,H,L$ with $e_0W=e_0H=e_0$ and $e_0 L=0$. For each update at position $i$ and each register $U$ impose
+\begin{equation}\label{run}
+                       e_i TU=e_i U_{\rm new}.
+\end{equation}
+On the right use the register expression in the instruction with either multiplication written $DH$, using the scheduled parity. For unchanged registers use $U$ itself. At a test also impose $e_i L=0$. The shift goes backwards so that the multiplication step needs $DH$ on the current row, without a separate application of $T$ to this product. All row selections are left polynomial operations in $x$.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+Designated inputs to $y$ & Count\\
+\hline
+$1,Z,Z^2$ & 3\\
+$b,Zb$ & 2\\
+$yb,Z(yb)$ & 2\\
+$T(yb),ZT(yb)$ & 2\\
+$T$ & 1\\
+$W,ZW,H,ZH,L,ZL$ & 6\\
+\hline
+Total & 16\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Decoding without any spectral assumption on a target}
+In a directly finite ring satisfying these equations, $T$ is invertible and shifts the idempotents backwards. In the corner at $e_0$ put
+\[
+                     A=e_0 D e_0,\qquad B=e_0 T D b e_0.
+\]
+For a register $U$ read its value at $i$ as $T^i e_i U$. This is an element of the left-supported space $e_0R$. By \eqref{run} the value at $i+1$ is $T^i e_i U_{\rm new}$. The multiplier $T^i D b^i$ equals $D$ or $T D b$ according to parity. Both commute with the projectors. Starting with $e_0,e_0,0$, all transported values therefore belong to $e_0 R e_0$ and give the intended computation there, including every zero test. Thus $\mathcal P(A,B)=0$ in that corner with unit $e_0$.
+
+For any element $a$ of the corner the map
+\[
+                    a\longmapsto\sum_{i=0}^{n-1} b^i a T^i
+\]
+is a unital ring homomorphism to the full ring. Indeed the summands are in orthogonal corners with units $e_i=b^ie_0T^i$ summing to one. This transports the polynomial solution to the full ring. In particular there is no need to choose a large corner in individual approximate matrices.
+
+\subsection{Forward construction}
+Given a ranked solution $A,B$, use the $n$ positions as diagonal blocks. In finite characteristic realize the common coefficient field extension by its regular matrices over $K$, amplifying the data by identities there. Let $x$ have diagonal $\alpha_i$, and $D$ alternate $A,B$ starting with $A$. Take $T$ to move position $i+1$ to $i$ cyclically, multiplying by an independent cyclic shift $s$ on $N'$ further layers. Put $b=T^{-1}$, $y=T+D$. Define the register rows by placing the true program values in the initial corner and transporting the value at step $i$ by $b^i$. All displayed equalities hold exactly, including \eqref{period}. The three matrices $y,y-1,y-x$ have normalized ranks tending to one as $N'\to\infty$. Restrict to inputs on shift layers $0,\ldots,N'-2$ and outputs on layers $1,\ldots,N'-1$. The resulting triangular matrix has the position permutation on the diagonal. Also $x,x-1$ are units.
+
+\section{Two masks for all the other inputs}\label{masks}
+
+The sixteen designated inputs may include zero, equal values and maps of very small rank. Distinct points on a matroid line require full differences. We first keep the inputs $1,Z,Z^2$ unchanged. Give the other thirteen inputs names $U_2,\ldots,U_{14}$. Introduce a free height $R_*$ and present the following eighteen heights to $y$:
+\begin{equation}\label{mask}
+         1,\ Z,\ Z^2,\qquad
+         R_*,\ ZR_*,\qquad B_j=U_j+Z^j R_*\quad(2\le j\le14).
+\end{equation}
+They will be the only inputs at that point. From $yR_*,y(ZR_*)$ recover $TR_*,DR_*$ by \eqref{action}. Since $TZ=FT$ and $DZ=ZD$, the original outputs can all be recovered by
+\[
+                  yU_j=yB_j-F^j(TR_*)-Z^j(DR_*).
+\]
+This uses only left polynomials in $x$ after the designated multiplications. The three unchanged inputs already suffice to enforce $TZ=FT$, so decoding is valid without assuming any of the identities that the masked inputs are supposed to prove.
+
+\subsection{The other heights}
+Use a separate symbol $G_b$ for each of the eighteen distinguished inputs. All identities specifying their values are additive equations using the available height symbols and left products. In particular, when a distinguished input is needed as an operand of $x$, copy its value by an additive equation into a separate ordinary variable. This avoids declaring any $x$ product on these eighteen symbols.
+
+For every ordinary variable use four private shares as in \cite[Section 4]{FL}. Its value is their sum. Distribute the $x$ products over that sum. Including extra copies and intermediate heights is harmless. One explicit procedure is to give every value in the straight-line calculation an ordinary variable, give every input and output of \eqref{mask} an additional distinguished value label, and equate the latter labels to the indicated ordinary variables by signed sums. A multiplication by $y$ in \eqref{mask} is represented by its distinguished product label. No ordinary share is multiplied by $y$.
+
+In the forward construction take $R_*$ a new independent central forward shift with zero at its last layer, acting on an extra amplification. Use three more such shifts for each group of four ordinary shares, taking the last share to be the desired value minus the first three. These new shifts are independent of the position system and its cyclic shift. The underlying ordinary values may depend on $R_*$ but are independent of all private share shifts. Every amplification is finite before passage to the limit.
+
+\section{The incidence layout}\label{layout}
+
+Use the row convention of \cite[Section 4]{FL} over the opposite ring when reading column coordinates. Let $u,v,w$ be the three standard rows and include points $U,V,W_0$ with these rows. To avoid confusing a program register with a point, we use $W_0$ for the third axis. Add
+\[
+ \begin{array}{ll}
+    F_a=u+aw & (a=1,x,y),\\
+    G_b=w+bv & (b\text{ an ordinary share or a distinguished input}),\\
+    H_c=u-cv & (c\text{ a nonzero direction label}).
+ \end{array}
+\]
+Use $H_0=U$. For ordinary shares the direction labels are $b,xb$. For distinguished inputs they are $b,yb$. Use distinct formal labels for these products and values except that the label for the first distinguished input is the constant $1$ itself. Include the pad labels below. The notation $xb,yb$ on a label describes the value imposed by a triple.
+
+Declare the four lines
+\[
+ \begin{gathered}
+       \{U,W_0,F_1,F_x,F_y\},\quad \{U,V,\text{all other }H_c\},\\
+       \{V,W_0,\text{all }G_b,\text{all left vertices}\},\quad
+       \{V,F_1,\text{all right vertices}\}.
+ \end{gathered}
+\]
+For every $b$ add $\{F_1,G_b,H_b\}$. Add $\{F_x,G_b,H_{xb}\}$ for ordinary shares only and $\{F_y,G_b,H_{yb}\}$ for distinguished inputs only. Use at least one ordinary variable, inserting an unused one if needed.
+
+\lead{Signed sums.}
+Each remaining equation is a signed sum of direction labels. Drop empty equations. For length $k\ge1$ use a cycle of $2m'$ edges with $m'=6k+7$, alternating left and right vertices. Beginning on the left, edge numbers start at zero. For $0\le j<k$ put term $j$ at $6j+2$ for positive sign or $6j+3$ for negative sign. Put zero on the opposite edge. Fill each other opposite pair with a fresh pad label. Declare each edge together with the point $H_c$ of its label to be a triple. Opposite pads cancel in the alternating sum since $m'$ is odd. Modulo $m'$ the original positions have gaps at least five. Adjacent labels are distinct, and a shortest arc of length at least three contains two distinct pads.
+
+All remaining pairs give ordinary lines. The listed long lines intersect pairwise in at most one point, yielding a simple rank-three matroid by declaring the other triples bases. Indeed the retained pair in basis exchange determines a line, and some point of the other basis lies outside it. The four displayed lines connect all points by three-element circuits. At $p=V$ the two ordinary lines go to $X=F_x,Y=F_y$. Exactly the common transversal and the eighteen distinguished triples are long lines through $Y$ missing $V$.
+
+\subsection{Reading a limiting matrix configuration}
+
+For a limit of normalized subspace representations, \cite[Proposition 1.2]{FL} supplies the basis inverses and span equations in
+\[
+   \mathcal R=\prod_i M_{d_i}(D_i)\big/
+       \{(C_i):\rk(C_i)/d_i\longrightarrow0\}.
+\]
+This ring and its opposite are directly finite. Indeed the nullities of $1-AB$ and $1-BA$ at each width are equal, by the inverse identifications of kernels using $B$ and $A$.
+
+Transpose into the opposite ring, normalize the axes and then $F_1=u+w$, $H_1=u-v$ by diagonal scalings. Normalize individual points by their unit axis coefficients. Such coefficients are units whenever replacing the corresponding axis gives a basis, by elimination. The displayed lines now give the indicated row forms. Product triples enforce $ab$ since $F_a-aG_b=u-abv$. In particular the distinguished input for $1$ has value one by its $F_1$ triple. Left and right vertices have forms $w+t v$ and $u+w+t v$. On an edge the difference of right and left heights is $-c$, giving the required signed sum on going around each cycle.
+
+Recover all ordinary values by summing their shares, apply Section~\ref{masks}, and decode the cyclic calculation in Section~\ref{program}. This gives the original system in $\mathcal R^{\rm op}$. Transpose representatives over the opposite division rings to obtain matrix approximations of $\EE$.
+
+\subsection{Checking all undeclared incidences}
+
+In the forward construction call a square block matrix full in the limit when the rank divided by the amplification size tends to its block order. We repeatedly use the one-shift observation of \cite[Section 5]{FL}. A matrix $A+sB$ with the coefficients independent of one forward shift is full in the limit if $B$ is. If only one block row contains the shift, replacing that row by its coefficient suffices. Both statements follow by the triangular restriction used in Section~\ref{program}, shifting only the corresponding output layers for the row version. Products of full matrices stay full by the Sylvester inequality.
+
+Here are details for the new labels. They check all triples $F_a,G_b,H_c$, including products deliberately omitted. The test is the limiting fullness of $ab-c$ when this is not a declared incidence, with $a=1,x,y$. They also check differences of direction values and of $G_b$ heights. In these tests the scalar zero is allowed for comparison with an axis.
+\begin{enumerate}
+\item For $b=1,Z,Z^2$, the possible expressions $ab$ are $x^{2i},x^{2i+1},yx^{2i}$ for $0\le i\le2$. Distinct powers have full differences by the choice of $\alpha_i$. Two expressions with $y$ factor on the left have full difference for the same reason and fullness of $y$. Comparing one with $y$ to a pure power uses the cyclic shift in $T$ with invertible coefficient. This also tests zero. Only the even powers and the expressions with $y$ are actual direction labels in this group.
+\item The other distinguished inputs have the form $U_j+Z^jR_*$ for $0\le j\le14$, taking $U_0=U_1=0$. The coefficient of $R_*$ in each possible product is $x^{2j},x^{2j+1}$ or $yx^{2j}$. The preceding argument applies unchanged, since all exponents are at most $29$. Distinct pairs give full differences of coefficients. Comparing to the preceding group or to zero uses just the one coefficient. This explains why even powers were used for the masks.
+\item Comparing any ordinary share product to any distinguished product uses a private share shift, with coefficient a signed multiplier. Distinct ordinary shares have a shift in the symmetric difference of their supports, with the same property. For the same share and distinct multipliers use their full difference times the full share. This also checks the missing $y$ products on ordinary shares. Every pad has a separate shift.
+\end{enumerate}
+Thus on the three coordinate planes every pair of old points fills its line in the limit, and a point outside contributes the missing coordinate. Old triples off these tests are precisely the product tests just checked.
+
+For clarity, give each cycle an independent starting shift and propagate heights by the edge differences. The final edge closes by the signed sum. Heights of two vertices on the same side of one cycle have full difference because a shortest arc contains a pad occurring once. Different cycles or comparison with an old point use a starting shift. Points outside either vertical line supply the missing coordinate, using fullness of $x-1,y-1$ for the two extra points. Two points at infinity and a vertex give a basis. When one cycle contributes a single vertex to a remaining triple, replace it by $V$ using its starting shift. The other two projected directions are distinct by the preceding cases, giving full rank. Two opposite-side vertices on one cycle differ by $u+\Delta v$. Against $H_c$ the test is $\Delta+c$. For neighbors use the declared label or a full difference, and for nonneighbors use a surviving pad from a shortest arc. Against $V$ the test is automatic. Against any old point off the line $UV$ use the starting shift in the remaining vertex after subtraction. The difference and $V$ fill $UV$, and the old point supplies $w$. Three vertices of a single cycle include a same-side pair.
+
+Every declared line has rank two in the limit by its displayed spans, and the other triples have full rank. All pairs extend to bases. This identifies the limiting rank on every set. The normalized ranked configurations have tensor steps at all depths by the coordinate-copy and diagonal construction of \cite[Appendices]{FL}. Compactness at each fixed depth gives membership of our new matroid in $\UT$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Start with any connected member of $\UT$ of positive rank and form its system $\EE$. The forward construction gives a member of the stated restricted family in $\UT$. If the inclusion holds there, the reverse calculation supplies approximations to $\EE$ and hence membership of the original matroid in $\LS$. The other implication is immediate.
+\end{proof}
+
+\subsection{A finite check in characteristic two}
+The accompanying calculation takes $A=E_{12},B=E_{21}$ in dimension two. They do not commute, and $AB+BA=1$. The program tests $AB+BA+1=0$ in characteristic two in fourteen positions. It uses fourteen disjoint orbits in $\mathbb F_{2048}$, constructs the interpolation polynomials and checks that the coefficients descend to the prime field. The test replaces the two auxiliary shifts by field scalars. One specialization at width $28$ gives full rank for all $\binom{55}{2}=1485$ differences among zero and the three possible products for each distinguished input. These include undeclared $x$ products. The code also checks the update equations and recovery of all sixteen outputs. The finite calculation concerns the distinguished inputs and the cyclic program. The private shares, cycles and passage to arbitrary sizes are handled by the argument above.
+
+\section{Remaining question}
+
+For a counterexample one may therefore demand exactly eighteen repeated incidences at the chosen point, counting the common transversal as its first incidence. The earlier transfer \cite{O} then has seventeen comparison operators after the pivot. The number of time positions, the field or its finite extension, and the number of incidences at the other extra point remain unbounded. No argument here shows that these seventeen maps admit simultaneous approximation at small cost. Neither does this construction yield a positive rank gap.
+
+\begin{thebibliography}{9}
+\bibitem{B} K. B\'erczi, B. Geh\'er, A. Imolay, L. Lov\'asz, C. Padr\'o and T. Schwarcz,
+\href{https://arxiv.org/abs/2507.10709v2}{\emph{Interaction between skew-representability, tensor products, extension properties, and rank inequalities}}, arXiv:2507.10709v2, Section 8.
+\bibitem{FL} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/matroid-towers/research/five-lines/Five-Lines.pdf}{\emph{Four lines suffice for descent and five encode the full matroid tensor question}}, research draft, 2026.
+\bibitem{RT} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/matroid-towers/research/papers/Regular-Towers.pdf}{\emph{Regular rings from tensor towers}}, research draft, 2026.
+\bibitem{O} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/matroid-towers/research/ore-steps/Ore-Steps.tex}{\emph{One missing transition over a division ring}}, research draft, 2026.
+\end{thebibliography}
+\end{document}
