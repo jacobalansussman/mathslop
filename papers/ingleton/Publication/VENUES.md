@@ -12,9 +12,9 @@ Use only [hexagon/main.tex](hexagon/main.tex). It is a single pdfLaTeX manuscrip
 
 **Abstract** — For four finite random variables, we bound the violation of Ingleton’s inequality by 0.146793059332051353 times the sum of the two conditional mutual informations between one input and the output pair given the other input. We give a rational coefficient and explicit integer certificates. Three lengths of a conditional resampling experiment contribute different inequalities. A scalar potential transfers the resulting estimate between experiments and retains a nonnegative remainder from the initial stage. The exact supremum normalized by joint entropy remains open.
 
-**AI disclosure for review** — OpenAI ChatGPT contributed substantially to the mathematical construction, exploration of conditional-copy experiments, derivations, computer searches, certificate generation and testing, Lean development and writing. The human contributor directed the project. Independent review and formal verification of the full entropy argument are outstanding.
+**AI disclosure for review** — OpenAI ChatGPT contributed substantially to the mathematical construction, exploration of conditional-copy experiments, derivations, computer searches, certificate generation and testing, Lean development and writing. The human contributor directed the project. The scalar proof and several finite-law lemmas passed local Lean checks. Independent review and formal verification of the full entropy argument are outstanding.
 
-Before release, compile twice with pdfLaTeX, inspect line and page breaks, compare all constants with the archive, and verify the author and disclosure statements. This draft is a synthesis of earlier public work. No venue moderation outcome is implied.
+The source compiled twice under pdfLaTeX. The local layout and coefficient checks passed. Verify the author and disclosure statements and review the analytic dependencies before release. This draft is a synthesis of earlier public work. No venue moderation outcome is implied.
 
 ## Palomar
 
@@ -22,7 +22,7 @@ The proposed standalone root is the contents of [lean/](lean/), with Comparator 
 
 The package includes the proposed Apache-2.0 text in a separate template, sourced from [SPDX](https://github.com/spdx/license-list-data/blob/main/text/Apache-2.0.txt). It is not operative here. After approval, an authorized maintainer may place it as LICENSE in the standalone root. Verify the authors and metadata, regenerate the manifest with the pinned release, run the clean Comparator check and update review status only to reflect completed checks. The submitted URL and revision must identify that immutable standalone snapshot. No tag, gist, author attestation or live registry request has been made.
 
-The proposed Lean scope has an editorial risk. The three concrete projections may interest reviewers of entropy certificates. The recursion assumes the two-stage comparison and transfer. A successful kernel check of those implications alone gives no evidence of a proof of the unrestricted information inequality. Assess significance at that narrower scope before registering. A goal for closing the gap is included separately.
+The proposed Lean scope has an editorial risk. The three concrete projections may interest reviewers of entropy certificates. The recursion assumes the two-stage comparison and transfer. The kernel checks cover these implications. They leave open the construction and compatibility of the sampling experiments for the unrestricted information inequality. Assess significance at that narrower scope before registering. A goal for closing the gap is included separately.
 
 ## Prove2Me
 

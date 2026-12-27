@@ -1,0 +1,24 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+fdaeecec689df71f100667efe98f453556d6d95a6ae22706e7eaf3190539ba38  Audit.lean
+224bc4d0434d653b00ccf2936b3e4baa60304e0abd0739e85f6229fc3f421d33  Bridge.lean
+f626fc41445cee5c5c06f4f6149c0a8d2719e67de0ab94870b89b171122fbdef  FiniteEntropy.lean
+ff637c0cbb00d3417239911b0b836687df19373143ac40957312b8c4bea93dbb  Goal.lean
+bbbce75ac40058e0c7f62f8829f722c167a1f9de734e13e53662b33a55e76109  Solution.lean
+'IngletonMission.atom_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.compare_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.compare_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.subadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.conditional_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.swap_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.budget_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.budget_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.rate_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.rate_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.normalize_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.copies_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.arch_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.input_bound_from_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.nonpositive_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.score_from_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+Goal.lean:11:8: warning: declaration uses `sorry`

@@ -1,18 +1,18 @@
 # Ingleton publication review
 
-**Working materials, 27 December 2026.** The [manuscript](hexagon/main.tex) proposes a stronger universal upper bound. The exact normalized supremum remains open. No submission has been made.
+**Working materials, 27 December 2026.** The [manuscript](Ingleton-Recursive.pdf) ([TeX](hexagon/main.tex)) proposes a stronger universal upper bound. The exact normalized supremum remains open. No submission has been made.
 
 | Destination | Included here | Outstanding |
 | --- | --- | --- |
-| [Hexagon](hexagon/main.tex) | Single-file AMS article for pdfLaTeX with corrected history proof, integer coefficients, finite-depth argument and sources | Typeset, inspect, independently review the analytic dependencies, confirm contributor details, ORCID and licence |
-| [Palomar](lean/) | Standalone candidate project, paired challenge and solution sources, audit, manifest, comparator and draft metadata | Actual Lean compilation, kernel replay, sandboxed comparator, human licence decision, dedicated root and registration review |
-| [Prove2Me](prove2me/) | ResearchPaper proposal, full finite-law target and eight milestones | Compile the target in the live environment, audit, match existing nodes, select fields and obtain human sign-off |
+| [Hexagon](hexagon/main.tex) | Single-file AMS article for pdfLaTeX with corrected history proof, integer coefficients, finite-depth argument and sources | Independently review the analytic dependencies, confirm contributor details, ORCID and licence |
+| [Palomar](lean/) | Standalone candidate project, paired challenge and solution sources, audit, manifest, comparator and draft metadata | Linux sandboxed comparator, human licence decision, dedicated root and registration review |
+| [Prove2Me](prove2me/) | ResearchPaper proposal, checked finite-law lemmas, open target and eight milestones | Compile the target in the live environment, audit, match existing nodes, select fields and obtain human sign-off |
 
 Read the [novelty review](NOVELTY.md) and [venue notes](VENUES.md). The baseline is the strengthened 5/34 comparison, including the deductions in the independent review of the earlier certificate. The manuscript and the formal project have different scopes.
 
 ## What has been checked
 
-The JavaScript checks were evaluated with exact integers using the [pinned public data](https://github.com/jacobalansussman/mathslop/tree/1ba177d61bde6b2b4751eed09ef8e0cfe66b70db/papers/ingleton). The arithmetic functions were executed in V8 against the retrieved files. The command-line wrappers below are provided for reproduction. The second check is a source consistency test. It cannot check Lean syntax, proof elaboration, accepted axioms or kernel validity.
+The JavaScript checks were evaluated with exact integers using the [pinned public data](https://github.com/jacobalansussman/mathslop/tree/1ba177d61bde6b2b4751eed09ef8e0cfe66b70db/papers/ingleton). The arithmetic functions were executed in V8 against the retrieved files. Both wrappers also passed in Node 24.13.0. The second check is a source consistency test. It cannot check Lean syntax, proof elaboration, accepted axioms or kernel validity.
 
 ```text
 PASS 6 39 positive rows 1700,-34,62,-248
@@ -40,7 +40,7 @@ python3 -I papers/ingleton/verify.py
 cd papers/ingleton/Publication
 node replay.mjs
 node check-source.mjs
-sh lean/check.sh
+python3 lean/check-exports.py
 # On a suitable Linux host with bubblewrap
 sh lean/check.sh --comparator
 cd hexagon
@@ -48,7 +48,7 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-The public review branch includes a read-only CI configuration. The presence of that file is not a build receipt. This review records no successful Lean, Comparator or pdfLaTeX run. No platform account was used. The proposed standalone software licence is a template awaiting approval.
+The [local check record](VERIFICATION.md) distinguishes the successful Lean build, independent exported comparisons and pdfLaTeX run from the outstanding registry sandbox step. No platform account was used. The proposed standalone software licence is a template awaiting approval.
 
 ## Packages
 

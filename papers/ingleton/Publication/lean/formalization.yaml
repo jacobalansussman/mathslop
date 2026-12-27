@@ -27,10 +27,12 @@ automation:
         scalar projection proofs and wrote the Lean declarations and text.
         The weighted identities were evaluated separately using BigInt.
 review:
-  status: unchecked
+  status: self-assessed
   notes: >-
-    Draft. No successful Lean build, independent proof review, Comparator
-    or registry verdict is asserted. The scripting checks are arithmetic only.
+    Clean local Lean 4.37.1 build and kernel replay passed. The eight exported
+    statements passed con-ron in verified mode. The solution export passed
+    NanoDa, lean4lean and the paranoid kernel. No Linux Comparator result,
+    independent human review or Palomar verdict is claimed.
 sources:
   - title: Column comparisons and an upper bound for the normalized Ingleton violation
     type: paper

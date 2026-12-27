@@ -1,0 +1,61 @@
+8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205 lean-toolchain
+87f16995e9f3054b2c4b3ab15509f64341017e84a9609fad92d5333f675281f2 Challenge.lean
+bbbce75ac40058e0c7f62f8829f722c167a1f9de734e13e53662b33a55e76109 Solution.lean
+51bbb04eed10f285d817ccea55790b27bff9e4a839c41afa5aea70baa0185f22 Audit.lean
+fa15cebb018109c3dd492f3b232f7b7d8d83932a73caefb1c1f0cbace05eebfc comparator.json
+4ce03b7e9ef20425fad62afd63b10780279948c49ad7146e997358fc8e01625f lakefile.toml
++ lean --version
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+exit 0
++ sh check.sh
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+⚠ [4/9] Built Challenge (2.4s)
+warning: Challenge.lean:250:8: declaration uses `sorry`
+warning: Challenge.lean:255:8: declaration uses `sorry`
+warning: Challenge.lean:262:8: declaration uses `sorry`
+warning: Challenge.lean:273:8: declaration uses `sorry`
+warning: Challenge.lean:282:8: declaration uses `sorry`
+warning: Challenge.lean:286:8: declaration uses `sorry`
+warning: Challenge.lean:290:8: declaration uses `sorry`
+warning: Challenge.lean:294:8: declaration uses `sorry`
+✔ [7/9] Built Solution (4.5s)
+Build completed successfully (9 jobs).
+'Ingleton.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ingleton.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ingleton.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ingleton.closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ingleton.comparison' does not depend on any axioms
+'Ingleton.plusSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ingleton.timesSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ingleton.history6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ingleton.history7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ingleton.history9' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ lake env leanchecker --fresh Solution
+exit 0
++ lake env leanexport Challenge -- Ingleton.step Ingleton.escape Ingleton.remainder Ingleton.closure Ingleton.comparison Ingleton.history6 Ingleton.history7 Ingleton.history9
+exit 0
+e23d791fd146a0c58ad78719b9099886b35f682e24a2f577ae122176e12c4e81 Challenge.ndjson
++ lake env leanexport Solution -- Ingleton.step Ingleton.escape Ingleton.remainder Ingleton.closure Ingleton.comparison Ingleton.history6 Ingleton.history7 Ingleton.history9
+exit 0
+3a02e2b7a21f4e1981aa6c5d617f4a81103972712d7af75ae993008edef7bebe Solution.ndjson
++ con-ron --verified --jobs=3 --compare <temporary>/Challenge.ndjson <temporary>/Solution.ndjson
+con-ron: accepted 423 declarations, 8 axioms justified by the solution <temporary>/Solution.ndjson (2696 declarations accepted) (--verified)
+con-ron: theorem Ingleton.step justified by the solution
+con-ron: theorem Ingleton.escape justified by the solution
+con-ron: theorem Ingleton.remainder justified by the solution
+con-ron: theorem Ingleton.closure justified by the solution
+con-ron: theorem Ingleton.comparison justified by the solution
+con-ron: theorem Ingleton.history6 justified by the solution
+con-ron: theorem Ingleton.history7 justified by the solution
+con-ron: theorem Ingleton.history9 justified by the solution
+exit 0
++ nanoda_bin <temporary>/nanoda.json
+exit 0
++ lean4lean --import <temporary>/Solution.ndjson
+checked 2693 declarations
+exit 0
++ leanchecker-paranoid --from-export <temporary>/Solution.ndjson
+Lean default kernel accepts the solution
+exit 0
+PASS all local checks. Registry sandbox check is separate.

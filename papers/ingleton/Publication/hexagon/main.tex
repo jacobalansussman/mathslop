@@ -533,9 +533,10 @@ slack proves the theorem. If $V\le0$, use $J\ge0$ directly.
 \begin{corollary}[Loss from retired columns]
 For $V>0$ let $\Lambda_i$ be the rescaled right side of
 \eqref{residual} at step $i$ of the initial nine-column experiment.
-Then, writing $w=72564664345233125172563821248$,
+With the weight $w$ of that history, we have
 \[
  cJ-V\ \ge\ \frac{w}{D_*}\sum_{i=1}^7 u_i\Lambda_i,\qquad
+ w=72564664345233125172563821248,
 \]
 \[
  (u_i)_{i=1}^7=(194070,194070,185110,169878,157125,138290,92520).
@@ -580,9 +581,9 @@ checks using Python 3.10 or later.
 \end{center}
 The main files for independent inspection are as follows.
 \begin{itemize}
-\item \texttt{HistoryProfiles/history.py} constructs the scalar inequalities.
-The files \texttt{weights.json} and \texttt{witnesses.json} in the same
-directory contain the positive combinations and rational endpoint data.
+\item In \texttt{HistoryProfiles}, the script \texttt{history.py} builds the scalar rows.
+The two files \texttt{weights.json} and \texttt{witnesses.json} give the positive
+combinations and rational endpoint data.
 \item \texttt{SharperDiscount/stage0.json} and \texttt{stage1.json}
 contain the complete weighted lists. The two coefficients of $Q$ are
 stored as \texttt{numerator}. The link weights and final integers are in
@@ -597,9 +598,17 @@ The linear checks assume the validity of the sampled tables and the
 nonnegativity of their input rows. They cannot justify the sampling,
 binning, observation lemmas or passage to limits. In particular, previous
 coefficient checks survived the analytic error corrected above.
-The finite-depth argument separates the remaining ordered-ring calculation
-from these assumptions. We make no claim of a formal proof of the entropy
-inequality.
+The \href{https://github.com/jacobalansussman/mathslop/tree/cbc36e2dd0013cc84314015d0ed62614487e1f4d/papers/ingleton/Publication/lean}{accompanying Lean project} verifies the three scalar projections and
+the finite-depth argument over an ordered ring. The latter uses the
+Archimedean property, a bounded potential, the transfer inequalities and
+the two-stage comparison as hypotheses. We checked all eight selected
+declarations with Lean 4.37.1 and compared the two exports with
+\texttt{con-ron}. In a separate Mathlib development we prove the nonnegativity of
+conditional information for finite laws, $0\le J\le Q_0$, the strict
+binning threshold used for positive violations, and the deduction of the
+normalized bound from the stage assumptions. Constructing those stages
+from an arbitrary law remains an analytic argument. The full probabilistic
+theorem has not been formally verified.
 
 \subsection*{Contributions and disclosure}
 The project and research direction were supplied by the human contributor.
