@@ -10,6 +10,12 @@ $$
 r_{ABC}^4 \le r_{AD} r_{BC} r_{EF} r_{ABE} r_{ABF} r_{ACE} r_{ACF}.
 $$
 
+### Note 55 · After the collected edition
+
+[Returns.pdf](Returns.pdf) · [Returns.tex](Returns.tex) · [Review ZIP](../Returns-checks.zip) · [Recursive SAC methods and tests](../../recursive-sac/schmidt/)
+
+The pair symmetry reduction applies over every field. Theorem 9 disproves a proposed bound on overlap, even after the flags are recomputed on tensor powers. The 196-page collection above retains Notes 30–54.
+
 ### Where to start
 
 - [Note 31](Three-by-three.pdf) connects this inequality to the proposed description of the six-party log-rank cone. [Note 32](Overlap.pdf) gives the general exponent 3.442269 using the Euclidean pricing theorem.

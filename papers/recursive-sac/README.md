@@ -47,3 +47,7 @@ The outputs are [checks.txt](checks.txt) and [spectral.txt](spectral.txt). The l
 ## Independent rankings and the binary triangle
 
 [What survives closing a path in the binary triangle](binary-triangle/) keeps the four joint response probabilities of a common path, tracks the change in the closing marginal, and tests singular variations at the next order. The [ranking paper](../binary-triangle/Eight-positions.pdf) gives a sharp eight-position result and the symmetric W–flipped-W edge. The uniform-noise W threshold remains open here.
+
+## Six-party Schmidt ranks
+
+[Ordered products and moving quotients](schmidt/) develops the finite-dimensional trace and first-derivative tests. [Note 55](../recursive-atg/schmidt/Returns.pdf) proves a symmetry reduction and exhibits positive overlap growing exponentially on recomputed tensor powers. The unrestricted exponent-four inequality remains open.

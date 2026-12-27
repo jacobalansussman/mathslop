@@ -1,0 +1,705 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{schmidtnotes}
+\hypersetup{pdftitle={Pair symmetry and ordered traces for six-party Schmidt ranks}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\old}[2]{\href{https://github.com/jacobalansussman/mathslop/blob/8ec6dceb8abcea4715de3ac73f9a7f43749d1921/papers/recursive-atg/schmidt/#1.pdf}{#2}}
+\begin{document}
+\NoteTitle{55}{Pair symmetry and ordered traces}
+ {Pair symmetry and ordered traces for six-party Schmidt ranks}
+ {Pair symmetry and ordered traces\\for six-party Schmidt ranks}
+ {December 27, 2026}
+\begin{NoteAbstract}
+We reduce the unrestricted seven-term inequality, over every field, to
+tensors symmetric within three pairs. A violation would force arbitrarily
+long simultaneous kernel sequences in two families of evaluations. Over the complex numbers we give
+a separate bound for arbitrary tensors using the trace of an ordered
+product of three projections. This quantifies the overlap that any
+violation must exhibit. Five invertible examples have identical ranks
+and identical one-site statistics, yet the interaction around a square
+takes both signs. For one example the excess grows exponentially even
+after recomputing the flags on every power. Finally we bound the variation required of a moving
+quotient in the full distinguished-rank case. The unrestricted inequality
+remains open in this work.
+\end{NoteAbstract}
+
+\section{The question and an equivalent symmetry class}
+For a nonzero tensor on finite-dimensional sites $A,B,C,D,E,F$ write
+$r_J$ for the matrix rank across $J$ and its complement. Juxtaposition
+denotes tensor product or the union of disjoint sets of sites. Put
+\[
+ R=r_{ABC},\quad h=r_{AD},\quad b_0=r_{BC},\quad g=r_{EF},
+ \qquad P_B=r_{ACE}r_{ACF},\quad P_C=r_{ABE}r_{ABF}.
+\]
+The question from Note~31 \cite{cone} is whether
+\begin{equation}\tag{H}\label{H}
+             R^4\le h\,b_0\,g\,P_B P_C
+\end{equation}
+always holds. The ratio of the left side to the right is denoted
+$\delta(T)$. It multiplies under grouped tensor products. A tensor
+entangling only $A$ and $D$ gives equality at every target rank, so four
+cannot be increased.
+
+\begin{theorem}\label{sym}
+Over any fixed field it suffices to establish \eqref{H} on
+\[
+            X\otimes Y\otimes Y\otimes X\otimes Z\otimes Z
+\]
+for tensors fixed by the three individual swaps $(A\,D)$, $(B\,C)$
+and $(E\,F)$. Even a dimension-independent multiplicative constant
+on the right in this class would suffice.
+\end{theorem}
+
+\begin{proof}
+First take the grouped product $U$ of the four relabelings of $T$
+by $\langle(B\,C),(E\,F)\rangle$. Each relabeling preserves the
+ratio, and the group is transitive on the four triple cuts in $P_BP_C$.
+All four ranks of $U$ are therefore equal and $\delta(U)=\delta(T)^4$.
+
+For an integer $m\ge1$, let $V=U^{\otimes m}$, with corresponding
+sites grouped. Write its spaces as $A_m,\ldots,F_m$. Set
+\[
+   X=A_m\oplus D_m,\qquad Y=B_m\oplus C_m,\qquad Z=E_m\oplus F_m .
+\]
+Embed $V$ by its labeled summands and add its eight translates under
+the three swaps of the theorem. Call the sum $S$. Projection onto the
+original six summands recovers $V$, since every other translate then
+vanishes. In particular $R(S)\ge R(V)$. No division by two is used.
+
+The three pair cuts are fixed as sets by the swaps. Each triple in the
+denominator takes one site from each pair. Its translates are among
+the four triples or their complements and have equal rank on $V$.
+Subadditivity of matrix rank therefore gives
+\[
+              \delta(S)\ge 8^{-7}\delta(T)^{4m}.
+\]
+A common bound on $\delta(S)$ forces $\delta(T)\le1$ by taking
+$4m$th roots. The converse is immediate.
+\end{proof}
+
+\begin{corollary}\label{cat}
+Over $\mathbb C$ the problem is equivalent to the following statement on
+arbitrary trihomogeneous forms $f$ of degrees $(2,2,2)$. Write $H_{ijk}$
+for the dimension of the span of all partial derivatives of orders
+$i,j,k$ in the three sets of variables. Then
+\begin{equation}\label{catH}
+        H_{120}^4\le H_{200}H_{020}H_{002}H_{111}^4 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Identify each symmetric pair with a quadratic form on the dual space.
+Polarization is invertible in characteristic zero. Differentiating in
+a group of variables contracts that many indices, up to a common
+nonzero factorial factor in that group. Symmetry makes the image
+unchanged by symmetrizing the contracted indices. Thus the derivative
+dimensions are precisely the indicated flattening ranks, and all four
+transversal cuts have rank $H_{111}$.
+\end{proof}
+
+The reduction gives genuine swap invariance of the resulting tensor.
+It does not give invertibility on the enlarged sites, independent
+$\mathrm{SL}_2$ actions at qubit positions, or the contraction hypothesis
+of Note~54 \cite{singlets}. In particular it cannot be combined with that
+note simply by identifying the two uses of symmetry.
+
+\section{A common radical required by a violation}\label{radsec}
+
+Keep the pair symmetry of Theorem~\ref{sym}. The middle cut $XYZ$
+takes one copy from each pair. Let $t$ be its rank. Write $p$ for
+the rank of the two-site cut $XY$, and $q$ for the corresponding
+$XZ$ rank. These quantities refer to the tensor itself, with the
+subscripts specifying one copy of each indicated site. We first have
+\begin{equation}\label{LW}
+                R^2\le b_0 p^2,\qquad R^2\le g q^2 .
+\end{equation}
+Indeed order a product basis of $ABC$ lexicographically. The leading
+positions of a row-echelon basis of its support form a set of size $R$.
+Each two-coordinate projection lies in the set of leading positions of
+the corresponding pair support, by contracting the omitted coordinate
+at its indicated basis index. The number of distinct leading positions
+of a subspace equals its dimension. The square of the set size is at
+most the product of the three projection sizes. One proof bounds the
+size by $\sum_{a,b,c} f_{ab}g_{ac}h_{bc}$ for the three projection
+indicators. Apply matrix Cauchy--Schwarz and the Frobenius product bound.
+This gives the first inequality, and the $DEF$ side gives the second.
+Thus
+\begin{equation}\label{radtest}
+           p q\le\sqrt h\,t^2\quad\Longrightarrow\quad\eqref{H}.
+\end{equation}
+
+View the middle flattening as a symmetric bilinear form on
+$X^*Y^*Z^*$. Divide by its radical to get a nondegenerate symmetric
+space $U$ of dimension $t$ with quotient map $L$. For $z\in Z^*$ define
+\[
+       L_z(u)=L(u\otimes z),\qquad
+       P=X^*Y^*/\bigcap_z\ker L_z .
+\]
+Here the numerator in the definition of $P$ is the tensor product
+$X^*\otimes Y^*$. The common kernel is the annihilator of the $XY$
+support, so $\dim P=p$. Symmetry in the $Z$ pair gives
+\begin{equation}\label{flat}
+       \langle L_z u,L_w v\rangle=\langle L_w u,L_z v\rangle.
+\end{equation}
+In particular the form here is bilinear, even over $\mathbb C$.
+
+For $k$ generic covectors $z_1,\ldots,z_k$ with $1\le k\le l=\dim Z$,
+let $K_k=\bigcap_{i\le k}\ker L_{z_i}$,
+$\kappa_k=p-\dim K_k$, $\kappa_0=0$, and
+$M_k=\sum_{i\le k}\im L_{z_i}$. Work over the rational function field
+of all the covector coordinates. Define
+$I_k=\operatorname{span}_{w\in Z^*}L_w K_k$ after scalar extension.
+
+\begin{theorem}\label{radical}
+The missing input dimensions must pass through a common totally isotropic
+subspace. More precisely,
+\[
+ I_k\subseteq M_k^\perp\cap
+    \bigcap_{i=1}^k L_{z_i}\left(\bigcap_{j\ne i}\ker L_{z_j}\right),
+ \qquad I_k\subseteq M_k ,
+\]
+where an empty intersection of kernels is $P$. Consequently
+\begin{equation}\label{lengths}
+ p-\kappa_k\le (l-k)\dim I_k,\qquad
+ \dim I_k\le\min\{t-\dim M_k,\ \kappa_k-\kappa_{k-1}\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The orthogonality is \eqref{flat}. For a rational kernel vector
+$u\in K_k$, vary only $z_i$ in direction $w$. The differentiated
+relations read
+\[
+ L_{z_i}\partial u=-L_w u,\qquad L_{z_j}\partial u=0\quad(j\ne i).
+\]
+They prove both containments. The image of the intersection omitting
+$i$ under $L_{z_i}$ has dimension $\kappa_k-\kappa_{k-1}$ by
+genericity. The orthogonal complement has dimension $t-\dim M_k$.
+Finally $u\mapsto (w\mapsto L_wu)$ embeds $K_k$ in
+$\operatorname{Hom}(Z^*/\langle z_1,\ldots,z_k\rangle,I_k)$ because we
+already divided by the common kernel. Formal differentiation of rational
+functions uses only the product rule, in any characteristic.
+\end{proof}
+
+\begin{corollary}\label{positive}
+If each of the $Z$ and $Y$ evaluations has nondegenerate image for
+one generic direction, then \eqref{H} holds. In particular it holds for
+pair-symmetric real tensors with positive or negative semidefinite
+middle flattening.
+\end{corollary}
+\begin{proof}
+For $k=1$ the radical is zero, hence $K_1=0$ and $p\le t$.
+Repeat with $Y$ and $Z$ interchanged to get $q\le t$. Apply
+\eqref{radtest}. Over the reals a semidefinite form becomes definite
+after the radical quotient. The needed ranks may be tested at real
+directions of maximal rank, or over the ordered rational function field.
+\end{proof}
+
+\begin{theorem}\label{deep}
+If any tensor violates \eqref{H} over a field, there are pair-symmetric
+violations over that field for which \emph{both} generic evaluation
+families have nonzero $I_k$ through arbitrarily many consecutive steps.
+In fact the number of forced steps grows exponentially in the power
+used in the construction.
+\end{theorem}
+\begin{proof}
+Before applying Theorem~\ref{sym}, tensor the violation with its
+relabeling by $(A\,D)(B\,E)(C\,F)$. This permutation preserves the
+ratio and interchanges $b_0,g$. The four-copy product $U$ in that
+proof now has $b_0(U)=g(U)=b$ and common triple rank $t_0$. Write
+\[
+                 \theta=\frac{R(U)}{\sqrt b\,t_0}.
+\]
+Then $\theta^4=h(U)\delta(U)>1$. For the final symmetrized $S$,
+$R(S)\ge R(U)^m$, $b_0(S),g(S)\le8 b^m$ and $t(S)\le8t_0^m$.
+By \eqref{LW},
+\[
+             \frac{\min(p(S),q(S))}{t(S)}
+                        \ge\frac{\theta^m}{8\sqrt8}.
+\]
+At step $k$ the stacked map has rank at most $kt(S)$. For every
+positive integer $k<\theta^m/(8\sqrt8)$ a kernel therefore remains
+on both sides. The injection in Theorem~\ref{radical} forces both
+$I_k$ to be nonzero. Such $k$ are within the allowed range since
+$p\le(\dim Z)t$ and $q\le(\dim Y)t$. The tensors are violations
+for all sufficiently large $m$ by Theorem~\ref{sym}.
+\end{proof}
+
+The one-direction kernel inclusion is the familiar regular-element
+argument for flat bilinear forms \cite[Lemma 11]{flat}. The multiple-direction statement
+keeps the simultaneous kernels, including the constraints from every
+omitted direction. Nondegeneracy of a symmetric form on the whole
+space does not ensure nondegeneracy on its subspaces.
+
+
+\subsection*{Long sequences alone are insufficient}
+Over $\mathbb C$ take $\dim Y=\dim Z=n\ge2$, put $m=\binom{n+1}{2}$,
+and use $m^2+1$ variables in the first group. Consider
+\begin{equation}\label{long}
+ f=x_0\sum_{i\le j,\ u\le v}
+             x_{ij,uv}\,y_i y_j z_u z_v .
+\end{equation}
+In the $XY$ derivative space, differentiating a variable other than
+$x_0$ gives, after the $Y$ derivative, all of
+$x_0\,Y\,\operatorname{Sym}^2 Z$, in polynomial notation.
+Differentiating $x_0$ gives another $n$ independent vectors, distinguished
+by the coefficients with $i=j$. Thus $p=q=n(m+1)$. Differentiation
+also in $Z$ gives two independent groups of $n^2$ vectors, the second
+detected by $i=j,u=v$, so $t=2n^2$.
+
+The second group in the $XY$ derivative space is injective under one
+nonzero $Z$ direction, by inspecting coefficients with a repeated $Z$
+index where that direction is nonzero. In the first group the common
+kernel consists of quadratics in the $n-k$ remaining variables after a
+linear change of coordinates. Taking all further single derivatives
+therefore gives
+\[
+                      \dim I_k=n(n-k),\qquad 1\le k\le n.
+\]
+The same holds on exchanging $Y,Z$. Yet $R=2m$, from the two groups
+of $XYY$ derivatives, and $h=m^2$, $b_0=g=m$ by independent quadratic
+coefficients. These dimensions satisfy \eqref{H}. The example can
+sustain arbitrarily many nonzero steps on both sides, but the target
+rank and the other three pair ranks leave a large surplus.
+
+\section{An overlap bound without symmetry}\label{tracebound}
+For this section work over $\mathbb C$ and fix any Hermitian inner
+products on the sites. Write $D_0=\dim(ABCD)$ and
+$W=\supp_{ABCD}T$, the span of all $EF$ slices. Thus $\dim W=g$.
+Let $J$ be the orthogonal projector on
+$\supp_{AD}T\otimes\supp_{BC}T$ in $ABCD$, with the factors reordered.
+It has rank $h b_0$.
+
+We recall the two flags and give the needed estimates to specify the
+inputs to the trace calculation. Regard $W$ first as maps
+$(AC)^*\to BD$, then as maps $(AB)^*\to CD$. In either case use
+$P$ for the actual support on the source site pair and $Q$ for the
+support on the output pair. We work on $P^*\to Q$, where the common
+kernel is zero. For $U\subset P^*$ set
+$WU=\operatorname{span}\{w(u):w\in W,\ u\in U\}$.
+
+Start with $U_0=0$, $V_0=0$. Take the largest extension $U_i$ of
+$U_{i-1}$ minimizing
+\[
+       \lambda_i=\frac{\dim WU_i-\dim V_{i-1}}
+                            {\dim U_i-\dim U_{i-1}},\qquad V_i=WU_i
+\]
+over strict extensions. Stop at $P^*$. Denote the input and output
+increments by $a_i,b_i$, respectively. Write
+\[
+ \Phi=\sum_i\sqrt{a_i b_i},\qquad
+ \mathcal L=\{w:P^*\to Q\mid w(U_i)\subset V_i\ \text{for every }i\},
+ \qquad \ell=\dim\mathcal L=\sum_i a_i\sum_{j\le i}b_j .
+\]
+Here $\mathcal L\subset P\otimes Q\subset ABCD$. Use subscripts $B,C$
+for the two cases in the stated order.
+
+\begin{lemma}\label{budget}
+For $X=B,C$ one has $\ell_X\le\Phi_X^2\le P_X$.
+\end{lemma}
+\begin{proof}
+Image dimension is submodular on input subspaces, since images preserve
+sums and the image of an intersection lies in both images. Subtract the
+minimum slope times the dimension increment. The zero set is closed
+under sums, giving the largest minimizer. Slopes start positive and
+increase strictly by taking weighted averages of consecutive steps.
+Each quotient family expands every subspace by at least its slope,
+by the minimizing property. The dimension formula for $\ell$ follows by
+writing maps in bases adapted to the flags. For $j<i$,
+$a_i b_j\le\sqrt{a_i b_i a_j b_j}$, proving the first bound.
+
+For the second we include the layer argument of
+\cite{residual}. Consider a tensor on $PQEF$ whose $EF$ slices expand
+every $U\subset P^*$ by at least $\lambda$. Put $d=\dim P$.
+For $U\subset P^*$ write $f(U)$ for the dimension after contracting
+by $U$ and all of $E^*$. Minimize $f(U)-2r_{PE}\dim U/d$ at $U_*$.
+Comparison with $P^*$ gives $\dim U_*\ge d/2$. Now accumulate the
+images of $U_*$ under successive basis contractions at $F$.
+For each map let $U$ be the preimage in $U_*$ of the preceding span.
+The dimension increment is $\dim U_*-\dim U$. After contracting also
+at $E$ the increment is at most $f(U_*)-f(U)$, since those contractions
+commute. This is at most $2r_{PE}(\dim U_*-\dim U)/d$.
+Sum the increments before and after the extra contractions to obtain
+\[
+        \lambda d/2 \le \dim WU_*\le 2r_{PE}r_{PF}/d .
+\]
+Expansion survives tensoring by an identity, by filtering the auxiliary
+factor by initial coordinate spans and adding the bounds on successive
+leading images. Applying this to each of two independent factors shows
+that expansion bounds multiply. Apply the estimate to powers and take
+roots to obtain $r_{PE}r_{PF}\ge\lambda d^2$.
+
+Each diagonal quotient block of the flag therefore has product of the
+two ranks at least $a_i b_i$. Both full flattenings are block triangular
+with these diagonal blocks. Their ranks dominate the respective sums
+of diagonal ranks, by selecting independent minors on each block.
+Cauchy--Schwarz gives $\Phi^2\le r_{PE}r_{PF}$ as required.
+\end{proof}
+
+Let $\Pi_B,\Pi_C$ project orthogonally onto $\mathcal L_B,\mathcal L_C$.
+Define the return operator and its normalized moments by
+\[
+ K=\Pi_B J\Pi_C J\Pi_B,\qquad
+ \CC_m=\frac{D_0^2\Tr K^m}{h b_0\,\ell_B\ell_C}\qquad(m\ge1).
+\]
+The denominator before normalization represents the three separate
+subspace dimensions. No statistical independence is assumed.
+
+\begin{theorem}\label{main}
+For every nonzero complex tensor, in arbitrary dimensions,
+\begin{equation}\label{estimate}
+ \boxed{\displaystyle
+ \delta(T)\le
+ \left(\frac{R^2}{D_0 g}\right)^2
+ \frac{\ell_B\ell_C}{P_BP_C}\,\CC_m
+ \quad(m\ge1).}
+\end{equation}
+Both factors before $\CC_m$ are at most one. One may reverse the
+roles of the three projectors or choose any order for the forward
+path and then its adjoint. In the limit replace $\Tr K^m$ by
+$\operatorname{ord}_{z=1}\det(I-zK)$.
+\end{theorem}
+\begin{proof}
+All three subspaces contain $W$. For $J$ this follows by applying the
+two commuting support projections at the complementary pairs of $ABCD$.
+For the other two it is the defining flag condition. The return result
+of \cite{method} gives $g\le\Tr K^m$ and the determinant formula.
+Multiplying out the right side of \eqref{estimate} gives exactly
+$\delta(T)\Tr K^m/g$, proving the inequality. Finally
+$R\le\dim(ABC)$ and $R\le(\dim D)g$ since the $DEF$ support is inside
+$D\otimes\supp_{EF}T$. Multiply and use Lemma~\ref{budget}.
+\end{proof}
+
+\paragraph{Interpretation.}
+An upper estimate on the overlap is essential. The lower bound from
+$W$ alone merely rewrites the original ratio. For example, with
+$D_0g=R^2$ the separate flag and trace estimates suffice if
+$\CC_m\le \Phi_B^2\Phi_C^2/(\ell_B\ell_C)$. If a counterexample exists,
+on every grouped power, with the flags recomputed there and with
+\emph{any} product inner products, its normalized moment must obey
+\[
+                   \CC_m(T^{\otimes j})\ge\delta(T)^j .
+\]
+Thus subexponential growth along a subsequence for any such choices
+would suffice. Merely taking raw products of fixed projections can
+amplify the excess, as in Proposition 2 of \cite{method}.
+
+\subsection*{Full supports on the two distinguished pairs}
+If $J=I$, put $P=\Pi_B$, $Q=\Pi_C$ and $L=\ell_B\ell_C/D_0$.
+The first two traces are
+\[
+ \Tr K=\Tr(PQ),\qquad
+ \Tr K^2=\Tr(PQ)-\tfrac12\|PQ-QP\|_{\mathrm{HS}}^2 .
+\]
+Consequently $\Tr(PQ)-L\le\tfrac12\|PQ-QP\|_{\mathrm{HS}}^2$
+suffices for \eqref{H}. This test does not require unitary equivalence
+of the target or irreducibility of any site.
+
+For diagonal two-step masks with constant conditional means as in
+Theorem 3 of \cite{method}, the projections commute. Write
+$\xi=\Tr(M_{AC}M_{CD}M_{DB}M_{BA})$ for the trace of the centered
+edge maps of that theorem. Then
+\[
+             \Tr K^m=L+D_0\,\xi\qquad(m\ge1).
+\]
+In particular $\xi\le0$ suffices. More generally the sufficient test
+from the previous paragraph on the flag estimates becomes
+\begin{equation}\label{margin}
+       D_0^2\,\xi\ \le\ \Phi_B^2\Phi_C^2-\ell_B\ell_C .
+\end{equation}
+This compares a signed interaction with the actual slack in the two
+individual estimates.
+
+\section{Five tensors with the same ranks}\label{examples}
+We now check that a positive interaction is possible on actual canonical
+flags. Take all six dimensions equal to five with indices in $\mathbb Z/5$,
+and put $G=EF$. For each shift $\ell\in\mathbb Z/5$ choose the tensor
+entries freely on the following support and set the others to zero. The support is
+\begin{equation}\label{support}
+ (a=c\ \text{or}\ d-b\in\{0,1,2\})\quad\text{and}\quad
+ (a=b+\ell\ \text{or}\ d-c\in\{0,1,2\}).
+\end{equation}
+Neither condition involves the $E,F$ indices. The first candidate flag
+restricts the $20$ input coordinates $a\ne c$ to the $15$ output
+coordinates $d-b\in\{0,1,2\}$. The second takes $a\ne b+\ell$ and
+$d-c\in\{0,1,2\}$.
+
+\begin{proposition}\label{ex}
+For every shift there are integer tensors on \eqref{support} with
+canonical flags exactly as above. Their ranks in the order
+$ABC,AD,BC,EF,ABE,ABF,ACE,ACF$ are
+\[
+                   (125,25,25,25,100,100,100,100).
+\]
+The two flag dimensions are $425$. The dimension predicted by multiplying
+the two densities and the ambient dimension is $289$. The observed
+dimensions in the last column are exact.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Shift & $\dim W$ & $\CC_m$ for every $m$ & $\dim(\mathcal L_B\cap\mathcal L_C)$\\
+\midrule
+$0$ & $25$ & $295/289$ & $295$\\
+$1,4$ & $25$ & $290/289$ & $290$\\
+$2,3$ & $25$ & $285/289$ & $285$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+The supplied deterministic computation \texttt{check.py} constructs
+the five integer arrays. We describe the rank certificates so the use
+of computation is explicit. For each shift the random number generator
+of Python is seeded with $551000+\ell$. Iterate through allowed
+$(a,b,c,d)$ and then $(e,f)$ in lexicographic order, drawing entries
+uniformly by \texttt{randrange(1009)}. The program computes the eight ranks
+by elimination modulo $1009$. Every rank so obtained is a lower bound
+over the rationals and the complex numbers. The first four are ambient
+upper bounds. Each triple has rank at most $15\cdot5+5\cdot5=100$,
+since the first input block can reach only the first output block and
+the remaining input dimension is $5\cdot5$.
+
+To certify the flags, for each lower block take a $4$ by $3$ block
+matrix of independent linear combinations of its $25$ slice maps
+from dimension $20$ to dimension $15$. In each upper quotient take
+a $1$ by $2$ block matrix of such combinations from dimension $5$
+to dimension $10$. The recorded ranks are $60$ and $10$ for both
+flags and every shift. An invertible array of $r$ by $c$ blocks maps
+$c$ copies of any subspace $U$ into $r$ copies of its collective
+image, proving expansion by at least $c/r$. Thus the lower and upper
+blocks expand by $3/4$ and $2$. Grading any input subspace by the
+two blocks proves that the first listed input is the largest minimizer,
+and that the entire remaining quotient is the next one. This also
+proves full support of the source and output pairs.
+
+The hard masks of these flags are exactly \eqref{support}. Their sizes
+are $20\cdot15+5\cdot25=425$. The count and signed trace in
+\cite{method} give the last two columns, since $J=I$ and $D_0=625$.
+\end{proof}
+
+The ratio in these examples is $\delta=125^4/(25^3\,100^4)=1/6400$. In particular these are counterexamples
+to discarding the interaction term. They are far from violating
+\eqref{H}. For the unnormalized intersection the positive excess even
+survives arbitrarily many returns. No argument based solely on the sign
+of that excess can justify independence.
+
+
+\subsection*{The excess persists after recomputing the flags}
+There is a distinction between tensoring the masks and building the
+canonical masks of a grouped power. In this example the second operation
+also gives a positive exponential rate of excess.
+
+\begin{theorem}\label{exp}
+Take any shift-zero example in Proposition~\ref{ex}, and form its
+$N$th grouped power. Recompute both canonical flags on that power.
+For every choice of product inner products on each power and every
+sequence $m_N\ge1$,
+\begin{equation}\label{rate}
+ \liminf_{N\to\infty}\CC_{m_N}(T^{\otimes N})^{1/N}
+ \ \ge\ \frac{J_*}{f_*^2} > 1.0006 ,
+\end{equation}
+with equality in the first comparison for the original coordinate
+inner products. Here
+\[
+ f_*=\frac{14+4\sqrt6}{25},\qquad
+ J_*=\min_{r>0}
+ \frac{70r^2+200r+280+60r^{-1}+15r^{-2}}{625}.
+\]
+The same conclusion holds after multiplying $\CC_{m_N}$ inside the root
+by $\ell_B\ell_C/(\Phi_B^2\Phi_C^2)$ computed on that power.
+\end{theorem}
+
+\begin{proof}
+The canonical slopes multiply on grouped powers. To see this in the
+present case, split into the two coordinate layers. A word of layers
+maps to its own and coordinatewise earlier words. Order words by
+increasing product slope and combine equal products. Every diagonal
+word expands by its product slope by the tensor expansion argument of
+Lemma~\ref{budget}. Words with the same product do not map into one
+another. Their direct sum with the common family of maps still expands
+by the same factor, by filtering along the ordered summands. Grading
+any input subspace now bounds its image by summing these lower bounds.
+Each full prefix attains its predicted image dimension since every
+diagonal word spans its output. The largest-minimizer construction
+therefore gives precisely these product layers.
+
+For a uniform quadruple $(a,b,c,d)$ put
+\[
+     X=[a\ne c],\quad Y=[d-b\in\{0,1,2\}],\quad
+     Z=[a\ne b],\quad U=[d-c\in\{0,1,2\}].
+\]
+Write $L=X-Y$ and $M=Z-U$. A power mask requires at least as many low output letters as low input
+letters. Hence its two tests on independent copies are
+$\sum_i L_i\le0$ and $\sum_i M_i\le0$. Let $p_N$ be the probability of
+the first test (the same for the second), and $q_N$ that of both.
+The dimensions of the two mask spaces are $625^N p_N$, and their
+intersection has dimension $625^N q_N$. Their coordinate projections
+commute, so $\CC_{m_N}=q_N/p_N^2$ in these bases. Under other inner
+products the same intersection still contributes, giving a lower bound
+by this ratio.
+
+For clarity, the one-letter counts in increasing order $-1,0,1$
+of the row $L$ and column $M$ are
+\[
+                  \begin{pmatrix}15&30&30\\30&220&100\\30&100&70\end{pmatrix}.
+\]
+These follow by counting the $625$ quadruples. Independence of $X,Y$
+gives $f(r)=\mathbb E r^L=(14+8r+3/r)/25$.
+Its minimum is $f_*$ at $r=\sqrt{3/8}$. The joint polynomial
+$J(r)=\mathbb E r^{L+M}$ is displayed in the theorem. Its unique
+minimizer $r_*$ is in $(0,1)$ by strict convexity in $\log r$ and
+the positive mean at $r=1$. The signed term is visible directly:
+\[
+             J(r)=f(r)^2+\frac6{625}(r+r^{-1}-2)^2.
+\]
+In particular $J_*>f_*^2$, since neither summand attains its own
+minimum at the minimizer of the other.
+
+We detail the rate calculation. For $0<r\le1$ the probability of
+passing both tests is at most $J(r)^N$. Tilt the nine probabilities
+by $r_*^{L+M}/J_*$. The mean of $L+M$ is zero, and symmetry makes
+both means zero separately. Round each of the nine expected counts
+down and put all remaining occurrences into $(-1,-1)$. Each of the
+two resulting sums is nonpositive, since replacing the removed
+fractional counts by the same mass at $(-1,-1)$ cannot increase
+either sum. Both sums are bounded independently of $N$. The tilted
+multinomial probability of this count vector is $\exp(o(N))$ by
+Stirling's formula, as its frequencies converge to the positive tilted
+probabilities. Undoing the tilt gives $q_N^{1/N}\to J_*$. The same
+argument in one variable gives $p_N^{1/N}\to f_*$.
+
+On one copy $\Phi_B^2=\Phi_C^2=(\sqrt{300}+\sqrt{50})^2=625f_*$.
+Multiplication of slopes with their input multiplicities makes these
+quantities multiplicative. Thus the extra factor in the theorem has
+$N$th root tending to one. For the stated numerical comparison, the
+derivative of $J$ has opposite signs at $6161769/10^7$ and
+$6161770/10^7$. Substitute the lower endpoint in the increasing terms
+and the upper endpoint in the decreasing terms. Using
+$\sqrt6<244949/100000$ in $f_*$ then gives $J_*/f_*^2>5003/5000$
+by rational arithmetic. The supplied script checks those comparisons.
+\end{proof}
+
+This disproves a universal subexponential bound on the normalized
+canonical returns, even with the slack between the flag dimensions
+and their square-root costs. The further gap between $\Phi_X^2$ and
+$P_X$ remains available. In this example $P_B=P_C=10000$ on one
+copy. Neither the flag inequality nor \eqref{H} is contradicted.
+
+\section{How much motion would a violation require?}\label{motion}
+We now give a different necessary condition. Work over a field in
+the invertible format
+\[
+ T:D^*\otimes G^*\overset{\sim}{\longrightarrow}ABC,\qquad
+ \dim A=\dim D=s,\quad\dim B=\dim C=n,\quad G=EF,\quad\dim G=n^2 .
+\]
+Thus $R=sn^2$ and $b_0=g=n^2$. The following test uses no choice
+of inner product. One may form the flags over an infinite extension.
+For $X=B,C$ put
+\[
+                      p_X=P_X/(sn^2) .
+\]
+Write $x_i=a_i/(sn)$, $\beta_i=b_i/n$ for the successive increments
+of either flag. Take its prefix of all layers with $\beta_i\le x_i$.
+They are initial by the increasing slope property. If $u$ is the
+remaining input fraction and $\beta$ the prefix output dimension
+divided by $n$, then
+\begin{equation}\label{split}
+             u+\beta=\sum_i\min(x_i,\beta_i)
+                  \le\sum_i\sqrt{x_i\beta_i}\le\sqrt{p_X}.
+\end{equation}
+Here the last bound is Lemma~\ref{budget}. Use $(u,\beta)$ for $B$
+and $(v,\gamma)$ for $C$. The sources have full support by invertibility.
+
+Let $K_0\subset AC$ and $N_0\subset AB$ annihilate the respective input
+prefixes. Write $V_B\subset BD$, $V_C\subset CD$ for the corresponding
+outputs. For $k$ generic directions $d_i\in D^*$ over the rational
+function field set
+\[
+ B_0=\sum_i V_B(d_i),\qquad C_0=\sum_i V_C(d_i),\qquad
+ X(g)=\sum_i T(d_i,g_i).
+\]
+The notation $V_B(d_i)$ denotes evaluation on the $D$ factor.
+By construction
+\[
+ X(g)\in (K_0B+AB_0C)\cap(N_0C+ABC_0).
+\]
+Let $Z$ be its surviving component after choosing complements of
+$B_0,C_0$. Define $j_k$ to be the rank of the linear map from the $ks$
+direction parameters to first derivatives of $Z$, modulo infinitesimal
+basis changes at $B,C$ and the input tuple $(G^*)^k$, as in
+Theorem 4 of \cite{method}. This is a rank in a space of maps. It is
+not the rank of $Z$.
+
+\begin{theorem}\label{jet}
+For every such choice one has
+\begin{equation}\label{necessary}
+ \frac{j_k}{ks}\ \ge\ 1-u-v-k(\beta+\gamma)
+ \ \ge\ 1-k(\sqrt{p_B}+\sqrt{p_C}).
+\end{equation}
+If $h=s^2$ and \eqref{H} fails, replace $T$ by the grouped product
+$S=T\otimes T^{(B\,C)}$ with its $B,C$-relabeling. Put
+$\eta=p_B(T)p_C(T)<1$. On the $m$th power of $S$, for each fixed
+$k$ and all splittings,
+\begin{equation}\label{asym}
+             \frac{j_k}{k s^{2m}}\ge 1-2k\,\eta^{m/2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use the quotient $q$ by $K_0B+N_0C+AB_0C+ABC_0$. Its dimension is
+at least $sn^2[1-u-v-k(\beta+\gamma)]$. Surjectivity makes this the
+corresponding lower bound on $\rk(qT)$. If the maps $qT(e,-)$
+span a space of dimension $w$, their images together span at most
+$wn^2$ dimensions. The projected derivative identity of \cite{method}
+gives $kw\le j_k$. Combine these inequalities and use \eqref{split}.
+
+In this format \eqref{H} is $h p_Bp_C\ge s^2$.
+Under full $AD$ rank a violation therefore gives $\eta<1$.
+Relabeling exchanges the two $p$ values, so both equal $\eta^m$
+on the indicated power. The shared dimension there is $s^{2m}$,
+proving \eqref{asym}.
+\end{proof}
+
+Thus in the full $AD$ case, a fixed positive fraction of infinitesimal
+directions accounted for by these basis changes along an unbounded
+subsequence of the paired powers suffices for \eqref{H}. This is a
+test on the actual moving quotient. The original tensor need have
+no prescribed group action. If $h<s^2$, a violation only implies
+$p_Bp_C<s^2/h$, and the exponential conclusion need not follow
+from this calculation.
+
+\section{What is still missing}
+The pair symmetry reduction is reversible at the level of the universal
+inequality. The radical, trace and derivative tests give necessary conditions on violations.
+None bounds the possible positive part of the ordered trace by the
+available slack in general. The numerical examples show why a sign
+argument cannot do that job. Theorem~\ref{exp} rules out a uniform
+subexponential estimate using just the canonical projections, even if
+one optimizes inner products and uses every repeated return. A remaining
+possibility is to compare this growth with the full product of the four
+triple ranks, retaining the loss between each square-root cost and
+the corresponding pair of triple ranks.
+A proof over other
+fields would need a separate argument for the steps that use
+orthogonal projections.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{flat} M.~Dajczer and M.~I.~Jimenez,
+\emph{Genuine infinitesimal bendings of submanifolds},
+\href{https://arxiv.org/abs/1904.10409}{arXiv:1904.10409}, Section 2.
+\bibitem{cone} MathSlop, \old{Three-by-three}{\emph{Three against three in the
+Schmidt-rank cone}}, Recursive ATG Note 31, December 2026, research draft.
+\bibitem{residual} MathSlop, \old{Residuals}{\emph{Residual slices and symmetry in
+the six-party Schmidt-rank problem}}, Recursive ATG Note 47, Section 2,
+December 2026, research draft.
+\bibitem{singlets} MathSlop, \old{Singlets}{\emph{Singlet contraction and a
+six-party Schmidt-rank inequality}}, Recursive ATG Note 54, version 2,
+December 2026, research draft.
+\bibitem{method} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/recursive-sac/schmidt/Ordered.pdf}{\emph{Ordered products and moving quotients in finite dimension}},
+Recursive SAC methods, 27 December 2026. Companion draft with the
+projection, centered cycle and first-derivative calculations.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,18 @@
+noncommuting projections, powers 1 through 9 verified
+jet lengths verified through order 7
+shift 0 intersection 295 ratio 295/289 ranks mod 1009 [125, 25, 25, 25, 100, 100, 100, 100] blowups [60, 10, 60, 10]
+shift 1 intersection 290 ratio 290/289 ranks mod 1009 [125, 25, 25, 25, 100, 100, 100, 100] blowups [60, 10, 60, 10]
+shift 2 intersection 285 ratio 285/289 ranks mod 1009 [125, 25, 25, 25, 100, 100, 100, 100] blowups [60, 10, 60, 10]
+shift 3 intersection 285 ratio 285/289 ranks mod 1009 [125, 25, 25, 25, 100, 100, 100, 100] blowups [60, 10, 60, 10]
+shift 4 intersection 290 ratio 290/289 ranks mod 1009 [125, 25, 25, 25, 100, 100, 100, 100] blowups [60, 10, 60, 10]
+projected first-jet identity, six symmetric basis tests, 3 nonzero
+triquadratic n 2 p,t,R,h,b [8, 8, 6, 9, 3] I_k [2, 0]
+triquadratic n 3 p,t,R,h,b [21, 18, 12, 36, 6] I_k [6, 3, 0]
+triquadratic n 4 p,t,R,h,b [44, 32, 20, 100, 10] I_k [12, 8, 4, 0]
+recomputed power flags: exact exponential rate > 5003/5000
+N 1 ratio (decimal) 1.02076125
+N 2 ratio (decimal) 1.00665675
+N 4 ratio (decimal) 1.00041594
+N 8 ratio (decimal) 1.00440852
+N 16 ratio (decimal) 1.01150267
+N 32 ratio (decimal) 1.02339952
