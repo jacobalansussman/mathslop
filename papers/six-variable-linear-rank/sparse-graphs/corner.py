@@ -1,4 +1,4 @@
-"""Exact seven-dimensional description for one missing block."""
+"""One missing block, including all rectangular ranks and the old projection."""
 
 import json
 from itertools import combinations
@@ -17,7 +17,7 @@ def neg(x):
     return tuple(-v for v in x)
 
 
-def facets():
+def projection():
     d, a, b, c, r, s, t = (unit(7, i) for i in range(7))
     G = [add(d, neg(x)) for x in [a, b, c, r, s, t]]
     for tr in [(a, b, r), (a, c, s), (t, b, r), (t, c, s)]:
@@ -53,13 +53,13 @@ def subrank(B, I, J):
 
 def verify(tup):
     v, (M, X, Y) = tup
-    assert len(v) == 7 and v[0] in (1, 2)
+    assert len(v) in (7, 9) and v[0] in (1, 2)
     assert all(
         len(z) == 4 and all(type(i) == int and 0 <= i < 5 for i in z) for z in (M, X, Y)
     )
     I = (1, 0, 0, 1)
     B = [[I, I, I], [I, add(I, M), add(I, X)], [I, add(I, Y), (0, 0, 0, 0)]]
-    d, a, b, c, r, s, t = [j * 2 // v[0] for j in v]
+    d, a, b, c, r, s, t = [j * 2 // v[0] for j in v[:7]]
     get = lambda R, C: subrank(B, R, C)
     for i in range(3):
         for j in range(3):
@@ -71,11 +71,48 @@ def verify(tup):
     ]
     assert ranks == [a, b, r, c, d, d, s, d, d]
     assert get(range(3), range(3)) == 2 * d + t
+    if len(v) == 9:
+        u, z = (j * 2 // v[0] for j in v[7:])
+        # Recompute every nonempty subset rank independently.
+        for mask in range(1, 64):
+            R = tuple(i for i in range(3) if not (mask >> i) & 1)
+            C = tuple(i for i in range(3) if (mask >> (3+i)) & 1)
+            measured = get(R, C) if R and C else 0
+            if not R or not C:
+                expect = 0
+            elif min(len(R), len(C)) == 1:
+                expect = 0 if R == C == (2,) else d
+            elif len(R) == len(C) == 3:
+                expect = 2*d+t
+            elif len(C) == 3:
+                expect = d+z if R == (0,1) else 2*d
+            elif len(R) == 3:
+                expect = d+u if C == (0,1) else 2*d
+            else:
+                pairs = [(0,1),(0,2),(1,2)]
+                expect = d+[[a,b,r],[c,d,d],[s,d,d]][pairs.index(R)][pairs.index(C)]
+            assert measured == expect, (v, R, C, measured, expect)
     return tuple(v)
 
 
 def main():
-    A = facets()
+    d, a, b, c, r, s, t, u, z = (unit(9, i) for i in range(9))
+    G = [add(d, a, t, neg(u), neg(z))]
+    for m, f, g in [(u,c,s), (z,b,r)]:
+        G.append(add(d, neg(m)))
+        G.extend(add(m, neg(x)) for x in (a,f,g,t))
+        G.extend(add(x,y,neg(m)) for x,y in [(a,f),(a,g),(f,g),(f,t),(g,t)])
+    W = set(map(verify, json.loads(Path("corner9.json").read_text())))
+    assert len(W) == 49 and rank(W) == rank(G) == 9
+    assert len(set(G)) == 21 and sum(x[0] == 1 for x in W) == 14
+    assert all(norm(v) == v and min(dot(f,v) for f in G) >= 0 for v in W)
+    assert all(rank(v for v in W if not dot(f,v)) == 8 for f in G)
+    assert all(rank(f for f in G if not dot(f,v)) == 8 for v in W)
+    assert set(DD(G,9)) == set(DD(G[::-1],9)) == W
+    assert set(DD(sorted(W),9)) == set(G)
+    print("Full one-zero-block face. Dimension 9, 21 facets, 49 extreme rays.")
+    print("All 63 ranks checked for every realization over GF(5).")
+    A = projection()
     data = json.loads(Path("corner.json").read_text())
     V = set(map(verify, data))
     assert len(V) == len(data) == 36 and len(set(A)) == len(A) == 30
@@ -88,7 +125,8 @@ def main():
     assert set(DD(list(reversed(A)), 7)) == V
     assert set(DD(sorted(V), 7)) == set(A)
     assert sum(v[0] == 1 for v in V) == 14
-    print("One zero block. Dimension 7, 30 facets, 36 extreme rays.")
+    assert all(dot(f,w[:7]) >= 0 for w in W for f in A)
+    print("Projection. Dimension 7, 30 facets, 36 extreme rays.")
     print(
         "All 36 realized by 2 x 2 blocks over GF(5). Both primal orders and dual enumeration agree."
     )
@@ -96,3 +134,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

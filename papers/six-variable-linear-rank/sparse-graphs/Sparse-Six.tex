@@ -1,10 +1,10 @@
 \input{head.tex}
 \title[Sparse graphs on six labels]{Sparse and split graphs in the\\six-variable linear rank cone}
 \author[MathSlop]{MathSlop research notes}
-\date{27 December 2026}
+\date{27 December 2026, corrected version}
 \begin{document}
 \begin{abstract}
-Choose some of six subspaces as independent spanning axes. Allow each other label to be a direct sum of graphs supported on disjoint subsets of the axes, with invertible nonzero blocks. We prove that every fixed pattern gives a rational polyhedral exposed face of the closed all-fields rank cone. The principal additional case has a single missing block in a three-by-three array. Its seven-dimensional cone has 30 facets and 36 extreme rays, all realized up to scale by blocks of size two over the field of order five. We include the passage to limits and give exact finite certificates. Unrestricted six-variable polyhedrality remains open.
+Choose some of six subspaces as independent spanning axes. Allow each other label to be a direct sum of graphs supported on disjoint subsets of the axes, with invertible nonzero blocks. We prove that every fixed pattern gives a rational polyhedral exposed face of the closed all-fields rank cone. The principal additional case has a single missing block in a three-by-three array. Its nine-dimensional cone has 21 facets and 49 extreme rays, all realized up to scale by blocks of size two over the field of order five. We include the passage to limits and give exact finite certificates. Unrestricted six-variable polyhedrality remains open.
 \end{abstract}
 \maketitle
 \draft
@@ -43,10 +43,32 @@ The two-by-two submatrix ranks, less $d$, are
 \[
  \begin{pmatrix}a&b&r\\ c&d&d\\ s&d&d\end{pmatrix},
 \]
-with row and column pairs ordered $12,13,23$. Eliminating the first pivot gives the remaining matrix $\left(\begin{smallmatrix}M&X\\Y&-I\end{smallmatrix}\right)$, so $\rk H=2d+t$. All other ranks follow from the support and invertibility. Thus the seven displayed parameters including $d$ are linear coordinates on this class.
+with row and column pairs ordered $12,13,23$. Eliminating the first pivot gives the remaining matrix $\left(\begin{smallmatrix}M&X\\Y&-I\end{smallmatrix}\right)$, so $\rk H=2d+t$. There are also two rectangular ranks. Set
+\[
+ u=\rk\binom{M}{Y},\qquad v=\rk\begin{pmatrix}M&X\end{pmatrix}.
+\]
+The first two block columns together have rank $d+u$, and the first two block rows together have rank $d+v$. The other two-column and two-row selections have rank $2d$, by the zero corner and the invertible blocks. These data determine all submatrix ranks.
+
+\smallskip
+\noindent\textbf{Correction.} The first version omitted $u,v$ and described a projection as the full face. For example, the first seven coordinates $(2,1,1,1,1,1,1)$ occur with $(u,v)=(1,2),(2,1),(2,2)$ on distinct extreme rays. The following theorem and its certificates restore both coordinates. We retain the smaller projection as a separate result.
 
 \begin{thm}\label{thmcorner}
-In coordinates $(d,a,b,c,r,s,t)$ the cone for \eqref{array} has the following irredundant description.
+The cone in $(d,a,b,c,r,s,t,u,v)$ has 21 facets and 49 extreme rays. Its irredundant inequalities are $u+v\le d+a+t$ and, for each of $(m,f,g)=(u,c,s),(v,b,r)$,
+\[
+ \max(a,f,g,t)\le m\le\min(d,a+f,a+g,f+g,f+t,g+t).
+\]
+Fourteen primitive rays have $d=1$ and 35 have $d=2$. All have representatives with $d=2$ over $\mathbb F_5$.
+\end{thm}
+\begin{proof}
+For $u$, the combined row space of $M,Y$ is spanned by any two of $M,Y,M-Y$. Putting $Z=M+XY$, the same space is spanned by $Z,Y$ and also by $Z,M-Y$, since $Z-(M-Y)=(I+X)Y$ and $I+X$ is invertible. This gives the five upper sums and four lower bounds. Transpose the array to get the bounds on $v$. For the remaining inequality, the matrix after the first pivot has rank $d+t$. Its first column of blocks has rank $u$ and its projection on the top row of blocks has rank $v$. The first column contributes $u-a$ dimensions to the kernel of that projection, so $d+t\ge v+u-a$.
+
+The checker \texttt{corner.py} runs exact double description in both directions, as detailed below. It obtains precisely the primitive rays in \texttt{corner9.json}, verifies the facet and ray dimensions, and recomputes the submatrix rank for each of the 63 nonempty label subsets of every representative over $\mathbb F_5$. This proves sufficiency and the counts.
+\end{proof}
+
+\subsection{Projection forgetting the two rectangular ranks}
+
+\begin{thm}\label{thmproj}
+In coordinates $(d,a,b,c,r,s,t)$ the projected cone for \eqref{array} has the following irredundant description.
 \begin{enumerate}
 \item Each of $a,b,c,r,s,t$ is at most $d$.
 \item Each of $(a,b,r),(a,c,s),(t,b,r),(t,c,s)$ satisfies the three triangle inequalities.
@@ -157,7 +179,7 @@ There are finitely many patterns on six labels, so the union of finite generatin
 \section{Scope and verification}
 The theorem rules out a nonpolyhedral example confined to any of these patterns, even allowing all their conic combinations and limits. It does not apply when a block has intermediate rank or when components of a label have overlapping supports. A general six-tuple need not have any independent spanning subset.
 
-The \repo\ contains the data for Theorem~\ref{thmcorner}. Run \texttt{python3 -B corner.py} with assertions enabled. The earlier full graph enumeration in \cite{blocks} has its own reproduction archive. We reran both its rank check and its envelope check. These computations and the proofs above have not received independent peer review or formal verification.
+The \repo\ contains the data for Theorems~\ref{thmcorner} and~\ref{thmproj}. Run \texttt{python3 -B corner.py} with assertions enabled. The earlier full graph enumeration in \cite{blocks} has its own reproduction archive. We reran both its rank check and its envelope check. These computations and the proofs above have not received independent peer review or formal verification.
 
 \begin{thebibliography}{9}
 \bibitem{hammer} D. Hammer, A. Romashchenko, A. Shen and N. Vereshchagin,
@@ -166,3 +188,4 @@ J. Comput. System Sci. \textbf{60} (2000), 442--464, Section~5.
 \bibitem{blocks} MathSlop, \href{https://github.com/jacobalansussman/mathslop/blob/5a0694c639830f37e4ad7d813d86d88847e0d4aa/papers/six-variable-linear-rank/archive/Six-rank-blocks.pdf}{\emph{Block ranks and six subspaces}}, research draft, 26 December 2026, pp.~7--10, with \href{https://github.com/jacobalansussman/mathslop/blob/5a0694c639830f37e4ad7d813d86d88847e0d4aa/papers/six-variable-linear-rank/archive/Six-rank-blocks-checks.zip}{certificates}.
 \end{thebibliography}
 \end{document}
+

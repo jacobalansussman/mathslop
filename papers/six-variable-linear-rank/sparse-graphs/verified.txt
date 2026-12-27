@@ -1,4 +1,6 @@
-One zero block. Dimension 7, 30 facets, 36 extreme rays.
+Full one-zero-block face. Dimension 9, 21 facets, 49 extreme rays.
+All 63 ranks checked for every realization over GF(5).
+Projection. Dimension 7, 30 facets, 36 extreme rays.
 All 36 realized by 2 x 2 blocks over GF(5). Both primal orders and dual enumeration agree.
 Family total free C2 C3 Z^2 Klein Dinf
 R35 111 108 3 0 0 0 0
