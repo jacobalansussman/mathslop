@@ -1,0 +1,42 @@
+name: Noisy W verification
+on:
+  push:
+    branches: [checks/noisy-w-publication]
+permissions:
+  contents: read
+jobs:
+  formal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["4.37.1", "4.33.1"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: papers/binary-triangle/noisy-w
+      - name: Install released Lean toolchain
+        run: |
+          v=${{ matrix.version }}
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl --retry 2 -fsSL "https://github.com/leanprover/lean4/releases/download/v$v/lean-$v-linux.tar.zst" | tar -C "$RUNNER_TEMP/lean" -I zstd -xf - --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Build proofs and report dependencies
+        working-directory: papers/binary-triangle/noisy-w/release/palomar
+        run: |
+          lean --version
+          lake build
+          lake env lean Audit.lean
+          lake env leanchecker Solution
+      - name: Check both exact arithmetic endpoints
+        if: matrix.version == '4.37.1'
+        working-directory: papers/binary-triangle/noisy-w
+        run: |
+          xz -dk W.bin.xz
+          c++ -std=c++17 -O3 -fsanitize=undefined -fno-sanitize-recover=all verify.cpp -o verify
+          ./verify W.bin
+          python3 retest.py W.bin 0.6164934 limit.bin
+          ./verify limit.bin
+          python3 equality.py
