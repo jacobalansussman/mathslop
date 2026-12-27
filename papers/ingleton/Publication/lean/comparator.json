@@ -4,8 +4,14 @@
   "theorem_names": [
     "Ingleton.step",
     "Ingleton.escape",
+    "Ingleton.remainder",
     "Ingleton.closure",
-    "Ingleton.comparison"
+    "Ingleton.comparison",
+    "Ingleton.plusSlack",
+    "Ingleton.timesSlack",
+    "Ingleton.history6",
+    "Ingleton.history7",
+    "Ingleton.history9"
   ],
   "permitted_axioms": [
     "propext",
