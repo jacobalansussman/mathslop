@@ -1,6 +1,6 @@
 # SAC+ and the arithmetic triangle
 
-SAC+ is our project shorthand for the recursive path and completion arguments in [the paper](Triangle.pdf). The construction in use is [OpenAI's synthetic arithmetic cohomology](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026). The new arithmetic formula remains a conjectural application of the verified reduction.
+SAC+ is our project shorthand for the recursive path and completion arguments in [the paper](Triangle.pdf). The construction in use is [OpenAI's synthetic arithmetic cohomology](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026). The [Lean theorem](lean/Arithmetic.lean) now gives the formula for every normalized three-axis system. The [verification guide](lean/README.md) describes exactly which statements apply to an arbitrary divisor.
 
 ## Preserve the two ends of an open path
 
@@ -38,3 +38,12 @@ In the arithmetic application, smallness is measured by a balanced representativ
 5. Keep the analytic realization separate from the algebraic deduction. A proof that assumes the prices and guards for all small pieces has to document how a particular problem produces them.
 
 These are tests for transferring the method. Other recursive SAC projects require their own witnesses. The [formal inventory](lean/README.md) and [adversarial checks](Audit.md) spell out the obligations in this case.
+
+## What changed during formalization
+
+- The guard can be chosen explicitly on the one-sided increments. For two time windows of radius $t/2$ with first-end heights at most $t$, use a plateau of height $2t$ on the product color. Its central interval has radius $t$. The positive time of the first increment supplies the factor needed to compare units.
+- One upper bound for all these plateaus fixes the places before choosing the mesh. The plateau gives the geometric comparison. The convolution carries the mass in the limiting integral. Support inclusion is enough to connect them.
+- The analytic continuity needed by completion follows from $E(a*b)\le 2E(a)E(b)$ and the polarization estimate. Reversing the oriented seam supplies the opposite time direction. No joint limiting argument is needed.
+- A separate frame rule already implies the lower degree bound of the path slot. Combined with a single sufficiently wide unary move, this proves both concentration statements and yields the presentations used by the two-guard argument.
+
+The general graph construction would need corresponding statements with additional marks and longer paths. The three-axis proof does not verify that extension.

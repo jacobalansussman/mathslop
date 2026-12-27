@@ -1,33 +1,185 @@
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 Checking Completion
+replaying Completion
 Checking Guard
+replaying Guard
 Checking SlotComparison
+replaying SlotComparison
 Checking Reduction
+replaying Reduction
 Checking Tiles
+replaying Tiles
 Checking Triangle
-SACPlus.triangle.{u_1, u_2, v_1, u_3} {P : Type u_1} {S : Type u_2} [AddCommGroup S] [PartialOrder S]
-  [OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.SeamFlip S] [OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Nulls S]
-  [AddCommGroup P] [PartialOrder P] [OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Mass P ℝ]
-  [OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Mass S ℝ] [IsOrderedAddMonoid S]
-  [OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Apart S] [OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.RREnergy S]
-  [OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.ParentEdges S] [IsOrderedAddMonoid P]
-  {b :
-    OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.SlotStat
-      (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist (Fin 3) P S)}
-  {l : ℝ} {C : Type u_3} [CategoryTheory.Category.{v_1, u_3} C] [CategoryTheory.Abelian C]
-  (h : b.Agrees Finset.univ [] l)
+replaying Triangle
+Checking Recenter
+replaying Recenter
+Checking Boundary
+replaying Boundary
+Checking QuotientAtTop
+replaying QuotientAtTop
+Checking Widen
+replaying Widen
+Checking Cells
+replaying Cells
+Checking Chop
+replaying Chop
+Checking MassConv
+replaying MassConv
+Checking Tent
+replaying Tent
+Checking Window
+replaying Window
+Checking Signal
+replaying Signal
+Checking FourierProduct
+replaying FourierProduct
+Checking Spectrum
+replaying Spectrum
+Checking PathTrace
+replaying PathTrace
+Checking Cancellation
+replaying Cancellation
+Checking Costs
+replaying Costs
+Checking UniformMesh
+replaying UniformMesh
+Checking Assemble
+replaying Assemble
+Checking Divisor
+replaying Divisor
+All 24 core modules passed.
+Checking BumpSquare
+replaying BumpSquare
+Checking SignWitness
+replaying SignWitness
+Both witness modules passed.
+Checking Arithmetic
+replaying Arithmetic
+Checking Examples
+replaying Examples
+SACPlus.arithmeticTriangle.{v_1, u_1} {C : Type u_1} [CategoryTheory.Category.{v_1, u_1} C] [CategoryTheory.Abelian C]
+  [OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Length C]
+  {R :
+    OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.ChDiagram
+      (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Divisor (Fin 3)) (CategoryTheory.Ind C)}
+  {l : ℝ} (s : OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Stat R l)
+  (V : OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Divisor (Fin 3)) :
+  OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.euler R V =
+    l *
+      (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 0 *
+                  OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 1 *
+                OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 2 -
+              (V.seam.atPair 0 1).energy * OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 2 -
+            (V.seam.atPair 1 2).energy * OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 0 -
+          (V.seam.atPair 0 2).energy * OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 1 -
+        ((V.seam.atPair 0 1).convolve (V.seam.atPair 1 2).toProfile).cross (V.seam.atPair 0 2).toProfile)
+SACPlus.arithmeticTriangleTrace.{v_1, u_1} {C : Type u_1} [CategoryTheory.Category.{v_1, u_1} C]
+  [CategoryTheory.Abelian C] [OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Length C]
+  {R :
+    OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.ChDiagram
+      (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Divisor (Fin 3)) (CategoryTheory.Ind C)}
+  {l : ℝ} (s : OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Stat R l)
+  (V : OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Divisor (Fin 3))
+  (F : OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Level) (h : SACPlus.common F V) :
+  OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.euler R V =
+    l *
+      (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 0 *
+                  OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 1 *
+                OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 2 -
+              (V.seam.atPair 0 1).energy * OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 2 -
+            (V.seam.atPair 1 2).energy * OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 0 -
+          (V.seam.atPair 0 2).energy * OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 1 -
+        SACPlus.orderedSum F (V.seam.atPair 0 1).toProfile (V.seam.atPair 1 2).toProfile (V.seam.atPair 0 2).toProfile)
+SACPlus.normalizedTriangle.{v_1, u_1} {C : Type u_1} [CategoryTheory.Category.{v_1, u_1} C] [CategoryTheory.Abelian C]
+  [OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Length C] [CategoryTheory.MonoidalCategory C]
+  [OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.TensorExact C]
+  {W : OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Wire C}
+  (S : OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.System W 1 (Fin 3))
+  (V : OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Divisor (Fin 3)) :
+  OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.euler S.R V =
+    OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 0 *
+                OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 1 *
+              OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 2 -
+            (V.seam.atPair 0 1).energy * OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 2 -
+          (V.seam.atPair 1 2).energy * OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 0 -
+        (V.seam.atPair 0 2).energy * OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V 1 -
+      SACPlus.orderedSum ⋯.choose (V.seam.atPair 0 1).toProfile (V.seam.atPair 1 2).toProfile
+        (V.seam.atPair 0 2).toProfile
+SACPlus.equalEnergySigns.{v_1, u_1} {C : Type u_1} [CategoryTheory.Category.{v_1, u_1} C] [CategoryTheory.Abelian C]
+  [OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Length C]
+  {R :
+    OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.ChDiagram
+      (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Divisor (Fin 3)) (CategoryTheory.Ind C)}
+  {l E : ℝ} (s : OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Stat R l) (hl : 0 < l) (hE : 0 < E) :
+  (∃ V, SACPlus.EqualTest E V ∧ OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.euler R V < 0) ∧
+    (∃ V, SACPlus.EqualTest E V ∧ OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.euler R V = 0) ∧
+      ∃ V, SACPlus.EqualTest E V ∧ 0 < OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.euler R V
+def SACPlus.AtEnergy : ℝ → OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Seam → Prop :=
+fun E s => 0 ≤ s ∧ s.Compact ∧ s.energy = E
+def SACPlus.EqualTest : ℝ → OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Divisor (Fin 3) → Prop :=
+fun E V =>
+  OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist.width V = 0 ∧
+    SACPlus.AtEnergy E (V.seam.atPair 0 1) ∧
+      SACPlus.AtEnergy E (V.seam.atPair 1 2) ∧ SACPlus.AtEnergy E (V.seam.atPair 0 2)
+def SACPlus.orderedSum : OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Level →
+  OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Profile →
+    OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Profile → OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Profile → ℝ :=
+fun F a d c =>
+  ∑ r,
+    ∑' (y : ℝ),
+      ↑(OAI.NumberTheory.BirchSwinnertonDyer.BSD.P1.mult r y) *
+        (Matrix.conjTranspose (c.fourier F r y) * (d.fourier F r y * a.fourier F r y)).trace.re
+def SACPlus.common : OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Level →
+  OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist (Fin 3) OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Pole
+      OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Seam →
+    Prop :=
+fun F V => (V.seam.atPair 0 1).AtLevel F ∧ (V.seam.atPair 1 2).AtLevel F ∧ (V.seam.atPair 0 2).AtLevel F
+def OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.euler.{v_1, u_1, u_2} : {C : Type u_1} →
+  [inst : CategoryTheory.Category.{v_1, u_1} C] →
+    [inst_1 : CategoryTheory.Abelian C] →
+      [OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Length C] →
+        {I : Type u_2} →
+          [Fintype I] →
+            OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.ChDiagram
+                (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Divisor I) (CategoryTheory.Ind C) →
+              OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Divisor I → ℝ :=
+fun {C} [CategoryTheory.Category.{v_1, u_1} C] [CategoryTheory.Abelian C]
+    [OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Length C] {I} [Fintype I] R D =>
+  ∑ k ∈ Finset.Icc 0 ↑(Fintype.card I), (-1) ^ k * OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.hLength R D k
+structure OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Stat.{u_1, v_1, u_2} {I : Type u_1} {C : Type u_2}
+  [CategoryTheory.Category.{v_1, u_2} C] [CategoryTheory.Abelian C]
+  [OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Length C] [Fintype I]
   (R :
     OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.ChDiagram
-      (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Twist (Fin 3) P S) C)
-  (p : Fin 3 → P) (T₃ : S →+ S →+ S →+ ℝ) (A B K : S → Prop) (Small : (ℕ → S) → Prop)
-  (neg : ∀ (z : ℕ → S), Small z → Small fun n => -z n) (ha : SACPlus.Raises A Small) (hb : SACPlus.Raises B Small)
-  (hk : SACPlus.Raises K Small) (edges : SACPlus.BoundaryData T₃ p Small)
-  (tiles : ∀ (i j k a d c : S), A a → B d → K c → ∀ (δ : ℝ), 0 < δ → SACPlus.Tiles b R p T₃ δ i j k a d c) (x y z : S) :
-  b.euler [] (SACPlus.chart p x y z) =
-    l *
-      SACPlus.model (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.mass (p 0))
-        (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.mass (p 1))
-        (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.mass (p 2)) T₃ x y z
+      (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Divisor I) (CategoryTheory.Ind C))
+  (c : ℝ) : Prop
+number of parameters: 8
+fields:
+  OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Stat.frame : OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.IsFrame
+      0 0 OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.FrameRule R
+  OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Stat.worksOn : (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.indLen
+          C).WorksOn
+      R
+  OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Stat.agrees : ((OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.indLen
+              C).slotStat
+          R).Agrees
+      Finset.univ [] c
+  OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Stat.models : OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.FiniteModels
+      R
+constructor:
+  OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Stat.mk.{u_1, v_1, u_2} {I : Type u_1} {C : Type u_2}
+    [CategoryTheory.Category.{v_1, u_2} C] [CategoryTheory.Abelian C]
+    [OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Length C] [Fintype I]
+    {R :
+      OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.ChDiagram
+        (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Divisor I) (CategoryTheory.Ind C)}
+    {c : ℝ}
+    (frame :
+      OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.IsFrame 0 0 OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.FrameRule R)
+    (worksOn : (OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.indLen C).WorksOn R)
+    (agrees : ((OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.indLen C).slotStat R).Agrees Finset.univ [] c)
+    (models : OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.FiniteModels R) :
+    OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Stat R c
 'SACPlus.lowers_of_neg' depends on axioms: [propext, Quot.sound]
 'SACPlus.Dies.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SACPlus.crush' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -50,10 +202,83 @@ SACPlus.triangle.{u_1, u_2, v_1, u_3} {P : Type u_1} {S : Type u_2} [AddCommGrou
 'SACPlus.signLE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SACPlus.envelopeLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SACPlus.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
-replaying Completion
-replaying Guard
-replaying SlotComparison
-replaying Reduction
-replaying Tiles
-replaying Triangle
-All six project modules replayed successfully against their imports.
+'SACPlus.moveOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.recenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.pairBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.Thin.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.fromPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.Upper.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.Upper.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.Upper.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.quotientAtTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.Upper.presents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.lengthEpi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.changePoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.upperEventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.pathAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.Marks.ofTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.liftCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.pinWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.chop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.integralProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.muProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.nuProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.productSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.tentPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.tentFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.tentTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.tentSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.slabCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.slabDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.roofApart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.rightRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.Right.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.Piece.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.Piece.inSlab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.Piece.underRoof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.downConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.signalConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.norm_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.phase_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.phase_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.coeffConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.fourierProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.matrixPolar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.traceIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.energyProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.traceApply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.tracePrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.decayProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.decayCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.thinOfEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.tailSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.raisesRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.raisesLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.integratedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.uniformMesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.chartAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.commonExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.traceAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.allTwists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.arithmeticTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.arithmeticTriangleTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.orderedSumIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.normalizedTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.bumpSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.balanced_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.balanced_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.scaleTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.signWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.zeroWidths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACPlus.equalEnergySigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked dependencies of 100 declarations.
+All 28 project modules replayed against their imports.

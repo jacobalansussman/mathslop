@@ -1,6 +1,6 @@
 # Recursive SAC · The triangle term in synthetic arithmetic Riemann–Roch
 
-**AI-assisted proof draft for independent review · 27 December 2026 · v2**
+**Version 3 · Lean proof of Theorem 1.1 · 27 December 2026 · AI-assisted research**
 
 [Paper](Triangle.pdf) · [SAC+](SAC-plus.md) · [Lean](lean/) · [Replay](lean/replay.txt) · [LaTeX](Triangle.tex) · [Proof audit and source map](Audit.md) · [Exact checks](check.py) · [Numerical diagnostic](spectral.py)
 
@@ -25,17 +25,21 @@ For three equal energies $E$ at zero adjusted widths, the draft predicts the ful
 2. **Section 5** gives a proposed extension to all finite graphs. The recursion keeps ordered matrices at open ends. Closing a path takes a trace, and the remaining vertices carry their original adjusted widths.
 3. **Section 6** gives the sharp bound using a square, and a generating formula in commuting square-zero variables. The independent algebra tests and Appendix A address conventions and numerical consistency.
 
-The [recursive ATG series](../recursive-atg/) motivated tracking information through compositions. The arithmetic inputs are the cited results of OpenAI. This draft introduces a recursive calculation inside that theory. The manuscript awaits independent review. The finite tests do not compute the original cohomology groups.
+The [recursive ATG series](../recursive-atg/) motivated tracking information through compositions. The arithmetic inputs are the cited results of OpenAI. This draft introduces a recursive calculation inside that theory. The correspondence with the source question and the separate finite-graph argument merit independent review. The finite tests do not compute the original cohomology groups.
 
-## Version 2 and Lean
+## What Lean verifies in version 3
 
-**The arithmetic theorem remains open in this formal development.** [SACPlus.triangle](lean/Triangle.lean) proves a conditional reduction using OpenAI's twist, slot, guard, quotient and marked-forest interfaces. All six project modules passed kernel replay against their imports. The [22-theorem axiom audit](lean/replay.txt) lists only standard Lean axioms. The [remaining inputs](lean/README.md) include the spectral realization, interpolation and boundary estimates, and arbitrarily fine subdivisions with actual local guard and cost witnesses.
+The [normalized theorem](lean/Arithmetic.lean) computes the Euler characteristic for every three-axis `Synthetic.System` at unit scale and every divisor, including three signed seams of positive energy. The scaled theorem takes the same `Synthetic.Stat` hypothesis as OpenAI’s forest formula. Lean constructs the packet comparison, subdivision, guards, pin cost, wide corners and limiting arguments used here. It proves both the polarization formula and the ordered matrix trace formula at any common level.
 
-The revision proves the quotient direction explicitly, accounts for the error in each cell and replaces simultaneous limits with a one-side-at-a-time argument. The [SAC+ note](SAC-plus.md) isolates the transferable ideas. The [red-team tests](redteam.py) include all 1,048,576 ordered choices of five subspaces in binary three-space and checks for mistakes in the signed translations. See [results](redteam.txt) and the [review ZIP](Triangle-review.zip).
+[Formal proof guide](lean/README.md) · [Theorem types and replay](lean/replay.txt) · [Reproduction script](lean/verify.sh) · [Review ZIP](Triangle-review.zip)
+
+[The equal-energy examples](lean/Examples.lean) give negative, zero and positive Euler characteristics for any fixed positive energy on the three edges at zero widths. The formal results cover Theorem 1.1 and Corollary 1.2. The finite-graph extension and sharp interval remain proposals for review. The original construction of synthetic systems is upstream. The earlier conditional reduction remains in [Triangle.lean](lean/Triangle.lean) for comparison.
+
+Version 2 proved the quotient direction explicitly, accounted for the error in each cell and replaced simultaneous limits with a one-side-at-a-time argument. The [SAC+ note](SAC-plus.md) isolates the transferable ideas. The [red-team tests](redteam.py) include all 1,048,576 ordered choices of five subspaces in binary three-space and checks for mistakes in the signed translations. See [results](redteam.txt) and the [review ZIP](Triangle-review.zip).
 
 ## Reproduction
 
-Use Python 3.10 or newer. The first command uses only the standard library. The second needs NumPy and mpmath, tested with 2.3.5 and 1.3.0. It computes 160 zeta ordinates locally. Build the paper with a current TeX Live installation including the AMS classes and Latin Modern.
+Use Python 3.10 or newer. The first command uses only the standard library. The third needs NumPy and mpmath, tested with 2.3.5 and 1.3.0. It computes 160 zeta ordinates locally. Build the paper with a current TeX Live installation including the AMS classes and Latin Modern.
 
 ~~~sh
 python3 check.py

@@ -42,14 +42,14 @@
 \newcommand{\thickbar}{\par\smallskip\noindent{\color{pine}\rule{\linewidth}{.65pt}}\par\smallskip}
 \title[Cycle traces in synthetic arithmetic Riemann--Roch]{\color{MARINE}The triangle term in synthetic arithmetic\\ Riemann--Roch}
 \author[MathSlop \quad $\cdot$ \quad Proof draft]{MathSlop \quad $\cdot$ \quad Recursive SAC, I}
-\date{27 December 2026 \quad $\cdot$ \quad Version 2 \quad $\cdot$ \quad AI-assisted proof draft}
+\date{27 December 2026 \quad $\cdot$ \quad Version 3 \quad $\cdot$ \quad AI-assisted proof draft}
 \begin{document}
 \begin{abstract}
-The forest formula for synthetic arithmetic cohomology leaves a constant on a triangle. We derive a candidate resolution from the published frame axioms. The additional term is the negative real trace of a product of three Fourier matrices, summed over the Artin zeros. Even for effective seams of equal energy and zero adjusted widths, the answer can have either sign or vanish. The main step compares an iterated restriction along a path with a pin on its last vertex. Subdivision and the polarized explicit formula then give a one-sided inequality. Positive interpolation forces equality. A second induction gives a formula on arbitrary finite graphs by summing over disjoint edges and cycles. Lean checks a conditional three-axis reduction. Constructing its arithmetic inputs remains open in the formal development.
+The forest formula for synthetic arithmetic cohomology leaves a constant on a triangle. We compute this constant from the published frame axioms. The additional term is the negative real trace of a product of three Fourier matrices, summed over the Artin zeros. Even for effective seams of equal energy and zero adjusted widths, the answer can have either sign or vanish. The main step compares an iterated restriction along a path with a pin on its last vertex. Subdivision and the polarized explicit formula then give a one-sided inequality. Positive interpolation forces equality. Lean verifies the formula for every three-axis synthetic system and constructs the three equal-energy examples. We also propose an extension to arbitrary finite graphs by summing over disjoint edges and cycles.
 \end{abstract}
 \maketitle
 \section{The three-axis question}\label{sec:one}
-In \cite{SAC}, the \src{859}{discussion following the main Riemann--Roch theorem} and the \src{9459}{end of \S13.9} ask for the part of the Euler characteristic that unary changes cannot see. We work with the individual real-width frames of that paper and take its results as inputs. This is a proposed proof for review. The companion Lean development checks a conditional reduction on the source's twist and slot types. Section~\ref{sec:verification} states the remaining hypotheses. The spectral and arithmetic instances are still paper arguments.
+In \cite{SAC}, the \src{859}{discussion following the main Riemann--Roch theorem} and the \src{9459}{end of \S13.9} ask for the part of the Euler characteristic that unary changes cannot see. We work with the individual real-width frames of that paper and take its results as inputs. Section~\ref{sec:verification} describes the formal verification of the three-axis theorem. The graph extension is a separate proposal for review.
 
 Fix a common totally imaginary finite Galois level with group $G$. Give $Z=\R\times G$ product Haar measure $dx=dt\,dg$, with $G$ of mass one. A signed seam $p_{ij}(x)$ uses the relative label $x_i x_j^{-1}$ and units of the first vertex. Write
 \[
@@ -83,11 +83,13 @@ The paper compares zero with $2E^{3/2}$ when the three $E_{ij}$ equal $E>0$ and 
 Assume $\lambda>0$. For each $E>0$ there are smooth compact effective seams with all three energies $E$, and unary data giving zero adjusted widths, for which $\chi$ is negative. Other such choices give zero and a positive value.
 \end{corollary}
 \begin{proof}
-Use seams independent of the group label. Choose a nonnegative real smooth compact bump $h$ whose Fourier transform is nonzero at a positive zeta zero ordinate. A sufficiently short interval makes this possible. Let $f=h*\widetilde h$, with $\widetilde h(t)=h(-t)$, so $f\ge0$ and $b_\gamma=\widehat f(\gamma)=|\widehat h(\gamma)|^2$. Scale $f$ to have energy $E$. On edges $12,23$ use balanced function $f$, and on $13$ use $f(t-u)$. Compensate the masses by unary changes. Only the trivial representation contributes. By \eqref{eq:tri},
+Choose a nonnegative smooth compact time bump of mass one, constant in the group variable. Its energy is positive by the compact-support detection theorem of \cite{SAC}. Rescale to a seam $a$ of energy $E$ and set $q=a*a$. This is again a smooth compact nonnegative seam. Its mass is $\mu(a)^2>0$, so $\E(q)>0$. Write $T(c)=\TT_{123}(a,a,c)$. By polarization, $T(q)=2\E(q)>0$.
+
+Use positive interpolation on the negative packet of $q$. The truncations $v_n$ are smooth compact and nonnegative, with $T(q+v_n)\to0$ by the small-side estimate in Section~\ref{sec:triangle}. Thus some $v=v_n$ has $T(v)<0$. Its energy is positive by Cauchy--Schwarz. Now put
 \[
- \chi(u)=-\lambda F(u),\qquad F(u)=\sum_\gamma b_\gamma^3\cos(\gamma u).
+                     w=-T(v)\,q+T(q)\,v .
 \]
-The series converges absolutely and uniformly by \eqref{eq:packet}. Its value at zero is positive. The symmetric interval mean of $F$ is zero since there is no zero at the real central point for the trivial type. The mean of $F^2$ is strictly positive by termwise averaging, since the coefficients are nonnegative and some diagonal term contributes. Were $F$ nonnegative everywhere, $F^2\le F(0)F$ would contradict those means. Continuity supplies a zero between opposite signs.
+Both coefficients are positive, $T(w)=0$, and $\mu(w)>0$ ensures $\E(w)>0$. Rescale $q,v,w$ separately to energy $E$ and use each as the third seam. Unary poles compensate the widths. The three values of $-\lambda T$ have the desired signs. Negating the whole divisor reverses $\chi$ by \eqref{eq:tri}, so the opposite convention for effective seams gives the same range of signs.
 \end{proof}
 
 \section{Inputs and the path operation}\label{sec:inputs}
@@ -441,36 +443,40 @@ A transposition has only one orientation and contributes $-E_{ij}$. Longer cycle
 The companion \texttt{check.py} compares both computations, tests differences on graphs with chords, and checks convolution, basis changes and orientation. These exact tests do not construct arithmetic sections. The formal comparison and completion results are described below. Sections~\ref{sec:one}--\ref{sec:triangle} can be checked independently of the marked induction.
 
 
-\section{What is checked in Lean}\label{sec:verification}
-The companion development uses Lean 4.34.1 and the source revision of \cite{SAC}. The declaration \texttt{SACPlus.triangle} concerns
+\section{The three-axis theorem in Lean}\label{sec:verification}
+We use Lean 4.34.1 and the revision of \cite{SAC} cited below. The main declarations in \texttt{Arithmetic.lean} use the original definitions of the complex, its Euler characteristic, divisors, energy and Artin multiplicity. A divisor has type \texttt{Synthetic.Divisor (Fin 3)}. The correspondence between the indices here and in Lean is $1,2,3\longleftrightarrow 0,1,2$.
+
+\subsection{The statement}
+For a normalized system \texttt{S} and an arbitrary divisor $D$, the declaration \texttt{SACPlus.normalizedTriangle} computes the alternating sum of the lengths of the cohomology of \texttt{S.R} at $D$. There is no assumption on the graph of $D$. In particular, all three energies may be positive. For a complex $R$ with the standard \texttt{Synthetic.Stat} hypothesis at scale $\lambda$, \texttt{SACPlus.arithmeticTriangle} gives \eqref{eq:tri} in the convolution form
 \[
- b.\mathrm{euler}\,[\,]\,D,\qquad
- D=\operatorname{rectangle}(p)+
-    \operatorname{pair}_{01}(x)+\operatorname{pair}_{12}(y)+
-    \operatorname{pair}_{02}(z).
+ \TT_{123}=\E(a*b+c)-\E(a*b)-\E(c),\qquad
+ (a,b,c)=(p_{12},p_{23},p_{13}).
 \]
-The indices in Lean begin at zero. The statistic $b$ has type
-\texttt{SlotStat} on the source's \texttt{Twist} type. The model uses the actual first and reversed mass maps and \texttt{rrEnergy}. A parameter $T_3$ is additive in each seam. The intended instance is \eqref{eq:trace}. The formal conclusion is precisely \eqref{eq:tri} with $T_3$ in place of $\TT_{123}$.
+The energy $\E$ includes the factor $1/2$. At the spectral level, we use \texttt{arithmeticTriangleTrace} to obtain \eqref{eq:trace} at any common level. Existence and independence of this level are proved separately. Thus the normalized theorem may choose a level internally.
 
-\subsection{The hypotheses}
-The following inputs are parameters or proof obligations in the formal statement.
-\begin{enumerate}
-\item The statistic satisfies \texttt{Agrees} at the full vertex set, with no prior cuts and with unit-rectangle value $\lambda$. This is the source's persistent marked-forest interface. A diagram $R$ in an abelian category enters separately through the cell hypotheses below.
-\item Predicates on increments and a predicate on small sequences admit the cancelling sequences in Lemma~\ref{lem:completion}. Smallness is stable under negation. Only the additive group laws are used for these sequences.
-\item For each small side, \texttt{BoundaryData} supplies two families of unary moves, the corresponding inertia width tests, and convergence of the two explicit model values to zero. There is no limiting assumption on the unknown Euler characteristic in this input. In Lemma~\ref{lem:trianglebound}, both models have a vanishing width product and a vanishing small-side energy term. The remaining terms tend to zero by the allowance and trace bounds.
-\item For every positive tolerance and admissible triple at every signed base, \texttt{Tiles} supplies a finite binary subdivision. The second child starts at the translated base. Each leaf gives effective cuts, a common top after unary moves, two \texttt{IsGuard} proofs, and four natural maps which present the quotients at the top. It also gives degree-zero concentration for the two path slots, length monotonicity on the relevant epimorphisms, the parent-edge conditions and the scalar bound \eqref{eq:tile}. For the last bound the formal price is
+\subsection{What replaces the hypotheses of the earlier reduction}
+The earlier declaration \texttt{SACPlus.triangle} takes as inputs an additive trilinear map, boundary estimates, admissible increments and arbitrarily accurate subdivisions. We retain it to document the reduction. The concrete proof builds the necessary estimates directly.
+
+\smallskip\noindent\textit{Spectral calculation.}
+The finite-level balanced convolution is the average of scalar convolutions over the possible intermediate colors. Taking the transform in time and then in the finite group gives $A(a*b)=A(b)A(a)$. The inverse in the definition of the group transform fixes this order. Polarization and cyclicity of the matrix trace identify the correction, including its sign and normalization. The bound
 \[
- \mu(a)\mu(b)\nu(c)+\nu(a)\nu(b)\mu(c)-T_3(a,b,c).
+ \E(a*b)\le 2\E(a)\E(b)
 \]
-The parameter called $\delta$ in the Lean file is the tolerance $\epsilon$ of \eqref{eq:tile}, independent of the mesh parameter.
-\end{enumerate}
+follows from the Frobenius norm inequality and the fact that every nonzero multiplicity is at least one. Together with Cauchy--Schwarz this controls the correction when any one energy tends to zero.
 
-\subsection{The deductions}
-The checked proof derives the epimorphism of \eqref{eq:comp} from the two guards and universal properties. The path bound follows from the middle inequality of the long exact sequence. The pinned value uses one root and two leaf operations. Other deductions include invariance under unary moves by deleting each possible vertex, the eight signed corner terms in \eqref{eq:slot}, the price identity, the translated telescoping induction over the subdivision, and the entire pointwise completion argument. In the latter the limit of the residual follows from the two inertia signs.
+\smallskip\noindent\textit{The local comparison.}
+For the first two increments the formal proof uses time supports in $[1,\infty)$ and for the closing increment in $(-\infty,-1]$. Let each path piece have height at most $t$ and support on one color within $t/2$ of its center. The guard is a smooth plateau of height $2t$, centered at the sum of the times on the product color. Its flat part has radius $t$ and its support has radius at most $2t$. The scale factor in \eqref{eq:units} is at most one. This explains both the height and the use of the positive half-line.
 
-These deductions leave a concrete task. One must instantiate $R,b$, the trilinear trace and the predicates, and construct the inputs above for the arithmetic section systems. In particular, the Lean code does not identify the trace with the polarized local integral or produce the partitions and local guards. The finite graph induction, sharp interval and numerical appendix have no formal verification here.
+The guard $g$ enters the least-pin test. The integral against which the pin price is bounded uses the convolution $r=a*b$. These profiles have different roles. The implication $r(z)\ne0\Rightarrow g(z)\ne0$ allows the local potential bound for $g$ to be integrated against $r$. A single compact majorant for the guards fixes a finite set of places before the mesh is chosen. The error in \eqref{eq:tile} then survives arbitrary subdivision. The formal proof uses two additive submonoids of seams to sum the translated differences. This also covers pieces of mass zero.
 
-All six local modules were compiled with warnings treated as errors and replayed against their imports by \texttt{leanchecker}. The audit of 22 theorems reports only subsets of \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. These axiom reports do not remove hypotheses quantified in the statements. The source bundle contains the proof files, exact signature, transcript and hashes of the 30 imported OpenAI sources.
+\smallskip\noindent\textit{From guards to lengths.}
+One simultaneous unary increase makes all the required corners wide. In the resulting upper range, the long exact sequence identifies the degree-zero cohomology of each iterated slot by a quotient universal property. Applying the two guards gives the required epimorphism. The path's lower degree bound comes from the first frame rule. Upper concentration follows by induction over the cuts. Thus the comparison holds at every signed base.
+
+\smallskip\noindent\textit{Completion.}
+The positive packet representative of a prescribed negative class is cut off at successively larger times. Reversing the orientation gives the representative on the other half-line. The source packet estimate bounds both allowances of the residual, and the cut-tail energy tends to zero. The two inertia signs now give the required boundary limits. The pointwise completion argument removes the residual without a simultaneous limit.
+
+\subsection{Scope and reproduction}
+The proof takes an arbitrary system of the type supplied by the synthetic Riemann--Roch theorem of \cite{SAC}. The separate construction of such systems is upstream. The formal results cover Theorem~\ref{thm:triangle} and Corollary~\ref{cor:sign}. The latter uses compact-support detection and positive interpolation. See \texttt{equalEnergySigns} in \texttt{Examples.lean}. The extension to arbitrary finite graphs, the sharp interval and the numerical appendix have separate arguments in this paper. The companion directory contains the exact signatures, source hashes, axiom report and kernel replay script.
 
 \appendix
 \section{A numerical diagnostic for the path comparison}

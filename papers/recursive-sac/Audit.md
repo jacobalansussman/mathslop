@@ -50,10 +50,26 @@ No counterexample to the proposed formula was found. The earlier text compressed
 
 These are tests of specific invalid shortcuts. The finite models are independent of the arithmetic realization. See [redteam.py](redteam.py) and its [output](redteam.txt).
 
-## Formal verification boundary
+## Version 3 verification
 
-The [Lean guide](lean/) lists the precise remaining premises and how to reproduce the checks. [The transcript](lean/replay.txt) starts with the elaborated statement of the result. The most exposed paper-level step is turning the arithmetic local cost bound into a witness for **every** leaf after an arbitrary signed translation. The two guard rules, support separation, uniform error, quotient presentations and admissible widths must all hold at once. The theorem proves the summation and limiting argument once such arbitrarily accurate trees are supplied.
+[Arithmetic.lean](lean/Arithmetic.lean) closes the arithmetic inputs for three axes. In particular, the statement `normalizedTriangle` quantifies over the original normalized system and divisor. It does not require any of the intermediate comparison or analytic estimates as hypotheses. [The output](lean/replay.txt) includes both the declarations and their axiom dependencies.
+
+| Review question | Where to check |
+| --- | --- |
+| Does the equation use the original Euler length? | The goal contains `Synthetic.euler`. The first rewrite is OpenAI’s `Stat.euler_eq`. |
+| Is a triangle excluded by the hypotheses? | Inspect `Stat` in the transcript and `normalizedTriangle` in the theorem file. The graph is unrestricted. [Divisor.lean](lean/Divisor.lean) proves the coordinate chart covers every divisor. |
+| Does a different level alter the answer? | `commonExists` supplies a finite level. `orderedSumIndependent` proves that all such choices agree. |
+| Is the product in the right order? | [FourierProduct.lean](lean/FourierProduct.lean) derives the reversed product from the transform convention. [Spectrum.lean](lean/Spectrum.lean) applies matrix polarization to that product. |
+| Is the cost integrated against the correct object? | [Tent.lean](lean/Tent.lean) proves support inclusion. [Costs.lean](lean/Costs.lean) evaluates the guard on that support and integrates against the convolution. |
+| Could an unbounded number of pieces spoil the bound? | [UniformMesh.lean](lean/UniformMesh.lean) fixes a finite set of places and prices each leaf with product mass. [Assemble.lean](lean/Assemble.lean) sums over translated bases by additive closure. |
+| Are the sequences merely assumed to exist? | [Cancellation.lean](lean/Cancellation.lean) constructs both sequences. The theorem `padding` in [Arithmetic.lean](lean/Arithmetic.lean) supplies the analytic estimates from the source. |
+
+### Equal energies at zero widths
+
+[Examples.lean](lean/Examples.lean) proves that at any positive scale and any fixed $E>0$, three smooth compact seams of energy $E$ can give each of the three signs. The first two seams agree. Their convolution has positive mass and pairs positively with itself. A truncated representative of its negative packet pairs negatively for sufficiently large cutoff. A positive combination gives zero pairing. The latter could not be scaled to energy $E$ if it were null, so the proof checks its mass is positive and invokes the compact-support energy lower bound. The theorem `opposite` handles negating all signed data.
 
 ## Evidence limits
 
-The signed formula and sharp interval are proposed conclusions of the manuscript. No cited source is being represented as proving them. Exact tests exercise the combinatorics and matrix conventions. The numerical test exercises the known polarized explicit formula after path convolution. Neither is a computation of the defining arithmetic section complexes.
+Lean verification here covers the arithmetic triangle and its equal-energy sign examples. It uses OpenAI’s definitions and prior theorems, including the marked-forest identities, for systems of the stated type. The code proves a formula for every such system. Existence is a separate upstream theorem. The general finite-graph expansion, sharp interval and appendix are outside this check. Exact tests exercise the combinatorics and matrix conventions. The numerical test exercises a polarized explicit formula after convolution.
+
+A referee should compare the [Lean statement](lean/replay.txt) with the original question, especially the signed-seam convention, the adjusted widths, and the normalization. The [reproduction guide](lean/README.md) describes the pinned sources and replay scope.
