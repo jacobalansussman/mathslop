@@ -4,6 +4,12 @@ These AI-generated research drafts concern [Section 8, Question 5(c) of Bérczi 
 
 **Status on 27 December 2026.** The unrestricted implication remains open in this project. The material includes exploratory reductions, candidate proofs for special cases and failed approaches. The earlier notes are preserved so dependencies can be audited. They have not received independent verification.
 
+## Rounding a skew polynomial action
+
+[LaTeX and checks](ore-steps/) · [Recursive SAC method note](../../recursive-sac/matroid-tensors/Ore-steps.md)
+
+The draft gives a sufficient condition at all widths for the five-line family. Each of the two extra points in a counterexample in the reduced family would have to lie on at least four long lines missing the marked point. Section 6 quantifies how far the associated maps would have to stay from actions of bounded transition cost. The general existence of suitable approximations remains open.
+
 ## Four and five lines through a point
 
 [Paper, LaTeX and checks](five-lines/) · [Recursive SAC method note](../../recursive-sac/matroid-tensors/Point-lifting.md)
