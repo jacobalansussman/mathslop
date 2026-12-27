@@ -1,0 +1,12 @@
+72 dihedral constructions checked.
+26 further matrices checked. Candidate tables including one redundant seed: 158
+Integer double description and all tight spans checked.
+165 ordered consequences and four parity-quotient facets checked.
+Cyclic section: dimension 13, 169 facets, 157 rays.
+Two disjoint orbits of 720. Both tight spans have dimension 62.
+Witness 14 scale 2 interval terms 117 chain comparisons 5931
+Witness 12 scale 2 interval terms 118 chain comparisons 5931
+Witness 18 scale 2 interval terms 152 chain comparisons 5931
+Witness 20 scale 1 interval terms 153 chain comparisons 5931
+The 12-row identity cancels every auxiliary coefficient.
+All checks passed.

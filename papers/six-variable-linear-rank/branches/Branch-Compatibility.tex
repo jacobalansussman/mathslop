@@ -12,7 +12,7 @@
 \date{27 December 2026}
 \begin{document}
 \begin{abstract}
-We show that shared dimension data and exact realizations of every individual diagram of contraction ranks can miss a six-variable linear rank facet. The obstruction persists after imposing exact realizability of the average under every nontrivial subgroup of label permutations, even over the binary field up to scaling. Two orbits of facets certify the failure. The proof uses a common quotient across branches. We also give a cyclic inequality from alternating triple intersections and construct two extreme rays of the cyclic section. The unrestricted polyhedrality question remains open.
+We show that shared dimension data and exact realizations of every individual diagram of contraction ranks can miss a six-variable linear rank facet. The obstruction persists after imposing exact realizability of the average under every nontrivial subgroup of label permutations, even over the binary field up to scaling. Two orbits of facets certify the failure. The proof uses a common quotient across branches. We give a complete description of the cyclic section. It has 169 relative facets and 157 extreme rays. Four essential cuts arise from alternating triple intersections. The unrestricted polyhedrality question remains open.
 \end{abstract}
 \maketitle
 \draft
@@ -38,7 +38,7 @@ For background on linear rank inequalities see \cite{dfz}. For $G\leq S_6$ let $
 
 Let $\cC=\Lr_6\cap\Fix(C_6)$. To prove homogeneous linear inequalities on $\cC$, we may work with actual cyclic actions. For any arrangement take the direct sum of its six rotations over the same field. The result has rank table $6P_{C_6}h$ and an automorphism cycling the labels. Taking conic combinations and limits gives the claim.
 
-The first question is whether a common quotient of the two alternating triples can give more information than the ranks of the maps on each contraction diagram. We give such an inequality, and construct two extremal cyclic profiles in Section~\ref{cyclic}.
+Theorem~\ref{cytheorem} gives the complete cyclic section. The first question is whether a common quotient of the two alternating triples can give more information than the ranks of the maps on each contraction diagram. We give such an inequality, and construct two extremal cyclic profiles in Section~\ref{cyclic}.
 
 The second question is how much of the full problem can be recovered by testing diagrams separately. Our precise relaxation $\cD$ is defined in Section~\ref{separate}. Its auxiliary dimensions are shared by all the diagrams and its map ranks include every comparable pair of contractions.
 \begin{thm}\label{mainbar}
@@ -337,6 +337,39 @@ Only $k=2$ can have four free labels among the remaining diagrams with $k\ge2$. 
 Each individual realization works over any field. The constructions specify neither the induced maps between different lists nor a common subspace arrangement producing the diagrams. Equation~\eqref{full} rules out such an arrangement even in the closed conic hull.
 \end{proof}
 
+
+\section{Complete description of the cyclic section}\label{enumerate}
+\begin{thm}\label{cytheorem}
+The section $\cC$ is a $13$-dimensional polyhedral cone with exactly $169$ relative facets and $157$ extreme rays. Its inward normals and ray generators, in the order \eqref{coords}, are the two arrays of \texttt{finalcone.json}. Require an $\Ord$ lift for the cyclic table and an $\Ord$ lift for its dual. This test becomes exact upon adjoining \eqref{s}, its reflection and their duals. Each of these four inequalities is necessary even with the other three present.
+\end{thm}
+\begin{proof}
+Here are the two inclusions and the finite checks needed in each. Write $A$ for the matrix of listed normals and $V$ for the list of generators in this proof only. Use cyclically invariant numerical lifts. The rotation action on a direct sum described in Section~1 permutes the cochain complexes as well, so the lift can always be taken invariant on such sums.
+
+\emph{Outer inclusion.}
+The certificate \texttt{combo.json} contains 57 nonnegative rational combinations of the rows of $\Ord$. Every combination is verified by expanding the dimension and map formulas in Section~\ref{complex}, clearing auxiliary coefficients and comparing all 13 observed coefficients. Closing these certified inequalities under reflection and substitution of the dual table covers 165 of the listed rows. For a reflected form apply the same combination after reversing the labels. This is a permutation of the generating conditions because all choices of blocks and contractions occur. For a dual form simply use the lift of the dual table. We do not require that every numerical lift map to another feasible lift under the dual substitution.
+
+The remaining four rows are exactly the orbit of $s$ in Proposition~\ref{alternating}. The array entry with a null proof marks this orbit and is never used as a certified combination. The nine-term calculation in Table~\ref{nine} has a second certificate in \texttt{proof170.json}. These verifications give $\cC\subseteq\{y:Ay\ge0\}$.
+
+\emph{Inner inclusion.}
+The file \texttt{D-matrices.json} supplies 72 arrangements over $\mathbb F_{101}$. For each, take the sum over the six rotations and reduce the integer rank vector to primitive scale. Exactly 71 of the resulting reflection-invariant vectors are in $V$. The remaining vector is
+\[
+ (4,8,8,8,10,11,11,12,12,12,12,12,12).
+\]
+The 26 arrangements in \texttt{seeds.json} are over $\mathbb F_2$, $\mathbb F_5$ or $\mathbb F_{101}$. Allowing reflection, duality and rotation sums produces the other 86 vectors in $V$. The computation takes matrix ranks of all subset sums in the indicated fields. Thus a positive multiple of each generator is represented over some finite field. No common field for the whole list is assumed.
+
+\emph{Exhaustion.}
+The checker verifies $\rk A=\rk V=13$ and $a\cdot v\ge0$ for each pair. It then runs integer double description, starting with 13 independent rows and the rays of their simplicial cone. Each additional halfspace retains the nonnegative rays. For an adjacent positive ray $u$ and negative ray $v$, with new normal $a$, add the primitive vector on
+\[
+ (a\cdot u)v-(a\cdot v)u .
+\]
+These are all possible new rays, since a new extreme ray in the cutting hyperplane lies in a two-dimensional face of the previous cone. Two distinct rays are adjacent exactly when no third ray lies on every old row tight at both. This follows by taking the smallest common face. The computation stores these incidence sets as bit masks and skips pairs with fewer than eleven common tight rows. All intermediate cones contain the displayed full-dimensional inner cone. The final ray set agrees exactly with $V$. This proves equality of the inner and outer descriptions. Every row has tight generators of rank twelve and every generator has tight rows of rank twelve, certifying irredundancy.
+
+\emph{The numerical projection.}
+The two-lift test with the four cuts added is contained in the enumerated cone by the outer certificates. It contains the true section by validity, duality and closedness of a polyhedral projection. It is therefore exact. On $x$ the four evaluations in order $s$, its reflection, its dual and the reflected dual are $-1,5,16,10$. On $x^\vee$ they are $16,10,-1,5$. Proposition~\ref{separation} supplies both lifts, and $x^{\vee\vee}=x$. Reflection exchanges the two entries in each pair. This proves necessity separately for each cut.
+\end{proof}
+
+In particular, a cyclic linear objective on $h(N)=1$ attains its optimum at one of the 157 normalized tables. Only the imposed cyclic symmetry is used in this reduction. The 86 vectors with unequal coordinates $ABD,ACD$ show the effect of retaining the orientation.
+
 \section{Why adding every symmetry average still fails}
 \begin{lem}\label{projection}
 Suppose a nonzero form $\ell$ supports the binary cone and there are 62 independent binary rank tables $h_j$ with $\ell(h_j)=0$. Let $v=\sum_j h_j$. For any finite family of rational linear maps $P$ with $\ker P\not\subseteq\ker\ell$ and any rational $w$, there is a positive integer $m$ such that for each map, $P(mv+w)$ belongs to the relative interior of the cone generated by the $Ph_j$ in $\im P$. When $P$ is a group average, some integer multiple of this vector is binary representable.
@@ -366,7 +399,7 @@ The forward implication is immediate. For the converse, the fixed part of the du
 Our two orbits belong to the second class. Their existence supplies no infinite sequence. In particular neither the facet counts nor a finite calculation on the six-cycle section settles either condition.
 
 \subsection*{Reproducibility}
-The \repo\ contains the standalone \texttt{check.js} and its output. Run \texttt{node check.js} with a modern Node.js installation. No packages or solver are required. The computation uses integral substitutions, finite-field elimination and small integer row operations. The proof of extremality checks exact opposite remainders and uses modular rank only as a lower bound. This is a computer-assisted research draft. The arguments have not been independently peer reviewed or formalized.
+The \repo\ contains the standalone \texttt{check.js} for the branch obstruction and the two special rays, and \texttt{check.py} with JSON certificates for the complete cyclic calculation and four witnesses. Run \texttt{node check.js} and \texttt{python3 -B check.py} in the release directory with modern Node.js and Python 3.10 or later. No external packages or solver are required. The computation uses integral substitutions, finite-field elimination and small integer row operations. The proof of extremality checks exact opposite remainders and uses modular rank only as a lower bound. This is a computer-assisted research draft. The arguments have not been independently peer reviewed or formalized.
 
 \begin{thebibliography}{9}
 \bibitem{notes} MathSlop, \href{https://github.com/jacobalansussman/mathslop/tree/33d8c629f3fb296e6c6c4f29afa7e400c9e156ad/papers/six-variable-linear-rank/sac}{\emph{Recursive SAC for rank inequalities} and \emph{Ordered quotient maps and six-variable linear rank facets}}, research drafts, 27 December 2026.

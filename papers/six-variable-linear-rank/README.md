@@ -4,6 +4,12 @@
 
 These are AI-assisted research drafts. No complete decision on polyhedrality is claimed. The proofs and priority of individual results are open to review.
 
+## Complete cyclic section · 27 December 2026
+
+[Full paper (PDF)](branches/Branch-Compatibility.pdf) · [LaTeX source](branches/Branch-Compatibility.tex) · [Facet and ray data](branches/finalcone.json) · [Review bundle](branches/Branch-Compatibility-review.zip)
+
+The section fixed by rotation through one place has dimension 13, with **169 facets and 157 extreme rays**. Of those rays, 86 distinguish the orientation of the cycle. The ordered tests for the table and its dual become exact in this section after adding four individually necessary inequalities obtained by a common quotient. [The paper and the exact enumeration](branches/) give both inclusions. This completes the cyclic classification. Polyhedrality in 63 coordinates remains open.
+
 ## Compatibility between branches · 27 December 2026
 
 [Proof summary (PDF)](branches/Branch-Summary.pdf) · [AMS-LaTeX paper](branches/Branch-Compatibility.tex) · [Exact checker](branches/check.js) · [Review bundle](branches/Branch-Compatibility-review.zip) · [Results and scope](branches/)

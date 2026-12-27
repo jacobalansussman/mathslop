@@ -41,3 +41,9 @@ With at most three free labels the remaining interior has no two composable stri
 **What recovered the missing condition.** Contract E in the dual arrangement, take the intersection of the images of F and C once, and use that same intersection for every subsequent quotient. Applying Ingleton there and adding eleven map or subspace inequalities cancels all the hidden coordinates. The resulting six-label inequality cuts off the witness by one unit and supports a facet. With the dual and permutations this gives two orbits of 720. A second construction quotients by both alternating triple intersections at once in the cyclic section.
 
 **What remains.** Even testing every exact symmetry average can miss these asymmetric facets. A finite decision procedure would need a reason that some bounded collection of shared quotient constructions suffices, or an independent description of the cone. Failure at a given level does not prove that the hierarchy continues indefinitely.
+
+## Exactness on the cyclic section
+
+[Compiled manuscript](../../six-variable-linear-rank/branches/Branch-Compatibility.pdf) · [Exact enumeration](../../six-variable-linear-rank/branches/)
+
+A shared quotient closes the remaining gap for the cyclic section. Intersect the three alternating spaces on each side, sum the two intersections, and quotient every label by that same sum. Each mixed subset then loses precisely the dimension of the sum. The resulting correction gives four cuts under reflection and duality. Each can fail when the other three hold. With the ordered tests for the table and its dual, these four cuts are sufficient on the cyclic section. Exact double description and finite-field realizations give 169 facets and 157 extreme rays there. The proof of sufficiency uses the finite list of constructions. No unrestricted bound on the required quotient operations follows.
