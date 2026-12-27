@@ -1,0 +1,70 @@
+dimension 1 first possible deficit at 2
+ordinary first layer 2 forced
+dimension 2 first possible deficit at 6
+k=3  M=33  C=42  lower bound checks (m,h,cases)
+33 3 3
+34 3 2
+35 3 4
+36 3 6
+ordinary first layer 6 forced
+dimension 3 first possible deficit at 33
+k=4  M=289  C=305  lower bound checks (m,h,cases)
+289 4 4
+290 4 3
+291 4 6
+292 4 9
+293 4 7
+294 3 14
+295 3 15
+296 3 18
+297 3 18
+ordinary first layer 33 forced
+dimension 4 first possible deficit at 289
+k=5  M=3414  C=3439  lower bound checks (m,h,cases)
+3414 5 5
+3415 5 4
+3416 5 8
+3417 5 12
+3418 5 10
+3419 5 16
+3420 4 19
+3421 4 22
+3422 4 22
+3423 4 25
+3424 4 27
+3425 3 32
+3426 3 32
+3427 3 33
+3428 3 36
+3429 3 38
+ordinary first layer 289 forced
+dimension 5 first possible deficit at 3414
+k=6  M=50070  C=50106  lower bound checks (m,h,cases)
+50070 6 6
+50071 6 5
+50072 6 10
+50073 6 15
+50074 6 12
+50075 6 18
+50076 6 22
+50077 5 26
+50078 5 26
+50079 5 30
+50080 5 32
+50081 5 38
+50082 5 41
+50083 4 42
+50084 4 45
+50085 4 48
+50086 4 40
+50087 4 40
+50088 4 39
+50089 3 45
+50090 3 42
+50091 3 46
+50092 3 46
+50093 3 54
+50094 3 54
+ordinary first layer 3414 forced
+dimension 6 first possible deficit at 50070
+PASS

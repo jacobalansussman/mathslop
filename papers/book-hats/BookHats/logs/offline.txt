@@ -1,0 +1,6 @@
+Python 3.12.14
+Apple clang version 21.0.0 (clang-2100.5.3.3)
+PASS  Python projection, partition, strict transfer and construction checks
+PASS  C++ slicing and majority checks through dimension 6
+PASS  Two-spine counts and all 262144 eight-color page vectors by matching
+PASS  All 262144 vectors by component counts with a second field implementation

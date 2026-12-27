@@ -1,0 +1,117 @@
+warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
+def Book.valid : {k : ℕ} → ℕ → Book.Row k → Prop :=
+fun {k} q x => Function.Injective x ∧ ∀ (i : Fin k), x i < q
+def Book.hide : {k : ℕ} → Fin k → Book.Row k → Book.Row k :=
+fun {k} i x j => if j = i then 0 else x j
+def Book.PaletteWins : ℕ → ℕ → ℕ → Prop :=
+fun k n q =>
+  ∃ page spine,
+    ∀ (x : Book.Row k) (y : Book.Row n),
+      Book.valid q x →
+        (∀ (j : Fin n), y j < q ∧ ∀ (i : Fin k), x i ≠ y j) →
+          (∃ j, ↑(page j x) = y j) ∨ ∃ i, ↑(spine y (i, Book.hide i x)) = x i
+def Book.Wins : ℕ → ℕ → ℕ → Prop :=
+fun k n q =>
+  ∃ page spine,
+    ∀ (x : Book.Row k) (y : Book.Row n),
+      Book.valid q x →
+        (∀ (j : Fin n), y j < q ∧ ∀ (i : Fin k), x i ≠ y j) →
+          (∃ j, page j x = y j) ∨ ∃ i, spine y (i, Book.hide i x) = x i
+def Book.Eventual : ℕ → ℕ → Prop :=
+fun k q => ∃ N, ∀ n ≥ N, Book.Wins k n q ∧ ∀ t > q, ¬Book.Wins k n t
+def Book.M : ℕ → ℕ :=
+fun x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → ℕ) x with
+      | 0 => fun x => 1
+      | d.succ => fun x => (d + 1) ^ (d + 1) + x.1)
+      f
+def Book.C : ℕ → ℕ :=
+fun d => Book.M d + d ^ 2
+def Book.cost : {k : ℕ} → Book.Family k → ℕ :=
+fun {k} P => ∑ i, (Finset.image (Book.hide i) P).card
+def Book.bad : {k : ℕ} → Book.Family k → Prop :=
+fun {k} P => Book.cost P < Finset.card P
+def Book.proper : {k : ℕ} → Book.Family k → Prop :=
+fun {k} P => ∀ x ∈ P, Function.Injective x
+def Book.Full : {k : ℕ} → Book.Family k → Prop :=
+fun {k} P => P = Fintype.piFinset (Book.axis P) ∧ ∀ (i : Fin k), (Book.axis P i).card = k
+def Book.Optimal : {d : ℕ} → Book.Family (d + 1) → Prop :=
+fun {d} P => Book.proper P ∧ Book.bad P ∧ Finset.card P + (Book.supp P).card ≤ Book.C (d + 1)
+def Book.Pattern : {d : ℕ} → Book.Family (d + 1) → Prop :=
+fun {d} P =>
+  ∃ i,
+    ∃ b ∈ Book.axis P i,
+      Book.Full (Book.rest P i b) ∧
+        Book.proper (Book.rest P i b) ∧
+          b ∈ Book.supp (Book.rest P i b) ∧
+            b ∉ Book.supp (Book.layer P i b) ∧
+              Book.views P i = Book.views (Book.rest P i b) i ∧
+                (Book.layer P i b).card = Book.M d ∧ Book.bad (Book.layer P i b)
+def Book.Nested : (d : ℕ) → Book.Family d → Prop :=
+fun x x_1 =>
+  Nat.brecOn (motive := fun x => Book.Family x → Prop) x
+    (fun x f x_2 =>
+      (match (motive := (x : ℕ) → Book.Family x → Nat.below (motive := fun x => Book.Family x → Prop) x → Prop) x,
+          x_2 with
+        | 0, P => fun x => Finset.card P = 1
+        | 1, P => fun x => Finset.card P = 2
+        | d.succ.succ, P => fun x =>
+          ∃ i,
+            ∃ b ∈ Book.axis P i,
+              Book.Full (Book.rest P i b) ∧
+                Book.views P i = Book.views (Book.rest P i b) i ∧
+                  (Book.layer P i b).card = Book.M (d + 1) ∧ Book.bad (Book.layer P i b) ∧ x.1 (Book.layer P i b))
+        f)
+    x_1
+Book.proper_book (k : ℕ) (hk : 3 ≤ k) :
+  have q := 1 + ∑ j ∈ Finset.range k, (j + 1) ^ (j + 1) + k ^ 2;
+  (∃ N, ∀ n ≥ N, Book.PaletteWins k n q) ∧ ∀ (n t : ℕ), q < t → ¬Book.PaletteWins k n t
+Book.book_formula (k : ℕ) (hk : 3 ≤ k) : Book.Eventual k (1 + ∑ j ∈ Finset.range k, (j + 1) ^ (j + 1) + k ^ 2)
+Book.book_value (k : ℕ) (hk : 3 ≤ k) : Book.Eventual k (Book.C k)
+Book.construction {k : ℕ} (hk : 3 ≤ k) :
+  (Book.exampleFamily k).card = Book.M k ∧
+    Book.bad (Book.exampleFamily k) ∧
+      (∀ x ∈ Book.exampleFamily k, Book.valid (k ^ 2) x) ∧ (Book.supp (Book.exampleFamily k)).card ≤ k ^ 2
+Book.upper {k q : ℕ} (hk : 3 ≤ k) (hq : Book.C k < q) (n : ℕ) : ¬Book.Wins k n q
+Book.obstruction_lower {k : ℕ} (hk : 3 ≤ k) (P : Book.Family k) (hp : Book.proper P) (hb : Book.bad P) :
+  Book.C k ≤ Finset.card P + (Book.supp P).card
+Book.book_sizes {k : ℕ} (hk : 3 ≤ k) {P : Book.Family k} (hp : Book.proper P) (hb : Book.bad P)
+  (hs : Finset.card P + (Book.supp P).card ≤ Book.C k) : Finset.card P = Book.M k ∧ (Book.supp P).card = k ^ 2
+Book.book_shape {d : ℕ} (hk : 3 ≤ d + 1) (P : Book.Family (d + 1)) : Book.Optimal P ↔ Book.Pattern P
+Book.book_nested {d : ℕ} (hk : 3 ≤ d + 1) {P : Book.Family (d + 1)} (h : Book.Optimal P) : Book.Nested (d + 1) P
+Book.book_no_box {d : ℕ} (hk : 3 ≤ d + 1) {P : Book.Family (d + 1)} (h : Book.Optimal P) :
+  P ≠ Fintype.piFinset (Book.axis P)
+Book.Iso.nested (k : ℕ) (hk : 2 ≤ k) (T : Book.Family k) (hb : Book.bad T) (hm : Finset.card T = Book.M k) :
+  Book.Nested k T
+Book.Iso.projection (k : ℕ) (hk : 1 ≤ k) (P : Book.Family k) : Book.proj k (Finset.card P) ≤ Book.cost P
+Book.Iso.minimum (d t : ℕ) : t < Book.M d → t ≤ Book.proj d t
+Book.Iso.ordinary (d : ℕ) (hd : 1 ≤ d) : Book.Ordinary d (Book.proj d)
+Book.Iso.frame (d : ℕ) (hd : 6 ≤ d) (m : ℕ) (hm : Book.InRange (d + 1) m) :
+  Nonempty (Book.Frame d (Book.proj d) (Book.proj (d + 1)) m)
+Book.Iso.uniform : Book.UniformFacts
+Book.Iso.strict (d : ℕ) (hd : 2 ≤ d) (t : ℕ) (ht : Book.Light d (Book.proj d) (Book.proj (d + 1)) (Book.M (d + 1)) t) :
+  t = Book.M d
+Book.Iso.four_table : Book.FourTable (Book.proj 3) (Book.proj 4)
+Book.Iso.budget5 : Book.Budget 4 (Book.proj 4) (Book.proj 5)
+Book.Iso.budget6 : Book.Budget 5 (Book.proj 5) (Book.proj 6)
+'Book.proper_book' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.book_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.book_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.palette_iff' depends on axioms: [propext]
+'Book.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.obstruction_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.book_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.book_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.book_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.book_no_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Iso.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Iso.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Iso.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Iso.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Iso.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Iso.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Iso.four_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Iso.budget5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Iso.budget6' depends on axioms: [propext, Classical.choice, Quot.sound]

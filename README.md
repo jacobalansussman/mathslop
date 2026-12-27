@@ -14,6 +14,7 @@ The program has three foundational pillars. **Representation** asks what informa
 
 | Note | Files | Status |
 | --- | --- | --- |
+| [Proper hat guessing on book graphs](papers/book-hats/) | [PDF](papers/book-hats/BookHats.pdf) · [LaTeX](papers/book-hats/BookHats.tex) · [Referee report](papers/book-hats/REFEREE_REPORT.md) · [Lean & checks](papers/book-hats/BookHats/) · [Publish staging](papers/book-hats/publish/) | English-edited preprint · Lean 4.24.0 kernel replay verified · Ready for final pass · 27 Dec 2026 |
 | [Normalized Ingleton violation](papers/ingleton/) | [Upper bound](papers/ingleton/HistoryProfiles/HistoryProfiles.pdf) · [Lower bound](papers/ingleton/LatticeSwitches/LatticeSwitches.pdf) · [Checks](papers/ingleton/archives/) | Research drafts · exact value open · 27 Dec 2026 |
 | [Classical binary triangle](papers/binary-triangle/) | [Rankings](papers/binary-triangle/Eight-positions.pdf) · [Path comparison](papers/recursive-sac/binary-triangle/) · [Six earlier papers](papers/binary-triangle/Triangle-Papers.pdf) · [Review](papers/binary-triangle/Triangle-ranking-review.zip) | Proposed sharp eight-position theorem and exact W–flipped-W edge. Uniform-noise W remains open. |
 | [Six-variable linear rank cone](papers/six-variable-linear-rank/) | [Papers, constructions and exact checks](papers/six-variable-linear-rank/README.md) | Open problem · 27 Dec 2026 |

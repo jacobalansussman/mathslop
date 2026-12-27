@@ -1,0 +1,688 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,top=1.02in,bottom=1.05in,left=1.12in,right=1.12in,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath,booktabs}
+
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage{xcolor}
+\definecolor{accent}{RGB}{17,73,86}
+\hypersetup{urlcolor=accent,pdftitle={Proper hat guessing on book graphs},pdfauthor={Jacob Sussman}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\HGP}{HGP}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\dd}{\Delta}
+\newcommand{\lean}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\title[Proper hat guessing on book graphs]{Proper hat guessing on book graphs}
+\author[Jacob Sussman]{Jacob Sussman}
+\date{December 26, 2026}
+\keywords{Hat guessing, book graph, coordinate projection, discrete isoperimetry, Hall's theorem}
+\begin{document}
+\begin{abstract}
+In the proper hat game, adjacent players wear different colors and one correct guess wins.
+For the book graph with $k$ mutually adjacent spines and $n$ independent pages,
+we prove that the largest winning palette has size
+$1+k^2+\sum_{j=1}^k j^j$ for every fixed $k\ge3$ and all sufficiently large $n$.
+We also classify the minimum obstructions: each consists of a cube with disjoint
+coordinate palettes together with an extra layer reusing a color from the cube.
+In particular, no Cartesian box is optimal. The proof controls the change in
+projection sizes under two successive slice deletions. In addition, we disprove
+Zhai's finite two-spine conjecture for six through nine pages; for six pages, the
+exact answer is eight. The eventual formula and classification for $k\ge3$ are
+formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $B_{k,n}=K_k\vee\overline{K_n}$; the vertices of the clique $K_k$ are called \emph{spines}, and the remaining vertices \emph{pages}. Each player sees the hats of all neighbors and makes a single guess for their own color. Guesses are simultaneous and follow predetermined deterministic rules, and the team wins if at least one guess is correct. The proper hat-guessing number $\HGP(B_{k,n})$ is the greatest palette size for which a win is guaranteed over all proper colorings.
+
+Adriaensen et al.~\cite{AB} introduced the proper game and asked how large
+the palette can be on books with a fixed number of spines. For the ordinary game, in which adjacent colors can coincide, He, Ido and Przybocki~\cite{HIP} determined the eventual value
+\[
+ M_k=1+\sum_{j=1}^{k}j^j,\qquad M_0=1.
+\]
+Zhai~\cite[Theorem~3.8 and \S9.2]{Zhai} reduced the proper game to a finite extremal problem, proved the eventual value $11$ for $k=2$, and asked for the values in larger dimensions and the role of Cartesian boxes. Our formula begins at $k=3$; for $k=2$, it would give $10$ instead of $11$.
+
+\begin{theorem}\label{thm:main}
+For every $k\ge3$, there exists $n_0(k)$ such that for every $n\ge n_0(k)$,
+\begin{equation}\label{eq:main}
+  \HGP(B_{k,n})=C_k=M_k+k^2.
+\end{equation}
+For every $n$, the right-hand side is an upper bound.
+\end{theorem}
+
+The first five values in the range of the theorem are
+\[
+\begin{array}{c|rrrrr}
+k&3&4&5&6&7\\ \hline
+M_k&33&289&3414&50070&873613\\
+C_k&42&305&3439&50106&873662 .
+\end{array}
+\]
+The proof establishes the existence of a threshold; determining the smallest page count
+at which the value stabilizes is a separate problem.
+
+For a finite set $P\subseteq\N^k$, let $\pi_i$ delete coordinate $i$ and set
+\[
+ L(P)=\sum_{i=1}^k\abs{\pi_i P},\qquad
+ \dd(P)=\abs P-L(P),\qquad
+ \supp P=\bigcup_{x\in P}\{x_1,\ldots,x_k\}.
+\]
+A set is \emph{deficient} if $\dd(P)>0$ and \emph{proper} if each tuple has distinct entries; in an \emph{ordinary} set, entries may repeat. If every page misses on a proper deficient set, the spines cannot cover it because its tuples outnumber the available views. Define the \emph{cost} of $P$ to be $\abs P+\abs{\supp P}$. Proposition~\ref{prop:game} identifies the eventual value with the minimum cost of a proper deficient set, whereas the smallest cardinality of an ordinary deficient set is $M_k$~\cite[\S2]{HIP}.
+
+\begin{theorem}[Rigidity]\label{thm:shape}
+Let $k\ge3$. Every proper deficient set of minimum cost has $M_k$ tuples and $k^2$ colors. Up to a permutation of coordinates, it has the form
+\begin{equation}\label{eq:shape}
+ (A_1\times\cdots\times A_k)\ \cup\ (\{b\}\times S),
+\end{equation}
+where the $A_i$ are disjoint $k$-element sets,
+$S\subseteq A_2\times\cdots\times A_k$ is an ordinary deficient set of size $M_{k-1}$, and $b\in(\bigcup_{i=2}^k A_i)\setminus\supp S$. Conversely, every such choice gives a minimizer. Every ordinary deficient set of minimum cardinality has a recursive cube-and-layer decomposition as in Lemma~\ref{lem:rigid}.
+\end{theorem}
+
+\begin{corollary}\label{cor:box}
+No proper Cartesian box is optimal for any $k\ge3$.
+\end{corollary}
+\begin{proof}
+In~\eqref{eq:shape}, the $b$-slice is nonempty and has fewer than $k^{k-1}$ points, whereas any Cartesian box containing the cube and using $b$ in its first coordinate must contain the entire $b$-slice of size $k^{k-1}$.
+\end{proof}
+
+The projection inequality of Lev and Rudnev~\cite{LR} controls the number
+of views for a given number of tuples. Applying their compression to the
+whole configuration could change which coordinates share a color. Instead,
+we apply the inequality only to the sizes of individual slices and retain
+their original color labels. The key step for $k\ge7$ is to show that a minimum
+obstruction has exactly one small slice. Deleting it leaves so much of a
+cube that a repeated color across two coordinate palettes would exclude
+too many tuples. Sections~\ref{sec:uniform} and~\ref{sec:small} establish
+the eventual value, and Section~\ref{sec:rigidity} characterizes the minimizers.
+
+For two spines, Zhai~\cite[Conjecture~9.1]{Zhai} proposed
+$\HGP(B_{2,n})=\min\{n+3,11\}$ for every $n\ge4$. The following four
+cases contradict this formula.
+\begin{theorem}[Two spines]\label{thm:finite}
+The proper hat-guessing numbers satisfy
+\[
+ \HGP(B_{2,6})=8,\qquad
+ \HGP(B_{2,7})\le9,\qquad
+ \HGP(B_{2,8})\le10,\qquad
+ \HGP(B_{2,9})\le10.
+\]
+\end{theorem}
+Section~\ref{sec:two} proves these bounds independently of the
+higher-dimensional argument. The six-page case turns on a margin
+of one: with nine colors, some page coloring leaves at least fifteen spine pairs
+for the two spines to rescue, whereas they can rescue at most fourteen.
+
+\section{The game and the projection problem}
+
+\begin{proposition}[Zhai's reduction, in deficit form]\label{prop:game}
+For fixed $k\ge 2$, the eventual value is
+\[
+ C_k=\min\{\abs P+\abs{\supp P}: P\subseteq\N^k\text{ finite, proper and deficient}\}.
+\]
+\end{proposition}
+\begin{proof}
+Fix the colors of all pages. Among the proper spine tuples compatible with them, keep those on which every page guesses incorrectly. Each spine can rescue at most one tuple for each view, and a tuple $x$ has $k$ possible slots $(i,\pi_i x)$. By Hall's theorem~\cite{Hall}, a distinct slot can be assigned to each surviving tuple precisely when every subset $Q$ satisfies $L(Q)\ge\abs Q$; such a matching yields the required guesses by filling in the missing coordinate.
+
+Suppose that $q>\abs P+\abs{\supp P}$. Since $\abs{\supp P}<q$, we may relabel $P$ inside the palette. Each page makes at most $\abs P$ distinct guesses on $P$, leaving at least one unguessed color outside $\supp P$; assign such a color to each page. Then every tuple of $P$ survives, so no spine strategy suffices.
+
+Conversely, set $q$ equal to the displayed minimum. For each proper deficient subset $Q$ on this palette---of which there are finitely many---designate a separate page. Since $q-\abs{\supp Q}\le\abs Q$, that page can include every color outside $\supp Q$ among its guesses on $Q$. If all of $Q$ survived, the designated page's color would be compatible with $Q$, so it would lie outside $\supp Q$ (in particular, outside colors exist) and would be guessed correctly somewhere on $Q$, a contradiction. Thus no deficient subset survives, so a spine matching exists for every page assignment. Surplus pages may be ignored.
+\end{proof}
+
+For $d\ge1$, define
+\[
+ F_d(t)=\min_{\abs P=t} L(P),\quad H_d(t)=t-F_d(t),\quad F_d(0)=0
+\]
+over ordinary $d$-tuples. In dimension one, $F_1(t)=1$ for $t>0$. By~\cite[\S2]{HIP}, $H_d(t)\le0$ for $t<M_d$, and $H_d(M_d)=1$. Indeed, deleting one tuple lowers the deficit by at most one.
+
+\begin{lemma}[Projection facts]\label{lem:LR}
+Let $d\ge2$. For $t>0$, let $B\le t$ be the largest volume of a box with positive integer side lengths $a_1,\ldots,a_d$ differing by at most one. Then
+\begin{align}
+ F_d(t)&=\sum_i B/a_i + F_{d-1}(t-B),\label{eq:lr}\\
+ H_d(b^d)-H_d(b^d-x)
+  &= H_{d-1}(b^{d-1})-H_{d-1}(b^{d-1}-x)
+  \qquad(0\le x\le b^{d-1},\ b\ge2).\label{eq:peel}
+\end{align}
+At size $b^d$, every minimizer of $L$ is a product of $d$ sets of size $b$. Here and below, $b$ denotes a positive integer.
+\end{lemma}
+\begin{proof}
+In the cube order of~\cite[Theorem~2.1]{LR}, the initial segment of size $t$ consists of the indicated box together with an initial segment of size $t-B$ on the next face. The latter adds no new views when the extended coordinate is deleted. This gives~\eqref{eq:lr}, and comparing a cube with its final partially filled face gives~\eqref{eq:peel}. The equality assertion is~\cite[Theorem~2.2]{LR}. Appendix~\ref{app:audit} describes the purely numerical lower bound used in the formal proof.
+\end{proof}
+
+\section{Construction and reduction to small slices}
+
+\begin{proposition}\label{prop:upper}
+If $k\ge3$, there exists a proper deficient set with $M_k$ tuples and $k^2$ colors.
+\end{proposition}
+\begin{proof}
+Write $[d]=\{0,\ldots,d-1\}$. The ordinary construction of Gadouleau~\cite{Gad}, recalled in~\cite[Lemma~11]{HIP}, starts with $\mathcal W_1=\{0,1\}$ and takes
+\[
+ \mathcal W_d=[d]^d\cup(\{d\}\times \mathcal W_{d-1}).
+\]
+The cube has deficit zero, and since $\mathcal W_{d-1}\subseteq[d]^{d-1}$, the extra layer contributes its own deficit, namely one. Hence $\abs{\mathcal W_d}=M_d$ and $\dd(\mathcal W_d)=1$.
+
+Assign each coordinate of the $k$-cube a separate palette of $k$ labels. In the attached copy of $\mathcal W_{k-1}$, the first coordinate uses at most $k$ labels and each later coordinate uses at most $k-1$. Reuse the unused last label of the cube's third coordinate as the extra label of the first. This relabeling is injective on each coordinate alphabet and preserves every projection size, while the resulting tuples are proper.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\newcommand{\cellon}{\textcolor{accent}{\rule{8pt}{8pt}}}
+\newcommand{\celloff}{\textcolor{black!13}{\rule{8pt}{8pt}}}
+\newcommand{\fullrow}{\cellon\,\cellon\,\cellon}
+\newcommand{\partrow}{\cellon\,\cellon\,\celloff}
+\begin{tabular}{c@{\hspace{24pt}}c@{\hspace{24pt}}c@{\hspace{24pt}}c}
+\fullrow &\fullrow &\fullrow &\partrow\\[-1pt]
+\fullrow &\fullrow &\fullrow &\partrow\\[-1pt]
+\fullrow &\fullrow &\fullrow &\partrow\\[2pt]
+$1$&$2$&$3$&$9$
+\end{tabular}
+\caption{The 33 triples for $k=3$. Dark cells are included; rows use colors $4,5,6$ and columns use $7,8,9$. The last slice omits column $9$, so its first coordinate can reuse $9$. The projection sizes are $9,11,12$.}
+\label{fig:three}
+\end{figure}
+
+Fix a minimizing proper deficient set $P$, and put $m=\abs P$ and $s=\abs{\supp P}$. Every view has at most $s-k+1$ completions, so $m>L(P)\ge km/(s-k+1)$. Hence $k<s-k+1$, giving $s\ge2k$. Proposition~\ref{prop:upper} and the ordinary minimum yield
+\begin{equation}\label{eq:range}
+ K=k^k,\quad V=k^{k-1},\quad T=M_{k-1},\qquad
+ m=K+T+r,\quad 0\le r\le k^2-2k.
+\end{equation}
+
+Call an inclusion-minimal deficient set \emph{critical}. Every minimizer is critical, since deleting tuples cannot increase its support. A \emph{slice} is the set of tuples sharing a fixed value in one coordinate; when measuring its lower-dimensional deficit, we identify it with its projection deleting that coordinate.
+
+\begin{lemma}[Deletion]\label{lem:delete}
+For a slice $S$ of size $t$ in a critical set $P$, one has $t\ge T$ and
+\begin{equation}\label{eq:one}
+  1\le \dd(P)\le\dd(S)+\dd(P\setminus S)\le H_{k-1}(t)+H_k(m-t).
+\end{equation}
+If a second distinct slice has original size $v$ and retains $u$ tuples after the first deletion, then $v/2\le u\le v$ and
+\begin{equation}\label{eq:two}
+  1\le H_{k-1}(t)+H_{k-1}(u)+H_k(m-t-u).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Deleting the fixed coordinate can only lose views, while each other projection separates the slice from the remainder, so its size adds exactly. This proves the middle inequality in~\eqref{eq:one} even without criticality. Criticality makes the remainder nondeficient, so $S$ is deficient and $t\ge T$. Applying the middle inequality to the remainder gives~\eqref{eq:two}.
+
+Every nonempty line parallel to an axis contains at least two tuples; otherwise, since $\abs P\ge M_k\ge6$, removing its unique tuple would leave a nonempty set while losing at least one view, preserving deficiency. Slices on the same axis are disjoint. For slices on two different axes, send each point in their intersection to another point on its line parallel to the first axis. The chosen points remain in the second slice and leave the first, and distinct intersection points yield distinct lines. Thus at least half of the second slice remains.
+\end{proof}
+
+A slice is \emph{small} if $(k+1)t\le m$. Since $m>K$, some axis uses at least $k+1$ labels, so a small slice exists.
+
+\begin{lemma}[Density]\label{lem:density}
+Suppose there is exactly one small slice and its deletion leaves more than $K-k^{k-2}$ tuples. Then $s\ge k^2$.
+\end{lemma}
+\begin{proof}
+After deletion, every axis has at most $k$ labels; otherwise, at least $k+1$ labels on that axis would have original slice sizes strictly greater than $m/(k+1)$, exceeding $m$ in total. All axes must in fact have exactly $k$ labels, since even one missing label loses $V$ points. A color shared by two coordinate palettes would prohibit all $k^{k-2}$ tuples taking that color in both positions, contradicting the density assumption. The palettes are therefore disjoint.
+\end{proof}
+
+\section{The uniform argument}\label{sec:uniform}
+
+Throughout this section, $k\ge7$. It suffices to show that two small slices cannot occur and that deleting the unique small slice leaves the density required by Lemma~\ref{lem:density}. Write
+\[
+ d=k-1,\qquad A=d^d,\qquad a=T+r,\qquad
+ \delta=\frac{V}{2k},\qquad B_j=d^{d-j}k^j\quad(0\le j\le d).
+\]
+In particular, $B_0=A$, $B_d=V$, and $m=K+a$. The quantities $A,V,a$ are counts of tuples, with no normalization.
+
+\begin{lemma}[Scalar bounds]\label{lem:scalar}
+For these parameters,
+\begin{equation}\label{eq:scalar}
+ \frac4{11}V<A\le a\le\frac37V,\qquad
+ 0\le a-A\le\frac5{12}\delta,\qquad
+ a+\delta\le B_2.
+\end{equation}
+In particular, $3A>14\delta$, $a+2\delta\le V$, and $m/(k+1)\le V-\delta$.
+\end{lemma}
+\begin{proof}
+The ratio $A/V=(1+1/d)^{-d}$ decreases to $e^{-1}>4/11$.
+For $j\ge5$, $M_j\le(11/10)j^j$ follows by induction from $M_5=3414$, using $(1+1/j)^j\ge2$ at each step. Since $a-A=M_{k-2}+r$, we have
+\[
+ \frac{k(a-A)}{V}\le\frac{11}{10}(1-2/k)^{k-2}+k^{4-k}
+ \le\frac{11}{10}(5/7)^5+\frac1{343}<\frac5{24}.
+\]
+Here $(1-2/k)^{k-2}=(1+2/(k-2))^{-(k-2)}$ decreases by the same monotonicity; both monotonicity claims follow by differentiating $x\log(1+c/x)$ for $c>0$. The upper bound on $a/V$ follows from $(6/7)^6+5/168<3/7$. Finally,
+\[
+ B_2-A=A\,\frac{2k-1}{(k-1)^2}>\frac{2A}{k}>
+ \frac{8V}{11k}>\frac{17V}{24k}\ge a+\delta-A.
+\]
+In particular, $3A>12V/11>14\delta$ and $a+2\delta\le(3/7+1/7)V$.
+Finally, $(k+1)(V-\delta)-m=(k-1)V/(2k)-a\ge0$.
+\end{proof}
+
+\begin{lemma}[A polygonal bound]\label{lem:poly}
+Define $G=0$ on $[0,A]$, set $G(B_j)=kH_d(B_j)$, and interpolate linearly between consecutive $B_j$. This function is convex on $[0,V]$ and satisfies
+\begin{align}
+ k H_d(t)&\le G(t) &&(0\le t\le V),\label{eq:env1}\\
+ k H_k(K-V+z)&\le G(z)-V &&(0\le z\le V),\label{eq:env2}\\
+ G(z)&\le z &&(0\le z\le V),\label{eq:chord}\\
+ G(x)&\le17\delta/9 &&(A\le x\le a+\delta),\label{eq:left}\\
+ G(V-\delta)&=V-2\delta .\label{eq:right}
+\end{align}
+The arguments of the integer-valued functions $H_d$ and $H_k$ are always integral.
+\end{lemma}
+\begin{proof}
+The $d$-cube of side $d$ has deficit zero, and $A<M_d$, so~\eqref{eq:env1} holds up to $A$. For $0\le j<d$, the next face attached to the box of volume $B_j$ has $j$ sides of length $k$ and $d-j-1$ of length $d$, hence volume $B_{j+1}-B_j=k^j d^{d-j-1}$. By~\eqref{eq:lr} and the cube order, the extra $u\le B_{j+1}-B_j$ points form a $(d-1)$-dimensional initial segment inside this face. Each deletion projection therefore has size at least $u$ divided by the corresponding side length, with equality for the full face. Consequently, $kH_d(B_j+u)$ is bounded by the chord whose slope is
+\begin{equation}\label{eq:slope}
+  k\left(1-\frac jk-\frac{d-j-1}{d}\right)=\frac{k+j}{k-1}.
+\end{equation}
+The slopes increase with $j$, proving convexity. Since $G(V)=V$, convexity gives~\eqref{eq:chord}. Equation~\eqref{eq:env2} follows from~\eqref{eq:peel} together with $H_k(K)=0$ and $H_d(V)=V/k$.
+
+The first two slopes are at most $(k+1)/(k-1)\le4/3$. Lemma~\ref{lem:scalar} places $a+\delta$ in those intervals, whence
+$G(x)\le(4/3)(a+\delta-A)\le17\delta/9$. The last interval has length $V/k=2\delta$ and slope $2$, proving~\eqref{eq:right}.
+\end{proof}
+
+\begin{proposition}\label{prop:unique}
+If $k\ge7$, there is exactly one small slice. Its size $t$ satisfies $t<a+\delta$.
+\end{proposition}
+\begin{proof}
+First let $t$ be the size of any small slice, so $A\le T\le t\le V-\delta$. If $t\ge a+\delta$, the remainder has size $K-V+z$ with $z=V+a-t$. Both $t$ and $z$ lie in $[a+\delta,V-\delta]$, and their sum equals the sum of the endpoints. Equations~\eqref{eq:one}, \eqref{eq:env1} and~\eqref{eq:env2} imply
+\[
+ V<G(t)+G(z)\le G(a+\delta)+G(V-\delta)
+       \le V-\delta/9.
+\]
+The middle inequality follows by writing the two arguments as convex combinations of the endpoints with the coefficients interchanged. This proves the upper bound on $t$.
+
+Suppose now that there is another small slice, and delete its remaining $u$ points after removing the first slice. Lemma~\ref{lem:delete} and the first part give $A/2\le u<a+\delta$. Setting $z=V+a-t-u$, we have
+\[
+ 0\le V-a-2\delta< z\le V+5\delta/12-u<V .
+\]
+By~\eqref{eq:two}, $V<G(t)+G(u)+G(z)$. If $u\le A$, the right-hand side is at most
+\[
+ V+(17/9+5/12)\delta-A/2<V,
+\]
+since $3A>14\delta$. If $u\ge A$, it is at most
+$V+(34/9+5/12)\delta-A<V$. Both bounds give a contradiction.
+\end{proof}
+
+The remainder has size $m-t>K-\delta>K-k^{k-2}$, so Lemma~\ref{lem:density} yields $s\ge k^2$. Since $m\ge M_k$ and $m+s\le M_k+k^2$, equality holds in both bounds. Notice that the first deletion argument also applies to ordinary minimum sets, where $r=0$.
+
+\section{The four finite dimensions}\label{sec:small}
+
+All tests in this section use~\eqref{eq:lr}, with endpoints included; the accompanying programs provide two independent ways to reproduce the bounds. For a fixed $m$, call an integer $t$ \emph{admissible} if
+\[
+ T\le t\le m,\qquad F_{k-1}(t)+F_k(m-t)<m.
+\]
+Every used slice has admissible size by Lemma~\ref{lem:delete}.
+
+\subsection{Five and six spines}
+Let $D=T+k^2-2k$ and $B=\floor{(K+D)/(k+1)}$. For every $0\le r\le k^2-2k$, evaluate the admissibility test on $T\le t\le B$ at $m=K+T+r$, and let $U$ be the largest retained integer over all $r$. Put
+\[
+ J=V+D-T-\ceil{T/2},\qquad Q(b)=\max_{0\le i\le b} H_{k-1}(i).
+\]
+The following table gives the complete bounds needed for these two dimensions.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$k$&$T$&$D$&$B$&$U$&$J$&$Q(U)$&$Q(J)$&$2Q(U)+Q(J)$&$V/k$\\
+\midrule
+5&289&304&571&321&495&16&71&103&125\\
+6&3414&3438&7156&3450&6093&16&681&713&1296\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two small slices remove between $T+\ceil{T/2}$ and $2U\le V+T$ tuples, so the remainder has size $K-V+w$ with $0\le w\le J\le V$. Its deficit is at most $Q(J)-V/k$ by~\eqref{eq:peel}, while each removed part has deficit at most $Q(U)$. The last two columns contradict~\eqref{eq:two}. Moreover, $U-T<V/k$, so the density lemma applies.
+
+\subsection{Three and four spines}
+Fix an axis with $\ell$ used labels, slice sizes $t_1,\ldots,t_\ell$, and $p$ views deleting the axis. Since the other projections separate the slices, we have
+\begin{equation}\label{eq:profile}
+ \max_j t_j\le p\le p_*:=m-1-\sum_j F_{k-1}(t_j).
+\end{equation}
+A slice of color $b$ and size $t$ gives $t$ distinct views omitting $b$. Any tuple containing $b$ elsewhere uses one of the other $p-t$ views, and each such view has at most $\ell-1$ lifts. Thus
+\begin{equation}\label{eq:maj}
+ \ell t>(\ell-1)p_*
+\end{equation}
+forces a strict majority of all occurrences of $b$ to lie on this axis, and two axes cannot claim the same majority color.
+
+List each nonincreasing partition of $m$ into admissible parts smaller than $m$, discarding partitions with $\max_j t_j>p_*$; a single part would violate~\eqref{eq:profile}. Count the parts satisfying~\eqref{eq:maj} for each retained partition. The table below records the partition counts in increasing order of $r$ together with the smallest number of certified majorities on each axis.
+\begin{center}
+\small
+\begin{tabular}{@{}cccr@{}}
+\toprule
+$k$&$r$&Retained partition counts&Minimum\\
+\midrule
+3&$0$--$3$&$3,4,2,4$&3\\
+4&$0$--$4$&$4,10,5,8,17$&4\\
+4&$5$--$8$&$51,102,121,124$&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows force $s\ge k^2$, while the last gives $s+r\ge12+5>16$, inconsistent with optimality.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:upper} bounds the minimum cost from above, while Sections~\ref{sec:uniform} and~\ref{sec:small} show that every minimizer has $m=M_k$ and $s=k^2$. Applying Proposition~\ref{prop:game} completes the proof.
+\end{proof}
+
+\section{Rigidity at the ordinary threshold}\label{sec:rigidity}
+
+We first classify ordinary minimum sets; properness enters only at the end, when we identify the colors of the cube.
+
+Call a positive integer \emph{closed in dimension $d$} if it is the volume of a balanced box---that is, a box whose sides differ by at most one. We use two properties of $F_d$ from~\cite[Lemma~2.3]{LR}: for $d\ge1$, $F_d$ is strictly subadditive on positive arguments, and whenever $p$ is closed with $x,y\le p$ and $p\le x+y$,
+\begin{equation}\label{eq:exchange}
+ F_d(p)+F_d(x+y-p)\le F_d(x)+F_d(y).
+\end{equation}
+
+\begin{lemma}[Strict transfer]\label{lem:sharp}
+For $2\le d<k$, let $p=k^d$. If $x,y<p$ and $x+y=p+M_d$, then
+\[
+ F_d(x)+F_d(y)>F_d(p)+F_d(M_d).
+\]
+\end{lemma}
+\begin{proof}
+Order the arguments so that $x\le y$; then $x>M_d$. Let $B$ be the largest closed size strictly below $x$ and $C$ the least closed size strictly above $y$. Transfer
+\[
+ s=\min(x-B,C-y)
+\]
+points from $x$ to $y$. Here $C\le p$ because $p=k^d$ is closed and $y<p$. This transfer cannot increase the sum of projection costs. To see why, write $x=B+u$ and $y=D+v$, where $D$ is the closed size immediately preceding $C$. By~\eqref{eq:lr} (including the full-face endpoint), the two changing terms are $F_{d-1}(u)$ and $F_{d-1}(v)$. The successive gaps between closed sizes are nondecreasing, since each gap is the product of the largest $d-1$ sides of the preceding box; hence $u\le C-D$. If $s=u$, strict subadditivity applies; otherwise $v+s=C-D$, a closed size in dimension $d-1$, and~\eqref{eq:exchange} applies to $u$ and $v$.
+
+Repeat this step until the right argument reaches $p$. At each step the left argument decreases strictly, so the process terminates. To prove strictness it suffices to analyze the final transfer, whose inputs we denote again by $x,y$. Write $g=p-y>0$, so that $x=M_d+g$. In the final transfer, $x-s=M_d$ and $s\le x-B$, whence $B\le M_d$; thus every closed size strictly above $M_d$ is at least $x$.
+
+If $d=2$, then $M_2=6$ and $x\le9$, so $g\le3$. For $k\ge4$ this immediately gives $g<k$, and for $k=3$ we still have $g<k$ since $g=3$ would yield $x=9>6=y$, contradicting $x\le y$. For $7\le x\le9$, one has $F_2(x)=6>5=F_2(6)$, while $F_2(k^2-g)=F_2(k^2)$ by~\eqref{eq:peel}. This proves the base case.
+
+For $d\ge3$, the inequality $M_i\le(i+1)^i$ follows by induction from $(i+1)^i\ge i^i+i^{i-1}$, with strictness for $i\ge2$. Thus $d^d+d^{d-1}$ is closed and strictly above $M_d$, giving
+\[
+ M_{d-1}+g\le d^{d-1}<k^{d-1}.
+\]
+Applying~\eqref{eq:lr} to $M_d+g$ and $M_d$, and~\eqref{eq:peel} to $p-g$ and $p$, the difference between the two sides of the desired strict inequality is
+\[
+ F_{d-1}(M_{d-1}+g)+F_{d-1}(k^{d-1}-g)
+     -F_{d-1}(M_{d-1})-F_{d-1}(k^{d-1}),
+\]
+which is positive by induction, since both new arguments are below $k^{d-1}$ and have the required sum.
+\end{proof}
+
+\begin{lemma}\label{lem:strict}
+At $m=M_k$, for every $k\ge2$, the only admissible integer $t\le m/(k+1)$ is $T=M_{k-1}$.
+\end{lemma}
+\begin{proof}
+We have $T\le V=k^{k-1}$, so $(k+1)T\le M_k$. Also $H_{k-1}(T)=1$ and $H_k(K)=0$, proving admissibility. For $k=2$, the interval consists of $T$ alone. Otherwise $T<V$; if $t>T$, then $t<V$ and $z=V+T-t<V$. Lemma~\ref{lem:sharp} in dimension $k-1$ gives
+\[
+ F_{k-1}(t)+F_{k-1}(z)\ge F_{k-1}(V)+T .
+\]
+By~\eqref{eq:peel}, $F_k(M_k-t)=K-F_{k-1}(V)+F_{k-1}(z)$. Adding $F_{k-1}(t)$ yields at least $M_k$, contradicting admissibility.
+\end{proof}
+
+\begin{lemma}[Ordinary rigidity]\label{lem:rigid}
+Every ordinary deficient set of $M_k$ points in dimension $k\ge2$ consists, up to a coordinate permutation, of a full cube of side $k$ together with a single extra layer over a face. The layer is an ordinary deficient set of $M_{k-1}$ points. Iteration ends at two points in dimension one.
+\end{lemma}
+\begin{proof}
+An ordinary minimum set is critical and has deficit one. Choose a small slice, which exists since $M_k>K$; by Lemma~\ref{lem:strict}, it has $T$ points. Its deficit is at most one, and the remainder has $K$ points with deficit at most zero, so every inequality in~\eqref{eq:one} is an equality. The remainder is therefore a cube by Lemma~\ref{lem:LR}. Deleting the fixed coordinate of the removed slice lost no views, so all points of the extra layer project into the cube face, and the slice label is absent from the corresponding cube axis because the entire slice was removed. Repeating the argument for that layer completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:shape}]
+The value proof gave $m=M_k$ and $s=k^2$. By Lemma~\ref{lem:rigid}, the set contains a full cube; properness makes its coordinate palettes disjoint, so these already use all $k^2$ colors. The extra label must belong to a different palette and cannot occur anywhere in the layer. Conversely, the hypotheses in~\eqref{eq:shape} ensure properness and imply deficit one, since deleting the first coordinate adds no new views. The resulting cost is $M_k+k^2$.
+\end{proof}
+
+\section{Two spines before stabilization}\label{sec:two}
+
+Zhai's two-block argument~\cite[Theorem~5.6]{Zhai} assigns one color to each
+of two groups of pages. We average over the choice of the groups; this
+controls repeated guesses, which can otherwise reduce the count for a
+particular split.
+
+\begin{lemma}[Averaging over page splits]\label{lem:split}
+Let $n=u+v$ with $1\le u\le v$, let $m=q-2\ge v$, and put
+\[
+ \rho=\frac{u(u-1)+v(v-1)}{n(n-1)},\qquad
+ D=(m-u)(m-v)-(m-n).
+\]
+If $(m-v)\rho\ge1$ and $D>2m$, the team cannot win with $q$ colors on
+$B_{2,n}$.
+\end{lemma}
+\begin{proof}
+Fix the page strategies. When the spines wear two different colors $x,y$,
+both visible colors are impossible for a page, so replacing any guess of
+$x$ or $y$ by an available color preserves any win. We may therefore assume
+that all page guesses lie among the remaining $m$ colors.
+
+Choose a uniformly random $u$-subset of the labeled pages, assigning it
+color $a$ and the complementary $v$-subset color $b$, with $a\ne b$.
+For each split, count the ordered quadruples $(x,y,a,b)$ of distinct colors
+for which every page misses.
+
+First fix $a,b$. Each spine sees the page colors and the other spine's color;
+the latter has $m$ possibilities, and for each such possibility a given spine
+can rescue at most one ordered pair $(x,y)$. A winning strategy thus leaves at
+most $2m$ surviving pairs for each $(a,b)$, for every split, giving at most
+$2mq(q-1)$ in total.
+
+Now fix $x,y$. Let $r$ be $n$ minus the number of distinct page guesses, and
+define $r_1,r_2$ analogously within each block using its own size.
+The number $F$ of ordered pairs $(a,b)$ on which every page misses is
+\begin{equation}\label{eq:miss}
+ F=(m-u+r_1)(m-v+r_2)-(m-n+r).
+\end{equation}
+Here the product counts the two choices independently, and its diagonal consists
+of the colors missed by both blocks, giving the subtracted term.
+
+For each guessed color, connect the pages guessing it by a tree; this yields
+a forest with $r$ edges. Each edge stays inside one of the two blocks
+with probability $\rho$. Within either block, the induced forest on the
+pages guessing a particular color has at most their number minus one
+edges whenever that color occurs. Summing over colors shows that the number
+of internal edges is at most $r_1+r_2$, so
+$\mathbb E(r_1+r_2)\ge\rho r$. Expanding~\eqref{eq:miss} and using
+$m-u\ge m-v\ge0$ gives
+\[
+ \mathbb EF \ge D+(m-v)\mathbb E(r_1+r_2)-r
+      \ge D+\big((m-v)\rho-1\big)r \ge D .
+\]
+Summing over the $q(q-1)$ ordered spine pairs yields an expected total of
+at least $Dq(q-1)$, contradicting the upper bound for every split.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+The four substitutions in Lemma~\ref{lem:split} give the following counts.
+\begin{center}
+\begin{tabular}{@{}rrcrrr@{}}
+\toprule
+$n$ & $q$ & $(u,v)$ & $(m-v)\rho-1$ & $D$ & $2m$\\
+\midrule
+6& 9&$(3,3)$&$3/5$&15&14\\
+7&10&$(3,4)$&$5/7$&19&16\\
+8&11&$(4,4)$&$8/7$&24&18\\
+9&11&$(4,5)$&$7/9$&20&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+A strategy on a larger palette restricts to a winning strategy on
+any smaller palette after replacing out-of-palette guesses arbitrarily.
+The four values of $q$ are precisely those predicted by
+\cite[Conjecture~9.1]{Zhai}, while Zhai's eight-color construction
+\cite[Theorem~6.2]{Zhai} supplies the matching lower bound for $n=6$.
+\end{proof}
+
+\subsection*{Checking the eight-color strategy}
+For completeness, label the colors by
+$\mathbb F_8=\mathbb F_2[t]/(t^3+t+1)$ and the pages by
+$\lambda\in\mathbb F_8\setminus\{0,1\}$; on seeing $(x,y)$, page
+$\lambda$ guesses $x+\lambda(y-x)$. For each of the $8^6$ page vectors,
+the accompanying program discards every ordered pair of distinct spine
+colors that conflicts with a page color or makes a page correct, and matches
+the surviving pairs to distinct visible-coordinate slots using augmenting paths.
+This checks the actual guesses available to the spines. The largest surviving
+family has size nine, and every family admits a matching; the matching can be
+fixed separately for each page vector since both spines see it.
+
+A second program treats each surviving pair $(x,y)$ as an edge between its two
+visible-coordinate slots $(1,y)$ and $(2,x)$ in the $16$-vertex bipartite graph,
+and checks that no connected component has more edges than vertices.
+Such a component is either a tree or unicyclic. Orienting each tree away from
+a root, or orienting the unique cycle cyclically and all remaining edges away
+from it, assigns distinct head slots to all surviving pairs.
+
+The upper bounds use only the averaging lemma; the computation just
+described checks the cited lower bound independently. The cases
+$n=7,8,9$ remain upper bounds in this paper.
+
+
+\appendix
+\section{A direct certificate for three spines}\label{app:three}
+
+For $k=3$, one can prove the size and shape bounds using only planar
+estimates. The following argument explains the separate certificates
+in the Lean project.
+
+\subsection{Planar bounds and majorities}
+A planar set of $t$ points with projection sum $c$ satisfies $4t\le c^2$ by the containing rectangle. If $c<t$, then $t\ge6$ and $c\ge5$; indeed, $c\le4$ would imply $4t\le c^2\le4c$.
+
+Fix a critical set of triples. On any axis, let $t_i$ be the sizes and $c_i$ the planar projection sums of its $\ell$ slices. Each slice is deficient, so with $p$ views deleting that axis,
+\begin{equation}\label{eq:lin}
+  \ell\ge2,\qquad 6\le t_i\le p,\quad 5\le c_i,\quad
+  4t_i\le c_i^2,\qquad p+\sum_i c_i<m=\sum_i t_i.
+\end{equation}
+Call a slice \emph{large} on this axis when $\ell t_i>(\ell-1)p$. The majority argument of Section~\ref{sec:small} applies using the actual value of $p$.
+
+There are two tests: the first supposes $m\le B=32$ and allows $u=\ell$ large slices, whereas the second supposes $m\le B=36$ and allows $u=2$. Both lead to a contradiction for every admissible $(\ell,p)$. The second test yields at least three majority colors on every axis. In a proper optimum, the support has size at least six, so the construction of cost $42$ ensures $m\le36$. Thus $m\ge33$ and $s\ge9$, giving the exact value.
+
+For completeness, write $r=\floor{(\ell-1)p/\ell}$. A certificate for either test consists of $D\in\{1,2,3\}$ and integers $0\le a\le v$ such that
+\begin{align*}
+ t+a&\le Dc+36 &&(t\le p),\\
+ t+v&\le Dc+36 &&(t\le r),\\
+ D(B-1)+36\ell+(v-a)u &< Dp+B+v\ell .
+\end{align*}
+The first two inequalities apply whenever $c\ge5$ and $4t\le c^2$. Summing the first bound over the large parts and the second over the rest would give
+\[
+  m+v\ell\le D(m-1-p)+36\ell+(v-a)u,
+\]
+contradicting the third bound since $m\le B$ and $D\ge1$. The common shift $36$ keeps the integer constants nonnegative. The following short procedure recovers a certificate for every case; it suffices to test $c=5,\ldots,10$ together with the worst-case bound $t\le p$ or $t\le r$ for $c\ge11$.
+\begin{quote}\small
+For $\ell=2,\ldots,5$ and $6\le p<B-5\ell$, try each $D=1,2,3$. Set
+\[
+ J_D(q)=\min\left(\{11D+36-q\}\cup
+ \left\{Dc+36-\min(q,\floor{c^2/4}):5\le c\le10\right\}\right).
+\]
+Take $a=J_D(p)$ and $v=J_D(r)$, and retain a choice satisfying the third inequality. The bounds on $\ell$ and $p$ follow from~\eqref{eq:lin}, since $6\le p<B-5\ell\le36-5\ell$ forces $\ell\le5$.
+\end{quote}
+The Lean proof groups several adjacent $p$ values using a common certificate and checks the inequalities by integer arithmetic.
+
+\subsection{Rigidity without the cube-order theorem}
+For a family of at least $25$ triples, the projection sum is at least $27$. To see this, fix any axis with $p\le8$; the planar inequality gives the following bounds slice by slice, now allowing arbitrary nonempty slices.
+\[
+\begin{array}{c|cccc}
+p&1,2&3,4,5&6,7&8\\ \hline
+c_i/t_i\text{ at least}&3/2&1&5/6&3/4
+\end{array}
+\]
+Adding $p$ to the sum of the slice costs proves the claim, with strict inequality for families of $27$ triples whenever any $p\le8$. When all $p\ge9$, the claim is immediate. At size $27$ and cost $27$, all three values of $p$ equal nine. Then $t_i\le9$ gives $3c_i\ge2t_i$, with equality only at $t_i=9$ for nonempty slices; every axis therefore has three labels, proving that the family is a cube.
+
+In a deficient family of size $33$, a small slice has size six, seven or eight, while the remaining at least $25$ points cost at least $27$ views. Since the total projection sum is at most $32$, the small slice costs at most five views and hence has exactly six points. Equality forces a full cube underneath the extra layer, and the planar six-point deficient set is a $2\times3$ box up to swapping axes. This proves the stated classification and excludes Cartesian boxes at the optimum.
+
+\section{Verification and scope}\label{app:audit}
+
+The Lean~4.24.0 project uses Mathlib v4.24.0 and covers
+Theorems~\ref{thm:main} and~\ref{thm:shape} and Corollary~\ref{cor:box},
+including the separate arguments for $3\le k\le6$.
+Theorem~\ref{thm:finite} has a conventional proof in Section~\ref{sec:two}
+together with separate executable checks, and lies outside the formalization.
+The formalized conclusions apply to finite families of tuples over the natural
+numbers and to strategies whose guesses belong to the palette. The page
+threshold is existential, and the project makes no assertion about the
+smallest such threshold.
+
+\subsection{Numerical proof of the projection bound}
+The formal argument uses the balanced-box recursion~\eqref{eq:lr} as the definition of a function $f_d$, starting with $f_0=0$ and $f_1(t)=\mathbf1_{t>0}$. It proves
+\begin{equation}\label{eq:stack}
+ f_{d+1}\left(\sum_i t_i\right)\le p+\sum_i f_d(t_i)
+ \qquad(0\le t_i\le p).
+\end{equation}
+Slicing any family on one axis and taking $p$ to be the number of views deleting that axis proves $f_d(\abs P)\le L(P)$ by induction. No external isoperimetric theorem is assumed by the Lean code.
+
+This is the stack inequality of Lev and Rudnev~\cite[Theorem~2.4]{LR}
+with an arbitrary upper bound $p$ in place of the largest layer;
+we outline its formal proof to explain the differences from the argument
+in the body of the paper. The transfer step in Lemma~\ref{lem:sharp}
+proves~\eqref{eq:exchange} by induction on dimension: at a singleton, moving
+one point has smaller cost in the lower dimension, and strict subadditivity
+follows by successively filling the next closed size and using the
+lower-dimensional face recurrence for the last incomplete transfer.
+
+For a stack of $(d+1)$-dimensional layers with cap $p>1$, write $B=bW<p\le(b+1)W$ with consecutive closed endpoints, where $W=(b+1)^j b^{d-j}$ for $0\le j\le d$. Split every layer at $B$, so the excesses $e_i=(t_i-B)_+$ have cap $p-B$. By~\eqref{eq:stack} in the preceding dimension, $p-B+\sum_i f_d(e_i)\ge f_{d+1}(\sum_i e_i)$. Repeated use of~\eqref{eq:exchange} packs the truncated layers into copies of $B$ and one residue. Each layer with positive excess has already supplied a full copy, so with $h$ copies the total excess is at most $hW$.
+
+If $h\le b$, the excess is at most $B$, so the residue and excess combine by subadditivity or one further transfer to $B$. If $h\ge b+1$, keep $b+1$ copies and merge everything else into one residue. In either case, the stack reduces to $\ell\le b+1$ copies of $B$ and a residue $z$, with cost bounded below by
+\[
+ B+\ell f_{d+1}(B)+f_{d+1}(z).
+\]
+If the original total is at most $(b+1)p$, then for $\ell=b$ or $b+1$ the face recurrence gives the result directly, whereas for $\ell<b$ we use induction on the smaller cap $B$. The formal induction uses the height condition $\sum_i t_i\le ap$ for every integer $a$ with $p\le a^{d+1}$.
+
+If this height condition fails, first transpose the numerical layers: each $t_i\le p$ is represented by $b+1$ pieces with common column caps $p-B,W,\ldots,W$. For $t_i>B$ the pieces are $t_i-B,W,\ldots,W$, while otherwise the first piece is zero and the remaining $b$ pieces are obtained recursively. The lemma \lean{Iso.fill} ensures that one can choose row caps $u_i$ whose sum with the corresponding lower-dimensional costs is at most $f_{d+1}(t_i)$ in each row. The column totals have common cap $q=\sum_i u_i>p$ and satisfy the height condition at $q$. Applying the preceding dimension's bound in each column proves~\eqref{eq:stack}. The cap $p=1$ uses a single column.
+
+Packing $B$ copies of size $t\le B$ at a closed size $B$ also yields $Bf_d(t)\ge t f_d(B)$, which at the cube rules out deficiency below $d^d$. The face recurrence then determines the first deficient size by induction, and the same bound on each face gives the polygonal majorant in Section~\ref{sec:uniform}. For rigidity, Lean excludes a second small slice directly and uses cardinality to recognize the remaining cube.
+
+\subsection{Finite certificates}
+The four-spine proof uses 29 pairs of affine estimates for slice costs. For a fixed range of $m,\ell,p$ with upper bound $\mathrm{hi}\ge p$, \lean{Book/FourLines.lean} (\lean{lineTest}) checks inequalities of the form
+\[
+ Dt+a\le60f_3(t)+20000,\qquad
+ Dt+v\le60f_3(t)+20000\quad\text{if }\ell t\le(\ell-1)\mathrm{hi},
+\]
+where $a\le v$. Because $\mathrm{hi}\ge p$, the condition $\ell t\le(\ell-1)\mathrm{hi}$ covers every non-large slice $\ell t\le(\ell-1)p$. Summing these inequalities in the same way as in Appendix~\ref{app:three} proves the required majority count. In dimensions five and six, the code bounds the deficit on whole intervals by repeated use of the face recurrence; the resulting admissible upper bounds $329$ and $3456$ suffice for deletion, while the sharper bounds in Section~\ref{sec:small} were obtained by enumeration. The separate Python and C++ computations provide cross-checks.
+
+\subsection{Theorem audit}
+The following declarations lie in the namespace \lean{Book}. The package contains the build and dependency reports, and no theorem below depends on an external numerical certificate or a compiler-trust axiom.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical statement & Lean declaration\\
+\midrule
+Formula for palette-valued guesses & \lean{proper\_book}\\
+Eventual value of the game & \lean{book\_formula}\\
+Lower bound on obstruction cost & \lean{obstruction\_lower}\\
+Cardinality and support at equality & \lean{book\_sizes}\\
+Characterization in both directions & \lean{book\_shape}\\
+Recursive structure of ordinary minima & \lean{Iso.nested}\\
+Exclusion of Cartesian boxes & \lean{book\_no\_box}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite predicates \lean{Optimal} and \lean{Pattern} express, respectively, a proper deficient family of cost at most $C_k$ and the description in~\eqref{eq:shape}; the construction and lower bound identify that threshold with the minimum. The reported foundational dependencies are \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+The game in \lean{PaletteWins} masks a spine's own coordinate with zero while retaining its index. A separate file, \lean{CompareGame.lean}, compares this encoding for $q>0$ with a strategy whose input contains only the colors of actual neighbors. This additional check is independent of the archived replay.
+
+\subsection*{Provenance}
+Jacob Sussman initiated and directed this project. OpenAI's ChatGPT
+generated the proof arguments, Lean formalization, computational checks
+and manuscript. The accompanying material includes source code,
+reproduction instructions and the scope of the recorded kernel checks.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AB} S. Adriaensen, P. Bentley, A. Bishnoi, W. Cames van Batenburg,
+M. Kreiger, L. van der Kuil, S. Mandal, A. Ramachandran and J. Tuite,
+\emph{Hat guessing with proper colorings}, preprint, 2026.
+\href{https://arxiv.org/abs/2603.04909v3}{arXiv:2603.04909v3}.
+\bibitem{Gad} M. Gadouleau, \emph{Finite dynamical systems, hat games, and coding theory},
+\href{https://doi.org/10.1137/15M1044758}{SIAM Journal on Discrete Mathematics} \textbf{32} (2018), no.~3, 1922--1945.
+\bibitem{Hall} P. Hall, \emph{On representatives of subsets},
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{Journal of the London Mathematical Society} \textbf{s1-10} (1935), no.~1, 26--30.
+\bibitem{HIP} X. He, Y. Ido and B. Przybocki,
+\emph{Hat guessing on books and windmills},
+\href{https://doi.org/10.37236/10098}{Electronic Journal of Combinatorics} \textbf{29} (2022), no.~1, P1.12.
+\href{https://arxiv.org/abs/2010.13249}{arXiv:2010.13249}.
+\bibitem{LR} V. F. Lev and M. Rudnev,
+\emph{Minimising the sum of projections of a finite set},
+\href{https://doi.org/10.1007/s00454-018-9975-2}{Discrete \& Computational Geometry} \textbf{60} (2018), no.~2, 493--511.
+\href{https://arxiv.org/abs/1610.02504}{arXiv:1610.02504}.
+\bibitem{Zhai} Y. Zhai, \emph{Proper hat-guessing on two-spine book graphs},
+preprint, version~3, August 18, 2026.
+\href{https://arxiv.org/abs/2607.25274v3}{arXiv:2607.25274v3}.
+\end{thebibliography}
+\end{document}

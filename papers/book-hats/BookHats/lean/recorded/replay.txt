@@ -1,0 +1,13 @@
+warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
+External imports 14. Project modules 38.
+Safe total constants 1634. Unsafe or partial implementation details excluded 8.
+PASS  Book.proper_book
+PASS  Book.book_formula
+PASS  Book.book_shape
+PASS  Book.book_sizes
+PASS  Book.book_nested
+PASS  Book.book_no_box
+PASS  Book.Iso.ordinary
+PASS  Book.Iso.frame
+PASS  Book.Iso.strict
+PASS  kernel replay

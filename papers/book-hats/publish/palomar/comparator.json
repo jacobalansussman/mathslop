@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Book.proper_book",
+    "Book.book_formula",
+    "Book.book_value",
+    "Book.obstruction_lower",
+    "Book.book_sizes",
+    "Book.book_shape",
+    "Book.book_nested",
+    "Book.book_no_box",
+    "Book.Iso.nested",
+    "VisibleGame.main_result"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,22 @@
+polygonal constants 17/9 5/12
+strict transfer dimension 2 cube sides 3 through 5 pass
+strict transfer dimension 3 cube sides 4 through 6 pass
+strict transfer dimension 4 cube sides 5 through 7 pass
+strict transfer dimension 5 cube sides 6 through 8 pass
+polygonal slopes and midpoint samples for 7 to 24 pass
+three-spine affine certificates 32 34
+three-spine affine certificates 36 50
+ordinary dimension 2 cap 2 only possible slice 2
+ordinary dimension 3 cap 8 only possible slice 6
+ordinary dimension 4 cap 57 only possible slice 33
+ordinary dimension 5 cap 569 only possible slice 289
+ordinary dimension 6 cap 7152 only possible slice 3414
+k 3 partitions by excess [3, 4, 2, 4] minimum majority counts [3, 3, 3, 3]
+k 4 partitions by excess [4, 10, 5, 8, 17, 51, 102, 121, 124] minimum majority counts [4, 4, 4, 4, 4, 3, 3, 3, 3]
+k 5 T A B U J maxima sum cap 289 304 571 321 495 16 71 103 125
+k 6 T A B U J maxima sum cap 3414 3438 7156 3450 6093 16 681 713 1296
+proper example 3 33 9 [9, 11, 12]
+proper example 4 289 16 [64, 73, 75, 76]
+proper example 5 3414 25 [625, 689, 698, 700, 701]
+proper example 6 50070 36 [7776, 8401, 8465, 8474, 8476, 8477]
+PASS
