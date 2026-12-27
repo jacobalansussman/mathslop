@@ -14,6 +14,7 @@ The program has three foundational pillars. **Representation** asks what informa
 
 | Note | Files | Status |
 | --- | --- | --- |
+| [Six-variable linear rank cone](papers/six-variable-linear-rank/) | [Papers, constructions and exact checks](papers/six-variable-linear-rank/README.md) | Open problem · 27 Dec 2026 |
 | [The greedy product tree contains every positive integer](papers/greedy-product-tree/) | [PDF](papers/greedy-product-tree/Greedy-product-tree.pdf) · [Browse source](papers/greedy-product-tree/source/) | Proof draft · 21 Dec 2026 |
 | [Three Greek constructions across geometries and topoi](papers/greek-constructions/) | [PDF](papers/greek-constructions/Greek-constructions.pdf) · [Source ZIP](papers/greek-constructions/Greek-constructions-source.zip) · [Browse source](papers/greek-constructions/source/) | Proof draft · 21 Dec 2026 |
 | [Recursive arithmetic tensor geometry](papers/recursive-atg/) | [Research notes and checks](papers/recursive-atg/README.md) | Research series · 21 Dec 2026 |

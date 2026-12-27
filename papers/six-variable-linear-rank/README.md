@@ -1,0 +1,21 @@
+# Six-variable linear rank cone
+
+**Open problem.** Let H(S) be the dimension of the sum of six labeled subspaces indexed by S. Does the closed conic hull of the 63 nonempty ranks, over all fields, admit a finite list of defining inequalities?
+
+These are AI-assisted research drafts. No complete decision on polyhedrality is claimed. The proofs and priority of individual results are open to review.
+
+## Papers of 26 December 2026
+
+| Question | Draft | Reproduction |
+| --- | --- | --- |
+| How does sharing the first intersection change a two-step test? | [When two intersection tests must agree](archive/Six-ranks.pdf) | [Checks](archive/Six-ranks-checks.zip) |
+| Which rank tables occur on two symmetry slices? | [Two exact symmetry slices](archive/Six-subspace-slices.pdf) | [Checks](archive/Six-subspace-checks.zip) |
+| What can be repaired with controlled rank loss? | [Repairing a facet](archive/Six-rank-retraction.pdf) | [Checks](archive/Six-rank-checks.zip) |
+| How do overlapping conditional independences interact? | [Overlapping equalities](archive/Six-rank-flags.pdf) | [Checks](archive/Six-rank-flags-checks.zip) |
+| How much common data do two triples need? | [Gluing two triples of subspaces](archive/Six-rank-gluing.pdf) | [Checks](archive/Six-rank-gluing-checks.zip) |
+| Which operator graph constructions are polyhedral? | [Block ranks and six subspaces](archive/Six-rank-blocks.pdf) | [Checks](archive/Six-rank-blocks-checks.zip) |
+| What survives projection of the unrestricted cone? | [An exact projection](archive/Six-rank-polygon.pdf) | [Checks](archive/Six-rank-polygon-checks.zip) |
+
+Start with the gluing theorem for the reduction to shared profiles. At most five extreme profiles suffice for each extreme ray with positive shared dimension, allowing limiting profiles. The open issue is uniform finiteness across rays. The polygon paper gives a rank-79 ray forcing dimension 65 in every nonzero integral profile at two cuts. Its exact two-dimensional projection does not determine the other coordinates in general.
+
+The original [project selection memo](archive/Recursive-ATG-top-10.md) and [screening script](archive/ATG-screening-checks.py) explain the starting question. The memo records the search as it stood on 26 December. For archive integrity see [SHA-256 hashes](archive/SHA256SUMS). Each checks archive includes its own instructions.
