@@ -1,6 +1,9 @@
 name = "ingleton"
 version = "0.1.0"
-defaultTargets = ["Solution"]
+defaultTargets = ["Solution", "Challenge"]
 
 [[lean_lib]]
 name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"
