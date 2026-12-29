@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Prime pairs and the restricted Ore conjecture](Prime-pairs.pdf) · PDF · 29 December 2026. Theorems A and B address simultaneous cancellation of paired prime factors. Corollary C treats a family with divisor count twice a power of 3. Theorem E assumes three height estimates. The restricted conjecture remains open. [Source and finite checks](source/Prime-pairs-source/)
 - [Shared factors in harmonic and odd perfect numbers](Ore-and-odd-perfect.pdf) · PDF · 29 December 2026. The proposed bounds assume the truncated Vojta inequality on page 3. They have not been independently audited or formalized. [Source and finite checks](source/Ore-and-odd-perfect-source/)
 - [Forced primes in harmonic squares](Odd-perfect-harmonic-squares.pdf) · PDF
 - [Largest prime factors of odd harmonic numbers and a square criterion](Odd-harmonic-prime-factors.pdf) · PDF
@@ -41,3 +42,4 @@ Each ZIP keeps the original working layout, including the data and logs used by 
 - [Odd-perfect-square-checks.zip](Odd-perfect-square-checks.zip) · [Browse source](source/Odd-perfect-square-checks/)
 - [Odd-perfect-transfer-checks.zip](Odd-perfect-transfer-checks.zip) · [Browse source](source/Odd-perfect-transfer-checks/)
 - [Ore-and-odd-perfect-source.zip](Ore-and-odd-perfect-source.zip) · [Browse source](source/Ore-and-odd-perfect-source/)
+- [Prime-pairs-source.zip](Prime-pairs-source.zip) · [Browse source](source/Prime-pairs-source/)

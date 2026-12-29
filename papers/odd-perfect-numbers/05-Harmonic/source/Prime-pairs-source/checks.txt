@@ -1,0 +1,12 @@
+States mod 7, clear first subdivision, clear middle as well: 56 12 0
+First subdivision survivors: [(0, 3, 0), (0, 3, 2), (0, 3, 3), (0, 4, 0), (0, 4, 4), (0, 4, 5), (1, 6, 1), (2, 3, 0), (3, 3, 0), (4, 4, 0), (5, 4, 0), (6, 1, 6)]
+Inverted ordered children through depth 8: 488280
+All labels through 1000000 one, two, at least three factors: 22944 56797 86925
+Loops (label, target): [(313, 181)]
+Prime-power labels only through 1000000 one, two, at least three factors: 4945 12838 21459
+Loops (label, target): [(313, 181)]
+Vertices checked on branches from 1: 6015
+Even incidence example: [(7, [19]), (37, [7, 67]), (163, [7, 19, 67])]
+Even incidence example: [(337, [43, 883]), (283, [73, 367]), (1597, [43, 73, 271]), (16231, [271, 367, 883])]
+Forced chain from 7 verified.
+Finite checks passed.

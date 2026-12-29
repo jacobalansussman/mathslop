@@ -1,0 +1,284 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={Prime pairs and the restricted Ore conjecture}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[2]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace #2\par}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\phantomsection\pdfbookmark[1]{Overview}{start}
+\capline{01 \quad / \quad MAIN RESULTS}
+{\fontsize{25}{29}\selectfont\bfseries\sffamily\color{ink}Prime pairs and the restricted\\Ore conjecture\par}
+\vspace{5pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted research draft\par}
+\vspace{8pt}
+
+Let $\sigma(n)$ and $\tau(n)$ denote the sum and number of positive divisors. Write $\sigma(n)/n=U/D$ in lowest terms. The integer $n$ is harmonic exactly when $U\mid\tau(n)$. The restricted Ore question asks whether any odd harmonic $n$ has $\tau(n)\equiv2\pmod4$. A negative answer would exclude odd perfect numbers. Indeed $\sigma(n)=2n$ for odd $n$ forces just one odd exponent, congruent to $1\bmod4$ by pairing terms in its geometric sum. Thus $\tau(n)$ is twice an odd integer and $U=2$. Both questions remain open here.
+
+\sub{An obstruction with no size cutoff}
+For primes $p\equiv1\pmod3$ let $K(p)=(p^2+p+1)/3$. Every prime factor of $K(p)$ must divide $n\tau(n)$ for harmonic $n$ whenever $3\mid v_p(n)+1$. The notation $\Omega$ counts prime factors with multiplicity.
+
+\result{\strong{Theorem A.} There is no nonempty finite set $A$ of primes $1\bmod 3$ for which all three conditions hold.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{3pt}
+\item Every prime factor of every $K(p)$ for $p\in A$ belongs to $A$.
+\item Each $K(p)$ has at most two prime factors counted with multiplicity.
+\item No prime divides $\prod_{p\in A}K(p)$ to exponent greater than two.
+\end{enumerate}
+There is no bound on $|A|$, on its largest prime or on the length of a chain of divisibilities.}
+
+For instance, if $b^2>1$ is odd and harmonic with $b$ squarefree, some prime $p\mid b$, $p\equiv1\bmod 3$, must satisfy $\Omega(K(p))\ge3$. Pages 4--5 give a counting inequality for arbitrary numbers of levels and an application with $\tau(n)=2\cdot3^m$.
+
+\sub{A second result for growing exponents}
+Assume the three height estimates on page 7. For a sequence of odd harmonic $n\to\infty$ with $\tau(n)\equiv2\bmod4$, select any number of components $p^a\parallel n$ with minimum selected exponent tending to infinity. If each selected divisor sum has at most a fixed number of distinct prime factors, their \emph{components} have product at most $n^{2/5+o(1)}$. This removes the fixed number of components in [S] under an extra hypothesis on the outputs. Page 8 gives the exact loss without that hypothesis.
+
+\strong{Status.} The argument for Theorem A is elementary. The asymptotic result is conditional. Neither proof has been independently audited or formalized. The finite checks and their scope are on page 9. No priority claim is made.
+
+\sect{02 \quad / \quad EXACT RECURSION}{Subdividing an ordered pair}
+\small
+The following construction retains both factors of a product. Consider positive integer triples
+\[
+                    (a,u,b),\qquad 4ab=3u^2+1. \tag{1}
+\]
+Here $u$ is odd, $a,b$ are odd since $3u^2+1\equiv4\bmod8$, and all prime factors of $ab$ are $1\bmod3$. Indeed $3\nmid ab$ and for any prime $q\mid ab$ the element $(-1+3u)/2$ modulo $q$ has order three.
+
+Start with an interval with two separate endpoints, both labelled 1, and triple $(1,1,1)$. Keep the interval and subdivide its interior into five consecutive intervals. For parent $(a,u,b)$ the successive vertex labels are
+\[
+\begin{aligned}
+ &a,\quad c=3a+3u+b,\quad d=4a+6u+3b,\\
+ &e=3a+6u+4b,\quad f=a+3u+3b,\quad b.
+\end{aligned}
+\]
+The first child has middle coordinate $v_1=u+2a$. At each new vertex $r$ the next middle coordinate is $v_{i+1}=2r-v_i$. These formulas satisfy (1) by expansion. All four interior labels exceed both endpoints. All five middle coordinates exceed $u$ and are $u+2\bmod4$. Reversing the parent reverses the five children and exchanges their endpoints. Subdivide recursively with fresh interior vertices at every step.
+
+\sub{Every ordered triple occurs exactly once}
+For a prospective child $(a,u,b)$, write
+\[
+ i=3a+b-3u,\quad j=4a+3b-6u,\quad k=3a+4b-6u,\quad l=a+3b-3u.
+\]
+The inverse substitutions are as follows. Each row preserves (1) and substituting the candidate parent into the prescribed child recovers the input.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Child & Interval for $u/a$ & Candidate parent\\\midrule
+1 & $(2,\infty)$ & $(a,u-2a,i)$\\
+2 & $(4/3,2)$ & $(i,5u-4a-2b,j)$\\
+3 & $(1,4/3)$ & $(j,7u-4a-4b,k)$\\
+4 & $(2/3,1)$ & $(k,5u-2a-4b,l)$\\
+5 & $(0,2/3)$ & $(l,u-2b,b)$\\\bottomrule
+\end{tabular}
+\end{center}
+The outer entries are positive. For example $4ai=3(2a-u)^2+1$ and $4aj=(4a-3u)^2+3$, and the other two follow by reversal. To check the signs of the middle entries, multiply them respectively by $1,2a,a,a,2a$ and use (1). The results are
+\[
+\begin{gathered}
+ u-2a,\quad(2a-u)(3u-4a)-1,\quad(4a-3u)(u-a)-1,\\
+ (a-u)(3u-2a)-1,\qquad u(2a-3u)-1 .
+\end{gathered}
+\]
+In the last four rows, the displayed products before subtracting 1 are positive integers within the specified intervals. Equality to 1 is impossible since the unscaled middle entries are odd. Boundary ratios are excluded by parity except $u=a$, which forces $a\mid1$ and gives the root. Thus there is one positive parent at every nonroot triple. Its middle coordinate is smaller. Descent proves the claim.
+\normalsize
+
+\sect{03 \quad / \quad REFLECTION AND CYCLES}{Why two prime outputs give a forest}
+\small
+Take any finite set of distinct odd $x>1$ with $x\equiv1\bmod3$ and $\Omega(K(x))\le2$. Extend $K$ by the same formula to these integers. Make one edge labelled $x$ between the factors $a,b$ of $K(x)$, using $1,q$ for a prime and a loop for $q^2$. The triple is $(a,(2x+1)/3,b)$. Its middle coordinate is $1\bmod4$, so the edge occurs at even depth. We distinguish the positions in the subdivision until the last step.
+
+\sub{No passage around an even-depth interval}
+Take any even-depth interval other than the root. To connect its two endpoints using only strict descendants, a path must visit all four new vertices in the first subdivision. Each child is at odd depth and cannot be a retained edge. Consequently the path must also pass through the four interior vertices of the middle child. These eight interior labels all exceed 7, since already at depth one every interval has an endpoint at least 7.
+
+There is a finite obstruction modulo 7. Among the 56 triples satisfying (1) modulo 7, the four interior labels are all nonzero only for the following six triples and their negatives.
+\[
+ (0,3,0),\ (0,3,2),\ (0,3,3),\ (1,6,1),\ (2,3,0),\ (3,3,0).
+\]
+For these six the middle children respectively reduce to
+\[
+ (4,0,4),\ (3,1,5),\ (6,5,2),\ (1,1,1),\ (5,1,3),\ (2,5,6).
+\]
+None is on the first list even up to sign. Thus at least one required interior label is composite. The two lists can be checked by direct substitution or by \texttt{residue\_test}.
+
+In the graph of positions, a simple cycle would have an edge joining its leftmost and rightmost vertices. Indeed all edges join nested or disjoint intervals, allowing shared endpoints. Of the two edges at the leftmost vertex, the longer one must reach the rightmost vertex, since the other arc cannot cross its interior to the exterior. The remaining arc would be the forbidden passage. The root itself has $x=1$ and was excluded.
+
+\sub{Identifying equal prime labels}
+At the birth of a vertex labelled by a prime $q$, the two adjacent middle coordinates sum to $2q$. Neither equals $q$ by (1). The smaller is an odd integer $v$ in $(0,q)$ satisfying $3v^2\equiv-1\bmod q$. There is only one such odd representative, since the two roots are opposites modulo the odd prime $q$. It determines the other endpoint $(3v^2+1)/(4q)$. By uniqueness of ordered triples there are at most two positions for $q$, exchanged by reflection of the whole subdivision. The two occurrences of 1 are likewise reflections.
+
+Retain both reflected positions for every selected edge. A simple cycle of length at least three after identification would lift by choosing the appropriate reflection at each step. It closes after one traversal or after a second reflected traversal. This gives a closed walk without an immediate reversal in a forest, impossible. Distinct labels cannot give parallel edges by strict increase of $K$. Hence \strong{deleting the loops leaves a forest}. \hfill$\square$
+\normalsize
+
+\sect{04 \quad / \quad COUNTING COMPONENTS}{A strict inequality for every finite selection}
+\small
+Let $A$ be any nonempty finite set of primes $1\bmod3$. For each $p\in A$ choose $d_p\ge1$ distinct nonnegative indices $j$ and use the labels $x=p^{3^j}$. Distinct choices have distinct labels. Call a row $K(x)$ large here if $\Omega(K(x))\ge3$. Let $h$ count these rows. Make the graph on page 3 from all other rows, retaining $1$ and every vertex in $A$, including unused vertices. Let $B$ be the set of additional prime vertices. Write $\lambda$ for the number of loops whose vertex is incident to a nonloop edge. There is at most one loop per vertex.
+
+\result{\strong{Theorem B.} With these definitions one has the exact lower bound
+\[
+       h+|B|+\lambda\ \ge\ 1+\sum_{p\in A}(d_p-1).
+\]
+This inequality holds for every selection of levels. It requires no harmonicity assumption.}
+
+\sub{The component containing 1}
+If $K(x)=q$ is prime, consider the copy $(1,u,q)$ with $u=(2x+1)/3$. It is the first child of its parent, since $u>2$. In the second child, the middle coordinate is $2q-u$ and the corresponding label equals $3q-x-1=x^2$. This cannot occur among our labels, which have odd prime-power exponent. The second child has even depth, so page 3 also forbids crossing it via its strict descendants.
+
+When $q$ first appears it is the vertex between these two children. Any path starting with the edge $1,q$ and avoiding a return to 1 can therefore visit only vertices with labels at least $q$. Indeed the two child intervals meet the rest of the subdivision only at their outer endpoints. Every new interior label exceeds $q$. This argument applies after reflection by lifting a simple path. With $s=\min A$, every prime in the component of 1 is consequently at least $K(s)>2s$.
+
+\sub{A component beyond the isolated loops}
+Delete the loops and let $l$ count those that were at vertices now isolated. The vertex $s$ lies outside the component of 1. If it has no isolated loop, it already supplies a further component. Otherwise $K(x)=s^2$ gives $s<x<2s$. A label $p^{3^j}$ in this range with $p\ge s$ must have $j=0$. Thus $x\in A$ is also outside the component of 1.
+
+Nor can $x$ carry a loop. A loop target $q$ satisfies $(2q)^2-3u^2=1$. For two distinct such targets $s<x$, the quotient of their positive units $2q+u\sqrt3$, larger over smaller, is an integral unit $>1$ of norm 1 in $\ZZ[\sqrt3]$. Its rational coefficient in the basis $1,\sqrt3$ is an integer at least 2, so the unit is at least $2+\sqrt3$. But $2x+\sqrt{4x^2-1}<8s$ and $2s+\sqrt{4s^2-1}>3s$, contradicting that bound.
+
+There are therefore at least $l+2$ components. The forest has $1+|A|+|B|$ vertices and $\sum d_p-h-l-\lambda$ edges. Subtraction proves Theorem B. Theorem A follows with $j=0$ only, since a loop with another incident edge costs at least three copies at the same prime. \hfill$\square$
+\normalsize
+
+\sect{05 \quad / \quad RESTRICTED ORE}{How harmonicity supplies the hypotheses}
+\small
+Suppose $n>1$ is odd and harmonic. Put $a_p=v_p(n)$ and $d_p=v_3(a_p+1)$ for $p\mid n$. Every prime $q$ satisfies the exact inequality
+\[
+ \sum_{p\mid n}v_q(\sigma(p^{a_p}))\le a_q+v_q(\tau(n)), \qquad a_q=0\text{ off the support}. \tag{2}
+\]
+For $p\equiv1\bmod3$, the factors $3K(p^{3^j})$ with $0\le j<d_p$ have product $\sigma(p^{3^{d_p}-1})$, which divides $\sigma(p^{a_p})$ by a geometric sum. Every prime $q$ of $K(p^{3^j})$ is $1\bmod3$ and has $\operatorname{ord}_q(p)=3^{j+1}$. In particular these factors use distinct primes across the levels of any one base.
+
+\sub{A consequence for arbitrary exponent patterns}
+Take any nonempty set $A$ of primes $p\equiv1\bmod3$ with $p^2\parallel n$ and $p\nmid\tau(n)$. From each such prime follow all arrows $p\to q$ for $q\mid K(p)$. From every start in $A$ there is a path inside $A$ reaching a row with at least three factors or an arrow leaving $A$. Otherwise the reachable vertices would violate Theorem A by (2). This holds simultaneously for every such $A$. For an odd perfect number the condition $p\nmid\tau(n)$ can be dropped because $\sigma(n)=2n$.
+
+If $n=b^2>1$ with $b$ squarefree, $\tau(n)$ is a power of 3. The set of prime divisors $1\bmod3$ is nonempty. In fact for any $p\mid b$, $p^2+p+1$ has a prime factor different from 3, necessarily $1\bmod3$, and (2) forces it into $b$. Taking all these vertices gives the claim on page 1.
+
+\sub{A family with unrestricted numbers of levels}
+Suppose $\tau(n)=2\cdot3^m$ for some $m\ge0$. There is a unique prime $Q$ with odd exponent $\alpha=2\cdot3^b-1$, and every other exponent equals $3^{d_p}-1$ with $d_p\ge1$. Since $Q+1\mid\sigma(n)$ and $v_2(\tau(n))=1$, one has $Q\equiv1\bmod4$.
+
+\result{\strong{Corollary C.} If $Q\equiv2\bmod3$ or $b\ge2$, at least one $K(p^{3^j})$ with $p\mid n$, $p\equiv1\bmod3$ and $0\le j<d_p$ has at least three prime factors with multiplicity.}
+
+Take $A$ to consist of all $p\mid n$ with $p\equiv1\bmod3$ and $d_p>0$. In these cases every $1\bmod3$ prime divisor of $n$ belongs to $A$. If no $a_p+1$ is divisible by 3, $n=Q$ and $Q+1\nmid2Q$. Otherwise $p^2+p+1$ at a base with $d_p>0$ forces a member of $A$ as above. Use all the levels at $A$. Then $B$ is empty by (2). Each attached loop requires $a_q\ge3$, hence $d_q\ge2$ under these hypotheses. Theorem B gives $h\ge1+\sum_{p\in A}\max(d_p-2,0)$, as claimed. \hfill$\square$
+\normalsize
+
+\sect{06 \quad / \quad THE MISSING CASES}{What the recursion remembers}
+\small
+\sub{The exceptional prime}
+Retain $\tau(n)=2\cdot3^m$. If $Q\equiv1\bmod3$ and $b=0$, then $Q$ has exponent one. It can serve as the single outside vertex in Theorem B. If $b=1$ then $Q$ has exponent five and it can support an attached loop using only one level. These are genuine exceptions to the counting argument.
+
+For precision, $A$ as defined on page 5 is nonempty even here. Only $b=0$ needs checking. If $A$ were empty, every ordinary prime $p$ would be 3 or $2\bmod3$, so $p^2+p+1$ has no factor 3 and must equal $Q$ by (2). There could be only one ordinary prime, and at least one since $n=Q$ fails. But $(Q+1)/2>1$ then has no prime factor in $\{2,3,p,Q\}$, contradicting (2).
+
+In the case $b=0$ with $h=0$, $Q$ must actually receive an arrow, since every attached loop in $A$ costs a base with $d_p\ge2$. In the case $b=1$ with $h=0$, $Q$ must carry an attached loop. In both cases all ordinary bases in $A$ have $d_p\le2$, and each with $d_p=2$ must carry an attached loop. These statements follow by substituting the available contributions to $|B|+\lambda$ into Theorem B. The more general condition $\tau(n)\equiv2\bmod4$ allows other odd factors of $\tau(n)$ and even a completely empty set of levels.
+
+\sub{Ordered composition and reflection}
+The recursive ATG and SAC notes [R] suggest retaining the two ends of a partial calculation until the path closes. Here the exact data are the ordered triple $(a,u,b)$ and the ordered children. Reversal acts by $(a,u,b)\mapsto(b,u,a)$ and reverses the list of children. For a finite depth truncation, connectivity across an interval is a Boolean value. It equals the logical OR of its own retained edge and the logical AND of the five child values, with absent leaves false. This follows because different child interiors have no edges into one another. Page 3 blocks the second term whenever the first could be true.
+
+Equivalently, on the finite loopless graph take oriented edges as indices. Set $T_{ef}=1$ if $e$ ends where $f$ begins and $f$ does not immediately reverse $e$, and zero otherwise. Ordered products count paths. The forest forces $T^{|V|}=0$, hence $\operatorname{tr}(T^j)=0$ for $j\ge1$. This is an elementary path calculation. No identification with an arithmetic cohomology complex is assumed.
+
+\sub{Why three factors matter}
+The nonloop rows give independent incidence vectors over $\mathbb F_2$, even after omitting the coordinate at 1. A nonempty subforest has a leaf other than 1. Independence can fail with just one additional three-factor row.
+\[
+          K(7)=19,\qquad K(37)=7\cdot67,\qquad K(163)=7\cdot19\cdot67.
+\]
+Every output occurs twice. Even without 7, the labels $337,283,1597,16231$ give the same even incidence property with four rows, as checked in the companion script. Neither example is a closed harmonic configuration.
+\normalsize
+
+\sect{07 \quad / \quad A CONDITIONAL ESTIMATE}{Removing the fixed number of sources}
+\small
+The next argument is separate from Theorems A and B. All statements on pages 7--8 assume the three estimates below from the earlier draft [S, pp.\ 4--5], which derives them from a truncated Vojta inequality [V]. They are explicit hypotheses here. We have not independently verified the treatment of the exceptional curves in [S].
+
+\sub{Inputs}
+Let $X=p^m$ with $p$ an odd prime and $m\to\infty$. Write $Y=r^k$ for a distinct odd prime base $r$ with $k\to\infty$. Primes may vary. Assume
+\[
+\begin{array}{ll}
+ \log((X-1)/\rad(X-1))=o(\log X), &\text{(H1)}\\[2pt]
+ \log\gcd(X-1,Y-1)=o(\log X+\log Y), &\text{(H2)}\\[2pt]
+ \log\rad(q+1)=(1+o(1))\log q &\text{(H3)}
+\end{array}
+\]
+in the last line for odd primes $q\mid X-1$ with $\log q\ge\eta\log X$ for any fixed $\eta>0$. Here $\rad$ is the product of the distinct prime divisors. The first input also follows from rational $abc$ applied to $1+(X-1)=X$.
+
+\sub{One threshold for every pair}
+Consider finite collections of factors $F_i\mid X_i-1$ of arbitrary cardinality with $X_i=p_i^{m_i}$, $\min_i m_i\to\infty$. If two factors have the same base, require them to be coprime. Suppose $w_i=\log F_i\ge c\log X_i$ for a fixed $c>0$. Fix $0<\delta<1$. Mark $q\mid F_i$ if $\log q\ge\delta w_i$.
+
+\result{\strong{Lemma D.} Eventually each marked prime has exponent one in its marked factor and is marked in only one factor. If the number of distinct primes of each $F_i$ is bounded by a fixed $C$, then
+\[
+                 \log\rad\!\left(\prod_i F_i\right)=(1+o(1))\sum_i w_i .
+\]
+There is no upper bound on the number of factors.}
+
+A marked repeated power would contradict (H1), losing at least $\delta c\log X_i$ in the radical. A prime marked twice at different bases would give
+\[
+ \log\gcd(X_i-1,X_j-1)\ge(\delta c/2)(\log X_i+\log X_j),
+\]
+contrary to (H2). Infinitely many failures would select a violating sequence of single factors or pairs. No summation of pairwise errors is used. A prime marked in one factor may still occur unmarked in others.
+
+The total log of distinct unmarked primes in each factor is at most $C\delta w_i$. All extra powers in that factor cost $o(w_i)$ by (H1), uniformly since the minimum exponent grows. Thus the distinct marked primes account for at least $(1-C\delta-o(1))\sum w_i$. Take the limit first and then let $\delta$ decrease to zero. \hfill$\square$
+\normalsize
+
+\sect{08 \quad / \quad HOW MUCH CAN STILL OVERLAP?}{A bound with a measurable error term}
+\small
+Let $n\to\infty$ through odd harmonic numbers with $\tau(n)\equiv2\bmod4$. Put $L=\log n$, $R=\log\rad n$ and $S_p=\sigma(p^{a_p})$. Choose any nonempty collection of exact components with minimum exponent tending to infinity. Let $W$ be the sum of $a_p\log p$ over these components. Take $F_i=S_p$, $X_i=p^{a_p+1}$ in Lemma D. For fixed $\delta$ define
+\[
+ M_\delta=\sum_{i}\ \sum_{\substack{q\mid F_i\ {\rm prime}\\ \log q\ge\delta\log F_i}}\log q .
+\]
+\result{\strong{Theorem E, assuming (H1)--(H3).} For every fixed $\delta>0$ less than 1,
+\[
+ W+\tfrac32 M_\delta\le L+o(L).
+\]
+In particular, if each selected $S_p$ has at most $C$ distinct prime factors for a fixed $C$, then $W\le(2/5+o(1))L$. If no exponent is one the bound improves to $(1/3+o(1))L$.}
+
+\strong{Proof.} We use $\log\tau(n)=o(L)$. For any $\epsilon>0$ one has $a+1\le2^a\le p^{\epsilon a}$ for sufficiently large $p$, and each remaining prime costs a bounded factor. The selected bases contribute $o(L)$ to $R$, and $\sum_i\log F_i=W+o(L)$ since $p^a<S_p<2p^a$. By Lemma D and $\sigma(n)\mid n\tau(n)$, $M_\delta\le R+o(L)$.
+
+There is at most one prime $Q$ of exponent one. Put $z=\log Q$ if present and zero otherwise. Counting the unselected bases yields
+\[
+                  2R\le L-W+z+o(L).
+\]
+If $Q$ is absent or unmarked, $M_\delta+z\le R+o(L)$ and $W+2M_\delta\le L+o(L)$. If $Q$ is marked, then (H3) applies since $\log F_i\ge\tfrac12\log X_i$. The divisibility $Q+1\mid n\tau(n)$ and coprimality with $Q$ imply $2z\le R+o(L)$. Hence $3z\le L-W+o(L)$ and $M_\delta\le\tfrac23(L-W)+o(L)$. This proves the first claim. For bounded $C$ use $M_\delta\ge(1-C\delta)W-o(L)$ from Lemma D, then let $\delta$ decrease to zero. \hfill$\square$
+
+\sub{Combining the estimates with the individual levels}
+For the same selected bases, take any distinct base-level pairs $(p,j)$ from page 5 with $\min j\to\infty$. Keep those for which $K(p^{3^j})$ has at most $C$ distinct prime factors. Write $J$ for the sum of $2\cdot3^j\log p$ over the retained levels. Lemma D applies with $X_i=p^{3^{j+1}}$ since $\log K(p^{3^j})=2\cdot3^j\log p+O(1)$. Same-base levels are coprime by the order calculation. The marked primes again satisfy (H3) if one equals $Q$. The proof just given therefore yields
+\[
+                        W+\tfrac32 J\le L+o(L).
+\]
+This allows unboundedly many levels per base. The bound is vacuous for a selection with no retained levels.
+\normalsize
+
+\sect{09 \quad / \quad AUDIT AND SOURCES}{What still has to be proved}
+\small
+\sub{A quantitative test for the remaining case}
+For fixed $\delta$ on page 8, put $E_\delta=\sum_i\log F_i-M_\delta$. It counts the logarithms of the unmarked prime factors with multiplicity, together with the extra powers of marked primes. Theorem E implies
+\[
+                E_\delta\ge(5W-2L)/3-o(L).
+\]
+For example, if the selected components account for half of $\log n$, the unmarked factors must account for at least one sixth of $\log n$, up to a term $o(\log n)$. This holds for each fixed $\delta$ however small. The estimate does not allow a shrinking threshold chosen in advance as a function of $n$.
+
+Theorem B forces some rows to have at least three factors in the cases specified on page 5. Three factors can already defeat the incidence argument on page 6. Theorem E controls growing exponents with a bounded number of distinct outputs, while an arbitrarily large collection of exponent-two components is outside its hypotheses. Neither argument supplies a numerical cutoff excluding a single harmonic integer.
+
+\sub{Reproduction and limits of the evidence}
+The companion \texttt{checks.py} uses only Python's standard library. It tests all 56 residue states, inverts all 488,280 children through depth eight, and factors $K(x)$ for every $1<x\le10^6$ with $x\equiv1\bmod6$. A disjoint-set calculation, independent of the subdivision, finds no cycle after deleting loops. There are 22,944 prime outputs, 56,797 two-factor outputs and 86,925 outputs with at least three factors. The only loop in this range is $K(313)=181^2$. This is a finite observation. The proof treats all loops.
+
+The same script checks the branch bound at 6,015 vertices for the prime-power labels, both examples on page 6, and the chain $7\to19\to127\to5419$, where $K(5419)=31\cdot313\cdot1009$. Only the residue enumeration is needed in the proof, and the full surviving table appears on page 3. No computation verifies the asymptotic claims.
+
+\sub{Sources and scope of the method}
+\footnotesize
+\refitem{[O]}{https://opus.lib.uts.edu.au/bitstream/10453/13014/1/2009008454OK.pdf}{G. L. Cohen and R. M. Sorli, harmonic numbers and prime components, especially Section 3.}
+\refitem{[S]}{https://github.com/jacobalansussman/mathslop/blob/2521259dc0516f396c4b3d24a663f57114fa0957/papers/odd-perfect-numbers/05-Harmonic/Ore-and-odd-perfect.pdf}{J. Sussman, Shared factors in harmonic and odd perfect numbers, proof draft, 29 December 2026.}
+\refitem{[V]}{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{OpenAI, Vojta's conjecture and strong Bombieri--Lang, Theorem A, December 2026.}
+\refitem{[R]}{https://github.com/jacobalansussman/mathslop/blob/2521259dc0516f396c4b3d24a663f57114fa0957/papers/recursive-sac/SAC-plus.md}{Recursive SAC, ordered path composition and completion. See also the \textit{recursive ATG} series.}
+\refitem{[C]}{https://github.com/jacobalansussman/mathslop/blob/2521259dc0516f396c4b3d24a663f57114fa0957/papers/odd-perfect-numbers/05-Harmonic/Odd-perfect-joint-sieve.md}{Earlier draft on harmonic squares with squarefree base, especially Section 2 on a shared quadratic factor.}
+\refitem{[G]}{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean}{Anonymous $\mathrm{GL}_n$ release, challenge statements.}
+\small
+The approach from [R] here concerns which data to preserve under composition. The results do not invoke a Langlands theorem or a trace formula from [G]. The analytic statements reviewed did not supply the missing estimate for the unmarked factors at moving primes.
+\end{document}
