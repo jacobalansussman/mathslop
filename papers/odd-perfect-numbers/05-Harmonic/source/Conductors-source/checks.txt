@@ -1,0 +1,11 @@
+Tame orbit counts 3006 label tuples 7546
+Twist readings at odd primes 8648
+Full perfect-chart assignments 3024
+First exponents [1, 262, 6, 10, 14, 18] G column [228, 0, 10, 6, 8, 10]
+Distinct lift modulo 65536 [29973, 1117, 62979, 275, 46183, 57139]
+Prime tuple [357653, 1770589, 2160131, 2556179, 2602087, 2613043] failed directed cycle edges 8 of 8
+Cycle lengths tested 31 invertible lifted cases 21
+Positive overlap 15 1 t**4 + t**3 + t**2 + t + 1 1 5 2
+Scaled polynomial cases 3590 positive gcd degrees 1 half-degree cases 0
+Even-length control, Phi_21+1 against T^84-1: t**2 + 1
+All finite checks passed. Height estimates remain conditional.

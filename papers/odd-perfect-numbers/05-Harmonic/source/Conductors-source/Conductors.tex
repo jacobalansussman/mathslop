@@ -1,0 +1,402 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={Ramification and shared primes in divisor sums}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[2]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace #2\par}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Sg}{S}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\phantomsection\pdfbookmark[1]{Overview}{start}
+\capline{01 \quad / \quad RESULTS AND DEPENDENCIES}
+{\fontsize{24.88}{28}\selectfont\bfseries\sffamily\color{ink}Ramification and shared primes\\in divisor sums\par}
+\vspace{5pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted research draft\par}
+\vspace{6pt}
+
+Write $S_a(t)=1+t+\cdots+t^a$. An odd harmonic number here is an odd $n>1$ with $\sigma(n)\mid n\tau(n)$. We study the restriction $\tau(n)\equiv2\bmod4$, which includes every odd perfect number. The arithmetic problem is to decide whether distinct odd primes $p_i$ can satisfy all the equations
+\[
+ S_{a_i}(p_i)=c_i\prod_j p_j^{M_{ij}}
+\]
+of an admissible incidence chart [I]. The same prime can appear in many rows. Which information survives when one passes to Galois representations?
+
+\result{\strong{Three conclusions.}
+\begin{itemize}\setlength{\itemsep}{4pt}\setlength{\topsep}{2pt}
+\item Root covers of the unfiltered chart give a finite conductor test for prime labels and every row equation. For perfect charts the degree of each row cover can be chosen from the exponents and number of labels alone, without bounding the primes first.
+\item Quadratic reciprocity excludes full charts of arbitrarily large size with distinct exponents that lift through every power of 2. The previous equality test alone is silent on these examples.
+\item \strong{Conditional on truncated Vojta (V)}, a product of a fixed number of exact components with exponents tending to infinity is at most $n^{1/3+o(1)}$ along restricted odd harmonic numbers. This would improve the earlier $2/5$ exponent [H]. The key new estimates concern the next divisor sum after a large prime is received.
+\end{itemize}}
+
+\sub{Scope}
+Pages 2--6 are elementary apart from standard local field theory. The transfer to automorphic representations is conditional on the stated strong Artin input. Pages 7 onward use (V) and, in the surface argument, the geometric result [DL]. No automorphy theorem is needed for the height bound. The two arguments address different parts of the same equations.
+
+Both nonexistence questions remain open here. Its proofs have not been independently audited or formally verified. No priority claim is intended.
+
+\sect{02 \quad / \quad KEEPING THE PRIME LABELS}{Root covers with visible ramification}
+\small
+Write $n=\prod_i p_i^{a_i}$ with $p_1<\cdots<p_k$. In a chart [I], $a_i,c_i$ are positive integers, $M$ is nonnegative integral with zero diagonal, and the column totals are at most $a_j$. In the restricted harmonic case $C=\prod c_i$ divides $T=\prod(a_i+1)\equiv2\bmod4$. For perfect charts all columns are full, one $c_e=2$ and the others equal one. We retain the order and allocation tests on page 3.
+
+On the open part of the rational chart with nonzero coordinates take root covers $Z^m=f$, where $m=2^h\ge2$ and $f$ is an invertible monomial in coordinates and nonzero row values, with rational coefficient. On raw candidate tuples we may use the same covers on the ambient open set before imposing any row equation. This distinction matters since every row ratio already equals one on the chart.
+
+\sub{A conductor formula}
+For $u\in\QQ^\times$, let $V_m(u)$ be the permutation representation on the $m$ roots of $Z^m=u$. Let $f_{\rm odd}$ denote the odd part of its Artin conductor. For an odd prime $\ell$,
+\[
+          v_\ell f_{\rm odd}(V_m(u))=m-\gcd(m,v_\ell(u)). \tag{1}
+\]
+Indeed, over the maximal unramified extension of $\QQ_\ell$, all $m$th roots of unity and an $m$th root of the unit part exist by Hensel lifting. Tame inertia on the roots is generated by translation by $v_\ell(u)$ on $\ZZ/m$. It has $\gcd(m,v_\ell(u))$ orbits. The wild term vanishes, so the conductor exponent is the codimension of invariants [A]. In particular the exponent vanishes exactly for a multiple of $m$, including zero.
+
+\result{\strong{Proposition 1.} Let $x_1<\cdots<x_k$ be odd integers greater than one. Put $P=\prod x_j$ and
+\[
+ B=\prod_{J\subseteq\{1,\ldots,k\}}
+      f_{\rm odd}\!\left(V_2\!\left(\prod_{j\in J}x_j\right)\right).
+\]
+All labels are prime exactly when $B=P^{2^{k-1}}$ and $\omega(B)=k$, where $\omega$ counts distinct prime divisors.}
+
+\strong{Proof.} An odd prime occurs in half the subset conductors if at least one of its label valuations is odd, and in none otherwise. Equality therefore forces $P$ to be squarefree. With exactly $k$ prime divisors and $k$ factors greater than one, every label is prime. Conversely distinct primes give both conditions. \hfill$\square$
+
+The product can be computed from the union of odd conductor supports of the $k$ singleton covers. The subset expression shows why the entire collection works even for composite or repeated factors. This is an exact criterion, with no computational advantage over ordinary primality testing asserted.
+\normalsize
+
+\sect{03 \quad / \quad READING ROW MULTIPLICITIES}{A finite test for all divisibility equations}
+\small
+For a prime tuple let $A_i=S_{a_i}(p_i)$, $B_i=c_i\prod p_j^{M_{ij}}$ and $u_i=A_i/B_i$. First check $v_2(A_i)=v_2(B_i)$ directly. For odd $p$, $v_2(S_a(p))$ is zero for even $a$ and $v_2(p+1)+v_2(a+1)-1$ for odd $a$, by factoring successive differences of squares.
+
+\result{\strong{Proposition 2.} For a perfect chart choose a power of two $m>\max_j a_j$ with $3^m>k+1$. Subject to the test at 2, all rows hold exactly if and only if $f_{\rm odd}(V_m(u_i))=1$ for every $i$.}
+
+\strong{Proof.} For odd $\ell$ a negative valuation of $u_i$ would have magnitude at most $\max_j a_j$. By (1) only multiples of $m$ are possible. Hence every $u_i$ is a positive odd integral $m$th power. Full columns give
+\[
+          \prod_i u_i=\frac{\sigma(n)}{2n}
+             <\frac12\prod_{j=1}^k\frac{p_j}{p_j-1}
+             \le\frac{k+1}{2},
+\]
+using $p_j\ge j+1$. A single nonunit would contribute at least $3^m$. Thus every ratio equals one. The converse follows from (1). \hfill$\square$
+
+\sub{Restricted Ore and individual columns}
+For deficient columns take the finite bounds $U_i$ of [I, p.\ 10], or derive them recursively. For the suffix $i,\ldots,k$ let $Q$ be the product of its coefficients times its powers of earlier primes and $D$ the product of the still unused powers of primes in the suffix after its internal allocations. Multiplying its rows gives
+\[
+  1<Q/D<(1-1/p_i)^{-(k-i+1)},\qquad p_i<(k-i+1)Q.
+\]
+The last bound follows from $Q-D\ge1$ and Bernoulli's inequality. Replace earlier primes in $Q$ by their upper bounds and subtract one from the strict integer bound. Reject if a required interval is empty. On this box take $2^m>\max_i\{A_i(U),B_i(U)\}$ with $m$ a power of two. Then all valuation differences have magnitude below $m$, so (1) and the test at 2 give exact equality by positivity.
+
+At a supported prime $p_j$ the unique $0\le t<m$ for which $V_m(A_i/p_j^t)$ is unramified there reads $v_{p_j}(A_i)$ modulo $m$. Successively doubling $m$ recovers every bit. For canonical harmonic rows impose also $p_j\mid c_i\Rightarrow\sum_{r\le i}M_{rj}=a_j$. This rule assigns the available column copies in order before using residual factors. It prevents duplicate allocations [I]. The ratio test includes outside primes automatically.
+\normalsize
+
+\sect{04 \quad / \quad TESTING THE RELEASES}{What the representation can tell us}
+\small
+\sub{A precise use of strong Artin}
+Each $V_m(u)$ factors through a finite splitting field. For a finite Galois-stable set of geometric tuples of the unfiltered chart one can also take the disjoint union of the root sets over those tuples, retaining the projection to each tuple. The resulting permutation representation over $\CC$ is continuous with finite image. The fibre over a rational tuple is stable. Erasing the projection can lose which tuple is being tested.
+
+Assume the strong Artin correspondence with the local compatibility stated in [G], for these finite-image representations over $\QQ$. Under that hypothesis each $V_m(u)$ has an isobaric automorphic realization, with the same local conductor exponents. Away from primes dividing $2$ or the numerator or denominator of $u$, the trace of arithmetic Frobenius at $\ell$ equals
+\[
+            \#\{t\in\FF_\ell:t^m=u\bmod\ell\}.
+\]
+Indeed the reduced roots are distinct there, and precisely the rational roots are fixed. The same count holds with the inverse Frobenius convention.
+
+\result{\strong{Conditional translation.} In Propositions 1 and 2 and in the finite test for restricted Ore we can then substitute odd parts of automorphic conductors for the Artin conductors. The elementary route through (1) remains available. The new input does not by itself force any of these conductors to be large.}
+
+In particular, if $u_i=1$ the row representation still has a cyclotomic action on the roots of unity. Its odd conductor is one. An analytic theorem that also permits that representation cannot deny a solution merely by asserting its automorphy. The informative data are the labelled family of twists on page 3 and the simultaneous arithmetic restrictions on their parameters.
+
+\sub{Checking the expected dimension for Zilber--Pink}
+For a fixed coefficient vector consider the open torus coordinates $(x_i,y_i,z_i)$ satisfying $y_i-1=c_i(x_i-1)z_i$ with $x_i\ne1$. This variety has dimension $2k$ in dimension $3k$. The varying subgroups
+\[
+          y_i=x_i^{a_i+1},\qquad z_i=\prod_j x_j^{M_{ij}}
+\]
+have dimension $k$. Their intersections recover exactly the rows on this open set. The expected dimension is zero. At a positive solution the actual local dimension is zero by [I], since all full-block denominators inverted there are nonzero.
+
+Moreover at a prime tuple any character taking a root-of-unity value on the point is trivial on the whole displayed subgroup. Substituting the equations makes this a product of prime powers, so unique factorization forces every resulting exponent to vanish. This particular embedding gives no extra dimension drop to invoke an unlikely-intersection theorem [Z]. This calculation leaves other embeddings open.
+\normalsize
+
+\sect{05 \quad / \quad A LOCAL AND GLOBAL TEST}{An obstruction beyond lifting modulo 2}
+\small
+For an odd prime $p_i$ write $s_i=[p_i\equiv3\bmod4]$. For an ordinary row with $a_i$ even and $c_i=1$, reduction modulo 4 gives
+\[
+       \frac{a_i}{2}(1+s_i)=\sum_j M_{ij}s_j\qquad\text{in }\FF_2.
+\]
+If $p_j\mid S_{a_i}(p_i)$, the order of $p_i\bmod p_j$ divides the odd number $a_i+1$. Hence $p_i$ is a square modulo $p_j$. Equivalently Frobenius at $p_j$ fixes both roots of $Z^2=p_i$. By quadratic reciprocity, mutual arrows between ordinary vertices forbid $s_i=s_j=1$.
+
+\result{\strong{Theorem 3.} Consider a set $B$ of ordinary rows with $c_i=1$ and $a_i\equiv2\bmod4$. Assume that odd entries to outside vertices land only at primes known to be $1\bmod4$. Let $D=(M_{ij}\bmod2)_{i,j\in B}$. If $D\mathbf1=0$, $I+D$ is invertible over $\FF_2$ and $B$ contains a mutual pair, no distinct odd prime labels can solve the chart.}
+
+\strong{Proof.} The congruences are $(I+D)s=\mathbf1$. Their unique solution is $\mathbf1$, contradicting quadratic reciprocity at the mutual pair. \hfill$\square$
+
+\sub{A family with unbounded size and distinct exponents}
+Take $r\ge4$ with $3\nmid r$ and indices modulo $r$. Use $E,G,A_i$ with exponents $1,g,a_i$, where $a_i=6+4i$ for $0\le i<r$, and $g\equiv2\bmod4$ exceeds every $a_i$. Let $d_i$ be positive even integers with $\sum d_i<g$. Set
+\begin{align*}
+ E+1&=2G^{g-\sum d_i}\prod_i A_i^{a_i-2-[i=0]}, & S_g(G)&=A_0,\\
+ S_{a_i}(A_i)&=E^{[i=0]}G^{d_i}A_{i-1}A_{i+1}. &&
+\end{align*}
+These are full strongly connected charts. For odd labels $E\equiv1\bmod4$. The $A$-block has $D$ the adjacency matrix of the cycle. The kernel equation for $I+D$ gives $v_{i+1}=v_i+v_{i-1}$, hence period three. The cyclic condition forces a constant, necessarily zero. Theorem 3 applies. All exponents differ, so [I]'s equitable partitions have only singleton cells.
+
+\result{\strong{A conductor lower bound.} For any distinct odd prime tuple satisfying the rows modulo 4, and any $m=2^h\ge2$, the row ratios on page 3 satisfy
+\[
+          \prod_{i\ {\rm on\ cycle}} f_{\rm odd}(V_m(u_i))
+                              \ge 3^{r(m-1)} .
+\]}
+In each adjacent pair, both primes are $3\bmod4$. At least one directed divisibility fails, giving valuation $-1$ in that row ratio since its target has multiplicity one. The $r$ pairs give distinct row-prime entries. Formula (1) contributes $m-1$ for each. Under [G] this gives the identical lower bound on the corresponding automorphic conductors.
+\normalsize
+
+\sect{06 \quad / \quad RECURSIVE LIFTING}{Distinct local coordinates at every size}
+\small
+\result{\strong{Theorem 3a.} At every allowed cycle length, one can choose the parameters on page 5 so the chart has a unique odd $2$-adic solution with pairwise distinct coordinates. For every fixed $h$, some increasing odd prime tuple satisfies all rows modulo $2^h$, yet no prime tuple satisfies the integer equations.}
+
+\strong{Proof.} Order the coordinates as $E,G,A_0,\ldots,A_{r-1}$. The all-ones tuple solves the equations modulo 2. The derivative of left sides minus right sides at this point sends a bit vector $(e,v,w)$ to
+\[
+                 (e,\ v+w_0,\ (I+D)w+e\,{\bf e}_0)
+                 \qquad\text{over }\FF_2.
+\]
+It is invertible. Thus for every allowed parameter choice, lifting a solution from $2^h$ to $2^{h+1}$ uses a unique correction $2^h(e,v,w)$ given by that linear system. The compatible lifts define one odd $2$-adic solution.
+
+\sub{Choosing the low bits}
+Modulo 4, all $A_i$ are 3 and $G$ is 1 by its row. Then $E\equiv5\bmod8$ since only $A_0$ occurs to an odd exponent in the first product. The $A_i$ modulo 8 are independent of $g$ and the even $d_i$: in their rows $G^{d_i}\equiv1\bmod8$, and the lift on that block is unique. Choose $g$ sufficiently large with $g+5\equiv A_0\bmod8$. This gives $g\equiv2\bmod4$ and $G\equiv5\bmod8$, since $S_g(5)\equiv g+5\bmod8$ and the two choices for $G\equiv1\bmod4$ give different outputs.
+
+\sub{Choosing higher bits without undoing earlier choices}
+Put $H=4+\lceil\log_2 r\rceil$ and choose $g>r2^H$. Start with each $d_i=2$. For $h=3,\ldots,H-1$, one can add $2^{h-2}$ to any subset of these exponents. Since $G\equiv5\bmod8$, successive squaring gives $G^{2^{h-2}}\equiv1+2^h\bmod 2^{h+1}$. Thus the chosen rows toggle their residual bits at level $h$ independently. The change in the first row vanishes modulo $2^{h+1}$ because of its factor 2. The budget on $g$ keeps the remaining exponent positive.
+
+Consequently the bit of $E$ is fixed at this step, those of the $A_i$ are arbitrary by invertibility of $I+D$, and toggling the bit of $A_0$ toggles that of $G$. At $h=3$ choose $G$ different from $E$ modulo 16. For $4\le h<H$ write the bits of the index $i$ into $A_i$. All coordinates are now distinct modulo $2^H$. Freeze the parameters and continue lifting. Dirichlet's theorem [D] supplies increasing primes in the prescribed odd classes for each fixed modulus. These primes may depend on the modulus and need not lie in any bounded search box. Page 5 excludes an exact tuple. \hfill$\square$
+\normalsize
+
+\sect{07 \quad / \quad CONDITIONAL HEIGHT ESTIMATES}{The next divisor sum after a large prime}
+\small
+The next argument uses the rational-point case of the truncated Vojta statement [V, Theorem A]. For a smooth projective variety over $\QQ$, reduced geometric normal crossings boundary $D$, ample $A$ and rational $\epsilon>0$, assume off a proper closed set
+\[
+      h_{K+D}(P)\le N^{(1)}(D,P)+\epsilon h_A(P)+O(1). \tag{V}
+\]
+A prime meeting the boundary counts once, including at crossings. Fixed bad primes may be omitted. We work with logarithmic heights. Every asymptotic statement below is conditional on (V).
+
+\result{\strong{Theorem 4.} Let $x=p^m$, $q\mid x-1$ an odd prime, $p$ an odd prime, $m\to\infty$, and $\log q\ge\delta\log x$ for fixed $\delta>0$. Fix $b\ge1$ and put $B=S_b(q)$. Then
+\[
+                  \log\rad B=b\log q+o(\log x).
+\]
+If $m$ is odd, then
+\[
+                  \log\gcd(x-1,B)\le \tfrac b2\log q+o(\log x).
+\]
+If the least prime factor of $m$ tends to infinity, this last gcd has logarithm $o(\log x)$. For $y=r^d$, with prime $r\ne p$, $d\to\infty$ and $\log y=O(\log x)$, one has, without a parity condition,
+\[
+                       \log\gcd(y-1,B)=o(\log x).
+\]}
+The last assertion uses the geometry of finite covers of a two-dimensional torus [DL]. We prove the first two estimates on pages 8--9 and the cross estimate on pages 10--11.
+
+\sub{An inequality with all losses visible}
+Let $H=\log x$. On the first projective line mark $0,1,\infty$. On the second mark $0,\infty$ and the $b$ distinct roots of $S_b$. At $(x,q)$ the log canonical height is $H+b\log q+O(1)$. The truncated count is at most
+\[
+    \log p+\log(x-1)+\log\rad B
+                -\log\rad(\gcd(x-1,B))+O(1)
+\]
+since $q\mid x-1$. Also $\log((x-1)/\rad(x-1))=o(H)$ by (V) on the three-marked line, or by rational $abc$. Thus a fixed proportional failure of the radical estimate or a positive proportional gcd forces infinitely many pairs onto a fixed curve. Indeed choose $\epsilon$ small compared with the failure and use the finitely many components of the exceptional set. The estimates are immediate off that set. The curve analysis is essential.
+\normalsize
+
+\sect{08 \quad / \quad THE EXCEPTIONAL CURVE}{Why the next polynomial stays squarefree}
+\small
+Consider an irreducible curve containing infinitely many exceptional $(x,q)$. Its geometric component with infinitely many such points is defined over $\QQ$, since distinct conjugate curves have finite intersection. Work on its smooth projective normalization $C_0$ and lift away from finitely many singular points. The coordinate $x$ is nonconstant.
+
+\sub{From a small radical to a parameter}
+Take the reduced divisor of zeros and poles of $x$. Away from fixed bad primes, contact forces the integer value of $x$ to reduce to zero or infinity. Thus the count is at most $\log p+O(1)=o(H)$. If the log canonical degree were positive, (V) with that ample bundle and $\epsilon=1/2$ would contradict its height being $\gg H$ up to an additive constant. This comparison follows by subtracting the pullback of $\mathcal O(1)$ from a large multiple. There must be at least one zero and one pole. Hence the genus is zero and there is just one of each, both rational.
+
+Choose a rational parameter and rescale so that $x=c t^d$, with $c$ a positive $d$th-power-free integer and $t$ a positive integer on a subsequence. Indeed the valuations of $c$ can be reduced to $[0,d-1]$, after which integrality forces $t$ integral. Fix the sign on a subsequence. The other coordinate is a polynomial in $t$, since a nonconstant reduced denominator would have unbounded integer values dividing a fixed resultant.
+
+Write $q=F(t)/D$ for a primitive integral polynomial $F$ of positive leading coefficient and $D>0$. The numerator content in lowest terms must be one since $q$ varies over unbounded primes. A proper factorization of $F$ gives two growing integer factors of $Dq$, impossible. Since $q\mid x-1$, a resultant now gives $F(T)\mid cT^d-1$ over $\ZZ$. Hence $F(0)=\pm1$. Put $e=\deg F$.
+
+\sub{A squarefree pullback for every fixed exponent}
+Put $J(Z)=F(c^{-1/d}Z)$. Its roots are distinct $d$th roots of unity. Its constant is $\pm1$ and its leading coefficient is 1, by positivity and absolute values. It is monic with algebraic-integer coefficients. For each nonidentity $(b+1)$st root $\eta$, the polynomial $J-D\eta$ cannot vanish at zero. The sole possibility is $F(0)=-1$, $D=1$, $\eta=-1$. In that case $F$ has the positive root of $cT^d-1$ and equals $B_0T^{h}-1$ by the norm argument on page 9. Its value at odd $t$ is even, a contradiction.
+
+A repeated root of $J-D\eta$ would be an algebraic integer. All conjugates are critical points of conjugates of $J$, thus strictly inside the unit disk by Gauss--Lucas and simplicity of the roots on the circle. A nonzero algebraic integer cannot have absolute norm less than one. Consequently $D^b S_b(F(T)/D)$ has $be$ distinct nonzero roots. Apply (V) on the parameter line with these roots and $0,\infty$ as boundary. Since $\log\rad t\le\log p=o(H)$, it gives $\log\rad B\ge be\log t-o(H)=b\log q-o(H)$. This proves the radical estimate.
+\normalsize
+
+\sect{09 \quad / \quad AN ODD LENGTH}{At most half can return to the same source}
+\small
+Retain the parameter of page 8. For $c=1$ put $g=d$, $h=1$ and $B_0=1$. Otherwise $c=p^j$ for a fixed odd prime $p$ and $0<j<d$, since $ct^d$ is a prime power. Put $g=\gcd(j,d)$, $h=d/g$, $B_0=p^{j/g}$. Then $g\mid m$, so $g$ is odd, and
+\[
+             cT^d-1=(B_0T^h)^g-1.
+\]
+For a root $\alpha$ of $F$, put $\xi=B_0\alpha^h$ of order $N\mid g$. If $N=1$ then $F=B_0T^h-1$. Indeed the degree of the positive root of $B_0T^h=1$ is a multiple of $h$ by taking norms and using $\gcd(h,j/g)=1$ when $c>1$. This also proves the assertion on page 8 about a positive root, independently of parity. For $N=1$ the common-root condition is $z^d=1$, $z^h=1+D\eta$ in scaled coordinates. Here $D=1$ violates parity. For $D\ge2$ the only possibility on the unit circle is $D=2$, $\eta=-1$, $z^h=-1$, impossible for odd $g$.
+
+\sub{The factor of two in the degree}
+For $N>1$ the odd order of $\xi$ excludes real roots of $F$ since every conjugate of $\xi$ has order $N$, so $F(0)=1$. We claim $v_2(e)>v_2(d)$. Write $E=\QQ(\xi)$, $w=[E(\alpha):E]$, so $e=\varphi(N)w$. Put $s=v_2(h)=v_2(d)$. If $s=0$ the claim follows. Otherwise $B_0=p^l$ with $l$ odd. Write $A=\xi/B_0$. If $A$ is nonsquare in $E$, then $T^{2^s}-A$ is irreducible by the binomial criterion [C]. The possible obstruction $A=-4z^4$ is excluded by the valuation at a prime over 2, unramified in $E$ since $N$ is odd. Thus $2^s\mid w$, using $\alpha^{h/2^s}$.
+
+If $A$ is a square, $E$ contains $\sqrt p$ because $\xi$ is a square in $E$. The real subfield has even degree, hence $4\mid\varphi(N)$. Also the absolute value of the norm of $\alpha$ to $E$ is $p^{-lw/h}$. It belongs to a cyclotomic field since the norm differs from it by a root of unity. A positive rational power $p^{u/v}$ in lowest terms in an abelian extension has $v\le2$. Indeed its degree is $v$ by norms and its real field must be normal. Thus $2^{s-1}\mid w$, proving the claim.
+
+\sub{Counting returns}
+The real monic $J$ with constant 1 is reciprocal. If $J(z)=D\eta$ and $z^d=1$, conjugation gives $z^e=\eta^2$. There are at most $\gcd(d,e)\le e/2$ such roots per $\eta$. The polynomial gcd therefore has degree at most $be/2$. Evaluating it and using a fixed resultant for the coprime remainders gives $\log\gcd(x-1,B)\le (be/2)\log t+O(1)$. If the least prime factor of $m$ tends to infinity then $g=1$ eventually on each fixed curve. Only the zero-overlap case $N=1$ remains. \hfill$\square$
+\normalsize
+
+\sect{10 \quad / \quad A SECOND PRIME POWER}{The exceptional set becomes a surface}
+\small
+To prove the last part of Theorem 4, a failure lets us assume on a subsequence that $\log y\gg H$, since the gcd is at most $y-1$. Thus $\log x,\log y,\log q$ are comparable to $H=\log x$. The bases $p,r$ are distinct and $\log(pr)=o(H)$. The exponent $d$ now denotes the exponent in $y=r^d$.
+
+\sub{Two facts about the base torus}
+No fixed curve contains infinitely many $(x,y)$. On the projective normalization mark all zeros and poles of both functions. The count is $o(H)$, so as on page 8 the curve has genus zero and both functions are supported at the same two points. Some nonzero character $x^a y^b$ must then be constant. This is impossible, since coprimality gives
+\[
+      h(x^a y^b)\ge\max\{|a|\log x,|b|\log y\}\quad ((a,b)\ne(0,0)).
+\]
+This also handles a constant coordinate.
+
+For any fixed finite set of geometric points in $\Gm^2$, contact with that set costs $o(H)$ in the sum of logarithms of distinct primes. To see this, add conjugates and blow up the reduced set in $(\PP^1)^2$. Take as boundary just the four outer coordinate divisors. Its log canonical class on the blowup equals the exceptional divisor. The count is bounded by $\log(pr)+O(1)$. An ample height on the blowup is $O(H)$ along the lifts, by the fixed rational inverse map. The exceptional set in (V) projects to a proper subset, already handled. The exceptional height is thus at most $o(H)$ and dominates the asserted contact sum up to a bounded term by the local heights of an effective divisor.
+
+\sub{Forcing an algebraic relation}
+On three projective lines mark $0,1,\infty$ for each of $x,y$ and $0,\infty$ and the roots of $S_b$ for $q$. The log canonical height is $H+\log y+b\log q+O(1)$. The count is at most
+\[
+    \log(pr)+\log(x-1)+\log(y-1)+\log B
+                            -\log\rad\gcd(y-1,B)+O(1).
+\]
+Here $B=S_b(q)$ and again $q\mid x-1$. Since $\log((y-1)/\rad(y-1))=o(H)$, a fixed proportional failure puts the triples in a proper closed set by (V). Choose an irreducible component minimal for an infinite subsequence. It is a surface dominating the base torus by the no-curve assertion. It is defined over $\QQ$ by density of rational points. No proper closed subset of it contains infinitely many terms of this subsequence.
+
+\result{\strong{The remaining issue.} On this surface $q$ is algebraic over $\QQ(x,y)$. Both $q$ and $(x-1)/q$ take integral values. We need to show that the second coordinate $y$ cannot contribute a genuine dependence. The integral cofactor is essential here.}
+\normalsize
+
+\sect{11 \quad / \quad FINITE COVERS OF THE TORUS}{Removing dependence on the second base}
+\small
+Normalize $\Gm^2$ in the function field of the surface from page 10. This gives a finite surjective map $\pi:X\to\Gm^2$ with $X$ normal. Write $z$ for its function taking the values $q$ and $v=(x-1)/z$. Take the smooth open $U\subset X$ on which both are regular. Our sequence lifts birationally to rational points there after deleting finitely many terms.
+
+\sub{Boundary accounting}
+On a smooth projective compactification of $U$ with normal crossings boundary $D$, the count is $o(H)$. Here are the details. Outside fixed bad primes and primes dividing $pr$, the base point extends to the integral torus, hence the lift extends to $X$ by finiteness. Along each removed pole divisor, off a finite set, $1/z$ or $1/v$ is regular and zero there. Reduction there contradicts integrality of both values. The singular locus of $X$ is finite by normality. All remaining bad points thus have images in a fixed finite set on the torus, covered by page 10. These open sets, morphisms, and zero loci spread out after deleting finitely many primes. Wherever the lift reduces into $U$, its proper compactification has the same reduction by separatedness.
+
+The ample height is $O(H)$ by the birational map from the triples. Hence (V) gives $h_{K+D}\le o(H)$ along the sequence. A nonzero logarithmic two-form comes from $d\log x\wedge d\log y$, so the logarithmic Kodaira dimension is nonnegative. It cannot be two, since a big divisor dominates a positive multiple of an ample height off a proper closed set, and the height of $x$ is $H$.
+
+\sub{The geometric input}
+If the dimension is one, [DL, Proposition 4.3(1)] makes the images of general logarithmic Iitaka fibres translates of a fixed one-dimensional subtorus. A nonconstant character trivial on that subtorus is then algebraic over the field of ratios of logarithmic pluricanonical sections. Such ratios have height $o(H)$, since each is bounded in height by a fixed multiple of $h_{K+D}+O(1)$ away from the base locus. A fixed algebraic relation over those ratios gives the same bound for the character by the polynomial root height bound, contradicting page 10. Indeed a nonconstant ratio has the general Iitaka fibres in its level sets. The image of the ratio and character together is at most one-dimensional, giving the required dependence. The character has integral exponents and algebraic dependence descends to $\overline{\QQ}$.
+
+Thus the dimension is zero. By [DL, Proposition 4.3(2)] the map is finite étale and $X\setminus U$ is finite. Normality extends $z,v$ regularly over $X$. Over $\overline{\QQ}$ a connected finite étale torus cover is dominated by $x=s^l,y=t^l$ for some fixed $l$ (finite-index sublattices contain $l\ZZ^2$). In the Laurent ring $zv=s^l-1$, hence $z=t^j R(s)$ for a Laurent factor $R$ up to a unit in $s$. At a place over $r$, $s$ is a unit and the valuations of $z,R(s)$ are between zero and $v_r(x-1)$, up to bounded constants from fixed coefficients. Since $v_r(x-1)\log r=o(H)$ but $v_r(t)\log r=(\log y)/l$, we get $j=0$.
+
+Finally $S_b(R(s))=0$ cuts out a finite set of $s$ since $z$ varies. Outside fixed bad primes, a common prime of $B$ and $y-1$ with $x$ a unit reduces $(x,y)$ into its finite image paired with $1$. Page 9 and the negligible repeated part of $y-1$ prove the claim. \hfill$\square$
+\normalsize
+
+\sect{12 \quad / \quad THE HARMONIC APPLICATION}{From two fifths to one third, conditionally}
+\small
+Write $a_p=v_p(n)$, $L=\log n$, $R=\log\rad n$. Harmonicity gives $\sigma(n)\mid n\tau(n)$. In fact we only need $\sigma(n)\mid nU$ with $\log U=o(L)$, along with the stated parity. The elementary bound $\log\tau(n)=o(L)$ follows by absorbing $a+1$ into $p^{\epsilon a}$ outside finitely many primes, at bounded total extra cost on those remaining.
+
+\result{\strong{Theorem 5 (assuming (V) and using [DL]).} Let $n\to\infty$ through odd harmonic numbers with $\tau(n)\equiv2\bmod4$. Select at most a fixed number of exact components whose minimum selected exponent tends to infinity. Let $W$ be the sum of their $a_p\log p$. Then
+\[
+                           3W\le L+o(L).
+\]
+The same holds for any hypothetical sequence of odd perfect numbers.}
+
+\strong{Proof.} Put $x_p=p^{a_p+1}$ and $F=\prod_{\rm selected} S_{a_p}(p)$. Then $\log\rad F=W+o(L)$. Indeed (V) on the line gives a negligible repeated part for each $x_p-1$, and removing $p-1$ costs at most $\log p=o(L)$. The gcd of two different $x_p-1$ has logarithm $o(L)$. If either log size is negligible this is immediate. Otherwise use page 10 at the point $(1,1)$ and the negligible repeated parts. There are only boundedly many pairs. It follows that $R\ge W-o(L)$.
+
+There can be at most one prime $Q$ with exponent one. Let $z=\log Q$ if present and zero otherwise. Counting all remaining unselected primes at least twice yields
+\[
+                         2R\le L-W+z+o(L). \tag{2}
+\]
+If $z=o(L)$ the claim follows. If $Q\nmid F$ we even have $R\ge W+z-o(L)$. It remains, on any subsequence of possible violations, to take $Q\mid F$ and $z\gg L$. Choose a selected prime $p$ supplying $Q$. Then $a_p$ is even since $Q$ is the unique prime with odd exponent. Thus $m=a_p+1$ is odd.
+
+Apply Theorem 4 with $x=x_p$, $q=Q$ and $b=1$. We have $\log\rad(Q+1)=z+o(L)$, and the overlap with $x_p-1$ costs at most $z/2+o(L)$. Every other selected row costs $o(L)$ by the cross estimate. Therefore
+\[
+ R+o(L)\ \ge\ \log\rad(F(Q+1))\ \ge\ W+z/2-o(L),
+\]
+because $F(Q+1)\mid\sigma(n)\mid nU$. Substitution in (2) proves the claim. \hfill$\square$
+
+The saving comes from charging primes in the next row only after subtracting their overlap with the rows already used. Treating $Q+1$ as a separate lower bound on $R$ loses this saving.
+\normalsize
+
+\sect{13 \quad / \quad VARYING NUMBERS OF ROWS}{A bound with an explicit remaining term}
+\small
+Keep the hypotheses on $n$ and the minimum selected exponent. Now allow any number of selected rows. Fix $0<\delta<1$. Write $F_i=S_{a_i}(p_i)$, $w_i=\log F_i$, and mark every prime divisor of $F_i$ of log size at least $\delta w_i$. Let $M$ be the sum of logarithms of these marked primes over the selected rows. For the possible exponent-one prime $Q$ put
+\[
+ E_\eta=\sum_{\substack{\ell\mid Q+1,\ \ell\ {\rm prime}\\\log\ell\le\eta L}}\log\ell,
+ \qquad e_*=\lim_{\eta\downarrow0}\limsup_{n\to\infty} E_\eta/L
+\]
+along the given sequence, taking zero if $Q$ is absent. The limit exists by monotonicity.
+
+\result{\strong{Theorem 6 (same assumptions as Theorem 5, arbitrary selection size).}
+\[
+           \limsup (W+2M-L)/L\le 2e_*.
+\]
+If each selected row has at most a fixed number of distinct prime factors, then $\limsup W/L\le(1+2e_*)/3$. In particular the one-third bound holds when $Q+1$ also has boundedly many distinct prime factors or when $z=o(L)$.}
+
+\strong{Proof.} Marked primes are eventually unique among marked occurrences. Otherwise a pair of violating rows would give a gcd of logarithm at least a fixed fraction of the larger log size, contrary to the two-row estimate on page 12 applied at that scale. Thus $M\le R+o(L)$. The total logarithm of selected bases is at most $W/\min a_i=o(L)$, so (2) remains valid.
+
+If $Q$ is absent or unmarked, $M+z\le R+o(L)$ and the result follows. We may also discard subsequences with $z=o(L)$. Otherwise take a subsequence with $z\gg L$, and let $i$ be the marked supplier. Its possible overlap with $Q+1$ costs at most $z/2+o(L)$ by Theorem 4. Fix $\eta>0$. Every other selected row sharing a prime of log size above $\eta L$ with $Q+1$ has $w_j>\eta L$. There are boundedly many such rows since $\sum w_j\le L+o(L)$. The cross estimate at this fixed scale makes their total cost $o_\eta(L)$. All smaller shared primes together cost at most $E_\eta$. Hence
+\[
+                  R\ge M+z/2-E_\eta-o_\eta(L).
+\]
+Combine with (2), take the limsup and then let $\eta$ decrease to zero.
+
+If the number of prime divisors per selected row is at most $C$, their unmarked distinct log size per row is at most $C\delta w_i$. The repeated part costs $o(w_i)$ uniformly by the one-row estimate since the minimum exponent grows. Thus $M\ge(1-C\delta)W-o(L)$. Let $\delta$ decrease only after taking the limsup. \hfill$\square$
+
+For $e_*>0$ the earlier conditional two-fifths bound [P] may be stronger. The new bound improves it for $e_*<1/10$. No interchange of the threshold limits with the size limit is assumed.
+\normalsize
+
+\sect{14 \quad / \quad A STRICT SAVING}{When the length has no small prime factors}
+\small
+The next result uses the entire divisor sum of a recipient of bounded exponent. It illustrates why the arbitrary $b$ in Theorem 4 can matter.
+
+\result{\strong{Corollary 7 (conditional on (V)).} Along the sequence of Theorem 5, take one exact component $p^a$ with the least prime divisor of $a+1$ tending to infinity. Suppose $\omega(S_a(p))\le C$ for fixed $C\ge1$. Then
+\[
+                   \limsup\frac{a\log p}{\log n}\le\frac{C}{3C+1}.
+\]
+For $C=1,2,3$ this gives $1/4$, $2/7$ and $3/10$, respectively. The cross estimate and [DL] are unnecessary for this single-source result.}
+
+\strong{Proof.} Write $W=a\log p$ and take a subsequence with $W\gg L$. The one-row radical estimate gives a largest prime $q$ of $F=S_a(p)$ with $t=\log q\ge W/C-o(L)$. Thus $q\mid n$, since $F\mid n\tau(n)$ and $\log\tau(n)=o(L)$. Its exponent $b$ is bounded by $L/t$. Pass to a further subsequence on which $b$ is fixed. The rough-length case of Theorem 4 gives
+\[
+                  R\ge \log\rad(FS_b(q))-o(L)
+                     \ge W+bt-o(L).
+\]
+Indeed $q\ne p$ so the product divides $\sigma(n)$. With $z$ as on page 12, (2) yields $3W+2bt-z\le L+o(L)$. If the exponent-one prime is absent or divides $F$, then $z\le t$ and $2bt-z\ge t$. If present but absent from $F$, we also have $R\ge W+z-o(L)$, so $3W+z\le L+o(L)$. The maximum of $z$ and $2bt-z$ is at least $bt$. In every case $3W+t\le L+o(L)$, giving the claim. \hfill$\square$
+
+\sub{Why a second step is different}
+For example $3^3-1=2\cdot13$ and $S_2(13)=3\cdot61$. The prime 13 already occurs in the first row. Its own output includes a return to 3 and the new prime 61. A lower bound on the radical of each row in isolation cannot decide whether both rows together require extra prime support. Theorem 4 treats the union in a high-exponent regime. This tiny example illustrates the arithmetic only.
+
+\sub{Remaining gap}
+A growing family of bounded exponents can satisfy all the displayed asymptotic inequalities vacuously. Even for large exponents, the marked-prime argument loses many small outputs and a diffuse part of the exponent-one row. A uniform obstruction must control these cases or replace the size estimates altogether. The conductor tests encode them exactly, but no argument here forces one of those tests to fail for every chart.
+\normalsize
+
+\sect{15 \quad / \quad AUDIT AND SOURCES}{What the finite tests can establish}
+\small
+\sub{Six primes passing the same congruences}
+The smallest constructed example uses $r=4$, exponents $(1,262,6,10,14,18)$ and $G$-column $(228,0,10,6,8,10)$. In the order $(E,G,A_0,A_1,A_2,A_3)$, the distinct odd primes
+\[
+          (357653,1770589,2160131,2556179,2602087,2613043)
+\]
+satisfy every row modulo $65536$. All eight directed cycle divisibilities fail for these particular primes. The general proof forces at least four failures. The checker constructs the rows, sets the free bits, then starts over with the frozen parameters for 21 cycle lengths between 4 and 34. It tests the derivatives at the other ten lengths as well.
+
+\sub{Other finite checks}
+The companion script compares 3006 inertia orbit counts with (1), tests 7546 label tuples and 8648 twisted readings, and checks 3024 full assignments. It computes tame permutations directly. It does not compute automorphic representations.
+
+For 3590 polynomial cases the script checks the squarefree pullback and the half-degree estimate. A nontrivial return occurs for $x=t^{15}$, $F=\Phi_5$, $D=1$ and $b=5$. The polynomial gcd has degree two. These polynomial tests make no primality assumption on specialized values. Neither finite searches nor the source releases certify the new asymptotic deductions. The most delicate step for review is the boundary accounting and the use of the logarithmic Iitaka fibration on page 11.
+
+\sub{Inputs and earlier work}
+\footnotesize
+\refitem{[I]}{https://github.com/jacobalansussman/mathslop/blob/11e679a24441bcf50da0ba5f8aa6b4a473cdd4fc/papers/odd-perfect-numbers/05-Harmonic/Incidence.pdf}{J. Sussman, Finite incidence schemes for odd perfect and harmonic numbers, proof draft.}
+\refitem{[H]}{https://github.com/jacobalansussman/mathslop/blob/11e679a24441bcf50da0ba5f8aa6b4a473cdd4fc/papers/odd-perfect-numbers/05-Harmonic/Ore-and-odd-perfect.pdf}{J. Sussman, Shared factors in harmonic and odd perfect numbers, pp.\ 3--6.}
+\refitem{[P]}{https://github.com/jacobalansussman/mathslop/blob/11e679a24441bcf50da0ba5f8aa6b4a473cdd4fc/papers/odd-perfect-numbers/05-Harmonic/Prime-pairs.pdf}{J. Sussman, Prime pairs and the restricted Ore conjecture, pp.\ 7--8, marked primes.}
+\refitem{[A]}{https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf}{Number theory lecture notes, Artin conductors, inertia and the Swan term.}
+\refitem{[C]}{https://pub.math.leidenuniv.nl/~stevenhagenp/GaloisTheory.pdf}{P. Stevenhagen, Galois Theory, p.\ 43, the binomial irreducibility criterion of Capelli.}
+\refitem{[D]}{https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf}{MIT 18.785, Lecture 18, Theorem 18.1 on primes in arithmetic progressions.}
+\refitem{[DL]}{https://doi.org/10.5802/aif.2307}{G. Dethloff and S. S.-Y. Lu, Logarithmic surfaces and hyperbolicity, Ann. Inst. Fourier 57 (2007), 1575--1610, Proposition 4.3.}
+\refitem{[G]}{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean}{Anonymous $\mathrm{GL}_n$ release, statements Fam.Gal and Model.StrongArtin, and the strong Artin transfer challenge. Used as a hypothesis only.}
+\refitem{[V]}{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{OpenAI, Vojta's conjecture and strong Bombieri--Lang, Theorem A. The precise assumption is on page 7.}
+\refitem{[Z]}{https://github.com/openai/math/blob/main/lean/docs/383.md}{OpenAI, family 383, scope of the Diophantine results including effective Zilber--Pink.}
+\refitem{[R]}{https://github.com/jacobalansussman/mathslop/blob/11e679a24441bcf50da0ba5f8aa6b4a473cdd4fc/papers/recursive-sac/SAC-plus.md}{Recursive SAC and the related recursive ATG notes. The motivation here is to retain the ordered labels and the allowed bit corrections throughout the recursion. No general completion principle is assumed.}
+\end{document}
