@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Prime reuse across two generations of divisor sums](Reuse.pdf) · PDF · 29 December 2026. Conditional on truncated Vojta. The draft estimates overlap within and across two generations. Page 11 explains the missing control on small primes. Pages 12–16 treat arbitrary growing exponents for a fixed number of sources. [Source and finite checks](source/Reuse-source/)
 - [Joint ramification of divisor-sum Frey curves](Joint.pdf) · PDF · 29 December 2026. The draft tests a level-lowering strategy for odd perfect numbers. Pages 9–10 give unconditional constraints on the divisor count. Theorem 5 depends on the repunit inputs on page 7. [Source and finite checks](source/Joint-source/)
 - [Ramification and shared primes in divisor sums](Conductors.pdf) · PDF · 29 December 2026. Quadratic reciprocity excludes a family of patterns that survive lifting modulo 2. The proposed improvement from two fifths to one third assumes truncated Vojta and uses a theorem on logarithmic surfaces. [Source and finite checks](source/Conductors-source/)
 - [Finite incidence schemes for odd perfect and harmonic numbers](Incidence.pdf) · PDF · 29 December 2026. The draft constructs the exact arithmetic correspondence and a finite algebra for fixed exponents. A test modulo 2 excludes an unbounded family of patterns. Only the auxiliary Frobenius bound on page 9 assumes ERH. [Source and finite checks](source/Incidence-source/)
@@ -49,3 +50,4 @@ Each ZIP keeps the original working layout, including the data and logs used by 
 - [Incidence-source.zip](Incidence-source.zip) · [Browse source](source/Incidence-source/)
 - [Conductors-source.zip](Conductors-source.zip) · [Browse source](source/Conductors-source/)
 - [Joint-source.zip](Joint-source.zip) · [Browse source](source/Joint-source/)
+- [Reuse-source.zip](Reuse-source.zip) · [Browse source](source/Reuse-source/)

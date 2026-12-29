@@ -1,0 +1,431 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={Prime reuse across two generations of divisor sums}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[1]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Sg}{S}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\tower}{\mathcal T}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dl}{\dd\!\log}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\lpf}{\operatorname{lpf}}
+\newcommand{\pbar}{\overline}
+\phantomsection\pdfbookmark[1]{Overview}{start}
+\capline{01 \quad / \quad CONDITIONAL RESULTS}
+{\fontsize{24.88}{28}\selectfont\bfseries\sffamily\color{ink}Prime reuse across two\\generations of divisor sums\par}
+\vspace{5pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted research draft\par}
+\vspace{7pt}
+
+For an odd perfect number $n$ the primes of $\sigma(p^a)$ must all divide $2n$ whenever $p^a\parallel n$. If $q$ is an odd prime in that output and $q^b\parallel n$, the primes of $\sigma(q^b)$ must also divide $2n$. To use both facts at once we need to count the primes shared between these outputs.
+
+\result{\strong{Proposed bound under the truncated height inequality (V).}
+Let $n\to\infty$ through odd perfect numbers, or more generally through odd harmonic numbers with $\tau(n)\equiv2\bmod4$. Select a fixed number of exact powers $p^a\parallel n$ such that the least prime factor of each $a+1$ tends to infinity. Write $A$ for their product.
+
+If the number of distinct prime factors of each selected $\sigma(p^a)$ is bounded independently of $n$, then
+\[
+        A\le n^{1/4+o(1)}.
+\]
+The exponent improves to $1/5$ when any prime occurring to exponent one lies outside the first outputs, and to $1/7$ when its logarithm is $o(\log n)$ or it is absent.}
+
+\sub{Why a second generation matters}
+The earlier estimate [C] for one source with at most $k$ output primes was $k/(3k+1)$. It used one large recipient. Here the proposed one-quarter estimate uses all recipients of significant size together. It also applies to a fixed collection of sources. Page 10 gives the precise bounds, including a version with no fixed bound on the number of sources but an extra condition on the next outputs.
+
+\sub{A separate estimate with arbitrary growing exponents}
+Pages 12--16 remove the condition on the least prime factors and all output-count restrictions for a different bound. For a fixed number of selected powers with growing exponents, $A^3\sqrt Q\le n^{1+o(1)}$, where $Q$ is the prime of exponent one or 1 if absent.
+\sub{Status}
+This is a conditional proof draft for independent review. Pages 3--8 contain the geometric argument. The loss from small primes remains unresolved. Neither odd perfect nonexistence nor the restricted Ore conjecture follows. The finite checks do not verify the geometric argument.
+
+\sect{02 \quad / \quad THE SHARED-PRIME ESTIMATE}{Count each prime once}
+\small
+Let $S_b(Y)=1+Y+\cdots+Y^b$. All logarithms are natural. In a sequence indexed by a scale $H\to\infty$, take a fixed finite list of integers
+\[
+ x_i=p_i^{m_i},\qquad H_i=\log x_i\asymp H,\qquad
+                       \min_i\lpf(m_i)\longrightarrow\infty,
+\]
+where the $p_i$ are distinct odd primes at each step. Here $\lpf$ denotes the least prime factor and $m_i>1$. For each $i$ take a fixed, possibly empty, list of pairwise coprime odd integers $y_{ij}>1$ such that
+\[
+ \prod_j y_{ij}\mid x_i-1,\qquad \log y_{ij}\asymp H.
+\]
+No coprimality between different lists is assumed. Fix positive integers $b_{ij}$.
+
+\result{\strong{Theorem 1, conditional on (V).} With the above data one has
+\[
+ \log\rad\left(\prod_i(x_i-1)\prod_{i,j}S_{b_{ij}}(y_{ij})\right)
+     =\sum_i H_i+\sum_{i,j} b_{ij}\log y_{ij}+o(H). \tag{1}
+\]
+In particular all the losses from repeated factors inside an output and across these outputs have combined logarithmic size $o(H)$.}
+
+An overlap of two outputs is bounded by the total loss, since at a shared prime with valuations $a,b>0$ one has $\min(a,b)\le a+b-1$. Thus (1) also gives a pairwise estimate at the scale of the two rows being compared.
+
+\sub{Analytic input}
+For every smooth projective integral variety over $\QQ$, a reduced divisor $D$ with geometric simple normal crossings, an ample bundle $A$ and every rational $\epsilon>0$, assume that, off a proper closed subset, rational points satisfy
+\[
+         h_{K+D}(P)\le N^{(1)}(D,P)+\epsilon h_A(P)+O(1). \tag{V}
+\]
+The count takes $\log l$ once for each finite prime $l$ meeting the boundary, outside a fixed finite set. This is the rational-point specialization of the statement in [V]. We use no uniformity in the variety, dimension, exceptional set or constant. The upper bound in (1) follows by size. We seek the lower bound.
+
+\sub{Example}
+At $x=11^7$ the divisor sum $(x-1)/10$ equals $43\cdot45319$. The two outputs $S_2(43)=3\cdot631$ and $S_2(45319)=3\cdot127\cdot5390701$ share 3. Equation (1) allows such overlaps. It bounds their total size only in the indicated limit.
+\normalsize
+
+\sect{03 \quad / \quad MOVING COEFFICIENTS}{Working over functions of small height}
+\small
+Suppose (1) fails by a fixed fraction of $H$ along a sequence. Pass to a subsequence on an irreducible variety with function field $\kk=\QQ(x_i,y_{ij})$, such that every proper closed subset contains only finitely many terms. This follows by choosing a least-dimensional closed locus containing infinitely many terms. We use the same letters for functions and values. Every fixed rational function has height $O(H)$ on the sequence by evaluation of fixed polynomials. By countability and diagonal extraction make $h(f)/H$ converge for every $f\in\kk$. Put
+\[
+                   B=\{f\in\kk:h(f)=o(H)\}.
+\]
+It is a field by the elementary height inequalities and relatively algebraically closed in $\kk$ by the polynomial root height bound. It is finitely generated over $\QQ$. Indeed take a transcendence basis of $B$, extend to one of $\kk$, and use the finite degree of $\kk$ over the resulting purely transcendental field to bound the algebraic degree of $B$ over the first basis.
+
+\sub{Relative sections}
+For any intermediate field $B\subseteq K\subseteq\kk$ we can evaluate its generators at the same points. They give a generic sequence on a model of $K$ over $\QQ$. Work on a smooth projective model $X$ mapping to a smooth projective model $T$ of $B$. Resolve all specified functions to maps to projective lines and the union $D$ of specified zero or pole divisors to simple normal crossings, using reduced total inverse images. All these choices are fixed. Ample heights on $X$ are $O(H)$ and on $T$ they are $o(H)$. We write $X_B,D_B$ for the generic fibre and its boundary. The fibre is geometrically integral by relative algebraic closure in characteristic zero.
+
+\result{\strong{Observation.} For any fixed nonzero finite system of sections of $n(K_{X_B}+D_B)$ over $B$, the height of its projective evaluation satisfies
+\[
+       h([s_0:\cdots:s_k])\le n N^{(1)}(D,P)+o(H). \tag{2}
+\]}
+
+To see this, identify the generic restriction of $K_X+D$ with the relative bundle by choosing a rational top form on $T$. The sections extend with poles only over a proper closed subset of $T$. A sufficiently large effective divisor on $T$ clears those finitely many vertical poles. Its pullback costs $o(H)$. The projective height of the system is bounded by the bundle height up to $O(1)$ off the base locus, by the usual section bound or by blowing up that locus. Apply (V) and then let $\epsilon$ decrease to zero. Since all functions used for the boundary are morphisms, outside fixed bad primes any contact implies a contact with a specified value on one of the lines.
+\normalsize
+\sect{04 \quad / \quad THE FIRST GENERATION}{Independence of the large prime powers}
+\small
+\strong{Lemma 2.} The $x_i$ are algebraically independent over $B$, and
+\[
+ \log\rad\prod_i(x_i-1)=\sum_i H_i+o(H). \tag{3}
+\]
+
+\strong{Proof.} Take $K=B(x_i:\text{all }i)$ and mark the zeros and poles of these functions. The count is at most $\sum_i\log p_i=o(H)$. Wedges of $\dl x_i=\dd x_i/x_i$ of size $\trdeg_B K$ are regular logarithmic top forms. By (2), every ratio of two nonzero such wedges belongs to $B$. At least one is nonzero by separability. If the dimension is too small, there is a nontrivial $B$-linear dependence among the $\dl x_i$ over $B$, by Cramer's rule.
+
+Taking residues along all prime divisors on a smooth complete geometric model makes the integer matrix of their orders rank deficient. It then has a nonzero integral kernel vector $(a_i)$. The monomial $\prod_i x_i^{a_i}$ has trivial divisor and is algebraic over $B$, hence belongs to $B$. Yet distinct prime bases give height at least $\max_i|a_i|H_i$. This is impossible.
+
+Apply (V) on the product of projective lines at $(x_i)$ with $0,1,\infty$ marked on each. Independence over $\QQ$ puts the sequence off every proper exceptional subset eventually. The left side is $\sum_i H_i+O(1)$ and the count is at most $\sum_i\log p_i+\log\rad\prod_i(x_i-1)$. This proves (3). \hfill$\square$
+
+\sub{How much can an algebraic divisor remember?}
+\result{\strong{Lemma 3.} Fix nonnegative integers $A_i$. Suppose $U=\prod_i U_i$ belongs to $\kk$, with $U_i$ positive integer values dividing $(x_i-1)^{A_i}$. If $U$ is algebraic over $B(x_i:\text{all }i)$, there are fixed integers $0\le f_i\le A_i$ on a subsequence such that
+\[
+                   h\left(U_i/(x_i-1)^{f_i}\right)=o(H). \tag{4}
+\]}
+
+We will use this lemma only with $U_i$ explicit products of divisors. The proof occupies the next two pages. The geometric step controls all possible branches at once. The arithmetic step uses the large least prime factors of the lengths.
+
+For the geometric step take $K=B(x_i:\text{all }i)(U)$. In addition to zeros and poles of the $x_i$, mark just the poles of $U$ and $V=\prod_i(x_i-1)^{A_i}/U$. Both have integral values, so the count is still $o(H)$.
+\normalsize
+
+\sect{05 \quad / \quad THE GEOMETRIC STEP}{A finite cover and its missing divisors}
+\small
+\strong{Proof of Lemma 3, continued.} On the generic fibre, (2) shows that every positive logarithmic pluricanonical system has dimension at most one as a vector space. Indeed any ratio has height $o(H)$ and belongs to $B$. The independent $x_i$ give a nonzero logarithmic top form. Hence the open geometric generic fibre $W$ has logarithmic Kodaira dimension zero. These section dimensions are unchanged under field extension. We may embed the finitely generated base in $\CC$.
+
+The map $W\to\Gm^k$, with $k$ the number of $x_i$, is dominant and generically finite. It factors through the quasi-Albanese variety. By [F, Theorem 10.1 and Corollary 10.2] this variety has dimension $k$ and the quasi-Albanese map is birational. Indeed its dimension is at most $k$ and dominance forces it to be at least $k$. Up to translation its map to $\Gm^k$ is an isogeny. It is itself a torus since a semiabelian variety mapping onto a torus of equal dimension has full torus rank. Thus $W$ maps birationally to a torus with coordinates $s_1,\ldots,s_k$.
+
+\sub{Regularity on the torus}
+We justify the step from a birational map to Laurent polynomials. Write $\omega=\bigwedge_j\dl s_j$, a logarithmic top form on the smooth compactification. Suppose a regular function on $W$ has a pole at an irreducible Laurent polynomial $F$ on the torus. Take one monomial $M$ occurring in $F$ and put $g=M/F$.
+
+At every divisor where $g$ has a pole, $\omega$ vanishes as a logarithmic section. For an interior divisor its image in the torus cannot be dense in $F=0$, since a function with a pole there is regular on $W$. The image thus has codimension at least two, so the ordinary Jacobian vanishes. At a boundary divisor with all $s_j$ units, the ordinary form has no pole and hence vanishes in the logarithmic bundle.
+
+Otherwise make a unimodular monomial change so that just one coordinate has nonzero valuation. A pole of $g$ means the terms of $F$ of minimum valuation cancel in the residue field. After division by one of them they give a nonzero Laurent relation among the other $k-1$ residue coordinates. The wedge of their logarithmic differentials is zero, so the residue of $\omega$ vanishes. This proves the assertion in all cases.
+
+Consequently $g\,\omega^{\otimes n}$ and $\omega^{\otimes n}$ are independent logarithmic pluricanonical sections for sufficiently large $n$, a contradiction. Both $U$ and $V$ therefore extend as Laurent polynomials. The isogeny is dominated by a power map $x_i=t_i^d$ for some fixed $d$, by the finite index of its character lattice, absorbing translations in the coordinates.
+\normalsize
+
+\sect{06 \quad / \quad THE ARITHMETIC STEP}{Recovering a whole factor from its conjugates}
+\small
+On this power cover unique factorization of $UV$ gives
+\[
+ U=c\prod_i t_i^{n_i}F_i(t_i),\qquad
+ F_i(T)=\prod_{\zeta^d=1}(T-\zeta)^{e_{i\zeta}},\qquad
+                    0\le e_{i\zeta}\le A_i . \tag{5}
+\]
+The identity is available over a finite algebraic extension of $B$. Indeed the cover gives an embedding of $K$ into $\CC(t_i)$ over the $x_i$, and $U$ is algebraic over $B(x_i)$. Substitution of (5) in its polynomial equation and comparison of coefficients gives a nonzero polynomial for $c$ over $B(\mu_d)$. Equivalently the possible roots are obtained in a finite constant extension followed by adjoining the $d$th roots of the $x_i$.
+
+At the sequence points one may lift to this finite extension away from a fixed proper closed subset, by localizing to a finite integral extension and lifting geometric points. The specialized coefficient has absolute logarithmic height $o(H)$ by the polynomial root bound. We can take $t_i=x_i^{1/d}$ positive, rotating the fixed factors and passing to a subsequence. These rotations change $c$ at most by roots of unity.
+
+\sub{Separating the primes}
+Use normalized local weights in a common number field at each term. At primes over $p_i$, the contribution of all $x_j-1$ is $o(H)$ in absolute logarithmic size, since (3) bounds every repeated part and $\log p_i=o(H)$. Each $F_j(t_j)$ divides $(x_j-1)^{A_j}$ among algebraic integers. Equation (5) now forces $n_i=0$, as otherwise the contribution of $t_i^{n_i}$ alone would have magnitude $|n_i|H_i/d$.
+
+At a rational prime dividing just one $x_i-1$, the quotient $F_i(t_i)/U_i$ is a local unit up to the contribution of $c$. At primes shared by two or more $x_i-1$, their entire log mass is $o(H)$ by (3), since a multiplicity $a\ge2$ satisfies $a\le2(a-1)$. Thus the absolute finite log contributions to $F_i(t_i)/U_i$ sum to $o(H)$. All infinite log absolute values agree up to $O(1)$ since each conjugate of $t_i$ has the same growing modulus. The product formula gives $h(F_i(t_i)/U_i)=o(H)$.
+
+\sub{Transitivity}
+The polynomial $T^d-p_i^{m_i}$ is irreducible eventually. Taking a norm of its positive root shows the degree is divisible by $d$ since $\gcd(m_i,d)=1$. Write $F_i(t_i)$ up to a root of unity as a product of $(\zeta t_i-1)$ with multiplicities. Conjugation permutes the $d$ roots transitively. The ratio of a conjugated product to the original has height $o(H)$ since $U_i$ is rational. Unequal multiplicities would give a nonconstant rational function of $t_i$ from a fixed finite list, of height at least $H_i/d-O(1)$. Hence all multiplicities agree, proving (4). \hfill$\square$
+\normalsize
+\sect{07 \quad / \quad THE ONLY DEPENDENCIES}{When prime factors fill a row}
+\small
+Put $c_i=(x_i-1)/\prod_j y_{ij}$. Call the row full if $c_i\in B$, equivalently $\log c_i=o(H)$. A full row is nonempty and $c_i$ is an even positive integer at each specialization. Remove one $y_{ij}$ from each full row to obtain a list $Y'$.
+
+\result{\strong{Lemma 4.} The list $Y'$ is algebraically independent over $B(x_i:\text{all }i)$. In particular the entire field $\kk$ is purely transcendental over $B$ with coordinates the $x_i$ and $Y'$.}
+
+\strong{Proof.} Work on the model of $\kk$ with the boundary given by $0,1,\infty$ on each $x_i$ and $0,\infty$ on each $y_{ij}$. Its count is at most $\sum_i H_i+o(H)$ by divisibility. For any sublist $J$ of $Y'$ of size $\trdeg_{B(x_i)}\kk$, consider the form
+\[
+       \Omega_J=\bigwedge_i\dl x_i\ \wedge\ \bigwedge_{y\in J}\dl y .
+\]
+On the generic fibre, multiplying it by $\prod_{i\in I}(x_i-1)^{-1}$ for any subset $I$ still gives a logarithmic form. Indeed each replaced factor is $\dl(x_i-1)-\dl x_i$. Some $\Omega_J$ is nonzero by Lemma 2 and the full-row relations. The projective system of all these forms is a Segre product. Its evaluation has height
+\[
+      \sum_i H_i+h([\Omega_J]_J)+O(1).
+\]
+By (2) the last projective height is $o(H)$, so all nonzero minor ratios belong to $B$.
+
+If $Y'$ were dependent, Cramer's rule would give a nonzero $B$-linear relation among the $\dl y$ on the geometric generic fibre over $B(x_i)$. As on page 4, residues give a nonzero integral vector $(a_{ij})$, supported on $Y'$, such that $\prod y_{ij}^{a_{ij}}$ is algebraic over $B(x_i)$. Include the omitted variables with coefficient zero. For each $i$ take $d_i\ge0$ with $d_i+a_{ij}\ge0$ for all $j$. Apply Lemma 3 with
+\[
+          U_i=c_i^{d_i}\prod_j y_{ij}^{d_i+a_{ij}}
+\]
+and a sufficiently large fixed $A_i$. Algebraicity holds after multiplying by $\prod_i(x_i-1)^{d_i}$.
+
+Equation (3) bounds all overlap between $c_i$ and $\prod_j y_{ij}$ by $o(H)$ in log mass. Hence (4) forces $d_i+a_{ij}=f_i$ for every $j$, since each $\log y_{ij}\asymp H$. In a nonfull row the same holds for the cofactor, giving $d_i=f_i$. In a full row the omitted variable gives that equality. All $a_{ij}$ vanish, a contradiction. \hfill$\square$
+\normalsize
+
+\sect{08 \quad / \quad JOINT COUNT}{Why the second outputs have to be counted}
+\small
+\strong{Proof of Theorem 1.} Exchange $x_i$ for the omitted $y_{ij}$ in each full row using
+\[
+                           x_i=1+c_i\prod_j y_{ij}.
+\]
+By Lemma 4 we have independent coordinates over $B$ consisting of all the $y_{ij}$ and the $x_i$ of the nonfull rows. On a smooth model mark $0,1,\infty$ on all $x_i$, and $0,\infty$ and all zeros of $S_b$ on each associated $y=y_{ij}$, with $b=b_{ij}$. The count is bounded by the left side of (1) plus $o(H)$, since the primes of the $y$ are already counted and $\sum_i\log p_i=o(H)$.
+
+\sub{A system of logarithmic forms}
+Start with the wedge of the logarithmic differentials of the independent coordinates. For every $y$ multiply by one of
+\[
+                   \frac{y^e}{S_b(y)},\qquad 0\le e\le b.
+\]
+Independently for each nonfull $i$ multiply by $1$ or $1/(x_i-1)$, and for each full $i$ by $1$ or $1/x_i$. These are logarithmic top forms on the generic fibre. For nonfull coordinates this follows directly on the marked lines, since $S_b$ has simple nonzero roots. Pullback preserves the logarithmic pole bound. Here is the point requiring care for full rows.
+
+At a prime divisor where $x_i$ vanishes, some coordinate $y_*$ in that row does not reduce to a root of its $S_b$. Otherwise the product of the residues is a root of unity equal to $-1/c_i$. This is impossible since the specializations of $c_i$ are even positive integers. The multiplier $y_*^e/S_b(y_*)$ is regular there, including when $y_*$ has a zero or pole. In the wedge for the row we can replace $\dl y_*$ by $\dl(x_i-1)$ since $c_i$ is constant over the generic fibre. With the additional multiplier $1/x_i$ this becomes
+\[
+                  \frac{\dl(x_i-1)}{x_i}=\dl(x_i-1)-\dl x_i .
+\]
+This works separately for every vanishing full row. Elsewhere its extra multiplier is regular. Checking at divisors suffices on the smooth model.
+
+\sub{Taking heights}
+After cancellation of common factors the coordinate vector consists of all products of entries of $[1:x_i]$ or $[1:x_i-1]$ for each $i$, and $[1:y:\cdots:y^b]$ for each $y$. Its height is $\sum_i H_i+\sum_{i,j} b_{ij}\log y_{ij}+O(1)$. Apply (2) with $n=1$ to contradict the proposed failure of (1). \hfill$\square$
+\normalsize
+
+\sect{09 \quad / \quad APPLICATION TO PERFECT NUMBERS}{A bound with the small primes left visible}
+\small
+Let $n\to\infty$ be odd with $\sigma(n)\mid n\tau(n)$ and $\tau(n)\equiv2\bmod4$. This includes every odd perfect number by pairing divisors or using the parity of the prime-power divisor sums. Exactly one exponent is odd. Write $L=\log n$, $R=\log\rad n$ and $z=\log Q$ if there is an exponent-one prime $Q$, otherwise $z=0$.
+
+Select any number of source powers $p_i^{a_i}\parallel n$ with $\min_i\lpf(a_i+1)\to\infty$. Put $F_i=S_{a_i}(p_i)$, $w_i=\log F_i$ and $W=\sum_i a_i\log p_i$. Then $\sum_i w_i=W+O(\sum_i1/p_i)=W+o(L)$. Also $\sum_i\log p_i=o(L)$ and $\log\tau(n)=o(L)$ by the usual divisor bound. For a fixed $0<\delta<1$, mark primes $q\mid F_i$ with $\log q\ge\delta w_i$. Let $\mathcal M$ be those marked primes that divide $n$ and are outside the selected bases. Write
+\[
+    t_q=\log q,\quad b_q=v_q(n),\quad
+    M=\sum_{q\in\mathcal M} t_q,\qquad t_*=\max_{q\in\mathcal M}t_q
+\]
+with zero maximum for an empty set. For $q\in\mathcal M$ with $b_q\le5$, put $B_q=S_{b_q}(q)$. At fixed $0<\rho<1$ put
+\[
+  D=\sum_{\substack{q\in\mathcal M\\ b_q\le5}}
+     \left(\log B_q-
+      \sum_{\substack{r\mid B_q,\ r\ \mathrm{prime}\\ \log r\ge\rho\log B_q}}\log r\right).
+\]
+Thus $D$ includes repeated factors and all small distinct primes in these second outputs.
+
+\result{\strong{Theorem 5, conditional on (V).} With arbitrary selection size,
+\[
+                  L\ge W+6M-2D-3t_* -o(L). \tag{6}
+\]
+For a bounded number of sources one may set $D=0$ in (6) regardless of the number of prime factors of the $B_q$. If $z=o(L)$ one may omit $3t_*$.}
+
+\strong{Proof.} All first marks are eventually unique across rows. Otherwise take a sequence of collisions. The two row sizes are comparable since the common prime is marked in both. Use (1) with no $y$ at the scale of the larger row. This contradicts a shared prime of comparable log size. Discarding first marks outside $n$ or on the source bases loses $o(L)$ because their product divides $\rad(\tau(n))\prod_i p_i$. These observations will also be used on page 10.
+\normalsize
+\sect{10 \quad / \quad ACCOUNTING FOR THE EULER PRIME}{From the joint count to a component bound}
+\small
+Second marks $r$ are also eventually distinct across second outputs and disjoint from all retained first marks. A collision makes the one or two source sizes comparable, since $b_q\le5$ and both thresholds are fixed. Pass to fixed exponents. Use (1) at the larger scale with the one or two relevant recipients. If two recipients belong to the same row, they are distinct primes whose product divides that row. The same reasoning applied to a single output shows that its repeated log mass is $o(\log B_q)$ uniformly. The argument only compares a bounded number of rows in any one invocation.
+
+For bounded source count there are at most $1/\delta$ marks per row. Take every prime of each $B_q$, with a total loss $o(L)$ instead of $D$. Indeed, pass to fixed counts and bounded exponents and discard rows of size $o(L)$ after taking limits of the finitely many ratios to $L$. Apply (1) at scale $L$ to the rest.
+
+\sub{Three places for an exponent-one prime}
+Put $C=\sum_{\mathcal M}(b_q-2)_+ t_q$ and $J=\sum_{q\in\mathcal M,\,b_q\le5} b_q t_q$. Let $z_0=z$ if $Q$ exists and is absent from both counted generations, and zero otherwise. The distinct counted primes outside $n$ cost at most $\log\tau(n)$. Consequently
+\[
+     R\ge M+J-D+z_0-o(L),\qquad L\ge W+2R+C-z-o(L).
+\]
+The second inequality deletes the selected bases from the radical first. Each remaining prime occurs at least twice except possibly $Q$.
+
+A recipient of exponent $b\ge2$ contributes at least $4t_q$ to $2J+C$, even when $b\ge6$. If $Q$ is a first mark, it contributes only $2z$ and we subtract another $z$, losing $3z\le3t_*$. If $Q$ is counted only in $B_q$, then $z\le b_qt_q+O(1)$, and the contribution at that $q$ after subtraction is at least $(2b_q-2)t_q-O(1)$, losing at most $2t_*+O(1)$. Otherwise $2z_0$ covers $z$. This proves (6), including the improvement when $z=o(L)$. \hfill$\square$
+
+\sub{Corollary 6}
+With a fixed bound on $\omega(F_i)$, $W-M\le O(\delta L)+o(L)$ by (1) on one row and the discarded-mark estimate. If the source count is bounded, let $\delta$ decrease after the size limit. If it is unbounded, assume also a fixed bound on $\omega(B_q)$ for the indicated exponents. Then $D\le O(\rho L)+o(L)$ and we let both thresholds decrease after the size limit. Since $t_*\le W+o(L)$, this gives $4W\le L+o(L)$, or $5W\le L+o(L)$ if $Q$ never divides the first outputs. If $z=o(L)$ it gives $7W\le L+o(L)$.
+\normalsize
+
+\sect{11 \quad / \quad TESTING THE LIMITS}{What a general proof would still need}
+\small
+\sub{A criterion without a factor-count cutoff}
+For an arbitrary selection define the nonnegative limiting loss
+\[
+ \Lambda=\inf_{\delta,\rho\in(0,1)}
+       \limsup_{n\to\infty}
+        \frac{6(W-M)_++2D}{L}.
+\]
+For bounded selection size omit $D$. Since $M\le W+o(L)$, (6) implies
+\[
+       \limsup W/L\le (1+\Lambda)/4,
+   \qquad
+       \limsup W/L\le (1+\Lambda)/7\quad\text{if } z=o(L).
+\]
+Any putative family with $W/L\to1$ must have $\Lambda\ge3$ and, if $z=o(L)$, $\Lambda\ge6$. When the minimum regular length tends to infinity through primes and the logarithmic cost of the special prime power is $o(L)$, this applies to the selection of all regular rows. In that case every regular recipient is itself selected, so the retained set $\mathcal M$ is empty. The substantive earlier conclusion is that even \emph{before} discarding selected bases, the first marks only have total log size $o(L)$ at every fixed threshold.
+
+\sub{Why the missing estimate cannot concern arbitrary rows alone}
+Take distinct odd primes $l_1,\ldots,l_k$ and put $m=\prod l_j$. The factorization
+\[
+        S_{m-1}(p)=\prod_{d\mid m,\ d>1}\Phi_d(p)
+\]
+illustrates the role of the divisor structure of $m$. For a concrete way to make every factor small, take consecutive primes $l_j$ above a growing cutoff $u$ and continue until $\sum_j 1/l_j\ge u$. This is possible by divergence of the prime reciprocal sum. Then for fixed $p=3$,
+\[
+    \max_{d\mid m}\log|\Phi_d(3)|\le\varphi(m)\log 4
+                  \le m e^{-u}\log 4.
+\]
+Here $\varphi(d)\le\varphi(m)$, and each cyclotomic root has modulus one. All first marks therefore disappear as $u$ grows even though the least prime factor tends to infinity. This construction concerns standalone rows with composite lengths and does not give an odd perfect number.
+
+\sub{The precise obstruction}
+The geometry controls overlap at comparable scales. Many smaller factors could collectively carry essentially the entire output of a large row. Moreover, the argument does not treat a population of bounded regular exponents. Neither limitation is resolved by an assertion of automorphy for the curves in [J].
+\normalsize
+
+\sect{12 \quad / \quad A DIFFERENT BOUND}{Removing the restriction on the lengths}
+\small
+A separate argument sharpens the one-third estimate of [C] when the exceptional prime is large. It uses the geometric step of Lemma 3 but does not need transitivity on all roots. The stronger coefficient here uses the congruence modulo four.
+
+\result{\strong{Theorem 7, conditional on (V).} Keep the harmonic and parity assumptions on $n$. Select at most a fixed number of powers with $\min_i a_i\to\infty$, with no assumption on the prime factors of $a_i+1$ or the number of output primes. Write $W=\sum_i a_i\log p_i$, $L=\log n$, and $z=\log Q$ if $Q\parallel n$ is a prime of exponent one, otherwise $z=0$. Then
+\[
+                      3W+\tfrac12 z\le L+o(L). \tag{7}
+\]
+In addition, if $q$ is any odd prime dividing a selected $S_{a_i}(p_i)$ with $a_i$ even, and $q$ is not the exponent-one prime, then
+\[
+                      3W+\tfrac23\log q\le L+o(L). \tag{8}
+\]}
+
+For example, if there are at most $k$ selected powers, all with even exponents and at most $C$ distinct output primes each, then $(3+1/(2kC))W\le L+o(L)$. Indeed some output prime has logarithm at least $W/(kC)-o(L)$ by (3), which needs only growing exponents. Use (7) or (8) according to its type.
+
+\sub{The overlap to estimate}
+Keep just sources with $\log x_i\asymp L$ on a subsequence, $x_i=p_i^{a_i+1}$. The other finitely many cost $o(L)$ after taking limits of all size ratios. Take an odd prime $q$ of logarithm $t\asymp L$ dividing a selected $S_{a_i}(p_i)$ of even exponent. Thus $q\mid n$ by $\log\tau(n)=o(L)$, and on a subsequence $b=v_q(n)$ is fixed. Put $x=x_i$, so its length $m=a_i+1$ is odd. We claim
+\[
+ \log\rad\left(S_b(q)\prod_j(x_j-1)\right)
+       \ge \sum_j\log x_j+(1-\theta)bt-o(L), \tag{9}
+\]
+where $\theta=1/2$ in general, $1/3$ for $b=1$ without a congruence, and $1/4$ for $b=1$, $q\equiv1\bmod4$. The congruence is automatic in this application. Indeed the sole odd exponent gives the sole even row and $v_2(\sigma(n))\le v_2(\tau(n))=1$, so $v_2(q+1)=1$ when $b=1$.
+\normalsize
+
+\sect{13 \quad / \quad AN EXCEPTIONAL CURVE}{Reducing the overlap to roots of unity}
+\small
+\strong{Proof of (9).} Take a generic subsequence as on page 3. Use $\kk=\QQ((x_j)_j,q)$ and its small-height field $B$. The $x_j$ are independent over $B$ by Lemma 2, since $\log p_j=o(L)$. If $q$ is transcendental over $\QQ((x_j)_j)$, (V) with $0,1,\infty$ on each $x_j$ and $0,\infty$ and the zeros of $S_b$ on $q$ suffices with $\theta=0$.
+
+Otherwise $B=\QQ$ by transcendence degree, independence of the $x_j$ over $B$ and density of rational points. Apply the proof of Lemma 3 through (5) with $U=q$, $V=(x-1)/q$, and only the corresponding $A_i=1$. The transitivity step is unnecessary. The coefficient in (5) is now constant. The argument over $p_j$ still removes the Laurent monomials by (3). Thus $q$ is algebraic over $\QQ(x)$ alone.
+
+On the smooth complete model of $\QQ(x,q)$, mark the zeros and poles of $x$. Their count is $o(L)$, so the log canonical degree cannot be positive by (V) and height comparison on a curve. Hence there is one zero and one pole, both rational, on a genus-zero curve. Choose a parameter $u$ with $x=c u^d$ where $c$ is a positive $d$th-power-free integer and $u$ takes positive integral values after a sign choice and restriction. This follows by rescaling the parameter at each prime of the rational constant. Integrality forces $q=F(u)/D$ for a primitive polynomial $F$ of positive leading coefficient and integer $D>0$. A nonconstant denominator would divide a fixed nonzero resultant at unbounded integers. Primality gives primitivity after cancellation and irreducibility of $F$. Divisibility $q\mid x-1$ gives $F(T)\mid cT^d-1$ over $\ZZ$ by the same resultant argument and Gauss's lemma.
+
+Put $e=\deg F$ and $J(Z)=F(c^{-1/d}Z)$. It is monic, with simple roots among the $d$th roots of unity, and $J(0)=\pm1$. For each nonidentity $(b+1)$st root $\eta$, the polynomial $J-D\eta$ has only simple nonzero roots. Indeed a repeated root is an algebraic integer whose conjugates are strictly inside the unit disk by Gauss--Lucas and simplicity of the roots of each conjugate of $J$. It must be zero. A zero root requires $F(0)=-1,D=1$ and is excluded on page 14.
+
+The coordinates $u$ and all other $x_j$ remain algebraically independent. Apply (V) on their product of lines, marking $0,\infty$ and all distinct roots of $(cT^d-1)S_b(F(T)/D)$ on $u$, and $0,1,\infty$ elsewhere. Here $\log\rad u=o(L)$. Since $t=e\log u+O(1)$, (9) follows if at most $\theta be$ roots are shared. We now prove this bound.
+\normalsize
+
+\sect{14 \quad / \quad DEGREE COUNTS}{The one case where the half bound can persist}
+\small
+Put $g=d,h=1,B_0=1$ for $c=1$. Otherwise $c=p^j$ for a fixed odd prime $p$, $0<j<d$, and put $g=\gcd(j,d)$, $h=d/g$, $B_0=p^{j/g}$. In both cases $g\mid m$ is odd and $cT^d-1=(B_0T^h)^g-1$. For a root $\alpha$ of $F$ let $\xi=B_0\alpha^h$ have order $N\mid g$.
+
+If $N=1$, the factor is $F=B_0T^h-1$ by taking the norm of a root and using $\gcd(j/g,h)=1$ when $c>1$. This case includes any $F(0)=-1$ because it has a positive root. Then $D\ne1$ since $u$ and $B_0$ are odd. Contact requires $Z^h=1+D\eta$ on the unit circle. Only $D=2,\eta=-1$ is possible, contradicting odd $g$.
+
+For $N>1$ there are no real roots. Thus $J$ is reciprocal with constant one. A shared root satisfies $Z^d=1$ and $J(Z)=D\eta$, hence $Z^e=\eta^2$ by conjugation. This gives at most $\gcd(d,e)$ possibilities per $\eta$.
+
+\sub{Two possible degrees}
+Let $E=\QQ(\xi)$, $w=[E(\alpha):E]\le h$, so $e=\varphi(N)w$. When $c>1$, the absolute value of the relative norm of $\alpha$ equals $p^{-(j/g)w/h}$ and lies in a cyclotomic field, since the norm differs by a root of unity. A rational power $p^{a/b}$ in lowest terms in an abelian extension has $b\le2$ by the degree from norms and normality of its real field. Thus $w=h$ or $h/2$. In the latter case $h$ is even and $\sqrt p\in E$. Indeed $\alpha^{h/2}$ equals a square root of $\xi$ in $E$ divided by $\sqrt{B_0}$ up to sign. If $\sqrt p\notin E$, the degree over $E$ is twice the degree over $E(\sqrt p)$, which is at least $h/2$ by the same norm argument there. Since $N$ is odd, ramification of the quadratic field forces $p\equiv1\bmod4$ and $p\mid N$.
+
+Hence $e/\gcd(d,e)$ is even, since $\varphi(N)$ is even and in the split case is divisible by four. This proves the half bound. For $b=1$ only the ratio two needs improvement. If $w=h$ this requires $N=l^a$ for a prime $l\equiv3\bmod4$. Here $J(Z)=\Phi_N(Z^h)$, and $Z^e=1$ implies $(Z^{hl^{a-1}})^{l-1}=1$. The geometric sum of length $l$ is either 1 or $l$, never $-D$.
+\normalsize
+\sect{15 \quad / \quad THE SPLIT CASE}{A character sum and the parity test}
+\small
+If $w=h/2$ and $e/\gcd(d,e)=2$, then $v_2(\varphi(N))=2$. Thus $N=p^a$ with $p\equiv5\bmod8$. Write $\chi$ for the Legendre symbol modulo $p$. For a primitive $p$th root $\zeta$ we have
+\[
+ J(Z)=L_\pm(T),\qquad T=Z^{(h/2)p^{a-1}},\qquad
+ L_\pm(T)=\prod_{j=1}^{p-1}(1\mp\chi(j)\zeta^j T).
+\]
+Indeed the conjugates of $\alpha^{h/2}$ come from a primitive $p^a$th root divided by $\sqrt{B_0}$. The sign of the square root changes by $\chi$ under cyclotomic conjugation, since $\QQ(\sqrt p)$ is the quadratic subfield of $\QQ(\zeta)$. Each conjugate has $h/2$ lifts by the degree. After scaling, grouping the primitive indices modulo $p$ gives the displayed factors, using $\chi(-1)=1$. In particular $L_+L_-=\Phi_p(T^2)$.
+
+For a shared root, $T^{p-1}=1$ and $T^{2g}=1$, so $T^{(p-1)/2}=1$. Conjugation switching $\sqrt p$ and fixing $T$ exists by coprime conductors. Thus both factors equal $-D$. Their product is $p$ if $T^2=1$, impossible, and 1 otherwise. Hence $D=1$.
+
+\sub{Without the parity test}
+Reduction at a prime above $p$ sends both factors to $(1-T^2)^{(p-1)/2}$. The possible $T$ reduce injectively to squares $v\ne0,\pm1$ in $\FF_p$ with $\chi(v^2-1)=-1$. Their number is
+\[
+       \frac{p-3-\sum_{v\in\FF_p}\chi(v^3-v)}{4}.
+\]
+Exclude the two squares $1,-1$ and expand the indicators using $\sum_v\chi(v^2-1)=-1$, obtained by factoring $v^2-w^2=1$. Hasse's bound on $y^2=v^3-v$ gives at most $(p-3+2\sqrt p)/4\le(p-1)/3$ for $p\ge41$. For $5,13,29,37$ the counts are $0,4,4,8$. Each $T$ has at most $(h/2)p^{a-1}$ lifts. This proves the one-third bound in (9).
+
+\sub{With the parity test}
+At the integer parameter, $T=B_0^{p^{a-1}/2}u^{(h/2)p^{a-1}}\equiv1\bmod2$ in the cyclotomic integers since $(1+\sqrt p)/2$ is integral. Modulo 2 the polynomial $L_\pm$ equals $\Phi_p$, whose derivative at 1 is even. Thus $L_\pm(T)\equiv L_\pm(1)\bmod4$. We finish that calculation on the next page.
+\normalsize
+
+\sect{16 \quad / \quad RETURN TO THE INTEGER}{How much of the exceptional row can return?}
+\small
+Working modulo 4, each $1-\zeta^j$ is invertible since its norm is odd. Changing the signs of half the factors of $\Phi_p(1)$ gives
+\[
+ L_\pm(1)\equiv p\left(1+2\sum_{j:\,\pm\chi(j)=-1}
+                               \frac{\zeta^j}{1-\zeta^j}\right)
+       \equiv p\left(1-2\frac{p-1}{4}\right)\equiv3\pmod4 .
+\]
+Each pair $j,-j$ contributes $-1$ to the sum, and $(p-1)/4$ is odd. With $D=1$ this contradicts $q\equiv1\bmod4$. Thus only ratios $e/\gcd(d,e)\ge4$ need be allowed in the exceptional-prime application. This completes (9). \hfill$\square$
+
+\sub{Proof of Theorem 7}
+Removing all $p_j-1$ from the product in (9) loses $o(L)$ since the selected exponents grow. The remaining product divides $\sigma(n)$ because the prime $q$ of log size comparable to $L$ is outside the selected bases. Using $\sigma(n)\mid n\tau(n)$, we get $R\ge W+(1-\theta)bt-o(L)$. Also $L\ge W+2R-z-o(L)$ as before.
+
+If $z=o(L)$ the first-generation estimate (3) gives (7). When $z\asymp L$ and $Q$ is outside all first outputs, $R\ge W+z-o(L)$ suffices. Otherwise (9) with $q=Q$, $b=1$ and $\theta=1/4$ gives (7). For a different prime $q$ as in (8), use $b\ge2$ and $\theta=1/2$ to get $3W+2t-z\le L+o(L)$. Adding twice (7) gives (8) after division by three. Primes of log size $o(L)$ need only (3). Subsequences handle all limiting ratios. \hfill$\square$
+
+\sub{Why the split case is real}
+For $p=13$ take $F(X)=L_+(\sqrt{13}\,X)$ with the choice of sign making its linear coefficient $-13$. This is an integer polynomial of degree 12. The companion check gives
+\[
+ \gcd\big(F(X)+1,(13X^2)^{39}-1\big)
+       \ \doteq\ 169X^4+13X^2+1 ,
+\]
+where equality is up to a nonzero constant. Thus one third of the degree can occur in this polynomial test before using parity. At $X=1$, $F(1)=1803647$ is a prime congruent to 3 modulo 4, so it cannot serve as the exponent-one prime. This example makes no claim about infinitely many prime values.
+\normalsize
+\sect{17 \quad / \quad AUDIT AND REFERENCES}{What to verify independently}
+\small
+\sub{Geometric review}
+\iterm{1. Vertical poles.} In (2), a fixed relative section extends rationally on the total space. A pole dominating the base would persist on the generic fibre. For each remaining pole choose a hypersurface of the projective base through its image and multiply by a sufficiently high power of its pullback. The finite set of sections is fixed before (V) is used.
+
+\iterm{2. The open torus.} The quasi-Albanese result gives a birational map. The argument with $M/F$ on page 5 is needed to control the missing divisors. At an interior divisor the image has codimension at least two when a regular function would otherwise have a pole. At a boundary divisor the appropriate computation is the residue of the logarithmic wedge.
+
+\iterm{3. Conjugation.} In the example $p=5$, $d=10$, $m=11$, the field of tenth roots of unity contains $\sqrt5$. The positive tenth root $s$ of $5^{11}$ has $s^5=5^5\sqrt5$. An automorphism fixing the tenth roots of unity cannot send $s$ to every conjugate. Page 6 uses transitivity over $\QQ$ on all the roots including the action on the coefficients.
+
+\iterm{4. Quantifiers.} In the unbounded selection result a contradiction uses at most two source rows at fixed relative thresholds. Dropping the thresholds before the size limit would lose that reduction. No effective cutoff is given.
+
+\sub{Finite checks}
+The companion code factors sample rows and compares repeated and shared prime counts with direct products. It verifies the coefficient accounting at small exponents, performs symbolic checks of the changes of differential forms, and illustrates why the least-prime-factor assumption matters. It also checks the character counts and the split example for 13. These are consistency checks. They cannot certify (V), the treatment of exceptional varieties or the asymptotic conclusions.
+
+\sub{Sources}
+\footnotesize
+\refitem{[V]}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{OpenAI, Vojta's conjecture and strong Bombieri--Lang, 11 December 2026, Theorem A. Our numerical conclusions are conditional on the special case on page 2.}
+\refitem{[F]}{https://www.math.kyoto-u.ac.jp/~fujino/quasi-albanese.pdf}{O. Fujino, On quasi-Albanese maps, Theorems 1.1 and 10.1 and Corollary 10.2. Universal property, dominance and birationality in maximal logarithmic irregularity.}
+\refitem{[H]}{https://math.mit.edu/classes/18.783/2015/LectureNotes8.pdf}{MIT 18.783, Lecture 8. Hasse's bound for elliptic curves over finite fields, used on page 15.}
+\refitem{[C]}{https://github.com/jacobalansussman/mathslop/blob/af4a2718c2d65fec37debfac3b19c5bcff220257/papers/odd-perfect-numbers/05-Harmonic/Conductors.pdf}{J. Sussman, Ramification and shared primes in divisor sums, pp.\ 7--14. Earlier conditional single-recipient estimates and marked primes.}
+\refitem{[J]}{https://github.com/jacobalansussman/mathslop/blob/af4a2718c2d65fec37debfac3b19c5bcff220257/papers/odd-perfect-numbers/05-Harmonic/Joint.pdf}{J. Sussman, Joint ramification of divisor-sum Frey curves. The conductor calculations motivate keeping distinct prime labels across several rows.}
+\end{document}

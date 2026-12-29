@@ -1,0 +1,9 @@
+Shared recipient example: gcd(S_2(43), S_2(45319)) = 3
+Same-source tests: 576 Cross-source tests: 2574 Cross-source second-output gcds > 1: 666
+Logarithmic coordinate changes: 15 Simple root checks: 25
+Irreducible binomials: 63 plus d=10 cyclotomic intersection and a noncoprime control
+Coefficient checks: 100 Three-recipient cases: 19456
+Composite-length factorizations: 6
+Split-polynomial identity and gcd verified for 13, exceptional counts: {5: 0, 13: 4, 29: 4, 37: 8}
+Character and parity checks for primes 5 mod 8 below 1000: 43
+All finite checks passed.
