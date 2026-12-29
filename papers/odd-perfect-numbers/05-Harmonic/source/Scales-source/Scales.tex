@@ -1,0 +1,513 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={Prime powers and the return of divisor sums}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[1]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Sg}{S}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\tower}{\mathcal T}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dl}{\dd\!\log}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\lpf}{\operatorname{lpf}}
+\newcommand{\pbar}{\overline}
+\newcommand{\vT}{\nu_T}
+\newcommand{\ph}{\Phi}
+\phantomsection\pdfbookmark[1]{Overview}{start}
+\capline{01 \quad / \quad CONDITIONAL RESULTS}
+{\fontsize{24.88}{28}\selectfont\bfseries\sffamily\color{ink}Prime powers and the return\\of divisor sums\par}
+\vspace{5pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted research draft\par}
+\vspace{7pt}
+Let $n$ be odd and perfect. A component $p^a\parallel n$ contributes $1+p+\cdots+p^a$ to $\sigma(n)$. Every copy of $p$ needed on the other side of $\sigma(n)=2n$ must come from a different component. How large can $p^a$ be if we count those copies as well as the first output?
+
+\result{\strong{Proposed bounds under (V).} Let $n\to\infty$ through odd perfect numbers, or more generally odd harmonic numbers with $\tau(n)\equiv 2\pmod 4$. Then
+\[
+ \limsup \frac{v_3(n)\log 3}{\log n}<\frac15.
+\]
+For a possibly varying prime $p$ with $p^a\parallel n$ and $a\to\infty$, the bounds are
+\[
+ \limsup \frac{a\log p}{\log n}\le
+ \begin{cases}
+  3/13 & p\equiv 2\pmod 3,\\
+  1/3 & p\equiv 1\pmod 3 .
+ \end{cases}
+\]
+In the last case approaching $1/3$ requires the prime factors of $\sigma(p^a)$ to spread across arbitrarily many ranges of logarithmic size.}
+
+\sub{Two different obstructions}
+For 3, the prime of odd exponent must supply nearly all the required copies. We follow a prime supplying that prime in turn. For $p\equiv1\pmod3$ many squares can supply $p$. At the one-third limit almost every square, by logarithmic weight, would have to supply close to its own base in powers of $p$. Theorem 11 forces the ratio of logarithmic sizes to tend to zero on almost all such links, for any fixed number of selected components. Its key congruence on page 15 is unconditional.
+
+\sub{Scope}
+Theorem 13 on pages 18--20 allows a growing set of bases. In particular, all prime powers with base at most $C\log\log n$ together contribute at most $n^{1/3+o(1)}$ for fixed $C$. The main bounds are conditional and asymptotic. There is no effective threshold here. The strict bound for 3 gives no numerical margin. This draft leaves open both the existence of an odd perfect number and the restricted Ore conjecture.
+
+\sect{02 \quad / \quad SETUP}{What has to return}
+\small
+Write $S_b(r)=1+r+\cdots+r^b$, $\Phi(r)=S_2(r)$, $L=\log n$ and $R=\log\rad n$. All logarithms are natural. Assume throughout
+\[
+ n\text{ odd},\qquad \sigma(n)\mid n\tau(n),\qquad \tau(n)\equiv2\pmod4 .
+\]
+These hypotheses hold for odd perfect numbers. Indeed $v_2(\sigma(n))=1$ forces one odd exponent $\alpha$ at a prime $P$, with $P\equiv\alpha\equiv1\pmod4$, by factoring $S_\alpha(P)$ into $P+1$ and $S_{(\alpha-1)/2}(P^2)$. The same conclusion holds under the displayed assumptions since the divisor count gives exactly one odd exponent and $v_2(\sigma(n))\le1$. Put $Q=P$, $z=\log Q$ when $\alpha=1$, and $Q=1$, $z=0$ otherwise.
+
+\sub{The error allowed by harmonicity}
+With $k=n\tau(n)/\sigma(n)$ one has $1\le k\le\tau(n)$, and hence
+\[
+ \sum_\ell \left|v_\ell(\sigma(n))-v_\ell(n)\right|\log\ell
+ \le 2\log\tau(n)=o(L). \tag{1}
+\]
+Here and below $\ell$ runs over primes. The divisor bound follows, for example, from $b+1\le r^{\epsilon b}$ for all sufficiently large primes $r$, with a constant for each remaining prime. Also $\omega(n)=O(L/\log L)$ by comparison with $\omega(n)!$.
+
+\sub{Height assumption}
+On each fixed smooth projective integral variety over $\QQ$ with reduced geometric simple normal crossings divisor $D$, for every ample divisor $A$ and rational $\epsilon>0$, assume that off a proper closed subset
+\[
+         h_{K+D}(u)\le N^{(1)}(D,u)+\epsilon h_A(u)+O(1). \tag{V}
+\]
+The count includes $\log\ell$ once at a prime of contact, omitting a fixed finite set. This is the rational-point input used in [R] from the statement of [V]. We have not independently verified that preprint. Only fixed varieties are used. On a line, marking $0,1,\infty$ gives
+\[
+   \log\frac{S_b(r)}{\rad S_b(r)}
+      \le \log r+\epsilon (b+1)\log r+O_\epsilon(1). \tag{2}
+\]
+In fact apply (V) to $r^{b+1}$, use $r^{b+1}-1=(r-1)S_b(r)$ and $\rad r=r$ for prime $r$. The finite exceptional points are absorbed by the constant.
+\normalsize
+\sect{03 \quad / \quad FIRST COPIES}{A bound that allows moving primes}
+\small
+Select a nonempty set $T$ of at most $k_0$ exact components $p^{a_p}\parallel n$ with $\min a_p\to\infty$, where $k_0$ is fixed. Identify $T$ with its prime bases. Write
+\[
+ W=\sum_{p\in T}a_p\log p,\quad F=\prod_{p\in T} S_{a_p}(p),\quad
+ \vT(m)=\sum_{p\in T}v_p(m)\log p,\quad u_r=\vT(S_b(r))\quad(r^b\parallel n).
+\]
+By (1), $\sum u_r=W+o(L)$. The first output obeys
+\[
+                 \log F=W+o(L),\qquad \log\rad F=W+o(L). \tag{3}
+\]
+For one component this follows from (2). For several use [R, Lemma 2, p.\ 4] on $x_p=p^{a_p+1}$, removing $p-1$ of total log size $o(L)$. Terms with $a_p\log p=o(L)$ may be dropped after taking subsequential limits. Thus $\vT(F)=o(L)$, since first copies cost $\sum_{p\in T}\log p=o(L)$.
+
+\result{\strong{Lemma 1.} Assuming (V), even with moving primes,
+\[
+                \sum_{r\notin T,\ r^b\parallel n}(u_r-\log r)_+=o(L). \tag{4}
+\]
+No bound on the number of factors of any $S_b(r)$ is required.}
+\strong{Proof for large $b$.} Fix $\eta>0$. In (2) we must add back the first copy of each $p\in T$ dividing the output. Those with $\log p\le\eta b\log r$ cost at most $k_0\eta L$ in total. For sufficiently large $B=B(\eta)$, a given $p$ can occur in at most one output with $b>B$ and $\log p>\eta b\log r$.
+
+Indeed failure for arbitrarily large $B$ produces two distinct bases of growing exponent with $b\log r\asymp\log p\to\infty$, sharing $p$. Apply (3) just to those two powers at scale $\log p$. The first-output radical assertion is independent of harmonicity. Losing a full $\log p$ to overlap is impossible. Hence the remaining first copies cost at most $\sum_{p\in T}\log p=o(L)$. The errors of (2) sum to at most $2\epsilon L+o(L)$ for fixed $\epsilon$. Both small parameters can be made arbitrarily small after treating the finitely many exponents $b\le B$.
+\normalsize
+\sect{04 \quad / \quad CONGRUENCES}{Why repeated large returns are sparse}
+\small
+\strong{Proof of Lemma 1 for fixed $b$.} For $h\le\log r<2h$, suppose $u_r>(1+\delta)\log r$ with $0<\delta<1$ fixed. Put $w_p=v_p(S_b(r))\log p$. Round each $w_p$ down to a multiple of $\delta h/(2k_0)$. There are boundedly many resulting vectors since $u_r\le 2bh+O(1)$, for $h\ge1$.
+
+For each vector let $M$ be the product of $p$ to the rounded weight divided by $\log p$ and then rounded \emph{up} to an integer exponent. Thus $M\mid S_b(r)$ and $\log M\ge u_r-\delta h/2>\log r$. For each such $M$ there are at most $C_b^{k_0}$ possibilities for $r$. Indeed the roots of $S_b$ modulo any prime power have uniformly bounded count. They are among the $(b+1)$st roots of unity, of which there are at most $b+1$ for odd prime powers by cyclicity. Use the Chinese remainder theorem and $0<r<M$.
+
+Consequently the overshooting bases have total log weight $O_{b,k_0,\delta}(H)$ up to $\log r\le H$, by summing dyadic bands. Take $H=\rho L$. Above it there are at most $1/\rho$ bases and (2) gives excess $o(L)$ for each, since $\sum_{p\in T}\log p=o(L)$. Let $\rho$ and then $\delta$ tend to zero. This proves (4). \hfill$\square$
+
+\sub{A quantitative estimate for the smallest square bases}
+Write $X=\sum_{r\notin T,\ r^2\parallel n}\log r$, and let $D_A$ restrict that sum to $r\le L^A$, for fixed $A\ge1$. Then
+\[
+                \sum_{r\notin T,\ r^2\parallel n} u_r
+                    \le X-D_A/A+o(L). \tag{5}
+\]
+For $r\le L^A$ and $u_r>(1-1/A+\delta)\log r$, the exact return modulus $M=\exp u_r$ has only $O_{A,k_0}((1+\log L)^{k_0})$ possibilities by bounding each valuation. For each $M$ there are at most $2^{k_0}$ root classes and $r/M\le L^{1-A\delta}$, where $0<\delta<1/A$. Their total log weight is $o(L)$. Use (4) above the cutoff and let $\delta\downarrow0$.
+
+\result{For example, square bases below $(\log n)^2$ can return at most half of their combined logarithmic weight to any fixed number of selected bases, up to $o(L)$. This allows all the selected primes to vary.}
+\normalsize
+\sect{05 \quad / \quad THE EXPONENT-ONE PRIME}{When a prime can feed the selected powers}
+\small
+We will use the following elementary specialization of the height argument. Along a subsequence of points in fixed coordinates, choose an irreducible closed locus over $\QQ$ of least dimension containing infinitely many terms. On this subsequence every proper closed subset contains only finitely many terms. We call it generic on its locus. For curves take smooth projective models. The points lift rationally off finitely many exceptions. Heights of divisors of degree $d$ on a fixed curve are $d$ times a degree-one height up to a relative $o(1)$ error in the scale, by height comparison. In particular a positive-degree divisor has unbounded height here.
+
+\result{\strong{Lemma 2.} If $Q>1$ divides $F$, then
+$\log\rad(Q+1)=z+o(L)$, so $\vT(Q+1)=o(L)$.}
+\strong{Proof.} It suffices to treat $z\asymp L$. Write $x=p^{a_p+1}$ for a source with $Q\mid x-1$. If $(x,Q)$ is generic in the product of lines, mark $0,1,\infty$ on the first and $0,-1,\infty$ on the second. Then $\log x+z\le\log x+\log\rad(Q+1)+o(L)$ by (V), since $Q$ was already counted and $\log p=o(L)$.
+
+On a curve, marking the zeros and poles of $x$ costs $o(L)$. By (V), $2g-2$ plus their distinct count is nonpositive. Hence there are just two, both rational, on a genus-zero curve. Choose a rational coordinate $u$ so $x=c u^d$ for fixed positive $d$th-power-free integer $c$, by rational rescaling and a sign choice. Integrality of $x$ forces $u$ integral. Write $Q=G(u)/D$ for a primitive integral polynomial with positive leading coefficient and integer $D>0$. Indeed a nonconstant reduced denominator divides a fixed nonzero resultant. Primality removes content and gives irreducibility. Likewise $G\mid cU^d-1$ by divisibility at the points and Gauss's lemma.
+
+The monic polynomial $J(Z)=G(c^{-1/d}Z)$ has simple unit-circle roots and constant $\pm1$. Monicity follows by taking absolute values of the root product. Every conjugate has the same root property. A repeated root of $J+D$ is an algebraic integer with all conjugates strictly inside the unit disk by Gauss--Lucas, hence zero. But $G(0)=-D$ would mean $D=1$ and $G$ has a positive root. As $G$ divides $cU^d-1$ with odd $c$, its leading coefficient is odd. The parity exclusion is detailed next.
+\normalsize
+\sect{06 \quad / \quad TOTAL WEIGHT}{Combining the two counts}
+\small
+If $c=1$, a positive root forces $G=U-1$. Otherwise $c=p_0^j$ for a fixed odd prime $p_0$ since $x$ is a prime power. With $g=\gcd(j,d)$ the factor containing the positive root is $p_0^{j/g}U^{d/g}-1$. Its irreducibility follows by taking norms of the root, which forces its degree to be divisible by $d/g$. Both possibilities give $G(u)$ even as $u$ is odd. Thus all roots of $G+D$ are simple and nonzero. Apply (V) on the $u$-line marking these roots, zero and infinity. Since $\log\rad u=o(L)$ this gives $\log\rad(Q+1)\ge (\deg G)\log u-o(L)=z-o(L)$, proving Lemma 2. \hfill$\square$
+
+\sub{Accounting}
+Use $X,D_A$ from page 4. For $r^b\parallel n$, $r\notin T$, $b\ge 3$, put
+\[
+ y=\sum\log r,\quad Y=\sum b\log r,\quad E=Y-2y\ge 2y .
+\]
+Here every such $b$ is at least four. Put $z_0=z$ if $Q>1$ and $Q\nmid F$, and zero otherwise. Let $W_*$ be the part of $W$ on primes $p\not\equiv1\pmod3$. We have
+\[
+ \begin{aligned}
+ L&=W+2X+Y+z,\\
+ W&\le X-D_A/A+y+z_0+o(L),\\
+ W_*&\le y+z_0+o(L).
+ \end{aligned} \tag{6}
+\]
+Indeed (1), (3)--(5) and Lemma 2 give the first return inequality. All prime factors of $\Phi(r)$ other than 3 have order three for $r$ modulo that prime, and $v_3(\Phi(r))\le1$. This gives the last line.
+
+Also $L=W+2R-z+E+o(L)$. By (1) and (3), $R\ge W+z_0-o(L)$. Combining this with (6) gives
+\result{\strong{Theorem 3.} Under (V),
+\[
+ 3W+E+\max\{z,\ 2D_A/A+z-2z_0\}\le L+o(L).
+\]
+In particular $3W+\max\{W_*,D_A/A\}\le L+o(L)$. If $z_0=0$ we have $3W+2W_*+2D_A/A\le L+o(L)$.}
+The bound with $z$ improves the coefficient $1/2$ in [R, Theorem 7] for the same selection. Only the first-output lemma of that draft is needed for the proof above.
+\normalsize
+\sect{07 \quad / \quad TWO SUCCESSIVE DIVISIBILITIES}{Tracing the supplier of a large prime}
+\small
+\result{\strong{Lemma 4.} Suppose $x=p^m$ with $p$ prime, $m\to\infty$, and $s,Q$ are primes with
+\[
+ s\mid x-1,\qquad Q\mid S_b(s),\qquad b\ge2\text{ fixed and even}.
+\]
+Assume $\log x,\ t=\log s,\ z=\log Q$ are comparable to $L\to\infty$. Under (V),
+$U=v_p(Q+1)\log p\le t+o(L)$.}
+\strong{Proof.} If $(s,Q)$ is generic in the product of lines, mark $0,\infty$ and the zeros of $S_b$ on the first, and $0,-1,\infty$ on the second. Then
+\[
+ bt+z\le t+bt+z-U+o(L)
+\]
+since $Q$ was already counted and $\log p=o(L)$. Otherwise the pair lies generically on a curve $C$.
+
+\sub{The coordinate $x$ independent of the curve}
+On $\PP^1\times C$ mark $0,1,\infty$ on the line and the zeros and poles of $s$ on $C$. The count is at most $\log x+o(L)$ because $s\mid x-1$. The line already contributes $\log x$ to the height in (V), so $C$ has genus zero and $s$ has one zero and one pole. In a rational coordinate $v$, $s=c v^d$ with $c$ positive integral and $d$th-power-free. As on page 5, $v$ is integral. Since $s$ takes unbounded prime values, $d=1$ and $s$ is a coordinate.
+
+Thus $Q=G(s)/D$ with $G$ an irreducible factor of $S_b$ in $\ZZ[Z]$ and $D>0$ fixed, by the same resultant argument. Here $G$ is monic with constant 1, since the length is odd. The Gauss--Lucas argument on page 5 gives only simple nonzero roots for $G+D$. Applying (V) with $0,\infty$ and these roots on the $s$-line gives only
+$\log\rad(Q+1)\ge (\deg G-1)t-o(L)$, since $s$ itself costs $t$. This suffices to give $U\le t+o(L)$.
+
+\sub{All three coordinates on a curve}
+Mark zeros and poles of $x$ as on page 5. Again $x=c u^d$ with integral $u$ and $s,Q$ are rational polynomials in $u$ by integrality. Divisibility forces $Q(u)$ to divide $S_b(s(u))$ over $\QQ[u]$. The latter has no real root because $b$ is even. Thus $Q(0)>0$ as the polynomial takes positive values and never vanishes on the real line. Since $u$ is a power of $p$ of growing valuation, $Q(u)+1$ has bounded $p$-valuation by its fixed nonzero constant term, after clearing fixed denominators. This proves the lemma. \hfill$\square$
+\normalsize
+\sect{08 \quad / \quad PRIMES CONGRUENT TO TWO MODULO THREE}{A bound for a moving prime}
+\small
+\result{\strong{Theorem 5.} Assuming (V), for $T=\{p\}$ with $p\equiv2\pmod 3$ and $p^a\parallel n$, $a\to\infty$, we have $W=a\log p\le(3/13)L+o(L)$.}
+\strong{Proof.} Take a subsequence with $W\asymp L$. If $z_0=0$, Theorem 3 gives $5W\le L+o(L)$. Otherwise $Q\nmid F$, $x=p^{a+1}$, $F=S_a(p)$. Put $U=v_p(Q+1)\log p$. By (1) and (4), as no square can contribute,
+\[
+       W\le U+y+o(L),\qquad L\ge3W+E+z-o(L).
+\]
+We may take $U\asymp L$, since $U=o(L)$ gives $E\ge2W-o(L)$. Thus $z\asymp L$ and (1) forces a prime $s^b\parallel n$ with $Q\mid S_b(s)$. Necessarily $s\ne p,Q$, $b$ even, and $bt\ge z-O(1)$ for $t=\log s$. We seek $E+z\ge4W/3-o(L)$.
+
+\iterm{If $b\to\infty$,} $t=o(L)$ and $E\ge 2y+(b-4)t$. Thus $E+z\ge2(W-U)+2z-o(L)\ge2W-o(L)$.
+
+\iterm{If $b$ is fixed and $s\nmid F$,} then $R\ge W+z+t-o(L)$, adding $2t$ to our available lower bound. For $b=2$, $2t\ge z-O(1)$. For $b\ge4$, $E+2t\ge2y+(b-2)t\ge2y+z/2-O(1)$. Either way $E+z+2t\ge 2(W-U)+3z/2-o(L)\ge3W/2-o(L)$, since $U\le W+o(L)$ by (1).
+
+\iterm{If $b$ is fixed and $s\mid F$,} Lemma 4 yields $t\ge U-o(L)$. For $b\ge4$, $E\ge2t$ suffices together with $E\ge2(W-U)-o(L)$, as $2\max\{U,W-U\}+U\ge3W/2$.
+
+For $b=2$ write $x=1+cs$, $(Q+1)/x=A/B$ in lowest terms. Then $\log c=W-t+o(L)$, $\log A=z-U+o(L)$, $\log B=W-U+o(L)$. Here $\gcd(x,Q+1)$ has log size $U+o(L)$ by (1). Reducing $Acs\equiv B-A\pmod Q$ gives
+\[
+               Q\mid (B-A)^2+(B-A)Ac+(Ac)^2.
+\]
+This is positive. Since $z\le2t+O(1)$ does not imply $z\ge t$, we retain both terms in its size estimate on the next page.
+\normalsize
+\sect{09 \quad / \quad A REAL CRITICAL POINT}{What happens on an exceptional curve}
+\small
+\strong{End of Theorem 5.} The last integer gives
+\[
+ z\le2\max\{W-U,z-U+W-t\}+o(L).
+\]
+If the first term is maximal, $U\le z\le 2(W-U)+o(L)$ gives $U\le2W/3+o(L)$. Otherwise $z\ge 2U+2t-2W-o(L)\ge4U-2W-o(L)$. In either case
+\[
+ E+z\ge2(W-U)+z-o(L)\ge4W/3-o(L).
+\]
+Adding $3W$ proves the result. \hfill$\square$
+
+\sub{A second use of two successive divisibilities}
+\result{\strong{Lemma 6.} Let $s,r$ be primes with $\log s\asymp\log r\to\infty$, $r\mid S_b(s)$ for fixed even $b\ge2$. Let $c\ge1$ be fixed. Assume
+\[
+      \log\rad S_c(r)\le (c-1)\log r+o(\log r).
+\]
+Under (V) the pairs cannot lie infinitely often on a fixed algebraic curve.}
+\strong{Proof.} Suppose otherwise. Work on a smooth complete model $C$ carrying the functions $s,r$ and the generic rational sequence. Let $D$ consist of the reduced preimages under $r$ of $0,\infty$ and the roots of $S_c$. If $e=\deg r$, Riemann--Hurwitz gives
+\[
+      \deg(K_C+D)=ce+\sum_{v\notin D}(e_v-1),
+\]
+with geometric ramification indices $e_v$. The count in (V) is at most $c\log r+o(\log r)$, so height comparison forces no ramification off $D$.
+
+Every zero of $r$ maps under $s$ to a root of $S_b$. To see this, take the reduced union $Z$ of the other zeros, including any where $s$ has a pole. It is defined over $\QQ$. At all good finite places, contact with $Z$ is impossible. Indeed the only possible prime is the prime value $r$ itself, and there $s$ reduces to a root of $S_b$. Disjoint closed sets stay disjoint after omitting finitely many primes. At the omitted places and at infinity the local heights for $Z$ are bounded above by those for the zero divisor of $r$ up to constants, hence bounded as the prime values grow. Thus $h_Z=O(1)$, impossible if $Z$ has positive degree.
+
+Consequently $r$ has no real zero. On the compact real locus $1/r$ is everywhere finite and takes positive values, so its positive maximum forces ramification over a positive finite value of $r$. None of the marked values is positive and finite. This contradicts the ramification conclusion. \hfill$\square$
+\normalsize
+\sect{10 \quad / \quad THE POWER OF THREE}{Why the fifth is strict}
+\small
+\result{\strong{Theorem 7.} Under (V), every sequence in the scope of page 2 satisfies
+$\limsup v_3(n)\log3/L<1/5$.}
+\strong{Proof.} Pass to a subsequence on which $W=v_3(n)\log3$ has $W/L$ tending to a limit at least $1/5$. Let $x=3^{v_3(n)+1}$, $F=(x-1)/2$. For an even exponent $b$, $v_3(S_b(s))\le v_3(b+1)$ by lifting the exponent when $s\equiv1\pmod3$ and direct reduction otherwise. Hence the total from all such sources costs at most $\log\tau(n)$. The sole odd exponent $\alpha$ is at $P\equiv1\pmod4$, so $P\ne3$. Again by lifting and (1),
+\[
+             P\equiv-1\pmod3,\qquad v_3(P+1)\log3=W+o(L).
+\]
+Indeed for $P\equiv1\pmod3$ one gets only $v_3(\alpha+1)$, and for $P\equiv-1$ the additional term is $v_3(P+1)$. In particular $\log P\ge W-o(L)$. Since $P\equiv5\pmod{12}$, 3 is a quadratic nonresidue modulo $P$. The exponent of 3 in $x$ is odd. Thus $P\nmid F$.
+
+By (3), $F$ needs at least $W-o(L)$ in distinct log weight away from 3 and $P$, all with exponents at least two in $n$ except for losses covered by (1). Thus $L\ge3W+\alpha\log P-o(L)$, ruling out $\alpha\ge5$. Write $Q=P$ and $z=\log Q$. As on page 8 there is a supplier $s^b\parallel n$ with $Q\mid S_b(s)$, $b$ even. Since $Q\equiv2\pmod3$, $b\ge4$. Put $t=\log s$. We have
+\[
+ L\ge3W+z+(b-2)t-o(L),\qquad bt\ge z-O(1).
+\]
+If $b$ stays fixed and $s\mid F$, Lemma 4 forces $t\ge W-o(L)$ and hence $L\ge6W-o(L)$, impossible. If $b$ stays fixed and $s\nmid F$, add $2t$ to the lower bound. Then $L\ge3W+z+bt-o(L)\ge5W-o(L)$, forcing $bt=z+o(L)=W+o(L)$. But $\log\rad(Q+1)=o(L)$ by the power of 3 just found. Lemma 6 with $c=1$ excludes a curve, and the product-of-lines calculation of Lemma 4 gives $W\le t+o(L)$, again impossible.
+\normalsize
+\sect{11 \quad / \quad THE LAST CASE AND A NEW QUESTION}{From a single prime to many squares}
+\small
+\strong{End of Theorem 7.} If $b\to\infty$, then $t=o(L)$ and again $L\ge3W+z+bt-o(L)$ forces $bt=z+o(L)=W+o(L)$. Apply Lemma 2 with the single selected power $s^b$. It gives $\log\rad(Q+1)=z+o(L)$, contradicting $v_3(Q+1)\log3=W+o(L)$. The alternatives exhaust all subsequences. \hfill$\square$
+
+\sub{The one-third limit}
+For primes congruent to one modulo three the argument changes. The equation $r^2+r+1\equiv0\pmod p$ can have two solutions, and the same is true modulo $p^v$. We next quantify what would be required if square components returned most of the weight.
+
+\result{\strong{Theorem 8.} Assume (V) and the setup of page 3 with $W/L\to1/3$. Suppose either $T$ consists of one prime, allowed to vary arbitrarily, or $\sum_{p\in T}\log p=o(\log L)$. For every fixed $C>1$,
+\[
+  \sup_{h>0}\ \sum_{\substack{r\mid F\\h\le\log r\le Ch}} v_r(F)\log r=o(L),
+  \tag{7}
+\]
+where $r$ runs over primes. Also the part of $F$ supported on primes $r\le L^A$ has log size $o(L)$ for every fixed $A$.}
+
+Thus for any family in this scope where even a fixed positive fraction of the output weight always lies in one such range, $\limsup W/L<1/3$. The endpoints may move with $n$. No upper bound on the number of primes in the range is assumed. Theorem 11 on page 16 removes the extra condition on $T$ in (7). The statement for $r\le L^A$ holds for all $T$ of bounded cardinality by Theorem 3 and the argument below.
+
+\sub{The local test when the returning primes are small}
+Suppose $r,s$ are growing primes of comparable log size, $r\mid\Phi(s)$, and both $\log\rad\Phi(r)\le\log r+o(\log r)$ and $\log\rad\Phi(s)\le\log s+o(\log s)$. This is impossible under (V). Lemma 6 with $b=c=2$ excludes the curve case. On the product of lines mark $0,\infty$ and the two roots of $\Phi$ in each coordinate. The left side is $2\log s+2\log r+O(1)$, whereas the count is at most $2\log s+\log r+o(\log r)$ because $r$ is already counted in $\Phi(s)$.
+\normalsize
+\sect{12 \quad / \quad A COMMON LARGE MODULUS}{Three consecutive squares}
+\small
+If $T=\{p\}$ and $\log p$ is comparable to $\log r$, the first copy of $p$ has substantial weight. A radical estimate can lose too much here. We use an elementary constraint instead.
+
+\result{\strong{Lemma 9.} Let $M$ tend to infinity through powers of odd primes other than 3. There is no sequence of positive integers $s_0,s_1,s_2=M^{1+o(1)}$ (each of this size), with $s_0\ne s_1$, such that
+\[
+ M\mid\Phi(s_i)\quad(0\le i\le2),\qquad
+ M s_{i+1}\mid\Phi(s_i)\quad (i=0,1).
+\]}
+\strong{Proof.} Set $y_i=2s_i+1$. All $y_i^2\equiv-3\pmod M$, so
+\[
+ y_i=e_i y_0+h_iM,\quad e_i\in\{1,-1\},\quad e_0=1,\ h_0=0.
+\]
+Indeed the two factors $y_i\pm y_0$ cannot both be divisible by the underlying prime. Put $m_i=\Phi(s_i)/(M s_{i+1})$. These positive integers and the absolute values of the $h_i$ are at most $M^{o(1)}$. The two equations are $y_i^2+3=2m_iM(y_{i+1}-1)$. Subtract and divide by $M$ to obtain
+\[
+ \begin{split}
+  2(e_1h_1-m_1 e_2+m_0e_1)y_0
+   +(h_1^2-2m_1h_2+2m_0h_1)M+2(m_1-m_0)=0 .
+ \end{split}
+\]
+For $A y_0+B M+C=0$ with integer coefficients bounded by $M^{o(1)}$, reduction modulo $M$ gives $M\mid C^2+3A^2$. This forces all coefficients to vanish for large $M$.
+
+Therefore $m_0=m_1=m$ and $e_1h_1=m(e_2-e_1)$. If $e_1=-1$, $h_1\le0$ and $y_1<0$. If $e_1=1$, then $h_1=0$ gives $s_1=s_0$ and $h_1=-2m$ gives $s_0=s_1+mM$, contradicting $\Phi(s_0)=mM s_1<s_0^2$. \hfill$\square$
+
+\sub{Why two links are used}
+A single link is possible. For example $M=7$, $s_0=37$ and $s_1=67$ satisfy $\Phi(37)=3\cdot7\cdot67$ and $7\mid\Phi(67)$. The second link supplies the linear relation whose coefficient size can be compared with $M$. In fact, for $M/K\le s_i\le KM$ with $K\ge1$, the same proof excludes $M>1764 K^6$. Indeed $|h_i|\le6K$, $m_i\le3K^3$, so $|A|\le24K^3$ and $|C|\le6K^3$.
+\normalsize
+\sect{13 \quad / \quad BALANCE}{How much weight can cross a cut?}
+\small
+\strong{Proof of Theorem 8.} By Theorem 3, $E,z,D_A=o(L)$ for fixed $A$, so $Y=o(L)$ and $X=W+o(L)$. Almost all the log weight of $F$ consists of one copy each of the bases of square components outside $T$. Indeed repetitions cost $o(L)$ by (3), factors outside $n$ cost $o(L)$ by (1), and all excluded bases in $n$ have total log size $o(L)$. Conversely the square bases missed by $F$ have total log size $o(L)$ by comparison with $X$. This proves the cutoff assertion by (5) and Theorem 3.
+
+Let $h_r=\log r$. On these square components $\sum |u_r-h_r|=o(L)$ by (1), (3), (4) and $Y+z=o(L)$, since their total return must be $W+o(L)$. Discard vertices of total weight $o(L)$ so that on the remaining set $G$
+\[
+ h_r>\log L,\qquad v_r(F)=1,\qquad v_r(\sigma(n))=2,\qquad
+ u_r=(1+o(1))h_r .
+\]
+The last error is uniform. For instance, take the relative threshold $1/\log L+(\sum |u_r-h_r|/L)^{1/2}$. The valuation condition follows from (1).
+
+Draw an arrow $s\to r$ between members of $G$ when $r\mid\Phi(s)$, of weight $h_r$. There are no loops. Let $I_r$ be total incoming weight and $O_s$ total outgoing weight. Then
+\[
+ I_r\le h_r,\qquad O_s\le\log\Phi(s)-u_s\le(1+o(1))h_s .
+\]
+Indeed $F$ already supplies one copy of $r$, so at most one further copy is available. Every vertex lacking that copy from $G$ receives it from outside $G\cup T$. Such outputs cost $o(L)$ altogether by $Y+z=o(L)$ and the discarded weight. Thus
+\[
+          \sum_{r\in G}|I_r-h_r|+\sum_{r\in G}|O_r-h_r|=o(L). \tag{8}
+\]
+For the second sum use equality of total incoming and outgoing weights and the uniform upper bound on $O_s$.
+
+\result{For every subset of vertices the weight entering differs from the weight leaving by $o(L)$, uniformly over all subsets. Indeed all internal edges cancel in the sum of $I_r-O_r$. This conclusion requires no bound on the number of edges.}
+\normalsize
+\sect{14 \quad / \quad THE SIZE DECREASE}{The remaining possibility at one third}
+\small
+\sub{Removing a large moving return prime}
+For $T=\{p\}$ put $v_r=u_r/\log p\in\ZZ_{>0}$ on $G$ (here $v_r$ without an argument denotes this integer). We claim vertices with $v_r\le K$ have total log weight $o(L)$ for every fixed $K$. Indeed $h_r=(1+o(1))v_r\log p$. Every arrow has $h_r\le(1+o(1))h_s$ for $s\to r$. Thus for each fixed $j$ no arrow can leave $\{v_r\le j\}$ for large $n$. By (8), incoming weight across that cut is $o(L)$.
+
+If some fixed $j$ has positive limiting weight divided by $L$ along a subsequence, almost all the incoming and outgoing weight of class $j$ stays in that class, by the cuts at $j$ and $j-1$. There must be a path of two consecutive arrows in it. In detail, the vertices with no internal predecessor have total weight $o(L)$, so they cannot issue all internal arrows by the bound for $O_s$. This gives the path. Here $M=p^j\to\infty$, since $h_r>\log L$, and $p\ne3$ eventually by $v_3(\Phi(r))\le1$. Its three bases contradict Lemma 9, since each next base is distinct from $p$. This proves the claim.
+
+By a diagonal choice we may discard $o(L)$ more weight so that $\log p=o(h_r)$ uniformly. For example, increase $K$ by one only after the discarded fraction for that $K$ stays below $1/K$. The removed edges have total weight $o(L)$ by the bounds for $I_r,O_r$, so (8) remains true. For a set $T$ with $\sum_{p\in T}\log p=o(\log L)$ this removal is unnecessary.
+
+\sub{All surviving arrows decrease in logarithmic size}
+Now $\log\rad\Phi(r)\le\log\Phi(r)-u_r+\sum_{p\in T}\log p\le h_r+o(h_r)$ uniformly. The test on page 11 gives
+\[
+                     \max_{s\to r} h_r/h_s\longrightarrow0.
+\]
+Otherwise a subsequence of single arrows has comparable endpoint heights, a contradiction. In particular no arrow leaves $\{h_r\le Ch\}$ for large $n$. The weight entering it is uniformly $o(L)$ by (8). Every arrow ending in $[h,Ch]$ enters from above $Ch$, since its ratio is less than $1/C$. Equation (8) bounds the weight of this band itself by $o(L)$. Transferring back to $F$ by page 13 proves (7). \hfill$\square$
+
+\strong{Limitation.} The cut estimate is uniform but has no rate. Summing an $o(L)$ loss over a growing number of ranges need not give $o(L)$. Page 17 illustrates the issue with a finite example.
+\normalsize
+\sect{15 \quad / \quad THREE LINKS}{Different moduli at the two ends}
+\small
+The preceding proof used an extra condition on $T$ to make the size ratios tend to zero. A different argument proves the band conclusion for \emph{every} bounded selection. It gives a numerical ratio at the cost of allowing a negligible set of arrows.
+
+\result{\strong{Lemma 10.} Suppose $M,N$ are positive integers. For $i=0,1,2$, let $s_i,r_i,m_i$ be positive integers with
+\[
+ \Phi(s_i)=m_i M r_i,\quad s_i\equiv s_0\pmod M,\quad
+ r_i\equiv r_0\pmod N,\quad N\mid\Phi(r_0).
+\]
+Take distinct $s_i$ and put
+\[
+ \begin{aligned}
+ h_i&=2(s_i-s_0)/M, & d_i&=m_i-m_0,\\
+ \Delta&=h_1h_2(h_2-h_1), & D&=3\Delta^2,\\
+ A&=2(h_2^2d_1-h_1^2d_2),& B&=4(h_1d_2-h_2d_1),\\
+ J&=4m_0\Delta B-A^2 .
+ \end{aligned}
+\]
+Then $N\mid D^2+DJ+J^2$ and this last integer is positive. No primality is required.}
+
+\strong{Proof.} With $y=2s_0+1$ we have $y^2+3=4m_0 M r_0$. Subtract this equation from $(y+h_iM)^2+3=4m_i M r_i$, divide by $M$, and reduce modulo $N$. The result is
+\[
+                  2h_i y+h_i^2 M\equiv 4 d_i r_0\pmod N.
+\]
+Eliminating one unknown at a time gives $\Delta y\equiv A r_0$ and $\Delta M\equiv B r_0$ modulo $N$. Substituting in the first quadratic after multiplication by $\Delta^2$ gives $D\equiv J r_0^2\pmod N$. Since $\Phi(r_0^2)=(r_0^2-r_0+1)\Phi(r_0)$, the stated divisibility follows. It uses no modular division by a determinant. Positivity follows from $\Delta\ne0$. \hfill$\square$
+
+\sub{Where the exponent comes from}
+Suppose $\log s_i=H+o(H)$, $\log r_i=\lambda H+o(H)$, $\log M=H+o(H)$ and $\log N=\lambda H+o(H)$ for $0<\lambda\le1$. Then $|h_i|\le e^{o(H)}$, $m_i=e^{(1-\lambda)H+o(H)}$ and $|J|\le e^{2(1-\lambda)H+o(H)}$. Thus $\lambda\le4(1-\lambda)$, giving $\lambda\le4/5$.
+\normalsize
+\sect{16 \quad / \quad ARBITRARY MOVING BASES}{A bound with no restriction on their sizes}
+\small
+\result{\strong{Theorem 11.} Under (V), for every $T$ as on page 3 with $W/L\to1/3$, conclusion (7) holds. More precisely, in the graph of page 13, for each fixed $\gamma>0$ the arrows $s\to r$ with $h_r>\gamma h_s$ have total weight $o(L)$.}
+
+\strong{Proof.} Page 13 applies without the extra condition of Theorem 8. First take $4/5<\gamma<1$. Any arrow under consideration has $h_s=o(L)$ uniformly. Otherwise $h_s,h_r\asymp L$ on a subsequence. As $\sum_{p\in T}\log p=o(L)$, both endpoints pass the radical test on page 11, which excludes that arrow.
+
+Suppose these arrows carry at least $\epsilon L$ on a subsequence. Some dyadic band $H_0\le h_s<2H_0$ then contains an unbounded number of such arrows, tending to infinity after extraction. Indeed a bounded count per band would give total weight $O(\max h_s)=o(L)$ by geometric summation. No source has more than a bounded number of these arrows by $O_s\le(1+o(1))h_s$. Thus take distinct sources.
+
+\sub{Choosing the three pairs}
+Order $T$ by increasing base and fix its cardinality on a subsequence. For each arrow record $h_s,h_r$ and all the entries
+\[
+               v_p(\Phi(s))\log p,\qquad v_p(\Phi(r))\log p\quad (p\in T),
+\]
+divided by $H_0$. The vectors are in a fixed bounded box. For each $p$ also record which of the at most two root classes modulo $p$ occurs at each end, with a separate symbol for no root. At $p\ne3$ each such root lifts uniquely to every power by simplicity. At 3 the valuation never exceeds one. Thus matching symbols force congruence modulo the smaller common power.
+
+By partitioning the box into progressively finer equal cubes sufficiently slowly, choose three arrows with identical symbols and vector differences $o(1)$. Put $H=h_{s_0}$ and take a limit $h_{r_0}/H\to\lambda\in[\gamma,1]$. Set $M=\prod_{p\in T}p^{\min_i v_p(\Phi(s_i))}$, and similarly $N$ at the targets. Then $\log M=H+o(H)$ and $\log N=\lambda H+o(H)$ by the uniform return condition. Since $r_i\notin T$, $M r_i\mid\Phi(s_i)$. Lemma 10 forces $\lambda\le4/5$, a contradiction.
+
+Temporarily discard those arrows. Equation (8) persists. The cut argument on page 14 applies for $1<C<1/\gamma$, and any fixed larger band is covered by finitely many such bands. This gives (7).
+
+\sub{Improving the ratio from four fifths to zero}
+If $p\in T$ divides $\Phi(r)$ and $\log p\ge\delta h_r$ for fixed $0<\delta<1$, then
+$(\log p)/3\le h_r\le(\log p)/\delta$. By (7) the union of these bands over $T$ has weight $o(L)$ in $G$. Take $\delta$ tending to zero sufficiently slowly and discard this weight. Now the first copies of the selected primes actually dividing $\Phi(r)$ have total log size $o(h_r)$ uniformly. The radical argument on page 14 applies to all remaining arrows. The arrows removed at this last step have weight $o(L)$ by (8), proving the claim for every $\gamma>0$. \hfill$\square$
+\normalsize
+\sect{17 \quad / \quad FINITE CONSEQUENCES}{A test independent of the height assumption}
+\small
+\result{\strong{Proposition 12.} Let $n$ be odd perfect, $3^a\parallel n$ and $a>v_3(\tau(n))$. Put $U=3^{a-v_3(\tau(n))}$. If $P^\alpha$ is the component of odd exponent, then
+\[
+ U\mid P+1,\qquad P\equiv5\pmod{12},\qquad
+                  n>\tfrac45\,3^a(2U-1)^{\alpha+1}.
+\]
+Some $s^b\parallel n$, $s\ne 3,P$, has $b$ even, $b\ge4$, and $P\mid S_b(s)$.}
+
+\strong{Proof.} In the perfect case the valuation at 3 in (1) is exact. For an even $b$, $v_3(S_b(s))$ equals $v_3(b+1)$ if $s\equiv1\pmod3$ and zero otherwise. The odd component gives at most $v_3(\alpha+1)$ unless $P\equiv-1\pmod3$, when it gives exactly $v_3(\alpha+1)+v_3(P+1)$. This proves the first two claims. Since $P$ is odd and $U$ is odd, $P\ge2U-1$.
+
+The prime $P$ must come from a different component. Page 10's quadratic nonresidue argument excludes 3, and the order-three condition excludes exponent two. Thus there is an $s^b$ of the stated type, and $s\ge5$. Now $P\le S_b(s)<s^b s/(s-1)\le5s^b/4$. Multiply by $3^aP^\alpha$ to obtain the strict bound. \hfill$\square$
+
+\sub{Why the cut argument alone cannot finish the proof}
+Fix an integer $d\ge2$. Use $d$ levels, with $d^i$ vertices of weight $d^{d-i}$ at level $i$, for $0\le i<d$. Each vertex except at the last level points to $d$ children of the next level, with edge weight equal to the child's weight. Every level has the same total weight. The root lacks incoming weight and the last level lacks outgoing weight. These two errors combined are just $2/d$ of the total. Every ratio on an arrow is $1/d$. For $d>C$ each band of ratio $C$ contains at most one level.
+
+This example satisfies the limiting weight consequences used on page 14. It supplies no primes or divisibilities. It shows exactly why those consequences alone cannot exclude a spread over many scales. A complete argument must also confront candidates with no large individual prime power. For instance the bounds on fixed selections are compatible with $\max_{p^a\parallel n}a\log p=o(L)$.
+\normalsize
+\sect{18 \quad / \quad A GROWING SELECTION}{Many small bases at once}
+\small
+We now allow $T$ to grow. The proof replaces (3) for the whole selection by a count at the largest individual primes. Only finitely many suppliers can reach each of them.
+
+\result{\strong{Theorem 13.} Assume (V) and the conditions on $n$ from page 2. Let $T$ be any subset of the prime divisors of $n$, with arbitrary exponents. Set $W=\sum_{p\in T}v_p(n)\log p$, $u=\log L$, $v=\log u$ and $K=\sum_{p\in T}\log p$. Assume for fixed $C>0$, $0<\delta<1$ that
+\[
+                          K\le C u v^{1-\delta}.
+\]
+Then for $A\ge1$ fixed and $D_A$ as on page 4,
+\[
+                     3W+z+2D_A/A\le L+o(L). \tag{9}
+\]
+In particular the product of \emph{all} components with prime base $p\le C\log\log n$ is at most $n^{1/3+o(1)}$.}
+The last assertion uses $\sum_{p\le x}\log p=O(x)$, which follows by dyadic summation from the primes between $j$ and $2j$ dividing $\binom{2j}{j}$. The bound (9) is additional to Theorem 3. No saturation conclusion for the radical of the whole first output is assumed or deduced here.
+
+\sub{A uniform return estimate}
+For $r^b\parallel n$ write $u_r=\vT(S_b(r))$ as before, now including $r\in T$. We claim
+\[
+ \sum_{r^b\parallel n}(u_r-\log r)_+=o(L),\qquad
+ \sum_{r\notin T,\ r^2\parallel n}u_r\le X-D_A/A+o(L). \tag{10}
+\]
+Let $H=u v^2$. For $b\log r>H$, use (2). Adding back at most $K$ per row costs $O(KL/H)=o(L)$, and we let $\epsilon$ decrease after the limit. Among the other rows those with $r\le L^{1/2}$ cost $O(L^{1/2}(H+1))=o(L)$ in total. In the remaining rows $b\le2v^2$. Since $k=|T|$ satisfies $\log(k!)\le K$, we have $k=O(u/v^\delta)$.
+
+The return modulus $M=\exp(u_r)$ is specified by $k$ nonnegative integers of sum at most $2H$ for large $n$. Thus the number of choices is at most $\binom{\lfloor 2H\rfloor+k}{k}=\exp(o(u))$. Indeed the log is at most $k\log(e(1+2H/k))=O(u\log v/v^\delta)$. The case $k=0$ is immediate.
+\normalsize
+\sect{19 \quad / \quad THE LARGEST PRIME BASES}{Counting the sources of their copies}
+\small
+For each $M$ and $b\le2v^2$ there are at most $(b+1)^k=\exp(o(u))$ possible residue classes for $r$ by page 4. When $u_r>\log r$, each class contributes at most one base. Thus there are $L^{o(1)}$ such rows, costing $o(L)$ even with the factor $H$. For $b=2$ and $r\le L^A$ the same count with $r/M\le L^{1-A\eta}$, $0<\eta<1/A$, gives the saving on page 4. Here $2A u\le H$ eventually. This proves (10). Consequently $\sum_{r\in T}u_r\le K+o(L)=o(L)$.
+
+\sub{Proof of (9)}
+Pass to a subsequence on which all needed bounded ratios converge. Sort the rows by decreasing $b\log r$, padding with zero entries, and extract diagonally so that each fixed position has a limiting fraction of $L$. At each position of positive limiting fraction, the exponent is either eventually fixed or tends to infinity after further extraction. Let $\mathcal B$ be the positions of positive limiting fraction with fixed exponent. Exactly these have $\lim\log r/L>0$. Write $B$ for the sum of their limiting fractions, at most one. They lie outside $T$ at any fixed finite set of positions, eventually. Put $Z=\lim z/L$. If $Z>0$ the exponent-one position is among them, fixed after extraction.
+
+Take a finite subset $J\subseteq\mathcal B$, including that position if $Z>0$. Write $B_J$ for its mass and $H_J$ for the sum of its limiting base logarithms divided by $L$. Apart from a direct case handled below, we claim that
+\[
+       \limsup \sum_{r\text{ in }J}u_r/L
+                         \le B-B_J+H_J-Z .\tag{11}
+\]
+Indeed every supplier of a prime in $J$ has $b\log r\gg_J L$ by size. Thus all such suppliers occur in a fixed finite prefix. For the suppliers in this prefix whose exponents tend to infinity, (3) applies to the fixed group, regardless of membership in $T$. They supply at most one copy of each prime in $J$ because any repetition would cost a positive fraction of $L$.
+
+If $Z>0$ and one of these suppliers provides $Q$, then Lemma 2 for that single source gives $u_Q=o(L)$ as $K=o(L)$. In this case (9) follows immediately by (10), since every other row outside $T$ costs at least twice its base logarithm. More explicitly $W\le (L-W-z)/2-D_A/A+o(L)$. We may thus restrict to subsequences on which $Q$ is never so supplied. The claim (11) is used only on these remaining subsequences.
+\normalsize
+\sect{20 \quad / \quad THE COMBINED BOUND}{What survives an unbounded number of rows}
+\small
+In this remaining case at most $H_J-Z$ of the normalized incoming weight to $J$ comes from growing exponents. Equation (1) requires total incoming weight $B_J+o(1)$. Hence at least $B_J-H_J+Z-o(1)$ must come from positions of $\mathcal B$ in the finite prefix. Their outputs going to $J$ and the outputs from $J$ going to $T$ are disjoint portions of the output of the union of these two finite groups, since $J$ and $T$ have disjoint targets. Their combined normalized weight is at most $B+o(1)$. This proves (11) without summing any error over a growing prefix.
+
+For positions outside $T$ and $J$, exponents are at least two apart from a possible exponent-one term of log size $o(L)$. Their normalized returns are bounded by half their normalized weight, with the saving from $D_A$ in (10). No prime at a fixed position in $J$ has $r\le L^A$ eventually. Writing $w=\lim W/L$, $d=\lim D_A/L$, we obtain
+\[
+ \begin{aligned}
+  w&\le B-B_J+H_J-Z+(1-w-B_J)/2-d/A\\
+   &\le B-B_J+(1-w-Z)/2-d/A,
+ \end{aligned}
+\]
+where $H_J\le(B_J+Z)/2$. Exhaust $\mathcal B$ by finite subsets \emph{after} the size limit. This proves (9). If $\mathcal B$ is empty the argument just uses (10) and $Z=0$. \hfill$\square$
+
+\result{\strong{A second range of validity.} The same proof gives (9) whenever $K\le u^C$ with fixed $C\ge1$ and $|T|=o(u/\log u)$. Here the bases may be much larger. Take $H=u^{C+1}$ in the proof of (10). Both the modulus count and the residue class count have log size $O(|T|\log u)=o(u)$, and the rest is unchanged.}
+\sub{Scope of the extension}
+For example, the first form of (9) allows every prime base below $u\sqrt{\log u}$. Its second form allows $o(u/\log u)$ arbitrary bases up to $L^{10}$ by taking $C=3$. Both statements allow arbitrarily many prime factors in each divisor sum. They also apply to bounded exponents inside $T$, though such exponents contribute only $o(L)$ there.
+
+The key remaining restriction is the count of possible return moduli and their residue classes. With a large unrestricted set $T$ the proof of (10) can lose a positive fraction of $L$ at first copies. The calculation for the large prime bases in (11) does not fix that loss. Nor does it exclude a candidate with little weight on $T$.
+\normalsize
+\sect{21 \quad / \quad REVIEW}{Dependencies and checks}
+\small
+\sub{Where the assumptions enter}
+\iterm{The power of 3.} Theorem 7 can be read using (1), the single-source estimate (2), Lemmas 2, 4 and 6, and elementary divisibility. The only varieties required for this argument are lines, curves and products of a line with a curve. No uniformity over moving curves is assumed. The supplier exponent $b$ is fixed before using an exceptional curve. For $b\to\infty$ the moving sum is handled through $s^{b+1}$.
+
+\iterm{Moving primes.} The large-exponent tail on page 3 needs the first-generation estimate for two distinct prime powers. For arbitrary bounded selections (3) uses its finite-dimensional version. The least prime factors of the lengths need not grow. In [R, Lemma 2] the proof uses only $\log p=o(\log x_p)$ for retained sources, as explained there on page 12.
+
+\iterm{Exceptional loci.} On page 7 the three cases depend on whether $s,Q$ satisfy a fixed polynomial relation and, if so, whether $x$ is independent of that curve. Page 9 uses the primality of $r$ at the step excluding other zeros. Losing that hypothesis would allow contacts at several different primes. The real critical point argument applies for all $c\ge1$ because $S_c$ has no positive real zero.
+
+\iterm{What is unconditional.} Lemmas 9 and 10, Proposition 12 and the weighted example on page 17 require no height hypothesis. Their applications to a hypothetical limiting family on pages 14 and 16 use (V) to establish the necessary size and balance estimates.
+
+\sub{Reproducibility}
+The source bundle contains a Python script and its output. It checks small valuations, congruence classes, both signs in the three-square calculation, the quadratic divisibility on page 8, rational coefficient inequalities and the weighted example. These finite checks cannot establish an asymptotic statement. This is an AI-assisted proposal for independent review, without formal verification or a claim of priority.
+
+\sub{Sources}
+\footnotesize
+\refitem{[V]}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{OpenAI, Vojta's conjecture and strong Bombieri--Lang, 11 December 2026, Theorem A. We stipulate just the hypothesis on page 2.}
+\refitem{[R]}{https://github.com/jacobalansussman/mathslop/blob/a6d742bcc09710473113ecb88443f2b9922dfe4a/papers/odd-perfect-numbers/05-Harmonic/Reuse.pdf}{J. Sussman, Prime reuse across two generations of divisor sums. See Lemma 2 for the finite-source radical estimate and Theorem 7 for comparison.}
+\refitem{[H]}{https://math.berkeley.edu/~vojta/cime/cime.pdf}{P. Vojta, Diophantine approximation and Nevanlinna theory. Background on heights, local Weil functions and truncated counting.}
+\refitem{[K]}{https://stacks.math.columbia.edu/tag/0C1B}{The Stacks Project, Section 53.12, Riemann--Hurwitz. Used for the ramification term on page 9.}
+\end{document}

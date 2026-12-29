@@ -1,0 +1,9 @@
+Valuations at 3: 16700 Primes congruent to 5 mod 12: 44
+Root counts at odd prime powers: 516
+Quadratic divisibility: 655 with shared prime: 41
+Admissible size triples on integer grid: 792240
+Two-link identities for both root signs: 24300
+Three-link triples: 278740 nonunit determinant: 126818 noncoprime moduli: 93777 distinct targets: 218744
+Weighted levels, d=2 through 100: verified
+Finite instances of the incoming weight inequality: 209274
+All finite checks passed.
