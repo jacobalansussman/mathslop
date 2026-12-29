@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Finite incidence schemes for odd perfect and harmonic numbers](Incidence.pdf) · PDF · 29 December 2026. The draft constructs the exact arithmetic correspondence and a finite algebra for fixed exponents. A test modulo 2 excludes an unbounded family of patterns. Only the auxiliary Frobenius bound on page 9 assumes ERH. [Source and finite checks](source/Incidence-source/)
 - [Prime pairs and the restricted Ore conjecture](Prime-pairs.pdf) · PDF · 29 December 2026. Theorems A and B address simultaneous cancellation of paired prime factors. Corollary C treats a family with divisor count twice a power of 3. Theorem E assumes three height estimates. The restricted conjecture remains open. [Source and finite checks](source/Prime-pairs-source/)
 - [Shared factors in harmonic and odd perfect numbers](Ore-and-odd-perfect.pdf) · PDF · 29 December 2026. The proposed bounds assume the truncated Vojta inequality on page 3. They have not been independently audited or formalized. [Source and finite checks](source/Ore-and-odd-perfect-source/)
 - [Forced primes in harmonic squares](Odd-perfect-harmonic-squares.pdf) · PDF
@@ -43,3 +44,4 @@ Each ZIP keeps the original working layout, including the data and logs used by 
 - [Odd-perfect-transfer-checks.zip](Odd-perfect-transfer-checks.zip) · [Browse source](source/Odd-perfect-transfer-checks/)
 - [Ore-and-odd-perfect-source.zip](Ore-and-odd-perfect-source.zip) · [Browse source](source/Ore-and-odd-perfect-source/)
 - [Prime-pairs-source.zip](Prime-pairs-source.zip) · [Browse source](source/Prime-pairs-source/)
+- [Incidence-source.zip](Incidence-source.zip) · [Browse source](source/Incidence-source/)

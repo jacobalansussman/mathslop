@@ -1,0 +1,6 @@
+perfect (2, 1) charts 2 integers [28] cut check passed
+harmonic (2, 1) charts 54 integers [28] cut check passed
+harmonic (2, 1, 1) charts 2160 integers [140] cut check passed
+restricted (1, 2, 2) charts 1080 integers [] cut check passed
+restricted (2, 1, 2) charts 1080 integers [] cut check passed
+restricted (2, 2, 1) charts 1080 integers [] cut check passed

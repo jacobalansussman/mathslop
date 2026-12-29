@@ -1,0 +1,413 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={Finite incidence schemes for odd perfect and harmonic numbers}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[2]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace #2\par}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\mdeg}{\operatorname{deg}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\phantomsection\pdfbookmark[1]{Overview}{start}
+\capline{01 \quad / \quad THE CONSTRUCTION}
+{\fontsize{24.88}{28}\selectfont\bfseries\sffamily\color{ink}Finite incidence schemes for odd\\perfect and harmonic numbers\par}
+\vspace{5pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted research draft\par}
+\vspace{6pt}
+
+Can one object remember which divisor sum supplies each prime, how many times it occurs, and whether all these supplies work together? Fix an ordered exponent vector $a=(a_1,\ldots,a_k)$ of positive integers. Write $S_d(X)=1+X+\cdots+X^d$. For a matrix $M$ of nonnegative integers with zero diagonal and coefficients $c_i\ge1$, use the affine scheme
+\[
+ \mathcal X_{a,M,c}=\Spec\frac{\ZZ[X_1,\ldots,X_k]}
+ {\left(S_{a_i}(X_i)-c_i\prod_j X_j^{M_{ij}}\right)_{i=1}^k}.
+\]
+An arithmetic point has increasing odd prime coordinates. Pages 2--3 give finite rules for the indices and for a canonical choice when the divisor count supplies extra factors. Page 6 realizes even the prime and ordering requirements by further polynomial equations.
+
+\result{\strong{Main conclusions.}
+\begin{itemize}\setlength{\itemsep}{3pt}\setlength{\topsep}{2pt}
+\item Odd perfect numbers and restricted odd harmonic numbers each correspond bijectively to integral sections of their respective filtered families.
+\item For every viable odd-perfect pattern, the original coordinate ring is free over $\ZZ$ of exact rank $\prod_i a_i$. All monomials with individual degrees less than the corresponding $a_i$ form a basis.
+\item A test modulo 2 excludes a family with arbitrarily many vertices, arbitrarily large ordinary exponents and no nonidentity graph automorphisms.
+\end{itemize}}
+
+\sub{What this achieves}
+Each fixed exponent vector gives a finite calculation with no guessed upper bound on the primes. The same coordinates occur in all equations, so the construction retains interactions among any number of prime factors. It also produces an explicit finite Galois action. A conditional use of the recent extended Riemann hypothesis bounds the primes needed to test its common fixed points on page 9.
+
+The family is a disjoint union over unbounded exponent vectors. The proof gives no uniform exclusion of all its sections. Both number-theoretic questions remain open here. The results are proof drafts for review, without a priority claim, independent proof audit or Lean verification.
+
+\sect{02 \quad / \quad PRIME-BY-PRIME EXACTNESS}{From divisor sums to integral sections}
+\small
+Let $n=\prod_{i=1}^k p_i^{a_i}>1$ with $p_1<\cdots<p_k$ odd primes. Put $T=\tau(n)=\prod_i(a_i+1)$, and let $\sigma$ denote the sum of positive divisors. Define $b_i(q)=v_q(S_{a_i}(p_i))$ for every prime $q$. A section over $\Spec\ZZ$ of the affine scheme on page 1 is an integer tuple solving all row equations. We impose prime coordinates explicitly. Their values are nonzero in $\QQ$ and need not be units in $\ZZ$.
+
+\sub{Odd perfection}
+Use all matrices with $M_{ii}=0$, $M_{ij}\ge0$, and $\sum_i M_{ij}=a_j$. Choose one index $e$ with $c_e=2$, all other $c_i=1$. Only the case $a_e\equiv1\bmod4$ with every other $a_i$ even need be kept.
+
+\result{\strong{Theorem 1.} For each ordered $a$, odd perfect numbers with those exponents are in bijection with increasing odd prime sections of these charts. The graph with an arrow $i\to j$ for $M_{ij}>0$ is necessarily strongly connected.}
+
+\strong{Proof.} If $\sigma(n)=2n$, exactly one row is even, with valuation one. For odd $p$, $S_d(p)$ is even exactly when $d$ is odd. Writing the exceptional sum as $(1+p_e)(1+p_e^2+\cdots+p_e^{a_e-1})$ gives $p_e\equiv a_e\equiv1\bmod4$. Set $M_{ij}=b_i(p_j)$. The diagonal vanishes since $S_{a_i}(p_i)\equiv1\bmod p_i$. Unique factorization gives the column sums, the factors of 2, and no further prime. Hence all row equations hold.
+
+In the reverse direction, at \emph{every} prime $q$ the section gives
+\[
+ b_i(q)=v_q(c_i)+\sum_j M_{ij}[q=p_j],\qquad
+ \sum_i b_i(q)=[q=2]+v_q(n).
+\]
+Thus $\sigma(n)=2n$ by positivity, including the condition of zero valuation outside the listed primes and 2. Factorization and the increasing order give uniqueness.
+
+Take a sink strongly connected component $B$, so no arrow leaves it. Multiplying just its rows yields
+\[
+ 1<\prod_{i\in B}\frac{S_{a_i}(p_i)}{p_i^{a_i}}
+  =\frac{2^{[e\in B]}}{\prod_{j\in B}p_j^{\sum_{i\notin B}M_{ij}}}.
+\]
+It contains $e$ and has no incoming arrow, since any denominator larger than one is at least 3. Every sink must contain $e$. In the finite graph of components, a unique sink with no incoming edge is the only vertex. \hfill$\square$
+
+\sub{Geometric interpretation}
+On $\Spec\ZZ$, the divisor of the integer $S_{a_i}(p_i)$ is the pullback of the polynomial's zero divisor along the section. Its multiplicity at the closed point $(q)$ is the length of $\ZZ_{(q)}/(S_{a_i}(p_i))$, namely $b_i(q)$. This records prime powers exactly. Passing only to reduced supports would discard those lengths.
+\normalsize
+
+\sect{03 \quad / \quad RESTRICTED ORE}{A canonical rule for the extra factors}
+\small
+A harmonic number has $n\tau(n)/\sigma(n)\in\ZZ$. In the restricted problem $n$ is odd and $T\equiv2\bmod4$. An odd perfect number satisfies these requirements by Theorem 1. The inequality that needs to be preserved at every prime is
+\[
+                    \sum_i b_i(q)\le v_q(n)+v_q(T). \tag{1}
+\]
+Allow column sums at most $a_j$, and choose positive integers $c_i$ such that $C=\prod_i c_i$ divides $T$. Require the following extra condition on a prime section.
+\[
+    p_j\mid c_i\quad\Longrightarrow\quad \sum_{r\le i}M_{rj}=a_j. \tag{2}
+\]
+Here and below, (2) means that by the end of row $i$ all available copies of $p_j$ from $n$ have been allocated. One may impose $c_i\equiv a_i+1\bmod2$ in advance for odd coordinates.
+
+\result{\strong{Theorem 2.} With (2), the increasing odd prime sections are in bijection with the restricted harmonic numbers of the chosen exponent vector. Furthermore, $C$ is exactly the numerator of $\sigma(n)/n$ in lowest terms.}
+
+\strong{Proof.} Starting with $a_j$ available copies in each column, process the rows in increasing prime order. Put
+\[
+ M_{ij}=\min\bigg(b_i(p_j),\ a_j-\sum_{r<i}M_{rj}\bigg),\qquad
+ c_i=S_{a_i}(p_i)\big/\prod_j p_j^{M_{ij}}.
+\]
+The row equations and (2) hold, and the diagonal vanishes. At each prime the leftover valuation is exactly
+\[
+ v_q(C)=\max\{0,\sum_i b_i(q)-v_q(n)\}.
+\]
+Outside primes go entirely into the $c_i$. Thus $C=\sigma(n)/\gcd(n,\sigma(n))$ and $C\mid T$ is equivalent to (1).
+
+Conversely, taking valuations of the row equations gives $b_i(q)=v_q(c_i)+\sum_j M_{ij}[q=p_j]$. At a supported prime with some capacity left before row $i$, the row uses either its whole valuation or the entire remaining capacity, by (2). Thus the displayed recursion is forced. Multiplying the equations gives the reduced fraction
+\[
+ \frac{\sigma(n)}{n}=\frac{C}{\prod_j p_j^{a_j-\sum_i M_{ij}}}.
+\]
+This proves both directions and uniqueness. \hfill$\square$
+
+\sub{Why the residual factors cannot simply be dropped}
+The same allocation works for even harmonic numbers if one omits the oddness and divisor-count restrictions. For $140=2^2\cdot5\cdot7$, the rows $7,6,8$ leave $c=(1,3,4)$ and $C=12=T$. Giving both copies of 2 to the last row would instead give $(1,6,2)$. Condition (2) removes this duplicate. Multiplying a row by an untracked unit or checking only supported primes would also lose the required test on outside primes.
+\normalsize
+
+\sect{04 \quad / \quad THE FINITE ALGEBRA}{Why the rank is a product}
+\small
+Consider a strongly connected block of $s$ variables with internal matrix $M$, diagonal zero, and column sums at most $a_j$. Write $D=\operatorname{diag}(a_i)$. Call the block full if all these sums equal $a_j$, and deficient otherwise. The coefficients $c_i$ can be elements of any commutative ring $R$ with identity. Write $C=\prod c_i$.
+
+\result{\strong{Theorem 3.} If the block is deficient, or if it is full and $1-C$ is invertible in $R$, the quotient by the row equations is free over $R$ on
+\[
+      \mathcal B=\{X^v:0\le v_i<a_i\text{ for all }i\}.
+\]
+In particular a strongly connected odd-perfect chart has rank $d=\prod_i a_i$ over $\ZZ$ because $1-2=-1$. It is finite flat, even at the prime 2.}
+
+\sub{Step 1. A weight for the reduction}
+We need positive integer weights $w$ with $Dw=Mw$ in the full case and $Dw>Mw$ coordinatewise in the deficient case. The matrix $P=MD^{-1}$ has column sums at most one. In the full case, take a subsequential limit of the averages $N^{-1}\sum_{r=0}^{N-1}P^r v$ for any probability column $v$. The limit is fixed by $P$ and is positive by strong connectivity. A rational positive fixed vector exists by rational elimination and approximation within the kernel.
+
+In the deficient case each starting column can reach a column that loses positive mass within $s-1$ moves, using the reversed arrows. Thus all column sums of $P^s$ are strictly below one. The rational vector $z=(I-P)^{-1}\mathbf1=\sum_{r\ge0}P^r\mathbf1$ is positive. In both cases apply $D^{-1}$ to the vector obtained and clear denominators. This gives the claimed $w$.
+
+\sub{Step 2. Reducing a monomial}
+If $v_i\ge a_i$, the $i$th equation gives
+\[
+ X^v=c_iX^{v-a_i e_i+M_{i*}}-
+                   \sum_{h=0}^{a_i-1}X^{v-(a_i-h)e_i}. \tag{3}
+\]
+The sum on the right has strictly smaller $w$-weight. The first term drops in weight for a deficient block. This proves spanning by induction in that case.
+
+For a full block, follow just the first term as long as a move is possible. Its weight is constant, so there are only finitely many exponent vectors along the path. If a vector in the box is reached, (3) finishes the induction. If a vector repeats, a cycle must be resolved. Over $\ZZ$ it is important to divide only by a unit. The next page shows why a cycle with coefficient exactly $C$ always suffices.
+\normalsize
+
+\sect{05 \quad / \quad THE FINITE ALGEBRA}{Resolving cycles over the integers}
+\small
+\sub{Step 3. A cycle can be shortened to one move per row}
+Let a nonempty sequence of legal first-term moves start at $u$ and return to $u$. If row $i$ moves $t_i$ times then
+\[
+                a_jt_j=\sum_i M_{ij}t_i\qquad(1\le j\le s).
+\]
+Each $t_j$ is a weighted average of the counts at its predecessors. At a maximum all predecessors have the same value. Strong connectivity propagates equality to all vertices. Write their common count as $t\ge1$.
+
+Order the vertices by the time of their \emph{last} move, and start again from $u$. This time move each vertex once in that order. To see that this is legal, consider vertex $j$. In the old sequence, immediately before its last move, coordinate $j$ was
+\[
+ u_j-(t-1)a_j+\sum_i n_i M_{ij}
+ \ \le\ u_j+\sum_{i\text{ earlier than }j} M_{ij},
+\]
+where $n_i$ counts earlier moves of $i$ in the old sequence. Indeed $n_i\le t-1$ unless the last move of $i$ precedes that of $j$, and $\sum_i M_{ij}=a_j$. The right side is the new value just before moving $j$, assuming previous moves have been made. It is at least $a_j$, as required. Column equality returns the new sequence to $u$.
+
+Equation (3) around this shorter cycle gives $(1-C)X^u$ as a combination of strictly lighter terms. Division by the unit $1-C$ and substitution back along the initial path prove spanning.
+
+\sub{Step 4. Independence over every allowed base}
+First take indeterminates $Y_i$ for all coefficients over $\ZZ$, inverting $1-\prod_iY_i$ only in the full case. This universal ring embeds in $K=\CC[[Y_1,\ldots,Y_s]]$. At $Y=0$ the equations are $S_{a_i}(X_i)=0$. Each variable has $a_i$ distinct roots, the nonidentity $(a_i+1)$st roots of unity.
+
+Each choice of roots lifts to a solution over $K$. In every successive total degree the unknown coefficients enter with the same invertible diagonal matrix of derivatives $S'_{a_i}$ at the chosen roots. Solving the linear system degree by degree constructs the lift. Evaluate all box monomials on all lifts. The constant matrix is a tensor product of nonsingular Vandermonde matrices, so the evaluation matrix is invertible over $K$. Every universal relation among the monomials therefore has zero coefficients. The resulting free presentation base changes to any allowed $R$, proving Theorem 3. \hfill$\square$
+
+\result{\strong{Example with an even perfect number.} For $28=2^2\cdot7$ the equations are $1+x+x^2=y$ and $1+y=2x^2$. On the ordered basis $(1,x)$ the matrices of multiplication are
+\[
+      L_x=\begin{pmatrix}0&2\\1&1\end{pmatrix},\qquad
+      L_y=\begin{pmatrix}3&4\\2&5\end{pmatrix}.
+\]
+Both $(2,7)$ and $(-1,1)$ solve the equations. Only the former gives primes.}
+\normalsize
+
+\sect{06 \quad / \quad FROM CHARTS TO SCHEMES}{Making the arithmetic conditions exact}
+\small
+\sub{First keep all positive solutions}
+For a harmonic chart, process its strongly connected components starting with sinks, always choosing a sink among those remaining. In a block $B$, the factors outside it have already been adjoined. The new coefficient of row $i\in B$ is
+\[
+ d_i=c_i\prod_{j\notin B} X_j^{M_{ij}}.
+\]
+The internal matrix still satisfies the column bounds. If the block is full, at any positive solution one has
+\[
+             \prod_{i\in B}d_i=\prod_{i\in B}\frac{S_{a_i}(X_i)}{X_i^{a_i}}>1.
+\]
+Start with $\QQ$ and, before adjoining a full block, invert $1-\prod_{i\in B}d_i$. This retains every positive rational solution. Localization of a finite-dimensional algebra at $h$ does not increase dimension. Indeed, the images of multiplication by $h^m$ stabilize. On that stable image $h$ acts invertibly, so each fraction has a representative in the original algebra. Now apply Theorem 3 to adjoin the block. At the end the resulting algebra $A$ has
+\[
+                         \dim_\QQ A\le d=\prod_i a_i .
+\]
+This argument concerns a localization over $\QQ$. An arbitrary unfiltered harmonic chart need not be finite flat over $\ZZ$.
+
+\sub{Turn the prime and order tests into equations}
+If $A=0$ take the empty scheme. Otherwise take the characteristic polynomial of multiplication by $X_j$ on $A$. Cayley--Hamilton shows that every candidate coordinate is a root. List its positive odd prime roots $P_j$ by rational root testing and primality testing. For harmonic charts also discard any $p\in P_j$ dividing a $c_i$ with $\sum_{r\le i}M_{rj}<a_j$. This implements (2).
+
+In the \emph{original} integral chart impose $H_j(X_j)=0$ for $H_j(Z)=\prod_{p\in P_j}(Z-p)$. An empty product gives the empty scheme. For each adjacent pair and each $p\in P_j$, $q\in P_{j+1}$ with $p\ge q$, impose
+\[
+ \left(\prod_{r\in P_j\setminus\{p\}}(X_j-r)\right)
+ \left(\prod_{t\in P_{j+1}\setminus\{q\}}(X_{j+1}-t)\right)=0.
+\]
+On the grid over $\ZZ$ this excludes exactly that pair. The monic equations make the closed subscheme finite over $\ZZ$. All original rows remain in force. No claim about prime labels in individual finite-field fibres is needed.
+
+\result{\strong{Corollary 4.} For fixed $a$ take the finite disjoint union of these filtered charts, with indices as on pages 2 or 3. Its integral sections are in bijection with the desired numbers. Taking the disjoint union over all $k,a$ preserves this bijection since $\Spec\ZZ$ is connected. The resulting scheme is locally of finite type. No bound on the number of relevant charts is obtained as $a$ varies.}
+\normalsize
+
+\sect{07 \quad / \quad A LOCAL OBSTRUCTION}{When odd coordinates have to coincide}
+\small
+Here we use the rows themselves before any primality tests. Write
+\[
+ F_i(X)=S_{a_i}(X_i)-c_i\prod_j X_j^{M_{ij}},\quad
+ J_{ij}=[i=j]\,a_i(a_i+1)/2-c_iM_{ij}\pmod 2.
+\]
+Thus $J$ is the derivative of $F$ at the all-ones vector over $\FF_2$. Every odd integer tuple reduces to this vector.
+
+\sub{Group rows by what they require of other groups}
+Call a partition $\mathcal P$ of the indices equitable if, within each cell $B$, the data below are independent of $i\in B$.
+\[
+        a_i,\qquad c_i,\qquad \left(\sum_{j\in D}M_{ij}\right)_{D\in\mathcal P}.
+\]
+Equal coordinates within each cell therefore give equal outputs of $F$ within each cell, over any ring. In particular $J$ preserves the space $W\subseteq\FF_2^k$ of vectors constant on each cell. Write $\overline J$ for its induced map on the quotient $\FF_2^k/W$.
+
+\result{\strong{Theorem 5.} If $\overline J$ is invertible, every odd integer solution has equal coordinates within each cell. Thus a cell of size at least two precludes an odd prime section with distinct labels. This holds for both kinds of charts and does not require strong connectivity.}
+
+\strong{Proof.} Let $x$ be an odd solution. Coordinates in each cell agree modulo $2$. Suppose they agree modulo $2^h$ for $h\ge1$. In each cell choose a representative and copy its value throughout the cell, giving $y$. Write $x=y+2^h z$. Taylor expansion of integer polynomials gives
+\[
+          0=F(x)\equiv F(y)+2^h Jz\pmod {2^{h+1}},
+\]
+since $y$ is odd and $2h\ge h+1$. In particular $F(y)$ is divisible by $2^h$. Now $F(y)/2^h$ is constant on cells, so $Jz\bmod2$ lies in $W$. Invertibility on the quotient puts $z\bmod2$ in $W$. This lifts the equality of the coordinates modulo $2^{h+1}$. Agreement at every power of 2 implies equality in $\ZZ$. \hfill$\square$
+
+\sub{A direct certificate}
+Choose one representative $r(i)$ for the cell of $i$. In the quotient use coordinates $z_i-z_{r(i)}$ at nonrepresentatives. Setting representative entries to zero gives a section of that projection. The matrix to test is simply
+\[
+    \left(J_{ij}-J_{r(i),j}\right)_{i,j\ {\rm nonrepresentatives}}\pmod2.
+\]
+\sub{Finding the strongest partition for this test}
+Let $K=\ker J^k$. Then $\overline J$ is invertible exactly when $K\subseteq W$. Necessity follows by projecting $K$ to the quotient. For sufficiency, $J^k$ and $J^{2k}$ have the same kernel by dimension, so $K\cap\operatorname{im} J^k=0$. By rank and nullity these spaces span the whole domain. If $K\subseteq W$, the image of $J^k$ surjects onto the quotient, proving invertibility there.
+
+Group indices with equal $a_i,c_i$ and equal coordinate functionals on $K$. Repeatedly split cells by the row totals to the current cells until stable. This terminates and gives an equitable partition with $K\subseteq W$. Any partition passing the test refines the initial groups and each subsequent split, since totals to unions of its cells agree. Hence this is the unique coarsest passing partition. If only singletons remain, the test is inconclusive.
+\normalsize
+
+\sect{08 \quad / \quad AN UNBOUNDED FAMILY}{Exclusion without a graph automorphism}
+\small
+Let $m\ge5$ be odd and let $u,v,r$ be nonnegative integers. Use $2m+2$ labels $E,G,A_i,B_i$, where subscripts run modulo $m$. Write
+\[
+ a=2+4u,\qquad b=4+4v,\qquad g=m+1+2r.
+\]
+The exponents are $1,g,a,b$ on these four groups, respectively. Define the permutation $f$ by $f(0)=2$, $f(1)=3$, $f(2)=1$, and $f(i)=i+1\bmod m$ for $3\le i<m$. Consider the rows
+\begin{align*}
+ E+1&=2G^{1+2r}\prod_i B_i, & S_g(G)&=E,\\
+ S_a(A_i)&=G B_i^{b-3} B_{f(i)}^2, &
+ S_b(B_i)&=A_i^{a-1}A_{i+1}.
+\end{align*}
+Names indicate roles only. Any simultaneous reordering of rows and variables is allowed. The column totals are $1$, $1+2r+m=g$, $(a-1)+1=a$, and $1+(b-3)+2=b$, since $f$ is a permutation. Every vertex can reach $E$, which in turn reaches all vertices. These are strongly connected full charts of the odd-perfect form.
+
+\result{\strong{Corollary 6.} These charts have no solution with distinct odd integer coordinates, although their weighted graphs with the given row data have trivial automorphism group.}
+
+\strong{Proof.} Take the four cells above. The row totals to each cell are constant within each source cell. The quotient is two copies of $\FF_2^m/\langle\mathbf1\rangle$. For $R(s)_i=s_{i+1}$, equation differentiation as on page 7 gives
+\[
+                  \overline J(s,t)=(s+t,(I+R)s).
+\]
+Indeed, the two diagonal derivatives are $1$ and $0$ modulo 2, and the $f$-terms have even exponent. If $s_i+s_{i+1}$ is constant, summing over the odd cycle makes that constant zero. Hence $s$ is constant. The displayed map has zero kernel, and Theorem 5 applies. The full derivative is singular, since it kills the vector equal to one on the $A,B$ cells and zero elsewhere.
+
+Every automorphism fixes $E$ and then its unique supplier $G$. The different exponents distinguish the remaining two cells. Odd entries from $A$ to $B$ identify the indices in those cells. Each $B_i$ then identifies $A_{i+1}$ as its other target. Only a simultaneous rotation remains. It must respect $f$, whose displacement $-1$ occurs only at index 2. Therefore it is the identity. \hfill$\square$
+
+For $m=5$ and $u=v=r=0$, there are 12 coordinates and the unfiltered algebra has rank $6\cdot2^5\cdot4^5=196608$. The quotient test uses only an $8$ by $8$ matrix. The family demonstrates the test. We make no claim that all its members pass other arithmetic sieves.
+\normalsize
+
+\sect{09 \quad / \quad THE GALOIS ACTION}{What the recent ERH claim would give}
+\small
+Before filtering primes, take the finite rational algebra $A$ of page 6, or the algebra of page 4 over $\QQ$ in the perfect case. Put $\Omega=\operatorname{Hom}_{\QQ\text{-alg}}(A,\overline{\QQ})$. Its at most $d$ points remember entire tuples. Nilpotents vanish at every point. Let $L$ be generated by all their coordinates. The set is Galois stable, hence $L/\QQ$ is finite Galois. Its group $G$ acts faithfully on $\Omega$ and gives a permutation representation on $\CC^\Omega$.
+
+A rational tuple is a point fixed by all of $G$. In the perfect case each rational coordinate is automatically integral by Theorem 3. For harmonic charts one still checks integrality. In either case the arithmetic filters remain necessary.
+
+\result{\strong{Proposition 7 (conditional).} Assume the extended Riemann hypothesis for Dedekind zeta functions as in [E]. For $L\ne\QQ$ take one Frobenius element for each unramified rational prime
+\[
+        \ell\le (4\log|\Delta_L|+2.5[L:\QQ]+5)^2,
+\]
+where $\Delta_L$ is the field discriminant. On the same labelled set $\Omega$, the intersection of their fixed sets is exactly $\Omega^G$.}
+
+\strong{Proof.} By [B, Theorem 5.1], every conjugacy class occurs in this range. The subgroup $H$ generated by the chosen elements therefore meets every conjugacy class. If $H$ were proper, every element would fix some coset in $G/H$, with the identity fixing more than one. This is impossible. Counting pairs of a coset and an element fixing it gives $[G:H]|H|=|G|$, an average of exactly one fixed coset. Thus $H=G$. \hfill$\square$
+
+\sub{Why traces alone lose the condition}
+On the algebra of functions $\CC^\Omega$, take the ideal generated by $f-gf$ over all functions $f$ and chosen elements $g$. The quotient is $\CC^{\Omega^G}$, since point indicators separate every moved point from its image. Multiplication matters here. For the Klein four group, a regular orbit plus two fixed points and the three disjoint coset actions of size two have identical permutation traces, namely 6 at the identity and 2 elsewhere. Only the first action has a global fixed point.
+
+\sub{A four-dimensional chart}
+Take $x+1=2yz$, $S_2(y)=xz$, $S_2(z)=y$. Substitution gives
+\[
+                 (z+1)(z^3-z^2-z-3)=0.
+\]
+The cubic takes residues $2,1,4,2,1$ modulo 5, so it is irreducible. The only rational tuple is $(-3,1,-1)$, excluded by positivity. This calculation is unconditional.
+
+This bounds auxiliary Frobenius primes. The coordinates require separate tests. It may be enormous. [E] is used only as an explicit assumption here. We have not audited that release. No assertion from the anonymous Langlands release [G] is required for the construction.
+\normalsize
+
+\sect{10 \quad / \quad A SECOND CERTIFICATE}{Prime bounds from every subset of rows}
+\small
+There is a separate way to specify a finite grid for page 6, without any characteristic polynomials. It also shows how the pattern constrains a partially assigned prime tuple.
+
+For a nonempty set $B$ of rows, let $m=|B|$, $p=\min_{j\in B}p_j$ and $t_j=\sum_{h\in B}M_{hj}$. Form
+\[
+  Q_B=\left(\prod_{i\in B}c_i\right)\prod_{j\notin B} p_j^{t_j},
+  \qquad D_B=\prod_{j\in B}p_j^{a_j-t_j},
+  \qquad s_B=\sum_{j\in B}(a_j-t_j).
+\]
+Both $Q_B$ and $D_B$ are positive integers by column capacity. The numerator $Q_B$ depends only on the labels outside $B$ and the chart data. These expressions need not be coprime.
+
+\result{\strong{Proposition 8.} Every positive prime solution satisfies
+\[
+  p^{s_B}\le D_B<Q_B,\qquad p(Q_B-D_B)< m Q_B .
+\]
+For odd labels, if $Q_B$ is odd then $Q_B-D_B\ge2$. If $s_B=0$ then $D_B=1$.}
+
+\strong{Proof.} Multiply the rows in $B$ and divide by $\prod_{i\in B}p_i^{a_i}$. The ratio $Q_B/D_B$ is the product of $S_{a_i}(p_i)/p_i^{a_i}$ over $B$. Each factor is strictly above one and strictly below $(1-1/p)^{-1}$ by the infinite geometric series. Hence
+\[
+                D_B/Q_B>(1-1/p)^m\ge 1-m/p.
+\]
+Rearranging proves the second inequality. The first and the parity observations follow from the formula for $D_B$. \hfill$\square$
+
+\sub{A finite box before solving the chart}
+Take $B=\{i,\ldots,k\}$ in order of increasing $i$. Inductively define
+\[
+   U_i=(k-i+1)\left(\prod_{h=i}^{k}c_h\right)
+                \prod_{j<i} U_j^{\sum_{h=i}^k M_{hj}}-1 .
+\]
+Then $p_i\le U_i$ by the unit lower bound on $Q_B-D_B$. If an upper bound is smaller than the least allowed prime, stop and reject the chart. Otherwise all primes up to $U_i$ can replace the characteristic-polynomial lists on page 6, retaining the canonical and ordering tests. For odd-perfect charts the first bound is $p_1\le 2k-1$. The suffix bounds can be tightened as soon as actual labels become available.
+
+\sub{Exactness at a finite modulus on this box}
+Take $2^h$ larger than every $S_{a_i}(U_i)$ and every $c_i\prod_j U_j^{M_{ij}}$. For tuples in the box, equality modulo $2^h$ in all rows implies equality over the integers, since both sides lie in $[0,2^h)$. This gives a finite congruence certificate for a fixed chart. The needed precision depends on the chart, and the primality, ordering and allocation tests still apply.
+\normalsize
+
+\sect{11 \quad / \quad EXACT SEARCH}{From exponents alone to candidate primes}
+\small
+For a fixed exponent vector there are explicit bounds even before solving any equations. For $k\ge2$ and the admissible Euler index fixed by parity, the number of odd perfect numbers of this type is at most
+\[
+                   d\prod_j\binom{a_j+k-2}{k-2}.
+\]
+For restricted harmonic numbers with $k\ge1$ an upper bound is
+\[
+           d\prod_j\binom{a_j+k-1}{k-1}
+                     \prod_{\ell\mid T,\ \ell\ {\rm prime}}\binom{v_\ell(T)+k}{k}.
+\]
+Indeed one distributes $a_j$ copies among $k-1$ off-diagonal entries, adding a slack entry for harmonicity. For each prime of $T$, distribute its valuation among $k$ coefficients and a slack entry. Each chart has at most $d$ geometric points after the necessary localizations. These deliberately loose counts ignore ordering and many other exclusions.
+
+\sub{Exhaustive examples with no input primes}
+The program \texttt{sweep.py} enumerates columns and coefficients. It processes one component at a time and substitutes previously found prime values into each new block. On a full block, coefficient product one precludes positive solutions. Otherwise it builds the multiplication matrices, keeps prime roots of each characteristic polynomial, and rechecks the equations on their Cartesian product. Only consistent increasing tuples pass to the next component. The final test recomputes the canonical allocation.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Condition & Ordered exponents & Charts tested & Integers found\\
+\midrule
+Perfect, even allowed & $(2,1)$ & 2 & 28\\
+Harmonic, even allowed & $(2,1)$ & 54 & 28\\
+Harmonic, even allowed & $(2,1,1)$ & 2160 & 140\\
+Restricted odd harmonic & $(1,2,2)$ & 1080 & none\\
+Restricted odd harmonic & $(2,1,2)$ & 1080 & none\\
+Restricted odd harmonic & $(2,2,1)$ & 1080 & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the restricted rows the generator prefilters the parity of each $c_i$. The even-allowed runs use the corresponding unrestricted conditions, including all placements of the factor 2 for perfection. For all 5456 charts, a second solver using the suffix inequalities on page 10, trial division and direct row tests found exactly the same tuples. It uses monotonicity to invert the final singleton equation by binary search.
+
+\result{\strong{Scale and interpretation.} The calculation for $(1,2,2)$ and its reorderings covers every prime size. It is a small reproducibility test. The code has a default limit of 2048 on the rank of a single block. Exceeding the limit raises an error and cannot be counted as an exclusion. The determinant test on page 8 bypasses the large multiplication matrices.}
+
+Theoretical finiteness for fixed exponents alone would be a weak target. The useful information here is the integral basis, the actual relations between coordinates, and the possibility of excluding charts without searching prime labels.
+\normalsize
+
+\sect{12 \quad / \quad AUDIT AND SOURCES}{What the checks establish}
+\small
+\sub{Two ways a proposed cancellation can fail}
+In the following examples $C$ is the reduced numerator computed by the allocation on page 3. The last two columns give the exact harmonicity test $C\mid T$.
+\begin{center}
+\begin{tabular}{rlrr}
+\toprule
+$n$ & Residual row factors in prime order & $C$ & $T$\\
+\midrule
+$140$ & $(1,3,4)$ & 12 & 12\\
+$548985177$ & $(1,1,1,98)$ & 98 & 54\\
+$26900273673$ & $(1,19,1,3,2)$ & 114 & 162\\
+$198585576189$ & $(1,1,1,1,381,62)$ & 23622 & 486\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $3^2\cdot13^2\cdot61^2\cdot97$ the surplus $98$ includes $7^2$. Adjoining $7^2$ gives the third row, but $S_2(7)=3\cdot19$ introduces a factor of 19. Now $C<T$ and yet $C\nmid T$. The last row is Descartes' example [D]. Treating $22021=19^2\cdot61$ as a prime changes both the row equations and the divisor count.
+
+\sub{Regression tests}
+The program \texttt{checks.py} compares the encoding with an independent divisor sieve for every integer from 2 to 50000. It recovers all 16 harmonic and four perfect numbers in that range from their charts. The tests also check 89 deficient and 65 full strongly connected three-variable patterns with exponents in $\{1,2\}$. Opposite reduction priorities agree. The matrices commute, satisfy every row equation and send the unit to the prescribed basis under the box monomials. The implementation uses rational arithmetic to resolve the actual repeated segment. The shortening argument on page 5 proves the stronger integral statement.
+
+The automatic partition algorithm and determinant test recover the four cells in 72 instances of page 8. For the smallest instance, exactly one of $14400$ pairs of cell permutations preserves the graph. None of the general proofs depends on these finite tests.
+
+\sub{References and dependencies}
+\footnotesize
+\refitem{[B]}{https://doi.org/10.1090/S0025-5718-96-00763-6}{E. Bach and J. Sorenson, Explicit bounds for primes in residue classes, Math. Comp. 65 (1996), Theorem 5.1.}
+\refitem{[E]}{https://github.com/openai/math/blob/main/lean/docs/384.md}{OpenAI, scope statement 384 on the extended Riemann hypothesis for Dedekind zeta functions.}
+\refitem{[G]}{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean}{Anonymous $\mathrm{GL}_n$ release, challenge statements. Background for the Galois question only.}
+\refitem{[D]}{https://encyclopediaofmath.org/wiki/Descartes_number}{Encyclopedia of Mathematics, Descartes number.}
+\refitem{[O]}{https://opus.lib.uts.edu.au/bitstream/10453/13014/1/2009008454OK.pdf}{G. L. Cohen and R. M. Sorli on harmonic numbers and their prime components.}
+\refitem{[P]}{https://github.com/jacobalansussman/mathslop/blob/2ed39d83335c2bdca907677258137d6fb4d95d66/papers/odd-perfect-numbers/05-Harmonic/Prime-pairs.pdf}{J. Sussman, Prime pairs and the restricted Ore conjecture, research draft, 29 December 2026.}
+\refitem{[R]}{https://github.com/jacobalansussman/mathslop/blob/2ed39d83335c2bdca907677258137d6fb4d95d66/papers/recursive-sac/SAC-plus.md}{Recursive SAC, ordered composition and completion. The motivation here is to retain the joint labels through each reduction. No general compatibility theorem is assumed.}
+\small
+The unresolved step is a uniform obstruction when both the number of rows and their exponents can grow. A partition into singletons always exists and gives no constraint in Theorem 5.
+\end{document}
