@@ -1,0 +1,286 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={Shared factors in harmonic and odd perfect numbers}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}RESEARCH DRAFT\quad $\cdot$\quad EXTERNAL THEOREM ASSUMED}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[2]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace #2\par}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\phantomsection\pdfbookmark[1]{Main findings}{start}
+\capline{01 \quad / \quad THE QUESTION}
+{\fontsize{25}{29}\selectfont\bfseries\sffamily\color{ink}Shared factors in harmonic\\and odd perfect numbers\par}
+\vspace{4pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted proof draft for review\par}
+\vspace{7pt}
+Write $\sigma(n)$ for the sum of positive divisors, $\tau(n)$ for their count and $\rad(n)$ for the product of distinct prime divisors. Ore's conjecture says that 1 is the only odd integer for which
+\[
+                  \HH(n)=\frac{n\tau(n)}{\sigma(n)}
+\]
+is an integer. A perfect number has $\HH(n)=\tau(n)/2$. It cannot be a square, since an integer square has odd divisor sum. Thus every perfect number is harmonic. Proving Ore's conjecture would settle the odd perfect number problem. Both questions remain open in this note.
+
+\result{\strong{Main deduction, assuming the truncated Vojta inequality (V).}
+Let $n$ run through any sequence of odd harmonic numbers tending to infinity. Select at most a fixed number $t$ of exact prime powers $p^a\parallel n$ whose minimum selected exponent tends to infinity. Let $B$ be their product. Then
+\[
+\begin{array}{ll}
+ B\le n^{1/2+o(1)} &\text{in general},\\
+ B\le n^{2/5+o(1)} &\text{if at most one prime has exponent one},\\
+ B\le n^{1/3+o(1)} &\text{if every prime has exponent at least two}.
+\end{array}
+\]
+The middle bound applies to every hypothetical sequence of odd perfect numbers. The last applies to odd harmonic squares.}
+
+\sub{Why a bound on a product matters}
+The selected prime powers may change at every step. They can grow at different rates. If two large divisor sums were built from almost the same primes, a separate estimate on each sum would overstate how much room they require in $n$. The proof bounds the loss from using a prime more than once. A second argument treats the single prime whose exponent can be one.
+
+\sub{What remains}
+These bounds control fixed groups of large exponents. A growing number of smaller contributions could still account for most of $\log n$. Page 7 gives a restriction that depends on the number of primes. Page 8 revisits Problems 11.8 and 11.11 of [S]. The mathematical statements on pages 3--7 are proposed deductions. No novelty claim, independent proof audit or Lean verification of these deductions is made here.
+
+\sect{02 \quad / \quad THEOREM INVENTORY}{What the recent releases supply}
+\small
+The list is organized by the step in the divisor-sum argument that each result could address. It covers the relevant theorem families reviewed here. The anonymous project's headline statements and the definitions in its supporting files have different evidentiary weight.
+
+\sub{Heights and prime factors}
+\iterm{Truncated Vojta [V].}{A rational point pays once for each prime where it meets a boundary, even at a crossing. This is the main input on pages 3--8. Its exceptional set must be treated in every application.}
+\iterm{Rational and number-field $abc$ [D, G].}{The rational version gives the single-row estimate on page 4. It already follows from (V). The number-field version allows roots of unity but its field-dependent terms matter as orders increase. In [G], the theorem \texttt{AbcNumberFields.uniform} allows the constant to depend on the field degree.}
+\iterm{Strong Bombieri--Lang, geometric Lang, Zilber--Pink [D].}{These can constrain rational points on specified varieties and unlikely intersections with algebraic subgroups. The shared-prime condition is a congruence varying with the prime. It does not by itself produce such an intersection.}
+\iterm{Nagell--Ljunggren, Beal and powerful progressions [P].}{The first classifies when a whole geometric sum is a perfect power. The other two require specific additive equations. A single high valuation inside a mixed divisor sum need not satisfy any such equation.}
+\iterm{Unit equations and toric Mordell--Lang [U].}{Subexponential dependence on multiplicative rank can help when all allowed output primes lie in a prescribed set. A bound $\exp(o(k))$ can still exceed $k$ when the set grows.}
+
+\sub{Prime distribution and geometry}
+\iterm{Grand Riemann, Rankin--Selberg, strong Artin, joint Sato--Tate [G].}{These are the nearest candidates for estimating correlations between primes. The stated prime sums fix the coefficient system. Page 8 explains the loss in a direct application.}
+\iterm{Langlands reciprocity, functoriality, base change, induction [G].}{These can transport a specified representation to an analytic setting. A uniform representation of the moving divisibility conditions is missing.}
+\iterm{Ramanujan, Selberg and temperedness [G].}{They bound local parameters and spectral contributions. No direct estimate for the short intervals of roots of unity in [S] follows from the statements inspected.}
+\iterm{Extended RH, primitive roots and cubic Gauss sums [D, A].}{These address splitting, large orders, or fixed cubic characters. Our difficult case has small orders varying with the modulus.}
+\iterm{BSD, Artin holomorphy, synthetic arithmetic cohomology [B].}{Ranks, leading terms and Frobenius trace estimates could help on a specified family. No such family yielding the required uniform bound has been constructed.}
+\iterm{Other results [G, D].}{Motivic automorphy, Hasse--Weil RH, weight-monodromy, Fontaine--Mazur, the section and $p$-curvature conjectures, and Schanuel-type conclusions have no identified direct step here. The proof below uses only (V) among the recent releases.}
+\normalsize
+
+\sect{03 \quad / \quad EXCEPTIONAL CURVES}{When the surface estimate fails}
+Assume the rational-point case of Theorem A in [V]. For a smooth projective variety $X/\QQ$, a reduced divisor $D$ with geometric normal crossings, an ample line bundle $A$ and rational $\eps>0$, there is a proper closed set $Z$ containing $D$ such that
+\[
+ h_{K_X+D}(z)\le N^{(1)}(D,z)+\eps h_A(z)+O(1)
+ \qquad(z\in X(\QQ)\setminus Z). \eqtag{V}
+\]
+Here $N^{(1)}$ sums $\log \ell$ once for every finite prime $\ell$ at which $z$ reduces into $D$, outside finitely many bad primes. The field discriminant term vanishes over $\QQ$. All logarithms are natural. We use only (V) on curves and on $\PP^1\times\PP^1$.
+
+\sub{A curve lemma for a power with small radical}
+Suppose an irreducible affine plane curve contains infinitely many integer pairs $(x,y)$ with $x\to\infty$, $x>0$ and
+\[
+                    \log\rad x=o(\log x).
+\]
+After restricting to a subsequence, the pairs have the form
+\[
+          x=c t^d,\qquad y=P(t),\qquad
+          t\in\ZZ_{>0},\quad c,d\in\ZZ_{>0},\quad P\in\QQ[T]. \eqtag{1}
+\]
+Here $c$ may be taken $d$-th-power-free. If $y\to\infty$ and $\gcd(x,y)=1$, then $P(0)\ne0$.
+
+\strong{Proof.} Work on a geometric component with infinitely many of the pairs. It is defined over $\QQ$, since a distinct conjugate curve meets it in only finitely many points. The smooth projective normalization $C$ has rational lifts away from finitely many singular points. Let $D_x$ be the reduced union of all zeros and poles of the nonconstant coordinate $x$ on $C$. Outside a fixed finite set of primes, reduction into $D_x$ forces the value of $x$ to reduce to zero or infinity. This follows by extending the morphism $x:C\to\PP^1$ and its fibers over a localization of $\ZZ$. Our $x$ values are integers, so $N^{(1)}(D_x,z)\le\log\rad x+O(1)$.
+
+If $\deg(K_C+D_x)>0$, use this ample bundle as $A$ in (V) with $\eps=1/2$. Its height dominates a positive multiple of $\log x$ up to a bounded term, since some multiple of the bundle minus $x^*\mathcal O(1)$ still has positive degree. This contradicts the small radical outside the finite exceptional set. Hence $2g-2+\#D_x\le0$. There is at least one zero and one pole, so $g=0$ and each is unique and rational.
+
+Choose a rational parameter taking those points to $0,\infty$. Then $x=c t^d$. Change sign on a subsequence, and rescale $t$ by a rational constant so that $0\le v_\ell(c)<d$ for all primes $\ell$. Integrality of $x$ forces integrality of $t$. A rational function $y$ of $t$ taking integer values at unbounded integers must be a polynomial. Indeed, in an integer polynomial fraction with coprime numerator and denominator over $\QQ$, the denominator values divide a fixed nonzero resultant. Finally, if $P(0)=0$, then $t$ divides a fixed multiple of $y$ and also divides $x$, contradicting coprimality. \hfill$\square$
+
+\sect{04 \quad / \quad COUNTING SHARED PRIMES}{The radical of several divisor sums}
+Write $S(p,a)=1+p+\cdots+p^a$. The following estimate does not require a perfect or harmonic number. It is the part that controls several sources using the same output primes.
+
+\result{\strong{Proposition 1.} Fix $t$. For any sequence of tuples of distinct primes $p_1,\ldots,p_t$ with $\min_i a_i\to\infty$, put $W=\sum_i a_i\log p_i$. Assuming (V),
+\[
+         \log\rad\!\left(\prod_{i=1}^t S(p_i,a_i)\right)=W+o(W).
+\]
+The error is relative to $W$, even when $W$ is a small part of a larger number.}
+
+\sub{Step 1. Repeated factors from one source}
+For $x=p^{a+1}$ we have $\log\rad x=\log p=o(\log x)$. On $\PP^1$ with boundary $\{0,1,\infty\}$, (V) gives
+\[
+ (1-\eps)\log x\le\log\rad(x(x-1))+O_\eps(1).
+\]
+As $x-1=(p-1)S(p,a)$, removing $p$ and the factors of $p-1$ costs at most $2\log p$. Letting $\eps$ decrease gives $\log\rad S(p,a)=a\log p+o(a\log p)$. The upper bound uses $S(p,a)<2p^a$.
+
+\sub{Step 2. A shared factor between two sources}
+Set $x=p^{a+1}$ and $y=q^{b+1}$ for distinct primes with $a,b\to\infty$. Put $H=\log x+\log y$. On $\PP^1\times\PP^1$ use the three points $0,1,\infty$ on each axis as boundary fibers. The log canonical bundle is $\mathcal O(1,1)$. Outside a proper closed set,
+\[
+ (1-\eps)H\le\log\rad\big(xy(x-1)(y-1)\big)+O_\eps(1)
+ \le H+\log(pq)-\log\gcd(x-1,y-1)+O_\eps(1).
+\]
+The second bound uses $\rad(uv)\le uv/\gcd(u,v)$ for positive integers. Thus any sequence with $\log\gcd(x-1,y-1)\ge\delta H$, $\delta>0$, eventually lies in the exceptional set with fixed $\eps<\delta/2$.
+
+Some fixed curve would contain infinitely many such pairs. The lemma on page 3 applied to $x$ yields $x=ct^d$, $y=P(t)$ with $P(0)\ne0$. Applying the same argument about the number of zeros and poles to $y$ on the same normalization forces $P$ to have only one distinct zero. Since $P$ is nonconstant, write $P(t)=b_0(t-r)^e$ with $b_0,r\in\QQ$ and $r\ne0$. Writing $r=u/v$ in lowest terms, $\log\rad t$ and $\log\rad |vt-u|$ are $o(\log t)$ since primes outside a fixed finite set in those two integers divide $x$ and $y$, respectively. Applying (V) on the line with boundary $0,r,\infty$ contradicts this. Hence $\log\gcd(x-1,y-1)=o(H)$.
+
+\sub{Step 3. A fixed number of sources}
+For $S_i=S(p_i,a_i)$, overcounting costs at most $\sum_{i<j}\log\gcd(S_i,S_j)$. A prime in $m$ rows loses $m-1$ copies and is counted in $\binom m2$ pairs. Step 2 bounds the finite sum by $o(W)$. This proves the proposition. \hfill$\square$
+
+\sect{05 \quad / \quad THE SINGLE PRIME OF EXPONENT ONE}{A large prime and its successor}
+\small
+\result{\strong{Proposition 2.} Suppose $x=p^m$ with $p$ an odd prime and $m\to\infty$. Let $q$ be an odd prime dividing $x-1$ with $\log q\ge\delta\log x$ for some fixed $\delta>0$. Under (V),
+\[
+                        \log\rad(q+1)=(1+o(1))\log q.
+\]}
+\sub{The ordinary case}
+On the two projective lines take the boundary points $0,1,\infty$ for $x$ and $0,-1,\infty$ for $q$. The truncated count is at most
+\[
+       \log p+\log(x-1)+\log\rad(q+1)+O(1),
+\]
+since $q$ already divides $x-1$. With $H=\log x+\log q$, (V) bounds $(1-\eps)H$ by this expression plus a constant off a proper closed set. A fixed positive proportional failure therefore gives an infinite subsequence on a single curve, by choosing $\eps$ sufficiently small in terms of that failure and $\delta$.
+
+\sub{The exceptional curve}
+By (1), $x=c t^d$ and $q=P(t)$ for positive integers $t\to\infty$. Both $t$ and $c$ are odd. Write $P=u F/C$ with $F\in\ZZ[T]$ primitive of positive leading coefficient and $u,C$ coprime positive integers. Since $q$ runs through unbounded primes, $u=1$. A nontrivial factorization of $F$ over $\QQ$ would give two integer factors of $Cq$ whose magnitudes both tend to infinity, impossible. Thus $F$ is irreducible. Since $q$ divides $F(t)$ and $ct^d-1$, a resultant argument gives $F\mid cT^d-1$ in $\ZZ[T]$. In particular $F(0)=\pm1$.
+
+\iterm{Claim 1.}{$F(0)+C\ne0$. Otherwise $C=1$ and $F(0)=-1$. Then $F$ has the positive real root $c^{-1/d}$. Put $g=\gcd(d,(v_\ell(c))_{\ell\mid c})$, using $g=d$ if $c=1$, $h=d/g$ and $b=c^{1/g}$. The primitive minimal polynomial is $bT^h-1$. Indeed, if $b^{-1/h}$ has degree $j$, its norm to $\QQ$ raised to the $h$th power is $b^{-j}$, so $h\mid j$ by the gcd condition. Thus $F=bT^h-1$. Its value at odd $t$ is even, contradicting odd $q$.}
+
+\iterm{Claim 2.}{$F+C$ is squarefree. Put $J(Z)=F(c^{-1/d}Z)$. Its distinct roots are $d$th roots of unity, and $J(0)=\pm1$. Consequently $J$ has algebraic-integer coefficients and a unit leading coefficient. A repeated root $\beta$ of $J+C$ would be an algebraic integer. Every conjugate of $\beta$ is a critical point of a conjugate of $J$. By Gauss--Lucas it lies strictly inside the unit disk, because the roots are simple and the only points of their convex hull on the circle are roots. The degree-one case has no critical point. The absolute norm of a nonzero algebraic integer cannot be less than one, and Claim 1 excludes zero.}
+
+With $e=\deg F$, use (V) on the parameter line with boundary $0,\infty$ and the $e$ roots of $F+C$. Its log canonical degree is $e$. Thus
+\[
+ (e-\eps)\log t\le\log\rad t+\log\rad(C(q+1))+O_\eps(1).
+\]
+Now $\log\rad t\le\log p=o(\log t)$, and $\log q=e\log t+O(1)$. This contradicts the selected failure and proves Proposition 2. \hfill$\square$
+\normalsize
+
+\sect{06 \quad / \quad ORE AND PERFECTION}{How much of the integer can concentrate?}
+Let $L=\log n$, $R=\log\rad n$ and $U=\sigma(n)/\gcd(n,\sigma(n))$. The harmonic condition is exactly $U\mid\tau(n)$, by reducing $\sigma(n)/n$ to lowest terms. In particular $\log U=o(L)$. For completeness, $\tau(n)\le C_\eps n^\eps$ follows from $a+1\le 2^a\le p^{\eps a}$ for sufficiently large $p$, and taking the finite product of $\sup_{a\ge0}(a+1)p^{-\eps a}$ over the remaining primes.
+
+\result{\strong{Theorem 3.} Assuming (V), the three bounds on page 1 hold more generally along sequences of odd integers $n\to\infty$ satisfying $\log U=o(L)$.}
+
+\strong{Proof.} Let $T$ be the selected set, $B=\prod_{p\in T}p^{a_p}$, $W=\log B$, and $F=\prod_{p\in T}S(p,a_p)$. The empty selection is trivial. We may pass to subsequences with fixed positive cardinality. Since $F\mid\sigma(n)\mid nU$, Proposition 1 gives
+\[
+            W\le R+o(L).
+\]
+The selected bases cost $\sum_{p\in T}\log p=o(L)$. Unselected bases contribute at most $L-W$ to $R$, proving $2W\le L+o(L)$. If every exponent is at least two, their contribution is at most $(L-W)/2$, proving $3W\le L+o(L)$.
+
+\sub{One prime of exponent one}
+Suppose exactly one prime $Q$ has exponent one and set $z=\log Q$. Eventually $Q\notin T$. Counting every other unselected prime at least twice gives
+\[
+          2R\le L-W+z+o(L), \qquad 3W-z\le L+o(L). \eqtag{2}
+\]
+If $Q\nmid F$, then $W+z\le R+o(L)$ since $Q$ is absent from $\rad F$. This gives $3W+z\le L+o(L)$. Also, if $z=o(L)$ then (2) already suffices.
+
+It remains to consider a subsequence with $Q\mid F$ and $z\ge\delta L$ for some $\delta>0$. Choose a selected $p$ with $Q\mid S(p,a_p)$. Then $Q\mid p^{a_p+1}-1$ and $(a_p+1)\log p\le 2L$. Proposition 2 gives $\log\rad(Q+1)=z+o(L)$. Since $Q+1\mid\sigma(n)\mid nU$ and $Q$ and $Q+1$ are coprime, $2z\le R+o(L)$. Consequently
+\[
+          W+3z\le L+o(L).
+\]
+Adding this to three times the second inequality in (2) gives $10W\le4L+o(L)$. Taking subsequences of any proposed violations justifies the stated limsup. \hfill$\square$
+
+\sub{The precise Ore implication}
+An odd perfect number $n$ has $v_2(\sigma(n))=1$. Each odd exponent gives an even row, so exactly one exponent is odd. Factoring its sum into $(Q+1)(1+Q^2+\cdots+Q^{a_Q-1})$ gives $Q\equiv a_Q\equiv1\bmod4$. Thus $\tau(n)\equiv2\bmod4$. Excluding odd harmonic numbers with this divisor-count parity alone suffices. The converse is not used.
+
+\sect{07 \quad / \quad A GROWING NUMBER OF PRIMES}{An average exponent restriction}
+\small
+For a set of prime components $p^{a_p}$ the natural weighted average of the exponents is $\sum a_p\log p/\sum\log p$. It measures how much larger the integer is, logarithmically, than the product of its distinct primes.
+
+\result{\strong{Theorem 4.} Assume (V). Along harmonic numbers with $k=\omega(n)\to\infty$,
+\[
+ \frac{\log n}{\log\rad n}=o(k).
+\]
+For odd harmonic numbers with a designated prime $Q$ of odd exponent $\alpha$, this remains true after deleting $Q^\alpha$ from both logarithms. In particular, for odd perfect numbers $\min_{p\ne Q}a_p=o(k)$ along any such sequence.}
+
+\strong{Proof.} Let $m=n$ in the full case, and $m=n/Q^\alpha$ in the deletion case. Write $L_0=\log m$, $R_0=\log\rad m$ and $D=\log\tau(n)$. In the deletion case, $S(Q,\alpha)$ is coprime to $Q$ and divides $n\tau(n)$, hence divides $m\tau(n)$. Thus in both cases $L=\log n\le 2L_0+D$. As $D=o(L)$, eventually $L\le3L_0$.
+
+Suppose $L_0\ge c k R_0$ along a subsequence for some $c>0$. Set $M=L_0/k$. Since $m$ contains at least $k-1$ distinct primes, $R_0\ge\log(k!)$. By the arithmetic-geometric mean inequality applied to the $a_p+1$,
+\[
+ D\le k\log\!\left(1+\frac{L}{k\log 2}\right)
+     \le k\log(1+3M/\log 2)=O_c(M).
+\]
+Indeed $M\ge c\log(k!)\gg_c k\log k$, and $\log(1+Ax)/x$ decreases for $x>0$. It follows that $R_0+D\le C_c M$ for a constant independent of any selection of rows.
+
+\sub{The deleted prime cannot absorb an arbitrarily large row}
+Call a row of $m$ large if $a_p\ge\sqrt k$. If $Q$ was deleted and divides any large row, we claim $\log Q\le (1+o(1))(R_0+D)$. Otherwise choose violating rows and pass to a subsequence with $\log Q\ge(1+\eta)(R_0+D)$ for a fixed $\eta>0$. By Proposition 1 for a single row,
+\[
+ (1-o(1))a_p\log p\le R_0+D+\log Q,
+\]
+since the row divides $n\tau(n)$. Thus $\log Q$ is at least a fixed positive fraction of $\log(p^{a_p+1})$. Proposition 2 gives $\log\rad(Q+1)=(1+o(1))\log Q$. But $Q+1\mid S(Q,\alpha)\mid m\tau(n)$ because $\alpha$ is odd. This contradicts the violation.
+
+\sub{Choose a large fixed number of rows}
+The rows with $a_p<\sqrt{k}$ in $m$ have total logarithmic size at most $\sqrt k R_0=o(L_0)$. Choose the first $t$ large rows in decreasing order of $a_p\log p$, taking all if fewer exist. These rows therefore have total component size in logarithms $W\ge(1-o(1))t M$. This follows by averaging over at most $k$ components, for $k\ge t$. By Proposition 1 their joint logarithmic radical is $(1+o(1))W$. It is at most $(2+o(1))(R_0+D)$ by the preceding paragraph, or just $R_0+D$ if no deleted prime occurs. Choosing fixed $t>2C_c+1$ contradicts these bounds. \hfill$\square$
+\normalsize
+
+\sect{08 \quad / \quad THE EXISTING PAPER}{Two tests against the published problems}
+\small
+\sub{Problem 11.8. Repeated reciprocal factors}
+Fix even $a,b\ge2$ and put $G_j(t)=1+t+\cdots+t^{j-1}$. For distinct primes $p,q$ suppose
+\[
+                  q^2\mid G_{a+1}(p),\qquad p\mid G_{b+1}(q).
+\]
+On the product of projective lines take the vertical fibers over $0,\infty$ and the zeros of $G_{a+1}$, and the horizontal fibers over $0,\infty$ and the zeros of $G_{b+1}$. This reduced divisor has geometric normal crossings. The log canonical bundle has bidegree $(a,b)$. Set $A=G_{a+1}(p)$ and $B=G_{b+1}(q)$. With $\eps=1/(2(b+1))$, (V) gives, outside a proper closed set,
+\[
+ \begin{aligned}
+ a\log p+b\log q
+    &\le \log\rad(pqAB)+\eps(\log p+\log q)+O_{a,b}(1)\\
+    &\le \log(AB)-\log q+\eps(\log p+\log q)+O_{a,b}(1).
+ \end{aligned}
+\]
+Here $pq$ adds no new prime to $AB$ and $q^2\mid A$. Since $A<2p^a$, $B<2q^b$ and $p\le B$, we obtain $\log q\le\tfrac12\log q+O_{a,b}(1)$. Both primes are bounded off the exceptional set. That set consists of finitely many curves and points. The finitely many further points can also be put on finitely many lines.
+
+\result{\strong{Consequence.} Assuming (V), the finite-curve conclusion holds for every fixed pair $a,b$ above. When $b+1$ is squarefree, Theorem 7.2 of [S] then gives finitely many prime pairs. This extends the height argument already in Corollary 7.3 of [S]. Applying that corollary still requires fixed $\ell$ and a bound on one-way arrows.}
+
+The distinction between finiteness and exclusion is real. For $(p,q,a,b)=(13,3,8,2)$, $G_9(13)=883708281$ is divisible by $9$ and $G_3(3)=13$. This example meets the squarefree condition $b+1=3$.
+
+\sub{Problem 11.11. Averaging over moduli}
+In the test range of [S], $Y=X^{21/2}$, $Q=X^{25/2}$ and a prime $\ell\asymp X$ is fixed for each scale. For $q\in[Q,2Q]$ prime with $q\equiv1\bmod\ell$, the subgroup $H$ of $\ell$th roots in $\mathbb F_q^\times$ has $\ell$ elements. Under a uniform-residue model the number of hits per modulus among $2\le n\le Y$ has scale $Y\ell/q\asymp X^{-1}$.
+
+Even for the related sum over primes $p\le Y$ weighted by $\log p$, a direct character estimate falls short. For $q\nmid p$, the indicator is
+\[
+ {\bf1}_{H}(p)=\frac{\ell}{q-1}
+     \sum_{\chi\bmod q,\ \chi|_H=1}\chi(p).
+\]
+The weights sum to one. Granting a square-root bound $O(\sqrt{Y}\log^2(qY))$ for each nonprincipal weighted character sum, the triangle inequality still gives an error bound of scale $X^{21/4}$ up to logarithms. The trivial count is already at most $\ell$ before weighting. This calculation tests one attempted method. It leaves the actual integer weights and fixed-divisor averages of Problem 11.11 open. The missing cancellation must be addressed across the family.
+\normalsize
+
+\sect{09 \quad / \quad AUDIT AND REFERENCES}{Where a complete proof would need more}
+\small
+\sub{A concrete obstruction to summing the bounds}
+Proposition 1 controls a fixed number of rows. If the number of rows is $t$, a pairwise error proportional to $\eps(w_i+w_j)$ sums to $\eps(t-1)\sum_i w_i$, where $w_i=a_i\log p_i$. Sending $\eps$ to zero with $t$ would require uniform control over constants and exceptional sets. Even a linear number of shared primes with two sources each can matter when every individual pair has tiny relative overlap.
+
+For example, the abstract choice $a_p=2$ at every regular prime meets Theorem 4's growth restriction automatically and has no regular rows with exponents tending to infinity. This illustrates the information that the bounds discard. It is not an example of a perfect number. Existing specialized results also exclude patterns of this kind [E].
+
+A useful next target is a bound for the full weighted overlap
+\[
+ \sum_{\ell\ {\rm prime}}
+ \left(\sum_{p^a\parallel n}v_\ell(S(p,a))-1\right)_+\log\ell
+     =\log\frac{\sigma(n)}{\rad(\sigma(n))}.
+\]
+Here $u_+=\max(u,0)$. On an odd perfect number the expression is exactly $\log(n/\rad n)$. Controlling fixed high rows leaves both growing families and the bounded exponents to analyze. No uniform bound giving a contradiction is asserted.
+
+\sub{Checks and scope}
+The companion script checks 159,720 distinct-base triples for the finite radical inequality, 3,096 polynomial shifts for the exceptional-curve argument, and the exact linear optimization yielding $2/5$. It tests 99,840 reciprocal inputs and the harmonic divisibility identity through 50,000. These finite checks cannot verify (V), an asymptotic statement or the proof as a whole. The MIT checks [M] concern the cited Lean challenge files. They do not verify the applications in this note.
+
+\sub{Linked sources}
+\footnotesize
+\refitem{[S]}{https://hexagonmath.org/2612.07777v1}{J. Sussman, Prime divisors and reciprocal divisibility in odd perfect numbers, 2026.}
+\refitem{[O]}{https://www.auemath.aichi-edu.ac.jp/teacher/ykishi/FSNT/14/010goto.pdf}{Goto, survey of Ore's harmonic numbers and the harmonic number function.}
+\refitem{[V]}{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{OpenAI, Vojta's conjecture and strong Bombieri--Lang, Theorem A, December 2026.}
+\refitem{[M]}{https://math.mit.edu/~drew/vojta/}{A. V. Sutherland, independent checks for the Vojta family, December 2026.}
+\refitem{[G]}{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean}{Anonymous, GL$_n$ challenge statements, especially lines 19933--19939 and 37621--37775.}
+\refitem{[D]}{https://github.com/openai/math/blob/main/overview.tex}{OpenAI, overview, families 382--384 on transcendence, Diophantine problems and extended RH.}
+\refitem{[P]}{https://github.com/openai/math/blob/main/history.md\#december-14-2026}{OpenAI, family 385, Beal's conjecture and powerful progressions.}
+\refitem{[B]}{https://github.com/openai/math/blob/main/history.md\#december-25-2026}{OpenAI, families 386--387, BSD and synthetic arithmetic cohomology.}
+\refitem{[A]}{https://github.com/openai/math/blob/main/CONTENTS.md}{OpenAI, families 023 and 029, cubic Gauss sums and primitive roots.}
+\refitem{[U]}{https://hexagonmath.org/2612.01634v1}{D. Goel, Breaking the Exponential Barrier for Unit Equations and Toric Mordell--Lang, 2026.}
+\refitem{[E]}{https://hexagonmath.org/2612.05615v1}{Equal non-special exponents $r-1$ for odd primes $r\le167$, 2026 preprint.}
+\end{document}

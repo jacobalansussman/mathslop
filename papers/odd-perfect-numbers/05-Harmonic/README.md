@@ -6,10 +6,17 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Shared factors in harmonic and odd perfect numbers](Ore-and-odd-perfect.pdf) · PDF · 29 December 2026. The proposed bounds assume the truncated Vojta inequality on page 3. They have not been independently audited or formalized. [Source and finite checks](source/Ore-and-odd-perfect-source/)
 - [Forced primes in harmonic squares](Odd-perfect-harmonic-squares.pdf) · PDF
 - [Largest prime factors of odd harmonic numbers and a square criterion](Odd-harmonic-prime-factors.pdf) · PDF
 - [Prior art for the odd harmonic numbers manuscript](Odd-harmonic-prior-art.pdf) · PDF
 - [Largest prime factors of odd harmonic numbers with twice an odd number of divisors](Harmonic-prime-bounds.pdf) · PDF
+
+## Why the bounds leave Ore’s conjecture open
+
+Write $\sigma(n)/n=U/D$ in lowest terms. Harmonicity requires $U\mid\tau(n)$, where $\tau$ counts the positive divisors. The draft controls the combined size of a fixed number of prime powers whose exponents tend to infinity. It also restricts the average exponent when the number of primes grows. Many small exponents can still contribute shared factors.
+
+For example, take $n=3^2\cdot13^2\cdot61^2\cdot97$. The four divisor sums are $13$, $3\cdot61$, $3\cdot13\cdot97$ and $2\cdot7^2$. After cancellation, $\sigma(n)/n=98/61$. Although $\tau(n)=54$ is twice an odd number, $7^2$ is missing from $54$, so this $n$ fails the harmonic test. A general exclusion would have to show some prime power always falls short, even as the set of primes changes.
 
 ## Research notes
 
@@ -33,3 +40,4 @@ Each ZIP keeps the original working layout, including the data and logs used by 
 - [Odd-perfect-square-checks-residues.zip](Odd-perfect-square-checks-residues.zip) · [Browse source](source/Odd-perfect-square-checks-residues/)
 - [Odd-perfect-square-checks.zip](Odd-perfect-square-checks.zip) · [Browse source](source/Odd-perfect-square-checks/)
 - [Odd-perfect-transfer-checks.zip](Odd-perfect-transfer-checks.zip) · [Browse source](source/Odd-perfect-transfer-checks/)
+- [Ore-and-odd-perfect-source.zip](Ore-and-odd-perfect-source.zip) · [Browse source](source/Ore-and-odd-perfect-source/)
