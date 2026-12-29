@@ -1,0 +1,6 @@
+Cyclotomic pairs / nonprimitive / primitive contacts / lifts 1820 139 635 1321
+Missing-order choices / internal exceptional prime / full lcm 601 100 189
+Product divisibilities / nontrivial three-set instances 57707 47046
+Invertible three-vertex patterns / excluded patterns 23488 3512
+Illustrative two-vertex pattern (x, y, external part) (3, 13, 61)
+Integral singleton parameters checked (primality not required) 10000

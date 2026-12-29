@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Cyclotomic orders and simultaneous cancellation](05-Harmonic/Escape.pdf) proves a restricted finiteness result for directed cycles with a single sending vertex. Under truncated Vojta, almost every ordinary component retains a full-order output after any logarithmic number of primes are removed. [Source and checks](05-Harmonic/source/Escape-source/)
 - [Prime powers and the return of divisor sums](05-Harmonic/Scales.pdf) proposes a strict asymptotic one-fifth bound at 3 and a one-third bound for a growing collection of small prime bases under truncated Vojta. Page 15 gives an unconditional congruence for three divisibility relations. [Source and checks](05-Harmonic/source/Scales-source/)
 - [Prime reuse across two generations of divisor sums](05-Harmonic/Reuse.pdf) proposes a joint radical estimate under truncated Vojta. It yields a one-quarter bound for selected components with restrictions on the lengths and output counts. A separate result for growing exponents accounts for the size of the exponent-one prime. [Source and checks](05-Harmonic/source/Reuse-source/)
 - [Joint ramification of divisor-sum Frey curves](05-Harmonic/Joint.pdf) gives unconditional restrictions on primes that disappear from the tensor conductor. Under the stated repunit inputs, only one-dimensional irreducible representations of the joint residual image can avoid all primes of the number away from the coefficient prime. [Source and checks](05-Harmonic/source/Joint-source/)
@@ -53,7 +54,7 @@ Each section links its papers to the available Python and C++ programs, TeX sour
 | [Factor counts and forced powers](02-Factors/) | 10 PDFs · 5 ZIPs |
 | [The abc bound, largest factors and radicals](03-Structure/) | 7 PDFs |
 | [Reduced denominators and deletion](04-Denominators/) | 2 PDFs · 4 notes · 2 ZIPs |
-| [Odd harmonic numbers and multiplier transfer](05-Harmonic/) | 11 PDFs · 6 notes · 16 ZIPs |
+| [Odd harmonic numbers and multiplier transfer](05-Harmonic/) | 12 PDFs · 6 notes · 17 ZIPs |
 | [Shared primes and simultaneous divisibility](06-Overlap/) | 9 notes |
 | [Cancellation networks and counterexamples](07-Cancellation/) | 7 notes · 6 ZIPs |
 | [Deleting a prime-power component](08-Components/) | 4 notes |

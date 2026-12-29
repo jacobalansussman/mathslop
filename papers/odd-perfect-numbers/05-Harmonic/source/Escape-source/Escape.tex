@@ -1,0 +1,472 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={Cyclotomic orders and simultaneous cancellation}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[1]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Sg}{S}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\tower}{\mathcal T}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dl}{\dd\!\log}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\lpf}{\operatorname{lpf}}
+\newcommand{\pbar}{\overline}
+\newcommand{\vT}{\nu_T}
+\newcommand{\ph}{\Phi}
+\phantomsection\pdfbookmark[1]{Overview}{start}
+\capline{01 \quad / \quad RESEARCH DRAFT}
+{\fontsize{24.88}{28}\selectfont\bfseries\sffamily\color{ink}Cyclotomic orders and\\simultaneous cancellation\par}
+\vspace{5pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted proof draft for review\par}
+\vspace{6pt}
+Let $N$ be odd and perfect, with $k$ distinct prime factors. If $p^a\parallel N$ and $a$ is even, every prime factor of the sum $1+p+\cdots+p^a$ must be another prime of $N$. Among those factors, consider just the primes $q$ for which $p$ has \emph{exactly} order $a+1$ modulo $q$. How often can this entire set be confined to a short list?
+
+\result{\strong{Conditional answer.} Assume the height inequality on page 2. Fix $C>0$. After crossing out \emph{any} set of at most $C\log k$ primes, all but $k^{o(1)}$ of the even-exponent components still have a prime of exact order $a+1$ available. In fact we can test \emph{every} divisor $d>1$ of $a+1$ at once. For all but $k^{o(1)}$ pairs $(p,d)$, more than one fifth of the logarithm of $\Phi_d(p)$ survives at primes of exact order $d$ outside the list.}
+
+The list can depend on $N$. The orders can grow independently and there is no bound fixed in advance on the number of prime factors of a divisor sum. Pages 3--6 prove the estimate. Page 7 deduces a constraint on matchings. Pages 8--9 bound the combined size of prime powers whose bases occupy a short list.
+
+\sub{Two unconditional results}
+Pages 10--11 give a height bound for arbitrary odd integers when many lengths $a+1$ have specified common factors. Pages 12--14 treat a different obstruction. If removing the largest prime leaves even one terminal strongly connected component of bounded size at least two and bounded exponents, only finitely many odd perfect numbers are possible for the prescribed bounds. The same proof on page 16 forces a bounded cycle containing a sufficiently large prime to send output from at least two vertices when its exponents are bounded. Page 17 returns to the height bound with variable orders.
+
+\sub{Limit}
+These statements concern restricted families. They allow systems in which the orders distribute over many primes and the terminal components grow. They give neither general finiteness nor nonexistence. No priority claim is intended.
+
+\sect{02 \quad / \quad ASSUMPTIONS}{Counting a prime once}
+\small
+Write $S_a(X)=1+X+\cdots+X^a$, let $\Phi_d$ be the cyclotomic polynomial of index $d$, and let $\varphi$ be Euler's totient. The symbols $\omega,\tau,\sigma$ count distinct prime divisors, count positive divisors and sum positive divisors, respectively. For a finite set of primes $T$ define
+\[
+ \nu_T(m)=\sum_{q\in T}v_q(m)\log q,\qquad R_T=\sum_{q\in T}\log q.
+\]
+Only nonzero integers occur in these expressions. All logarithms are natural.
+
+\sub{The precise hypothesis used on pages 3--8}
+For each \emph{fixed} monic squarefree polynomial $F\in\ZZ[X]$ of degree $f\ge1$ with $F(0)\ne0$, each fixed $s\ge1$ and every $\epsilon>0$, assume that outside a proper closed subset of $(\PP^1)^s$ the following holds for integers $y_i\ge2$ with $F(y_i)\ne0$.
+\[
+ (f-\epsilon)\sum_{i=1}^s\log y_i
+ \ \le\ \log\rad\left|\prod_{i=1}^s y_i F(y_i)\right|+O_{F,s,\epsilon}(1).
+ \tag{V}
+\]
+We use only $F=X-1$ and fixed cyclotomic polynomials. Here $\rad$ multiplies distinct prime divisors. On the right, even a prime hitting every coordinate contributes just once.
+
+This is the specialization of truncated Vojta in [V] with $0,\infty$ and the roots of $F$ marked on each line. The reduced union has simple normal crossings. The log canonical class has degree $f$ in every factor, and the ample class can have degree one in each. The truncated count over finite places is at most the displayed radical plus a bounded error. We take (V) as a hypothesis and do not certify the proof of [V].
+
+\sub{A convention on uniform bounds}
+An assertion of at most $K^{o(1)}$ exceptions means that for every $\beta>0$ the count is at most $K^\beta$ for all sufficiently large $K$, uniformly in the admissible data. Constants may depend on stated fixed parameters. Nothing here requires knowing how an exceptional set in (V) varies with dimension.
+
+\sub{A separate use of approximation}
+On pages 5--6 we use the quantitative Subspace Theorem [E] with two variables. This step controls orders whose totient is small relative to the order. The same theorem alone suffices for the fixed orders on page 10. Pages 10--14 do not assume (V).
+\normalsize
+
+\sect{03 \quad / \quad CONCENTRATION}{A uniform estimate for a moving set of primes}
+\small
+\result{\strong{Lemma 1.} Assume (V). Fix $F$ as on page 2 and $\eta>0$. For $t=|T|$, the number of integers $y\ge2$ with $F(y)\ne0$ and
+\[
+       \nu_T(F(y))\ \ge\ \log\rad y+\eta\log y \tag{1}
+\]
+is $O_{F,\eta,\lambda}(\exp(\lambda t))$ for every $\lambda>0$.}
+
+\strong{Proof.} Write $h=\log y$. Apply (V) with $s=1$ and $\epsilon=\eta/4$. The primes outside $T$ dividing $F(y)$ contribute at most $\log|F(y)|-\nu_T(F(y))$. Since $\log |F(y)|\le fh+O_F(1)$, the distinct primes in $T$ dividing $F(y)$ contribute at least $\eta h/2$ for all sufficiently large solutions. There are only boundedly many smaller $y$. The case $t=0$ is immediate.
+
+Group the remaining solutions by the largest prime $q\in T$ dividing $F(y)$ and by a dyadic interval $H\le h<2H$. We have
+\[
+             \eta h/(2t)\le\log q\le (f+1)h.
+\]
+Thus there are $O_{F,\eta}(t\log(2t))$ groups. Fix a large constant $A$ and, within each group, specify the exact set of primes of $T$ dividing $F(y)$ with $\log q>AH/t$. This set has size at most $2(f+1)t/A$. The union of \emph{all} primes of $T$ dividing the values in one resulting class has log sum at most
+\[
+                 (A+2(f+1))H.
+\]
+Indeed the large primes are the same for every member, and there are at most $t$ smaller primes.
+
+Take an integer $s>4(A+2(f+1))/\eta$. For any $s$ members of this class, including repetitions, the right side of (V) before its additive constant is at most
+\[
+          (f-\eta)\sum_i\log y_i+(A+2(f+1))H+O_{F,s}(1).
+\]
+With $\epsilon=\eta/4$ this forces the \emph{entire} Cartesian power of the class into the fixed exceptional locus for $H$ large enough. A nonzero affine polynomial vanishing on that locus cannot vanish on a grid with more entries per side than its degree, by repeated univariate interpolation. Each class therefore has bounded size, including for bounded $H$.
+
+Finally $\sum_{j\le \rho t}\binom tj\le\exp(t[-\rho\log\rho-(1-\rho)\log(1-\rho)])$ for $0<\rho<1/2$ by the binomial theorem. Take $\rho=2(f+1)/A$, then $A$ sufficiently large for the requested $\lambda$. The polynomial cost of grouping is absorbed. \hfill$\square$
+\normalsize
+
+\sect{04 \quad / \quad ALL ORDERS}{A simultaneous bound for cyclotomic factors}
+\small
+\result{\strong{Theorem 2.} Assume (V). Let $C,B>0$ be fixed, $K\to\infty$ and $|T|\le C\log K$. Among \emph{all} pairs of an odd prime $p$ and an odd integer $d>1$ with $\omega(d)\le B\log K$, at most $K^{o(1)}$ satisfy
+\[
+                  \nu_T(\Phi_d(p))\ge \tfrac34\log\Phi_d(p). \tag{2}
+\]
+There is no upper bound on $p$ or $d$.}
+
+\sub{Two elementary estimates}
+Möbius inversion gives, uniformly for integers $x\ge 3$,
+\[
+ \left|\log\Phi_d(x)-\varphi(d)\log x\right|
+ \le \sum_{m\ge1}-\log(1-3^{-m})<1.
+\]
+For the last inequality use $-\log(1-z)\le z/(1-z)$. Also $\varphi(d)\ge\sqrt d$ for odd $d$, by checking each odd prime power.
+
+If $q\mid\Phi_d(x)$ for $x$ odd, then $q$ is odd and $q\nmid x$. Write $h=\ord_q x$. The valuation of $x^m-1$ vanishes unless $h\mid m$, in which case it is $v_q(x^h-1)+v_q(m/h)$ by lifting the exponent. Subtraction over divisors shows that either $h=d$ or $d=hq^i$ for $i\ge1$. In the latter case the valuation in $\Phi_d(x)$ is one, and $q$ is the largest prime of $d$ since $h\mid q-1$. Thus all primes of order less than $d$ together cost at most $\log d$.
+
+\sub{Orders with totient at least a fixed fraction of the order}
+Fix $c>0$. For any bounded range of $d$ use Lemma 1 with $F=\Phi_d$, $y=p$ and $\eta=1/4$. Indeed $\varphi(d)\ge2$, so (2) implies (1) apart from bounded $p$. For $d$ large enough in terms of $c$ and $\varphi(d)/d\ge c$, take $F=X-1$ and $y=p^d$. Then
+\[
+ \nu_T(y-1)\ge \tfrac34 c\log y-O(1)
+      \ge \log\rad y+(c/4)\log y .
+\]
+The integer $y$ identifies the pair uniquely. Lemma 1, with arbitrarily small $\lambda$, gives the required bound. The difficulty with $c$ tending to zero is that the dimension in Lemma 1 need no longer be fixed. We deal with this on the next two pages.
+\normalsize
+
+\sect{05 \quad / \quad APPROXIMATION}{Choosing a divisor of manageable size}
+\small
+\sub{An input from Evertse and Ferretti}
+Fix a set $S$ of $s\ge1$ primes, an integer $j>1$, and for each $q\in S$ a $j$th root of unity $\zeta_q$ in a chosen $q$-adic embedding. For fixed $0<\theta\le1$ and real $b_q\ge0$ with $\sum b_q=1+\theta$, the system
+\[
+          |y-\zeta_q|_q\le y^{-b_q}\quad(q\in S),\qquad y\in\ZZ,\quad y\ge2 \tag{3}
+\]
+has $O_\theta(1+\log^2(3(s+2)j))$ solutions. Here $|q|_q=q^{-1}$. The bound is independent of the sizes of the primes.
+
+Indeed use [E, Theorem 3.1] over $\QQ$ with vector $(y,1)$ of height $y$. At infinity take $X,Y$ with exponents $0,-1$. At each $q$ take $X-\zeta_qY,Y$ with exponents $-b_q,0$. The determinants and inhomogeneous coefficient heights are one. Use $D=j$, $R=s+2$ and $\epsilon=\theta$, since the sum of exponents is $-2-\theta$. The threshold in [E, (3.9)] depends only on $\theta$, and every proper linear subspace contains at most one such vector. The finitely many smaller integers are included in the bound.
+
+\sub{Reducing the order}
+Put $u=\log K$, and let $L_d$ be the product of the distinct primes of $d$ that are at most $u^2$. The remaining primes number at most $Bu$, so
+\[
+ \frac{\varphi(d)}d\ge (1-B/u)\frac{\varphi(L_d)}{L_d}.
+\]
+Choose a large fixed $J$. For $L_d\le J$, page 4 applies with $c=1/(2J)$. Otherwise let $j=L_d$ if $L_d<u^4$. If $L_d\ge u^4$, multiply the primes of $L_d$ in order until the product first reaches $u^4$, and call the product $j$. For $u$ sufficiently large we have $J<j\le u^6$, $j\mid d$, and
+\[
+ j\,\frac{\varphi(d)}d\ge
+ \begin{cases}
+ \varphi(j)/2 & j=L_d,\\
+ u^4/(Bu+1) & j<L_d .
+ \end{cases}
+\]
+Indeed the $i$th smallest prime factor is at least $i+1$, giving $\varphi(d)/d\ge1/(\omega(d)+1)$ by telescoping. Only the first case requires several approximations at once.
+\normalsize
+
+\sect{06 \quad / \quad COUNTING}{How many approximation systems are needed?}
+\small
+Let $t=|T|\ge1$, $y=p^{d/j}$ and $D_j=\min(\varphi(j)/2,u^4/(Bu+1))$. Retain only $q\in T$ with $\ord_q p=d$. From (2) and pages 4--5, for $J$ sufficiently large,
+\[
+ \sum_{q\ \mathrm{retained}} v_q(\Phi_d(p))\log q
+    \ \ge\ \tfrac12\varphi(d)\log p
+    \ \ge\ \tfrac12D_j\log y.
+\]
+The discarded $\log d+O(1)$ is absorbed uniformly since $d\ge j>J$. For a retained $q$, the order of $y$ is $j$, and $q\nmid j$. The unique lift of its residue to a $j$th root of unity satisfies
+\[
+       -\log|y-\zeta_q|_q=v_q(y^j-1)\log q=v_q(\Phi_d(p))\log q .
+\]
+This follows from the simple root property and $y^j=p^d$.
+
+Choose the $s=\lceil 6t/D_j\rceil$ largest contributions, padding by zero contacts if necessary. We can take $s\le t$ since $D_j\ge6$. Their sum is at least $3\log y$. Divide each by $\log y$, multiply by $s$, and round down. The integers obtained have sum at least $2s$. Decrease them to nonnegative integers $m_q$ summing to $2s$. With $b_q=m_q/s$ this gives (3) for $\theta=1$. A zero weight allows any root.
+
+\sub{Uniformity of the count}
+For each $j$ the number of systems is at most
+\[
+                  \binom ts j^s \binom{3s}{s}.
+\]
+The factors choose places, roots, and weights. Since $j\le u^6$, we have $D_j\gg_B\sqrt j$, and $s\ll_B t/\sqrt j+1$. Using $\binom ts\le(et/s)^s$ and $\binom{3s}s\le 8^s$, the logarithm of the count is
+\[
+                O_B\!\left(t\frac{\log(2j)}{\sqrt j}+\log(2u)\right).
+\]
+For example if $t/\sqrt j<1$, $s$ is bounded, and otherwise use the increasing function $x\log(et/x)$ for $x\le t$. For a given exponent budget $\beta>0$, choose $J$ so this costs at most $\beta u/2$ for large $u$, since $t\le Cu$. The at most $u^6$ choices of $j$ and the bound (3) cost $\exp(o(u))$. For fixed $j$, unique factorization of $y$ recovers $p$ and $d$. Together with page 4 this proves Theorem 2. \hfill$\square$
+\normalsize
+
+\sect{07 \quad / \quad DIVISIBILITY}{What the exact orders force}
+\small
+For an odd integer $m$, put $n_p=1+v_p(m)$ at each $p\mid m$, and write $\sigma(m)/m=U/D$ in lowest terms. Then $\sigma(m)$ divides $mU$. Put $k=\omega(m)$ and call a base ordinary if $n_p$ is odd. For odd perfect $m=N$ we have $U=2$ and all except one base are ordinary, since $v_2(\sigma(N))=1$ and a divisor sum at an odd base is even precisely for odd exponent.
+
+\result{\strong{Corollary 3.} Assume (V). Suppose $\omega(U)=O(\log k)$ as $k\to\infty$. Let $T$ be any set of $O(\log k)$ primes. For all but $k^{o(1)}$ pairs $(p,d)$ with $p$ ordinary and $1<d\mid n_p$,
+\[
+ \sum_{\substack{q\mid m,\ q\notin T\\\ord_q p=d}}
+         v_q(\Phi_d(p))\log q>\tfrac15\log\Phi_d(p).
+\]}
+
+\strong{Proof.} Each such order has a prime of exact order dividing $\Phi_d(p)$. Indeed $\Phi_d(p)>(p-1)^{\varphi(d)}\ge 2^{\sqrt d}>d$ for $d\ge17$ and $2^{\varphi(d)}>d$ for the remaining odd $d=3,5,\dots,15$. Page 4 bounds the other part by $d$. Different orders at one base use distinct primes, all dividing $mU$. Thus $2^{\omega(n_p)}-1\le \tau(n_p)-1\le k+\omega(U)$. Apply Theorem 2 with $K=k$ and adjoin the primes of $U$ to $T$. The exceptional nonprimitive contribution $\log d$ is below $\tfrac1{20}\log\Phi_d(p)$ apart from finitely many pairs. \hfill$\square$
+
+\sub{A consequence for disjoint links}
+For odd perfect $N$, draw $p\to q$ between ordinary bases when $\ord_q p=n_p$. A matching consists of arrows having pairwise disjoint endpoints. If a maximal matching had $O(\log k)$ arrows along an unbounded sequence of $k$, crossing out its endpoints and the unique nonordinary base would leave $k-O(\log k)$ ordinary sources without an available arrow. This contradicts Corollary 3. Thus even the smallest maximal matching has size growing faster than $\log k$.
+
+More precisely, let $b$ count ordinary $q$ with $\gcd(q-1,n_q)>1$, and let $\mu$ be the maximum matching size when only arrows with $\gcd(n_p,n_q)=1$ are allowed. Then $(b+2\mu)/\log k\to\infty$. Cross out those $b$ bases as well as the matching endpoints and the nonordinary base. Every surviving arrow has coprime lengths since $n_p\mid q-1$.
+\normalsize
+
+\sect{08 \quad / \quad LOGARITHMIC WEIGHT}{When a short list contains large prime powers}
+\small
+Let $m\to\infty$ be odd. Write $L=\log m$ and $u_r=\nu_T(S_a(r))$ at $r^a\parallel m$. Assume
+\[
+    R_T=o(L),\qquad |T|=O\!\left(\log\frac L{1+R_T}\right). \tag{4}
+\]
+\result{\strong{Theorem 4.} Assuming (V), we have
+\[
+   \sum_{r^a\parallel m}(u_r-\log r)_+=o(L),\qquad
+   \sum_{r\in T,\ r\mid m}u_r=o(L).
+\]
+For every fixed $A\ge1$, if $X$ denotes the sum of $\log r$ over $r^2\parallel m$ outside $T$ and $D_A$ is its part from $r\le L^A$, then
+\[
+    \sum_{r\notin T,\ r^2\parallel m} u_r\le X-D_A/A+o(L).
+\]}
+
+\strong{Proof.} Let $K=L/(1+R_T)$. Use Lemma 1 for $y=r^{a+1}$, $F=X-1$ and fixed $\eta>0$. If $u_r\ge\log r+\eta\log y$, then (1) holds because $S_a(r)\mid y-1$. The number of such rows is at most $K^{o(1)}$. By the first paragraph of the proof of Lemma 1 each has $\log y\ll_\eta 1+R_T$. Together they cost $O_\eta(LK^{-1+o(1)})=o(L)$. All other positive excesses sum to at most $2\eta L$. Let $\eta$ decrease to zero. Summing over $T$ now gives the second conclusion.
+
+For the square estimate put $v=\log L$. For $r\le L^A$ the integer $M=\exp u_r$ has $\log M\le(2A+1)v$. There are $\exp(o(v))$ choices for $M$. Indeed primes up to $\sqrt v$ give at most $(1+O_A(v))^{\sqrt v}$ choices. On the $O(v)$ larger primes the exponent sum is $O_A(v/\log v)$, giving $\exp(o(v))$ choices by the binomial bound for weak compositions.
+
+Each $M$ uses $o(v)$ distinct primes by the same split. The roots of $r^2+r+1$ modulo an odd prime power are among the at most three cube roots of unity. Thus $M$ allows $\exp(o(v))$ residue classes. For $u_r>(1-1/A+\delta)\log r$, $0<\delta<1/A$, we have $r/M<L^{1-A\delta}$. Each class gives at most $1+L^{1-A\delta}$ possibilities. These exceptional squares cost $o(L)$ even after multiplying by $O_A(v)$. Use the first estimate above the cutoff, then let $\delta$ decrease to zero. \hfill$\square$
+\normalsize
+
+\sect{09 \quad / \quad AN APPLICATION}{One third of the total logarithm}
+\small
+Take $m$ odd perfect, or odd harmonic with $\tau(m)\equiv2\bmod4$. Harmonic means $\sigma(m)\mid m\tau(m)$. In either case there is exactly one odd exponent. Write $Q$ for its prime if the exponent is one, and $Q=1$ otherwise. Put $z=\log Q$ and $W=\sum_{r\in T,\ r^a\parallel m}a\log r$. The reduced numerator and denominator of $\sigma(m)/m$ are both at most $\tau(m)$, so the absolute log discrepancy between input and output valuations sums to at most $2\log\tau(m)=o(L)$.
+
+\result{\strong{Corollary 5.} Under (4) and (V),
+$3W+2D_A/A\le L+z+o(L)$. With the additional height input for curves and a product of two lines on page 18, this improves to
+\[
+                     3W+z+2D_A/A\le L+o(L).
+\]
+In particular (4) permits $C\log L$ bases with log product at most $L^{1-\delta}$ for any fixed $C,\delta>0$. This includes all primes up to $C\log L\log\log L$ by the standard Chebyshev bounds.}
+
+\strong{Proof.} Total return to $T$ is $W+o(L)$. By Theorem 4 the rows outside $T$ contribute at most $(L-W+z)/2-D_A/A+o(L)$, proving the first bound.
+
+For the improvement it suffices to consider $z\asymp L$. Then $Q\notin T$. Sort components by decreasing $a\log r$, and pass to a diagonal subsequence with limits of their shares and exponents in $\ZZ_{\ge1}\cup\{\infty\}$. Call the positions of positive limiting share with fixed exponent $\mathcal B$, of total limiting share $B$. If a growing exponent supplies $Q$, then [S, Lemma 2] applied just to that supplier gives $\log\rad(Q+1)=z+o(L)$, hence $u_Q\le R_T+\log(Q+1)-\log\rad(Q+1)=o(L)$. Omit $Q$ from the outside budget to obtain the bound. Pass otherwise to a subsequence without such a supplier.
+
+Fix finite $J\subseteq\mathcal B$ containing the position of $Q$. Let $B_J,H_J$ be the limiting sums on $J$ of $a\log r/L,\log r/L$ respectively, and $Z=\lim z/L$. All suppliers to $J$ lie in a fixed finite prefix by size. Growing exponents there supply at most one copy in total of each base in $J$ by the joint radical estimate [S, (3)], and none of $Q$. Thus the fixed-exponent positions must supply at least $B_J-H_J+Z$ in limiting share to $J$. Their outputs to $J$ and those from $J$ to $T$ are disjoint and together cost at most $B$. Page 18 derives the two-source estimate needed in this step.
+
+Writing $w=\lim W/L$ and $d_*=\lim D_A/L$, Theorem 4 on the remaining rows gives
+$w\le B-B_J+H_J-Z+(1-w-B_J)/2-d_*/A$.
+Use $2H_J\le B_J+Z$ and exhaust $\mathcal B$ after taking limits. \hfill$\square$
+\normalsize
+
+\sect{10 \quad / \quad UNCONDITIONAL}{A bound from common factors of the lengths}
+\small
+Fix a finite nonempty collection $\mathcal D$ of odd integers $d>1$, any two of which have a common factor greater than one. Fix an integer $h\ge0$. At each prime $p$ of an arbitrary odd integer $m$, put $a_p=v_p(m)$ and $n_p=a_p+1$. Let $U$ be the numerator of $\sigma(m)/m$ in lowest terms.
+
+Partition the bases into three sets $M,E,H$. The bases in $M$ are assigned $d_p\in\mathcal D$ with $d_p\mid n_p$. The set $E$ can be arbitrary. The set $H$ has at most $h$ members. Assume for each $p\in M$ that $\gcd(p-1,d_p)=1$. Thus we may put bases failing this test into $E$ or $H$.
+
+\result{\strong{Theorem 6.} With $W_E=\sum_{p\in E}a_p\log p$, there is a constant $C=C(\mathcal D,h)$ such that
+\[
+                       \log m\le C(1+\log U+W_E).
+\]
+No bound on the number of bases in $M$ or $E$, or on any exponent, is assumed.}
+
+\strong{Proof.} Put $T=H\cup\{q:q\mid\prod_{d\in\mathcal D}d\}$. For $p\in M$ choose
+\[
+        y_p=p^{n_p/d_p},\qquad F_p=\Phi_{d_p}(y_p).
+\]
+Then $F_p$ divides $(p^{n_p}-1)/(p^{n_p/d_p}-1)$ and hence $S_{a_p}(p)$. Every prime $q\mid F_p$ outside $T$ satisfies $d_p\mid q-1$ by page 4. Such a prime cannot be in $M$, since $d_q$ would share a factor with $d_p$. As $\prod_{p\in M}F_p\mid\sigma(m)\mid mU$, this proves
+\[
+           \sum_{p\in M}(\log F_p-\nu_T(F_p))\le W_E+\log U . \tag{5}
+\]
+
+Only boundedly many $p\in M$ can satisfy $\nu_T(F_p)\ge\tfrac34\log F_p$. To see this without (V), fix $d_p=d$. Discard contacts of order less than $d$ at cost $\log d$. For large $y_p$, the remaining contacts sum to at least $(11/8)\log y_p$, since $\varphi(d)\ge2$. Divide by $\log y_p$, round down in steps of $1/(8|T|)$ and trim to sum $5/4$. Each positive contact corresponds to a $d$th root as on page 6. There are boundedly many root and weight choices. Apply (3) with $\theta=1/4$, using distinctness of the $y_p$.
+\normalsize
+
+\sect{11 \quad / \quad UNCONDITIONAL}{Absorbing the remaining prime powers}
+\small
+For the other $p\in M$, (5) bounds the sum of $\log F_p$ by $4(W_E+\log U)$. Since $\Phi_d(y)>(y-1)^{\varphi(d)}$ and $y-1\ge\sqrt y$ for $y\ge3$, we have $a_p\log p\le (2d_p/\varphi(d_p))\log F_p$. Thus outside a bounded set of components the total log size is $O_{\mathcal D,h}(W_E+\log U)$. The following elementary estimate finishes Theorem 6.
+
+\result{\strong{Lemma 7.} Suppose at most $b$ prime powers of an odd $m$ are set aside and the remaining product has logarithm $W$. Put $R=16(b+1)$. Then
+\[
+              \log m\le (b+1)R^{2b}(1+W+\log U).
+\]}
+
+\strong{Proof.} Put $s_0=1+W+\log U$. Among the $2b+1$ disjoint intervals $(s,Rs]$ for $s=R^js_0$, $0\le j\le 2b$, one contains none of the values $\log p,a_p\log p$ for the set-aside components. Take the corresponding $s$. Let $A$ be the product of set-aside powers with $a_p\log p>Rs$. Its complement has log size at most $(b+1)s$.
+
+Write $I(x)=\sigma(x)/x$. For a positive rational $r$ let $h(r)$ be the log of the larger of its reduced numerator and denominator. By multiplicativity and $\sigma(x)\le x^2$,
+\[
+                 h(I(A))\le \log U+2(b+1)s.
+\]
+Approximate each factor $I(p^{a_p})$ in $I(A)$ by $p/(p-1)$ if $\log p\le s$, and by 1 if $\log p>Rs$. The product $J$ has height at most $bs$. In the first case the absolute error is $p^{-a_p}/(p-1)$, and in the second it is at most $1/(p-1)$. Telescoping the products gives $|I(A)-J|\le 2^{b+1}b e^{-Rs}$.
+
+If $A>1$, equality is impossible. When $J>1$ its denominator is even because all numerators are odd, whereas $I(A)$ has odd denominator. When $J=1$ we have $I(A)>1$. Distinct rationals differ by at least $\exp(-h(I(A))-h(J))\ge\exp(-(3b+3)s)$, contradicting the error bound. Hence $A=1$, proving the estimate. \hfill$\square$
+
+\strong{Example.} With $\mathcal D=\{3\}$, take $H$ to include the exceptional bases congruent to $1\bmod3$ with $3\mid n_p$. For perfect $m$ and bounded $|H|$, the components with $3\nmid n_p$ must carry a positive proportion of $\log m$ along an unbounded sequence.
+\normalsize
+
+\sect{12 \quad / \quad A GRAPH OBSTRUCTION}{Deleting one prime from the exact equations}
+\small
+Return to an odd perfect number $N$. Draw $x\to y$ if $y$ is an odd prime divisor of $S_{a_x}(x)$, where $x^{a_x}\parallel N$. This time all orders are allowed. No arrows are loops. The graph is strongly connected. Indeed, if a nonempty proper subset receives no arrow from outside, its product of components $B$ divides $\sigma(B)$ by exact balance. But $1<\sigma(B)/B<2$ by multiplicativity and $B<N$. The same argument gives a contradiction for a subset with no outgoing arrow by passing to its complement.
+
+Delete one prime $P$. Consider any nonempty set of remaining vertices $x_1,\dots,x_b$ satisfying both of the following conditions.
+\begin{itemize}
+\item Each arrow starting in the set ends in it or at $P$ in the original graph.
+\item Every member receives an arrow from within the set.
+\end{itemize}
+A terminal strongly connected component of size at least two works. So does the set of vertices reachable from a directed cycle after deleting $P$, including the cycle itself.
+
+\result{\strong{Theorem 8.} Fix $A,K\ge1$. Among odd perfect numbers admitting such a set with $b\le K$ and $a_{x_i}\le A$, there are only finitely many possible $P$ if either $v_P(N)\le A$ or $P$ is the largest prime factor. In the latter case there are only finitely many possible $N$. No height conjecture is assumed.}
+
+\strong{Proof.} Write $a_i=a_{x_i}$. Exact factorization gives
+\[
+  S_{a_i}(x_i)=2^{e_i}P^{t_i}\prod_j x_j^{M_{ij}},
+   \quad \sum_i M_{ij}\le a_j,\quad e_i\in\{0,1\},\quad M_{ii}=0. \tag{6}
+\]
+All exponents are nonnegative integers. Some $t_i>0$, and every vertex has a path within the set to a vertex with positive $t_i$, by strong connectivity of the original graph. The $t_i$ are bounded by $v_P(N)$ in the first case. In the second case $S_{a_i}(x_i)< (x_i+1)^{a_i}$ for $a_i>1$ and $x_i+1<P$, hence $t_i\le A$ as well. There are only finitely many systems (6).
+
+If $P$ has infinitely many possible values, take a fixed system with $P\to\infty$. Then all $x_i\to\infty$, first for $t_i>0$, then backwards along the paths by (6). We next show why this cannot happen for integral solutions.
+\normalsize
+
+\sect{13 \quad / \quad REAL SOLUTIONS}{A unique solution when all coordinates are large}
+\small
+\sub{The matrix of leading terms}
+Put $D=\operatorname{diag}(a_i)$, $M=(M_{ij})$ and $B=D-M$. The nonnegative matrix $J=MD^{-1}$ has column sums at most one. Its transpose describes travel \emph{backwards} along the incoming arrows, with missing probability where a column sum is strictly less than one.
+
+From each vertex one can reach a column with missing probability in at most $b-1$ steps backwards. Otherwise the set of reached vertices would receive all its required copies internally, contradicting the first paragraph of page 12. Thus every column sum of $J^b$ is strictly less than one. In particular $I-J$ and $B=(I-J)D$ are invertible.
+
+\sub{Positive solutions}
+Put $w_i=\log x_i$. On the positive orthant the equations become
+\[
+    Bw+g(w)=(e_i\log 2+t_i\log P)_i,\quad
+    g_i(w)=\log(1+e^{-w_i}+\cdots+e^{-a_i w_i}).
+\]
+Choose $R$ large enough that $\|B^{-1}\|\,\|g'(w)\|<1/2$ whenever every $w_i>R$. The domain is convex. For fixed $P$ the mean value estimate applied to $w+B^{-1}g(w)$ shows injectivity there. The Jacobian with respect to $w$ is invertible throughout this region.
+
+\sub{The algebraic curve}
+View (6) as $b$ polynomial equations in the $b+1$ coordinates $(P,x_1,\dots,x_b)$. At the large positive solutions the Jacobian in the $x_i$ is invertible, by the logarithmic calculation and multiplication by invertible diagonal matrices. Thus these are smooth points on a curve, with $P$ a local parameter. Choose an irreducible component containing infinitely many of them. It is defined over $\QQ$ since every Galois conjugate contains the same rational points, while distinct irreducible curves meet in only finitely many points.
+
+Let $C$ be its smooth projective normalization. Each of the chosen smooth affine points lifts uniquely to a rational point of $C$. Pass to a subsequence converging on $C(\mathbb R)$ to a point $z$. Every coordinate function $P,x_1,\ldots,x_b$ has a pole at $z$, since all tend to infinity. Let $\mathcal P$ be the union of the geometric pole sets of the coordinate functions.
+
+\result{\strong{The issue at infinity.} Real uniqueness alone would allow a second end of the curve where some coordinate stays small. Integrality will force \emph{all} coordinates to have poles at every point of $\mathcal P$.}
+\normalsize
+
+\sect{14 \quad / \quad INTEGRAL SOLUTIONS}{The two ends of a positive interval}
+\small
+\sub{All poles lie in one Galois orbit}
+Suppose a Galois orbit $E\subset\mathcal P$ misses $z$. By Riemann--Roch for a sufficiently large multiple of the rational divisor $\sum_{v\in E}v$, there is a nonconstant rational function $f$ over $\QQ$ with poles only in $E$. It is regular on the normalization of the affine curve, which is $C\setminus\mathcal P$. Consequently $f$ is integral over its affine coordinate ring before normalization.
+
+In particular $f$ satisfies a monic polynomial with coefficients that are rational polynomials in the coordinates. A fixed positive integer $d$ clearing those coefficients makes $df$ satisfy a monic polynomial with integral polynomial coefficients. At every chosen point, $df$ is rational and integral over $\ZZ$, hence an integer. It stays bounded near $z$. Some value would then be taken infinitely often, impossible for a nonconstant function on a projective curve. This proves the assertion. As all coordinates have a pole at $z$ and are rational over $\QQ$, all have poles everywhere in $\mathcal P$.
+
+\sub{The contradiction}
+On the real circle of the smooth curve through $z$, remove the real poles. Pass to infinitely many selected points in one complementary open interval. All coordinates stay positive on that interval. Indeed, a first zero would have all coordinates nonnegative. If it were an $x_j$, a predecessor in the set has $M_{ij}>0$. If it were $P$, some $t_i>0$. Either forces a right side of (6) to vanish, while its left side is at least one.
+
+Thus $P$ and every $x_i$ tend to positive infinity at \emph{both} ends of the interval, even when the two ends represent the same point of $C$. Take disjoint neighborhoods of the ends in the interval where every $\log x_i>R$. Continuity gives points in both neighborhoods above every sufficiently large real value of $P$. By uniqueness on page 13 they have identical affine coordinates. They are smooth there by the Jacobian calculation, so they have just one preimage on the normalization. This contradicts disjointness.
+
+This proves finiteness of $P$. When $P$ is largest, the number of prime factors of $N$ is then bounded, and Lemma 7 with $U=2$, $W=0$ bounds $N$. \hfill$\square$
+
+\sub{A variant}
+The proof also works if the vector $(t_i)$ divided by its common divisor takes only finitely many values. Replace $P$ in (6) by $P^{\gcd_i t_i}$, an integer. In particular a single vertex sending output to $P$ suffices for this variant, provided every vertex still has an internal predecessor.
+\normalsize
+
+\sect{15 \quad / \quad BOUNDARY CASES}{Which singletons can remain?}
+\small
+\result{\strong{Corollary 9.} Fix $A,K$. Delete the largest prime $P$ of an odd perfect number. Apart from finitely many $N$, each terminal strongly connected component with at most $K$ vertices and all exponents at most $A$ consists of one prime $x$ with
+\[
+             P=1+x+\cdots+x^a,\qquad a+1\text{ an odd prime}.
+\]
+If also $v_P(N)\le A$, this vertex must receive an arrow from a different remaining vertex.}
+
+\strong{Proof.} Theorem 8 deals with all sizes at least two. At a singleton $S_a(x)=2^eP^t$ with $t\ge1$, as $S_a(x)>2$. An odd $a$ is impossible because $(x+1)/2$ would be a divisor of $P^t$ strictly between 1 and $P$. Thus $a$ is even and $e=0$. Since $x<P$, we have $t<a$. In particular $a=2$ forces $t=1$.
+
+For $a\ge4$ and $2\le t<a$ the curve $Y^t=S_a(X)$ has only finitely many integral points by Siegel's theorem [I]. Indeed all roots are simple, and the polynomial in $Y$ is Eisenstein at a simple root over $\CC(X)$ in the corresponding local valuation. The cover of the $X$-line has degree $t$ and total ramification at each of $a$ roots, giving $2g-2\ge -2t+a(t-1)\ge0$ by Riemann--Hurwitz. The finitely many possible pairs $(a,t)$ therefore leave only finitely many $P$ in this case, and bounded largest prime bounds $N$ by Lemma 7.
+
+For $t=1$, primality of $P$ forces $a+1$ prime by geometric factorization. Now $P\equiv1\bmod x$. If $P$ supplied $x$ we would have $x\mid v_P(N)+1$. With bounded $v_P(N)$ this bounds $x$, hence $P$ and $N$. Otherwise some other base must supply $x$ by perfection. \hfill$\square$
+
+\sub{Why the internal predecessor matters}
+The equation $S_2(3)=13$ is a local instance, with no assertion of an odd perfect completion. More generally, $P=X^2+X+1$ allows positive integral $X$ of arbitrary size with integral $P$. At $X=0$ there is no predecessor to force a contradiction. The argument on page 14 cannot cross that boundary. Primality of $P$ on this curve is a separate restriction.
+
+\strong{Graph consequence.} For bounded exponents and unbounded $N$, every directed cycle after deletion of the largest prime $P$ must reach an unbounded number of remaining vertices, uniformly over the cycles. This is Theorem 8 applied to the full set reachable from the cycle. The assertion allows the graph after deletion to be acyclic.
+\normalsize
+
+
+\sect{16 \quad / \quad EXIT PRIMES}{How many vertices must send output outside?}
+\small
+Let $B$ be a nonempty proper set of prime factors of an odd perfect number $N$, and require that each vertex of $B$ receive at least one arrow from $B$. Define the nonzero matrix of external valuations
+\[
+          C_{iq}=v_q(S_{a_i}(x_i)),\qquad
+               x_i\in B,\quad q\mid N,\quad q\notin B\quad(q\text{ prime}).
+\]
+Only odd exit primes are counted. The matrix is nonzero by strong connectivity. Its width is unrestricted.
+
+\result{\strong{Theorem 10.} Fix bounds on $|B|$ and on the exponents in $B$. If all output to primes outside $B$ comes from just one vertex of $B$, then the primes \emph{in} $B$ are bounded in terms of these bounds. More generally the conclusion holds if $C$ has rank one over $\QQ$ and the primitive direction of its nonzero columns ranges over a fixed finite set, with the bound then also depending on that set.}
+
+\strong{Proof.} In the general case write $C_{iq}=t_i c_q$, with $t$ a primitive nonnegative integer vector. Each $c_q$ is a nonnegative integer by Bézout's identity, because the nonzero entries of $t$ have gcd one. In the first case $t$ is a coordinate vector. Define
+\[
+                          Z=\prod_{q\notin B,\ q\mid N} q^{c_q}.
+\]
+The internal equations are exactly (6) with the integral parameter $Z$ replacing $P$. Every vertex has a path to an exit. Internal receipt and the argument excluding a subset with all copies received internally are unchanged. The system data $a_i,e_i,t_i,M_{ij}$ range over a finite set.
+
+If $Z$ is unbounded, choose a fixed system with $Z\to\infty$. The proof on pages 12--14 used integrality of the parameter and applies unchanged. Thus $Z$ is bounded. In the logarithmic system on page 13 the correction term $g_i$ is bounded by $\log(a_i+1)$. The matrix $D-M$ is invertible and ranges over a finite set, so all $w_i$ are bounded as well. \hfill$\square$
+
+\sub{Application to cycles}
+For prescribed length and exponent bounds, a directed cycle containing a sufficiently large prime must send output to outside primes from at least two distinct vertices. Take the vertices of the cycle as $B$. If the cycle includes the entire graph, bounded length alone bounds $N$ by Lemma 7. If all exponents of $N$ are bounded, even the entries of $C$ are bounded by exact balance. Thus in this case its rank must be at least two for a cycle containing a sufficiently large prime, since only finitely many primitive column directions are available.
+
+\strong{A local example.} Take $S_2(x)=y$ and $S_2(y)=xZ$ with primes $x,y$. Only the second vertex sends external output. Since $y\equiv1\bmod x$, we have $x\mid 3$. This gives $(x,y,Z)=(3,13,61)$. It is only a fragment of the equations. The prime 3 still needs a second copy from elsewhere.
+\normalsize
+
+\sect{17 \quad / \quad AN INVERSE BOUND}{When the internal orders miss part of a length}
+\small
+For an arbitrary odd $m$ use $M,E,H,h,U,W_E$ as on page 10, dropping all conditions on $\mathcal D,d_p$. Require each $p\in M$ to have odd length $n_p=a_p+1$. Put
+\[
+       b_p=\lcm\{\ord_q p:q\in M,\ q\mid S_{a_p}(p)\},
+        \qquad \lcm\varnothing=1.
+\]
+We always have $b_p\mid n_p$. Different targets may supply different parts of the least common multiple.
+
+\result{\strong{Theorem 11.} Suppose $b_p<n_p$ for every $p\in M$. Under (V) there is a constant $C_h$ such that
+\[
+                  \log m\le C_h(1+\log U+W_E).
+\]
+The conclusion is unconditional for $h=0$, or if every $n_p$ for $p\in M$ has some prime divisor bounded by a fixed $A$, with the constant then allowed to depend on $A$.}
+
+\strong{Proof.} Choose any prime $\ell=\ell_p\mid n_p/b_p$. Set $y=p^{n_p/\ell}$ and $F_p=\Phi_\ell(y)$. For $q\in M$ dividing $F_p$, the order of $p$ divides $b_p\mid n_p/\ell$. Hence $y\equiv1\bmod q$ and $q=\ell$, occurring only once by lifting the exponent. Thus
+\[
+       \sum_{p\in M}\big(\log F_p-\nu_H(F_p)-\nu_M(F_p)\big)
+              \le W_E+\log U,\qquad \nu_M(F_p)\le\log n_p .
+\]
+For $s_p=n_p\log p$, we have $\log F_p\ge (1-1/\ell)s_p\ge2s_p/3$. By Lemma 1 with $F=X-1$, input $p^{n_p}$ and $\eta=1/12$, all but boundedly many $p$ satisfy $\nu_H(F_p)\le\log p+s_p/12\le5s_p/12$. If $H$ is empty this is immediate. As $\log n_p\le s_p/12$ apart from finitely many pairs, the left side absorbs at least $s_p/6$ per remaining base. Lemma 7 finishes the proof.
+
+For the last assertion choose any prime $j\le A$ dividing $n_p$. Write $z=p^{n_p/j}$. If $\nu_H(F_p)>5s_p/12$, then $\nu_H(z^j-1)>(5j/12)\log z\ge(5/4)\log z$. At $q\ne j$ each contact is with one of the $j$ simple roots of unity. At $q=j$ a contact has $z\equiv1\bmod j$ and loses just $\log j$ on replacing $z^j-1$ by $z-1$. Thus for large $z$, rounding as on page 10 with steps $1/(16|H|)$ gives (3) with $\theta=1/8$. This leaves boundedly many $z$, hence boundedly many bases. \hfill$\square$
+
+\strong{Meaning for perfection.} After setting aside a bounded number of components, discarding components of negligible total log size cannot leave only ordinary bases that all miss part of their length internally. This still permits large sets in which the internal orders realize every length.
+\normalsize
+\sect{18 \quad / \quad REVIEW}{Assumptions and limits of the argument}
+\small
+\sub{The additional hypothesis for the stronger bound on page 9}
+For this bound assume the rational-point truncated Vojta inequality $h_{K+D}\le N^{(1)}(D)+\epsilon h_A+O(1)$ off a proper closed set for fixed smooth projective curves and products of two lines, with reduced simple normal crossings boundary and ample $A$, in addition to (V). See [S, pp.\ 5--6] for the argument at $Q+1$. Only the following two-source fact from [S, (3)] is needed.
+
+Two growing-exponent powers $x=p^{a+1}$ and $y=r^{b+1}$ with distinct prime bases of log size comparable to $L$ cannot have a prime of log size comparable to $L$ dividing both $x-1$ and $y-1$. Otherwise pass to a subsequence generic on a minimal irreducible locus. In dimension two apply (V) with $F=X-1$. The common prime lowers the right side by a positive fraction of $L$, since $\log(pr)=o(L)$. On a curve mark the zeros and poles of $x,y$ on its smooth projective model. The count is $o(L)$ since the coordinates are prime powers. Height comparison on a curve forces $2g-2$ plus the number of marked points to be nonpositive. There must be exactly two such points, so the divisors of $x,y$ are proportional. A fixed relation $x^i y^j=c$ with $ij\ne0$ is impossible by valuations at the distinct bases. Repetition within one growing-exponent row is excluded directly by (V) in one variable.
+
+\sub{What remains unproved}
+Theorem 2 restricts concentration on a single short list chosen for all rows. It gives no comparable bound if each row chooses its own list. Theorem 6 allows arbitrarily many bases but requires the stated intersection condition and control of the exceptional part. Theorem 8 uses a fixed finite set of systems before passing to a curve. Increasing the number of variables or the degrees with $P$ would invalidate that step.
+
+\sub{References and reproducibility}
+\footnotesize
+\refitem{[V]}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{OpenAI, Vojta's conjecture and strong Bombieri--Lang, December 2026, Theorem A. Used conditionally.}
+\refitem{[E]}{https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf}{J.-H. Evertse and R. G. Ferretti, A further improvement of the Quantitative Subspace Theorem, Annals of Mathematics 177 (2013), Theorem 3.1, pp.\ 523--524.}
+\refitem{[S]}{https://github.com/jacobalansussman/mathslop/blob/5b2643d9d584c129e8e135fd3d0b3d7d38abb570/papers/odd-perfect-numbers/05-Harmonic/Scales.pdf}{J. Sussman, Prime powers and the return of divisor sums, proof draft. Pages 5--6 and 18--20.}
+\refitem{[I]}{https://link.springer.com/article/10.1007/s00209-022-03030-7}{Integral points on curves $(f(X)-f(Y))/(X-Y)$, Section 1.2, for the statement of Siegel's theorem.}
+\refitem{[R]}{https://stacks.math.columbia.edu/tag/0B5B}{The Stacks Project, Riemann--Roch. The argument on page 14 uses a function regular away from one Galois orbit of points at infinity.}
+
+The accompanying Python script checks finite identities and examples. These tests do not verify the asymptotic proofs, the cited preprints or the absence of odd perfect numbers. This proposal has no formal proof certificate or independent peer review.
+\end{document}

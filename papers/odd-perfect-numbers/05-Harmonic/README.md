@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Cyclotomic orders and simultaneous cancellation](Escape.pdf) · PDF · 29 December 2026. Pages 10–16 give unconditional height and cycle restrictions. Pages 2–9 assume truncated Vojta for the concentration bounds. Page 17 treats missing internal orders, with conditional and unconditional versions. [Source and finite checks](source/Escape-source/)
 - [Prime powers and the return of divisor sums](Scales.pdf) · PDF · 29 December 2026. Conditional on truncated Vojta. Pages 8–11 treat the primes outside 1 modulo 3. Pages 12–16 explain the spread of prime factors near the one-third bound. Pages 18–20 allow a growing selection. The congruence on page 15 and the test on page 17 are elementary. [Source and finite checks](source/Scales-source/)
 - [Prime reuse across two generations of divisor sums](Reuse.pdf) · PDF · 29 December 2026. Conditional on truncated Vojta. The draft estimates overlap within and across two generations. Page 11 explains the missing control on small primes. Pages 12–16 treat arbitrary growing exponents for a fixed number of sources. [Source and finite checks](source/Reuse-source/)
 - [Joint ramification of divisor-sum Frey curves](Joint.pdf) · PDF · 29 December 2026. The draft tests a level-lowering strategy for odd perfect numbers. Pages 9–10 give unconditional constraints on the divisor count. Theorem 5 depends on the repunit inputs on page 7. [Source and finite checks](source/Joint-source/)
@@ -53,3 +54,4 @@ Each ZIP keeps the original working layout, including the data and logs used by 
 - [Joint-source.zip](Joint-source.zip) · [Browse source](source/Joint-source/)
 - [Reuse-source.zip](Reuse-source.zip) · [Browse source](source/Reuse-source/)
 - [Scales-source.zip](Scales-source.zip) · [Browse source](source/Scales-source/)
+- [Escape-source.zip](Escape-source.zip) · [Browse source](source/Escape-source/)
