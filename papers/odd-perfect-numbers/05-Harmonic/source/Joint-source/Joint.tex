@@ -1,0 +1,321 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={Joint ramification of divisor-sum Frey curves}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[2]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace #2\par}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Sg}{S}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\I}{\mathcal I}
+\phantomsection\pdfbookmark[1]{Overview}{start}
+\capline{01 \quad / \quad MAIN RESULTS}
+{\fontsize{24.88}{28}\selectfont\bfseries\sffamily\color{ink}Joint ramification of\\divisor-sum Frey curves\par}
+\vspace{5pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted research draft\par}
+\vspace{6pt}
+
+Suppose $N=\prod_{p\in S}p^{a_p}>1$ is an odd perfect number. Write $m_p=a_p+1$. Associate one curve to each exact prime power,
+\[
+ E_p:\quad y^2=x(x-1)(x-p^{m_p}).
+\]
+Could a representation built from these curves become unramified at all the odd primes dividing $N$, then be ruled out by a theorem about small levels? We test the first step, including the possibility of taking a carefully chosen irreducible constituent.
+
+\result{\strong{What survives.}
+\begin{itemize}\setlength{\itemsep}{4pt}\setlength{\topsep}{3pt}
+\item In characteristic zero the curves are pairwise geometrically nonisogenous. A constituent retaining every special linear factor ramifies at every $q\in S$ away from the coefficient prime.
+\item Modulo any prime $\ell\ge5$, put $U=S\setminus\{\ell\}$. If the full tensor is unramified at $q\in U$, then $q^{\ell-1}\mid\tau(N)$ and $q^{\ell+1}\mid\prod_{p\in S}(p-1)$. The largest prime in $S$ cannot disappear if it lies in $U$.
+\item \strong{Under the inputs on page 7}, every irreducible representation of the joint residual image that is unramified throughout $U$ has dimension one over $\overline{\FF}_\ell$. This permits arbitrary coincidences among the residual images.
+\end{itemize}}
+
+\sub{Interpretation}
+The last assertion rules out a specific level-lowering strategy. It does not rule out an odd perfect number. The local compatibility predicted by a Langlands correspondence allows a positive conductor. An independent restriction on the possible levels or on the shared factors of the divisor sums would be needed.
+
+Pages 2--6 use classical results. Pages 7--8 isolate a numerical input from the recent work on repunits. Pages 9--10 give unconditional column constraints and discuss transfer. This draft has not been formally verified or independently refereed.
+
+\sect{02 \quad / \quad LOCAL DATA}{What inertia sees in a divisor sum}
+\small
+Let $S$ initially be any finite set of primes, $k=|S|\ge1$, and $a_p\ge1$. Put
+\[
+  t_p=p^{m_p},\qquad R_m(x)=1+x+\cdots+x^{m-1},\qquad
+  t_p-1=(p-1)R_{m_p}(p).
+\]
+Write $V_p$ for $T_\ell E_p\otimes\QQ_\ell$ or $E_p[\ell]$, according to the coefficient field. We allow any coefficient prime in characteristic zero and take $\ell\ge5$ in the residual case. At an odd prime $q\ne\ell$ define
+\[
+ b_{pq}=v_q(t_p(t_p-1))
+       =m_p{\bf1}_{p=q}+v_q(p-1)+v_q(R_{m_p}(p)). \tag{1}
+\]
+Call a row $p$ \emph{active at $q$} if $b_{pq}>0$ in characteristic zero, or $\ell\nmid b_{pq}$ in characteristic $\ell$.
+
+\sub{One common inertia element}
+The equation has discriminant $16t_p^2(t_p-1)^2$ and $c_4=16(t_p^2-t_p+1)$. When $b_{pq}>0$, the invariant $c_4$ is a unit. The equation is minimal with multiplicative reduction and discriminant valuation $2b_{pq}$. Otherwise it has good reduction.
+
+In the multiplicative case the Tate curve description [T] gives the inertia action. The possible nonsplit twist is unramified. Choose a tame generator for the pro-$\ell$ quotient and an identification of $\ZZ_\ell(1)$ with $\ZZ_\ell$ on inertia at $q$. In separate bases the same generator acts on every row by
+\[
+                   \begin{pmatrix}1&2b_{pq}\\0&1\end{pmatrix}. \tag{2}
+\]
+Indeed the period has valuation $2b_{pq}$, and its unit part acquires all $\ell$-power roots over the maximal unramified extension by Hensel lifting. Good rows contribute the identity. Wild inertia acts trivially. Reduction of (2) gives the action on the actual torsion module.
+
+\sub{Using perfection}
+If $\sigma(N)=2N$ then $\prod_p R_{m_p}(p)=2N$. For odd $q\in S$ put $D_q=\sum_{p\in S}v_q(p-1)$. Equation (1) gives
+\[
+             b_{qq}=a_q+1,\qquad \sum_{p\ne q} b_{pq}=a_q+D_q. \tag{3}
+\]
+For $P=\max S$ odd, $D_P=0$. Consecutive integers cannot both vanish modulo $\ell$. Thus whenever $P\ne\ell$, some row is active there, even if $N$ is even. We next determine when a collection of rows can hide this activity.
+\normalsize
+
+\sect{03 \quad / \quad TENSORS AND EXTERIOR POWERS}{A lower bound for the local conductor}
+\small
+Put $W=\bigotimes_{p\in S}V_p$. Let $s$ be the number of active rows at $q$. Write $f_q$ for the tame conductor exponent, the codimension of the inertia invariants here.
+
+\result{\strong{Proposition 1.} If $s=0$, then $f_q(W)=0$. Otherwise $f_q(W)\ge 2^{k-1}$. In characteristic zero,
+\[
+      f_q(W)=2^k-2^{k-s}\binom{s}{\lfloor s/2\rfloor}.
+\]
+The residual bound concerns $W$ before any global semisimplification.}
+
+\strong{Proof.} Each active matrix in (2) is conjugate to the unipotent Jordan block $J_2$. Single out one active row and let $T$ act on the tensor $B$ of the other rows. A fixed vector for $J_2\otimes T$ satisfies
+\[
+  (T-I)x+Ty=0,\qquad (T-I)y=0.
+\]
+Projection to $x$ identifies this space with $\ker (T-I)^2$ on $B$. This proves the bound even in small characteristic.
+
+More precisely $J_2\otimes J_d$ has blocks $d+1,d-1$ if $d$ is nonzero in the field, with a zero block omitted. If the characteristic divides $d$, the blocks are $d,d$. Indeed the fixed dimension is $\min(2,d)$, and for $A=J_2\otimes J_d-I$,
+\[
+     A^{d+1}=0,\qquad A^d=d(J_2-I)\otimes(J_d-I)^{d-1}.
+\]
+In characteristic zero, after $s$ active rows, the multiplicity at $d=s+1-2i>0$ is $\binom{s}{i}-\binom{s}{i-1}$ by induction from $J_1$, with $\binom{s}{-1}=0$. Summing telescopes. Inactive rows just double the count. \hfill$\square$
+
+\sub{Two different exterior constructions}
+For $\bigwedge^j(\bigoplus V_p)$, expand as the direct sum of $\bigotimes_p\bigwedge^{d_p}V_p$ with $d_p\in\{0,1,2\}$ and $\sum d_p=j$. Only the rows with $d_p=1$ contribute inertia in that summand. The determinant factors are unramified at $q$.
+
+For $\bigwedge^jW$ with $1\le j<\dim W$, trivial action implies that the generator preserves every $j$-plane, hence every line by intersection. It must be scalar, and a scalar unipotent is the identity. The same argument with pure powers works for $\Sym^j W$, $j>0$. A character twist cannot make a nonscalar matrix trivial. These statements concern whole modules. Passing to a subquotient needs a global argument.
+\normalsize
+\sect{04 \quad / \quad GEOMETRIC INDEPENDENCE}{Why two curves cannot identify their actions}
+\small
+Assume from now on that $S$ consists of odd primes, with at most one $a_p$ odd. This holds under odd perfection since precisely one divisor sum must be even. A row with $m_p$ odd is called ordinary here, referring only to parity.
+
+\result{\strong{Lemma 2.} These curves have no complex multiplication and are pairwise nonisogenous over $\overline{\QQ}$. Each $E_p[\ell]$ is irreducible over $\FF_\ell$ for every prime $\ell\ge5$.}
+
+\strong{Proof.} Put $t=t_p$. The rational $j$-invariant has negative valuation at $p$ by the discriminant calculation, excluding complex multiplication since CM $j$-invariants are algebraic integers. The curve $E$ has full rational two-torsion.
+
+\strong{Large prime degrees.} Choose distinct order-two subgroups $A,B$ of $E$. The composite $E/A\to E\to E/B$, using the dual isogeny first, has cyclic kernel of order four. Indeed $(E/A)[2]$ maps onto $A$ under the first arrow and $A\ne B$. A rational cyclic $\ell$-subgroup of $E$ would transport to $E/A$ and combine with this kernel to give a rational cyclic $4\ell$-isogeny. The classification [K] excludes all such degrees for primes $\ell\ge5$. This also proves residual irreducibility.
+
+\strong{Degree three.} A rational cyclic three-isogeny requires the common rational abscissa $z$ of its two nonzero kernel points to satisfy
+\[
+      3z^4-4(1+t)z^3+6tz^2-t^2=0.
+\]
+The quadratic in $t$ has discriminant $16z^3(z-1)^3$, so $z(z-1)$ is a rational square. Write $z=u/3$ by the rational root theorem. Then $u(u-3)=v^2$ for integers $u,v$ and $(2u-3)^2-4v^2=9$. Factoring gives $u\in\{-1,0,3,4\}$. The possible $t$ are $-5/27,0,1,32/27$, all excluded.
+
+\strong{Degree four.} On an ordinary row a stable cyclic order-four subgroup would have generators with a common rational abscissa $z$. If they double to the root $r_i$ among $0,1,t$, the doubling formula gives $(z-r_i)^2=(r_i-r_j)(r_i-r_k)$ for the other two roots. The options $t,1-t,t(t-1)$ are nonsquares, since $t$ is a positive nonsquare and $\gcd(t,t-1)=1$.
+
+\strong{Geometric isogenies.} Orient a putative isogeny from an ordinary row. For isogenous non-CM curves the geometric Hom group is free of rank one. A generator has cyclic kernel, since otherwise it factors through multiplication by a prime. Galois acts on the generator by signs, so the kernel is stable. Only degrees one and two remain.
+\normalsize
+
+\sect{05 \quad / \quad SUBQUOTIENTS}{How a constituent can lose ramification}
+\small
+In degree two the quotient has rational two-torsion of rank two. Indeed the target has this property and the identifying isomorphism changes by at most a sign under Galois, which acts trivially by signs on two-torsion. The preimage of an order-two subgroup distinct from the dual kernel is therefore a stable cyclic group of order four on the ordinary source. This was excluded on page 4. Degree one is impossible because
+\[
+  j(t)=256(u+1)^3/u^2,\qquad u=t(t-1),
+\]
+is strictly increasing for $t>2$ and the prime powers are distinct. This completes Lemma 2. \hfill$\square$
+
+\sub{Characteristic zero}
+\result{\strong{Theorem 3.} In any irreducible constituent of algebraic tensor constructions on the $V_p$ in characteristic zero, inertia at an odd $q\ne\ell$ is trivial exactly when every active $\SL_2$ factor acts trivially on the constituent.}
+
+\strong{Proof.} By Lemma 2 and the open image theorem [L], the Zariski closure is the product of $\GL_2$'s with equal determinants. Its derived group is the full product of the $\SL_2$'s. Subquotients are algebraic representations of the closure by Zariski density. Over an algebraic closure an irreducible restricts to a tensor of $\Sym^{h_p} V_p$ on this derived group, by the usual classification for $\SL_2$ and the scalar action of the connected center.
+
+The generator (2) belongs to the derived group. On an active factor with $h_p>0$ it is nonscalar, as one sees on pure powers. A tensor of invertible maps is scalar only when each map is scalar, as follows by fixing all but one line in a decomposable tensor. Hence trivial inertia is equivalent to $h_p=0$ on all active factors. \hfill$\square$
+
+At $q=p$ the $p$-row is always active. Thus the complete tensor is irreducible and ramifies at every $q\in S$ away from $\ell$. Choosing $\ell=2$, the odd conductor of this characteristic-zero tensor is divisible by $\rad(N)^{2^{k-1}}$. This conclusion uses only the parity pattern of the exponents.
+
+\sub{A different argument modulo a prime}
+Write $G$ for the joint image in $\prod_p\GL_2(\FF_\ell)$ on the actual $\ell$-torsion modules. All determinants are equal by the Weil pairing. For a set $U$ of odd primes away from $\ell$, let $K$ be the normal subgroup of $G$ generated by their inertia images. Put $A=\{p:\text{row }p\text{ is active somewhere in }U\}$. There is no assumption that the residual representations are independent.
+\normalsize
+
+\sect{06 \quad / \quad RESIDUAL IMAGES}{Normal generation by inertia}
+\small
+\result{\strong{Theorem 4.} Let $\ell\ge5$. If $A=S$, every irreducible representation of $G$ over $\overline{\FF}_\ell$ unramified throughout $U$ has dimension one. For arbitrary $A$, a $G$-module over this field is unramified throughout $U$ if and only if its global semisimplification is.}
+
+\strong{Proof.} The projection of $K$ to any inactive row is trivial. At an active row its image lies in $\SL_2(\FF_\ell)$ and contains a transvection by (2). By irreducibility over the prime field, some conjugate has a different fixed line. In a basis along these two lines, powers give all upper and lower elementary unipotents since the field is prime. These generate $\SL_2(\FF_\ell)$.
+
+Put $L=\PSL_2(\FF_\ell)$, a nonabelian simple group. The image $\bar K$ in $L^A$ projects onto every coordinate. Such a subgroup is a direct product of diagonal copies of $L$, with automorphisms allowed on individual coordinates. To see this, induct by projecting away the last coordinate. The kernel in the last copy is normal in $L$. If it is all of $L$, that coordinate splits off. Otherwise the last coordinate is a surjective homomorphism from the preceding product of copies of $L$. Their images commute and are normal, so just one is nontrivial and that map is an automorphism.
+
+Each such diagonal product is its own normalizer in $L^A$. Within a block, undo the automorphisms. A tuple normalizing the ordinary diagonal must give the same inner automorphism at every coordinate, and $L$ has trivial center.
+
+Now suppose $A=S$. A determinant-one element of $G$ normalizes $\bar K$ projectively, so it belongs to $K$ up to a tuple of scalar signs. The determinant-one subgroup modulo $K$ is therefore central in $G/K$. The quotient by that subgroup is cyclic, being in $\FF_\ell^\times$. A central extension of a cyclic group is abelian, so every irreducible over the algebraic closure factoring through $G/K$ has dimension one.
+
+Finally, for any $A$, the kernel of $K\to\bar K$ consists of signs on $A$ and identities elsewhere. Thus $K$ has no nontrivial $\ell$-group quotient, since the signs have order prime to $\ell$ and $\bar K$ is perfect. If $K$ acts trivially on all composition factors, its image in a basis adapted to the composition series is unitriangular, an $\ell$-group. Hence it is trivial. The converse is immediate. \hfill$\square$
+
+\sub{Why the word global matters}
+Semisimplifying the restriction to inertia alone would erase every transvection in (2). Theorem 4 treats global composition factors. It preserves the distinction between conductor zero and positive conductor. It gives no equality of the positive exponents before and after semisimplification.
+\normalsize
+\sect{07 \quad / \quad USING THE REPUNIT ESTIMATE}{Every row must be detected}
+\small
+Assume odd perfection from now on. Set $U=S\setminus\{\ell\}$, for a prime $\ell\ge5$. For integers $x\ge3$, $n\ge17$ define $E_0(x,n)$ as the product of primes occurring with exponent one or two in $x^n-1$. We isolate the following numerical hypothesis, with natural logarithms.
+\[
+    (.022n-.034)\log x < .189+.235\log E_0(x,n). \tag{D}
+\]
+It is a weakening of the intermediate estimate labelled \texttt{eq:repunit} in [D]. That proof begins with a three-full repunit. Here we need the inequality with the exceptional primes retained, for arbitrary inputs in the stated range. The local bounds in that derivation charge the exceptional primes individually. We take (D) as a hypothesis, independently of the status of the main claims in [D].
+
+\strong{Small input (S).} For $l\in\{5,7,11,13\}$, $R_l(x)=l^e y^l$ has no solution with integers $x,y>1$ and $e\in\{0,1\}$. We use the small diagonal cases as reported in [M], introduction, for the two choices of $e$. The result for coefficient one alone would leave a gap. We make this dependence explicit.
+
+\result{\strong{Theorem 5.} Assuming (D), and (S) only if $\ell<17$, every row is active somewhere in $U$. Hence every absolutely irreducible representation of $G$ of dimension at least two ramifies at some $q\mid N$ with $q\ne\ell$.}
+
+\strong{Proof.} First (D) implies $E_0(x,n)>x-1$. Otherwise
+\[
+      .340\log x-.235\log(x-1)<.189.
+\]
+At $x=3,4$ the left side exceeds $.2$ by the integer checks on page 11, and it increases for $x\ge4$. Thus some prime $r\nmid x-1$ has valuation one or two in $x^n-1$.
+
+Suppose $p\ne\ell$. If $\ell\nmid m_p$, use $q=p$. Otherwise take $x=p^{m_p/\ell}$. For $\ell\ge17$ apply the previous paragraph with $n=\ell$. The prime $r$ has $\ord_r(x)=\ell$, so $r\ne2,\ell$, and $r\nmid p-1$. Thus $r\mid R_{m_p}(p)$, giving $r\mid N$ and $b_{pr}\in\{1,2\}$.
+
+For $\ell<17$, every prime $r\ne\ell$ of $R_\ell(x)$ also has order $\ell$ for $x$, since $R_\ell(x)\equiv\ell\bmod (x-1)$. The $\ell$-valuation is zero or one by Fermat and lifting the exponent. If all other valuations were multiples of $\ell$, this would contradict (S), since $R_\ell(x)>\ell$. Thus again an active prime lies in $U$.
+\normalsize
+
+\sect{08 \quad / \quad COUNTING DISTINCT PRIMES}{How much of a long row survives}
+\small
+\strong{Completion of Theorem 5.} If $p=\ell$ and $m_p\ge17$, use (D) at $x=p$, $n=m_p$. The resulting prime $r\nmid p-1$ divides $p^{m_p}-1$ and differs from $p$, as required. If $2\le m_p\le16$, the odd part of $R_{m_p}(p)$ exceeds one. Indeed an even length requires $p\equiv1\bmod4$ and $m_p\equiv2\bmod4$, since $v_2(\sigma(N))=1$. For $p\ge67$ we have $p^{16}<3^p$ by the check at 67 and monotonicity. Every odd prime divisor of $R_{m_p}(p)$ has valuation less than $p$ even in $p^{m_p}-1$. For $5\le p<67$ the exact check on page 11 finds an active prime in every allowed case. Apply Theorem 4. \hfill$\square$
+
+\sub{A quantitative consequence of the same input}
+For a row $p$ write $m=m_p$, $B_p=\prod_{r\in U:\,\ell\nmid b_{pr}}r$. Put
+\[
+ L=\{h\ge17:h\text{ prime},\ h\mid m\},\quad
+ k_h=v_h(m),\qquad F(m)=\prod_{h\in L}h^{k_h(k_h+1)/2}.
+\]
+\result{\strong{Proposition 6.} Assume (D). The active primes in each row satisfy
+\[
+ \ell B_p\ \ge\ F(m)^{\,1-2/((\ell-2)(\ell-1))}.
+\]
+If $\ell\ne p$ and $\ell\nmid m$, the factor $p$ in $B_p$ can be removed from the left side.}
+
+\strong{Proof.} For each $h\in L$ and $1\le j\le k_h$, apply (D) with $x=p^{h^{j-1}}$ and $n=h$. As on page 7 we obtain a prime $r$ with $\ord_r(p)=h^j$ and $c=v_r(p^{h^j}-1)\in\{1,2\}$. These primes are distinct across all pairs by their orders. Each lies in $S$, differs from $p$, and exceeds $h^j$. Thus their product is at least $F(m)$.
+
+By lifting the exponent, $b_{pr}=c+v_r(m)$. Count a selected $r=\ell$ using the leading factor $\ell$. Any other selected prime missing from $B_p$ must have $v_r(m)\ge\ell-2$. Since $r>h\ge17$, it occurs in $F(m)$ with exponent at least $(\ell-2)(\ell-1)/2$. The product of all such missing primes is at most $F(m)^{2/((\ell-2)(\ell-1))}$. Division proves the bound. None of the chosen primes equals the source $p$. \hfill$\square$
+
+This argument counts distinct primes within one row. The same prime may still be selected by many different rows. A product of these inequalities across rows counts that reuse.
+\normalsize
+\sect{09 \quad / \quad COLUMN CONSTRAINTS AND TRANSFER}{Which primes could disappear?}
+\small
+For an odd perfect $N$, call $q\in U$ hidden if no row is active at $q$. By Proposition 1 and Theorem 4 this is exactly the unramified condition for either the full residual tensor or its global semisimplification. Set $H$ equal to the product of the hidden primes, $T=\tau(N)=\prod_p m_p$, and $D=\prod_p(p-1)$.
+
+\result{\strong{Proposition 7.} Without (D) or (S),
+\[
+     \ell^{\omega(H)}H^{\ell-1}\mid T/2,\qquad H^{\ell+1}\mid D .
+\]
+Here $\omega$ counts distinct prime divisors. Every hidden prime is smaller than $\max S$.}
+
+\strong{Proof.} Fix a hidden $q$. Equation (3) gives $\ell\mid m_q$ and $D_q\equiv1\bmod\ell$. For each $p\equiv1\bmod q$ put $d_p=v_q(p-1)$ and $e_p=v_q(m_p)$. By lifting the exponent, $b_{pq}=d_p+e_p\equiv0\bmod\ell$. Summation gives
+\[
+      \sum_{p\equiv1\bmod q} e_p\equiv -1\bmod\ell.
+\]
+This contributes at least $\ell-1$ to $v_q(T)$. Pick one $p$ with $e=e_p>0$. It exceeds $q$ and
+\[
+       R_q(p^{q^{e-1}})\mid R_{m_p}(p).
+\]
+The left side has valuation one at $q$ and exceeds $q$. Another prime factor $r$ is odd and has $\ord_r(p)=q^e$. Thus $r\in S$, $r\ne p$, and $v_q(r-1)\ge e$. Consequently $D_q\ge d_p+e\ge\ell$, whence $D_q\ge\ell+1$. Multiply over distinct $q\ne\ell$ and use $2\mid T$. \hfill$\square$
+
+\sub{What a transfer would give}
+Suppose an automorphic representation matching the characteristic-zero tensor exists with compatible local Weil--Deligne parameters, as envisaged by the transfer statements [G]. Then its local conductor exponents agree with those on page 3, since the parameters include the monodromy operator. No assumption here requires that conductor to be small. Theorem 5 also blocks an attempt to obtain a higher-dimensional global residual constituent with every prime of $U$ removed.
+
+For comparison $28=2^2\cdot7$ gives $t_2=8$ and $t_7=49$. At 7 the two discriminant valuations are 2 and 4. For $\ell\ge5$, $\ell\ne7$, the residual tensor has conductor exponent two there, consistent with $28$ being perfect. Only the local computation is used for this even example. The unresolved arithmetic issue is whether the same finite set of odd primes can supply every row while meeting all the exact column totals.
+\normalsize
+
+\sect{10 \quad / \quad ITERATING THE COLUMN EQUATIONS}{More suppliers forced by a single prime}
+\small
+The previous argument charges a hidden prime to the lengths of other rows. Factoring several cyclotomic terms of just one such row increases the charge and yields a test on the exponent of the hidden prime itself.
+
+\result{\strong{Proposition 8.} Suppose $q\ge5$ is hidden and $p\in S$ satisfies $1\le d=v_q(p-1)<\ell$. Set $b=\ell-d$. At least $b+1$ distinct primes of $S$ congruent to one modulo $q$ contribute to the $q$-column. Moreover
+\[
+      \min\{a_q,v_q(\tau(N))\}\ \ge\ b+\frac{b(b+1)}{2}.
+\]
+In particular when $d=1$, the lower bound is $(\ell-1)(\ell+2)/2$. This uses neither (D) nor (S).}
+
+\strong{Proof.} By invisibility, $v_q(m_p)\ge b$. For $1\le j\le b$ write
+\[
+     x=p^{q^{j-1}},\qquad C_j=R_q(x)/q,\qquad w=v_q(x-1)=d+j-1.
+\]
+Each $C_j$ is an integer dividing the row output $R_{m_p}(p)$ and is prime to $q$. We claim $v_q(C_j-1)=w$. With $z=x-1$ expand
+\[
+ C_j=1+\frac{q-1}{2}z+
+            \sum_{i=3}^{q-1}\frac{\binom qi}{q}z^{i-1}
+              +\frac{z^{q-1}}q.
+\]
+The linear term has valuation $w$, the sum has valuation at least $2w$, and $(q-1)w-1>w$ since $q\ge5$. This proves the claim.
+
+There is a prime $r_j\mid C_j$ with $v_q(r_j-1)\le w$, since otherwise $C_j\equiv1\bmod q^{w+1}$. All its prime factors have order $q^j$ for $p$, so $r_j$ is odd, lies in $S$, differs from $p$, and satisfies $v_q(r_j-1)\ge j$. The $r_j$ are pairwise distinct by their orders. Invisibility now forces
+\[
+             v_q(m_{r_j})\ge\ell-w=b-j+1.
+\]
+Every chosen row $s=p,r_1,\ldots,r_b$ contributes exactly $v_q(m_s)$ to the $q$-valuation of the divisor sum by lifting the exponent. Summing bounds both the column total $a_q$ and the valuation of $\prod_s m_s$ over all rows. \hfill$\square$
+
+\sub{Example of the test}
+Take $\ell=5$ and suppose $7,29\in S$. Since $v_7(29-1)=1$, hiding 7 requires $7^4\mid m_{29}$, four additional suppliers besides 29, and $a_7\ge14$. Thus for $a_7=4$ another row must detect 7 even though the 7-row is inactive. The hypotheses describe a local test and do not assert that such a perfect number exists.
+\normalsize
+
+\sect{11 \quad / \quad REPRODUCIBILITY}{Checks, dependencies and scope}
+\small
+\sub{Finite parts of the proof}
+For the two logarithm comparisons on page 7, check
+\[
+        x^{340}40^{1000}>49^{1000}(x-1)^{235}
+           \quad(x=3,4).
+\]
+The alternating expansion of $\log(1+9/40)$ truncated after four terms gives a lower bound exceeding $1/5$.
+
+For each prime $5\le p<67$ and each allowed length $2\le m\le16$, let $s$ be the odd part of $R_m(p)$. Start with $a=p^m-1$ and $b=1$. While $g=\gcd(a,s)>1$, divide $a$ by $g$ and multiply $b$ by $g$. This terminates with
+\[
+                 b=\prod_{r\mid s}r^{v_r(p^m-1)}.
+\]
+Exact integer root tests find no $p$-th power among these $b$. Keeping the full valuation matters when the prime also divides $p-1$.
+
+\sub{Checks outside the proofs}
+The accompanying Python program tests the Jordan recursion against direct matrix computations, the degree-three calculation, and several even perfect controls. It also tests the loss accounting in Proposition 6 and the expansion in Proposition 8. Those tests cannot prove the analytic estimate or verify the claimed Langlands correspondence.
+
+\sub{References and audit trail}
+\footnotesize
+\refitem{[T]}{https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf}{H. Darmon, F. Diamond and R. Taylor, Fermat's Last Theorem, Propositions 2.11--2.12 and the discussion after Proposition 2.15. Tate uniformization and residual ramification.}
+\refitem{[K]}{https://arxiv.org/abs/1711.00412}{M. Chou, Torsion of rational elliptic curves over the maximal abelian extension of $\QQ$, Theorem 2.1. Classification of rational cyclic isogeny degrees.}
+\refitem{[L]}{https://arxiv.org/abs/1501.04600}{D. Lombardo, An explicit open image theorem for products of elliptic curves, Theorem 1.1. For a single curve use Serre's open image theorem.}
+\refitem{[M]}{https://doi.org/10.1007/978-3-211-74280-8_15}{P. Mih\u{a}ilescu, Class number conditions for the diagonal case of the equation of Nagell--Ljunggren, introduction, equation (1) and the discussion of small primes citing Bugeaud, Hanrot and Mignotte. Theorem 4 of that work itself requires $p\ge17$.}
+\refitem{[D]}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex\#L3178-L3283}{OpenAI, Beal's conjecture and primes of order three, 14 December 2026, section on repunits. Compare the coefficient $.146745+.04202-1/6>.022$ and deduction $\eta\le.034$.}
+\refitem{[G]}{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L37661}{Anonymous $\mathrm{GL}_n$ release, challenge statement \texttt{galois\_to\_automorphic}, especially geometric representations and local compatibility. Used only to specify the transfer being tested.}
+\refitem{[I]}{https://github.com/jacobalansussman/mathslop/blob/14dfac8775fa592fe479456df4bd1c50340b9cd2/papers/odd-perfect-numbers/05-Harmonic/Conductors.pdf}{J. Sussman, Ramification and shared primes in divisor sums. The prior draft studies finite root covers. The present curves pose a separate conductor question.}
+\end{document}

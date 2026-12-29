@@ -1,0 +1,15 @@
+Logarithm comparisons and threshold 67 passed.
+p=ell short rows checked: {5: 11, 7: 7, 11: 7, 13: 11, 17: 11, 19: 7, 23: 7, 29: 11, 31: 7, 37: 11, 41: 11, 43: 7, 47: 7, 53: 11, 59: 7, 61: 11} Total: 144
+Three-isogeny parameters: [-5/27, 0, 1, 32/27]
+Independent Jordan matrix ranks: 500
+Even perfect control 6 largest prime 3 v(Delta) [2, 4]
+Even perfect control 28 largest prime 7 v(Delta) [2, 4]
+Even perfect control 496 largest prime 31 v(Delta) [2, 4]
+Even perfect control 8128 largest prime 127 v(Delta) [2, 4]
+Even perfect control 33550336 largest prime 8191 v(Delta) [2, 4]
+Even perfect control 8589869056 largest prime 131071 v(Delta) [2, 4]
+Even perfect control 137438691328 largest prime 524287 v(Delta) [2, 4]
+Even perfect control 2305843008139952128 largest prime 2147483647 v(Delta) [2, 4]
+Low-valuation primitive selections: 20 constructed losses: 80
+Exact cyclotomic valuation checks: 900
+All finite checks passed.
