@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Simultaneous approximation of the odd perfect number equations](05-Harmonic/Near.md) shows why fixed congruences and a very small abundance error can coexist in an imperfect integer.
 - [The largest prime factor of an odd perfect number](05-Harmonic/Crown.pdf) bounds prime pairs using three moduli and controls high multiplicities with a fractional moment. [Source](05-Harmonic/source/Crown-source/)
 - [Exponents and the extremes of the prime support of an odd perfect number](05-Harmonic/Horizon.pdf) derives asymptotic lower bounds for the sum of the exponents and a tradeoff with the largest prime. [Source](05-Harmonic/source/Horizon-source/)
 - [An exponent obstruction for odd perfect numbers](05-Harmonic/Sixth.pdf) proposes a proof under Dirichlet GRH that some ordinary prime exponent a must have gcd(a+1,15)=1, forcing a prime sixth power. [Source and checks](05-Harmonic/source/Sixth-source/)
