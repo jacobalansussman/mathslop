@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Square and sixth-power components of an odd perfect number](05-Harmonic/Lengths37.md) excludes all least primes through 1,000 for this exponent set, with no bound on the Euler exponent. [Verifier](05-Harmonic/source/Lengths37-source/verify.mjs)
 - [Relations between branches of the prime divisor graph](05-Harmonic/Cones.md) derives a necessary relation between supplier branches under truncated Vojta for certain bounded exponent sets.
 - [Simultaneous approximation of the odd perfect number equations](05-Harmonic/Near.md) shows why fixed congruences and a very small abundance error can coexist in an imperfect integer.
 - [The largest prime factor of an odd perfect number](05-Harmonic/Crown.pdf) bounds prime pairs using three moduli and controls high multiplicities with a fractional moment. [Source](05-Harmonic/source/Crown-source/)
