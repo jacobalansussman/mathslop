@@ -1,0 +1,7 @@
+Order and lifting tests 49500
+Product sets in the group of units 1145
+Modulus rounding tests 5000
+Stationary completions 500
+Marked walk inequalities 43690
+Gauss-norm polynomials with all slope breakpoints 720
+All finite checks passed. No asymptotic or geometric theorem is certified.

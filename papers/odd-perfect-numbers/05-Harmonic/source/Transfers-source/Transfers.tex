@@ -1,0 +1,565 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={Concentration in divisor sums of odd integers}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[1]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Sg}{S}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\tower}{\mathcal T}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dl}{\dd\!\log}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\lpf}{\operatorname{lpf}}
+\newcommand{\pbar}{\overline}
+\newcommand{\vT}{\nu_T}
+\newcommand{\ph}{\Phi}
+\newcommand{\reg}{\mathcal R}
+\newcommand{\grow}{\mathcal G}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\loss}{\mathcal E}
+\phantomsection\pdfbookmark[1]{Statement}{start}
+\capline{01 \quad / \quad CONDITIONAL RESULTS}
+{\fontsize{24.88}{28}\selectfont\bfseries\sffamily\color{ink}Concentration in divisor sums\\[1pt]of odd integers\par}
+\vspace{5pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted draft for review\par}
+\vspace{9pt}
+How much of a single prime-power divisor sum can lie on a set of primes whose product is very small compared with the integer? The distinction between one divisor sum and their product matters. A prime power may be supplied by many different divisor sums.
+
+For an odd positive integer $n$ put
+\[
+  L=\log n,\qquad a_p=v_p(n),\qquad W_p=a_p\log p,\qquad
+  S_a(t)=1+t+\cdots+t^a .
+\]
+Take any sequence $n\to\infty$ satisfying
+\[
+ \#\{p:a_p\text{ odd}\}\le1,\qquad
+ \log D(n)=o(L),\qquad D(n)=n/\gcd(n,\sigma(n)). \tag{1}
+\]
+For any finite set of primes $T$ put $K(T)=\sum_{q\in T}\log q$ and $\vT(m)=\sum_{q\in T}v_q(m)\log q$ for positive integers $m$.
+
+\result{\strong{Theorem 1.} Assume the truncated height inequality (V) on page 3. Under (1), for every choice of $T=T(n)$ with $K(T)=o(L)$,
+\[
+               \max_{p\mid n}\vT(S_{a_p}(p))=o(L).
+\]
+There is no bound on the number of successors of a prime, on the number of prime factors of $n$, or on their exponents.}
+
+\sub{A consequence for the power of three}
+Every even-exponent row contributes at most $v_3(a_p+1)$ copies of 3, by reduction modulo 3 and lifting the exponent. The divisor bound gives $\log\tau(n)=o(L)$. Theorem 1 controls the only possible odd-exponent row. The missing copies cost at most $\log D(n)$. Thus
+\[
+                       v_3(n)\log 3=o(\log n).
+\]
+This improves the upper limit below $1/5$ in [R, Theorem 7]. All results using (V) are conditional. This draft gives neither finiteness nor nonexistence.
+\sect{02 \quad / \quad SEVERAL PRIMES}{What the joint bound says}
+\small
+For each odd prime $q$ let $d(q)$ be the least odd prime divisor of $q-1$, with $d(q)=\infty$ if $q-1$ is a power of two. The factor $d(q)$ comes from the least possible nontrivial odd order in the group of units modulo $q$.
+
+\result{\strong{Theorem 2.} Assume (V) and (1). For any bounded number of selected primes $q\mid n$ with $a_q\to\infty$, forming a set $T$, and any disjoint bounded number of other primes of $n$, forming a set $I$, for fixed $C\ge3$,
+\[
+    \sum_{q\in T}\min(C,d(q)) W_q +\sum_{p\in I} W_p
+                   \le L+o_C(L). \tag{2}
+\]
+The primes in both sets may vary. The same conclusion holds with a growing set $T$ if $|T|=o(\log L)$ and $K(T)=o(\sqrt L\,\log L)$. In this second case the exponents in $T$ need not tend to infinity.}
+
+For example, if $q\equiv2\bmod 3$ and $a_q\to\infty$, the upper bound on $W_q/L$ in the limit is $1/5$, improving $3/13$ in [R, Theorem 5]. For $q\equiv1\bmod3$ the coefficient is three. A prime with $d(q)\to\infty$ and $a_q\to\infty$ contributes $o(L)$. These bounds can be charged simultaneously.
+
+\sub{Which integers are covered?}
+If $\sigma(n)=2n$, then $D(n)=1$ and exactly one exponent is odd, since $v_2(\sigma(n))=1$. If $\sigma(n)\mid n\tau(n)$ then $D(n)\mid\tau(n)$, so $\log D(n)=o(L)$. If in addition $\tau(n)\equiv2\bmod4$, there is exactly one odd exponent. This is the restricted harmonic case of Ore's conjecture considered here.
+
+\sub{Structure of the argument}
+Pages 3--9 treat a path beginning at a high power. Page 10 allows positive fractions of the total size to spread among arbitrarily many small rows. Pages 11--14 bound simultaneous returns and prove Theorem 2. Pages 15--17 separate different starting powers. Pages 18--20 use stationary walks to bound the weight at large exponents. Pages 21--23 control the combined contribution of Fermat primes. The height inequality on fixed varieties is the principal unverified input.
+\normalsize
+\sect{03 \quad / \quad HYPOTHESIS}{Heights and small coefficients}
+\small
+For a smooth projective integral variety over $\QQ$, a reduced simple normal crossings divisor $\Delta$, an ample divisor $A$ and any rational $\epsilon>0$, assume off a proper closed set
+\[
+        h_{K+\Delta}\le N^{(1)}(\Delta)+\epsilon h_A+O(1). \tag{V}
+\]
+The count charges $\log q$ once at each finite prime meeting the boundary, even at a crossing. We use the height of the divisor itself. All models and all values of $\epsilon$ are fixed before the size limit. The rational-point assertion in [V] is used as a hypothesis and has not been independently verified here.
+
+\sub{Limits and small coefficients}
+Use a scale $H\to\infty$. All sequences of rational quantities entered as coordinates have height $O(H)$ individually, with constants allowed to depend on their index. By countability pass to a subsequence on which every fixed polynomial is eventually zero or eventually nonzero, and the heights of all fixed rational functions divided by $H$ converge. Use the field of these functions modulo eventual equality. Its rational points are generic on every fixed locus in use. The subfield $B$ of functions of height $o(H)$ is relatively algebraically closed by the root height bound, is formally real by specialization and is regular over $\QQ$. Write $\lambda$ for heights divided by $H$ in the limit. Include all necessary fixed divisor heights and counts in the extraction.
+
+Every geometric construction uses finitely many coefficients. For finitely many variables, include enough small coefficients to witness the ideal of relations over $B$, and take the small subfield in that finitely generated field. This too is finitely generated in characteristic zero. The chosen relative basis stays independent on subsequent extension of constants inside $B$. The earlier generic fibre is geometrically integral, and the map after extending constants remains dominant by equality of relative dimensions. Thus for successively adjoining coordinates algebraic after adding small coefficients we may first extend constants and then take the component of the sequence.
+
+\sub{Relative application}
+Spread a fixed smooth model over the small field over a projective model of its coefficients. Resolve in characteristic zero, preserving the smooth generic fibre and its SNC boundary. The absolute canonical class restricts to the relative one up to a base factor. Differences of extensions are vertical up to linear equivalence. Each fixed effective vertical divisor is bounded by a pullback of a sufficiently large divisor on the base, of height $o(H)$. The ample height on the total model is $O(H)$ by rational evaluation. Applying (V) and then letting $\epsilon$ decrease gives $\lambda(K+\Delta)\le\lim N^{(1)}(\Delta)/H$. See also [S, p.\ 2].
+\normalsize
+\small
+For the path argument only finitely many coordinates are used, and the small field is taken inside their field. At good finite contacts the height of an effective divisor pays at least its local contributions up to $o(H)$. This follows by comparing extensions with a fixed effective spread. Bad primes in a truncated count cost $o(H)$ by clearing small coefficients and excluding the complement of the spreading open. On a curve any positive-degree divisor has positive normalized height when some coordinate does, by comparison with its pole divisor. Ratios of sections have height at most the common divisor height up to $o(H)$, by using the effective fixed part on a resolution.
+\normalsize
+
+\normalsize\sect{04 \quad / \quad A FIXED PATH}{Starting at a growing exponent}\small
+\strong{Lemma 3.} Assume (V). In this lemma $L$ is any scale tending to infinity, and $K(T)=o(L)$.
+Consider a fixed finite path of distinct odd primes $u_1,\ldots,u_m$ with $\log u_j\asymp L$, starting with
+\[
+        u_1\mid x-1,\qquad x=p^d,\quad \log x\asymp L,\quad d\to\infty
+\]
+for an odd prime $p$. For $1\le j<m$ require $u_{j+1}\mid S_{b_j}(u_j)$. All exponents $b_j\ge1$, including a chosen terminal $b_m$, are fixed, and at most one is odd. We prove
+\[
+          \sum_{q\in T}v_q(S_{b_m}(u_m))\log q=o(L).              \tag{3}
+\]
+We use only that the primes are odd and distinct on the indicated path. All factors and lists in a fixed application have finite length. Quotients by the stated divisors have integral evaluations.
+
+\sub{The first parameter}
+Pass to a generic subsequence in the function field $K$ of $x$ and the path labels. Let $B$ be its full subfield of elements of height $o(L)$. Include the finitely many rational functions used below, taking limits of normalized heights by diagonal extraction. The field $B$ is finitely generated, relatively algebraically closed in $K$, and admits the relevant real specializations because the sequence consists of rational points. Let $F$ be the relative algebraic closure of $B(x)$ in $K$, finite over $B(x)$.
+
+On the smooth curve of $F/B$ mark zeros and poles of $x$. Their count is $o(L)$ because $\log p=o(L)$. Since $x$ has positive weight, (V) gives genus zero and precisely two geometric punctures, its unique zero and unique pole, rational separately. Thus
+\[
+                  F=B(w),\qquad x=cw^n,\quad c\in B^*,\quad n\ge1 .
+\]
+Take $w$ positive at the sequence by passing to a subsequence and changing sign. It has positive log weight, negligible denominator height, and both its numerator and denominator have negligible log radical. These facts follow directly from $x=cw^n$. Any element of $F$ with integral evaluations up to small denominators is polynomial in $w$. Indeed the evaluated denominator of a reduced rational expression divides a nonzero resultant after clearing coefficient denominators and the small input denominator, up to negligible factors. A nonconstant denominator would have positive log size by leading-term dominance.
+
+For every fixed squarefree nonconstant $J\in B[T]$ with $J(0)\ne0$ the marked line at $0,\infty$ and the roots of $J$ gives
+\[
+             \log\operatorname{rad}\operatorname{num}J(w)
+                   =(\deg J)h(w)+o(L).
+\]
+Here $\operatorname{num}$ is the absolute reduced numerator and $h$ the logarithmic height. This is the entire numerator height up to $o(L)$. It follows that for any polynomial $A$ with $A(0)\ne0$ the total valuations of $A(w)$ at $T$ have negligible log size. To see this first use the squarefree part $J$, whose repeated mass is negligible. Multiply by the maximum fixed factor multiplicity for $A$, allowing also the negligible total negative valuations of the factor values. This last allowance accounts for cancellations at coefficient primes.
+
+\normalsize\sect{05 \quad / \quad PARITY}{Allowing the odd exponent}\small
+Suppose a path label with odd exponent has polynomial representation $P=G(z)$ in the current parameter, which is either $w$ or an independent prime as on page 6. If it begins an independent group, $G(T)=T$ and $G(0)=0$. If it follows a label of the same group, its predecessor has even exponent $b$ and polynomial $H(z)$. One has the polynomial divisibility
+\[
+                      G(T)\mid S_b(H(T)).
+\]
+Indeed the quotient is polynomial at the initial group by page 4 or by the factorization used below, and the same result follows from irreducibility and a resultant after clearing small coefficients. Thus $G$ has no real root at good specialization. Its leading coefficient is positive there by dominance at the sequence. In particular $G(0)$ cannot equal $-1$. Hence $S_{b_j}(G(0))\ne0$.
+
+The only remaining possibility is the very first path label, with $P=G(w)$ and $P\mid x-1$. The assertion needed here is
+\[
+                         \log\operatorname{rad}(P+1)=\log P+o(L).            \tag{4}
+\]
+This is precisely the calculation proving [R, Lemma 2, pp. 5--6]. It uses only $P$ odd prime of positive weight, $x$ an odd prime power with negligible base weight, and $P\mid x-1$. No assumption on the exponent of $P$ in an ambient integer is used. 
+
+If $x,P$ are independent over $\mathbb Q$, mark $0,1,\infty$ and $0,-1,\infty$ on their two lines. The prime axis $P$ is already counted at $x-1$, so (4) follows. Otherwise work on the absolute curve of $x,P$ over $\mathbb Q$. Marking the zeros and poles of $x$ and the poles of $P$ gives genus zero and two rational punctures. Thus $x=c_0 v^e$ with $c_0$ a fixed positive $e$th-power-free integer after rescaling, and $v$ a positive integer. In fact a negative valuation of $v$ would contradict integrality of $x$. The prime $P$ has the form $G_0(v)/D$ with $D$ fixed positive, $G_0$ primitive irreducible of positive leading coefficient. The polynomial conclusion follows as above, and primitivity and irreducibility follow by clearing fixed denominators and primality. A resultant gives $G_0\mid c_0 V^e-1$ in $\mathbb Z[V]$. Its constant term is $\pm1$. The normalized polynomial $J(Z)=G_0(c_0^{-1/e}Z)$ is monic by the common root modulus, and its roots are roots of unity. 
+
+If $J+D$ has a repeated root, that root is an algebraic integer all of whose conjugates are strictly inside the unit disk by Gauss--Lucas applied to each conjugate of $J$, hence it is zero. This requires $D=1$ and $G_0(0)=-1$, so $G_0$ has the positive real root of $c_0 V^e-1$. If $c_0=1$ then $G_0=V-1$. Otherwise $c_0=p_0^j$ for an odd prime $p_0$, since $x$ is a prime power. With $g=\gcd(j,e)$ the primitive factor with that root is $p_0^{j/g} V^{e/g}-1$, irreducible by taking the norm of the root. Both forms yield an even value since $v$ is odd, impossible. This also excludes a zero at the origin of $J+D$ even without repetition. The polynomial $G_0+D$ therefore has only simple nonzero roots. Marking them and the axes on the $v$ line proves (4), as $v$ has negligible log radical.
+
+If $G(0)=-1$ in the original relative field, $G(w)+1$ would have a factor $w$ of positive log weight and negligible log radical. Clearing small denominators gives a loss at least $h(w)-o(L)$ in the log radical, contradicting (4). This proves the required nonzero constant term in every case. For even exponents the same nonvanishing holds at every formally real constant. Consequently whenever a path label is polynomial in $w$ its geometric sum satisfies (3).
+
+\normalsize\sect{06 \quad / \quad NEW PARAMETERS}{How a prime pays for the next axis}\small
+Follow the path. The initial portion may consist of labels in $F=B(w)$. On first encountering a label transcendental over the preceding parameter field, call it $t_1$. More generally at each such encounter call the new parameter $t_j$. The inductive assertion is that all subsequent labels, until the next transcendental encounter, are polynomials in $t_j$ alone over $B$. Thus at every stage the variables $w,t_1,\ldots,t_r$ are independent and there are irreducible nonconstant polynomials $P_i$ over $B$ with
+\[
+            t_i\mid P_i(t_{i-1}),\qquad P_i(0)\ne0,\qquad t_0=w.             \tag{5}
+\]
+Indeed choose the factor of the preceding output bearing the contact after clearing small coefficients. The very first output can be $cw^n-1$. All other constant terms in this construction are justified on page 5. The quotients in (5) have negligible denominators. Divisibility and fixed choices of factors are always understood after extraction. The finitely generated field $K$ and its small field were fixed from the start, using the entire path.
+
+On the product of these independent lines mark their axes and the roots of $P_i$ on the preceding lines. The $w$ axes cost negligible count, and every prime axis $t_i$ is covered by the previous output in (5). We may additionally mark any squarefree polynomial $J$ with nonzero constant term on the last line. The log canonical height is the sum of the degrees of the marked polynomials times the heights of their inputs, up to $o(L)$. This also bounds the count from above by the full numerator heights. Hence (V) forces full simple prime weight for each marked polynomial and negligible overlaps between different polynomial marks. This argument holds also on every prefix, with the next $P_i$ as its final polynomial.
+
+\sub{A valuation calculation on a prefix}
+We need the following refinement. Write $K_j=B(w,t_1,\ldots,t_j)$. For $c_0\in K_{i-1}^*$ and $a=\operatorname{ord}_{P_i}c_0$, all but negligible weighted support of the prime divisors $q$ of $P_i(t_{i-1})$ have $v_q(P_i)=1$ and $v_q(c_0)=a$. In particular $t_i$ itself has both properties. At least one other prime has them too, for each fixed $c_0$ and all sufficiently late terms. Otherwise the quotient $P_i(t_{i-1})/t_i$ would have small height, contradicting independence. Likewise for $c_0\in K_{r-1}^*$ the corresponding assertion on the last line is $v_q(c_0)=0$ at the primes of $J(t_r)$ except for negligible support. The full polynomial valuations on exceptional primes, including all repetitions, are negligible, since the loss to repeats is negligible.
+
+For this refinement use the product ending at $t_{i-1}$ with $P_i$ marked there. At each geometric component, the residual numerator and denominator of $c_0/P_i^a$ cut out proper subsets, by coprimality. Use $c_0$ itself for $J$ on the last line. Contacts at other marks already have negligible weight by the count, since all earlier prime axes are covered. Principalize the ideal of the offending intersections, resolving it and the boundary, and take only the reduced inverse of the old boundary as the new marks. The log determinant is effective and has positive order over any such intersection away from the other marks. At the generic centre at least two parameters vanish and only one is a boundary parameter. The ordinary determinant has order at least the sum of the orders of these parameters minus one, which proves positivity after adding the reduced boundary upstairs. Hence at a good prime contact on a single marked divisor the discrepancy pays at least $\log q$, by properness and principalization. The unchanged count and (V) make the aggregate discrepancy negligible. This proves the refinement.
+
+\normalsize\sect{07 \quad / \quad GEOMETRY}{Ruling out a finite cover}\small
+We give the geometric argument separately because merely knowing the field of the independent variables does not classify labels algebraic over it. Write $K_0=B(w)$ and $K_j=B(w,t_1,\ldots,t_j)$.
+For each $j$ let $L_j$ be the relative algebraic closure of $K_j$ in $K$. We show $L_j=K_j$ inductively, starting with $L_0=F$. Use an affine model of $L_j$ with generators $w,w^{-1},t_1,\ldots,t_j$, the ratios $P_i(t_{i-1})/t_i$ in (5), and elements integral over $B[w,t_1,\ldots,t_j]$ generating the finite extension. The latter are obtained by clearing coefficients of monic equations before inverting $w$. Their evaluated denominators are negligible by these equations. The model may also include any finitely many coordinates of $L_j$ integral up to small denominators.
+
+The pole count is negligible. For the two explicit generators $w,w^{-1}$ only their radical is relevant to that count. Take the graph compactification in a product of projective lines and a smooth projective resolution with SNC boundary, keeping the full inverse image of the affine open. By (V), two independent sections of the same positive log pluricanonical bundle would have a nonconstant ratio in the small field, impossible. The affine model thus has log Kodaira dimension at most zero. This computes the dimension in [F, Definition 2.4], using the resolution proper over the possibly singular affine variety. Section dimensions are unchanged by extending constants.
+
+\sub{Affine subadditivity}
+Apply [F, Corollary 1.6] to the projection to $\mathbb G_m$ in $w$, and then successively to the affine geometric generic fibres via $t_1,\ldots,t_{j-1}$. Each $t_i$ is a unit once the preceding coordinates are fixed, since its product with the included ratio is then a nonzero constant. Each base has log Kodaira dimension zero. Each successive geometric generic fibre therefore has log Kodaira dimension at most zero. These applications may be made after embedding the finitely generated fields in $\mathbb C$ and choosing a very general complex fibre representing the geometric generic one. The previous relative closures ensure geometric integrality at every step.
+
+The resulting curve over $K_{j-1}$ has $t_j$ as a nonconstant unit. Thus its projective normalization has genus zero and exactly two punctures, the unique zero and pole of $t_j$, rational separately. Hence $L_j=K_{j-1}(v)$ with $t_j=c_0 v^e$ for $c_0\in K_{j-1}^*$ and $e\ge1$. The refinement on page 6 gives the same valuation of $c_0$ at $t_j$ and at another prime. The valuations of $t_j$ itself differ by one, so $e=1$. This proves the relative closure claim. The same curve argument including any given integral coordinates of $K_j$ shows they are Laurent polynomials in $t_j$ over $K_{j-1}$, since these are the only two punctures.
+
+\normalsize\sect{08 \quad / \quad FACTORING THE OUTPUT}{An algebraic prime on the path}\small
+Assume that the inductive description on page 6 holds up to the current label. If no new independent parameter has yet appeared, an algebraic next prime belongs to $F=B(w)$ and is polynomial by page 4. Its quotient into the preceding output is polynomial for the same reason. If a new independent parameter appears, use (5) to begin the next group. It remains to analyze an algebraic prime following at least one such new parameter.
+Suppose then that the next prime $v$ is algebraic over the current $K_r$ with $r\ge1$, and that the previous output is $A(t_r)=S_b(G(t_r))$. Both $v$ and $A(t_r)/v$ belong to $K_r$ and have integral values. Laurent factorization gives
+\[
+                  v=c_0 t_r^k D(t_r),\qquad c_0\in K_{r-1}^*,\quad k\in\mathbb Z ,
+\]
+where $D$ is a product of irreducible factors of $A$ over $B$. Those factors remain irreducible over the purely transcendental earlier field. Apply page 6 with the squarefree part of $A$. The prime $v$, distinct from $t_r$, is not exceptional in that calculation since it has positive weight. Thus $c_0$ is a unit there, and $v$ occurs exactly once in $D(t_r)$. Every other prime in $D(t_r)$ must be a nonunit of $c_0$ or a coefficient prime, except possibly $t_r$ itself, ruled out by $D(0)\ne0$. Their full valuations are negligible by page 6, allowing the fixed factor powers and any negligible cancellation at coefficient primes. Therefore $D(t_r)/v$ has small height and belongs to $B$. Thus $v$ is a polynomial in $t_r$ alone over $B$. This proves the induction, including the needed polynomial divisibility for the possible odd row.
+
+At the last label, apply the radical estimate on page 6 to the squarefree part of its output, or page 4 for an endpoint in $F$. Passing to the actual polynomial loses at most fixed multiplicities on the negligible support in question. This completes (3).
+
+\hfill$\square$
+\sub{The order of the induction}
+The current output has nonzero constant term before its factors are selected. For the initial output it is $-1$. For an even exponent the geometric sum has no real zero. In the one odd case, page 5 uses just the already established divisibility by the current prime, or its direct occurrence after $x$. Thus the proof does not assume a nonzero constant term for the output whose input is still being classified.
+
+\result{For later use, the statement at the last label only concerns concentration on primes of small total log size. A prime of positive log size can be a repeated factor. A full radical estimate for every row would require further work.}
+\normalsize\sect{09 \quad / \quad MULTIPLICITIES}{What the path argument detects}\small
+For any path label $u$ the path description gives $u=G(z)$ with $z=w$ or the last independent prime. Write $g=\deg G$, $h_z=\lim h(z)/L>0$ and $A=S_a(G)$. Then
+\[
+ \lim L^{-1}\log\frac{S_a(u)}{\operatorname{rad}S_a(u)}
+      =\deg\gcd(A,G')\ h_z\le(g-1)h_z<\lim\log u/L .
+\]
+Indeed $S_a$ has simple roots, so the excess powers of the composite are measured exactly by the displayed gcd. The squarefree part of the composite has full simple prime weight. This gives a strict improvement on the line bound (6) for any fixed reached label. It does not give a uniform positive gap across varying degrees.
+
+\sub{The first prime on the path}
+For the first label after the initial power, and the first label in each independent group, the entire repeated mass is negligible. For the initial power prove this directly by the argument for (4) with all the roots of $S_a$ in place of $-1$. If $x,P$ are independent over $\mathbb Q$, use the second line marked at those roots and its axes. Otherwise a repeated root in $S_a(G_0/D)$ would yield a critical point of $J$ over $D\zeta$ for a nontrivial root of unity $\zeta$. This is an algebraic integer, so the critical point is an algebraic integer and all its conjugates lie strictly inside the unit disk. Thus the point is zero, impossible by $G_0(0)=\pm1$ and the parity argument of page 5. For an independent group parameter the assertion follows immediately from page 6 with $J=S_a$.
+
+\sub{A uniform reformulation of Theorem 1}
+Theorem 1 is equivalent to the following uniform decay of high multiplicities in each row.
+\[
+ \lim_{K\to\infty}\limsup_{n\to\infty}
+ \max_{p\mid n}\frac{1}{L}
+       \sum_{q:\,v_q(S_{a_p}(p))\ge K}v_q(S_{a_p}(p))\log q=0.
+\]
+Indeed the prime support at multiplicity at least $K$ has log size at most $(L+o(L))/K$, so a diagonal violation contradicts Theorem 1. Conversely the contribution of multiplicities below any fixed $K$ is at most $K\sum_{q\in T}\log q$.
+
+\normalsize\sect{10 \quad / \quad THE WEIGHT LIMIT}{Proof of Theorem 1}\small
+First the total valuation discrepancy is negligible.
+\[
+ \sum_q |v_q(\sigma(n))-v_q(n)|\log q
+        =2\log D(n)+\log(\sigma(n)/n)=o(L).
+\]
+The sum includes primes outside $n$. The last estimate uses $1\le\sigma(n)/n\le 1+\log n$ by summing reciprocals. 
+
+For a hypothetical violation of Theorem 1 order components by $a_p\log p$ and extract limits at each fixed rank,
+\[
+             w_i=\lim a_i\log p_i/L,\qquad h_i=\lim\log p_i/L .
+\]
+Take exponents fixed or tending to infinity. Retain just the positions with $w_i>0$, called atoms. Their weights sum to at most one and may sum to less. An atom is regular if $h_i>0$, so $a_i$ is fixed, and growing otherwise. Extract all incidences into fixed regular targets and their multiplicities $M_{ij}$. Every supplier to a regular target $j$ lies at a bounded rank since
+\[
+                   a_i\log p_i+O(1)\ge\log p_j .
+\]
+The discrepancy at any such target must eventually be zero because one copy has positive weight. Thus each such target has all its required copies at atoms.
+\[
+                   \sum_i M_{ij}h_j=w_j .
+\]
+Use an arrow into a regular atom whenever the multiplicity is positive. This uses no outgoing tightness assumption. Each fixed atom has outgoing mass to these vertices at most its own weight, by first summing on arbitrary finite sets.
+
+For any growing atom, (V) on the three-point line at $p^{a+1}$ gives
+\[
+       \log (S_a(p)/\operatorname{rad}S_a(p))
+                   \le \log p+\epsilon(a+1)\log p+O_\epsilon(1) \tag{6}
+\]
+for any prime $p$ and exponent $a$, by factoring $p^{a+1}-1$. The loss is $o(L)$ here by letting $\epsilon$ decrease after the size limit. Hence the claim holds on this row. A regular atom reached from a growing atom by a finite path satisfies (3). Use a simple path, taking its starting power to be $p^{a+1}$. All subsequent labels have positive log weight and their exponents are fixed. At most one of them is odd.
+
+Let $A$ be the regular atoms unreachable by any such path. Every supplier to a target in $A$ belongs to $A$. Consequently
+\[
+         \sum_{i\in A} w_i
+          = \sum_{j\in A}\sum_{i\in A}M_{ij}h_j
+          = \sum_{i\in A}\sum_{j\in A}M_{ij}h_j .
+\]
+All summands are nonnegative, the total is finite, and each row sum is at most $w_i$. Thus equality holds in each row. For any fixed $i\in A$ an arbitrarily large fraction of its limiting output is therefore accounted for by some finite list of fixed regular targets in $A$. Every such target is too large to lie in $T$ eventually. Letting the fraction tend to one proves the claim on this row too.
+
+Finally a violating source would have $a_p\log p\gg L$ and hence bounded rank. Fix its rank on a subsequence. All types have been excluded, proving Theorem 1. No assumption on the proportion of total mass in the atoms was used.
+
+\hfill$\square$
+\normalsize\sect{11 \quad / \quad MANY INPUTS}{First copies from high powers}
+\small
+For the next three pages $n$ may be any odd integer tending to infinity. Use sets $U$ of primes of $n$ and finite nonempty sets $T$ of odd primes. Write
+\[
+ J=\sum_{p\in U}\log p,\quad K=K(T),\quad k=|T|,\quad
+ u_p=\vT(S_{a_p}(p)).
+\]
+\result{\strong{Lemma 4.} Assume (V). If $J=o(L)$, then
+$\sum_{p\in U}u_p=o(L)$ in each of these cases.
+\begin{itemize}
+\item[(i)] $k=O(1)$ and $K=o(L)$.
+\item[(ii)] $k=O(\log L)$ and $K=o(\sqrt L\,\log L)$.
+\end{itemize}
+Case (ii) requires only (6), the three-point line estimate.}
+
+By (6), the sum of all weights beyond first copies on $U$ is at most
+$J+\epsilon(L+J)+O_\epsilon(|U|)=o(L)$ in the successive limits. Fix $0<\eta<1/4$. Write $m=a_p+1$ and keep only rows with
+\[
+       V_p=\sum_{q\in T:\,q\mid S_{a_p}(p)}\log q\ge\eta m\log p.
+\]
+The rest cost at most $\eta(L+J)$. Rows of bounded length $m$ cost $o(L)$ as $J=o(L)$.
+
+\sub{Case (i)}
+Each retained row has a target $q$ with $\log q\ge\eta m\log p/k$. For sufficiently large lengths at most one such row can use a given $q$ in this way. Otherwise two distinct inputs $x=p^m,y=r^l$ with both lengths tending to infinity have log sizes comparable to $\log q$ and $q\mid\gcd(x-1,y-1)$.
+
+The two powers must be algebraically independent over $\QQ$ on a generic subsequence. Otherwise, mark all zeros and poles on their absolute curve. The count is $o(\log q)$, so (V) gives genus zero with just two punctures. Their divisors are proportional, giving $x^a y^b$ constant for some fixed integers not both zero. This contradicts distinct prime bases and growing lengths. On the independent product, mark $0,1,\infty$ on both lines. The count loses at least $\log q-o(\log q)$ to overlap compared with $\log x+\log y$, contradicting (V). Thus the first copies in the retained large-length rows cost $O_{\eta,k}(K)$. Let $\eta$ decrease to prove (i).
+\normalsize
+\sect{12 \quad / \quad GROWING SETS}{A count using the group of units}
+\small
+\strong{Proof of Lemma 4(ii).} Choose $A\to\infty$ sufficiently slowly that $AJ=o(L)$. Retained rows with $m<A$ cost $o(L)$, and those with $p\le L^{1/4}$ cost at most $L^{1/4}K=o(L)$. In the remaining rows $m\le M=4K/(\eta\log L)$ since $\eta m\log p\le K$.
+
+\sub{Moderate lengths}
+Set $B=4/\eta$. For $A\le m\le Bk$ some subset of at most
+$d=\lceil 2k/(\eta m)\rceil$ distinct targets in the output has product exceeding $p$. Take the heaviest $d$, or all if fewer occur. Their log sum is at least $\min(1,d/k)V_p>\log p$. For a given subset of size $j$, there are at most $m^j$ possibilities for $p$ by counting $m$th roots of unity modulo the product. Thus the number of rows at length $m$ is at most
+\[
+    \sum_{1\le j\le d}\binom{k}{j}m^j
+          \le\exp\left(O_\eta\left(\frac{k\log m}{m}\right)\right)
+          =L^{o(1)}.
+\]
+Use $d\asymp_\eta k/m$, $d\le k$ eventually and $\binom{k}{j}\le(ek/j)^j$. There are $O_\eta(\log L)$ lengths, so the cost is $K L^{o(1)}=o(L)$.
+
+\sub{Long lengths}
+For $m>Bk$ retain only incidences with $y=\log q\ge\eta m\log p/(2k)$, keeping at least half of $V_p$. Now $p<q$ and $p^m\equiv1\bmod q$. Fix $q$ and set $g=(8k/\eta)^2$. For $m\le g$ there are at most $m$ possible inputs per length, costing $O_\eta(k^4)$ copies. For two distinct retained inputs with lengths $m_1,m_2>g$, the products $p_1^i p_2^j$ with $0\le i\le y/(3\log p_1)$, $0\le j\le y/(3\log p_2)$ are distinct and below $q$. Their orders divide $\lcm(m_1,m_2)$, so
+\[
+ \frac{m_1m_2}{\gcd(m_1,m_2)}
+ \ge\frac{y^2}{9\log p_1\log p_2}
+ \ge\frac{\eta^2m_1m_2}{36k^2}.
+\]
+Thus these lengths are distinct with pairwise gcd at most $g$. There are at most $g^2+\pi(M)$ of them. A prime factor above $g$ cannot recur, and each remaining length has a divisor in $(g,g^2]$ by successive multiplication, also unable to recur. The total weight is $O_\eta(K(k^4+\pi(M)))=o(L)$. Indeed for $M\ge L^{1/4}$ use $K\pi(M)\ll_\eta K^2/(\log L)^2$, and otherwise use $\pi(M)\le M$. Let $\eta$ decrease. \hfill$\square$
+\normalsize
+\sect{13 \quad / \quad CONGRUENCES}{Inputs of fixed exponent}
+\small
+\result{\strong{Lemma 5.} Assume (V). Use either hypothesis on $T$ in Lemma 4, strengthening $k=O(\log L)$ to $k=o(\log L)$ in (ii). For each fixed $A\ge1$,
+\[
+ \sum_{p\mid n}(u_p-\log p)_+=o(L),\qquad
+ \sum_{\substack{p\mid n\\p\le L^A}}
+       (u_p-(1-1/A)\log p)_+=o(L). \tag{7}
+\]
+Here $x_+=\max(x,0)$. Furthermore
+\[
+        \lim_{B\to\infty}\limsup_{n\to\infty}
+                        L^{-1}\sum_{p\mid n:\,a_p>B}u_p=0. \tag{8}
+\]}
+
+\strong{Proof.} A diagonal violation of (8) would give a subset with $J\le L/B=o(L)$ contradicting Lemma 4. It remains to prove (7) for each fixed $a_p=b$. Use the cutoff $H=\sqrt{LK}$ in case (i) and $H=L^{3/4}$ in case (ii).
+
+For $\log p>H$ apply (6), adding back at most $K$ first-copy weight per row. The cost is at most $LK/H=o(L)$ in either case, apart from the line errors which are negligible on letting $\epsilon$ decrease. This range is above any fixed power of $L$ for large $L$.
+
+\sub{Rounding the modulus}
+On a dyadic band $h\le\log p<2h$ with $h\ge1$ fix $0<\delta<1/2$. Round every $v_q(S_b(p))\log q$ down to a multiple of $\delta h/(2k)$. Divide the rounded weight by $\log q$ and round \emph{up} to an integer exponent. The resulting modulus $M$ divides $S_b(p)$ and $\log M\ge u_p-\delta h/2$. The vector of multiples has sum $O_{b,\delta}(k)$, so there are at most $\exp(O_{b,\delta}(k))$ possibilities by stars and bars. Each modulus gives at most $(b+1)^k$ root classes by cyclicity for odd prime powers.
+
+If $u_p>(1+\delta)\log p$, then $M>p$ and each class supplies at most one base. Summing band weights through $H$ costs $O_{b,\delta,k}(H)=o(L)$ for bounded $k$ and $L^{3/4+o(1)}$ in (ii). For $p\le L^A$ and $u_p>(1-1/A+\delta)\log p$, the ratio $p/M$ is at most $L^{1-A\delta/2}$ if $1/A-\delta/2\ge0$, and below one otherwise. Counting these representatives and bands costs $o(L)$ in both cases. Let $\delta$ decrease and apply (8). \hfill$\square$
+\normalsize
+\sect{14 \quad / \quad JOINT ACCOUNTING}{The cost of the required orders}
+\small
+\strong{Proof of Theorem 2.} With $T$ as in the theorem, Lemmas 4 and 5 apply. In the bounded case $K=o(L)$ since $\min_{q\in T}a_q\to\infty$ whenever the set is nonempty. More generally the proof works for any bounded number with $K=o(L)$. Write $c_q=\min(C,d(q))-1$. By the total discrepancy estimate on page 10,
+\[
+   \sum_{q\in T} c_q W_q
+       =\sum_{p\mid n}\sum_{q\in T} c_q v_q(S_{a_p}(p))\log q+o_C(L).
+\]
+The rows of $T$ contribute $o_C(L)$ by Lemma 4 with $U=T$. The rows in $I$ and the possible odd row contribute $o_C(L)$ by Theorem 1. The rows of exponent above a fixed $B$ cost arbitrarily little in the successive limits by (8).
+
+Fix an even exponent $a_p=b\le B$. Targets with $p\equiv1\bmod q$ receive at most $\log(b+1)$ in total per row before weighting, by lifting the exponent. Their weighted contribution is negligible because $\omega(n)=O(L/\log L)$ by comparison with $\omega(n)!$. Every other target dividing $S_b(p)$ has $\ord_q(p)>1$ dividing $b+1$ and $q-1$. Thus $c_q\le b$. By (7) we may charge at most $b\log p$ per remaining row up to an aggregate $o_{B,C}(L)$, with a saving of $b\log p/A$ when $p\le L^A$. Let $B$ increase after taking size limits. Adding $\sum_{q\in T}W_q$ gives (2), with the additional saving
+\[
+       \frac1A\sum_{\substack{p\mid n,\ p\notin T\cup I\\p\le L^A,\ a_p\ {\rm even}}}W_p
+\]
+on its right. Indeed the indicated weight among $a_p>B$ can simply be left uncharged except for the error from (8). \hfill$\square$
+
+\sub{All positive limiting positions}
+Use the ranks of page 10. Write $\reg,\grow$ for the regular and growing atoms, and extract $d_i=\lim d(p_i)$ allowing infinity. Take finite subsets of $\grow$ as $T$ and of $\reg$ as $I$, then increase the subsets and caps. Monotonicity gives
+\[
+           \sum_{i\in\grow} d_i w_i+\sum_{i\in\reg} w_i\le1. \tag{9}
+\]
+Equivalently, the weight outside all fixed ranks is at least $\sum_{i\in\grow}(d_i-1)w_i$. No growing atom can have $d_i=\infty$.
+\normalsize
+\sect{15 \quad / \quad TWO PATHS}{Separating different starting powers}
+\small
+We need a version of Lemma 3 for two paths. All applications here have fixed lengths. Work on an arbitrary scale $H\to\infty$.
+
+\result{\strong{Lemma 6.} Let $x=p^d,\ y=r^e$ have distinct odd prime bases, exponents tending to infinity, and log sizes comparable with $H$. Take two paths as in Lemma 3 on this scale, one starting from each power. Allow also the empty path, with output $x-1$ or $y-1$. If $A_1,A_2$ are their terminal outputs, then under (V)
+\[
+             \log\rad\gcd(A_1,A_2)=o(H).
+\]
+In particular no prime of log size comparable with $H$ can be reached by both paths, even if the lengths differ.}
+
+\sub{The two initial variables}
+Use the same ambient sequence field $K$ for both paths and the full small field $B$ in it. All arguments of Lemma 3 allow these extra coordinates. The powers $x,y$ are independent over $B$. Indeed the curve proof on page 11 works over $B$, with any monomial in $B$ having height $o(H)$, impossible by distinct prime bases.
+
+Let $B(w)$ and $B(v)$ be the respective relative closures of $B(x)$ and $B(y)$ in $K$, as on page 4. The two independent descriptions on pages 4--8 give lists
+\[
+    w,s_1,\ldots,s_i,\qquad v,t_1,\ldots,t_j ,
+\]
+where each list is algebraically independent within itself. Each new prime parameter divides a polynomial $P$ of its preceding parameter with nonzero constant term, as in (5). All path labels in one list are polynomials in the relevant individual parameters. Our aim is joint independence of the lists.
+
+Let $F$ be the relative algebraic closure of $B(w,v)$ in $K$. By the affine argument of page 7 with $w,v$, their inverses and integral generators of the finite extension over the coordinate ring as on that page, projecting first to $w$, we have
+\[
+            F=B(w,z),\qquad v=c(w)z^b,\quad b\ge1,\quad c(w)\in B(w)^*.
+\]
+Indeed the exceptional pole counts of $w,v$ are negligible, and the last curve has the unit $v$ with just two punctures. In the opposite order the same conclusion holds with $w,v$ exchanged. We do not assume that $F=B(w,v)$.
+\normalsize
+\sect{16 \quad / \quad TWO PARAMETERS}{Valuations after adjoining both powers}
+\small
+Take any two prefixes already jointly independent. Write $E$ for the rational field of both prefixes over $B$, and $E'=FE$. Mark the product of independent lines as on page 6, using both sets of axes, both lists of the polynomials (5), and optionally one further squarefree mark of nonzero constant term on each last line. Either list may consist of its initial variable alone. The two initial axes cost $o(H)$, all remaining axes are covered by earlier polynomial marks, and hence the entire count is again forced to attain its upper bound up to $o(H)$.
+
+\sub{The valuation assertion over the larger field}
+Let $P$ be the next irreducible mark for the first list. For any fixed $f\in (E')^*$ we claim there is an integer $a$ such that
+\[
+              v_\ell(f)=a,\qquad v_\ell(P)=1 \tag{10}
+\]
+at all primes of the numerator of the mark except for support of total log size $o(H)$. This is page 6 for $E$. We must take care with the finite extension $E'/E$.
+
+Use $v=c(w)z^b$ as on page 15. If $P$ is in $w$, write $c=P^l c_1$ with $c_1$ a unit at $P$. The conclusion over $E$ applied to $c$ and the negligible support of $v$ show $b\mid l$, since $P$ has positive total log weight with valuation one. Replacing $z$ by $P^{l/b}z$ makes $c$ a unit at $P$. If $P$ is in a later variable, $c$ is already a unit there.
+
+The local ring at the generic divisor $P$ in the rational coordinates is a discrete valuation ring. Over its residue field $Z^b-v/c$ is irreducible by Eisenstein in the independent variable $v$, and separable. Thus adjoining $z$ gives a discrete valuation ring with the same uniformizer $P$ and fraction field $E'$. Indeed the finite free algebra has residue field modulo $P$, with maximal ideal generated by $P$. Set $a$ equal to the order of $f$ there. Both $f/P^a$ and its reciprocal can be expanded in $1,z,\ldots,z^{b-1}$ with coefficients regular at $P$ in $E$.
+
+By page 6 these finitely many coefficients evaluate integrally at the primes in question outside negligible support. The new $z$ is a unit there since $v$ and $c$ are. Applying the expansions in both directions proves (10). Exchanging the roles of the paths proves the same assertion at the marks of the second list. The use of both orders of projection is essential here.
+\normalsize
+\sect{17 \quad / \quad JOINT INDEPENDENCE}{No merger at a large prime}
+\small
+\strong{Closure of independent prefixes.} For any jointly independent prefixes the relative closure of $E$ in $K$ is $FE$. Induct on the total number of prime parameters. The initial case is the definition of $F$. Add the last prime $s$ of either list, and write $E_0$ for the preceding rational field. In the affine argument of page 7, use both initial units, the prime parameters of both prefixes, their ratios from (5), and integral generators of the finite extension. One may also include the extra integral coordinates needed below.
+
+Apply the argument for $c(w)$ on page 16 at every irreducible factor of its numerator and denominator other than $w$. For this step use just the line $w$ with the factor marked and the negligible prime support of $v$. Every such order is divisible by $b$. After a single rescaling of $z$ by a rational function of $w$ we have $v=a w^l z^b$, $a\in B^*$ and $l\in\ZZ$. In particular $z$ and its inverse have negligible truncated pole counts. Include both among the affine generators.
+
+Project first to $w$, then through $z$, then through the prime parameters in an order respecting both prefixes, ending with $s$. Each projection on the successive generic fibres is to a multiplicative group, since the preceding parameters are fixed. After $w$ the relative field is $B(w)$, after $z$ it is $F=B(w,z)$, and all further proper prefixes have the asserted relative closures by induction. Thus the successive geometric generic fibres are integral and their log Kodaira dimensions are at most zero as on page 7.
+
+The last curve has base field $FE_0$ by induction and gives $s=f u^a$ with $f\in(FE_0)^*$, $a\ge1$. Apply (10) to $f$ at the mark introducing $s$. There is a second good prime besides $s$, since otherwise the mark divided by $s$ would have small height, contradicting independence. The orders differ by one for $s$ and agree for $f$, so $a=1$. This proves the closure assertion and the Laurent conclusion of page 7 in the last prime coordinate.
+
+\sub{Excluding a first dependence}
+Take dependent prefixes of minimal total length. Since $w,v$ are independent, at least one prefix ends in a prime parameter $t$. Remove just that parameter. The remaining prefixes are independent, with rational field $E$, and $t$ is algebraic over $E$. Thus $t\in FE$ by closure.
+
+Mark the polynomial introducing $t$ on the appropriate last line of the remaining prefixes. Apply (10) with $f=t$. The prime $t$ has positive weight so is good. A second good prime exists since the mark divided by $t$ cannot have small height by independence within its original path. But $t$ has orders one and zero at these primes. This contradicts (10).
+
+Joint independence follows. The two squarefree terminal marks on the joint product now overlap negligibly by page 16. This proves Lemma 6. \hfill$\square$
+\normalsize
+\sect{18 \quad / \quad LOCAL SCALES}{A bound using only outgoing transfers}
+\small
+For $p,q\mid n$ prime, set $E_{pq}=v_q(S_{a_p}(p))\log q$. These are the weights of the directed transfers. Define
+\[
+  \beta(c,n)=\frac1L\sum_{\substack{p,q\mid n\\0<E_{pq}<cW_p}}E_{pq}.
+\]
+It measures the fraction of total size sent along links carrying less than a fraction $c$ of the source. The target may receive arbitrarily many transfers.
+
+\result{\strong{Theorem 7.} Under (V) and (1),
+\[
+  \lim_{B\to\infty}\limsup_{n\to\infty}
+       \frac1L\sum_{p\mid n:\, a_p>B}W_p
+       \ \le\ \lim_{c\downarrow0}\limsup_{n\to\infty}\beta(c,n). \tag{11}
+\]
+In particular, if the right side vanishes, the exponent tail on the left vanishes. This holds, for instance, for bounded outdegree, or for a bounded mean of the logarithm of one plus the outdegree, weighted by $W_p/L$.}
+
+\sub{A stationary walk}
+Each row total is at most $W_p+\log(S_{a_p}(p)/p^{a_p})$. The sum of the errors is at most $\log(1+L)$. Each column differs from $W_q$ by amounts of total absolute value $o(L)$ by page 10. Trim row excesses and then column excesses, producing $0\le C_{pq}\le E_{pq}$ with both margins at most $W$. Its total is $L-o(L)$. Complete the missing marginals, for example by adding the product of the deficits divided by their common total when nonzero. Divide the resulting matrix by $L$ to get a joint distribution with both marginals $\mu_p=W_p/L$.
+
+This specifies stationary transitions conditional on the current prime. Mark transitions from the added mass as discarded, and also discard original transitions with $E_{pq}<cW_p$. The probability of a discarded transition is at most $\beta(c,n)+o(1)$. All retained transitions are genuine divisibilities.
+
+\sub{What we must prove}
+Fix $c>0$. For each fixed $m\ge1$ the probability of an entirely retained walk of length $m$ with both endpoint exponents above $B$ tends to zero as first $n\to\infty$ in upper limit and then $B\to\infty$. The proof will use neither a bound on the entropy of the reversed walk nor a bound on the ratios $W_q/W_p$.
+\normalsize
+\sect{19 \quad / \quad RETURNS}{A target has at most one such origin}
+\small
+\strong{Proof of the walk assertion.} Induct on $m$. A failure gives sequences $B,n\to\infty$ with probability bounded below by some $\eta>0$. By the assertions for all smaller lengths we can choose a fixed $A$ so that paths with any intermediate exponent above $A$ together cost less than $\eta/2$ eventually. Indeed apply the assertion to each initial segment with both endpoint thresholds $A$, using $B\ge A$. This step is empty for $m=1$.
+
+Take the remaining paths and write $p$ for the starting prime, $q$ for the terminal prime and $H=W_p$. Thus $H\to\infty$. We claim that $\log q$ is comparable to $H$, uniformly over these paths for sufficiently late terms. For the first link the receiving base has log size $O(H)$. If it had log size $o(H)$ on a subsequence, the transfer would be $o(H)$ by (6) since $a_p\to\infty$. This contradicts retention. At intermediate positions the exponents are bounded, so a base of comparable log size gives a row of comparable size.
+
+Induct along the links. If the next base has negligible log size, its incoming transfer from the current row is negligible by Lemma 3 on scale $H$ with $x=p^{a_p+1}$ and singleton target set. For this application delete loops from the prefix to the current row and extract fixed intermediate exponents. The remaining arrows are still divisibilities and there is at most one odd exponent. This gives the contradiction at each link. The upper bounds are immediate from the preceding row sizes. These subsequence arguments establish uniform comparability with constants depending on $c,m,A$.
+
+\sub{Adding over possible last primes}
+For all sufficiently late terms there is at most one starting prime $p$ for any one terminal $q$ among these paths. Otherwise take a violating sequence, working at scale $\log q$ for both paths. Delete loops in the prefixes ending immediately before $q$ and extract fixed lengths and exponents. The powers at the two distinct starting primes have diverging exponents. Both terminal outputs are divisible by $q$, contradicting Lemma 6. An empty prefix uses the output $p^{a_p+1}-1$.
+
+Since the walk starts with distribution $\mu$, the probability under consideration is thus at most
+\[
+       \sum_{\text{possible }q}\frac{W_{p(q)}}L
+          \ll_{c,m,A}\frac{1}{L}\sum_{a_q>B}\log q\le\frac{1}{B}
+                    \quad\text{up to the same constant}.
+\]
+It tends to zero, a contradiction. This proves the walk assertion.
+\normalsize
+\sect{20 \quad / \quad CONSEQUENCES}{How much weight must split?}
+\small
+\strong{Conclusion of Theorem 7.} In a stationary walk on $M$ consecutive positions, the retained runs number one plus the number of discarded transitions. Each run has at most one visit to exponents above $B$, plus at most the number of pairs of such visits in that run. By stationarity the expected number of visits is $M\sum_{a_p>B}W_p/L$. For fixed $M$ the expected total number of pairs goes to zero in the successive limits by page 19. Divide by $M$ and take those limits. The upper bound is
+\[
+               1/M+\limsup_{n\to\infty}\beta(c,n).
+\]
+First let $M$ grow and then $c$ decrease, proving (11). For outdegrees $d_p^\prime=\#\{q\mid n:E_{pq}>0\}$, rows of outdegree at most $R$ contribute at most $cR$ to $\beta$. All other rows contribute at most
+\[
+   \frac{\sum_{p\mid n} W_p\log(1+d_p^\prime)}{L\log(1+R)}+o(1).
+\]
+This proves the stated criterion by taking $R$ large and then $c$ small. \hfill$\square$
+
+\sub{The unresolved case}
+Theorem 1 rules out a single large transfer onto any set of negligible total base log size. Theorem 7 forces the weight at large exponents to be matched by weight split across many relatively small transfers, even when target sizes are unrestricted. Neither argument bounds the combined effect of those small transfers in general. Also an unbounded family with its weight on bounded exponents would satisfy (11) automatically. No effective finite search limit is obtained here.
+
+\sub{Beyond the high-exponent estimate}
+Equation (9) already deals with any fixed number of growing exponents at primes $q$ for which $q-1$ is a power of two. There is a different possibility. The prime itself might have log size comparable to $L$ while its exponent stays small. The next argument excludes this possibility using the prime 2.
+
+\result{\strong{Theorem 8.} Assume (V) and (1). Write $\mathcal F$ for all odd primes $q$ with $q-1$ a power of two. Then
+\[
+              \sum_{\substack{q\mid n\\ q\in\mathcal F}} a_q\log q=o(L).
+\]
+In particular the conclusion is uniform over the whole set of Fermat primes, regardless of how many such primes there are.}
+
+The essential feature is the one odd exponent. If a prime in this set is large enough, the only possible source of its required copies is the row with odd exponent. That row has even output. We will use this single factor of two in a polynomial identity on a finite part of the limiting graph.
+\normalsize
+
+\sub{References and status}
+\footnotesize
+\refitem{[F]}{https://arxiv.org/abs/1406.2759}{O. Fujino, On subadditivity of the logarithmic Kodaira dimension. Definition 2.4 and Corollary 1.6. See also the \href{https://arxiv.org/pdf/1904.11639}{corrigendum} retaining this corollary.}
+\refitem{[R]}{https://github.com/jacobalansussman/mathslop/blob/5b2643d9d584c129e8e135fd3d0b3d7d38abb570/papers/odd-perfect-numbers/05-Harmonic/Scales.pdf}{J. Sussman, Prime powers and the return of divisor sums.}
+\refitem{[S]}{https://github.com/jacobalansussman/mathslop/blob/79a01693ec328fb6b0156eb4def2c633dd049769/papers/odd-perfect-numbers/05-Harmonic/Surfaces.pdf}{J. Sussman, Prime divisibilities on arithmetic surfaces.}
+\refitem{[V]}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{OpenAI, Vojta's conjecture and strong Bombieri--Lang, Theorem A, assumed conditionally.}
+\normalsize
+\sect{21 \quad / \quad FERMAT PRIMES}{A class on the line of powers of two}
+\small
+\strong{Proof of Theorem 8.} Suppose there is a sequence with a prime $q=1+X\mid n$, $X=2^d$, and $\log q/L\to h>0$. Use the ranks of page 10, fixing the rank of $q$ on a subsequence. It is a regular atom, with fixed exponent.
+
+It cannot be reached from a growing atom. Otherwise use Lemma 3 up to and including the label $q$. In the last parameter $z$ we have $q=G(z)$. As $\log\rad(q-1)=o(L)$, the squarefree radical estimate on pages 4 and 6 implies that $G(Z)-1=cZ^k$ with $k\ge1$, $c\in B^*$. Indeed any nonconstant factor after removing the power of $Z$ would have positive log radical away from the coefficient primes. If $z$ is an independent prime of positive weight, this is impossible by the odd prime $z$ itself. If $z=w$ is the initial parameter, the initial odd prime power and $X$ now have proportional powers up to a small factor. Distinct prime bases make that impossible.
+
+\sub{All suppliers stay in one class}
+The set $A$ on page 10 has all its row and column sums equal to the weights. Each positive arrow in $A$ is on a finite directed cycle. Indeed the vertices reachable from its target have no outgoing weight to their complement. By summing and using finite total weight they can have no incoming weight from the complement either. Hence the strongly connected class $\mathcal C$ of $q$ has all its incoming and outgoing weight within itself. In particular,
+\[
+  \sum_{i\in\mathcal C} M_{ij}=a_j,\qquad
+  \sum_{j\in\mathcal C} M_{ij}h_j=a_i h_i. \tag{12}
+\]
+An even-exponent row of this class cannot supply $q$. Its fixed odd length is eventually below $q$, and any nontrivial order would have to divide both that length and $2^d$. Thus there is an odd-exponent label $P\ne q$ in the class. No prime divides its own geometric sum.
+
+\sub{Working with the full list}
+Use the small field of the countable list of labels as on page 3. Algebraic dependencies over this field in a finite list can always be witnessed using finitely many small coefficients. Independence persists on restricting the coefficient field, while a dependence persists when its witnesses are included. We will need only finitely many at a time.
+\normalsize
+\sect{22 \quad / \quad POLYNOMIAL LABELS}{Why a departure cannot return}
+\small
+Include all $Y_m=2^{\lfloor d/m\rfloor}$ for fixed $m\ge1$ in the countable extraction, fixing the residue of $d$ modulo each $m$ eventually. Call a label algebraic if algebraic over $B(X)$.
+
+Any finite set of algebraic labels has simultaneous expressions
+\[
+          p_i=G_i(Y_m),\qquad X=2^r Y_m^m,\qquad
+          r=d\bmod m,\qquad G_i\in B[T]. \tag{13}
+\]
+Indeed use the curve of $X$ and these labels over a finitely generated small field witnessing their dependence. Marking the zeros and poles of $X$ gives $X=cw^m$ and polynomial expressions in $w$ by page 4. Since $(w/Y_m)^m=2^r/c$, the quotient $w/Y_m$ has small height and lies in $B$. Moreover $h_i=(h/m)\deg G_i$. The constant of each $G_i$ is a 2-adic unit at actual sufficiently late specializations. Nonconstant terms at $Y_m$ have 2-adic valuation at least $d/m-o(L)$ because the coefficients have small height. The value $p_i$ is odd.
+
+\sub{Returning to the algebraic labels}
+If a path from $q$ leaves the algebraic labels, take a simple algebraic prefix up to the departure and a shortest return to any algebraic label $u$ from the first outside vertex. Such a return exists by strong connectivity. All labels before the return are distinct. The last target $u$ may already have appeared.
+
+Apply the parameter construction of pages 4--8 with initial power $X$ and initial label $q=1+X$. Include $u$ and witnesses for algebraicity of the prefix and $u$ in the ambient field. The initial label has even exponent and constant 1. For a later odd exponent on the same line the even predecessor argument of page 5 applies. Thus the special first-label calculation for odd prime powers is unnecessary. All initial polynomial labels have nonzero constant, as in (13).
+
+The first outside vertex is independent over the initial curve field. The last sender is consequently polynomial in the last independent parameter alone. Mark the squarefree part of its output on that line, and the roots of the polynomial for $u$ on the initial line, taking unions with existing marks. By page 6 common contacts between these two lines have negligible log weight. Yet the prime $u$ occurs in both and has positive weight. This is impossible. All labels in $\mathcal C$ are therefore algebraic.
+\normalsize
+\sect{23 \quad / \quad AT THE PRIME TWO}{The cost of the odd exponent}
+\small
+Fix a representation (13) for $P$ alone with index $m_0$. Take a finite $F\subseteq\mathcal C$ containing $P$ and a common representation with $m$ divisible by $m_0$, by further substitution if necessary. Each old parameter $Y_{m_0}$ is a fixed power of two times $Y_m^{m/m_0}$. For every $i\in F$ the integral quotient gives a polynomial identity by page 4,
+\[
+  S_{a_i}(G_i)=R_i\prod_{j\in F}G_j^{M_{ij}},\qquad
+  \frac{h}{m}\sum_{i\in F}\deg R_i=
+     \sum_{i\in F,\,j\in\mathcal C\setminus F}M_{ij}h_j=:\epsilon_F.
+\]
+Here $\epsilon_F\to0$ along finite exhaustions by (12) and summability. Specialize coefficients at a single sufficiently late term preserving all identities, degrees and unit constants in this finite calculation.
+
+For real $s$ and nonzero $A=\sum A_kT^k$ define the logarithmic Gauss norm and the difference
+\[
+  M_s(A)=\log_2\max_k(|A_k|_2\,2^{ks/m}),\qquad
+  D_i(s)=M_s(S_{a_i}(G_i))-a_i M_s(G_i).
+\]
+The norm in logarithms is additive on products, by taking the largest maximizing index in each factor. Its slopes lie in $[0,\deg A/m]$. Each $M_s(G_i)\ge0$ since the constant is a unit. Wherever positive, the leading power in the geometric sum dominates and $D_i=0$. On the interval where $M_s(G_i)=0$, the difference $D_i$ is nonpositive and nondecreasing. Thus each $D_i$ is nondecreasing. At $P$ the output constant is even in the 2-adic sense, so $D_P<0$ sufficiently far to the left and $D_P=0$ far to the right. Some open interval has slope at least $1/m_0$, since all polynomial exponents there are multiples of $m/m_0$.
+
+Putting $b_j=a_j-\sum_{i\in F}M_{ij}\ge0$, add the identities to get
+\[
+             \sum_{i\in F}D_i(s)=\sum_{i\in F}M_s(R_i)
+                           -\sum_{j\in F}b_j M_s(G_j).
+\]
+Away from breakpoints the right side has slope at most $\epsilon_F/h$. Taking $\epsilon_F<h/m_0$ gives the contradiction. Thus no Fermat prime divisor can have positive limiting base weight. The numbers $\log q$ in this set grow geometrically up to bounded factors, since primality of $2^d+1$ forces $d$ to be a power of two. Consequently $K(\mathcal F\cap\{q:q\mid n\})=o(L)$. Theorem 1 controls the single odd row on this whole set. All even rows together pay at most $\log\tau(n)$ there by lifting and the order condition. Page 10 now proves Theorem 8. \hfill$\square$
+\normalsize
+\end{document}
