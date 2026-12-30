@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Disjoint trees of suppliers near the largest prime](05-Harmonic/Predecessors.md) · Conditional disjointness of supplier trees and an asymptotic one-third bound on repeated contributions near the largest prime, allowing unbounded exponents.
 - [Distinct suppliers of a large maximal prime](05-Harmonic/Strict.md) · Under (F), distinct suppliers at a large maximal prime and restrictions on their exponents without concentration of the full factorization.
 - [A single monomial direction for a balanced component](05-Harmonic/Faces.md) · Conditional on (F), one monomial direction at large primes and an exclusion for large common prime powers in sparse three-term sums.
 - [Detecting a returning prime with small sets of factors](05-Harmonic/Contacts.md) · Under (F), a constraint on all inputs along a path and a lower bound on the radical of p+1 on short cycles with bounded exponents.
