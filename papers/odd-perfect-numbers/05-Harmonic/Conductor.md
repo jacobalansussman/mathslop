@@ -113,3 +113,12 @@ Run `node verify.mjs` with no external dependencies. The recorded V8 run gave th
 | Surviving positions | 0 |
 
 Thus with the stated inputs, the nonsplit countersequence cannot have $m\le1155$. This proves the conditional theorem. The two tests remain necessary at every larger nonsplit conductor. The computation gives no argument that all larger conductors fail them.
+
+### Independent calculation
+
+A [second checker](source/Conductor-source/replay.mjs) uses the Möbius product for $A$ and a truncated reciprocal series for the remainders. It checks the signed determinant congruence before reversal, multiplying coefficients directly. For the odd-prime test it uses two different necessary conditions for $f$ to be a $(p-1)$-st power modulo $p$.
+
+* At each element of $\mathbb F_p$ the value must be 0 or 1. The checker uses a sample of up to 15 elements, sufficient for a rejection as soon as a value lies outside that pair.
+* Writing $f=h^{p-1}$ gives $h^{p-2}\mid\gcd(f,f')$, including when the derivative is zero. Thus the gcd must have degree at least $l-l/(p-1)$. The checker performs Euclidean division until the bound fails or the gcd is reached.
+
+Run `node replay.mjs`. In the separate V8 calculation all counts from the table matched. The point test rejected 5,882,416 prime and residue combinations, and the gcd test rejected the remaining 19,127. No candidate reached the end of both tests. The second calculation checks the same mathematical reduction using a different implementation. It does not independently establish the reduction itself.
