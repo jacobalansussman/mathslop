@@ -162,6 +162,29 @@ def check_subsets():
         counts["subset minima"] += 1
 
 
+def check_returns():
+    # Use rational weights, including cases with u>c. The argument permits
+    # any additive budget covering the total excess and outgoing imbalance.
+    options = [(u, v, c) for c in (2, 3)
+               for u in range(c+2) for v in range(c+1)]
+    for rows in product(options, repeat=3):
+        s = sum(u for u, v, c in rows)
+        z = sum(Fraction(u*(c-v), c) for u, v, c in rows)
+        budget = max(0, sum(v for u, v, c in rows)-s) + sum(
+            max(0, u-c) for u, v, c in rows)
+        omitted = sum(u for u, v, c in rows if 2*v <= c)
+        included = sum(c-v for u, v, c in rows if 2*v > c)
+        best = sum(min(u, c-v) for u, v, c in rows)
+        assert omitted <= 2*z and included <= 2*(z+budget)
+        assert z-budget <= best <= omitted+included <= 4*z+2*budget
+        counts["return comparisons"] += 1
+    for a, b, c in product(range(4), repeat=3):
+        if a != b and b != c:
+            for p in range(4):
+                assert (a, b, c).count(p) <= 1 + int(a == p == c)
+                counts["three-position bounds"] += 1
+
+
 def main():
     for x in range(3, 61, 2):
         if not prime(x):
@@ -175,6 +198,7 @@ def main():
         x = next(w*p**e-1 for w in range(2, 500, 2) if w % p and prime(w*p**e-1))
         check_row(x, 1, p)
     check_subsets()
+    check_returns()
     check_independence()
     for name in ["pure row tests", "j=0", "odd d Pade", "even d Pade", "linear case",
                  "h=1", "h=2", "h=3", "subset minima", "independent difference forms"]:

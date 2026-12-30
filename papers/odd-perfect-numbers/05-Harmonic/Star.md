@@ -166,4 +166,39 @@ For $s\ge(\log N)/4$ use (1) and absorb the fixed additive constants for large $
 
 For the largest prime $q$, use [CubeGap, Sections 1–5](CubeGap.md) with **that note's notation**. The case $q^4\le2N$ already suffices. In the remaining case put $B=D=\log(12N/q^3)$ and use $H=AL$ in Section 4 of the present argument. If $A=1$, then $\log N\ll D$ there. Otherwise the representatives in (8) of CubeGap satisfy (6) here with $Q=H/B$, $\rho=1$ and $Q\ll B$ by its elementary bound. Thus (7) yields $D\ge\Psi(H)$ after adjusting constants when $H$ is large. Since $\log N\ll H+D$, either $D\gg\log N$ or $H\gg\log N$. Also $H\ll\log N$ directly from $A\le a+1$. This proves the other bound in (2). $\square$
 
-[Exact checks](source/Star-source/verify.py) use standard Python 3. They cover both exponent parities, the zero multiplier, pure powers, the subset identity, and examples of the independence and rank steps. They do not certify an asymptotic estimate.
+## 6. Two steps in the stationary walk
+
+Use the [supplier walk](../17-Stationarity/README.md) on the primes of $N$. From $p$ move to $x$ with probability $b_{xp}/s$. These probabilities sum to one, and a prime cannot supply itself. Write $r_p$ for the probability, starting at $p$, of returning at step two, and write $\pi$ for any stationary probability distribution.
+
+**Corollary.** As $s=a\log p$ grows, uniformly in the other components,
+$$
+             1-r_p\gg \Psi(s)/s,\qquad
+             \pi_p\le \frac1{3-r_p}\le\frac12-c_2\Psi(s)/s         \tag{8}
+$$
+for an absolute $c_2>0$ and sufficiently large $s$.
+
+Indeed, put $u_x=b_{xp}$, $v_x=b_{px}$ in this section, so $0\le v_x\le c_x$. Set
+$$
+       Z=s(1-r_p)=\sum_{x\ne p} u_x(1-v_x/c_x).
+$$
+Choose the subset in Section 5 by the rule $v_x>c_x/2$. The omitted supply $T_X$ is at most $2Z$. To estimate the included demand, write $u'_x=\min(u_x,c_x)$. Then
+$$
+ \sum_{x\ne p}(u_x-u'_x)\le\sum_{x\ne p}\log I(x^{d_x}),\qquad
+ \sum_{x\ne p} v_x\le s+\log I(p^a).
+$$
+Therefore
+$$
+\begin{aligned}
+ R_X &\le 2\sum_{x\ne p} v_x(1-u'_x/c_x)\\
+     &\le 2\left(s+\log I(p^a)-\sum_{x\ne p}v_x u_x/c_x+
+                    \sum_{x\ne p}(u_x-u'_x)\right)\\
+     &\le 2(Z+\log2)
+\end{aligned}
+$$
+by multiplicativity and $I(N)=2$. Conversely $Z\le T_X+R_X+\log2$ for **every** subset, since each omitted term is at most $u_x$ and each included term is at most $c_x-v_x+(u_x-u'_x)$. Thus the minimum in Theorem 1 and the weighted probability $Z$ control each other up to absolute factors and additive constants. In particular (1) gives $\Psi(s)\le 1+4Z+2\log2$, proving the first bound of (8).
+
+In three consecutive positions a prime can appear twice only in the first and last positions. In stationarity the expected number of visits to $p$ among those positions is $3\pi_p$, hence $3\pi_p\le1+\pi_p r_p$. This proves (8) since $1/2-1/(3-r_p)\ge (1-r_p)/6$. $\square$
+
+The lower bound on the escape probability in (8) tends to zero. Walks which spread among many suppliers or return via longer cycles are still possible under these inequalities.
+
+[Exact checks](source/Star-source/verify.py) use standard Python 3. They cover both exponent parities, the zero multiplier, pure powers, the subset and two-step inequalities, and examples of the independence and rank steps. They do not certify an asymptotic estimate.
