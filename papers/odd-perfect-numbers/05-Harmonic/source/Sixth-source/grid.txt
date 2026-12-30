@@ -1,0 +1,8 @@
+m=3 I64x1000=718030, tail=1
+ k=0 A per 1000=374 G extra/1000=2133
+ k=1 A per 1000=339 G extra/1000=2215
+ k=2 A per 1000=410 G extra/1000=2265
+m=5 I64x1000=641867, tail=1
+ k=0 A per 1000=353 G extra/1000=2139
+ k=1 A per 1000=322 G extra/1000=2454
+ k=2 A per 1000=372 G extra/1000=2519

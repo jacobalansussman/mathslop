@@ -1,0 +1,593 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={An exponent obstruction for odd perfect numbers}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[1]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ph}{\Phi}
+\newcommand{\wo}{\omega}
+\newcommand{\mf}{\mathcal F}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\sm}{\mathcal S}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\un}{\mathcal U}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\dd}{\mathrm d}
+\phantomsection\pdfbookmark[1]{The exponent obstruction}{start}
+\capline{01 \quad / \quad ANALYTIC NUMBER THEORY}
+{\fontsize{24.88}{28}\selectfont\bfseries\sffamily\color{ink}An exponent obstruction for\\[2pt]odd perfect numbers\par}
+\vspace{6pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted draft for review\par}
+\vspace{9pt}
+Suppose $N$ is odd and $\sigma(N)=2N$. Write $a_p=v_p(N)$ and let $P$ be its unique prime divisor with $a_P$ odd. Call the other prime divisors \emph{ordinary}. Consider the set
+\[
+       D=\{p\mid N:\ p\text{ ordinary},\ \gcd(a_p+1,15)=1\}.
+\]
+The analytic input (H) is the Riemann hypothesis for $\zeta$ and for primitive Dirichlet $L$-functions. We state it explicitly to separate the argument here from the external work discussed on the last page.
+
+\result{\strong{Theorem.} Assume (H). Then $D$ is nonempty. In particular, some ordinary prime $p$ satisfies $p^6\mid N$.
+
+\smallskip
+If the least prime divisor of $N$ exceeds $10^8$, then
+\[
+                         \sum_{p\in D}\frac1p>0.005.
+\]
+In that case more than $500\,000$ distinct ordinary primes in $D$ occur to at least the sixth power.}
+
+The result excludes a family in which each ordinary exponent plus one is divisible by 3 or 5. It places no upper bound on the exponents in that family. The special prime can have any exponent allowed by Euler's theorem.
+
+\sub{How the two estimates interact}
+A prime assigned to 3 forces every prime divisor of $p^2+p+1$ into $N$. There is a corresponding fourth-degree condition for 5. Prime divisors already in $N$ weaken the sieve, but each such divisor in the relevant congruence class must itself pass the other sieve, belong to $D$, or equal $P$. The smaller scale of the sieving primes makes this an induction. A weighted prime estimate under (H) keeps the combined reciprocal sum below the threshold for perfection.
+
+\strong{Scope.} This is a proposed proof with executable numerical checks. It leaves open the existence of odd perfect numbers with primes in $D$.
+
+\sect{02 \quad / \quad THE DIVISOR EQUATION}{Reduction to a reciprocal sum}
+\small
+First assume every prime dividing $N$ exceeds $10^8$ and
+\[
+                          \sum_{p\in D}1/p\le0.005.              \tag{1}
+\]
+We will derive a contradiction. If $D$ were empty without a least-prime assumption, the Main Theorem of Fletcher, Nielsen and Ochem [F] would give the same lower bound on every prime. Thus this one argument proves both assertions. Every ordinary $a_p$ is positive and even. The values 2 and 4 give $a_p+1=3,5$ respectively. Once (1) fails, more than $500\,000$ primes in $D$ are required since each contributes strictly less than $10^{-8}$.
+
+\sub{The two assignments}
+Assign each ordinary prime outside $D$ to $m=3$ if $3\mid a_p+1$, and otherwise to $m=5$. Denote the resulting sets by $E_m$. The polynomial
+\[
+              \Phi_m(p)=1+p+\cdots+p^{m-1}
+\]
+is odd and divides $\sigma(p^{a_p})$, hence divides $N$. In particular $p\not\equiv1\bmod m$, since $m$ does not divide $N$. Put $R_m=\{p\in E_m:p\equiv1\bmod(8-m)\}$. Here $8-m$ denotes the other member of $\{3,5\}$. The possible reduced classes modulo 30 are
+\begin{center}
+\begin{tabular}{@{}cllcc@{}}
+\toprule
+$m$ & $E_m$ & $R_m$ & $n_m$ classes for $E_m$ & $r_m$ classes for $R_m$\\
+\midrule
+3 & $11,17,23,29$ & $11$ & 4 & 1\\
+5 & $7,13,17,19,23,29$ & $7,13,19$ & 6 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus if $\ell\mid N$ is prime and $\ell\equiv1\bmod m$, then
+\[
+                         \ell\in R_{8-m}\cup D\cup\{P\}.       \tag{2}
+\]
+A prime $\ell>5$ can divide $\Phi_m(p)$ only when $p$ has order $m$ modulo $\ell$, in particular only when $\ell\equiv1\bmod m$.
+
+\sub{The target}
+The Euler product for $\sigma(N)/N$ gives
+\[
+ \log2<\sum_{p\mid N}-\log(1-1/p)
+     \le \sum_{p\in E_3\cup E_5}1/p+\sum_{p\in D}1/p+2\cdot10^{-8}.  \tag{3}
+\]
+Indeed $1/P<10^{-8}$, and the remainder after $1/p$ in each logarithm is at most $1/(p(p-1))$. Summing over all integers above $10^8$ costs $10^{-8}$. All logarithms in the paper are natural.
+\normalsize
+
+\sect{03 \quad / \quad FINITE COMPUTATION}{The first interval}
+\small
+Set $X_0=1\,200\,000\,000\,000$. The following bounds include all the assigned primes below $X_0$:
+\[
+  \sum_{\substack{p\in E_3\cup E_5\\p<X_0}}\frac1p<0.05878,\qquad
+  \sum_{\substack{p\in R_m\\p<X_0}}\frac1p<s_m,\qquad
+                  (s_3,s_5)=(0.00547,0.01846).                 \tag{4}
+\]
+For each of the ten pairs $(m,r)$ in the $E_m$ column on page 2, enumerate integers $n=30j+r$ with $10^8<n<X_0$. For every prime $5<\ell\le10^7$ remove $n$ when
+\[
+                          n\Phi_m(n)\equiv0\bmod\ell .
+\]
+No assigned prime in the interval can be lost, by the lower bound on the prime divisors of $N$. The surviving integers need not divide $N$. Sum $\lceil10^{15}/n\rceil$ over the survivors, counting an integer in both assignments if it survives both. The accompanying \texttt{blocks.cpp} gives
+\begin{center}
+\begin{tabular}{@{}crr@{}}
+\toprule
+$m$ & $r$ & Upper numerator in units of $10^{-15}$\\
+\midrule
+3 &11&5\,469\,075\,975\,708\\
+3 &17&5\,470\,591\,752\,718\\
+3 &23&5\,468\,376\,726\,180\\
+3 &29&5\,467\,505\,030\,129\\
+\midrule
+5 &7 &6\,152\,485\,246\,564\\
+5 &13&6\,151\,110\,253\,234\\
+5 &17&6\,150\,749\,755\,582\\
+5 &19&6\,149\,667\,906\,899\\
+5 &23&6\,148\,936\,047\,164\\
+5 &29&6\,151\,028\,090\,128\\
+\midrule
+\multicolumn{2}{l}{Total} &58\,779\,526\,784\,306\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Reproducing the exclusions}
+For $\ell\equiv1\bmod m$ find $g=b^{(\ell-1)/m}\ne1$ modulo $\ell$ by trying successive $b$. The multiplicative group of the field is cyclic, so these trials succeed and the nonzero forbidden residues are $g,\ldots,g^{m-1}$. Otherwise there are none. In both cases also forbid zero. Each forbidden value $h$ gives the single progression $j\equiv(h-r)30^{-1}\bmod\ell$.
+
+The program uses blocks of $2^{22}$ indices. For each progression, it stores the first excluded position relative to the current block and advances by $\ell$ until reaching the next block. Subtracting the block length gives the new offset. The same count is used in the companion draft [C], which obtains size bounds without (H).
+\normalsize
+
+\sect{04 \quad / \quad ANALYTIC INPUT}{A smoothed estimate for characters}
+\small
+Let $W(y)=6y(1-y)$ for $0\le y\le1$ and zero elsewhere. Its Mellin transform is $h(s)=6/((s+1)(s+2))$ for $\Re s>-1$. Use the von Mangoldt function $\Lambda$.
+
+\result{\strong{Lemma 1.} Assume (H). For a Dirichlet character $\chi$ modulo $q\ge30$, $X\ge10^{12}$, and $\delta=1$ for principal characters and $0$ otherwise,
+\[
+ \left|\sum_{n\ge1}\Lambda(n)\chi(n)W(n/X)-\delta X\right|
+                \le 1.7\sqrt X\log q .                          \tag{5}
+\]}
+
+Let $\chi^*$ be the primitive inducing character, $d$ its conductor and $\epsilon\in\{0,1\}$ its parity. Write $L(s)=L(s,\chi^*)$, with $L=\zeta$ when $d=1$. By the standard completion and Hadamard product [L, Section 2],
+\[
+ H(s)=[s(s-1)]^\delta(d/\pi)^{s/2}\Gamma((s+\epsilon)/2)L(s)
+\]
+is entire of order one with zeros the nontrivial zeros $\rho=1/2+i\gamma$ of $L$. For $\Re s>1$, writing $\psi=\Gamma'/\Gamma$, we have
+\[
+ K(s):=\sum_\rho\Re\frac1{s-\rho}
+ =\Re\left(\delta\left(\frac1s+\frac1{s-1}\right)+
+ \frac12\log\frac d\pi+\frac12\psi\left(\frac{s+\epsilon}2\right)+\frac{L'}L(s)\right).
+\]
+Indeed on the critical line away from zeros $H'/H$ is purely imaginary by the functional equation. Each $1/(s-\rho)$ is also purely imaginary there by (H). Subtraction in the Hadamard logarithmic derivative proves the identity without requiring conjugate pairs for a single character.
+
+\sub{The absolute zero sum}
+By the arithmetic-geometric mean inequality,
+\[
+ |h(\rho)|\le\frac3{\gamma^2+9/4}+\frac3{\gamma^2+25/4}
+       =2\Re\frac1{2-\rho}+\frac65\Re\frac1{3-\rho}.
+\]
+For $r=2,3$ one has $|L'/L(r)|\le-\zeta'(r)/\zeta(r)<0.61,0.18$ respectively. To check both upper bounds sum $\log n/n^r$ through 4 with $\log2<0.7$, $\log3<1.1$, then bound the rest by its integral from 4. Lower-bound the denominator by its sum through 4 and the integral from 5. The resulting quotients are at most
+\[
+             \frac{709/720}{1169/720},\qquad
+             \frac{181/864}{51739/43200}.
+\]
+\normalsize
+
+\sect{05 \quad / \quad ANALYTIC INPUT}{Zeros and the contour shift}
+\small
+The digamma function increases on the positive real axis. The bounds
+\[
+ \psi(3/2)=2-\gamma_E-2\log2<0.07,\qquad \psi(2)=1-\gamma_E<0.45
+\]
+follow from $\gamma_E>\sum_{j=1}^{20}1/j-\log21>0.55$ and $\log2>0.69$. For $d>1$, using $\log\pi>1.14$, we get
+\[
+ K(2)\le\tfrac12\log d+0.075,\qquad K(3)\le\tfrac12\log d-0.165 .
+\]
+For $d=1$ the conductor, gamma and logarithmic derivative terms together are negative at both points, so $K(2)\le3/2$ and $K(3)\le5/6$. Thus in all cases
+\[
+            \sum_\rho|h(\rho)|\le2K(2)+\tfrac65K(3)
+                                 \le 1.6\log q .                 \tag{6}
+\]
+Here we used $4<1.6\log30$ for the zeta case.
+
+\sub{The primitive sum}
+Apply Mellin inversion to $-L'/L(s)$ on $\Re s=2$ with kernel $h(s)X^s$. The Euler series converges absolutely there and the kernel decays quadratically. Move the line to $\Re s=-1/2$ to get
+\[
+ \sum_n\Lambda(n)\chi^*(n) W(n/X)
+   =\delta X-\sum_\rho h(\rho)X^\rho
+                    -3{\bf1}_{d>1,\ \epsilon=0}+R ,
+\quad R=\frac1{2\pi i}\int_{(-1/2)}-\frac{L'}L(s)h(s)X^s\,\dd s.   \tag{7}
+\]
+We used $h(1)=1$. At zero a primitive even nonprincipal character gives a simple trivial zero, while $\zeta(0)=-1/2$.
+
+\sub{Horizontal segments}
+The formula for $K(2+iv)$, Stirling's formula and the Euler series give
+\[
+       \sum_\rho (1+(v-\gamma)^2)^{-1}\ll\log(d(2+|v|)).
+\]
+For each large integer $j$, choose $T\in[j,j+1]$ so that both $\pm T$ avoid zero ordinates by $\gg1/\log(d(j+2))$. This follows by deleting short intervals around the $O(\log(d(j+2)))$ relevant ordinates. For $v=\pm T$, subtract the Hadamard derivatives at $s=\sigma+iv$ and $2+iv$. Each difference term is $(2-\sigma)/((s-\rho)(2+iv-\rho))$. Terms with $|v-\gamma|\le1$ are individually $O(\log(d(j+2)))$, and all farther terms together satisfy that bound. Thus $L'/L(s)=O(\log^2(d(j+2)))$ uniformly from $\sigma=-1/2$ to 2. Quadratic decay gives vanishing horizontal integrals.
+\normalsize
+
+\sect{06 \quad / \quad ANALYTIC INPUT}{The remaining error terms}
+\small
+On the new line $s=-1/2+iv$ the functional equation gives
+\[
+ -\frac{L'}{L}(s)=\log(d/\pi)+\frac12\psi((s+\epsilon)/2)
+  +\frac12\psi((1-s+\epsilon)/2)+
+     \frac{L'}{L}(1-s,\overline{\chi^*}).
+\]
+The last term is bounded by $\sum_{n\ge2}\log(n)/n^{3/2}<5$, using the term at 2 and the integral from 2.
+
+\sub{Controlling both gamma terms}
+For $3/4\le\Re z\le5/4$ and $\Im z=\pm v/2$ we have
+\[
+               |\psi(z)|\le5+3\log(1+|v|).
+\]
+In the series $\psi(z)=-\gamma_E+\sum_{j\ge0}(1/(j+1)-1/(j+z))$, take $J=\lfloor|v|\rfloor$. Through $j=J$ the sum in modulus is at most $(7/3)(1+\log(J+1))$. The rest costs at most $(4/3)|z-1|/(J+1)\le4/3$. For the first gamma argument shift by one using $\psi(w)=\psi(w+1)-1/w$ at cost at most 4 before the factor $1/2$. It follows that
+\[
+               |L'/L(s)|\le\log d+14+3\log(1+|v|).
+\]
+Since $|h(s)|\le6/(1/4+v^2)$ and, by splitting at $|v|=1$,
+\[
+  \int_{\mathbb R}\frac{\log(1+|v|)}{1/4+v^2}\,\dd v
+                   \le2(4\log2+1+\log2)<9 ,
+\]
+we get $|R|\le(6\log d+120)/\sqrt X$.
+
+\sub{Returning to the character modulo $q$}
+The difference is supported on powers of primes $\ell\mid q$, $\ell\nmid d$. At each such prime use
+\[
+ (\log\ell)\sum_{1\le k\le\log X/\log\ell}6\ell^k/X
+                         \le6(\log\ell)\ell/(\ell-1)\le12\log\ell.
+\]
+The absolute difference costs at most $12\log q$. Combining this with (6) and (7), the error from the main term is at most
+\[
+        1.6\sqrt X\log q+3+12\log q+(6\log q+120)/\sqrt X
+                                  <1.7\sqrt X\log q .
+\]
+This proves Lemma 1, including the principal character. \hfill$\square$
+\normalsize
+
+\sect{07 \quad / \quad SIEVING PRIME INPUTS}{Character costs and the Selberg weights}
+\small
+Fix $m$ and let $\mathcal L_m=\{\ell>5:\ell\text{ prime},\ \ell\equiv1\bmod m\}$. For the actual sieve remove all primes dividing $N$, leaving $\mathcal L_m^*$. Each $p\in E_m$ avoids the $m-1$ elements of order $m$ at every remaining prime.
+
+For squarefree $d$ supported on $\mathcal L_m$ put
+\[
+ \rho(d)=(m-1)^{\omega(d)},\quad h_d=\rho(d)/\varphi(d),\quad
+ f(d)=\prod_{\ell\mid d}\frac{m-1}{\ell-m},\quad
+ G(z)=\sum_{d\le z}f(d),\quad A(z)=\sum_{d\le z}df(d).
+\]
+Include 1 and set $f=0$ off this support. Use stars for the same sums with support restricted to $\mathcal L_m^*$.
+
+\sub{Fourier coefficients on reduced residue classes}
+For $L=E_m$ or $R_m$ let $d_L=n_m$ or $r_m$, respectively, and let $J_L$ indicate the corresponding classes on page 2. Its character expansion modulo 30 has principal coefficient $d_L/8$. Its sum of absolute coefficients is $n_m/4$ in either case. Indeed, excluding 1 modulo $m$ gives coefficients $(m-2)/(m-1)$ at the principal character and $-1/(m-1)$ elsewhere. In the other prime modulus one allows either all units or just 1, both of cost 1. The factor at 2 also costs 1.
+
+Write $I_d(n)$ for the condition that $n$ has order $m$ at each $\ell\mid d$, with $I_1=1$. At a single prime the unnormalized sum of a character over the forbidden set is $m-1$ if trivial on the subgroup of order $m$, and $-1$ otherwise. The first case occurs for $1/m$ of the characters. Thus the absolute coefficient sum is $\eta=2(m-1)/m$. By the Chinese remainder theorem $J_L I_d$ has principal coefficient $d_L h_d/8$ and absolute sum $(n_m/4)\eta^{\omega(d)}$. All indicators are extended by zero at nonunits of their own moduli.
+
+\sub{A nonnegative majorant}
+Take $z\ge1$ and sum only over $d\le z$ on the restricted support. Set
+\[
+ \lambda_d=\frac{\mu(d)}{h_d G^*(z)}
+                      \sum_{\substack{j\le z\\d\mid j}}^{*}f(j).
+\]
+Here $\lambda_1=1$. For each prime $p\in L$, $J_L(p)(\sum_d\lambda_d I_d(p))^2=1$, and this expression is nonnegative at every integer.
+\normalsize
+
+\sect{08 \quad / \quad SIEVING PRIME INPUTS}{The main term and the quadratic error}
+\small
+Because $I_d I_e=I_{[d,e]}$, the main term after expanding the square uses the least common multiple. For $g=(d,e)$, $1/h_g=\sum_{r\mid g}1/f(r)$ by multiplication over primes. Consequently
+\[
+ \sum_{d,e}\lambda_d\lambda_e h_{[d,e]}=
+    \sum_r\frac1{f(r)}\left(\sum_{r\mid d}\lambda_d h_d\right)^2
+                    =\frac1{G^*(z)} .
+\]
+All three indices use the restricted support through $z$. The inner sum equals $\mu(r)f(r)/G^*(z)$, since $\sum_{r\mid d\mid j}\mu(d)$ vanishes for $j\ne r$.
+
+For $t=\log X\ge\log X_0$ put
+\[
+      S_L(t)=e^{-t}\sum_{\substack{p\in L\\p\ge X_0}}
+                             (\log p) W(pe^{-t}),\qquad
+      \log z=u=t/4-x .
+\]
+Multiply the majorant by $\Lambda(n)W(n/X)$ and sum over all integers $n\ge1$. Keeping other primes and higher powers can only increase the sum before expansion. After expansion apply (5) at $q=30[d,e]\le30z^2$ and use $\eta^{\omega([d,e])}\le\eta^{\omega(d)}\eta^{\omega(e)}$. This yields
+\[
+ S_L(t)\le\frac{d_L}{8G^*(z)}+
+ \frac{n_m}4\,1.7(2u+3.5)e^{-2x}\left(\frac{B^*(z)}z\right)^2,
+ \quad B^*(z)=\sum_d|\lambda_d|\eta^{\omega(d)} .               \tag{8}
+\]
+Here $\log30<3.5$ and $z^2/\sqrt X=e^{-2x}$.
+
+\sub{Bounding the absolute sum}
+Interchange the divisor sums to write
+\[
+ B^*(z)=\frac1{G^*(z)}\sum_{j\le z}^{*} f(j)
+                             \prod_{\ell\mid j}(1+2(\ell-1)/m).
+\]
+With $\theta=2/m$, the identity
+\[
+ (\theta vw+1-\theta)-(\theta v+1-\theta)(\theta w+1-\theta)
+              =\theta(1-\theta)(v-1)(w-1)
+\]
+bounds the product above by $\theta j+1-\theta\le j$. We obtain
+\[
+ \frac{B^*(z)}z\le\min\left(1,\ \frac{2A(z)}{mzG^*(z)}
+                                   +(1-2/m)e^{-u}\right).        \tag{9}
+\]
+The unrestricted $A$ suffices since its terms are nonnegative.
+\normalsize
+
+\sect{09 \quad / \quad COUPLING THE SIEVES}{Reciprocal weights and the cost of removing primes}
+\small
+Set $a=27.81<\log X_0$, define $S_L(t)=0$ below $\log X_0$, and put
+\[
+       g(t)=\frac1t+\frac5{6t^2}+\frac1{3t^3}
+                         \le\frac1t+\frac{0.85}{t^2}\qquad(t\ge a).
+\]
+There is an exact identity
+\[
+                 \int_a^\infty g(t)S_L(t)\,\dd t
+                           =\sum_{\substack{p\in L\\p\ge X_0}}\frac1p . \tag{10}
+\]
+Indeed for $b=\log p$ write $t=b+v$. The contribution of $p$ is $b/p$ times
+\[
+ \int_0^\infty 6(e^{-2v}-e^{-3v})g(b+v)\,\dd v=\frac1b .
+\]
+To see the last equality, use
+$g(w)=\int_0^\infty e^{-sw}(s+2)(s+3)\,\dd s/6$ and interchange the two nonnegative integrals. The $v$ integral cancels the quadratic polynomial.
+
+\sub{A partial integral also controls smaller primes}
+If $b\le U$ and the integral is stopped at $V\ge U+3$, the missed fraction of this prime's contribution is at most
+\[
+        6b\int_3^\infty e^{-2v}g(b+v)\,\dd v
+                \le3e^{-6}(1+0.85/a).
+\]
+Thus with $H_m(V)=\int_a^V g(t)S_{R_m}(t)\,\dd t$, for $V\ge\max(a,U+3)$,
+\[
+       \sum_{\substack{p\in R_m\\X_0\le p\le e^U}}1/p
+                                      \le1.009\,H_m(V).           \tag{11}
+\]
+
+\sub{Removing the primes of $N$}
+Omitting one prime $\ell$ reduces $G$ by a factor of at most $1+f(\ell)$, since the terms containing $\ell$ are $f(\ell)$ times a subsum of the others. As $\ell>10^8$, this gives
+\[
+ \frac1{G^*(z)}\le\frac1{G(z)}
+     \exp\left(1.000001(m-1)
+           \sum_{\substack{\ell\mid N,\ \ell\le z\\\ell\equiv1\bmod m}}
+                                                 \frac1\ell\right).      \tag{12}
+\]
+For $z\le e^U$ the sum in (12) is at most $s_{8-m}+1.009\,H_{8-m}(V)+0.005+10^{-8}$ by (1), (2), (4) and (11). It vanishes if $U\le18.4$.
+\normalsize
+
+\sect{10 \quad / \quad DENOMINATOR ESTIMATES}{Bounds for the unrestricted sums}
+\small
+For fixed $m$, set $F(u)=G(e^u)$, extended by zero for $u<0$. Put $c_3=0.327$, $c_5=0.290$.
+
+\result{\strong{Lemma 2.} For $u\ge4.95$, $F(u)\ge c_m(u+b_m)$. For $4.95\le u<64$ also $e^{-u}A(e^u)\le\alpha_m$. Use the following constants.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Range of $u$ & $b_3$ & $\alpha_3$ & $b_5$ & $\alpha_5$\\
+\midrule
+$[4.95,7)$ &2.133&0.374&2.139&0.353\\
+$[7,16)$ &2.215&0.339&2.454&0.322\\
+$[16,64)$ &2.265&0.410&2.519&0.372\\
+$[64,\infty)$ &2&---&2&---\\
+\bottomrule
+\end{tabular}
+\end{center}}
+
+\sub{The required estimates for primes}
+All prime sums in the proof of Lemma 2 run over $\mathcal L_m$. Direct enumeration in \texttt{grid.cpp} verifies
+\[
+ M(v)=\sum_{\ell\le e^v}\frac{(m-1)\log\ell}{\ell-1}
+       \ge v-\beta_m\quad(0\le v\le16),\quad
+                    (\beta_3,\beta_5)=(2.198,2.475).
+\]
+Check the left limit at every jump and the final endpoint. Write $\Theta(y)=(m-1)\theta(y;m,1)$, where $\theta$ sums the prime logarithms in the specified class. Theorem 2 of [R] and Theorem 1.2 with Table 1 of [B] give
+\[
+ |\Theta(y)-y|\le
+ \begin{cases}
+   10.36\sqrt y &e^{16}\le y\le10^{10},\\
+   0.003 y/\log y & y\ge10^{10}.
+ \end{cases}
+\]
+The upper coefficients for the unscaled progressions are $2.072$ in the first range and $0.0004015,0.0003716$ respectively in the second. By partial summation, the sum of $(m-1)\log\ell/\ell$ over $e^{16}<\ell\le e^v$ differs from $v-16$ by at most
+\[
+             4\cdot10.36 e^{-8}+0.003\log(v/16)
+                            <0.014+0.003\log(v/16).
+\]
+Each endpoint costs at most $10.36e^{-8}$ and the integral up to $10^{10}$ costs at most twice this. For either the weights of $M$ or $f(\ell)\log\ell$, the replacement costs at most $26\sum_{j>8\,886\,110}\log(j)/j^2<0.0001$. Hence both discrepancies are below $0.020$ through $v=64$.
+\normalsize
+
+\sect{11 \quad / \quad DENOMINATOR ESTIMATES}{The recurrence and its infinite continuation}
+\small
+Set $I(u)=\int_0^uF(s)\,\dd s$ for $u\ge0$. Write $F_{\neg\ell}$ for $F$ with terms divisible by $\ell$ omitted. Using $\log j=\sum_{\ell\mid j}\log\ell$ on the squarefree support and $I(u)=\sum_{j\le e^u}f(j)(u-\log j)$ gives
+\[
+ uF(u)=I(u)+\sum_\ell f(\ell)\log\ell\ F_{\neg\ell}(u-\log\ell). \tag{13}
+\]
+Since $F(v)=F_{\neg\ell}(v)+f(\ell)F_{\neg\ell}(v-\log\ell)$, we have
+\[
+ \frac{m-1}{\ell-1}F(v)\le f(\ell)F_{\neg\ell}(v)\le f(\ell)F(v).
+\]
+For $16\le u\le64$, the terms of (13) with $\ell>e^{16}$ are therefore within $0.020 F(u-16)$ of $I(u-16)$. Indeed sum the prime increment estimates of page 10 against the nonnegative coefficients $f(j)$, with upper limit $u-\log j$ for $j\le e^{u-16}$. The main terms give $I(u-16)$. For smaller primes repeatedly use the exact exclusion identity. Thus
+\[
+ \begin{split}
+ |uF(u)-I(u)-I(u-16)-J(u)|&\le0.020F(u-16),\\
+ J(u)&=\sum_{\ell\le e^{16}}\sum_{k\ge1}(-1)^{k+1}f(\ell)^k
+                                     \log\ell\,F(u-k\log\ell).
+ \end{split}                                                     \tag{14}
+\]
+
+\sub{Extending any verified value of the integral}
+For $u\ge64$ put $B=\beta_m+0.020$, $\kappa=0.003$. Page 10 implies $M(v)\ge v-B-\kappa\log(u/64)$ whenever $0\le v\le u$. Bound the entire prime sum in (13) from below by $\sum_{j\le e^u}f(j)M(u-\log j)$ to obtain
+\[
+               (u+B+\kappa\log(u/64))F(u)\ge 2I(u).
+\]
+Integrate the inequality for $I'/I$, valid almost everywhere. Since $1/(x+y)\ge 1/x-y/x^2$ for $x>0,y\ge0$ and $\int_{64}^\infty \log(v/64)\,\dd v/v^2=1/64$,
+\[
+ I(u)\ge I(64)\left(\frac{u+B}{64+B}\right)^2e^{-2\kappa/64},
+ \quad F(u)\ge0.9998\frac{2I(64)}{(64+B)^2}(u+B).
+\]
+In the last step use $\log(u/64)/(u+B)\le1/64$ and $(1-2\kappa/64)(1-\kappa/64)>0.9998$. The lower sums on page 12 give $I(64)\ge718.030,641.867$ respectively. Both coefficients are at least $c_m$ and $B>2$.
+\normalsize
+
+\sect{12 \quad / \quad DENOMINATOR ESTIMATES}{Integer enclosures on the finite interval}
+\small
+The program \texttt{grid.cpp} encloses $F$ at $u_i=i/K$, $K=128$, through 64. Denote the resulting endpoints by $L_i,U_i$, both zero for $i<0$. They use units of $10^{-14}$.
+
+\sub{Direct sums through 16}
+Sieve $f(j)$ through $8\,886\,110=\lfloor e^{16}\rfloor$ by multiplying each prime weight into its multiples, rounding outward in units of $10^{-16}$, and zeroing multiples of prime squares. At $j=1$ start at index zero. For other $j$ include the lower weight from $\lceil K(\log j)_{\hi}\rceil$ and the upper weight from $\lceil K(\log j)_{\lo}\rceil$.
+
+Logarithms use $10^{-16}$ units. For $j=2^e y$, $1\le y<2$, evaluate $e\log2+\log y$ by using for $1\le w\le2$
+\[
+ \log w=2\sum_{k=0}^{19}\frac{s^{2k+1}}{2k+1}+R,\qquad
+ s=\frac{w-1}{w+1},\qquad 0\le R\le\frac{2(1/3)^{41}}{41(1-1/9)}<10^{-16}.
+\]
+Compute downwards. The errors in $s$ and the stored square are at most one and two units. The odd powers have error at most four units by induction, since $1+4/9+2<4$. Adding $500(e+1)$ units to the lower logarithm covers the divisions, factor of two, series tails and errors from $\log2$.
+
+\sub{Later grid points}
+For the shift $k\log\ell$ in (14) use $L_{i-\lceil Kk(\log\ell)_{\hi}\rceil}$ and $U_{i-\lfloor Kk(\log\ell)_{\lo}\rfloor}$ by monotonicity, exchanging endpoints on negative terms. Enclose the positive magnitudes $\log\ell\, f(\ell)^k$ by successive outward rounding. Take left and right rectangular sums for the integrals and use $0.020 U_{i-16K}$ for the error. The right sum for $I(u_i)$ has a final term $F(u_i)/K$ which moves to the left. After multiplication by $K$ the lower divisor is $i$ and the upper divisor $i-1$.
+
+\sub{Checking the two bounds}
+Set $J_0(v)=e^{-v}\int_0^v e^s F(s)\,\dd s$. Then $J_0$ is nondecreasing, $J_0\le F$ and $e^{-v}A(e^v)=F(v)-J_0(v)$. Starting at $V_0=0$, round $V_{i+1}=(KV_i+L_i)/(K+1)$ down. This bounds $J_0(u_{i+1})$ below since $1-e^{-1/K}\ge1/(K+1)$. From $i=4K+121$ through $64K-1$ check $L_i\ge c_m(u_{i+1}+b_m)$ and $U_{i+1}-V_i\le\alpha_m$ with the row at $u_i$. This covers $4.95$ and proves Lemma 2 with page 11. \hfill$\square$
+\normalsize
+
+\sect{13 \quad / \quad INDUCTION}{Combining the two sieves on a finite mesh}
+\small
+Start at $a=27.81$. Multiply by $1.001$ and round down to a multiple of $10^{-6}$ at each step, stopping exactly at $70$, $256$, $T=2\,000\,000$ in turn before continuing. For a cell $[t,v]$ choose $x$ using the left endpoint as follows.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Left endpoint & $m=3$ & $m=5$\\
+\midrule
+$[a,70)$ &1.85&1.35\\
+$[70,256)$ &2.40&1.90\\
+$[256,T)$ &$8+\lfloor\log_2(t/256)\rfloor$ & $8+\lfloor\log_2(t/256)\rfloor$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Throughout the cell the log of the sieve limit lies between $u=t/4-x$ and $U=v/4-x$. The script \texttt{proof.py} checks $u\ge4.95$ and $2U+3.5<t$. For each $m$ maintain upper bounds $\widehat H_m$ for $H_m$ on page 9, starting at zero.
+
+\sub{An induction on the left endpoints}
+If $U\le18.4$ use $y=0$. Otherwise take the first mesh point $V$ at least $U+3$, or $a$ if $U+3<a$. The checker verifies $V\le t$ every time. Set
+\[
+ y=1.010(m-1)\big(s_{8-m}+0.005+10^{-8}+\widehat H_{8-m}(V)\big).
+\]
+By page 9 and $1.009\cdot1.000001<1.010$, this bounds the exponent in (12). The data used here are available before starting either calculation for this cell.
+
+For $t<256$ take $b=b_m$ from the row of Lemma 2 at $u$, and $\alpha$ the largest $\alpha_m$ in any row meeting $[u,U]$. The shifts increase through these rows and $U<64$. For $t\ge256$ take $b=2$ throughout. Define
+\[
+  Q=\frac{1+y+y^2/2+y^3/6+y^4/24+y^5/(120(1-y/6))}
+          {c_m(u+b)} .
+\]
+Since $0\le y<0.5$ is checked, the numerator bounds $e^y$ from above by a geometric estimate on the Taylor tail. Thus $Q$ bounds $1/G^*(z)$ throughout the cell. In (9) use $B=1$ as a bound for $B^*(z)/z$ if $t\ge256$. Otherwise use
+\[
+ B=(2/m)\alpha Q+(1-2/m)h,\qquad h=0.0071,\ 0.001,\ 0.000001
+\]
+according to the first three ranges of $u$ in Lemma 2. Each $h$ bounds $e^{-u}$ from above.
+\normalsize
+
+\sect{14 \quad / \quad THE FINAL COMPARISON}{An upper bound below the required sum}
+\small
+For each $L=E_m,R_m$, add to the cumulative bound on $\int_a^v g(t)S_L(t)\,\dd t$ the following increment, using (8) and the bounds on page 13:
+\[
+ (v-t)(1/t+0.85/t^2)
+      \left(\frac{d_L}8 Q+\frac{n_m}4\,1.7(2U+3.5)e^{-2x}B^2\right).
+\]
+Here $t$ is the left endpoint. For $R_m$ this updates $\widehat H_m$. Use the reciprocal of the degree-45 Taylor polynomial for $\exp(2x)$ as an upper bound for $e^{-2x}$. Round this reciprocal and the entire increment upwards in units of $10^{-14}$. By induction the cumulative quantities remain valid bounds. The 11,190 cells give
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Quantity bounded above & $m=3$ & $m=5$\\
+\midrule
+$\int_a^Tg(t)S_{E_m}(t)\,\dd t$ &0.24188948025275&0.38360565910787\\
+$H_m(T)$ &0.06396396504552&0.19545106830298\\
+Maximum $y$ &0.442180&0.300699\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{The unbounded interval}
+For $t\ge T$ take $z=e^{0.225t}$. Since $\sum_{p\mid N}\log(1+1/p)\le\log2$, the inequality $\log(1+1/p)\ge1/(p+1)$ gives $\sum_{p\mid N}1/p<0.7$. The factor in (12) is then below $e^{2.80001}<17$. By Lemma 2, (8) and $B^*(z)/z\le1$, the two full integrals above $T$ together cost at most
+\[
+ \sum_{m=3,5}\frac{17 n_m}{8\cdot0.225c_m}
+       \left(\frac1T+\frac{0.85}{2T^2}\right)
+        +60e^{-0.05T}<0.000155465469 .
+\]
+Indeed $x=0.025t$, and the two error terms after multiplication by $g(t)$ sum to at most $3e^{-0.05t}$. The script replaces their integral by $10^{-10}$.
+
+\sub{Contradiction}
+Use the full integrals for the assigned primes above $X_0$ by (10), the early sums by (4), and (1) for the remaining ordinary primes. Then (3) gives
+\[
+ \begin{split}
+ 0.69314<\log2
+ &<0.005+0.05878+0.24188948025275+0.38360565910787\\
+ &\hspace{19mm} +0.000155465469+2\cdot10^{-8}<0.68944 .
+ \end{split}
+\]
+This is impossible and proves the theorem subject to (H). \hfill$\square$
+\normalsize
+
+\sect{15 \quad / \quad VERIFICATION}{Reproducing the numerical proof}
+\small
+All files are included in the accompanying archive. Use a C++17 compiler with signed 128-bit integers, Python 3 and pdfLaTeX. Leave assertions enabled. From the extracted directory run
+\begin{verbatim}
+g++ -O3 -std=c++17 -fopenmp blocks.cpp -o blocks
+./blocks > fresh-blocks.txt
+diff -u blocks.txt fresh-blocks.txt
+g++ -O3 -std=c++17 -ftrapv grid.cpp -o grid
+./grid > fresh-grid.txt
+diff -u grid.txt fresh-grid.txt
+python3 proof.py > fresh-proof.txt
+diff -u proof.txt fresh-proof.txt
+pdflatex -halt-on-error Sixth.tex
+pdflatex -halt-on-error Sixth.tex
+\end{verbatim}
+
+\sub{What each check establishes}
+\texttt{blocks.cpp} is the longest computation. OpenMP distributes independent progressions and can be omitted for serial execution. Every block offset plus the largest prime step fits in 32 bits. Products in the modular arithmetic fit in unsigned 64 bits. Even before the exclusions the total scaled weight is bounded by $10(X_0/30+1)(10^7+1)<2^{64}$.
+
+\texttt{grid.cpp} checks the prime-sum constant, each shift and moment bound in Lemma 2, and the coefficient for the infinite interval on page 11. Stored grid values use signed 64-bit integers. Accumulated products and the two recurrence numerators use signed 128-bit integers. The program checks positivity and size before converting the latter quotients. An additional run used GCC with \texttt{-fsanitize=undefined -fno-sanitize-recover}.
+
+\texttt{proof.py} reads \texttt{blocks.txt} and uses the constants from the grid, which are also printed for comparison. Cell endpoints, Taylor bounds, and rounding use rational arithmetic. To bound $\exp(r)$ from above for $r\ge0$ after degree $k$ use the next term divided by $1-r/(k+2)$ as a remainder bound, with $r<k+2$. Thus every comparison in the mesh is independent of floating point.
+
+\sub{Dependence on earlier results}
+The inequality for the least prime from [F] is needed only to deduce that $D$ is nonempty in all cases. We have not rerun their factor chains. The other external numerical inputs are estimates for primes in progressions [R, B]. The accompanying programs do not check (H) or formally verify the analytic argument.
+\normalsize
+
+\sect{16 \quad / \quad SOURCES}{Context and scope}
+\small
+\sub{The restricted family}
+\refitem{[F]}{https://mathdept.byu.edu/~pace/OPNSieves_web.pdf}{S. Adam Fletcher, Pace P. Nielsen and Pascal Ochem, \emph{Sieve methods for odd perfect numbers}.} The Main Theorem gives the lower bound $10^8$ under precisely the condition $D=\varnothing$.
+\refitem{[A]}{https://hexagonmath.org/pdf/2612.00265v3}{\emph{A polynomial bound for the least prime factor of odd perfect numbers with restricted exponents}.} Project coordinated by Floris Alderliefste, Hexagon 2612.00265v3 (2026). The treatment of exclusions beyond the least prime and the differential inequality for sieve sums motivated (12)--(14). For the family with $D=\varnothing$ that paper gives the upper bound $e^{58}$ without (H).
+\refitem{[C]}{https://github.com/jacobalansussman/mathslop/blob/b6b6125f097c30869304b9fd1ec300a339de6936/papers/odd-perfect-numbers/05-Harmonic/Census.pdf}{Jacob Sussman, \emph{Prime counts for odd perfect numbers with restricted exponents}, companion draft (2026).} Page 3 of the present draft repeats the finite input. Here the sieve uses the von Mangoldt weight, a different denominator and the two partial integrals in (11).
+
+\sub{Analytic references}
+\refitem{[R]}{https://ramare-olivier.github.io/Maths/rumely.pdf}{Olivier Ramar\'e and Robert Rumely, \emph{Primes in arithmetic progressions}.} Mathematics of Computation 65 (1996), 397--425. Theorems 2 and 5.2.1.
+\refitem{[B]}{https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf}{Michael A. Bennett, Greg Martin, Kevin O'Bryant and Andrew Rechnitzer, \emph{Explicit bounds for primes in arithmetic progressions}.} Illinois Journal of Mathematics 62 (2018), 427--532. Theorem 1.2 and Table 1.
+\refitem{[L]}{https://arxiv.org/abs/1309.3595}{Youness Lamzouri, Xiannan Li and Kannan Soundararajan, \emph{Conditional bounds for the least quadratic non-residue and related problems}.} Section 2, equations (2.1)--(2.4), for the standard completed functions.
+
+\sub{The precise zero hypothesis}
+The new external input used on pages 4--6 is that every nontrivial zero of $\zeta$ and of every primitive Dirichlet $L$-function has real part $1/2$. See the \href{https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}{account by Michael Rubinstein of the Alp\"oge--Claude proof} and \href{https://math.mit.edu/~drew/shortgrh/}{Andrew Sutherland's verification files for the shorter formal proof}, reporting independent checks for the source at \href{https://github.com/lsernau/grh-lean/tree/72fead10}{commit 72fead10}. This draft takes that statement as an external input. No independent replay of that development or formalization of the present theorem is claimed.
+
+\sub{What remains}
+For example, exponents 6 and 10 can contribute to $D$. The estimate only gives a lower bound for the combined contribution from these and all other unassigned exponents when the least prime is large. It offers no general upper bound on that contribution, or an exclusion of small prime factors for arbitrary $D$.
+\normalsize
+\end{document}

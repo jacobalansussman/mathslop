@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [An exponent obstruction for odd perfect numbers](Sixth.pdf) · PDF · 29 December 2026. Proof draft under Dirichlet GRH. A pair of prime sieves would exclude the mixed 3 and 5 family with unrestricted exponents. This leaves the general question open. [Source and finite checks](source/Sixth-source/)
 - [Prime counts for odd perfect numbers with restricted exponents](Census.pdf) · PDF · 29 December 2026. A finite sieve and an explicit large sieve give necessary conditions for the mixed 3 and 5 family, with additional bounds when no sixth power of a prime divides the number. The proof uses no GRH assumption. [Source and finite checks](source/Census-source/)
 - [Returning divisors of square and fourth powers](Angles.pdf) · PDF · 29 December 2026. A congruence modulo the square of a prime limits simultaneous returns. A quadratic form and the Eisenstein integers control cycles of square divisor sums. The results are unconditional and partial. [Source and finite checks](source/Angles-source/)
 - [Concentration in divisor sums of odd integers](Transfers.pdf) · PDF · 29 December 2026. Assuming truncated Vojta, the combined log contribution of all Fermat primes vanishes as a fraction of log size along any sequence of odd perfect numbers tending to infinity. See also the joint prime-power bound and the separation of two divisibility paths. [Source and finite checks](source/Transfers-source/)
@@ -69,3 +70,4 @@ Each ZIP keeps the original working layout, including the data and logs used by 
 - [Transfers-source.zip](Transfers-source.zip) · [Browse source](source/Transfers-source/)
 - [Angles-source.zip](Angles-source.zip) · [Browse source](source/Angles-source/)
 - [Census-source.zip](Census-source.zip) · [Browse source](source/Census-source/)
+- [Sixth-source.zip](Sixth-source.zip) · [Browse source](source/Sixth-source/)

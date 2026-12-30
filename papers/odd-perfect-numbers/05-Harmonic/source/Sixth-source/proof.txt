@@ -1,0 +1,4 @@
+cells 11190 typed units 6396396504552 19545106830298
+max exponents (up /1e6) 442180 300699
+full units [24188948025275, 38360565910787] tail units 15546546867 total units 68943060482929
+All rational checks passed
