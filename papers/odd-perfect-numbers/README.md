@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Squarefree orders for the other suppliers of a large prime](05-Harmonic/Offsets.md) Under (F) and the polynomial path inputs, a largest prime receiving a growing row admits only squarefree orders for its other suppliers. Includes the split case.
 - [Two odd primes in the order of a large target](05-Harmonic/TwoOrders.md) Under the same conditional inputs as OrderTransfer, the order for a large largest target requires three distinct odd primes unless a specific split case occurs.
 - [When a growing exponent shares a large prime](05-Harmonic/OrderTransfer.md) Conditional on (F) and earlier chain and integral-element results. Restrictions on two successive generations of suppliers to a large prime, including the split prime-power case.
 - [Small gaps between primes in a divisor sum](05-Harmonic/Gaps.md) uses prime differences and a rescaling of the divisor sum equations to bound the largest prime from below. Section 8 treats mixed squares and the diagonal box discrepancy.
