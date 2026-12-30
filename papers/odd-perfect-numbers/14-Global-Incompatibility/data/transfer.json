@@ -1,0 +1,702 @@
+{
+ "masks": [
+  [
+   [
+    "U"
+   ],
+   [
+    "D"
+   ]
+  ],
+  [
+   [
+    "UD",
+    "UU"
+   ],
+   [
+    "DD",
+    "UD"
+   ]
+  ],
+  [
+   [
+    "UDD",
+    "UDU",
+    "UUD"
+   ],
+   [
+    "DDD",
+    "DUD",
+    "UDD",
+    "UUD"
+   ]
+  ]
+ ],
+ "tests": [
+  {
+   "0": {
+    "bypassed": 0,
+    "dimension": 7,
+    "queries": 106,
+    "witnesses": [
+     "UDUDUD",
+     "UDUDUUUUD",
+     null
+    ]
+   },
+   "1": {
+    "bypassed": 17,
+    "dimension": 7,
+    "queries": 89,
+    "witnesses": [
+     "UDUDUD",
+     "UDUDUUUUD",
+     null
+    ]
+   },
+   "2": {
+    "bypassed": 17,
+    "dimension": 7,
+    "queries": 89,
+    "witnesses": [
+     "UDUDUD",
+     "UDUDUUUUD",
+     null
+    ]
+   },
+   "3": {
+    "bypassed": 21,
+    "dimension": 7,
+    "queries": 85,
+    "witnesses": [
+     "UDUDUD",
+     "UDUDUUUUD",
+     null
+    ]
+   },
+   "cold": {
+    "queries": 106,
+    "witnesses": [
+     "UDUDUD",
+     "UDUDUUUUD",
+     null
+    ]
+   },
+   "nodes": [
+    103,
+    109,
+    139,
+    181,
+    499,
+    571,
+    3571
+   ],
+   "reversed": false,
+   "root": 103
+  },
+  {
+   "0": {
+    "bypassed": 0,
+    "dimension": 7,
+    "queries": 95,
+    "witnesses": [
+     "DUDUDU",
+     "DUDUDUUU",
+     null
+    ]
+   },
+   "1": {
+    "bypassed": 0,
+    "dimension": 7,
+    "queries": 95,
+    "witnesses": [
+     "DUDUDU",
+     "DUDUDUUU",
+     null
+    ]
+   },
+   "2": {
+    "bypassed": 0,
+    "dimension": 7,
+    "queries": 95,
+    "witnesses": [
+     "DUDUDU",
+     "DUDUDUUU",
+     null
+    ]
+   },
+   "3": {
+    "bypassed": 0,
+    "dimension": 7,
+    "queries": 95,
+    "witnesses": [
+     "DUDUDU",
+     "DUDUDUUU",
+     null
+    ]
+   },
+   "cold": {
+    "queries": 95,
+    "witnesses": [
+     "DUDUDU",
+     "DUDUDUUU",
+     null
+    ]
+   },
+   "nodes": [
+    103,
+    109,
+    139,
+    181,
+    499,
+    571,
+    3571
+   ],
+   "reversed": true,
+   "root": 3571
+  },
+  {
+   "0": {
+    "bypassed": 0,
+    "dimension": 8,
+    "queries": 130,
+    "witnesses": [
+     "UDUDDD",
+     "UDUUUUUDDD",
+     null
+    ]
+   },
+   "1": {
+    "bypassed": 18,
+    "dimension": 8,
+    "queries": 112,
+    "witnesses": [
+     "UDUDDD",
+     "UDUUUUUDDD",
+     null
+    ]
+   },
+   "2": {
+    "bypassed": 18,
+    "dimension": 8,
+    "queries": 112,
+    "witnesses": [
+     "UDUDDD",
+     "UDUUUUUDDD",
+     null
+    ]
+   },
+   "3": {
+    "bypassed": 22,
+    "dimension": 8,
+    "queries": 108,
+    "witnesses": [
+     "UDUDDD",
+     "UDUUUUUDDD",
+     null
+    ]
+   },
+   "cold": {
+    "queries": 130,
+    "witnesses": [
+     "UDUDDD",
+     "UDUUUUUDDD",
+     null
+    ]
+   },
+   "nodes": [
+    7,
+    19,
+    31,
+    127,
+    139,
+    181,
+    313,
+    331,
+    499,
+    5419
+   ],
+   "reversed": false,
+   "root": 7
+  },
+  {
+   "0": {
+    "bypassed": 0,
+    "dimension": 8,
+    "queries": 102,
+    "witnesses": [
+     "DDDUDU",
+     "DDDUDUUU",
+     null
+    ]
+   },
+   "1": {
+    "bypassed": 0,
+    "dimension": 8,
+    "queries": 102,
+    "witnesses": [
+     "DDDUDU",
+     "DDDUDUUU",
+     null
+    ]
+   },
+   "2": {
+    "bypassed": 0,
+    "dimension": 8,
+    "queries": 102,
+    "witnesses": [
+     "DDDUDU",
+     "DDDUDUUU",
+     null
+    ]
+   },
+   "3": {
+    "bypassed": 0,
+    "dimension": 8,
+    "queries": 102,
+    "witnesses": [
+     "DDDUDU",
+     "DDDUDUUU",
+     null
+    ]
+   },
+   "cold": {
+    "queries": 102,
+    "witnesses": [
+     "DDDUDU",
+     "DDDUDUUU",
+     null
+    ]
+   },
+   "nodes": [
+    7,
+    19,
+    31,
+    127,
+    139,
+    181,
+    313,
+    331,
+    499,
+    5419
+   ],
+   "reversed": true,
+   "root": 5419
+  },
+  {
+   "0": {
+    "bypassed": 0,
+    "dimension": 6,
+    "queries": 49,
+    "witnesses": [
+     "UDUDDD",
+     null
+    ]
+   },
+   "1": {
+    "bypassed": 12,
+    "dimension": 6,
+    "queries": 37,
+    "witnesses": [
+     "UDUDDD",
+     null
+    ]
+   },
+   "2": {
+    "bypassed": 12,
+    "dimension": 6,
+    "queries": 37,
+    "witnesses": [
+     "UDUDDD",
+     null
+    ]
+   },
+   "3": {
+    "bypassed": 0,
+    "dimension": 6,
+    "queries": 77,
+    "witnesses": [
+     "UDUDDD",
+     "UUUDDD",
+     null
+    ]
+   },
+   "cold": {
+    "queries": 49,
+    "witnesses": [
+     "UDUDDD",
+     null
+    ]
+   },
+   "nodes": [
+    7,
+    19,
+    31,
+    37,
+    127,
+    331,
+    1009,
+    5419
+   ],
+   "reversed": false,
+   "root": 7
+  },
+  {
+   "0": {
+    "bypassed": 0,
+    "dimension": 6,
+    "queries": 49,
+    "witnesses": [
+     "DDDUDU",
+     null
+    ]
+   },
+   "1": {
+    "bypassed": 0,
+    "dimension": 6,
+    "queries": 49,
+    "witnesses": [
+     "DDDUDU",
+     null
+    ]
+   },
+   "2": {
+    "bypassed": 0,
+    "dimension": 6,
+    "queries": 49,
+    "witnesses": [
+     "DDDUDU",
+     null
+    ]
+   },
+   "3": {
+    "bypassed": 0,
+    "dimension": 6,
+    "queries": 49,
+    "witnesses": [
+     "DDDUDU",
+     null
+    ]
+   },
+   "cold": {
+    "queries": 49,
+    "witnesses": [
+     "DDDUDU",
+     null
+    ]
+   },
+   "nodes": [
+    7,
+    19,
+    31,
+    37,
+    127,
+    331,
+    1009,
+    5419
+   ],
+   "reversed": true,
+   "root": 5419
+  },
+  {
+   "0": {
+    "bypassed": 0,
+    "dimension": 9,
+    "queries": 134,
+    "witnesses": [
+     "UDUUUDDD",
+     "UUDUUUDDD",
+     null
+    ]
+   },
+   "1": {
+    "bypassed": 21,
+    "dimension": 9,
+    "queries": 113,
+    "witnesses": [
+     "UDUUUDDD",
+     "UUDUUUDDD",
+     null
+    ]
+   },
+   "2": {
+    "bypassed": 21,
+    "dimension": 9,
+    "queries": 113,
+    "witnesses": [
+     "UDUUUDDD",
+     "UUDUUUDDD",
+     null
+    ]
+   },
+   "3": {
+    "bypassed": 29,
+    "dimension": 9,
+    "queries": 105,
+    "witnesses": [
+     "UDUUUDDD",
+     "UUDUUUDDD",
+     null
+    ]
+   },
+   "cold": {
+    "queries": 134,
+    "witnesses": [
+     "UDUUUDDD",
+     "UUDUUUDDD",
+     null
+    ]
+   },
+   "nodes": [
+    7,
+    19,
+    109,
+    127,
+    139,
+    181,
+    313,
+    499,
+    5419
+   ],
+   "reversed": false,
+   "root": 7
+  },
+  {
+   "0": {
+    "bypassed": 0,
+    "dimension": 9,
+    "queries": 169,
+    "witnesses": [
+     "DDDUDUUU",
+     "DDDUUUUDUUU",
+     null
+    ]
+   },
+   "1": {
+    "bypassed": 0,
+    "dimension": 9,
+    "queries": 169,
+    "witnesses": [
+     "DDDUDUUU",
+     "DDDUUUUDUUU",
+     null
+    ]
+   },
+   "2": {
+    "bypassed": 0,
+    "dimension": 9,
+    "queries": 169,
+    "witnesses": [
+     "DDDUDUUU",
+     "DDDUUUUDUUU",
+     null
+    ]
+   },
+   "3": {
+    "bypassed": 0,
+    "dimension": 9,
+    "queries": 169,
+    "witnesses": [
+     "DDDUDUUU",
+     "DDDUUUUDUUU",
+     null
+    ]
+   },
+   "cold": {
+    "queries": 169,
+    "witnesses": [
+     "DDDUDUUU",
+     "DDDUUUUDUUU",
+     null
+    ]
+   },
+   "nodes": [
+    7,
+    19,
+    109,
+    127,
+    139,
+    181,
+    313,
+    499,
+    5419
+   ],
+   "reversed": true,
+   "root": 5419
+  },
+  {
+   "0": {
+    "bypassed": 0,
+    "dimension": 8,
+    "queries": 102,
+    "witnesses": [
+     "UUUDDD",
+     "UDUUUDDD",
+     null
+    ]
+   },
+   "1": {
+    "bypassed": 17,
+    "dimension": 8,
+    "queries": 85,
+    "witnesses": [
+     "UUUDDD",
+     "UDUUUDDD",
+     null
+    ]
+   },
+   "2": {
+    "bypassed": 17,
+    "dimension": 8,
+    "queries": 85,
+    "witnesses": [
+     "UUUDDD",
+     "UDUUUDDD",
+     null
+    ]
+   },
+   "3": {
+    "bypassed": 0,
+    "dimension": 8,
+    "queries": 102,
+    "witnesses": [
+     "UUUDDD",
+     "UDUUUDDD",
+     null
+    ]
+   },
+   "cold": {
+    "queries": 102,
+    "witnesses": [
+     "UUUDDD",
+     "UDUUUDDD",
+     null
+    ]
+   },
+   "nodes": [
+    7,
+    19,
+    37,
+    127,
+    139,
+    181,
+    313,
+    499,
+    1009,
+    5419
+   ],
+   "reversed": false,
+   "root": 7
+  },
+  {
+   "0": {
+    "bypassed": 0,
+    "dimension": 8,
+    "queries": 123,
+    "witnesses": [
+     "DDDUUU",
+     "DDDUDUDUUU",
+     null
+    ]
+   },
+   "1": {
+    "bypassed": 0,
+    "dimension": 8,
+    "queries": 123,
+    "witnesses": [
+     "DDDUUU",
+     "DDDUDUDUUU",
+     null
+    ]
+   },
+   "2": {
+    "bypassed": 0,
+    "dimension": 8,
+    "queries": 123,
+    "witnesses": [
+     "DDDUUU",
+     "DDDUDUDUUU",
+     null
+    ]
+   },
+   "3": {
+    "bypassed": 0,
+    "dimension": 8,
+    "queries": 123,
+    "witnesses": [
+     "DDDUUU",
+     "DDDUDUDUUU",
+     null
+    ]
+   },
+   "cold": {
+    "queries": 123,
+    "witnesses": [
+     "DDDUUU",
+     "DDDUDUDUUU",
+     null
+    ]
+   },
+   "nodes": [
+    7,
+    19,
+    37,
+    127,
+    139,
+    181,
+    313,
+    499,
+    1009,
+    5419
+   ],
+   "reversed": true,
+   "root": 5419
+  }
+ ],
+ "totals": {
+  "False": {
+   "0": [
+    521,
+    14
+   ],
+   "1": [
+    436,
+    14
+   ],
+   "2": [
+    436,
+    14
+   ],
+   "3": [
+    477,
+    15
+   ],
+   "cold": [
+    521,
+    14
+   ]
+  },
+  "True": {
+   "0": [
+    538,
+    14
+   ],
+   "1": [
+    538,
+    14
+   ],
+   "2": [
+    538,
+    14
+   ],
+   "3": [
+    538,
+    14
+   ],
+   "cold": [
+    538,
+    14
+   ]
+  }
+ }
+}

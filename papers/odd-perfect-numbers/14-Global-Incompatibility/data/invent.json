@@ -1,0 +1,1364 @@
+{
+ "arithmetic_controls": 154,
+ "failures_before_correction": 24,
+ "flat_degree_three": {
+  "first_failure": null,
+  "reduce": "sum",
+  "sign": 1,
+  "term": [
+   "a",
+   "l",
+   "f"
+  ]
+ },
+ "larger_tables": 500,
+ "no_promotion_successes": 0,
+ "search": [
+  [
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "a"
+    ]
+   },
+   {
+    "first_failure": 1,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "a",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "a",
+     "l"
+    ]
+   },
+   {
+    "first_failure": null,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "a",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 1,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "l",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "l",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "l",
+     "l"
+    ]
+   }
+  ],
+  [
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "a",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "a",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "a",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "l",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "l",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "l",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "f",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "f",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "f",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "f",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "f",
+     "h"
+    ]
+   },
+   {
+    "first_failure": null,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "f",
+     "h"
+    ]
+   }
+  ],
+  [
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "a",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "a",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "a",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "a",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "a",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "a",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "a",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "a",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "a",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "a",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "a",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "a",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "a",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "a",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "a",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "a",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "a",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "a",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "a",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "a",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "a",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "a",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "a",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "a",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "l",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "l",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "l",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "l",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "l",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "l",
+     "l"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "l",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "l",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "l",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "l",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "l",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "l",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "l",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "l",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "l",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "l",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "l",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "l",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "l",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "l",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "l",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "l",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "l",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "l",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "h",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "h",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "h",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "h",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "h",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "h",
+     "h"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "h",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "h",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "h",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "h",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "h",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "h",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "h",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "h",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "h",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "h",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "h",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "h",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "s",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "s",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "s",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "s",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "s",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "s",
+     "s"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "s",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "s",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "s",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "s",
+     "f"
+    ]
+   },
+   {
+    "first_failure": null,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "s",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "s",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": 1,
+    "term": [
+     "f",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "min",
+    "sign": -1,
+    "term": [
+     "f",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": 1,
+    "term": [
+     "f",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "max",
+    "sign": -1,
+    "term": [
+     "f",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": 1,
+    "term": [
+     "f",
+     "f"
+    ]
+   },
+   {
+    "first_failure": 0,
+    "reduce": "sum",
+    "sign": -1,
+    "term": [
+     "f",
+     "f"
+    ]
+   }
+  ]
+ ],
+ "winners": [
+  {
+   "first_failure": null,
+   "reduce": "sum",
+   "sign": 1,
+   "term": [
+    "a",
+    "l"
+   ]
+  },
+  {
+   "first_failure": null,
+   "reduce": "sum",
+   "sign": 1,
+   "term": [
+    "f",
+    "h"
+   ]
+  },
+  {
+   "first_failure": null,
+   "reduce": "sum",
+   "sign": 1,
+   "term": [
+    "s",
+    "f"
+   ]
+  }
+ ]
+}

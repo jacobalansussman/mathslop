@@ -1,0 +1,36 @@
+{
+ "deterministic_sets": 78,
+ "euler": {
+  "closed": 0,
+  "limit": 100000,
+  "longest_ordinary_prefix": 1,
+  "odd_products": 49999,
+  "outcomes": {
+   "initial_size": 2,
+   "not_odd_square": 6402,
+   "overlap": 6,
+   "wrong_two_valuation": 43589
+  }
+ },
+ "flows": 20,
+ "periods": {
+  "1": 7,
+  "2": 3,
+  "3": 2,
+  "4": 3,
+  "5": 1,
+  "6": 2,
+  "7": 1,
+  "8": 1
+ },
+ "proper_subsets": 1916,
+ "steps": 16,
+ "tests": 30656,
+ "three_cycle": {
+  "first": {
+   "1": "6/11",
+   "2": "5/11"
+  },
+  "ordinary_step_three": "1"
+ }
+}
