@@ -1,0 +1,479 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={Prime counts for odd perfect numbers with restricted exponents}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[1]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ph}{\Phi}
+\newcommand{\wo}{\omega}
+\newcommand{\mf}{\mathcal F}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\sm}{\mathcal S}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\un}{\mathcal U}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\dd}{\mathrm d}
+\phantomsection\pdfbookmark[1]{Results}{start}
+\capline{01 \quad / \quad COMPUTATIONAL NUMBER THEORY}
+{\fontsize{24.88}{28}\selectfont\bfseries\sffamily\color{ink}Prime counts for odd perfect numbers\\[1pt]with restricted exponents\par}
+\vspace{5pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted draft for review\par}
+\vspace{7pt}
+Suppose $\sigma(N)=2N$ with $N$ odd. Write $P$ for the special prime, the unique prime with odd exponent. Call the other primes dividing $N$ ordinary and write $a_p=v_p(N)$. We use the family
+\[
+   \mf=\{N:\ \gcd(a_p+1,15)>1\text{ for every ordinary }p\}
+\]
+among odd perfect numbers. It includes every sixth-power-free example. The first result permits arbitrarily large exponents.
+
+\result{\strong{Theorem 1.} For $N\in\mf$, more than $10^{28}$ distinct ordinary prime divisors exceed $1.2\cdot10^{12}$. In particular
+\[
+                \omega(N)>10^{28},\qquad \log_{10}N>5\cdot10^{29}.
+\]}
+
+The proof uses the lower bound $10^8$ of Fletcher, Nielsen and Ochem [F], followed by a finite sieve and a large sieve on arithmetic progressions. In the latter estimate only a restricted set of primes can weaken the sieve. We count these primes in the specific classes in which they occur, retaining the size of each modulus in the loss.
+
+\result{\strong{Theorem 2.} If $N$ is sixth-power-free, set $X=1.2\cdot10^{12}$ and
+\[
+           \un=\{u\mid N:\ u\text{ an ordinary prime},\
+                            u\bmod30\in\{17,23,29\}\}.
+\]
+Then
+\[
+      \sum_{\substack{u\in\un\\u\ge X}}\frac1u>0.18,\qquad
+      \#\{u\in\un:u\ge X\}>2\cdot10^{15}.
+\]
+Each $u^{a_u}$ divides $P+1$. In particular $\log_{10}P>5\cdot10^{16}$. Also the least prime divisor of $N$ is below $e^{47}$.}
+
+These are necessary conditions. They do not give a contradiction for all $N\in\mf$ or settle whether odd perfect numbers exist. The proofs use published estimates and the accompanying finite integer checks. No unverified height or zero conjecture is assumed.
+
+\sect{02 \quad / \quad ARITHMETIC INPUT}{Which primes can weaken the sieve?}
+\small
+Euler's form gives $P\equiv a_P\equiv1\bmod4$. For each ordinary prime $p\mid N$ assign $m=3$ or $5$ dividing $a_p+1$, choosing 3 in a tie. Since
+\[
+             \ph_m(p)=1+p+\cdots+p^{m-1}\mid \sigma(p^{a_p}),
+\]
+every prime divisor of $\ph_m(p)$ divides $N$. Here we use that $\ph_m(p)$ is odd. Throughout we invoke the lower bound from the Main Theorem of [F],
+\[
+                     p>10^8\qquad\text{for every }p\mid N.       \tag{1}
+\]
+In particular an assigned prime is never $1\bmod m$ since otherwise $m\mid N$.
+
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$m$ & Possible residues mod 30 & $p\equiv1$ mod the other prime & Remaining\\
+\midrule
+3 & $11,17,23,29$ & $11$ & $17,23,29$\\
+5 & $7,13,17,19,23,29$ & $7,13,19$ & $17,23,29$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Write $\mathcal A$ for the ordinary prime divisors in residue 11, and $\mathcal B$ for those in $7,13,19$. An ordinary prime congruent to $1\bmod5$ lies in $\mathcal A$ and necessarily has assignment 3. One congruent to $1\bmod3$ lies in $\mathcal B$ and has assignment 5. Other ordinary primes are in $\un$.
+
+\sub{Two uses of the divisor equation}
+For the full family a prime $\ell>5$ dividing $N$ weakens the sieve on assignment $m$ only if $\ell\equiv1\bmod m$. These are exactly the primes just isolated, with a possible contribution from $P$. The reason is that a root of $\ph_m$ modulo $\ell$ has order $m$.
+
+For the sixth-power-free family the ordinary exponents are 2 and 4. At $P$ the only possibilities are 1 and 5. If $a_P=5$, then $3\mid\sigma(P^5)$ whether $P$ is 1 or $-1\bmod3$, contradicting (1). Thus $a_P=1$. Every ordinary divisor sum is precisely its assigned $\ph_m(p)$. At every odd prime $\ell$ the exact equality
+\[
+                \sum_{p\mid N}v_\ell(\sigma(p^{a_p}))=v_\ell(N)     \tag{2}
+\]
+limits the number of rows hitting $\ell$ to four. Moreover, no ordinary row can hit a prime $u\in\un$. Consequently $\prod_{u\in\un}u^{a_u}\mid (P+1)/2$.
+
+Finally, for both families,
+\[
+ \log2=\sum_{p\mid N}\log\frac{\sigma(p^{a_p})}{p^{a_p}}
+        <\sum_{p\mid N}\frac1p+2\cdot10^{-8}.                    \tag{3}
+\]
+Indeed the excess over $1/p$ is at most $1/(p(p-1))$, and the sum over all integers above $10^8$ telescopes. The separate term $1/P$ costs less than $10^{-8}$.
+\normalsize
+
+\sect{03 \quad / \quad TWO SIEVES}{Separating the initial interval}
+\small
+Set $X=1\,200\,000\,000\,000$. The computation described below gives the following upper bounds for the indicated sums, restricted to the interval $10^8<p<X$:
+\[
+ \sum_{\text{ordinary }p}\frac1p<0.060,\qquad
+ \sum_{p\in\mathcal A}\frac1p<0.0069,\qquad
+ \sum_{p\in\mathcal B}\frac1p<0.0199.                             \tag{4}
+\]
+
+\iterm{Finite sieve.} For each of the ten pairs $(m,r)$ in the second column on page 2, run through $n=30j+r$ in the interval. For each prime $5<\ell\le10^7$ remove $n$ if $n\ph_m(n)\equiv0\bmod\ell$. By (1) no actual assigned prime there is removed. Sum $\lceil10^{15}/n\rceil$ over survivors and divide by $10^{15}$. We include a candidate twice in the first bound if it survives both assignments.
+
+The file \texttt{blocks.cpp} implements these instructions in blocks of $2^{22}$ consecutive indices. Each residue is generated by multiplying the forbidden value modulo $\ell$ by the inverse of 30 after subtracting $r$. In the nonzero case we find $g=b^{(\ell-1)/m}\ne1$ in the prime field and use $g,\ldots,g^{m-1}$. These are all the required roots. Starting at the first index of the interval, each mark stores its offset to the next excluded position. Subtracting the completed block length after each progression updates the offsets exactly.
+
+\sub{Large sieve beyond the initial interval}
+For $m\in\{3,5\}$ define
+\[
+  \nu_m(\ell)=1+(m-1){\bf1}_{\ell\equiv1\bmod m}\quad(\ell>5),
+  \qquad f_m(\ell)=\frac{\nu_m(\ell)}{\ell-\nu_m(\ell)} .
+\]
+Extend $f_m$ multiplicatively on squarefree integers coprime to 30, set $f_m(1)=1$ and set all other values to zero. Write
+\[
+                      F_m(t)=\sum_{d\le e^t} f_m(d).
+\]
+For the full family let $G_m$ be the same sum with $\nu_m(\ell)$ reduced to 1 at every $\ell>5$ dividing $N$. For the sixth-power-free case we may instead take $G_m=F_m$ by making the discards on page 4.
+
+\result{\strong{Denominator estimates.} The following inequalities are proved below. The constants are given in the order $m=3,5$:
+\[
+ \begin{split}
+ F_m(t)&\ge(t+b_m)^2/(2C_m)\quad(t\ge\log 50000),\\
+ F_m(t)&\le(t+6)^2/K_m\qquad\quad(0\le t\le14),\\
+ (C_3,C_5)&=(11.48,12.94),\quad (b_3,b_5)=(4.45,4.62),\quad
+ (K_3,K_5)=(22,24).
+ \end{split}                                                    \tag{5}
+\]}
+\normalsize
+
+\sect{04 \quad / \quad COUNTING PRIMES}{From an interval count to a reciprocal sum}
+\small
+Fix one assigned residue class. Let $A(x)$ count the actual primes in it from $X$ through $x\ge X$. Take
+\[
+     z=\sqrt{x/480},\qquad t=\log z,\qquad h=\log 50000,\qquad X=480e^{2h}.
+\]
+For either choice of $G_m$ on page 3 the large sieve gives
+\[
+             A(x)\le 5z+1+\frac{(x-X)/30+z^2}{G_m(t)}.            \tag{6}
+\]
+Indeed remove inputs at most $z$, costing at most $z$ primes. For the full family, at each $\ell\le z$ with $\ell>5$ all the $\nu_m(\ell)$ residues of $n$ are forbidden unless $\ell\mid N$, when we keep just the zero residue forbidden. For the sixth-power-free case remove also the inputs with $\ell\mid\ph_m(n)$ at any such $\ell$, costing at most $4z$ more by (2). Then use all $\nu_m(\ell)$ residues. The change $n=30j+r$ is invertible modulo each sieving prime. The indices lie in an interval containing at most $(x-X)/30+1$ integers. Apply [F, Proposition 1], using $G_m(t)\ge1$ to move the rounding term outside. The convention at a sieve endpoint follows also by a limit from above.
+
+\sub{Keeping the left endpoint}
+For any $Y\ge X$, the integral $\int_X^Y A(x)x^{-2}\,\dd x$ counts each prime $p$ of the class in $[X,Y]$ with weight $1/p-1/Y$. To bound a full reciprocal sum one may take $Y=\infty$ or add an upper bound on the number of primes in the class above $X$, divided by $Y$.
+
+Put $s=\tfrac12\log(Y/480)$. The integral of $5z+1$ over the entire range with weight $x^{-2}$ is at most $10/\sqrt{480X}+1/X<0.0000005$ per class. For the other term in (6), substituting $x=480e^{2t}$ gives exactly
+\[
+              \frac1{15}\int_h^s
+                       \frac{17/16-e^{-2(t-h)}}{G_m(t)}\,\dd t.  \tag{7}
+\]
+For $G_m=F_m$ use (5). Put $u=h+b_m$, $L=s-h$. An upper bound on (7) is
+\[
+ B_m(s)=\frac{4C_m}{30}\left[
+  \frac{17}{16}\left(\frac1u-\frac1{s+b_m}\right)
+             -\frac{1-1/u-e^{-2L}}{2u^2}\right].                \tag{8}
+\]
+In fact $(u+y)^{-2}\ge u^{-2}(1-2y/u)$ for $y\ge0$. Integrate against $e^{-2y}$ from 0 to $L$, using $\int_0^L y e^{-2y}\,\dd y\le1/4$. In (8) the final terms involving the endpoint are zero in the limit $s\to\infty$ as appropriate.
+\normalsize
+
+\sect{05 \quad / \quad UNBOUNDED EXPONENTS}{Estimating the loss at primes dividing the number}
+\small
+We need (7) only through $s=31.75$ for Theorem 1. When $t\le18.42$ we have $e^t<10^8$, so $G_m(t)=F_m(t)$. To cover larger $t$ we bound the reciprocal sums over the two exceptional progressions up to $e^{31.75}$.
+
+Take $Y=e^{31.75}$ on page 4, giving $12.788<s<12.789$ in that application. Thus (8) applies with no loss. We add $A(Y)/Y$ from (6), using $X>0$ and (5). For each residue, the upper bound on the reciprocal sum from $X$ to $Y$ is
+\[
+ B_m(s)+\frac{17 C_m}{240(s+b_m)^2}
+       +0.0000005+\frac{5\sqrt{Y/480}+1}{Y}
+        <\begin{cases}0.0121 &(m=3),\\0.0134 &(m=5).\end{cases}
+\]
+Using (4) and page 2, the following bounds suffice. Include the possible special prime at cost at most $10^{-8}$ in each entry.
+\begin{center}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+$m$ & Loss primes $\ell\mid N,\ \ell\equiv1\bmod m$
+ & $\ell<X$ & $X\le\ell\le e^{31.75}$\\
+\midrule
+3 & $\mathcal B$ or $P$ & $0.020$ & $0.070$\\
+5 & $\mathcal A$ or $P$ & $0.007$ & $0.022$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry bounds the sum of $1/\ell$, and the last column is intentionally generous.
+
+\sub{The size of the modulus matters}
+A loss prime $\ell$ reduces its own weight by
+\[
+       \frac{m}{\ell-m}-\frac1{\ell-1}
+        =\frac{(m-1)\ell}{(\ell-m)(\ell-1)}
+        \le\frac{k_m}{\ell},\qquad (k_3,k_5)=(2.001,4.001).
+\]
+In the squarefree denominator sum every term using this prime has remaining modulus at most $e^t/\ell$. Deleting weights one prime at a time and bounding all other weights by their original values therefore gives
+\[
+ 0\le\frac{F_m(t)-G_m(t)}{F_m(t)}
+    \le k_m \sum_{\substack{\ell\mid N,\ \ell\le e^t\\
+                      \ell\equiv1\bmod m}}
+     \frac{F_m(t-\log\ell)}{\ell F_m(t)} .                        \tag{9}
+\]
+Here $0\le t-\log\ell<14$ through $t=31.75$, exactly the range where the elementary upper estimate in (5) can be paired with the lower one.
+\normalsize
+
+\sect{06 \quad / \quad THEOREM 1}{A count for the entire mixed family}
+\small
+For loss primes with $\log\ell\ge H$, (5) bounds the ratio of the two $F_m$ values in (9) by
+\[
+                  R_m(t,H)=\frac{2C_m}{K_m}
+                   \left(\frac{t-H+6}{t+b_m}\right)^2
+                    \qquad(t\ge H).
+\]
+It increases with $t$ at each of $H=18.42,27.81$. For the first interval below use only the column $\ell<X$ from page 5 since $\log X>27.81$. For the second, use both columns with their respective $H$ values. Multiplying by $k_m$ gives an upper bound $\eta$ on (9). Rounding $\eta/(1-\eta)$ up gives the following $\Delta_m$ with $1/G_m\le(1+\Delta_m)/F_m$:
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Range of $t$ & $\Delta_3$ & $\Delta_5$\\
+\midrule
+$[h,18.42]$ & 0 & 0\\
+$(18.42,27.8]$ & 0.010 & 0.007\\
+$(27.8,31.75]$ & 0.024 & 0.016\\
+\bottomrule
+\end{tabular}
+\end{center}
+Bound the original contribution in (7) by (8). For the extra contribution discard the negative exponential. Each interval $[a,d]$ thus adds at most
+\[
+         \frac{17C_m}{120}\Delta_m
+             \left(\frac1{a+b_m}-\frac1{d+b_m}\right)
+\]
+per class. At $s=31.75$ this yields the following totals over the classes:
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$m$ & Number of classes & Total from (8) & Extra contribution\\
+\midrule
+3 & 4 & $<0.23406$ & $<0.00136$\\
+5 & 6 & $<0.38966$ & $<0.00156$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Finishing the count}
+Set $Y=480e^{63.5}>1.81\cdot10^{30}$ and let $k$ count ordinary primes dividing $N$ above $X$. Since $X$ is composite, the endpoint causes no ambiguity. By (3), (4), the table and the $5z+1$ terms on page 4,
+\[
+ 0.69314<\log 2<
+ 0.060+0.23406+0.38966+0.00136+0.00156+0.000006+k/Y .
+\]
+If $k\le10^{28}$ the right side is below $0.69314$. Thus $k>10^{28}$. All these primes occur at least twice, so $N>(k!)^2$. Using $\log(k!)\ge k\log k-k+1$ gives the size bound in Theorem 1. \hfill$\square$
+\normalsize
+
+\sect{07 \quad / \quad THEOREM 2}{How many primes must divide the special sum?}
+\small
+Suppose no sixth power of a prime divides $N$. Page 2 shows that $a_P=1$ and that the ordinary primes are a disjoint union of $\mathcal A,\mathcal B,\un$. The copy budget in (2) allows $G_m=F_m$ all the way to infinity. We will use
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$m$ & $B_m(17)$ & $B_m(\infty)$\\
+\midrule
+3 & $<0.02763$ & $<0.10345$\\
+5 & $<0.03056$ & $<0.11535$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four classes of $\mathcal A$ and $\mathcal B$ above $X$ cost at most $0.10345+3(0.11535)$, apart from the rounding and discarded inputs on page 4. Including the initial interval, the special prime and the error in (3), we obtain
+\[
+      \sum_{\substack{u\in\un\\u\ge X}}\frac1u
+       >0.69314-0.060-0.10345-3(0.11535)-0.000006>0.18 .
+\]
+
+\sub{The number of such primes}
+Let $k_U$ count $u\in\un$ above $X$. Take the integral to infinity for $\mathcal A$ and $\mathcal B$ as before. For the three remaining classes at each of the two assignments, stop at $Y=480e^{34}>2.8\cdot10^{17}$. This gives
+\[
+ 0.69314<0.060+0.10345+3(0.11535)
+                    +3(0.02763+0.03056)+0.000006+k_U/Y .
+\]
+Thus $k_U>2\cdot10^{15}$. Since every $u$ in this set occurs at least twice in $(P+1)/2$, we have $P>(k_U!)^2$. The same integral estimate for $\log(k_U!)$ as on page 6 gives $\log_{10}P>5\cdot10^{16}$.
+
+\sub{The least prime}
+If every prime divisor exceeded $X'=e^{47}$, repeat pages 3--4 from $X'$ with $h'=(47-\log480)/2$ in place of $h$. No initial interval contributes. The denominator bounds remain valid since $h'>h$. Taking $s=\infty$ in (8) for all ten classes gives
+\[
+  \sum_{m=3,5}\frac{4n_m C_m}{30}
+  \left[\frac{17}{16(h'+b_m)}
+       -\frac{1-1/(h'+b_m)}{2(h'+b_m)^2}\right]<0.689,
+  \qquad n_3=4,\quad n_5=6.
+\]
+This contradicts (3) even after adding $0.000006$. The same argument works with every prime at least $X'$. This finishes Theorem 2 subject to the checks of (4) and (5). \hfill$\square$
+\normalsize
+
+\sect{08 \quad / \quad CHECKING THE DENOMINATORS}{Prime estimates for two moduli}
+\small
+It remains to prove (5). Fix $m=3$ or 5 and omit subscripts. Put $F(t)=0$ for $t<0$, and for $t\ge0$ write
+\[
+ I(t)=\int_0^t F(v)\,\dd v,\qquad
+ M(t)=\sum_{5<\ell\le e^t}\frac{\nu(\ell)\log\ell}{\ell},
+\]
+where $\ell$ denotes a prime. Direct summation by \texttt{grid.cpp} gives
+\[
+      2t-M(t)\le B_0\quad(0\le t\le16),\qquad
+      B_0=\begin{cases}4.743 &(m=3),\\4.931 &(m=5).\end{cases} \tag{10}
+\]
+It suffices to check the left limits at the primes and the final endpoint.
+
+Let $\theta(x;m,1)$ denote the sum of $\log\ell$ for $\ell\le x$ in the progression $1\bmod m$, and let $\theta(x)$ be the unrestricted sum. For $\Theta(x)=\theta(x)+(m-1)\theta(x;m,1)$ we use
+\[
+ |\Theta(x)-2x|\le
+ \begin{cases}
+  10.36\sqrt x & (e^{16}\le x\le10^{10}),\\
+  0.003 x/\log x & (x\ge10^{10}).
+ \end{cases}                                                   \tag{11}
+\]
+The first follows from the $2.072\sqrt{x}$ bound in [R, Theorem 2] for the moduli $1,3,5$. For the second use [B, Theorem 1.2 and Table 1] with constants $0.0004015$ and $0.0003716$ for moduli 3 and 5. For $\theta(x)$ sum the two reduced classes modulo 3 and add $\log3$. The listed thresholds are below $10^{10}$.
+
+\sub{Passing to reciprocal weights}
+Partial summation on $(e^{16},e^v]$ gives for $v\ge16$
+\[
+ \left|M(v)-M(16)-2(v-16)\right|
+ \le 4\cdot10.36 e^{-8}+0.003\log(v/16)
+ <0.014+0.003\log(v/16).                                       \tag{12}
+\]
+Indeed each endpoint error costs at most $10.36e^{-8}$ and the integral of the first error divided by $x^2$ costs at most twice that much. With $n_0=8\,886\,110=\lfloor e^{16}\rfloor$,
+\[
+ \sum_{\ell>e^{16}}\left(f(\ell)-\frac{\nu(\ell)}{\ell}\right)\log\ell
+ \le26\sum_{j>n_0}\frac{\log j}{j^2}
+ \le26\frac{1+\log n_0}{n_0}<0.0001 .
+\]
+Thus for $16\le v\le96$ the increments of either weighted prime sum, with $f(\ell)$ or $\nu(\ell)/\ell$, differ from $2(v-16)$ by less than $0.020$.
+\normalsize
+
+\sect{09 \quad / \quad CHECKING THE DENOMINATORS}{An exact recurrence with an explicit error}
+\small
+Let $F_{\neg\ell}$ denote the sum with terms divisible by $\ell$ omitted. Sum the identity $\log d=\sum_{\ell\mid d}\log\ell$ on the squarefree terms, and use $I(t)=\sum_{d\le e^t} f(d)\log(e^t/d)$. We obtain
+\[
+ t F(t)=I(t)+\sum_{\ell>5} f(\ell)\log\ell\,F_{\neg\ell}(t-\log\ell). \tag{13}
+\]
+The exclusion identity
+\[
+ F(u)=F_{\neg\ell}(u)+f(\ell)F_{\neg\ell}(u-\log\ell)
+\]
+gives $F(u)/(1+f(\ell))\le F_{\neg\ell}(u)\le F(u)$.
+
+\sub{The largest sieving primes}
+In (13) the sum from $\ell>e^{16}$ is bounded between the convolutions with $F(t-v)$ of the two positive prime measures from page 8, since $f(\ell)/(1+f(\ell))=\nu(\ell)/\ell$. For $16\le t\le96$, replacing either measure by $2\,\dd v$ on $(16,t]$ costs at most $0.020 F(t-16)$. This follows by writing the nonnegative nonincreasing step function $F(t-v)$ as a sum of initial-interval indicators with nonnegative coefficients. Their coefficients sum to at most $F(t-16)$.
+
+\sub{The smaller primes}
+At primes $\ell\le e^{16}$ use the exclusion identity repeatedly, ending when the argument is negative. With
+\[
+  J(t)=\sum_{5<\ell\le e^{16}}\sum_{k\ge1}(-1)^{k+1}
+                   f(\ell)^k\log\ell\, F(t-k\log\ell)
+\]
+we therefore have the two-sided bound
+\[
+   \left|tF(t)-I(t)-2I(t-16)-J(t)\right|\le0.020F(t-16)
+                  \qquad (16\le t\le96).                          \tag{14}
+\]
+All sums for a fixed $t$ are finite.
+
+\sub{Why use the alternating expression?}
+The one-sided bound from (13) already gives a differential inequality for $I$, as in [H, Lemma 4.2]. For the numerical count we need the denominator over a long interval with a small loss in the constants. Using the exact small-prime contributions in (14) keeps higher powers of the weights and permits a numerical enclosure on a fixed grid. Beyond that grid the one-sided inequality suffices. The argument and the certificate for that infinite range are on page 11.
+\normalsize
+
+\sect{10 \quad / \quad CHECKING THE DENOMINATORS}{Integer enclosures on a finite grid}
+\small
+The program \texttt{grid.cpp} implements (10) and (14). Let $D=512$, $t_i=i/D$, and let $L_i,U_i$ be its lower and upper bounds on $F(t_i)$ in ordinary units. Values at negative indices are zero.
+
+\sub{Initial values}
+Sieve $f(d)$ through $n_0$ by multiplying every prime weight into its multiples, with enclosing integer rounding, and zeroing multiples of prime squares. A term first contributes to the lower sum at $\lceil D(\log d)_{\hi}\rceil$ and to the upper sum at $\lceil D(\log d)_{\lo}\rceil$. Use the exact index zero at $d=1$.
+
+Logs are enclosed in units of $10^{-16}$. For $n=2^e y$, $1\le y<2$, use $\log n=e\log2+\log y$ and the expansion, also at $y=2$,
+\[
+ \log y=2\sum_{j=0}^{19}\frac{w^{2j+1}}{2j+1}+R,\qquad
+ w=\frac{y-1}{y+1},\qquad 0\le R\le
+ \frac{2(1/3)^{41}}{41(1-1/9)}<10^{-16}.
+\]
+Rounding down $w$ and then $w^2$ costs at most one and two units, respectively. The odd powers have error at most four units by induction, since a multiply costs at most $1+4/9+2$ units including rounding. Thus $500(e+1)$ units above the lower evaluation more than cover the divisions, factor of two, remainders and errors in $e\log2$.
+
+\sub{Advancing the grid}
+For the shift $k\log\ell$ at step $i$ the lower and upper indices are
+\[
+      i-\lceil Dk(\log\ell)_{\hi}\rceil,\qquad
+      i-\lfloor Dk(\log\ell)_{\lo}\rfloor .
+\]
+Use monotonicity and exchange endpoints on negative terms. Weight products are rounded out in units of $10^{-16}$ and grid values in units of $10^{-14}$. For the error use $0.020 U_{i-16D}$. For the integrals use left and right sums. The only unknown in the right sums is $U_i/D$ in the estimate for $I(t_i)$. Moving that term to the left changes the divisor from $i$ to $i-1$ after multiplication by $D$. Thus (14) proves the enclosures inductively.
+
+For (5) check $2C_m L_i\ge(t_{i+1}+b_m)^2$ on each relevant cell from the cell of $\log 50000$ through $t=96$. For the upper estimate check $K_m U_{i+1}\le(t_i+6)^2$ on the cells through $t=14$. The comparisons use integer arithmetic. The printed floating-point approximations are diagnostic only.
+\normalsize
+
+\sect{11 \quad / \quad CHECKING THE DENOMINATORS}{The infinite range}
+Set $T=96$, $B=B_0+0.020$ and $\kappa=0.003$. For $t\ge T$ and $0\le v\le t$, (10) and (12) give
+\[
+           M(v)\ge 2v-B-\kappa\log(t/T).
+\]
+Here $0.014+\kappa\log(T/16)<0.020$. In (13) use
+\[
+           f(\ell)F_{\neg\ell}(u)\ge
+                       \frac{\nu(\ell)}{\ell}F(u)
+\]
+at all primes $\ell>5$. The resulting prime sum is $\sum_{d\le e^t}f(d)M(t-\log d)$. The preceding lower bound and the expression for $I(t)$ now give
+\[
+                 (t+B+\kappa\log(t/T))F(t)\ge 3I(t).
+\]
+
+\sub{Integrating once}
+Since $I'=F$ almost everywhere, integrate the lower bound for $I'/I$. Use $1/(x+y)\ge1/x-y/x^2$ for positive $x$ and nonnegative $y$, and $\int_T^\infty\log(v/T)\,\dd v/v^2=1/T$. Then
+\[
+           I(t)\ge I(T)\left(\frac{t+B}{T+B}\right)^3
+                         \exp(-3\kappa/T).
+\]
+Returning to the pointwise inequality, $\log(t/T)/(t+B)\le1/T$ gives
+\[
+             F(t)\ge0.9998\,\frac{3I(T)}{(T+B)^3}(t+B)^2,
+\]
+since $(1-3\kappa/T)(1-\kappa/T)>0.9998$.
+
+\sub{Closing the numerical check}
+The left sums from page 10 give the following rounded lower bounds:
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$m$ & $B$ & $I(96)$ lower bound & $C_m$\\
+\midrule
+3 & 4.763 & $14866.163823$ & 11.48\\
+5 & 4.951 & $13267.286734$ & 12.94\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both cases $6C_m\cdot0.9998\cdot I(T)\ge(T+B)^3$ and $B>b_m$. This proves (5) for the entire remaining range. \hfill$\square$
+
+\sect{12 \quad / \quad REPRODUCTION}{Checks, references and limitations}
+\small
+\sub{Reproducing the numerical part}
+The source archive contains two C++ programs, a Python script and the recorded outputs. Use a C++17 compiler supporting 128-bit signed integers and Python 3 with assertions enabled. From the extracted directory run
+\begin{verbatim}
+g++ -O3 -std=c++17 -fopenmp blocks.cpp -o blocks
+./blocks > blocks.txt
+g++ -O3 -std=c++17 -ftrapv grid.cpp -o grid
+./grid > grid.txt
+python3 bounds.py
+\end{verbatim}
+The first program enumerates offsets for all ten classes. OpenMP distributes independent classes. Without OpenMP the loop is serial. Each block index plus its largest step is below $2^{32}$. Products modulo the sieving primes fit in 64 bits. The total rounded numerator is bounded even before sieving by
+\[
+        10\left(\frac X{30}+1\right)(10^7+1)<2^{64}.
+\]
+The second program uses signed 64-bit integers for stored grid entries and 128-bit products and accumulated sums. The Python script uses rational comparisons, Taylor lower bounds for exponentials at positive arguments, and log enclosures. It checks the arithmetic in the displayed bounds and reads the output of the first program.
+
+\sub{Sources}
+\refitem{[F]}{https://mathdept.byu.edu/~pace/OPNSieves_web.pdf}{S. Adam Fletcher, Pace P. Nielsen and Pascal Ochem, \emph{Sieve methods for odd perfect numbers}.} Main Theorem and Proposition 1. We use their computed lower bound on the least prime divisor and do not repeat its factor-chain computation.
+\refitem{[R]}{https://ramare-olivier.github.io/Maths/rumely.pdf}{Olivier Ramar\'e and Robert Rumely, \emph{Primes in arithmetic progressions}.} Mathematics of Computation 65 (1996), 397--425. Theorem 2 and Table 1.
+\refitem{[B]}{https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf}{Michael A. Bennett, Greg Martin, Kevin O'Bryant and Andrew Rechnitzer, \emph{Explicit bounds for primes in arithmetic progressions}.} Illinois Journal of Mathematics 62 (2018), 427--532. Theorem 1.2 and Table 1.
+\refitem{[H]}{https://hexagonmath.org/pdf/2612.00265v3}{\emph{A polynomial bound for the least prime factor of odd perfect numbers with restricted exponents}.} Project coordinated by Floris Alderliefste, Hexagon 2612.00265v3 (2026). See Sections 3--4 on retaining the order exclusions and the denominator method. We supply the estimates used here directly.
+
+\sub{Limits}
+An unlimited number of ordinary primes is still possible in the inequalities above. Theorem 2 also leaves open an arbitrarily large special prime with a highly divisible successor. These are computational proof proposals for review. The accompanying checks do not constitute a formal verification of the proofs.
+\normalsize
+\end{document}

@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Prime counts for odd perfect numbers with restricted exponents](05-Harmonic/Census.pdf) gives a lower bound of 10²⁸ ordinary primes when every ordinary exponent plus one is divisible by 3 or 5. [Source and checks](05-Harmonic/source/Census-source/)
 - [Returning divisors of square and fourth powers](05-Harmonic/Angles.pdf) gives an unconditional two-copy bound for nearby primes returning divisors and restrictions on entire components. [Source and checks](05-Harmonic/source/Angles-source/)
 - [Concentration in divisor sums of odd integers](05-Harmonic/Transfers.pdf) studies how much weight a divisor sum can place on a small set of primes under truncated Vojta. See pages 20–23 for the combined bound for all Fermat primes. [Source and checks](05-Harmonic/source/Transfers-source/)
 - [A denominator bound with arbitrary exponents](05-Harmonic/Denominator.pdf) proposes a bound under truncated Vojta on the reduced denominator of the abundancy ratio when few primes branch. See page 2 for the consequences for odd perfect numbers and the restricted harmonic case. [Source and checks](05-Harmonic/source/Denominator-source/)
@@ -60,7 +61,7 @@ Each section links its papers to the available Python and C++ programs, TeX sour
 | [Factor counts and forced powers](02-Factors/) | 10 PDFs · 5 ZIPs |
 | [The abc bound, largest factors and radicals](03-Structure/) | 7 PDFs |
 | [Reduced denominators and deletion](04-Denominators/) | 2 PDFs · 4 notes · 2 ZIPs |
-| [Odd harmonic numbers and multiplier transfer](05-Harmonic/) | 18 PDFs · 6 notes · 23 ZIPs |
+| [Odd harmonic numbers and multiplier transfer](05-Harmonic/) | 19 PDFs · 6 notes · 24 ZIPs |
 | [Shared primes and simultaneous divisibility](06-Overlap/) | 9 notes |
 | [Cancellation networks and counterexamples](07-Cancellation/) | 7 notes · 6 ZIPs |
 | [Deleting a prime-power component](08-Components/) | 4 notes |
