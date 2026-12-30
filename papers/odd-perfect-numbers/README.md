@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Counting both directions of the divisor-sum equations](05-Harmonic/Balance.md) combines the incoming and outgoing estimates under (F). Includes a necessary condition on the predecessors of large prime bases and restricted examples with coefficients 19 and 21.
 - [Repeated cyclotomic factors and the cost of a divisor tree](05-Harmonic/Forests.md) gives a local irreducibility criterion and a conditional estimate across many starting powers, with a $1/11$ consequence under two coverage conditions.
 - [Incoming divisor sums at a growing set of primes](05-Harmonic/Targets.md) bounds incoming divisor sums at growing sets of targets under (F), even when their own outputs are diffuse.
 - [Integral rings for iterated factorizations and a three-generation bound](05-Harmonic/Splitting.md) gives a conditional three-generation bound, including $1/17$ under the stated coverage and exponent hypotheses.

@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Counting both directions of the divisor-sum equations](Balance.md) · Markdown · Under (F) and a small Euler base, a prime power carrying a positive share of the log size must have a bounded odd prime divisor of its base minus one. Combines incoming orders with outgoing trees and accounts for overlap.
 - [Repeated cyclotomic factors and the cost of a divisor tree](Forests.md) · Markdown · An unconditional local irreducibility lemma and, under (F), separation of certain fixed-depth paths from a common root. The global estimate counts arbitrarily many starting powers. Includes finite checks.
 - [Incoming divisor sums at a growing set of primes](Targets.md) · Markdown · Under (F), bounds the combined incoming weight at a growing set of primes. The coefficient for each target depends on the least odd prime factor of its predecessor. The outputs of the targets can have arbitrarily many prime divisors.
 - [Integral rings for iterated factorizations and a three-generation bound](Splitting.md) · Markdown · Under (F), describes the ring of elements of negligible log denominator through successive proper splits. Bounds the product of a fixed finite collection of large prime powers by $N^{1/17+o(1)}$ under the exponent, Euler prime and two coverage conditions in Sections 2 and 7.
