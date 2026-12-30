@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [A denominator bound for chains with variable cofactors](Variable.md) · Markdown · For a fixed number of disjoint lists, bounds log N by a constant times one plus the log denominator and total log cofactor, without an exponent or cofactor cap.
 - [An upper bound below the base three under integer abc](Triple.md) · Markdown · Under integer abc, log N ≪ 2.9999^ω(N) for every odd perfect or odd harmonic number. No exponent or branching restriction. Includes a bound for all odd integers in terms of the reduced denominator.
 - [Branching when an odd perfect number has few prime divisors](Bands.md) · Markdown · If ω(N) is at most a constant times log log N and ordinary exponents are bounded, a positive fraction of the ordinary primes must branch in large odd perfect or restricted odd harmonic numbers. Gives a denominator estimate for any odd integer.
 - [Odd perfect numbers with a bounded number of branching primes](Ends.md) · Markdown · Finiteness with boundedly many ordinary primes that branch or exceed a fixed exponent. No bound on the Euler exponent or exponents at exceptions. With integer abc only the branching count needs to be bounded.
