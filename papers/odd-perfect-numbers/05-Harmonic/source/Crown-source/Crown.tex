@@ -1,0 +1,424 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={The largest prime factor of an odd perfect number}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[1]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ph}{\Phi}
+\newcommand{\wo}{\omega}
+\newcommand{\mf}{\mathcal F}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\sm}{\mathcal S}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\un}{\mathcal U}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lam}{\lambda}
+\newcommand{\om}{\Omega}
+\newcommand{\Ord}{\mathcal O}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\JL}{\mathcal J}
+\newcommand{\e}{\mathrm e}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\ord}{\operatorname{ord}}
+\phantomsection\pdfbookmark[1]{Overview}{start}
+\capline{01 \quad / \quad NUMBER THEORY}
+{\fontsize{24.88}{28}\selectfont\bfseries\sffamily\color{ink}The largest prime factor\\[1pt]of an odd perfect number\par}
+\vspace{5pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted proof draft for review\par}
+\vspace{8pt}
+Let $N$ be odd with $\sigma(N)=2N$, and write
+\[
+   P=P^+(N),\quad K=\omega(N),\quad L=\log N,\quad H=\log P,\quad
+   \alpha=\frac{160}{331},\qquad
+   c_*=\left(\frac12-\alpha\right)\log\frac{1+\sqrt5}{2}.
+\]
+Here $K$ counts the distinct prime factors and $c_*=0.0079959\ldots$. All logarithms are natural. No restriction on the least prime, the number of prime factors, or the exponents is imposed.
+
+\result{\strong{Theorem 1.} For every fixed $0<c<c_*$ and sufficiently large $P$,
+\[
+            L\le K\sqrt P\exp\left(-c\,\frac{H}{\log H}\right).
+\]
+In particular $P/L^{2/3}$ grows faster than any fixed power of $\log L$ as $N\to\infty$. This assertion uses classical theorems on additive energy and linear forms in logarithms.}
+
+\result{\strong{Theorem 2.} Assuming the integer $abc$ inequality stated on page 5,
+\[
+                     L\le K P^{\alpha+o(1)},\qquad
+                     P\ge L^{331/491-o(1)} .
+\]
+In fact only the radical estimate (7) on page 5 is needed here.}
+
+\sub{What links the estimates}
+Both proofs count pairs of primes $p,q$ for which $q$ divides the divisor sum of the full power of $p$ in $N$. The same pair can occur to high multiplicity. Theorem 1 handles this by comparing the contributions of a small positive power of each entry in the matrix of logarithmic valuations, first by rows and then by columns.
+
+The bounds do not prove finiteness or nonexistence. The argument is asymptotic and gives no practical numerical cutoff.
+
+\sect{02 \quad / \quad THREE MODULI}{A common set of prime inputs}
+\small
+For a list $A$ of residues modulo $r$ define its additive energy by
+\[
+   \EE_r(A)=\#\{(x,y,z,w)\in A^4:x-y=z-w\bmod r\},
+\]
+counting indices so that repetitions in the list retain their multiplicities.
+
+\result{\strong{Lemma 3.} Let $Q\le P$ and let $q_1,q_2,q_3$ be distinct primes in $[Q,2Q)$. For each $i$ let $G_i$ be a multiplicative subgroup of order $d$ modulo $q_i$. Put $E_i=\EE_{q_i}(G_i)$. The set $S$ of primes $p\le P$ whose residues lie in all three subgroups satisfies
+\[
+                |S|\ll (P/Q)d^{1/4}(E_1 E_2)^{1/8}.               \tag{1}
+\]}
+
+\strong{Proof.} The unordered products $n=pp'$ from $S$, allowing repetitions, give $|S|(|S|+1)/2$ distinct integers, by unique factorization. Each lies in the three subgroups upon reduction. Write
+\[
+               n=q_2 a+q_1 b+t q_1 q_2,\qquad t\in\ZZ ,
+\]
+where $a$ represents an element of $q_2^{-1}G_1$ in $[0,q_1)$ and $b$ represents an element of $q_1^{-1}G_2$ in $[0,q_2)$. There are $O((P/Q)^2)$ possible $t$ since $0<n\le P^2$.
+
+Let $A,B$ list these possible representatives. The energy of $A$ reduced modulo $q_3$ is $O(E_1)$. Indeed if $r(j)$ counts its differences equal to $j$ in the integers, then
+\[
+ \EE_{q_3}(A)=\sum_{h\bmod q_3}\left(\sum_{j\equiv h\bmod q_3}r(j)\right)^2
+          \ll\sum_{j\in\ZZ}r(j)^2\le E_1.
+\]
+The first bound follows by Cauchy--Schwarz since $|j|<q_1\le 2q_3$. The second follows by reducing modulo $q_1$ and using invariance under nonzero dilation. Likewise $\EE_{q_3}(B)\ll E_2$.
+
+For each $t$ there are at most $d$ acceptable residues of $q_2a+q_1b$ modulo $q_3$. The sum of squares of the representation counts is at most
+$\EE_{q_3}(A)^{1/2}\EE_{q_3}(B)^{1/2}$ by applying Cauchy--Schwarz to the difference counts of the dilated lists. Hence the number of acceptable pairs is $O(d^{1/2}(E_1E_2)^{1/4})$ by a second application of Cauchy--Schwarz. Summing over $t$ and taking square roots proves (1). \hfill$\square$
+
+\sub{The energy bounds used below}
+For a multiplicative subgroup $G$ of order $d$ modulo a prime $q$, we use [M, Theorem 1.4 and the opening of Section 6]. They give respectively
+\[
+ \EE_q(G)\ll d^{49/20}(\log(2d))^{1/5}\quad(d\le\sqrt q),
+ \qquad
+ \EE_q(G)\ll d^{5/2}\quad(d\le q^{2/3}).
+\]
+In (1) these give exponents $69/80$ and $7/8$ on $d$, with a factor $(\log(2d))^{1/20}$ in the first estimate. The case $d=1$ is immediate.
+\normalsize
+
+\sect{03 \quad / \quad COUNTING PAIRS}{One exponent per prime}
+\small
+The next estimate does not use perfectness. Each prime input is allowed its own exponent, chosen arbitrarily in the given range.
+
+\result{\strong{Theorem 4.} Fix $C>0$. Let $\mathcal A,\mathcal B$ be sets of primes up to $P$, each of size at most $K$. Assign to each $p\in\mathcal A$ any integer $1\le m_p\le P^C$. Then
+\[
+             \#\{(p,q)\in\mathcal A\times\mathcal B:\ q\mid p^{m_p}-1\}
+                           \le K P^{\alpha+o(1)}.                  \tag{2}
+\]
+Each pair is counted once. The error is uniform over the assignments.}
+
+\strong{Proof.} Partition by $Q\le q<2Q$ and $D\le d<2D$ for powers of two $Q,D$, where $d=\ord_q(p)$. Then $d\mid m_p$ and $d\mid q-1$. For a fixed $d$, let $M_d$ be the number of $p$ with $d\mid m_p$ and $T_d$ the number of eligible $q$ with $d\mid q-1$ in this interval. Write $e_d$ for the number of pairs having exact order $d$. Uniformly,
+\[
+       \sum_{d\asymp D}(M_d+T_d)\le K P^{o(1)},\qquad T_d\ll Q/D,
+\]
+by the elementary divisor bound $\tau(n)=n^{o(1)}$ and the progression condition. Here $d\asymp D$ denotes the chosen interval, and empty intervals are ignored.
+
+For a fixed input and order, every target divides $p^d-1$, so there are also at most $O(dH)$ targets. Thus
+\[
+           \sum_{d\asymp D} e_d
+             \le K P^{o(1)}\min(D,Q/D).                            \tag{3}
+\]
+Let $C_d$ bound the number of inputs incident with any three distinct targets at this order. An input of degree $b_p$ contributes $\binom{b_p}3$ triples. Since $b^3\ll\binom b3$ for $b\ge3$, H\"older's inequality gives
+\[
+       e_d\ll M_d+M_d^{2/3}T_d C_d^{1/3}.
+\]
+For $2D\le\sqrt Q$, Lemma 3 bounds $C_d$ by $(P/Q)D^{69/80}P^{o(1)}$, using the subgroup of order $d$ at each target. Use $\sum M_d^{2/3}T_d\le(\sum M_d)^{2/3}(\sum T_d^3)^{1/3}$, with $\sum T_d^3\ll(Q/D)^2\sum T_d$. This gives
+\[
+ \begin{split}
+ \sum_{d\asymp D} e_d
+ &\ll K P^{o(1)}+K P^{o(1)}(Q/D)^{2/3}(P/Q)^{1/3}D^{23/80}\\
+ &\le K P^{o(1)}\left(1+(PQ)^{1/3}D^{-91/240}\right).
+ \end{split}                                                       \tag{4}
+\]
+Use $Q\le P$. Equating $D$ and $P^{2/3}D^{-91/240}$ gives $D=P^{160/331}$. Taking the better of (3) and (4) therefore proves the bound in this range.
+\normalsize
+
+\sect{04 \quad / \quad DIVISOR SUMS}{The exact matrix of valuations}
+\small
+\sub{Completion of Theorem 4}
+When $\sqrt Q<2D\le Q^{2/3}$, use the exponent $7/8$ from page 2. This changes $D^{-91/240}$ in (4) to $D^{-3/8}$. The bound is now at most
+\[
+           K P^{o(1)}(1+O(P^{1/3}Q^{1/3-3/16}))\le K P^{23/48+o(1)},
+\]
+which suffices since $23/48<\alpha$. For $2D>Q^{2/3}$ the second bound in (3) suffices. The $O(\log^2 P)$ possible intervals are absorbed into $P^{o(1)}$. \hfill$\square$
+
+\sub{Consequences of perfectness}
+From now on $p,q$ range over the prime divisors of $N$. Put
+\[
+ a_p=v_p(N),\quad m_p=a_p+1,\quad S_p=\frac{p^{m_p}-1}{p-1},
+ \quad E_{pq}=v_q(S_p)\log q.
+\]
+No diagonal entry is positive. Let
+\[
+                W_q=a_q\log q,\qquad V_p=\sum_q E_{pq}.
+\]
+The identity $\prod_p S_p=2N$ shows that
+\[
+    \sum_p E_{pq}=W_q,\qquad
+    \sum_p W_p=\sum_p V_p=L,\qquad
+    \sum_p |W_p-V_p|\le 2\log 2 .                                \tag{5}
+\]
+Indeed the positive corrections $\log(S_p/p^{a_p})$ sum to $\log2$, and leaving out the column for 2 removes exactly $\log2$.
+
+\sub{The bound on the lengths}
+One has $m_p\le P$. For $m_p\ge3$, the primitive prime divisor theorem [Z] gives a prime $q$ of order $m_p$ for the base $p$. The two classical exceptions for $p^m-1$ have $m=2$ or $(p,m)=(2,6)$, both excluded here. This prime divides $S_p$ and is odd, hence divides $N$. Thus $m_p\le q-1$. The case $m_p=2$ is immediate. In particular $L\le P^2 H$ and $P$ must tend to infinity if $N$ does.
+
+\result{\strong{Corollary 5.} The logarithmic weight of one copy of each prime in each divisor sum satisfies
+\[
+                    \sum_p\sum_{q:E_{pq}>0}\log q
+                                      \le K P^{\alpha+o(1)}.      \tag{6}
+\]}
+Indeed (2) counts all the pairs in this sum, and $\log q\le H=P^{o(1)}$. Summing over the rows before merging the prime factors is essential.
+\normalsize
+
+\sect{05 \quad / \quad THEOREM 2}{The effect of a radical estimate}
+Write $\rad(b)$ for the product of the distinct prime factors of a positive integer $b$. The version of $abc$ used in Theorem 2 states that for every $\epsilon>0$ there is $C_\epsilon$ such that for positive, pairwise coprime integers $u+v=w$,
+\[
+            \log\rad(uvw)\ge (1-\epsilon)\log w-C_\epsilon .
+\]
+Apply this with $u=1$, $v=p^{m_p}-1$ and $w=p^{m_p}$. The radical on the left divides $p\,(p-1)\rad(S_p)$. Since $S_p<p^{m_p}$, we obtain
+\[
+    0\le\log\frac{S_p}{\rad S_p}
+       \le 2\log p+\epsilon m_p\log p+C_\epsilon .
+\]
+In particular this gives the uniform estimate
+\result{\[
+         \log\frac{S_p}{\rad S_p}=o(m_p\log p)
+                  \quad\text{as } m_p\to\infty .                 \tag{7}
+\]}
+This is the only use of $abc$. In fact a bound by $\frac12 m_p\log p$ for all sufficiently large $m_p$ suffices.
+
+\sub{Proof of Theorem 2}
+For large $m_p$, (7) and $S_p>p^{m_p-1}$ give $\log\rad S_p\ge\frac13 m_p\log p$. By (6), summed over all $p$, these radical logarithms total at most $K P^{\alpha+o(1)}+\log2$. The extra $\log2$ accounts for the unique even divisor sum. All rows below any fixed cutoff for $m_p$ have total $W_p$ at most $O(KH)$. This proves $L\le K P^{\alpha+o(1)}$ and hence the second assertion on page 1. \hfill$\square$
+
+\sub{Why a different argument is useful}
+The proof so far depends on how much of a divisor sum survives the removal of repeated prime factors. For the rest of the paper we allow these repetitions to account for nearly the entire sum. We first show that only two entries in any one column can be exceptionally large. We then use a real linear form in logarithms to force enough entries in each large row.
+
+\sect{06 \quad / \quad LARGE MULTIPLICITIES}{Two large entries per column}
+\small
+Fix a column $q$. Let $w_1(q)\ge w_2(q)\ge\cdots$ be the entries $E_{pq}$ in descending order, with zeros appended. Use a consistent ordering for ties.
+
+\result{\strong{Lemma 6.} Uniformly in $q$,
+\[
+                 w_2(q)\ll H\sqrt q,\qquad
+                 w_3(q)\ll H q^{1/3}.                              \tag{8}
+\]
+For every fixed $\eta>0$ there are $O_\eta(1)$ entries of weight at least $P^\eta$ in a column, for all sufficiently large $P$.}
+
+\strong{Proof.} For a positive entry write $d=\ord_q(p)$ and $k=v_q(S_p)$. Since $d\mid m_p$, lifting at the odd prime $q$ gives
+\[
+ k\le v_q(p^{m_p}-1)=v_q(p^d-1)+v_q(m_p)
+                     \le v_q(p^{q-1}-1)+H/\log q.
+\]
+This follows by binomial expansion for the $q$th power and for powers prime to $q$. Suppose $r$ distinct inputs $p_1,\ldots,p_r$ have $E_{p_i q}\ge w\ge 6H$. Put $h=\lfloor w/(2\log q)\rfloor$. Each $p_i$ is a $(q-1)$st root of unity modulo $q^h$, and $h\log q\ge w/3$.
+
+All products $\prod_{i=1}^r p_i^{b_i}$ with $0\le b_i\le\lfloor w/(4rH)\rfloor$ are still roots. They are distinct integers by unique factorization, and their logarithms are at most $w/4<h\log q$. They are therefore distinct residues. Every nonzero residue modulo $q$ lifts uniquely to such a root since the derivative of $Z^{q-1}-1$ is a unit at it. Thus
+\[
+                   \big(1+\lfloor w/(4rH)\rfloor\big)^r\le q-1 .
+\]
+Taking $r=2,3$ proves (8), including $w<6H$ trivially. Taking any fixed integer $r>1/\eta$ rules out $r$ entries of weight at least $P^\eta$ once $P$ is large. \hfill$\square$
+
+\sub{The total outside the two largest entries}
+Write $R=\sum_q\sum_{i\ge3}w_i(q)$. Then
+\[
+                              R\le K P^{\alpha+o(1)} .              \tag{9}
+\]
+Indeed for fixed arbitrarily small $\eta>0$, entries below $P^\eta$ contribute at most $K P^{\alpha+\eta+o(1)}$ by (2). Among the others only $O_\eta(1)$ per column remain, and after the first two each costs $O(HP^{1/3})$. This gives (9) since $1/3<\alpha$. No assumption about the least prime or the radical has entered this proof.
+\normalsize
+
+\sect{07 \quad / \quad LARGE ROWS}{Removing a fixed number of prime powers}
+\small
+Let $x_1\ge x_2\ge\cdots$ be the entries in row $p$ in decreasing order with zeros appended. Put $V=V_p$. We give a lower bound on what remains after removing any fixed number of entries.
+
+\result{\strong{Lemma 7.} Fix an integer $J\ge1$ and a number $\epsilon>0$. For all sufficiently large $P$ and every row with $V\ge P^\epsilon$, uniformly for $1\le j\le J$,
+\[
+             V-\sum_{i=1}^j x_i\ \ge\
+                      \frac{V}{H^{j+1}\,(\log H)^2}.                 \tag{10}
+\]}
+
+\strong{Proof.} Remove the first $j$ entries, writing the positive ones as $k_i\log r_i$ for $1\le i\le l\le j$. Set $m=m_p$, $M=m\log p$, and
+\[
+      A=(p^m-1)\prod_{i=1}^l r_i^{-k_i},\qquad D=\log A.
+\]
+This is an integer $A\ge p-1\ge2$. Also $V\le M$ and
+\[
+          0<D\le H+\log2+V-\sum_{i=1}^j x_i .
+\]
+The real linear form
+\[
+        \Lambda=-m\log p+\sum_{i=1}^l k_i\log r_i+\log A
+                     =\log(1-\exp(-M))
+\]
+satisfies $0<|\Lambda|\le 2\exp(-M)$.
+
+Apply the normalized bound [B, Theorem 1.1, (1.4)] with $A$ last. For positive integer arguments $u_i\ge2$ put $h_i=\max(1,\log u_i)$ and let $b_i$ be the coefficients. The lower bound for $\log|\Lambda|$ is
+\[
+  -C_J\left(\prod_i h_i\right)\log B'',\qquad
+   B''=\max\left(3,\max_i |b_i|h_i/\max(1,D)\right),
+\]
+since the field is rational and $l+2\le J+2$. Each numerator is $O(M)$ because $k_i\log r_i\le M$. Consequently
+\[
+              M\ll_J H^{j+1}D\log(\e M/D).
+\]
+Here $D<M$ and $D\ge\log2$. Since $z/\log(\e z)$ is increasing for $z>1$, substitution of a sufficiently large constant times $H^{j+1}\log H$ bounds $M/D$ from above. Thus $D\gg_J M/(H^{j+1}\log H)$. Subtracting $H+\log2$ and using $V\ge P^\epsilon$ gives (10), with the spare factor of $\log H$ absorbing constants. \hfill$\square$
+\normalsize
+
+\sect{08 \quad / \quad A SMALL POSITIVE POWER}{Why the golden ratio occurs}
+\small
+Fix parameters
+\[
+   \alpha<\beta<1/2,\qquad
+   0<b<\log\frac{1+\sqrt5}{2},\qquad
+   T=P^\beta,\qquad s=b/\log H .
+\]
+For large $P$ we have $0<s<1$. Use the nonnegative increasing concave function
+\[
+           f(x)=\min\big(x^s,T^{s-1}x\big)\quad(x\ge 0).             \tag{11}
+\]
+It is linear up to $T$ and has Lipschitz constant $T^{s-1}$. We claim
+\[
+                         \sum_q f(W_q)\ll_{\beta,b} K T^s.          \tag{12}
+\]
+
+\sub{An upper bound by columns}
+The two largest entries in a column contribute at most $2 f(W_q)$. For the rest use the linear upper bound in (11) and (9). Since $\alpha<\beta$,
+\[
+     \sum_{p,q} f(E_{pq})
+        \le 2\sum_q f(W_q)+T^{s-1}R
+        =2\sum_q f(W_q)+o(KT^s).                                   \tag{13}
+\]
+
+\sub{A lower bound by rows}
+As $\exp(-b)>(\sqrt5-1)/2$, the series
+\[
+          \sum_{j=1}^\infty \exp(-b(j+1))
+                    =\frac{\exp(-2b)}{1-\exp(-b)}
+\]
+is greater than 1. Fix $J$ and $\rho>0$ such that the sum through $J$ exceeds $1+2\rho$. Consider any row with $V=V_p\ge T H^{J+2}$. Put
+\[
+       b_0=V,\qquad b_j=\frac{V}{H^{j+1}(\log H)^2}
+                          \quad (1\le j\le J).
+\]
+The vector
+\[
+                     (b_0-b_1,\ b_1-b_2,\ \ldots,\ b_{J-1}-b_J,\ b_J)
+\]
+is decreasing for large $H$ and majorizes the row after padding both lists with zeros to a common length. Indeed its first $j$ entries sum to $V-b_j$ for $1\le j\le J$, at least the corresponding partial sum by (10) with $\epsilon=\beta$. All subsequent partial sums equal $V$.
+\normalsize
+
+\sect{09 \quad / \quad THE FRACTIONAL MOMENT}{Controlling the second largest entries}
+\small
+Concavity implies that the sum of $f$ on the row is at least its sum on the majorizing vector. For instance, for decreasing lists of equal sum the inequalities on partial sums imply the reversed inequalities for sums of $\min(x,t)$ at each $t$, by subtracting $\sum(x-t)_+$ from the total. Approximate $f$ by increasing concave polygonal functions, which are nonnegative linear combinations of such functions and $x$.
+
+Every positive model entry is at least $T$ for large $H$ since $b_J\ge TH/(\log H)^2$. Its contribution can therefore be evaluated using $x^s$. For fixed $j\ge1$ we have
+\[
+      (b_j/V)^s=\exp(-b(j+1)+o(1)).
+\]
+All consecutive ratios $b_{j+1}/b_j$ tend to zero. It follows uniformly in these large rows that
+\[
+ \sum_q f(E_{pq})\ge
+      \left(1+\sum_{j=1}^J \exp(-b(j+1))+o(1)\right) f(V_p)
+                    \ge (2+\rho) f(V_p).
+\]
+The remaining rows together have $\sum f(V_p)\le K(TH^{J+2})^s=O_b(KT^s)$, with $J$ chosen in terms of $b$. By (5),
+\[
+          \left|\sum_p f(V_p)-\sum_q f(W_q)\right|
+                        \le (2\log2) T^{s-1}.
+\]
+Comparison with (13) now gives (12). In particular the estimate accounts for arbitrarily many entries smaller than $T$.
+
+\sub{The column remainder}
+Let $\Delta=\sum_q(W_q-w_1(q))$. This equals $R+\sum_q w_2(q)$. Take $U=C H\sqrt P$ so that $w_2(q)\le U$ by (8), and $U>T$. For $0\le x\le U$, concavity gives $x\le U^{1-s} f(x)$. Hence by (12)
+\[
+       \sum_q w_2(q)\le U^{1-s}\sum_q f(W_q)
+                         \ll_{\beta,b} K U^{1-s} T^s.
+\]
+Using (9) and the values of $s,T,U$ yields
+\result{\[
+      \Delta\le K\sqrt P
+       \exp\left(-\big(b(1/2-\beta)+o(1)\big)
+                              \frac{H}{\log H}\right).             \tag{14}
+\]}
+It remains to justify passing from the column remainder to the whole matrix. The position of a column maximum can vary arbitrarily from column to column.
+\normalsize
+
+\sect{10 \quad / \quad THEOREM 1}{Comparing the two remainders}
+\small
+Each $V_p>0$, since $S_p\ge4$ and $2N$ contains only one factor of 2. With sums over the positive entries define
+\[
+ \mathcal H_{\rm out}=\sum_{p,q}E_{pq}\log(V_p/E_{pq}),\qquad
+ \mathcal H_{\rm in}=\sum_{p,q}E_{pq}\log(W_q/E_{pq}).
+\]
+Their difference is $\sum_p(V_p\log V_p-W_p\log W_p)$ with $0\log0=0$. This is $O(H)$ by (5), since $L\le P^2H$, positive row and column sums are at least $\log3$, and $x\log x$ has derivative $O(H)$ on $[\log3,L]$.
+
+The largest entry in column $q$ contributes at most $W_q-w_1(q)$ to $\mathcal H_{\rm in}$ by $\log t\le t-1$. Every other term costs at most $E_{pq}\log L$, since positive entries are at least $\log3>1$. In a row of sum $V>0$ and maximum $x_1$ the contribution to $\mathcal H_{\rm out}$ is at least $V\log(V/x_1)\ge V-x_1$. Therefore
+\[
+     \Delta'=\sum_p\left(V_p-\max_q E_{pq}\right)
+               \le\mathcal H_{\rm out}\ll H(\Delta+1).
+\]
+By (10) with $J=1$ and $\epsilon=1/4$, every row with $V_p\ge P^{1/4}$ has remainder at least $V_p/(H^2(\log H)^2)$. Smaller rows cost at most $K P^{1/4}$ altogether. Hence
+\[
+         L\le K P^{1/4}+H^2(\log H)^2\Delta'
+                       \ll K P^{1/4}+H^3(\log H)^2(\Delta+1).
+\]
+For any $c<c_*$ with $c>0$, choose $\beta>\alpha$ close enough to $\alpha$ and $b$ below and close enough to the endpoint on page 8 that $b(1/2-\beta)>c$. The powers of $H$ are absorbed by the strict gap in (14). This proves Theorem 1. \hfill$\square$
+
+\sub{In terms of the size of the number}
+For every fixed $0<c'<4c_*/9$ the conclusion implies, for sufficiently large $N$,
+\[
+              P\ge L^{2/3}\exp\left(c'\frac{\log L}{\log\log L}\right).
+\]
+Indeed use $K\le P$ and choose $c<c_*$ with $4c/9>c'$. For $P\le L$, use $H\ge(2/3)\log L$ and $\log H\le\log\log L$ in $H\ge(2/3)\log L+(2c/3)H/\log H$. For $P>L$ the result follows immediately.
+
+\sub{Limitation}
+Even the stronger exponent in Theorem 2 leaves room for the largest prime to grow much faster than any power of $\log N$. This proof does not bound the number or size of all possible prime supports.
+\normalsize
+
+\sect{11 \quad / \quad CONTEXT}{Inputs and checks}
+\small
+\sub{Classical inputs}
+\refitem{[M]}{https://doi.org/10.5802/jtnb.1095}{Brendan Murphy, Misha Rudnev, Ilya Shkredov and Yuri Shteinikov, \emph{On the few products, many sums problem}.} Journal de Th\'eorie des Nombres de Bordeaux 31 (2019), 573--602. Theorem 1.4, including the subgroup clause, and the first paragraph of Section 6. The latter records the earlier $5/2$ energy estimate.
+\refitem{[B]}{https://arxiv.org/abs/2209.00275}{Yann Bugeaud, \emph{$B'$}.} Theorem 1.1, inequality (1.4), on lower bounds for linear forms in logarithms with coefficients normalized by the height of the last argument. The fixed number of arguments is essential. The proof on pages 7--9 fixes $J$ before taking the limit.
+\refitem{[Z]}{https://mathworld.wolfram.com/ZsigmondyTheorem.html}{Bang--Zsigmondy primitive prime divisor theorem.} Cited in the special case $p^m-1$ with $p$ an odd prime and $m\ge3$. The use of the theorem is confined to the length bound on page 4.
+
+\sub{Additional input isolated in Theorem 2}
+\refitem{[A]}{https://github.com/openai/math/blob/main/lean/docs/383.md}{OpenAI, \emph{The abc conjecture}, December 2026, statement and scope of the formalization.} Page 5 states the precise integer inequality used. An explicit constant or a bound over number fields is unnecessary. Theorem 1 and the distinct-pair estimate (2) are independent of this input.
+
+\sub{Checks on the exponents}
+The exponent in (4) is $-2/3+(69/80)/3=-91/240$. The crossing with the elementary bound thus gives $(2/3)/(1+91/240)=160/331$. Using only the $5/2$ energy estimate throughout would give $16/33$ in place of $160/331$, still strictly below $1/2$.
+
+In (14) the gain comes from $(T/U)^s$, where $T=P^\beta$ and $U$ is a constant times $H\sqrt P$. The strict inequality $\beta>\alpha$ pays for the $o(1)$ in (9). Neither $\beta$ nor the number of terms $J$ is allowed to depend on $P$.
+
+\sub{Review status}
+This is an AI-assisted mathematical draft. No formal verification of this argument, independent replay of [A], or claim of priority is made.
+\normalsize
+\end{document}

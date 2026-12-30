@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [The largest prime factor of an odd perfect number](05-Harmonic/Crown.pdf) bounds prime pairs using three moduli and controls high multiplicities with a fractional moment. [Source](05-Harmonic/source/Crown-source/)
 - [Exponents and the extremes of the prime support of an odd perfect number](05-Harmonic/Horizon.pdf) derives asymptotic lower bounds for the sum of the exponents and a tradeoff with the largest prime. [Source](05-Harmonic/source/Horizon-source/)
 - [An exponent obstruction for odd perfect numbers](05-Harmonic/Sixth.pdf) proposes a proof under Dirichlet GRH that some ordinary prime exponent a must have gcd(a+1,15)=1, forcing a prime sixth power. [Source and checks](05-Harmonic/source/Sixth-source/)
 - [Prime counts for odd perfect numbers with restricted exponents](05-Harmonic/Census.pdf) gives a lower bound of 10²⁸ ordinary primes when every ordinary exponent plus one is divisible by 3 or 5. [Source and checks](05-Harmonic/source/Census-source/)
@@ -63,7 +64,7 @@ Each section links its papers to the available Python and C++ programs, TeX sour
 | [Factor counts and forced powers](02-Factors/) | 10 PDFs · 5 ZIPs |
 | [The abc bound, largest factors and radicals](03-Structure/) | 7 PDFs |
 | [Reduced denominators and deletion](04-Denominators/) | 2 PDFs · 4 notes · 2 ZIPs |
-| [Odd harmonic numbers and multiplier transfer](05-Harmonic/) | 21 PDFs · 6 notes · 26 ZIPs |
+| [Odd harmonic numbers and multiplier transfer](05-Harmonic/) | 22 PDFs · 6 notes · 27 ZIPs |
 | [Shared primes and simultaneous divisibility](06-Overlap/) | 9 notes |
 | [Cancellation networks and counterexamples](07-Cancellation/) | 7 notes · 6 ZIPs |
 | [Deleting a prime-power component](08-Components/) | 4 notes |
