@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Integral rings for iterated factorizations and a three-generation bound](Splitting.md) · Markdown · Under (F), describes the ring of elements of negligible log denominator through successive proper splits. Bounds the product of a fixed finite collection of large prime powers by $N^{1/17+o(1)}$ under the exponent, Euler prime and two coverage conditions in Sections 2 and 7.
 - [How large must a second supplier of a prime be?](Suppliers.md) · Markdown · Assuming (F), if an independent prime supplies a large factor then a second short supplier forces a rational polynomial. Prime-power orders rule out the short case for one or two copies. [Checks](source/Suppliers-source/verify.py)
 - [A fixed algebra for the quadratic characters of divisor sums](Quadratic.md) · Markdown · Under (F), a positive share of output comes from primes occurring exactly once. A fixed group algebra realizes Shtuka.Small for finitely many paths. Computes the diagonal box and, conditionally on quadratic GRH, its leading squared norm. [Checks](source/Quadratic-source/verify.mjs)
 - [Separating divisor chains from large prime powers](Branches.md) · Markdown · Under (F), composite divisor chains from distinct prime bases separate, and a large overlap from one root requires equality of the relative algebraic closures of the paths. The global exponent bound counts only small transfers of bounded multiplicity in successive limits.
