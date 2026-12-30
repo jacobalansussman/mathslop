@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Detecting a returning prime with small sets of factors](05-Harmonic/Contacts.md) · Under (F), a constraint on all inputs along a path and a lower bound on the radical of p+1 on short cycles with bounded exponents.
 - [Divisor chains with arbitrarily small starting primes](05-Harmonic/Rays.md) · Conditional on (F), a restriction on all primes reachable in both directions from an infinite chain, including an exclusion for fixed exponents and negligible cofactors along the chain.
 - [Return times in the divisor-sum graph](14-Global-Incompatibility/Return-times.pdf) · A proposed first-return bound for every group of primes at every positive time, with exact cyclic exceptions. [Proof, representation learning and reproducible checks](14-Global-Incompatibility/)
 - [A denominator bound after deleting primes from the divisor graph](05-Harmonic/Forks.md) · Under (F), a weighted divisor graph bound survives any fixed number of vertex deletions and forces arbitrarily many disjoint triples along an unbounded family.
