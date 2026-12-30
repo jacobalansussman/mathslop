@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [A fixed algebra for the quadratic characters of divisor sums](05-Harmonic/Quadratic.md) constructs a fixed group algebra for the quadratic characters of selected divisor sums, evaluates the diagonal shtuka box and proves a conditional bound on primes occurring once.
 - [Separating divisor chains from large prime powers](05-Harmonic/Branches.md) uses logarithmic forms and affine subadditivity to separate composite divisor chains and refine the conditional distribution bound for large exponents.
 - [Divisors of a large prime power minus one](05-Harmonic/Subproducts.md) gives a conditional independence criterion for arbitrary divisors of a large prime power minus one and a bound on repetitions across several generations.
 - [How many independent exterior factors do large prime powers require?](05-Harmonic/Exterior.md) bounds the required algebraic independence of the exterior factors under the logarithmic frame hypothesis. Includes a restriction on sharing of factors in the equality case.
