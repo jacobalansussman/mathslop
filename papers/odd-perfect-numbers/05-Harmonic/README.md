@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [A stretched exponential gap below the largest-prime cube bound](CubeGap.md) · A bound for the largest prime using Padé approximation, roots of unity and three logarithms. [Checks](source/CubeGap-source/verify.py)
 - [How many large prime divisors does low rank force?](TailCount.md) · Low rank forces a positive fraction of prime divisors above each fixed power of their number, with no exponent restriction. [Checks](source/TailCount-source/verify.py)
 - [A rank bound after removing one prime factor per row](OddArrows.md) · For arbitrary exponents, $\omega(N)\le(\log(2P))^{O(1+r)}$ by a nonvanishing argument and two determinant expansions. [Checks](source/OddArrows-source/verify.py)
 - [A rank bound from counting all exponents at once](Definable.md) · Low residual rank forces large primes or exponents at many vertices, using uniform point counts. [Checks](source/Definable-source/verify.py)
