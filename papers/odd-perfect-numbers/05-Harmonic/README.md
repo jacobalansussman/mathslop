@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Prime powers at moving sets of targets](MovingPlaces.md) bounds the share of log size in a moving set of prime powers. Includes an elementary bound, an unrestricted estimate charging large contributions individually, and separate extensions conditional on integer $abc$. [Checks](source/MovingPlaces-source/verify.py)
 - [How many large prime factors survive arbitrary deletions?](RadicalGrowth.md) gives a lower bound on the log radical that survives arbitrary prime deletions and a tradeoff between the largest prime and the count above a moving threshold. Applies also to odd harmonic numbers and groups with small incoming supply.
 - [A denominator bound for restricted Ore numbers and nearby integers](OreBudget.md) extends the fixed-prime bounds to odd harmonic numbers with $\tau(N)\equiv2\bmod4$. Gives a denominator inequality for all odd integers with one odd exponent, including an extra term for small primes and high powers.
 - [How much of an odd perfect number can lie at fixed primes?](FixedPlaces.md) bounds the limiting share of log height on any fixed finite set by $2/(4+\sqrt3)$, with $8/23$ for a singleton. Includes a stationary version under exponent growth and exact interpolation checks.
