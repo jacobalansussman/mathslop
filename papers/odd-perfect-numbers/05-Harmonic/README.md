@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [A denominator bound with arbitrary exponents](Denominator.pdf) · PDF · 29 December 2026. Assuming truncated Vojta, a positive fraction of log size must remain on branching prime powers after any fixed number are omitted, in any unbounded sequence of odd perfect numbers or odd harmonic numbers with divisor count twice an odd number. [Source and finite checks](source/Denominator-source/)
 - [Branching and the size of prime components](Branching.pdf) · PDF · 29 December 2026. Under truncated Vojta, pages 2–12 bound the size of sets with few branching vertices using output to other primes. Pages 13–20 treat ordinary cycles of arbitrary length. [Source and finite checks](source/Branching-source/)
 - [Prime divisibilities on arithmetic surfaces](Surfaces.pdf) · PDF · 29 December 2026. Under truncated Vojta, pages 3–7 study the next supplier to a prime. Pages 8–18 apply the result to simple cycles and branching components. [Source and finite checks](source/Surfaces-source/)
 - [Directed cycles among the ordinary primes of an odd perfect number](Cycles.pdf) · PDF · 29 December 2026. Pages 1–11 treat the acyclic case under truncated Vojta. Pages 12–17 treat strongly connected blocks sending output to a single chain. Page 18 gives an unconditional consequence for bounded chain lengths. [Source and finite checks](source/Cycles-source/)
@@ -61,3 +62,4 @@ Each ZIP keeps the original working layout, including the data and logs used by 
 - [Cycles-source.zip](Cycles-source.zip) · [Browse source](source/Cycles-source/)
 - [Surfaces-source.zip](Surfaces-source.zip) · [Browse source](source/Surfaces-source/)
 - [Branching-source.zip](Branching-source.zip) · [Browse source](source/Branching-source/)
+- [Denominator-source.zip](Denominator-source.zip) · [Browse source](source/Denominator-source/)

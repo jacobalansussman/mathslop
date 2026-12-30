@@ -1,0 +1,4 @@
+Column identities checked on 3645 numbers and denominator divisibility on 90625 unitary cuts
+Critical values, double covers and the exponent exceptions in Lemma 3 checked
+Shifted derivative Eisenstein tests passed for every odd prime length below 500
+Finite full-column and inverse tests passed on 5400 matrices

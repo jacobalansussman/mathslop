@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [A denominator bound with arbitrary exponents](05-Harmonic/Denominator.pdf) proposes a bound under truncated Vojta on the reduced denominator of the abundancy ratio when few primes branch. See page 2 for the consequences for odd perfect numbers and the restricted harmonic case. [Source and checks](05-Harmonic/source/Denominator-source/)
 - [Branching and the size of prime components](05-Harmonic/Branching.pdf) proposes a bound under truncated Vojta on the size of strongly connected sets with few branching primes and treats ordinary cycles of arbitrary length. See pages 1–2 for the assumptions. [Source and checks](05-Harmonic/source/Branching-source/)
 - [Prime divisibilities on arithmetic surfaces](05-Harmonic/Surfaces.pdf) proposes that under truncated Vojta, bounded exponents and bounded ordinary component sizes force the number of branching components to grow in any unbounded family. See page 18. [Source and checks](05-Harmonic/source/Surfaces-source/)
 - [Directed cycles among the ordinary primes of an odd perfect number](05-Harmonic/Cycles.pdf) proposes conditional finiteness for bounded exponents when deleting the Euler prime destroys all directed cycles. Page 18 gives an unconditional result with a bound on prime-output chain length. [Source and checks](05-Harmonic/source/Cycles-source/)
@@ -57,7 +58,7 @@ Each section links its papers to the available Python and C++ programs, TeX sour
 | [Factor counts and forced powers](02-Factors/) | 10 PDFs · 5 ZIPs |
 | [The abc bound, largest factors and radicals](03-Structure/) | 7 PDFs |
 | [Reduced denominators and deletion](04-Denominators/) | 2 PDFs · 4 notes · 2 ZIPs |
-| [Odd harmonic numbers and multiplier transfer](05-Harmonic/) | 15 PDFs · 6 notes · 20 ZIPs |
+| [Odd harmonic numbers and multiplier transfer](05-Harmonic/) | 16 PDFs · 6 notes · 21 ZIPs |
 | [Shared primes and simultaneous divisibility](06-Overlap/) | 9 notes |
 | [Cancellation networks and counterexamples](07-Cancellation/) | 7 notes · 6 ZIPs |
 | [Deleting a prime-power component](08-Components/) | 4 notes |

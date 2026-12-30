@@ -1,0 +1,454 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={A denominator bound with arbitrary exponents}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[1]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Sg}{S}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\tower}{\mathcal T}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dl}{\dd\!\log}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\lpf}{\operatorname{lpf}}
+\newcommand{\pbar}{\overline}
+\newcommand{\vT}{\nu_T}
+\newcommand{\ph}{\Phi}
+\phantomsection\pdfbookmark[1]{Statement}{start}
+\capline{01 \quad / \quad CONDITIONAL RESULT}
+{\fontsize{24.88}{28}\selectfont\bfseries\sffamily\color{ink}A denominator bound with\\[1pt]arbitrary exponents\par}
+\vspace{5pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted draft for review\par}
+\vspace{9pt}
+Let $n$ be an odd positive integer with at most one odd exponent in its prime factorization. This includes squares and odd integers having exactly twice an odd number of divisors. Write
+\[
+      a_p=v_p(n),\quad S_a(T)=1+T+\cdots+T^a,\quad
+      D(n)=\frac{n}{\gcd(n,\sigma(n))}.
+\]
+Draw $p\to q$ when $p,q\mid n$ are primes and $q\mid S_{a_p}(p)$. Say $p$ branches if it has at least two distinct successors. A prime occurring many times in one output still counts as a single successor.
+
+\result{\strong{Theorem 1.} Assume the truncated height inequality (V) on page 3. For each fixed $b\ge0$ there is a constant $C_b$ such that whenever at most $b$ primes branch,
+\[
+                 \log n\le C_b\big(1+\log D(n)\big).
+\]
+There is no bound on exponents, on the number of primes, or on how many successors any one branching prime has.}
+
+\sub{Why the denominator matters}
+The integer $D(n)$ is the reduced denominator of $\sigma(n)/n$. In an odd perfect number it equals one. In a harmonic number it is small enough for the bound to give finiteness when the number of branching primes is bounded. Page 2 gives a stronger consequence for the total size of the branching prime powers.
+
+\sub{Status}
+The proof uses (V) on fixed varieties of different dimensions. Its cited source has not been independently verified here. This proposal gives no effective constant. It leaves open unrestricted finiteness, the existence of odd perfect numbers and the restricted Ore conjecture.
+
+\sect{02 \quad / \quad APPLICATIONS}{How much branching is required}
+\small
+Write $\mathcal B(n)$ for the set of primes branching in the graph of $n$. All conclusions on this page assume Theorem 1.
+
+\result{\strong{Corollary 2.} Remove any $b$ primes from consideration, meaning a set $T$ of at most $b$ primes. Then
+\[
+ \log n\ll_b 1+\log D(n)+
+                 \sum_{p\in\mathcal B(n)\setminus T} a_p\log p . \tag{1}
+\]
+More generally one can replace the last sum by $\log(n/m)$ for any unitary divisor $m$ whose graph has at most $b$ branching vertices.}
+
+\strong{Proof.} Put $w=n/m$ so that $\gcd(m,w)=1$. At a prime of $m$, the deficit of copies in $\sigma(m)$ is at most its deficit in $\sigma(n)$ plus the number supplied by $\sigma(w)$. Thus
+\[
+                 D(m)\mid D(n)\sigma(w),\qquad \sigma(w)\le w^2.
+\]
+Apply Theorem 1 to $m$ and add $\log w$. For (1) take $w$ to be the product of the exact powers of the primes in $\mathcal B(n)\setminus T$. Deleting those vertices cannot create any new arrows. \hfill$\square$
+
+\sub{Odd harmonic numbers}
+Let $\tau(n)$ count divisors. If $n$ is harmonic then $\sigma(n)\mid n\tau(n)$, so $\sigma(n)/\gcd(n,\sigma(n))\mid\tau(n)$ and $D(n)\le\tau(n)$. The elementary divisor bound $\log\tau(n)=o(\log n)$ follows by bounding $a+1$ by $p^{\epsilon a}$ on sufficiently large primes, and allowing a fixed constant at each remaining prime.
+
+For odd harmonic $n$ with $\tau(n)\equiv2\pmod4$, exactly one exponent is odd. Every odd perfect number also has this form since $v_2(\sigma(n))=1$ and $S_a(p)$ is even exactly when $a$ is odd, with $4\mid S_a(p)$ for $a\equiv3\pmod4$.
+
+\result{In any such family tending to infinity, the branching prime powers remaining after removal of any fixed number of them account for a positive fraction of $\log n$, uniformly in the removal. In particular their number must grow without bound. The fraction can depend on the number removed.}
+\normalsize
+
+\sect{03 \quad / \quad HYPOTHESIS}{The height inequality used here}
+\small
+For a smooth projective integral variety over $\QQ$, a reduced simple normal crossings divisor $\Delta$, an ample divisor $A$ and any rational $\epsilon>0$, assume off a proper closed set
+\[
+        h_{K+\Delta}\le N^{(1)}(\Delta)+\epsilon h_A+O(1). \tag{V}
+\]
+The count charges $\log q$ once at each finite prime meeting the boundary, even at a crossing. We use the height of the divisor itself. All models and all values of $\epsilon$ are fixed before the size limit. The rational-point assertion in [V] is used as a hypothesis.
+
+\sub{Limits and small coefficients}
+Use a scale $H\to\infty$. All sequences of rational quantities entered as coordinates have height $O(H)$ individually, with constants allowed to depend on their index. By countability pass to a subsequence on which every fixed polynomial is eventually zero or eventually nonzero, and the heights of all fixed rational functions divided by $H$ converge. Use the field of these functions modulo eventual equality. Its rational points are generic on every fixed locus in use. The subfield $B$ of functions of height $o(H)$ is relatively algebraically closed by the root height bound, is formally real by specialization and is regular over $\QQ$. Write $\lambda$ for heights divided by $H$ in the limit. Include all necessary fixed divisor heights and counts in the extraction.
+
+Every geometric construction uses finitely many coefficients. For finitely many variables, include enough small coefficients to witness the ideal of relations over $B$, and take the small subfield in that finitely generated field. This too is finitely generated in characteristic zero. The chosen relative basis stays independent on subsequent extension of constants inside $B$. The earlier generic fibre is geometrically integral, and the map after extending constants remains dominant by equality of relative dimensions. Thus for successively adjoining coordinates algebraic after adding small coefficients we may first extend constants and then take the component of the sequence.
+
+\sub{Relative application}
+Spread a fixed smooth model over the small field over a projective model of its coefficients. Resolve in characteristic zero, preserving the smooth generic fibre and its SNC boundary. The absolute canonical class restricts to the relative one up to a base factor. Differences of extensions are vertical up to linear equivalence. Each fixed effective vertical divisor is bounded by a pullback of a sufficiently large divisor on the base, of height $o(H)$. The ample height on the total model is $O(H)$ by rational evaluation. Applying (V) and then letting $\epsilon$ decrease gives $\lambda(K+\Delta)\le\lim N^{(1)}(\Delta)/H$. See also [S, p.\ 2].
+\normalsize
+
+\sect{04 \quad / \quad ARITHMETIC}{Small cofactors at a shared prime}
+\small
+An effective divisor has height bounded below by $-o(H)$, including after subtracting its good finite contributions. The bad primes in a fixed spread have total log size $o(H)$ in a truncated count by clearing the small coefficients and removing the exceptional locus of the base. Heights of ratios of sections are bounded above by their common divisor height up to $o(H)$. On a curve, a divisor of positive degree has positive normalized height if some coordinate does. Compare a large multiple with a pole divisor by Riemann--Roch. Thus an affine curve generated by integral coordinates of positive weight has genus zero and at most two geometric points at infinity by (V) applied to the reduced pole set on its smooth projective normalization.
+
+\sub{An estimate uniform in the exponent}
+Mark $0,1,\infty$ on the line at $p^{a+1}$. Using $p^{a+1}-1=(p-1)S_a(p)$ gives
+\[
+ \log\rad S_a(p)\ge (a-1-\epsilon(a+1))\log p-O_\epsilon(1). \tag{2}
+\]
+All finite exceptional points of the line can be absorbed into the constant. Here $\rad$ denotes the product of distinct prime divisors.
+
+\result{\strong{Lemma 3.} There exist $0<\kappa<1/2$ and $K_0$ with the following properties. Call a relation
+\[
+ S_a(p)=Cq^k,\quad q>K_0,\quad 1\le C<q^\kappa \tag{3}
+\]
+admissible when $p,q$ are odd primes, $C$ an odd integer, $a\ge2$ even and $k\ge1$.
+\begin{enumerate}
+\item Either $k=1$ or $k=a=2$.
+\item Two distinct inputs cannot have admissible relations to the same target.
+\item If $k=a=2$ then no admissible relation has target $p$.
+\end{enumerate}}
+
+\strong{Proof.} For each assertion it suffices to exclude failure along a sequence as $K_0\to\infty$, $\kappa\to0$. Then $H=\log q$ and $\log C=o(H)$. Since $a\log p=kH+o(H)$, (2) with $\epsilon=1/20$ excludes $k\ge2$ when $a\ge4$ and $k\ge3$ when $a=2$. This proves part 1. For the rest keep each exponent fixed or let it diverge.
+\normalsize
+
+\sect{05 \quad / \quad TWO INPUTS}{Fixed exponents}
+\small
+Consider $S_a(p)=Cq^k$ and $S_b(v)=Dq^l$ with $p\ne v$ and $a,b$ fixed. Both inputs have positive weight. If $a=b=2$ and $k=l$, the roots modulo $q^k$ are simple and paired by $t\mapsto-1-t$. Thus $p=v$ or $p+v+1\ge q^k$, both impossible since the inputs are $q^{k/2+o(1)}$.
+
+\sub{The case $k=l=1$}
+Write $S_a(p)=cS_b(v)$, $c=C/D\in B$. Each $S_d$ has simple critical points with distinct critical values. Indeed at a critical point $u$,
+\[
+       S_d(u)=(d+1)u^d=\frac{d+1}{d+1-du}.
+\]
+The derivative numerator $dT^{d+1}-(d+1)T^d+1$ has no multiple root except $1$, which cancels. Each fibre therefore has at least $d-2$ simple points.
+
+For $a,b\ge4$ the two finite branch sets, with the second scaled by $c$, cannot be equal. Equality forces $a=b$ and $c=1$ by the finite nonzero set and positivity, and then $p=v$. For unequal sets the fibre product is geometrically irreducible. Over the complex numbers each cover has symmetric monodromy, since its finite branch loops are transpositions generating a transitive group. A loop at an unshared value gives a transposition in just one factor of the joint group. Conjugating by this group gives that whole symmetric factor. Surjectivity to the other factor now gives transitivity on the product.
+
+Project to $v$ on the normalization. This degree-$a$ map has at least $(a-1)(b-2)$ simple finite ramification points, counting the simple preimages under $cS_b$ of the critical values of $S_a$. For $b\ge6$ this exceeds $2a-2$. For $b=4$ at least one of the $a-1$ values is unshared, improving the bound strictly. Both contradict genus zero.
+
+For $a=2$, $b\ge4$, use $(2p+1)^2=4cS_b(v)-3$. There are at least four simple roots on the right. For $b=4$ a multiple root would require $c$ algebraic and thus rational. Its rational critical value would force a rational critical point, whereas $4T^3+3T^2+2T+1$ has none. This again gives positive genus.
+
+\sub{One exponent and multiplicity both two}
+If $a=k=2$ and $l=1$, use $(2p+1)^2=(4C/D^2)S_b(v)^2-3$. The two fibres give at least $2b-4$ simple roots for $b\ge4$. For $b=2$ a multiple root would require $3C=4D^2$, impossible by parity. This handles both orientations.
+\normalsize
+
+\sect{06 \quad / \quad VARIABLE EXPONENTS}{Two large powers and the quadratic case}
+\small
+\sub{Completing part 2 of Lemma 3}
+First let $a,b\to\infty$. We have $k=l=1$ and both $p$ and $v$ have negligible log size. Put
+\[
+ x=p^{a+1},\quad y=v^{b+1},\quad c=\frac{(p-1)C}{(v-1)D}.
+\]
+Then $x-(1-c)=cy$, with $c\in B$ and $c\ne1$ by distinct prime bases. The number $x/(1-c)$ has height $H+o(H)$, while its finite count for $0,1,\infty$ is negligible, a contradiction.
+
+Next suppose $a\to\infty$ and $b$ is fixed. For $l=1$,
+\[
+             p^{a+1}=1+cS_b(v),\qquad c=(p-1)C/D\in B.
+\]
+The right side as a polynomial in $v$ has simple roots. At positive rational specializations of $c$ the critical-value formula on page 5 would force a negative critical value of $S_b$ to be taken at a real input, impossible for even $b$. Mark those roots and infinity on the line. The degree $b-1$ of the log canonical divisor is positive but the finite count is negligible since $p^{a+1}$ has radical $p$.
+
+For $b=l=2$, the smooth conic $S_2(v)=Dq^2$ has two geometric points at infinity. Mark those and the zeros of $1+(p-1)Cq$. The latter give at least one more point since $q$ has poles at both infinities. The finite count is again negligible because that linear function is $p^{a+1}$. This completes part 2.
+
+\sub{A predecessor for the square equation}
+Suppose $S_2(u)=Cq^2$ and $S_b(v)=D u^l$ are both admissible. Now $\log u\sim H$ and $C,D$ are small. For fixed $b$ and $l=1$,
+\[
+              CD^2q^2=S_b(v)^2+D S_b(v)+D^2 .
+\]
+There are at least four simple roots by the two fibres for $b\ge4$. For $b=2$ the two values are nonreal at positive specialization, so neither is $3/4$. This contradicts genus zero. For $b=l=2$, the two double covers of the $u$ line given by $Cq^2=S_2(u)$ and $(2v+1)^2=4D u^2-3$ have disjoint simple branch pairs. Their compositum is a connected degree-four cover of genus one by Riemann--Hurwitz. Finally for $b\to\infty$ use the first conic with the extra mark $1+(v-1)D u=v^{b+1}$ as above. This proves part 3. \hfill$\square$
+\normalsize
+
+\sect{07 \quad / \quad THE LIMIT}{The logarithmic weights cannot disappear}
+\small
+Suppose Theorem 1 fails for fixed $b$. Take $H=\log n\to\infty$ and $\log D(n)=o(H)$. At every prime the difference between the output and input valuations is $v_q(\sigma(n))-v_q(n)$. The sum of the negative parts weighted by $\log q$ equals $\log D(n)$. The positive parts have weighted sum
+\[
+        \log D(n)+\log(\sigma(n)/n)
+        \le\log D(n)+\log(1+\log n)=o(H).                 \tag{4}
+\]
+The last estimate uses the harmonic sum. Write
+\[
+        S_{a_p}(p)=R_p\prod_{q\mid n}q^{M_{pq}},
+        \qquad M_{pq}=v_q(S_{a_p}(p)),\quad \gcd(R_p,n)=1 .
+\]
+Thus $\sum\log R_p=o(H)$, including the contribution at 2.
+
+\sub{A bounded set of endpoints}
+Mark the branching vertices and the odd-exponent vertex if present as exceptional. There are at most $b+1$. At every other vertex retain its arrow only if it has one successor and the relation with $C=R_p$ is admissible by Lemma 3. All nonexceptional vertices without a retained arrow have aggregate weight $\sum a_p\log p=o(H)$. Indeed a vertex with no successor costs at most $\log R_p$. With one successor, (2) gives
+\[
+                 a_p\log p\ll 1+\log q+\log R_p.
+\]
+For a discarded arrow either $q\le K_0$ or $\log q\le\kappa^{-1}\log R_p$. Finally the number of vertices is $o(H)$ by distinctness.
+
+\sub{The retained paths}
+Each target has at most one retained predecessor. For multiplicity one the input log is at most $\rho\log q$, $\rho=(1+\kappa)/2<1$. A multiplicity-two arrow has no retained predecessor. Thus there are no retained cycles. The paths terminate at exceptional or discarded vertices. At distance $s\ge1$ before an endpoint $v$, the input power has log size at most
+\[
+                     (2+\kappa)\rho^{s-1}\log v.              \tag{5}
+\]
+Indeed every step closer to $v$ has multiplicity one. All paths ending at discarded vertices therefore have aggregate log weight $o(H)$. Those ending at the at most $b+1$ exceptional vertices have a uniform geometric bound for the weight outside any fixed depth.
+\normalsize
+
+\sect{08 \quad / \quad CONSERVATION}{Every positive transfer lies on a cycle}
+\small
+Index the remaining paths by endpoint and distance, ordering the exceptional vertices by size. Pass to a generic diagonal subsequence fixing all discrete data at every fixed position, allowing an integer exponent to tend to infinity. Include the endpoints. Keep the positions of positive weight
+\[
+       w_i=\lim\frac{a_i\log p_i}{H}>0.
+\]
+By (5) their sum is one. For each such pair of positions let
+\[
+       e_{ij}=\lim\frac{M_{ij}\log p_j}{H}.
+\]
+These are nonnegative and
+\[
+          \sum_j e_{ij}=w_i,\qquad \sum_i e_{ij}=w_j.        \tag{6}
+\]
+Indeed each limiting row and column sum is at most the indicated weight by (4) and the row equations. The sum over retained positions through any fixed depth misses at most the input weights outside that depth twice, plus $o(1)$ by (4) and the bound on $\sum\log R_p$. Letting depth grow proves total equality, hence equality at every position.
+
+\sub{Strongly connected classes}
+Draw an arrow only for $e_{ij}>0$. From a target take the set of all reachable vertices, including that target. It has no outflow. By (6) and summability it can have no inflow either. Thus the source of each arrow is reachable from its target. Every arrow stays inside one strongly connected class, even for an infinite graph.
+
+Call a position regular if $a_i$ is fixed, growing if $a_i\to\infty$. At a regular position $\lambda(p_i)=w_i/a_i>0$. Each such column is supplied exactly at every sufficiently late term, by (4) and the negative-part bound. At a growing position $\lambda(p_i)=0$.
+
+\result{\strong{Two possibilities.} A finite class must supply all its growing powers from a fixed list of regular inputs. We exclude this on pages 9--12. An infinite class contains an infinite sequence of retained arrows, in reverse order, and some exceptional row must supply infinitely many levels. We exclude this on pages 13--17.}
+
+\sub{No finite set of regular positions is full internally}
+If all copies were supplied inside that set, the product of its exact powers would divide its divisor sum. Its abundancy tends to one since it has finitely many bases and each tends to infinity. It is strictly greater than one, hence eventually cannot be integral. This argument applies to any nonempty finite set of regular positions.
+\normalsize
+
+\sect{09 \quad / \quad FINITE CLASSES}{The remaining factors have small radicals}
+\small
+Suppose a class is finite, with regular positions $I$ and growing positions $G$. The latter set is nonempty by page 8. For $g\in G$ write $x_g=p_g^{a_g+1}$. Then
+\[
+ \lambda(x_g)=w_g,\quad \log\rad x_g=o(H),\qquad
+ \log\rad(x_g-1)=\log x_g+o(H) .                            \tag{7}
+\]
+Use (V) at $0,1,\infty$ and then let $\epsilon$ decrease. This excludes a positive transfer from $G$ to $G$, since every target there has negligible base log and a positive transfer would lose a positive fraction of $H$ in repeated factors. Thus $I$ is nonempty.
+
+\sub{No shared regular target between two growing inputs}
+For two distinct $x_g,x_{g'}$, their joint field over $B$ has rank two. Otherwise on a smooth curve mark both sets of zeros and poles. By (V) there are at most two points in all, so a nontrivial monomial in the two functions is constant over the algebraic closure of $B$, by their divisors. This would give negligible height, impossible for a product of fixed powers with distinct prime bases, even with negative exponents. On the two independent lines mark $0,1,\infty$ on each. Every prime shared by $x_g-1$ and $x_{g'}-1$ costs its weight from the maximum count in (7). Thus no such prime has positive weight.
+
+\sub{Equations at the regular positions}
+Let $M$ be the matrix of internal multiplicities in $I$. Its entries are fixed after extraction because the target exponents are fixed and their columns are exact. Write
+\[
+ U_i=S_{a_i}(p_i)\Big/\prod_{j\in I}p_j^{M_{ij}},\qquad
+ L=\operatorname{diag}(a_i)_{i\in I}-M .
+\]
+Each $U_i$ is a positive integer of negligible log radical. Its mass away from $G$ is negligible by (6), and $G$ has finitely many small bases. Put $r_i=\lambda(U_i)$. Some $r_i$ is positive because $G$ must receive all its weight from $I$.
+
+The inverse of $L$ exists and is nonnegative. The matrix $M\operatorname{diag}(1/a_i)$ has column sums at most one and no nonempty subset full internally. Following columns must reach a strict loss in finitely many steps from each start. Thus a common power has all column sums strictly below one, and the inverse follows by the geometric series.
+\normalsize
+
+\sect{10 \quad / \quad LOGARITHMIC FORMS}{Choosing a direction of decrease}
+\small
+Work over the small field of this finite tuple. The $p_i$ are algebraic over the $U_i$. Indeed differentiate the row equations over the latter field, using logarithmic coordinates. The coefficient matrix is
+\[
+       \operatorname{diag}\left(\frac{p_i S'_{a_i}(p_i)}{S_{a_i}(p_i)}\right)-M .
+\]
+Its values tend to $L$, so all relative differentials vanish. Use characteristic zero.
+
+Choose a transcendence basis $V_1,\ldots,V_d$ among the $U_i$. On a smooth projective model resolve all the functions as maps to projective lines. Mark the reduced union of the zeros and poles of the $U_i$ and the poles of the $p_i$, resolving to SNC. The count is negligible by integrality and the radical estimate for $U_i$. The nonzero logarithmic top form
+\[
+                      \omega=\bigwedge_j \dd\log V_j
+\]
+has effective zero divisor $E$ in the log canonical bundle. Thus $\lambda(E)=0$ by (V).
+
+\sub{The rates are rational}
+Replacing one factor of the wedge by $\dd\log U_i$ gives another section. Its ratio to $\omega$ has negligible height. Consequently
+\[
+              \dd\log U_i=\sum_j c_{ij}\dd\log V_j,\qquad c_{ij}\in B .
+\]
+In fact each $c_{ij}$ lies in $\QQ$. The integer columns of the divisorial orders of the $V_j$ on a geometric projective model have full rank, since a dependence would give a constant monomial. Taking residues gives an integer linear system with integer right side and a unique solution. Clearing denominators shows that a positive power of $U_i$ is a monomial in the $V_j$ times a small constant. Hence
+\[
+                      r_i=\sum_j c_{ij}\lambda(V_j).
+\]
+Choose rational $b_j$ sufficiently near these actual basis weights, preserving the equalities $r_i=0$ and signs for $r_i>0$. This is possible by density on the rational subspace defined by the equalities. Let $\partial$ be the derivation fixing $B$ and sending $V_j$ to $b_j V_j$, extended by separability. Then
+\[
+          \partial U_i=\gamma_i U_i,\qquad \gamma_i=\sum_j c_{ij} b_j\ge0,
+                    \qquad \gamma_i>0\ \Longleftrightarrow\ r_i>0 .
+\]
+\normalsize
+
+\sect{11 \quad / \quad THE REAL PLACE}{Finite exponential expansions}
+\small
+We include the derivative step of [C, pp.\ 14--16] in this setting. In local logarithmic coordinates the matrix of the $\dd\log V_j$ has determinant cutting out $E$. By the adjugate formula $\partial$ is a logarithmic vector field with poles at most $E$. Write $P_i$ for the pole divisor of $p_i$. For every fixed $m\ge1$,
+\[
+                \operatorname{poles}(\partial^m p_i)\le P_i+(2m-1)E .
+\]
+Indeed a regular logarithmic vector field preserves the ideals of boundary components, so the first step costs only $E$. At a pole introduced along $E$, differentiation can increase the order by at most one more in addition to the pole of the vector field. This proves the bound in codimension one. The total finite contribution of $P_i$ is negligible since it is the pullback of infinity at an integral coordinate. That of $E$ is at most its height up to $o(H)$. Hence the rational evaluations of all fixed derivatives have log denominators $o(H)$.
+
+\sub{Expansion near infinity}
+Put $W=\exp(L^{-1}\log U)$ componentwise at the positive inputs. The equations give
+\[
+      W_i=p_i\prod_j S_{a_j}(1/p_j)^{(L^{-1})_{ij}} .
+\]
+In reciprocal coordinates this is analytic near zero with identity derivative. Thus $p_i=W_i f_i(1/W)$ with $f_i$ analytic there and $f_i(0)=1$. The rates of the $W_i$ are $\beta=L^{-1}\gamma$. Local implicit differentiation computes $\partial$ by the vector field $\sum\beta_i W_i\partial/\partial W_i$ on these expansions, by the nonsingular Jacobian on page 10.
+
+Fix $0<l<u$ such that eventually $lH\le\log W_i\le uH$ for all $i$, and fix $k$ with $(k+1)l>u$. Let $Q_i$ be the monic polynomial with the distinct rational roots
+\[
+               \beta_i-\sum n_j\beta_j,\qquad n_j\ge0\text{ integers},
+                  \quad \sum n_j\le k .
+\]
+Then $Q_i(\partial)p_i$ has absolute value $O(\exp((u-(k+1)l)H))$. The terms through order $k$ vanish and the differentiated series converges absolutely on a smaller polydisc. Its value has negligible log denominator, so is eventually zero and thus an identity. Polynomial interpolation at the simple roots writes $p_i$ as a finite sum of eigenfunctions of $\partial$ with rational weights.
+\normalsize
+
+\sect{12 \quad / \quad THE ODD EXPONENT}{The only possible return}
+\small
+Specialize the finite expansions at a sufficiently late rational point. Multiply every term of weight $\mu$ by $\exp(s\mu)$, obtaining real functions $p_i(s)$ and $U_i(s)=U_i(0)e^{s\gamma_i}$. The equations remain true. Products add weights and distinct eigenspaces are linearly independent, so every identity holds weight by weight.
+
+All $p_i(s)$ stay bounded for $s\le0$. Indeed let $z_i(s)=\log\max(1,|p_i(s)|)$. The $U_i(s)$ are bounded on this half-line and $|S_a(t)|\gg_a |t|^a$ for large $|t|$. For bounded inputs $z_i$ is bounded already. Thus $L z(s)\le C$ componentwise for a fixed vector $C$, and $L^{-1}\ge0$ gives the claim.
+
+If $\gamma_i>0$, the right side of that row tends to zero as $s\to-\infty$. Even geometric sums have a strictly positive minimum on the real line. Hence the only such $i$ is the prime $P$ of odd exponent, and $P(s)\to-1$ by the unique real root. Since $P(0)>0$, the function crosses zero. No regular predecessor is possible, since its even geometric sum would have to vanish there. All copies of $P$ must therefore come from $G$. Page 9 gives exactly one copy. In particular $a_P=1$ and $P\mid x_g-1$ for some $g\in G$.
+
+\sub{Why the radical of $P+1$ is large}
+We recall [R, pp.\ 5--6]. Write $x=x_g$. If $x,P$ are independent over $\QQ$, mark $0,1,\infty$ and $0,-1,\infty$ on their respective lines. The prime $P$ is already counted by $x-1$, so $\log\rad(P+1)=\log P+o(H)$ by (V). Otherwise work on their fixed normalized curve over $\QQ$. Mark zeros and poles of $x$. Since $\log\rad x=o(H)$, the curve has genus zero and exactly two marked points, both rational. Thus $x=c t^d$ with $c$ a positive $d$th-power-free integer, choosing signs and scaling. Then $t$ is integral and odd. We have $P=G(t)/D$ for a primitive irreducible integral polynomial $G$ with positive leading coefficient and a positive integer $D$. A nonconstant reduced denominator would divide a fixed resultant, and prime values exclude content and reducibility. Likewise $G\mid cT^d-1$ by the resultant and Gauss's lemma.
+\normalsize
+
+\sect{13 \quad / \quad INFINITE CLASSES}{A chain that needs a second supplier}
+\small
+\sub{Conclusion of the finite case}
+The polynomial $G(c^{-1/d}Z)$ is monic since $|G(0)|=1$ and all roots have modulus one. The same holds for its conjugates. Thus a multiple root of $G(c^{-1/d}Z)+D$ is an algebraic integer all of whose conjugates lie strictly inside the unit disk by Gauss--Lucas. It must be zero. But $G(0)=-D$ would give $D=1$ and a positive root. If $c=1$, this forces $G=T-1$. Otherwise $c=p_0^j$ for a fixed odd prime since $x$ is a prime power. With $f=\gcd(j,d)$ the factor containing the positive root is $p_0^{j/f}T^{d/f}-1$, irreducible by taking the norm of its root. In either case $G(t)$ is even, impossible. Hence $G+D$ has simple nonzero roots. Apply (V) on the $t$-line with those roots and the axes marked, using $\log\rad t=o(H)$. This gives $\log\rad(P+1)=\log P+o(H)$ again.
+
+But $U_P$ is a divisor of $P+1$ with negligible log radical and $r_P>0$. This is impossible, excluding finite classes.
+
+\sub{Extracting a chain}
+Now take an infinite class. Among the finitely many paths on page 7 one has positive positions in this class at arbitrarily large fixed distances. Each retained positive position supplies its successor with its entire weight, so every intervening position is positive and in the same class. Its input cannot be a square with multiplicity two since it has another retained predecessor. Its target has positive base weight, since the multiplicity is one. Omitting the endpoint and starting within the path gives
+\[
+       Y_{j-1}=S_{d_j}(Y_j)/C_j,\qquad j\ge1.                 \tag{8}
+\]
+Every $Y_j$ is a regular prime of fixed even exponent at least two, with exponent $d_j$ for $j\ge1$. Each $C_j$ is a positive odd integer of negligible log height. The weights $\lambda(Y_j)$ decrease geometrically. Each $d_j+1$ is prime. Otherwise the fixed geometric sum factors into two integral polynomials of positive degree, and whichever factor is not needed for the single copy of $Y_{j-1}$ cannot fit inside $C_j$.
+
+Each $Y_j$ needs another supplier of positive weight by (6). It must be exceptional by Lemma 3 and page 7, since discarded positions have vanishing total weight. A single exceptional position therefore supplies infinitely many fixed levels.
+\normalsize
+
+\sect{14 \quad / \quad COUNTING ON A PATH}{Adding a prime already paid for}
+\small
+We now work with fixed finite paths of positive transfers. For arrows between regular positions the new prime divides the preceding geometric sum. We can also mark a geometric sum at the final vertex without extending the path.
+
+\result{\strong{Lemma 4.} For a chain (8) the following are impossible.
+\begin{enumerate}
+\item A path from a growing position to $Y_0$, with all positions after the first regular.
+\item A path from $Y_0$ through regular positions to $u$ such that $Y_j\mid S_b(u)$ for infinitely many fixed $j$, with $b$ fixed. The path may have length zero.
+\end{enumerate}}
+
+\strong{Proof.} For case 1 start with $x=p^{a+1}$ at the growing position and mark $0,1,\infty$ on its projective line. The log canonical height normalized by $H$ equals the normalized truncated count by (7). The next prime divides $x-1$.
+
+For case 2 start with the line of $y=Y_0$, marking infinity alone initially. The normalized log canonical height is $-\lambda(y)$. We will also start at any fixed deeper $y=Y_s$, expressing $Y_0$ by (8) on this line. It is integral on the sequence.
+
+\sub{Propagation}
+Introduce the path primes in order, retaining a prime just once. Resolve all coordinates as morphisms to projective lines. Mark their poles and the zeros of the geometric sums used, including the last sum in case 2. For every later prime transcendental over the preceding variables and $B$, mark also its zero. Use reduced support throughout, resolving to simple normal crossings. On the resulting smooth projective model $S$, with boundary $\Delta$ and normalized boundary count $n_\Delta$, we have
+\[
+    \lambda(K_S+\Delta)\ge n_\Delta -
+     \begin{cases}
+          0&\text{in case 1},\\
+          \lambda(y)&\text{in case 2}.
+     \end{cases}                                             \tag{9}
+\]
+Indeed adding a transcendental prime uses a product with a line marked at zero and infinity, of log canonical degree zero. Its prime is already counted by the preceding output. An algebraic prime gives a generically finite map. Pullback of log top forms has effective log determinant, and including new poles costs no additional normalized count by integrality.
+\normalsize
+
+\sect{15 \quad / \quad RAMIFICATION}{Critical values with varying degrees}
+\small
+To mark new output zeros in (9), resolve the enlarged support. Take first the reduced inverse image of the old boundary. Then add the missing components of the new zeros. Each increases the log canonical height by its height and increases the count by at most that height up to negligible error. The same argument permits passage to higher smooth models. All these assertions use the actual heights on page 3.
+
+\sub{Avoiding bad fibres}
+Put $Y_i=F_{i,t}(Y_t)$ for $t>i$, with $F_{i,t}$ the composition from (8). Fix $i$ and finitely many bad finite values over the small field. Every sufficiently late step has all its critical images on the $Y_i$ line outside that set.
+
+Indeed for $d=d_t$, $S'_d(T+1)$ is Eisenstein at the prime $d+1$. Expand $S_d(T+1)=((T+1)^{d+1}-1)/T$ and differentiate. The leading coefficient is $d$, and the constant term of the derivative is $d(d+1)/2$. Thus the critical points are one orbit over $\QQ$, also over $B$ by regularity. One root $\beta_t$ of $S'_d$ has 2-adic valuation $-v_2(d)$ by the Newton polygon since the next coefficient $d-1$ is odd. Work in one fixed 2-adic embedding.
+
+After any sufficiently late simultaneous rational specialization of the finitely many required coefficients,
+\[
+               v_2(F_{i,t}(\beta_t))
+                =-v_2(d_t)\prod_{j=i+1}^{t} d_j .
+\]
+All divisions are by odd integers and each negative valuation multiplies by the degree. If infinitely many indices gave a bad image, a fixed nonzero polynomial over $B$ vanishing on the bad values would vanish also at these chosen images by conjugacy. The displayed valuations give an infinite subsequence of distinct images, by comparing any two at common specialization. This is impossible.
+
+\sub{Excluding case 1}
+On the model of the path the map to $Y_0$ is smooth with relatively SNC boundary outside finitely many values, by generic smoothness on all strata. Choose a late $t$ as above. Pull back under $Y_0=F_{0,t}(Y_t)$, retaining the component of the sequence and resolving away from the smooth relative locus. Use the reduced inverse boundary. Its count is unchanged. The effective log determinant contains at least the pullback of the critical points of the last step on the $Y_t$ line by the ordinary derivative factor in smooth relative coordinates. This gains at least $(d_t-1)\lambda(Y_t)>0$ in height. This contradicts (9) and (V).
+\normalsize
+
+\sect{16 \quad / \quad REPEATED CONTACTS}{Recovering the starting height}
+\small
+For case 2 of Lemma 4 take $y=Y_s$ sufficiently deep. We need (9) on one fixed model whose map to the $y$ line is smooth with relatively SNC boundary above every finite branch value of every future substitution $y=g(Y_t)$, $g=F_{s,t}$.
+
+\sub{Choosing the model first}
+Prepare the finite succession of models in (9) starting at $Y_0$, resolving the maps and marked supports. Collect the finitely many bad finite values for smoothness of the spaces and all boundary strata over $Y_0$. Choose $s$ beyond the critical images meeting these values, by page 15. Pull the finite succession back to $Y_s$, retaining the components of the sequence. Resolve over the preimages of the bad values. Over the remaining locus, smoothness with relatively SNC boundary is preserved by base change. The product steps can be made to dominate the products with the preceding modified models by resolving the graphs over the bad locus.
+
+Run the count proof of (9) anew starting on the $Y_s$ line with infinity alone and $Y_0=F_{0,s}(Y_s)$. Independence at each step is unchanged by algebraic extension of the starting field. All the comparisons use the new product or generically finite maps. Thus (9) holds with just the loss $\lambda(Y_s)$. A bad value for the new model coming from the old bad locus cannot be a future finite branch value, by the choice of $s$ and composition. Denote this fixed model and boundary again by $S,\Delta$.
+
+\sub{Every later pullback}
+For $t>s$ let $T$ be the resolved pullback by $g$, with projection $\pi$ to $S$ and map $f$ to the $Y_t$ line. Keep the smooth relative locus unchanged. Mark only the reduced inverse boundary $\Delta_T$. Then
+\[
+      K_T+\Delta_T-\pi^*(K_S+\Delta)
+\]
+is represented by the effective log determinant, containing $f^*\operatorname{div}_0(g')$ by smooth relative coordinates above the finite branch values. The finite critical divisor has degree $\deg g-1$, so the normalized height gained is at least
+\[
+             (\deg g-1)\lambda(Y_t)=\lambda(y)-\lambda(Y_t).
+\]
+The count does not increase. Combining (9) with (V) leaves at most $\lambda(Y_t)$ for any additional effective discrepancy, also after passing to a higher resolution with the reduced inverse boundary. This tends to zero with $t$. We next obtain a fixed positive lower bound for that discrepancy.
+\normalsize
+
+\sect{17 \quad / \quad A SINGLE PRIME}{The extra cost at one level}
+\small
+Suppose the final output $S_b(u)$ is divisible by $Y_j$ at infinitely many fixed indices. For $j>s$ set $c_j=F_{s,j}(0)$. These small coefficients are pairwise distinct. Each step sends zero to a positive value and is strictly increasing on the nonnegative reals, at every sufficiently late specialization of any fixed comparison.
+
+Choose one such $j$ with $c_j$ a smooth value of $y$ with relatively SNC boundary. Put $q=Y_j$. The sequence meets $\Delta$ at $q$ because the last output is marked. It also meets $y=c_j$ there. These are good contacts since $\lambda(q)>0$. At this fibre the additional equation $y-c_j=0$ is transverse to all boundary strata. If the intersection were empty, the good contact would already be impossible.
+
+\sub{No ramification is counted twice}
+For every fixed $t>s$ the value $g'(Y_t)$ is a unit at $q$ eventually. For $t\le j$, substituting the corresponding composition at zero gives a nonzero small number modulo $q$, by positivity of all step derivatives at nonnegative inputs. For $t>j$ write $g=F_{s,j}\circ G$ with $G=F_{j,t}$. The outer derivative is a unit by the same argument. Also $G$ is irreducible over $B$ by prime specialization. Indeed two factors of positive degree would both give exponentially large values after clearing small denominators, whereas the product is the prime $q$ times a multiplier of negligible log size. Thus $G,G'$ have nonzero resultant, giving the remaining unit.
+
+\sub{The discrepancy}
+Principalize on $T$ the inverse ideal of the intersection of $\Delta$ with $y=c_j$ and resolve the boundary, marking just the reduced total inverse image of $\Delta$. Every divisor supporting this ideal away from the critical divisor has positive integer coefficient in the log determinant over $S$. Indeed a local generator of log top forms includes $\dd(y-c_j)$ as an ordinary factor alongside the log boundary factors. Along such a divisor the pullback of this differential contributes at least $\operatorname{ord}(y-c_j)\ge1$ in the log bundle, since the divisor itself is marked. The other factors pull back as log forms.
+
+The old bound on the critical divisor persists by functoriality. By properness and principalization the good contact at $q$ lies on a supporting divisor, away from that critical divisor. It therefore costs at least $\lambda(q)$ in the remaining normalized height. No new prime enters the count. Page 16 gives $0<\lambda(q)\le\lambda(Y_t)$ at every fixed $t>s$. Letting $t$ increase proves Lemma 4. \hfill$\square$
+\normalsize
+
+\sect{18 \quad / \quad CONCLUSION}{Closing the two alternatives}
+\small
+Return to the infinite class on page 13. If it contains a growing position, follow a finite positive path from there to $Y_0$. Start again at the last growing position on that path. This gives exactly the forbidden path of Lemma 4(1).
+
+Otherwise every position in the class is regular. The exceptional position supplying infinitely many fixed levels is in the class since a positive transfer cannot cross classes. By strong connectivity there is a finite path from $Y_0$ to this position. This is forbidden by Lemma 4(2). Thus infinite classes are impossible. Finite ones were excluded on pages 9--13. This contradicts the total weight one in (6) and proves Theorem 1. \hfill$\square$
+
+\sub{What the argument uses}
+The exponent at one fixed limiting position need not bound the exponent at any other. The varying degrees in a chain are handled by prime lengths and the 2-adic argument on page 15. The case of a diverging exponent at a fixed position is handled separately by (7). The finite-class argument needs no lower bound on the least prime factor of an exponent plus one.
+
+\result{\strong{Where the restriction enters.} The bounded number of endpoints on page 7 gives (5) a uniform summable tail. It also ensures that a single supplier repeats infinitely often on page 13. With arbitrarily many branching vertices, the weights could spread among a growing number of different paths and suppliers. The proof gives no contradiction in that situation.}
+
+\sub{Related drafts and hypothesis}
+The arguments are included here to specify their use when exponents are unbounded. The source links identify the versions consulted. The related drafts are not independently certified inputs.
+
+\footnotesize
+\refitem{[B]}{https://github.com/jacobalansussman/mathslop/blob/3dcbc49aa6ea3aa3b7ba9661f8c4d765aea05754/papers/odd-perfect-numbers/05-Harmonic/Branching.pdf}{J. Sussman, Branching and the size of prime components. Bounded-exponent predecessor to this argument.}
+\refitem{[C]}{https://github.com/jacobalansussman/mathslop/blob/d556819aae9f56eec1eca631641ea46b51078b34/papers/odd-perfect-numbers/05-Harmonic/Cycles.pdf}{J. Sussman, Directed cycles among the ordinary primes of an odd perfect number.}
+\refitem{[R]}{https://github.com/jacobalansussman/mathslop/blob/5b2643d9d584c129e8e135fd3d0b3d7d38abb570/papers/odd-perfect-numbers/05-Harmonic/Scales.pdf}{J. Sussman, Prime powers and the return of divisor sums.}
+\refitem{[S]}{https://github.com/jacobalansussman/mathslop/blob/79a01693ec328fb6b0156eb4def2c633dd049769/papers/odd-perfect-numbers/05-Harmonic/Surfaces.pdf}{J. Sussman, Prime divisibilities on arithmetic surfaces.}
+\refitem{[V]}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{OpenAI, Vojta's conjecture and strong Bombieri--Lang, Theorem A, assumed conditionally.}
+\end{document}
