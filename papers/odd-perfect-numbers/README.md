@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [How many large prime divisors does low rank force?](05-Harmonic/TailCount.md) · Low residual rank forces many large prime divisors, regardless of how large the exponents become.
 - [Exact prime balance with directed returns](16-Distribution/Balance.pdf) · A proposed infinite, strongly connected system satisfying each prime equation and the real product. Its finite truncations remain deficient. [Rank bounds](16-Distribution/Rank.pdf) · [Proofs, adaptive search and checks](16-Distribution/)
 - [A rank bound after removing one prime factor per row](05-Harmonic/OddArrows.md) · Bounded residual rank forces the largest prime to be at least exponential in a fixed power of the number of distinct primes.
 - [A rank bound from counting all exponents at once](05-Harmonic/Definable.md) · Unconditional rank and size restrictions for arbitrary exponents using point counts in definable families.
