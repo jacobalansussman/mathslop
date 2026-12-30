@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [A weight ratio obstruction and the primes supplied entirely by the Euler row](05-Harmonic/Span.md) gives conditional finiteness for square and sixth-power components with bounded ratio of graph weights, assuming Dirichlet GRH. [Verifier](05-Harmonic/source/Span-source/verify.mjs)
 - [Integer weights for square and sixth-power components](05-Harmonic/Four.md) excludes every pattern with all integer weights at most four for the square and sixth-power exponent set.
 - [Integer weights in the prime divisor graph](05-Harmonic/Weights.md) uses a balanced flow and lifting of roots to bound the number and size of square divisor sums with at least three prime factors in the mixed case.
 - [Square and sixth-power components of an odd perfect number](05-Harmonic/Lengths37.md) excludes all least primes through 1,000 for this exponent set, with no bound on the Euler exponent. [Verifier](05-Harmonic/source/Lengths37-source/verify.mjs)
