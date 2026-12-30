@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [How much of an odd number can lie in small groups of primes?](05-Harmonic/Cuts.md) forces a positive share of the logarithmic weight to pass between bounded groups, with arbitrary Euler exponent, for bounded ordinary exponents in both families.
 - [Powers of a common integer in simultaneous divisor sums](05-Harmonic/Exit.md) bounds simultaneous contributions to the Euler component from bounded groups of ordinary primes, with no cap on the Euler exponent.
 - [Ordinary cycles force more than one sixth-power base](05-Harmonic/Basin.md) uses integer polynomial certificates to force at least two sixth-power bases reachable from each ordinary cycle in the stated family. [Verifier](05-Harmonic/source/Basin-source/verify.mjs)
 - [Ordinary primes that cannot reach a cycle](05-Harmonic/Reach.md) bounds the number of ordinary primes that cannot reach a cycle for specified lengths and Euler components.

@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [How much of an odd number can lie in small groups of primes?](Cuts.md) · Markdown · For bounded ordinary exponents, any partition into groups of bounded size must cut a positive share of the logarithmic weight in large odd perfect numbers or restricted odd harmonic numbers. Includes a version for directed reachability and a denominator bound.
 - [Powers of a common integer in simultaneous divisor sums](Exit.md) · Markdown · A height bound for bounded sets in which every prime receives an internal factor. Allows variable powers of the Euler prime. For ordinary exponents 2 or 6, the largest ordinary strongly connected component grows without bound as the Euler prime grows.
 - [Ordinary cycles force more than one sixth-power base](Basin.md) · Markdown · For ordinary exponents 2 or 6 and Euler exponent 1 or 5, every ordinary cycle reaches at least two sixth-power bases. Integer series calculations cover 51 patterns. [Checks](source/Basin-source/verify.mjs)
 - [Ordinary primes that cannot reach a cycle](Reach.md) · Markdown · With ordinary exponents 2 or 6 and Euler exponent 1 or 5, all but at most two ordinary primes can reach an ordinary cycle. For Euler primes outside 1 modulo 7 the bound is one with arbitrary Euler exponent. Includes a theorem for smooth lengths.
