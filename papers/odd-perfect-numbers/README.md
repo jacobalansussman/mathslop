@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Counting divisibilities by additive energy](05-Harmonic/Energy.md) uses additive energy to improve the size bound for odd harmonic numbers. The separate fixed power improvement for size is conditional.
 - [Forced overlap of divisor sums at distinct prime powers](05-Harmonic/Overlap.md) gives unconditional lower bounds on overlap and the resulting loss of Galois-equivariant rank.
 - [An unconditional bound for the size of an odd perfect number by its largest prime](05-Harmonic/Height.md) bounds the size of odd harmonic numbers in terms of their largest prime, with unrestricted exponents.
 - [Short additive identities from the perfection equation](05-Harmonic/Products.md) bounds the number of short normalized additive identities that follow from the perfection product alone.
