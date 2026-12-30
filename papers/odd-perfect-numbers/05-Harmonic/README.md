@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Prime divisibilities on arithmetic surfaces](Surfaces.pdf) · PDF · 29 December 2026. Under truncated Vojta, pages 3–7 study the next supplier to a prime. Pages 8–18 apply the result to simple cycles and branching components. [Source and finite checks](source/Surfaces-source/)
 - [Directed cycles among the ordinary primes of an odd perfect number](Cycles.pdf) · PDF · 29 December 2026. Pages 1–11 treat the acyclic case under truncated Vojta. Pages 12–17 treat strongly connected blocks sending output to a single chain. Page 18 gives an unconditional consequence for bounded chain lengths. [Source and finite checks](source/Cycles-source/)
 - [Cyclotomic orders and simultaneous cancellation](Escape.pdf) · PDF · 29 December 2026. Pages 10–16 give unconditional height and cycle restrictions. Pages 2–9 assume truncated Vojta for the concentration bounds. Page 17 treats missing internal orders, with conditional and unconditional versions. [Source and finite checks](source/Escape-source/)
 - [Prime powers and the return of divisor sums](Scales.pdf) · PDF · 29 December 2026. Conditional on truncated Vojta. Pages 8–11 treat the primes outside 1 modulo 3. Pages 12–16 explain the spread of prime factors near the one-third bound. Pages 18–20 allow a growing selection. The congruence on page 15 and the test on page 17 are elementary. [Source and finite checks](source/Scales-source/)
@@ -57,3 +58,4 @@ Each ZIP keeps the original working layout, including the data and logs used by 
 - [Scales-source.zip](Scales-source.zip) · [Browse source](source/Scales-source/)
 - [Escape-source.zip](Escape-source.zip) · [Browse source](source/Escape-source/)
 - [Cycles-source.zip](Cycles-source.zip) · [Browse source](source/Cycles-source/)
+- [Surfaces-source.zip](Surfaces-source.zip) · [Browse source](source/Surfaces-source/)

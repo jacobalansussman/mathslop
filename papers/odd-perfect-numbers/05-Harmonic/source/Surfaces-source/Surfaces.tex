@@ -1,0 +1,480 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={Prime divisibilities on arithmetic surfaces}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[1]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Sg}{S}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\tower}{\mathcal T}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dl}{\dd\!\log}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\lpf}{\operatorname{lpf}}
+\newcommand{\pbar}{\overline}
+\newcommand{\vT}{\nu_T}
+\newcommand{\ph}{\Phi}
+\phantomsection\pdfbookmark[1]{Statement}{start}
+\capline{01 \quad / \quad CONDITIONAL RESULTS}
+{\fontsize{24.88}{28}\selectfont\bfseries\sffamily\color{ink}Prime divisibilities on arithmetic surfaces\par}
+\vspace{5pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted draft for review\par}
+\vspace{9pt}
+Write $S_a(T)=1+T+\cdots+T^a$. For an odd perfect number $N$, draw an arrow $p\to q$ if $q$ is an odd prime dividing $S_{a_p}(p)$, where $a_p=v_p(N)$. Delete the unique prime of odd exponent and all its incident arrows. Call the remaining vertices ordinary.
+
+\result{\strong{Theorem A, conditional on (V).} Fix an exponent bound $A$ and a component size bound $K$. In the graph on ordinary primes let $\delta_p$ be the number of distinct predecessors of $p$ in its own strongly connected component.
+\par\smallskip
+Only finitely many odd perfect numbers have all exponents at most $A$, every such component of size at most $K$, and
+\[
+                  \delta_p\le a_p-3
+\]
+at every vertex in a component of size at least three.}
+
+In particular, \strong{any number of singletons and mutually linked pairs is allowed}, without any extra restriction on their exponents besides the common bound. With bounded exponents, all sufficiently large examples would have a component on at least three ordinary primes. No numerical threshold is asserted.
+
+\sub{The second result}
+Suppose $X$ is at the top of longer and longer chains of prime values of geometric sums. Let $X\mid S_b(z)$ at another prime $z$, where $\log z\sim\log X$. Under an independence condition made precise on page 3, a further integer $w$ with $z\mid S_c(w)$ for even $c$ has to give a third independent variable. In particular $\log |w|\ge (1-o(1))\log X$. This is Theorem B.
+
+\sub{Scope}
+The only conjectural input used in this draft is the rational-point truncated height inequality on page 2. We have not verified the preprint cited for it. Both results are proposals for review. Neither resolves the existence of odd perfect numbers, general finiteness, or the restricted Ore conjecture.
+
+\sect{02 \quad / \quad SETUP}{Heights and independent variables}
+\small
+For each fixed smooth projective integral variety over $\QQ$ with a reduced simple normal crossings divisor $\Delta$, ample divisor $A'$ and rational $\epsilon>0$, assume that outside a proper closed subset
+\[
+        h_{K+\Delta}\le N^{(1)}(\Delta)+\epsilon h_{A'}+O(1). \tag{V}
+\]
+Here $K$ is the canonical divisor and the finite count includes $\log p$ just once at any prime of contact, including a crossing. See [V]. We use smooth models of fixed dimension at a time.
+
+\sub{Working over a field of small coefficients}
+On a sequence with $H\to\infty$, take a finite tuple of rational quantities of logarithmic heights $O(H)$. Pass to a subsequence generic on an irreducible locus, by choosing minimal dimension. Thus a rational function on that locus can be evaluated at all sufficiently late terms and a nonzero function is eventually nonzero. Choose limiting heights divided by $H$ by diagonal extraction, also for the countably many fixed models and divisors in use. Put
+\[
+       B=\{f\text{ in the function field}\mid h(f)=o(H)\}.
+\]
+This is a field, relatively algebraically closed by the root height bound, and finitely generated over $\QQ$ as a subfield of a finitely generated field in characteristic zero. It is formally real by rational specialization. An assertion of independence over small coefficients excludes relations with any fixed finite tuple of such coefficients, including after further extraction. The generic sequence convention extends to a countable tower by diagonal extraction, choosing each finite locus in turn.
+
+On a fixed smooth projective model of a generic fibre over $B$, with a reduced SNC boundary, we use the \emph{actual divisor height} of $K+\Delta$ in (V), up to $o(H)$. Indeed spread the data over a model of $B$ over $\QQ$, taking smooth projective total and base models and resolving away from the already smooth generic fibre. A rational top form on the base identifies the restriction of the absolute bundle with the relative one. Discrepancies of fixed spreads are vertical up to linear equivalence. Each effective vertical component is dominated by the pullback of a fixed effective divisor on the base, hence has height $o(H)$. Base heights are negligible and ample heights on the total model are $O(H)$ by rational evaluation. Apply (V) to the generic points and then let $\epsilon$ decrease.
+
+For an effective divisor, the good finite contributions are nonnegative and bounded above by its height up to $o(H)$ with this convention. One may discard bad places of total log weight $o(H)$ in a \emph{truncated} count. For lower bounds on divisor heights we use good contacts only. Upper bounds use fixed spreads, including their contributions at bad places. A system of sections has projective height at most the bundle height up to $o(H)$.
+\normalsize
+\sect{03 \quad / \quad THE SURFACE THEOREM}{The next supplier is independent}
+\small
+Consider a sequence of primes $X\to\infty$ and a chain of distinct primes beginning with $Y_0=X$ and satisfying
+\[
+   Y_{s-1}=S_{d_s}(Y_s),\qquad X=F_s(Y_s),\qquad D_s=\deg F_s=d_1\cdots d_s .
+\]
+The lengths of the chains tend to infinity. The $d_s$ are even integers in $[2,A]$, fixed at each index after extraction. We write $H=\log X$. Thus $\log Y_s\sim H/D_s$ for every fixed $s$. The monic compositions $F_s$ are irreducible, since a factorization would give two nonconstant integer factors at arbitrarily large arguments with prime value. They stay irreducible over the small fields by regularity over $\QQ$.
+
+\result{\strong{Theorem B, conditional on (V).} Suppose $z$ is a prime distinct from $X$, with
+\[
+            X\mid S_b(z),\qquad \log z\sim H
+\]
+for fixed $b\ge2$. Assume $z,Y_s$ are independent over small coefficients for every fixed $s$. For any nonzero integer $w$ of height $O(H)$ such that $z\mid S_c(w)$ for fixed even $c\ge2$, the three quantities $Y_s,z,w$ are independent over small coefficients. In particular
+\[
+                   \liminf \frac{\log|w|}{H}\ge1.
+\]}
+
+\sub{The numerical part follows from independence}
+On a projective line marked at $0,\infty$ and the roots of a squarefree polynomial $f$ not vanishing at zero, the log canonical degree is $\deg f$. On a product we add the heights. Thus on the three independent lines with marks from $F_s,S_b,S_c$ we obtain
+\[
+ H+b\log z+c\log|w|
+ \le H/D_s+\log|w|+b\log z+c\log|w|+o_s(H).
+\]
+The separate primes $X$ and $z$ have already been counted in the two geometric sums. Let $s$ increase after taking the height limit.
+
+\sub{Assume dependence}
+Include the finitely many small coefficients witnessing a relation. Set $y=Y_s$, $d=D_s>1$, $F=F_s$. The field $B(y,z,w)$ has transcendence degree two over its small field $B$. On adjoining deeper chain coordinates, the new fields are algebraic over the earlier ones. Their small fields extend $B$ algebraically since $y,z$ remain independent over them. This point allows us to pull back fixed surfaces and keep their original divisor heights.
+\normalsize
+
+\sect{04 \quad / \quad CONTROLLING THE BAD FIBRES}{Fixing a surface before varying the depth}
+\small
+Take a smooth projective surface $S$ over $B$ with field $B(y,z,w)$ and a generically finite map $\pi$ to the product of the $y,z$ lines. Resolve the functions $y,z,w,z/F(y)$ as morphisms to projective lines. On $y$ mark $0,\infty$ and $F=0$. On $z$ use
+\[
+                      W=\{0,\infty,S_b=0\}.
+\]
+On $S$ take the reduced total preimages and include the poles of $w$. Enlarge the $y$ marks to include all images of vertical boundary components and the finitely many bad values for smoothness of the surface and its horizontal boundary over the line. Resolve the marked divisor, making any further modifications over those bad fibres. Outside the marks the surface over the line is smooth with disjoint smooth relative horizontal marks.
+
+\sub{Avoiding a repeated root under every later substitution}
+A critical point of $S_a$ is nonzero and lies strictly inside the complex unit disk by Gauss--Lucas and the simple roots on the circle. All its conjugates have the same property. It therefore has negative valuation at some finite place by the norm of an algebraic integer. Each earlier monic integral polynomial in the composition multiplies that negative valuation by its own degree.
+
+Only finitely many degrees occur. Hence all critical images coming from sufficiently late steps, viewed on the present $y$-line, avoid the fixed finite marks. Make one base change to such a late level, retaining the component of the sequence. Resolve over the preimages of the old bad fibres. Relative smoothness with disjoint horizontal marks is preserved elsewhere. Take the reduced preimages of the earlier marks and include zero and infinity on the new line. Subsequent maps have no branch over any of these finite marks. Indeed a new critical image above a preimage would give a forbidden critical image on the old line. Zero is an algebraic integer and cannot itself be such an image.
+
+\sub{Notation after this single change}
+Keep the letters $s,y,d,F,B,S,\pi$ for the resulting data. Write $V$ for the reduced $y$ marks, $G$ for the monic polynomial of their $L$ finite points, and $\Delta$ for the reduced boundary on $S$. The log differential determinant gives an effective divisor $R$ via
+\[
+          K_S+\Delta \ \sim\ 
+          \pi^*(K_{\PP^1\times\PP^1}+\operatorname{pr}_1^*V+
+             \operatorname{pr}_2^*W)+R .
+\]
+It is the zero divisor of the determinant, not just an effective representative of the same class. Adding any further marked fibres outside $V$ leaves $R$ unchanged since those fibres are smooth and transverse to the horizontal marks.
+\normalsize
+
+\sect{05 \quad / \quad DIVISOR HEIGHTS}{Where the prime count becomes exact}
+\small
+Write $\lambda D=\lim h_D/H$ for a fixed divisor on $S$. This functional is nonnegative on effective divisors and vanishes on numerically trivial divisors, by twisting their positive and negative multiples by a fixed ample class. It thus defines a nef class by surface intersection duality. One may work in the real space of numerical classes defined over $B$, where Hodge index still applies. The class is nonzero since the pullback of $y=\infty$ has normalized height $1/d$.
+
+Let $C_s$ count the good finite primes of $G(y)zS_b(z)$ once each with weight $\log p$. Work after extraction of its normalized limit. At the prime $X$ the first and third factors coincide in support. Hence
+\[
+                        C_s/H\le L/d+b+o(1).
+\]
+For $t>s$ let $y=g(Y_t)$ have degree $e=D_t/d$. Mark on $y$ all further branch values of $g$ and take the reduced preimages of the enlarged marks on $Y_t$. Let $L_t$ be the number of finite marks there.
+
+Resolve the pullback of $S$ over $Y_t$ on the component selected by the sequence, taking the full reduced inverse image of the enlarged boundary. Its log determinant divisor is at least the pullback of $R$. Indeed, locally the original determinant form is divisible by an equation of $R$ as a log form. Pullbacks of logarithmic forms remain logarithmic with the total preimage marked. The log differential bundles of the two base lines identify under pullback by Riemann--Hurwitz since every branch value has been marked. The maps are generically finite separable, so all determinants remain nonzero.
+
+The polynomial $G(g(T))$ stays squarefree by page 4. It accounts for exactly $eL$ finite marks, with its evaluated value unchanged. The remaining marks have total log height bounded above by $(L_t-eL)H/D_t+o_t(H)$. The poles of $w$ contribute negligibly by integrality. Apply the actual divisor inequality (V) on the new surface to get
+\[
+        (L_t-1)/D_t+b+\lambda R
+          \le \lim C_s/H+(L_t-eL)/D_t .
+\]
+Taking $t\to\infty$ now proves both equalities in the box.
+\result{\[
+             \lambda R=0,\qquad \lim C_s/H=L/d+b .
+\]
+Since $\lambda\Delta\ge\lim C_s/H$, it follows that
+\[
+          \lambda K_S=(L-1)/d+b-\lambda\Delta\le-1/d<0.
+\]}
+\normalsize
+
+\sect{06 \quad / \quad DIFFERENTIATION}{A vector field with controlled poles}
+\small
+Use the derivation
+\[
+                        D=X\,\partial/\partial z
+\]
+fixing $y$ and $B$, extended by separability. We claim that, in codimension one, it is regular and logarithmically tangent to the poles of $w$ except on finitely many curves of $\lambda$-height zero.
+
+At a generic point outside $R$ the matrix of the log map on differentials is invertible. Hence whenever the base log tangent coefficients of $D$ are regular at such a point of $S$, the lifted field is log tangent to the entire boundary. This already handles finite coordinates away from the finite $z$ marks.
+
+\sub{Above the finite marks of the second line}
+The equality for $C_s$ on page 5 uses the entire available count after removing exactly one copy of $X$. In particular the good finite support of $zS_b(z)$ alone has normalized weight $1+b$. This is the full height of the pullback of the finite $z$ marks, with multiplicities. A component of positive $\lambda$-height in this pullback must therefore have multiplicity one and its height must be supplied by good finite contacts. To see this, sum the good contact counts of the components, bounded separately by their heights. Counting the union can only decrease the result. There is no room for a positive loss in either inequality.
+
+If such a component dominates the $y$-line, the ordinary map is unramified there since the log determinant is a unit and the mark pulls back simply. Thus $D$ is regular in the ordinary tangent bundle. The component cannot be a pole of $w$ since $w$ is integral at the same good finite primes.
+
+A vertical component lies above a marked fibre by construction. Contacts above $y=\infty$ are negligible by integrality. All simultaneous contacts with finite $y$ marks are negligible except those of $F=0$ with $S_b=0$, by the same equality for $C_s$. Here the factor $X=F(y)$ cancels the simple pole of the log tangent coefficient, proportional to $X/S_b(z)$ at such a point.
+
+\sub{At infinity}
+Components over either infinity have negligible finite height by integrality. At $z=\infty$ the log coefficient in coordinate $1/z$ is $-X/z$. Both $z/X$ and its inverse have archimedean log magnitude $o(H)$. Since the ratio has been resolved, a pole component of $X/z$ also has negligible archimedean height. The same observation handles $y=\infty$ with $z$ finite. These are comparisons of effective divisors with fixed pullbacks, so discrepancies on the coefficient base cost $o(H)$.
+\normalsize
+
+\sect{07 \quad / \quad A FINITE-DIMENSIONAL SPACE}{Why the derivatives terminate}
+\small
+Write $P$ for the pole divisor of $w$ and $Z$ for the reduced divisor of the finitely many bad curves of page 6. For each $n\ge0$, the poles of $D^n w$ are bounded by $P+k_n Z$ for some $k_n$. At the other curves regular derivatives preserve regularity and log tangent derivatives cannot increase the order of a pole of $w$.
+
+\sub{A negative definite intersection matrix}
+The intersection matrix of the components of $Z$ is negative semidefinite by Hodge index and $\lambda^2\ge0$. A kernel would give a nonzero effective rational combination $Z'$ of the components with square zero. Indeed take absolute values of a rational kernel vector, using nonnegative off-diagonal intersections. This nonzero isotropic class perpendicular to $\lambda$ is a positive multiple of $\lambda$ by Hodge index. Thus $K_S\cdot Z'<0$.
+
+Scale $Z'$ to an integral divisor. Surface Riemann--Roch and Serre duality give $h^0(nZ')$ growing at least linearly, since $K_S-nZ'$ has negative ample degree for large $n$. Two independent sections would yield a nonconstant function of height $o(H)$, contradicting the definition of $B$. Hence the matrix $Q$ is negative definite.
+
+If $Z$ is nonempty, choose positive integral weights $m_i$ with $Qm$ strictly negative, possible since $(-Q)^{-1}$ is nonnegative by the matrix geometric series. Put $Z^*=\sum m_i Z_i$. For large $k$, every effective member of $|P+kZ^*|$ contains $Z^*$. Intersect with each component, subtracting one copy at a time. All finitely many intermediate intersections remain negative for large $k$. Thus the ascending spaces of rational functions with these pole bounds stabilize. The empty case is immediate.
+
+\sub{Nilpotence and the final residue}
+The span of the successive derivatives is finite dimensional over $B$. A nonzero eigenvalue would give, after extension of constants, an algebraic function $f$ of $z$ over the algebraic closure of $B(y)$ with $\dd f/f=\alpha\,\dd z/X$ for nonzero $\alpha$ algebraic over $B$. This is impossible at infinity since logarithmic derivatives have only simple poles. Thus $D^n w=0$ for some $n$.
+
+By $D(z/X)=1$, repeated integration gives $w$ polynomial in $z$ with coefficients in the field algebraic over $B(y)$. They belong to the original formally real field, so $S_c(w_0)\ne0$ for the constant term $w_0$. The coefficients and $1/S_c(w_0)$ are integral over $B[y,1/J(y)]$ for a fixed nonzero polynomial $J$. The prime $z$ cannot divide $J(y)$ after clearing denominators. Adding its squarefree factors to the two base lines would lose $z$ besides $X$, exceeding the slack $1/d$ in (V). Therefore $S_c(w)$ is a unit at $z$, a contradiction. \hfill$\square$
+\normalsize
+
+\sect{08 \quad / \quad BACK TO PERFECTION}{Accounting by strongly connected components}
+\small
+Assume an unbounded family with all exponents and all ordinary component sizes bounded. The prime $P$ of odd exponent $\alpha$ is unique since $v_2(\sigma(N))=1$. After removing it, order the strongly connected components so arrows between components go to earlier ones. Begin with $D=P^\alpha$. For a component with primes $u_i$, exponents $a_i$, write
+\[
+ S_{a_i}(u_i)=R_i\prod_j u_j^{M_{ij}},\qquad
+ d_j'=a_j-\sum_i M_{ij}\ge0,\qquad
+ D_{\rm new}=\frac{D}{\prod_iR_i}\prod_j u_j^{d_j'}.
+\]
+Here $R_i$ have no factors inside this component. The external product divides $D$ since the total incoming multiplicity at every prime equals its exponent. The integer $D$ decreases strictly by the factor $\prod u_i^{a_i}/S_{a_i}(u_i)$, and its final value is $S_\alpha(P)/2$.
+
+For a nonsingleton, at least one $d_j'>0$. Otherwise its prime powers would divide their sum of divisors, impossible since their abundancy is strictly between one and two. The matrix $L=\operatorname{diag}(a_i)-M$ has positive inverse since $M\operatorname{diag}(1/a_i)$ is irreducible, column substochastic and loses mass from some column. Thus
+\[
+            L(\log u_i)_i=(\log R_i)_i+O(1).
+\]
+Only finitely many matrices occur. Bounded $P$ bounds all rows, hence $N$. Take $P\to\infty$. The number of components must tend to infinity by [C, p.\ 2].
+
+\sub{The initial chain}
+Each fixed number of initial components eventually consists of singletons forming a chain
+\[
+ P=X_0,\quad S_{a_{X_j}}(X_j)=X_{j-1}.
+\]
+Indeed, assuming this for the preceding steps, the next singleton continues the chain by [C, Lemma 1 and p.\ 4]. A nonsingleton has exits only on this fixed chain. Beginning the chain at the first target hit contradicts [C, Proposition 5, bounded-length case], since every fixed chain prime tends to infinity. At the first step the chain consists just of $P$.
+
+For each fixed $j\ge1$, the length $\ell=a_{X_j}+1$ is prime by geometric factorization. In fact $\ell\ne3$. If $q=a_{X_{j+1}}+1$ is 3 or $1\bmod3$, then $X_j=S_{q-1}(X_{j+1})$ is $1\bmod3$ for large prime inputs giving prime output. Otherwise at a primitive sixth root $\xi$ one has $S_{q-1}(\xi)=-\xi^{-1}$, a primitive cube root. Thus $S_2(S_{q-1}(T))$ has the proper factor $T^2-T+1$. Both cases exclude $\ell=3$.
+\normalsize
+
+\sect{09 \quad / \quad SELECTING A COMPONENT}{The first extra supply at a chain prime}
+\small
+Start the indices at $j_0=0$ if $\alpha>1$ and $j_0=1$ otherwise. For each fixed $j\ge j_0$ all copies of $X_j$ must come from ordinary rows. Indeed for $j>0$, $P$ is a fixed composition in $X_j$ after extraction. Then $S_\alpha(P)$ has a fixed positive constant term as a polynomial in $X_j$, ruling out divisibility.
+
+Let $B_j$ be the first component after the singleton $X_{j+1}$ sending to $X_j$. It lies beyond every fixed prefix eventually. By diagonal extraction fix all pairwise order comparisons among the $B_j$, allowing equality. Call $j$ a record if $B_j$ is strictly earlier than every $B_i$ with $j_0\le i<j$. The first index counts as a record.
+
+\sub{How much can a record component spend?}
+Fix a record, set $X=X_j$, $a=v_X(N)$ and relabel the chain below it by $Y_s=X_{j+s}$. Use $H=\log X$. Until the first earlier-index target is hit, put aside the unspent $a_{X_i}-1$ copies of each $X_i$ above $X$, including $P$ when appropriate. After the initial singleton $X_j$, the remaining integer is exactly $X^a$, by telescoping. For $j=0$ this is the starting integer. Removing the reserved powers does not affect the subsequent decrease as long as they are untouched.
+
+Immediately before $B_j$ there remain $a-1$ copies of $X$. Fix its data and write
+\[
+ S_{a_i}(u_i)=X^{m_i} C_i\prod_k u_k^{M_{ik}},\quad
+ X\nmid C_i,\quad m=\sum m_i\ge1,\quad \prod C_i\le X . \tag{1}
+\]
+The bound follows since the actual available product is at most $X^a$ after removing the reserved powers. It also holds if this component simultaneously supplies deeper chain primes. Put $r=\lim\sum_i\log C_i/H\le1$. For a nonsingleton all $h_i=\lim\log u_i/H$ are positive and finite by page 8.
+
+\result{\strong{Strategy.} We show that there are infinitely many records. Two successive records cannot both be singletons. For a directed cycle with no other distinct internal arrows, each record would require a pair of consecutive vertices of exponent two. The prime 3 can pay for only boundedly many such pairs.}
+\normalsize
+
+\sect{10 \quad / \quad SUPPLY AT SEVERAL DEPTHS}{Why the records cannot stop}
+\small
+If a record component is a singleton $z$ of exponent $b$, [C, Lemma 4] applied to (1) gives independence of $z,Y_s$ over small coefficients. On the two lines with the marks from $F_s,S_b$, the $m$ copies of $X$ are already counted at $F_s$. Hence (V) gives
+\[
+             m\le \lim\log z/H\le(m+1)/b .
+\]
+Here we let the depth increase after the size limit. Therefore $b=2$, $m=1$, $\log z\sim H$. No fixed $Y_l$, $l\ge1$, can divide $S_2(z)$ persistently. Indeed add the roots of the polynomial representing $Y_l$ at any deeper level to the marks on the first line. The extra height cancels its own count, whereas an overlap would lose $\log Y_l\sim H/D_l$. This contradicts equality.
+
+\sub{A last record}
+Suppose $j$ were a last record. Then no $B_i$ with $i>j$ is earlier than $B_j$. Otherwise a further strict record occurs by taking the first such index. At any fixed depth $s$, just before $B_j$ the unspent chain powers down to $Y_{s-1}$ are intact. After putting them aside the remaining integer is at most $Y_s^{d_s}$ by the same telescoping as on page 9. Thus the logarithmic size outside the fixed prefix is at most $H/D_{s-1}+o_s(H)$. This immediately contradicts the singleton conclusion, which requires $\log C_1\sim H$ outside every fixed prefix.
+
+For a nonsingleton use [C, Proposition 5, pp.\ 13--17] with the following explicit adaptation. The $R_i$ are still functions of the block labels by the equations on page 8. For fixed $s$ their total log size outside $Y_0,\ldots,Y_{s-1}$ is bounded as above. This is precisely the tail bound needed for (8) and (9) of [C], with $O(2^{-s}H)$ unchanged. Hence its derivative and width argument forces the labels to be polynomials in a common fixed $Y_l$ over the small field. No deeper fixed $Y_t$ can then divide a row, by its nonzero constant term in $Y_t$. The same tail bound now shows that all remaining factors together have log size $o(H)$, so they enter as small coefficients. The real-curve contradiction on page 17 of [C] applies. This proves that records are infinite.
+
+\sub{A useful special case}
+We also use that same algebraic case when a fixed nonsingleton has $R_i=C_i X^{m_i}$ with all $\log C_i=o(H)$ and $\sum m_i>0$. The invertible logarithmic Jacobian at the sequence makes the labels algebraic over $B(X)$, as in [C, p.\ 13], so no derivative step is needed here.
+\normalsize
+
+\sect{11 \quad / \quad USING THE SURFACE}{Two successive singletons are impossible}
+\small
+Let $j<k$ be successive record indices, so $B_k$ is earlier than $B_j$ in the order of components. Suppose both are singletons. In this paragraph take $X=X_k$, $a=a_{X_k}\ge4$, and let $z$ denote the base at $B_k$. Use $H=\log X$. By page 10, $S_2(z)$ supplies one copy of $X$ and $\log z\sim H$.
+
+After processing $B_k$, the available integer, apart from the reserved powers above $X$, is
+\[
+                        X^{a-2}z^2 C,\qquad \log C=o(H).
+\]
+Indeed the available integer is at most $X^a$. Until $B_j$ no reserved prime can be used. All indices below $k$ in the index order have first extra supplier no earlier than $B_j$, by the definition of successive records.
+
+\sub{Look for a use of either factor}
+If a component strictly between $B_k$ and $B_j$ supplies $X$ or $z$, take the first such component. Up to it the residual cofactor can only decrease. Thus its external factors have the form
+\[
+                   R_i=C_i X^{m_i}z^{n_i},\qquad
+                   \log C_i=o(H),\quad \sum(m_i+n_i)>0.
+\]
+The linear system on page 8 bounds all log sizes by $O(H)$, also immediate for a singleton. By the logarithmic Jacobian, all its bases are algebraic over $B(X,z)$, taking the $C_i$ as small coefficients. Indeed in logarithmic coordinates the matrix is $L+o(1)$ since every base tends to infinity. Differentiating over $B(X,z)$ now gives zero relative differentials in characteristic zero.
+
+If some $n_i>0$, Theorem B contradicts that algebraicity for the corresponding base. If every $n_i=0$, the last paragraph of page 10 excludes a nonsingleton. A singleton supplying $X$ alone would be algebraic over $B(X)$, contrary to [C, Lemma 4], since its negligible cofactor is less than $X$.
+
+\sub{Return to the upper record}
+Therefore all $a-2$ copies of $X_k$ still remain when $B_j$ is reached. Its singleton row cannot use even one copy of $X_k$, by the extra-mark argument on page 10 applied at $X_j$. In this same order, after reserving the upper powers and the remaining copies of $X_j$, its cofactor is at most $X_j/X_k^{a-2}$. The log loss is a fixed positive fraction of $\log X_j$, contradicting page 10.
+
+\result{Infinitely many distinct record components are nonsingletons. The rest of the proof constrains their internal arrows.}
+\normalsize
+
+\sect{12 \quad / \quad INTERNAL MULTIPLICITIES}{A weighted inequality for a record}
+\small
+Return to (1) at a nonsingleton record. Let $A_0$ index the labels algebraic over $B(X)$ and $T_0$ the rest, using the small field of the tower union and a fixed level containing all necessary coefficients as in [C, p.\ 13]. Every algebraic label is a polynomial $G_i(y)$ at some common depth by [C, Lemma 2].
+
+If $i\in A_0$ sends to $X$, irreducibility and the resultant identity give $F\mid S_{a_i}(G_i)$. By [C, Lemma 3] and regularity over $\QQ$ the root of unity obtained at $F=0$ has order $\ell=d_1+1$. Thus $\ell\mid a_i+1$ and $u_i\equiv Y_1^k\bmod X$ with $1\le k\le\ell-1$. This forces $h_i\ge1$, since $u_i<X$ would imply equality with $Y_1$ or compositeness. Also $a_i\ge4$ by page 8.
+
+Write $\delta_i$ for the number of distinct internal predecessors and put
+\[
+ W_i=\sum_{k:M_{ik}>0}(M_{ik}-1)h_k,\qquad
+ e_i=h_i-W_i-m_i+\mathbf 1_{\{i\in A_0,\ m_i>0\}} .
+\]
+For $i\in T_0$ use the independent lines $y,u_i$, marking axes and the roots of $F$ and all $G_k$ for $k\in A_0$ on the first line, with duplicates removed, and the roots of $S_{a_i}$ on the second. The first-line degree cancels against its count. All copies of $X$ are covered, as are the first copies of algebraic targets. Excess multiplicities contribute $W_i$. Letting depth increase gives
+\[
+           e_i\ \ge\sum_{k\in A_0:M_{ik}>0} h_k .            \tag{2}
+\]
+For $i\in A_0$ one has $e_i\ge0$. Indeed the repeated part of $S_{a_i}(G_i)$ divides $G_i'$, so the squarefree degree is at least $(a_i-1)\deg G_i+1$. Mark these roots and infinity on the $y$-line. By (V) the log radical is at least $(a_i-1)h_iH-o(H)$. If all labels are algebraic then $e_i>0$ by direct degree comparison. Each $G_k$ is irreducible and distinct up to scalars from other labels and $F$ by prime values and small coefficients. Hence all excess multiplicities divide $G_i'$ as polynomial powers, saving at least $1/d$ in the degree comparison.
+
+Summing (1) in logarithms gives the exact identity
+\[
+ r=\sum_i\big((a_i-1-\delta_i)h_i+e_i\big)
+            -\#\{i\in A_0:m_i>0\}.                         \tag{3}
+\]
+\normalsize
+
+\sect{13 \quad / \quad THE SHAPE OF A CYCLE}{Paying for a large sender}
+\small
+Suppose $\delta_i\le a_i-3$ everywhere in the component. Each sender contributes at least two to the sum in (3), before subtracting one for an algebraic sender. Indeed $h_i\ge1$ also for a transcendental sender by (2). Every other vertex contributes strictly positively. This contradicts $r\le1$.
+
+Now assume the internal arrows ignoring multiplicities form a directed simple cycle. Thus $\delta_i=1$ for all $i$. A transcendental sender of exponent at least four contributes at least two. An algebraic sender contributes at least one after subtraction, since it has exponent at least four. In this latter case there is also a strict saving, either from all labels being algebraic, or from an arrow from $T_0$ into $A_0$ by (2). Consequently all senders are transcendental of exponent two.
+
+\sub{Exclude consecutive squares for the moment}
+Assume there are no consecutive vertices of exponent two. Choose a sender $z$, and let its predecessor $p$ have exponent $b\ge4$. Their weights are $h_z$ and $h$. Since $(b-2)h\le1$ and $h_z\ge1$, $p$ can supply only one copy of $z$ by $W_p\le h$. The row of $p$ contributes $(b-1)h\ge (1-1/b)h_z$ to (3). As the predecessors of different senders on the cycle are different, $z$ is the only sender. Moreover $h_z<2$, so (2) forces $m_z=1$. Write
+\[
+      S_b(p)=zT,\quad S_2(z)=XR,\quad
+      h_z=1+\epsilon,\quad t=\lim\log T/H=bh-1-\epsilon .
+\]
+We have $h\le1/(b-1)<1$. The independence of $z$ from the chain persists under any further small coefficients. Otherwise [C, Lemmas 2--3] as on page 12 give $\ell\mid3$, impossible. Thus $\epsilon=0$ would force $h\ge1$ by Theorem B, a contradiction.
+
+\sub{Independence of two projections}
+The pair $p,Y_s$ is independent over small coefficients. If $p=G(Y_s)$ after deepening, mark the squarefree union of $F=0$ and $S_b(G)=0$ on the first line and $S_2=0$ on the $z$-line, also using both pairs of axes. Both $X$ and $z$ are already counted on the first line. The lost weight $H$ after cancelling the $z$-axis cost exceeds $H/D_s$. This contradicts (V).
+
+On the other hand $Y_s,p,z$ must be dependent. Otherwise use the three lines as on page 3 to obtain $h\ge1$. In particular $p,z,T,R$ all lie in a finite extension of $B(Y_s,p)$. We next sharpen the bound on $t$ for cycles longer than two.
+\normalsize
+
+\sect{14 \quad / \quad LENGTH TWO}{When the two suppliers form a pair}
+\small
+Suppose the component on page 13 consists of $p,z$ only. In particular $p\mid S_2(z)$ as well as $z\mid S_b(p)$.
+
+\sub{If $p,z$ are dependent over the small field}
+Their normalized curve is independent of the $Y_s$-line since $z$ is independent of $Y_s$. Mark just the poles of $p,z$ on the curve. Integrality makes the count negligible. The log canonical degree is nonpositive by (V), since otherwise a multiple gives a projective embedding of negligible height. Hence the curve has genus zero with one or two geometric poles.
+
+Let $E$ be the reduced zeros of $S_2(z)$ outside these poles. With two poles the log canonical degree after adjoining $E$ is $\deg E$. Its height is $h_E+o(H)$ by genus zero. On the product with the $Y_s$-line marked at the axes and $F_s=0$ the height is at least $h_E+H+o(H)$. The count is at most $h_E+H/D_s+o(H)$ since $X$ is already counted at $E$. Indeed $X$ cannot be a contact with a pole at a good place by integrality of both labels. This is impossible.
+
+For one pole take a parameter $v$ with its pole there. Then $p,z$ are polynomials in $v$ and $\theta=\lim h(v)/H\le h<1$. The same calculation now loses just the height $\theta H$ on the curve because the log canonical degree is $\deg E-1$. Thus $1-\theta\le1/D_s$ at all deeper levels, again impossible.
+
+\sub{If $p,z$ are independent}
+On their product of lines mark axes and both geometric sums. The log bundle contributes $b\log p+2\log z$, already the maximum count since each prime divides the other output. If $X$ is independent, add a chain line as on page 3 to contradict (V).
+
+Otherwise resolve a fixed smooth model of the finite extension obtained by adjoining $X$, with the marks pulled back and the $X$ map a morphism. Outside finitely many values it is smooth with relatively SNC marks. Choose a deep $t$ and a critical point $\gamma$ of the last step of $F_t$ whose image avoids those bad values, also for all conjugates, by page 4. On base change by $X=F_t(Y_t)$ each pulled-back log top form acquires the factor $F_t'(Y_t)$ at these good fibres, by smooth relative coordinates. Thus adjoining those forms divided by the minimal polynomial of $\gamma$ evaluated at $Y_t$ still gives log forms. The reciprocal has no pole elsewhere. Resolve away from those smooth fibres. The new system gains the positive height of that polynomial, with no new marked prime, contradicting (V). \hfill$\square$
+\normalsize
+
+\sect{15 \quad / \quad A SHORT COFACTOR}{The cost of one more predecessor}
+\small
+Suppose the cycle has length at least three, still with no consecutive squares. In (3) a vertex of exponent $c\ge4$ sending $k$ copies to a target of weight $v$ contributes at least $3v/4$. Indeed it is a nonsender to $X$, and its weight $h'$ satisfies
+\[
+    ch'\ge kv,\qquad h'\ge(k-1)v,\qquad
+    (c-2)h'+e=(c-1)h'-(k-1)v .
+\]
+Use the first bound for $k=1$ and the second otherwise.
+
+Apply this to the predecessor of $p$ if its exponent is at least four. If it has exponent two, call it $w$ with weight $h_w$ and multiplicity $k$ to $p$. Its predecessor has exponent at least four and is distinct from $z$ and $p$, by the absence of consecutive squares and the cycle order. The two together contribute at least
+\[
+       \tfrac74h_w-(k-1)h\ \ge\ \tfrac34 h,
+\]
+using $2h_w\ge kh$ for $k=1$ and $h_w\ge(k-1)h$ otherwise. In either case (3) yields
+\[
+  1\ge(b-1)h+\tfrac34 h,\qquad
+  h\le\frac4{4b-1},\qquad
+  t=bh-1-\epsilon<\frac1{4b-1}.                           \tag{4}
+\]
+The strict inequality uses Theorem B through page 13. In particular
+\[
+                    3(h+t)<1,\qquad (b-1)h<1 .
+\]
+
+\sub{A differential estimate at the prime $X$}
+Take a smooth model of our field over $B$ with independent coordinates $Y=Y_s$ and $f$, where $f=p$ or $T$. Mark both pairs of axes, $F_s=0$ on $Y$, and the poles of the integral functions $p,z,T,R$ and $W=(p-1)T$. Resolve all these functions as maps to projective lines and the reduced boundary to SNC. Let $E$ be the zero divisor of the log determinant as on page 4. By (V),
+\[
+          h_E\le \log f+H/D_s+o_s(H).                     \tag{5}
+\]
+Indeed the base log degree contributes $H$ and the contact count is at most $H+\log Y+\log f+o_s(H)$. Here $f>0$ at the sequence points.
+
+The lift of $A=f\,\partial_f$ fixing $Y$ is log tangent with poles bounded by $E$, by the adjugate formula. In particular $A$ kills $X$ and all small coefficients. Use a depth so large that (5) is strictly below $H$ by a fixed fraction. Spread the map of log differentials and its adjugate on the good model. The prime $X$ is good since bad primes cost $o(H)$. A contact with $E$ would cost $H$, so the lift is regular at $X$.
+\normalsize
+
+\sect{16 \quad / \quad A SECOND DERIVATIVE}{Lifting a congruence to an identity}
+\small
+If $P_g=g^*(\infty)$ for a marked integral function $g$, then $h_{P_g}=h(g)+o(H)$ and the pole bounds for $Ag,A^2g$ are $P_g+E,P_g+3E$. Indeed a log tangent vector preserves the ideals of the pole components. The next derivative can cost an extra copy of $E$ from the vector field and at most its reduced support from differentiating a pole. These are global bounds for the heights of the resulting rational functions by page 2. At $X$ the derivatives are integral by the local regularity just established.
+
+From $S_2(z)=XR$ one has $Az=A^2z=0\bmod X$ since $2z+1$ is a unit there. The value $S_b'(p)$ is also a unit by positivity and $(b-1)h<1$. If $T$ is algebraic over the chain take $f=p$, so $AT=0$. Differentiating $S_b(p)=zT$ gives $pS_b'(p)=0\bmod X$, impossible.
+
+Otherwise take $f=T$. The field is finite over $B(Y,T)$ since its transcendence degree is two. The derivation $A$ is unchanged by further deepening. Modulo $X$ we have
+\[
+       A(S_b(p))\equiv A^2(S_b(p))\equiv S_b(p).
+\]
+Set $v=Ap$ and $u=A^2p$. We use
+\begin{align*}
+ p(p-1) S_b'(p)&=(bp-b-1)S_b(p)+(b+1),\\
+ p(p-1) S_b''(p)&=((b-2)p-b)S_b'(p)+bS_b(p).
+\end{align*}
+Subtract the two derivative congruences. Multiplying by $p(p-1)$ and substituting $S_b(p)\equiv S_b'(p)v$ gives
+\[
+        Q=p(p-1)(u-v)+((b-2)p-b)v^2+bv^3\equiv0\bmod X.
+\]
+Its pole divisor is bounded by $3P_p+3E$. At fixed depth (5) gives
+\[
+            \limsup h(Q)/H\le 3h+3t+3/D_s .
+\]
+Take the depth large enough that this is less than one, using (4). A nonzero rational multiple of $X$ with denominator prime to $X$ has logarithmic height at least $H$. Thus $Q$ vanishes identically.
+
+\result{Writing $W=(p-1)T$, direct differentiation gives
+\[
+       C=\frac{AW}{(b+1)p^b v}
+         =\frac{T(v+p-1)}{(b+1)p^b v},\qquad
+       AC=-\frac{TQ}{(b+1)p^{b+1}v^2}=0.
+\]
+In particular $C$ is algebraic over $B(Y)$, since $A$ is a nonzero derivation on a one-variable field over $B(Y)$.}
+\normalsize
+
+\sect{17 \quad / \quad THE FINAL RESIDUE}{Forcing a pole at the preceding prime}
+\small
+The rational function $C$ on page 16 is nonzero. Indeed $v$ is a unit at $X$ by $S_b'(p)v\equiv S_b(p)=zT$, where $T$ is positive and smaller than $X$. Differentiating $(p-1)S_b(p)=p^{b+1}-1$ shows that
+\[
+               (b+1)p^b v\equiv (v+p-1)zT\bmod X .
+\]
+Thus $C\equiv1/z\bmod X$.
+
+\sub{The prime $p$ must occur in the denominator of $C$}
+If $C$ were integral at $p$, then since $T$ is a unit there,
+\[
+                  v_p(v+p-1)\ge b+v_p(v).
+\]
+A negative valuation of $v$ makes the left side $v_p(v)$ and a positive one makes it zero. For valuation zero, the nonzero numerator factor $v+p-1$ would have height at least $b\log p$. Yet its poles are bounded by $P_p+E$. From (5) its normalized height is at most $h+t+1/D_s$ in the limit, strictly smaller than $bh=1+\epsilon+t$ at large depth.
+
+Clear the denominators of a monic equation of $C$ over $B(Y)$. The prime $p$ must divide a fixed polynomial $J(Y)$ after specialization, up to small coefficient denominators. Otherwise integrality of the equation would force integrality of $C$. The prime $p$ has positive limiting weight, so those denominators cannot interfere.
+
+\sub{A second projection}
+At any deeper level with coordinate $Y'$ and degree $D'$, use $A_0=p\,\partial_p$ fixing $Y'$. Add the roots of the polynomial representing $J(Y)$ to the $Y'$ marks, taking the squarefree union. The degree contribution cancels between the two sides of (V), and $p$ is now counted already on that line. The log determinant therefore costs at most $H/D'+o_{D'}(H)$. Keep all pole marks, including that of $W$. For
+\[
+                  U=W-\frac{A_0 W}{b+1}
+\]
+the normalized height is at most $h+t+1/D'$ in the limit. As before $A_0z\equiv0\bmod X$. Using $W=(p^{b+1}-1)/z$ gives $U\equiv-1/z\bmod X$. Thus $S_2(-U)\equiv0\bmod X$. This rational number is nonzero because $S_2$ has no real root. Its normalized height is at most $2(h+t+1/D')<1$ at large depth, a contradiction. \hfill$\square$
+
+This excludes every nonsingleton record whose internal arrows form a directed simple cycle without consecutive vertices of exponent two.
+\normalsize
+
+\sect{18 \quad / \quad WHAT A LARGE EXAMPLE WOULD REQUIRE}{Counting the occurrences of 3}
+\small
+Consider two consecutive vertices $u,v$ of exponent two on a record cycle. Their labels tend to infinity along the chosen sequence. Since $v\mid S_2(u)$ and $v>3$, the residue of $u$ has order three modulo $v$. Therefore $v\equiv1\bmod3$ and
+\[
+                         3\mid S_2(v).
+\]
+Distinct record components are disjoint, so each such component uses at least one different row contributing to $v_3(\sigma(N))=v_3(N)\le A$. At most $A$ of them can coexist. This argument applies to any fixed finite number of record indices by taking sufficiently late terms of the diagonal sequence.
+
+\result{\strong{Stronger form of Theorem A.} Under (V), fix $A,K$. In any sequence of odd perfect numbers tending to infinity with all exponents at most $A$ and all ordinary component sizes at most $K$, the number of ordinary components having \emph{both} properties below tends to infinity.
+\begin{itemize}
+\item Some vertex has at least two distinct internal successors.
+\item Some vertex $p$ has at least $a_p-2$ distinct internal predecessors.
+\end{itemize}
+The two vertices need not coincide. The components have at least three vertices.}
+
+\strong{Proof.} Otherwise take a subsequence on which the number of such components is bounded. Pages 8--11 give infinitely many nonsingleton record indices. At most $A$ of them can have a pair of adjacent squares. Every other one must have an internal branching vertex by pages 13--17, since a finite strongly connected graph with just one distinct successor everywhere is a directed cycle. Page 13 also shows that some vertex has at least $a_p-2$ distinct predecessors. Taking enough fixed indices contradicts the bound. This implies Theorem A. \hfill$\square$
+
+\sub{Scope and references}
+Unbounded sizes of strongly connected components evade the fixed-matrix and initial-chain steps. Bounded components with repeated branching can evade the estimate (3). Growing exponents are a separate issue. No part of the proof supplies a uniform bound for these three possibilities.
+
+\footnotesize
+\refitem{[C]}{https://github.com/jacobalansussman/mathslop/blob/d556819aae9f56eec1eca631641ea46b51078b34/papers/odd-perfect-numbers/05-Harmonic/Cycles.pdf}{J. Sussman, Directed cycles among the ordinary primes of an odd perfect number, AI-assisted research draft, 29 December 2026. See especially Lemmas 1--4 and Proposition 5.}
+\refitem{[V]}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{OpenAI, Vojta's conjecture and strong Bombieri--Lang, Theorem A. We use (V) on page 2 as a hypothesis only.}
+\end{document}

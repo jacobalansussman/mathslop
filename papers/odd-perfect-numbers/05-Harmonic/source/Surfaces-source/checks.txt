@@ -1,0 +1,5 @@
+Derivative of the invariant C verified symbolically for variable b
+Geometric-sum derivatives and the Q identity verified in 63 degrees
+Predecessor bounds checked in 18900 cases; only b = 4 can tie before strictness
+Prime-output congruences checked on 81 prime outputs and all odd prime lengths below 100
+Record comparisons, including ties, checked in 87380 finite orders
