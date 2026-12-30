@@ -6,6 +6,8 @@ The three foundational pillars are **representation**, **compatibility** and **l
 
 [Research goal and five open directions](../../RESEARCH-GOAL.md) · [Project index](../../README.md)
 
+[Can a search procedure learn to invent better rules?](recursive-discovery/) tests how mathematical representations, failure records and feedback affect discovery on BookHats, Noisy W and Lean proofs.
+
 ## Research notes
 
 | # | Note | Result | Reproduce |

@@ -1,0 +1,11 @@
+{
+  "book-hats.json": "cc8ebcb19961c9ebcbb677870bf6b04879c21098a51ba430de5c36a23c31697e",
+  "code": {
+    "PROTOCOL.md": "2b22b3198081b9dba40ecb843c6422d8b8e55f899837f5ed1995a2e0bf374b30",
+    "finite/__init__.py": "abca095c9da18e818310750fe99850ad75e4128456ea5f98678d6a2fe804a0d2",
+    "represent.py": "3dc633100e6a9fb415c6787d3bbba0da60e9598403560d99af7e5204f2e762cb",
+    "run.py": "a589cebcfd0ff9ea84346d5994dc21f8a088bf87f8b89ee87bf479c355c1704f",
+    "search.py": "df4bbbe5bb1411fd34493a6a01ade0ea02f1c91e5eba5d01c21f0925e8cd7299"
+  },
+  "noisy-w.json": "39a3224c489c64ddd201af8a04856fb11754ea007c94f4f77194b6bad3b3b565"
+}

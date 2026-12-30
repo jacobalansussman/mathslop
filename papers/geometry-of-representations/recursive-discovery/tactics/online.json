@@ -1,0 +1,104 @@
+{
+  "ranking": [
+    "rfl",
+    "constructor_simp",
+    "decide",
+    "nlinarith",
+    "linarith",
+    "simp_all",
+    "omega",
+    "positivity",
+    "intro_omega",
+    "ring",
+    "simp",
+    "norm_num",
+    "assumption"
+  ],
+  "file_order": [
+    "OPN/BalancedD12AndR2Surplus.lean",
+    "OPN/CycleRank73c.lean",
+    "OPN/SplitRowAndMod420.lean",
+    "OPN/Wall3AnchorAndLadder.lean",
+    "OPN/Wall3R2AndSubpolyBridge.lean"
+  ],
+  "exact": {
+    "alphabetical": {
+      "solved": 110,
+      "theorem": 18,
+      "backup_calls": 121,
+      "wins": 0,
+      "losses": 0
+    },
+    "distribution": {
+      "solved": {
+        "110": 120
+      },
+      "theorem": {
+        "18": 120
+      },
+      "backup_calls": {
+        "121": 120
+      },
+      "wins": {
+        "0": 120
+      },
+      "losses": {
+        "0": 120
+      }
+    }
+  },
+  "shapes": {
+    "alphabetical": {
+      "solved": 108,
+      "theorem": 19,
+      "backup_calls": 121,
+      "wins": 1,
+      "losses": 3
+    },
+    "distribution": {
+      "solved": {
+        "108": 60,
+        "111": 60
+      },
+      "theorem": {
+        "19": 120
+      },
+      "backup_calls": {
+        "121": 120
+      },
+      "wins": {
+        "1": 120
+      },
+      "losses": {
+        "0": 60,
+        "3": 60
+      }
+    }
+  },
+  "guarded": {
+    "alphabetical": {
+      "solved": 111,
+      "theorem": 19,
+      "backup_calls": 121,
+      "wins": 1,
+      "losses": 0
+    },
+    "distribution": {
+      "solved": {
+        "111": 120
+      },
+      "theorem": {
+        "19": 120
+      },
+      "backup_calls": {
+        "121": 120
+      },
+      "wins": {
+        "1": 120
+      },
+      "losses": {
+        "0": 120
+      }
+    }
+  }
+}

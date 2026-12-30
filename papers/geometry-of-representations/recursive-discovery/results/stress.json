@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "actions": 853504,
+    "base_fp": 1170,
+    "groups": 1667,
+    "lift_fn": 0,
+    "lift_fp": 0,
+    "valid": 6926
+  },
+  "first_error": null
+}

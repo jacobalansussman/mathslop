@@ -1,0 +1,97 @@
+{
+  "base": [
+    [
+      "any",
+      "all"
+    ],
+    [
+      "any",
+      "all"
+    ],
+    [
+      "any",
+      "all"
+    ]
+  ],
+  "history": [
+    {
+      "depth": 1,
+      "false_negative": 0,
+      "false_positive": 18,
+      "quantifiers": [
+        "any",
+        "any"
+      ]
+    },
+    {
+      "depth": 1,
+      "false_negative": 0,
+      "false_positive": 18,
+      "quantifiers": [
+        "any",
+        "all"
+      ]
+    },
+    {
+      "depth": 1,
+      "false_negative": 0,
+      "false_positive": 18,
+      "quantifiers": [
+        "all",
+        "any"
+      ]
+    },
+    {
+      "depth": 1,
+      "false_negative": 18,
+      "false_positive": 18,
+      "quantifiers": [
+        "all",
+        "all"
+      ]
+    },
+    {
+      "depth": 2,
+      "false_negative": 0,
+      "false_positive": 10,
+      "quantifiers": [
+        "any",
+        "any"
+      ]
+    },
+    {
+      "depth": 2,
+      "false_negative": 0,
+      "false_positive": 0,
+      "quantifiers": [
+        "any",
+        "all"
+      ]
+    },
+    {
+      "depth": 2,
+      "false_negative": 0,
+      "false_positive": 0,
+      "quantifiers": [
+        "all",
+        "any"
+      ]
+    },
+    {
+      "depth": 2,
+      "false_negative": 30,
+      "false_positive": 0,
+      "quantifiers": [
+        "all",
+        "all"
+      ]
+    }
+  ],
+  "lift": {
+    "depth": 2,
+    "quantifiers": [
+      "any",
+      "all"
+    ]
+  }
+}

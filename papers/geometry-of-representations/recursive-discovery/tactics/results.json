@@ -1,0 +1,334 @@
+{
+  "training": {
+    "span": 5,
+    "retained_motifs": 1123,
+    "tree": {
+      "n": 426,
+      "fallback": "rfl",
+      "hits": 34,
+      "motif": [
+        "="
+      ],
+      "gain": 11,
+      "yes": {
+        "n": 162,
+        "fallback": "rfl",
+        "hits": 34
+      },
+      "no": {
+        "n": 264,
+        "fallback": "nlinarith",
+        "hits": 11,
+        "motif": [
+          "≤",
+          "↑"
+        ],
+        "gain": 2,
+        "yes": {
+          "n": 13,
+          "fallback": "simp_all",
+          "hits": 2
+        },
+        "no": {
+          "n": 251,
+          "fallback": "nlinarith",
+          "hits": 11
+        }
+      }
+    }
+  },
+  "single_token": {
+    "span": 1,
+    "retained_motifs": 32,
+    "tree": {
+      "n": 426,
+      "fallback": "rfl",
+      "hits": 34,
+      "motif": [
+        "="
+      ],
+      "gain": 11,
+      "yes": {
+        "n": 162,
+        "fallback": "rfl",
+        "hits": 34
+      },
+      "no": {
+        "n": 264,
+        "fallback": "nlinarith",
+        "hits": 11
+      }
+    }
+  },
+  "book_to_opn": {
+    "all": {
+      "sites": 213,
+      "grind": 92,
+      "fixed": 96,
+      "unigram": 109,
+      "hand": 109,
+      "learned": 110,
+      "ceiling": 128,
+      "wins": 14,
+      "losses": 0
+    },
+    "theorem": {
+      "sites": 58,
+      "grind": 14,
+      "fixed": 18,
+      "unigram": 18,
+      "hand": 18,
+      "learned": 18,
+      "ceiling": 26,
+      "wins": 0,
+      "losses": 0
+    },
+    "local": {
+      "sites": 155,
+      "grind": 78,
+      "fixed": 78,
+      "unigram": 91,
+      "hand": 91,
+      "learned": 92,
+      "ceiling": 102,
+      "wins": 14,
+      "losses": 0
+    }
+  },
+  "book_to_triangle": {
+    "all": {
+      "sites": 17,
+      "grind": 8,
+      "fixed": 8,
+      "unigram": 8,
+      "hand": 8,
+      "learned": 8,
+      "ceiling": 8,
+      "wins": 0,
+      "losses": 0
+    },
+    "theorem": {
+      "sites": 8,
+      "grind": 2,
+      "fixed": 2,
+      "unigram": 2,
+      "hand": 2,
+      "learned": 2,
+      "ceiling": 2,
+      "wins": 0,
+      "losses": 0
+    },
+    "local": {
+      "sites": 9,
+      "grind": 6,
+      "fixed": 6,
+      "unigram": 6,
+      "hand": 6,
+      "learned": 6,
+      "ceiling": 6,
+      "wins": 0,
+      "losses": 0
+    }
+  },
+  "book_held_module": {
+    "all": {
+      "sites": 459,
+      "grind": 69,
+      "fixed": 72,
+      "unigram": 114,
+      "hand": 114,
+      "learned": 113,
+      "ceiling": 118,
+      "wins": 41,
+      "losses": 0
+    },
+    "theorem": {
+      "sites": 220,
+      "grind": 0,
+      "fixed": 2,
+      "unigram": 33,
+      "hand": 33,
+      "learned": 33,
+      "ceiling": 33,
+      "wins": 31,
+      "losses": 0
+    },
+    "local": {
+      "sites": 239,
+      "grind": 69,
+      "fixed": 70,
+      "unigram": 81,
+      "hand": 81,
+      "learned": 80,
+      "ceiling": 85,
+      "wins": 10,
+      "losses": 0
+    }
+  },
+  "opn_held_module": {
+    "all": {
+      "sites": 222,
+      "grind": 94,
+      "fixed": 107,
+      "unigram": 117,
+      "hand": 111,
+      "learned": 117,
+      "ceiling": 130,
+      "wins": 10,
+      "losses": 0
+    },
+    "theorem": {
+      "sites": 65,
+      "grind": 14,
+      "fixed": 14,
+      "unigram": 24,
+      "hand": 18,
+      "learned": 24,
+      "ceiling": 26,
+      "wins": 10,
+      "losses": 0
+    },
+    "local": {
+      "sites": 157,
+      "grind": 80,
+      "fixed": 93,
+      "unigram": 93,
+      "hand": 93,
+      "learned": 93,
+      "ceiling": 104,
+      "wins": 0,
+      "losses": 0
+    }
+  },
+  "opn_transfer_by_file": {
+    "OPN/BalancedD12AndR2Surplus.lean": {
+      "sites": 12,
+      "grind": 9,
+      "fixed": 9,
+      "unigram": 10,
+      "hand": 10,
+      "learned": 10,
+      "ceiling": 10,
+      "wins": 1,
+      "losses": 0
+    },
+    "OPN/CycleRank73c.lean": {
+      "sites": 129,
+      "grind": 58,
+      "fixed": 59,
+      "unigram": 63,
+      "hand": 63,
+      "learned": 63,
+      "ceiling": 76,
+      "wins": 4,
+      "losses": 0
+    },
+    "OPN/SplitRowAndMod420.lean": {
+      "sites": 31,
+      "grind": 5,
+      "fixed": 8,
+      "unigram": 13,
+      "hand": 13,
+      "learned": 13,
+      "ceiling": 17,
+      "wins": 5,
+      "losses": 0
+    },
+    "OPN/Wall3AnchorAndLadder.lean": {
+      "sites": 25,
+      "grind": 11,
+      "fixed": 11,
+      "unigram": 12,
+      "hand": 12,
+      "learned": 12,
+      "ceiling": 12,
+      "wins": 1,
+      "losses": 0
+    },
+    "OPN/Wall3R2AndSubpolyBridge.lean": {
+      "sites": 16,
+      "grind": 9,
+      "fixed": 9,
+      "unigram": 11,
+      "hand": 11,
+      "learned": 12,
+      "ceiling": 13,
+      "wins": 3,
+      "losses": 0
+    }
+  },
+  "opn_extra_checks": [
+    [
+      "OPN/BalancedD12AndR2Surplus.lean",
+      108
+    ],
+    [
+      "OPN/CycleRank73c.lean",
+      283
+    ],
+    [
+      "OPN/CycleRank73c.lean",
+      488
+    ],
+    [
+      "OPN/CycleRank73c.lean",
+      568
+    ],
+    [
+      "OPN/CycleRank73c.lean",
+      807
+    ],
+    [
+      "OPN/CycleRank73c.lean",
+      839
+    ],
+    [
+      "OPN/SplitRowAndMod420.lean",
+      61
+    ],
+    [
+      "OPN/SplitRowAndMod420.lean",
+      67
+    ],
+    [
+      "OPN/SplitRowAndMod420.lean",
+      73
+    ],
+    [
+      "OPN/SplitRowAndMod420.lean",
+      146
+    ],
+    [
+      "OPN/SplitRowAndMod420.lean",
+      154
+    ],
+    [
+      "OPN/SplitRowAndMod420.lean",
+      155
+    ],
+    [
+      "OPN/SplitRowAndMod420.lean",
+      157
+    ],
+    [
+      "OPN/SplitRowAndMod420.lean",
+      158
+    ],
+    [
+      "OPN/Wall3AnchorAndLadder.lean",
+      170
+    ],
+    [
+      "OPN/Wall3R2AndSubpolyBridge.lean",
+      58
+    ],
+    [
+      "OPN/Wall3R2AndSubpolyBridge.lean",
+      76
+    ],
+    [
+      "OPN/Wall3R2AndSubpolyBridge.lean",
+      79
+    ]
+  ]
+}

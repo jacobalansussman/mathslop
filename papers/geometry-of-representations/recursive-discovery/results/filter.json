@@ -1,0 +1,167 @@
+{
+  "program": [
+    [
+      "any",
+      "all"
+    ],
+    [
+      "any",
+      "all"
+    ],
+    [
+      "any",
+      "all"
+    ]
+  ],
+  "trace": [
+    {
+      "accepted": true,
+      "options": [
+        {
+          "false_negative": 0,
+          "false_positive": 6418,
+          "op": [
+            "any",
+            "any"
+          ]
+        },
+        {
+          "false_negative": 0,
+          "false_positive": 238,
+          "op": [
+            "any",
+            "all"
+          ]
+        },
+        {
+          "false_negative": 624,
+          "false_positive": 5850,
+          "op": [
+            "all",
+            "any"
+          ]
+        },
+        {
+          "false_negative": 1440,
+          "false_positive": 0,
+          "op": [
+            "all",
+            "all"
+          ]
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "options": [
+        {
+          "false_negative": 0,
+          "false_positive": 238,
+          "op": [
+            "any",
+            "any"
+          ]
+        },
+        {
+          "false_negative": 0,
+          "false_positive": 28,
+          "op": [
+            "any",
+            "all"
+          ]
+        },
+        {
+          "false_negative": 48,
+          "false_positive": 220,
+          "op": [
+            "all",
+            "any"
+          ]
+        },
+        {
+          "false_negative": 548,
+          "false_positive": 0,
+          "op": [
+            "all",
+            "all"
+          ]
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "options": [
+        {
+          "false_negative": 0,
+          "false_positive": 28,
+          "op": [
+            "any",
+            "any"
+          ]
+        },
+        {
+          "false_negative": 0,
+          "false_positive": 18,
+          "op": [
+            "any",
+            "all"
+          ]
+        },
+        {
+          "false_negative": 48,
+          "false_positive": 10,
+          "op": [
+            "all",
+            "any"
+          ]
+        },
+        {
+          "false_negative": 116,
+          "false_positive": 0,
+          "op": [
+            "all",
+            "all"
+          ]
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "options": [
+        {
+          "false_negative": 0,
+          "false_positive": 18,
+          "op": [
+            "any",
+            "any"
+          ]
+        },
+        {
+          "false_negative": 0,
+          "false_positive": 18,
+          "op": [
+            "any",
+            "all"
+          ]
+        },
+        {
+          "false_negative": 48,
+          "false_positive": 0,
+          "op": [
+            "all",
+            "any"
+          ]
+        },
+        {
+          "false_negative": 98,
+          "false_positive": 0,
+          "op": [
+            "all",
+            "all"
+          ]
+        }
+      ]
+    }
+  ],
+  "training_actions": 12710
+}
