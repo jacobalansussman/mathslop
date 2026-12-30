@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Integer weights in the prime divisor graph](Weights.md) · Markdown · The two extremal rows give restrictions for arbitrary exponents. A lifting argument controls the excess contribution to one prime, with stronger counts for squares and sixth powers.
 - [Square and sixth-power components of an odd perfect number](Lengths37.md) · Markdown · 29 December 2026. When the ordinary exponents are 2 and 6, a finite search excludes all least primes through 1,000 with arbitrary Euler exponent. Also gives a lower bound on the maximum row error for the approximation graph. [Verifier](source/Lengths37-source/verify.mjs)
 - [Relations between branches of the prime divisor graph](Cones.md) · Markdown · 29 December 2026. Conditional on truncated Vojta. For bounded exponents and specified sets of lengths, a positive fraction of the logarithmic weight must have a polynomial relation between different incoming branches. The result allows relations within each branch.
 - [Simultaneous approximation of the odd perfect number equations](Near.md) · Markdown · 29 December 2026. Proof draft. For every fixed modulus and girth requirement, the assigned factor counts, congruences and approximate real equations admit imperfect examples with distinct prime labels. The assigned edges need not be divisibilities.
