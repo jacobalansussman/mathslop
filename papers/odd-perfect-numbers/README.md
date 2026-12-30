@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Branching when an odd perfect number has few prime divisors](05-Harmonic/Bands.md) forces a positive fraction of the ordinary primes to branch for bounded ordinary exponents and ω(N) at most a constant times log log N.
 - [Odd perfect numbers with a bounded number of branching primes](05-Harmonic/Ends.md) proves finiteness when boundedly many ordinary primes branch or exceed a fixed exponent. Integer abc removes the exponent restriction.
 - [Transcendence of products along chains of geometric sums](05-Harmonic/Chains.md) proves a transcendence statement for finite products of infinite chains, allowing unbounded exponents and bounded cofactors.
 - [How much of an odd number can lie in small groups of primes?](05-Harmonic/Cuts.md) forces a positive share of the logarithmic weight to pass between bounded groups, with arbitrary Euler exponent, for bounded ordinary exponents in both families.
