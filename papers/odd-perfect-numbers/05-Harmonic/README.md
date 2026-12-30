@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [A gap below the quarter bound and an obstruction to four-step returns](QuarterGap.md) · A saving below the quarter bound for each fixed Fermat prime and a uniform four-step path inequality. [Checks](source/QuarterGap-source/verify.py)
 - [How much of a prime power can return through its suppliers?](Star.md) · A bound for every subset of suppliers and each prime power via simultaneous logarithms. [Checks](source/Star-source/verify.py)
 - [A stretched exponential gap below the largest-prime cube bound](CubeGap.md) · A bound for the largest prime using Padé approximation, roots of unity and three logarithms. [Checks](source/CubeGap-source/verify.py)
 - [How many large prime divisors does low rank force?](TailCount.md) · Low rank forces a positive fraction of prime divisors above each fixed power of their number, with no exponent restriction. [Checks](source/TailCount-source/verify.py)
