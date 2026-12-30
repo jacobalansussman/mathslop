@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Two consecutive divisor sums force a drop in prime size](Descent.md) uses an arithmetic progression and a multiplicative subgroup at consecutive steps. Proves two unconditional inequalities measuring lost distinct factors, then derives lower bounds for the log radical and prime count under a specified exponent-two case of integer $abc$. [Checks](source/Descent-source/verify.py)
 - [Prime powers at moving sets of targets](MovingPlaces.md) bounds the share of log size in a moving set of prime powers. Includes an elementary bound, an unrestricted estimate charging large contributions individually, and separate extensions conditional on integer $abc$. [Checks](source/MovingPlaces-source/verify.py)
 - [How many large prime factors survive arbitrary deletions?](RadicalGrowth.md) gives a lower bound on the log radical that survives arbitrary prime deletions and a tradeoff between the largest prime and the count above a moving threshold. Applies also to odd harmonic numbers and groups with small incoming supply.
 - [A denominator bound for restricted Ore numbers and nearby integers](OreBudget.md) extends the fixed-prime bounds to odd harmonic numbers with $\tau(N)\equiv2\bmod4$. Gives a denominator inequality for all odd integers with one odd exponent, including an extra term for small primes and high powers.
