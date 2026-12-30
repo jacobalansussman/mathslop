@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [A finite zero calculation and the weight ratio in an odd perfect number](Finite.md) · Markdown · A finite verification of zeros suffices for the weight ratio bound of two and for finiteness at bounded ratio with square and sixth-power bases. Includes a growth estimate for other lengths. [Checks](source/Finite-source/verify.mjs)
 - [How many primes must the Euler component supply?](Supply.md) · Markdown · Under Dirichlet GRH, in the square and sixth-power case, more than 2 billion primes above 12 billion receive every copy from the Euler component. They occupy more than 500 million distinct graph weights. [Checks](source/Supply-source/verify.mjs)
 - [A spacing bound for prime divisibilities in an odd perfect number](Spacing.md) · Markdown · Integrating the cut identity bounds the third moment of exponents when few weights occur. Under integer abc the logarithm of the number is at most the largest prime to the power 1 + o(1) when the number of weights grows subpolynomially.
 - [A weight ratio obstruction and the primes supplied entirely by the Euler row](Span.md) · Markdown · Under Dirichlet GRH the weight ratio is at least two in the square and sixth-power case. Any fixed upper bound on that ratio permits only finitely many solutions under the same hypothesis. [Checks](source/Span-source/verify.mjs)
