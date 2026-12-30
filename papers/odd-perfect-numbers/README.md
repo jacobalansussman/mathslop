@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [How much of an odd perfect number can lie at fixed primes?](05-Harmonic/FixedPlaces.md) bounds the asymptotic share of log height on any fixed finite set of primes by about 34.89%, with a stronger bound for one prime.
 - [A gap below the quarter bound and an obstruction to four-step returns](05-Harmonic/QuarterGap.md) · Combines the four-step stationarity argument with the simultaneous logarithm bound in Star.
 - [How much of a prime power can return through its suppliers?](05-Harmonic/Star.md) · A uniform restriction on every subset of suppliers. Improves the size term of CubeGap and extends the method to all prime powers.
 - [A quarter bound for the power of 3](17-Stationarity/Quarter.pdf) · An elementary divisor-count bound and a four-step return forced near equality. [Stationary constraints](17-Stationarity/Stationarity.pdf) · [Proofs and experiments](17-Stationarity/)
