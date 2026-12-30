@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Distinct suppliers of a large maximal prime](Strict.md) · Under (F), a fixed positive log share at the largest prime forces distinct suppliers. Includes weighted restrictions for prime power lengths and odd lengths divisible by three. [Checks](source/Strict-source/verify.mjs)
 - [A single monomial direction for a balanced component](Faces.md) · Under (F), sparse residue relations at large prime factors reduce to one monomial. A uniform bound on shared prime powers follows for signed sums of three coprime integers of small radical. [Checks](source/Faces-source/verify.mjs)
 - [Detecting a returning prime with small sets of factors](Contacts.md) · Under (F), detecting both ends of a path by polynomial congruences forces algebraic dependence. Includes a lower bound on the radical of p+1 on short bounded-exponent cycles. [Checks](source/Contacts-source/verify.py)
 - [Divisor chains with arbitrarily small starting primes](Rays.md) · Under (F), any backwards ray with arbitrarily small starting weight determines its strongly connected component up to algebraic extension. Includes a disk obstruction to returns. [Checks](source/Rays-source/verify.py)
