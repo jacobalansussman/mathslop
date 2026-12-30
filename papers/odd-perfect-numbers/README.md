@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [A growing exponent with a common exterior factor](05-Harmonic/One.md) uses the logarithmic frame hypothesis to treat a common exterior factor with unbounded exponents. Includes a restriction on incoming and outgoing factors at the single possible growing exponent of positive weight.
 - [Logarithmic derivatives and the prime divisor graph with unrestricted exponents](05-Harmonic/Jets.md) uses the logarithmic frame inequality conditionally to remove the exponent cap for bounded graph components and depth, even with arbitrary incoming degrees.
 - [Divisor sums in the shtuka model and a bound on equivariant rank](05-Harmonic/Fibre.md) computes the maximum matching rank for the cyclotomic actions. Under rational truncated Vojta the relative rank tends to zero, with a quantitative bound.
 - [Small polynomial relations among earlier prime divisors](05-Harmonic/Wedges.md) uses a conditional determinant estimate to force small relations with earlier prime divisors in the bounded ordinary exponent, sparse case.
