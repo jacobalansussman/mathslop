@@ -175,8 +175,13 @@ def check_returns():
         omitted = sum(u for u, v, c in rows if 2*v <= c)
         included = sum(c-v for u, v, c in rows if 2*v > c)
         best = sum(min(u, c-v) for u, v, c in rows)
-        assert omitted <= 2*z and included <= 2*(z+budget)
-        assert z-budget <= best <= omitted+included <= 4*z+2*budget
+        for u, v, c in rows:
+            if 2*v > c:
+                assert c*(c-v) <= u*(c-v) + v*(c-min(c, u))
+            else:
+                assert c*u <= 2*u*(c-v)
+        assert omitted <= 2*z
+        assert z-budget <= best <= omitted+included <= 3*z+budget
         counts["return comparisons"] += 1
     for a, b, c in product(range(4), repeat=3):
         if a != b and b != c:

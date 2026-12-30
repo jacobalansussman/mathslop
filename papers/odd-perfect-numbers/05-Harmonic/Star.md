@@ -186,16 +186,20 @@ $$
  \sum_{x\ne p}(u_x-u'_x)\le\sum_{x\ne p}\log I(x^{d_x}),\qquad
  \sum_{x\ne p} v_x\le s+\log I(p^a).
 $$
-Therefore
+For an included prime we have
+$$
+              c_x-v_x\le u_x(1-v_x/c_x)+v_x(1-u'_x/c_x).
+$$
+Indeed when $u_x\le c_x$, the right side minus the left is $(2v_x-c_x)(1-u_x/c_x)\ge0$. When $u_x>c_x$, the first term alone suffices. Each omitted term is at most twice its contribution to $Z$. Adding gives
 $$
 \begin{aligned}
- R_X &\le 2\sum_{x\ne p} v_x(1-u'_x/c_x)\\
-     &\le 2\left(s+\log I(p^a)-\sum_{x\ne p}v_x u_x/c_x+
-                    \sum_{x\ne p}(u_x-u'_x)\right)\\
-     &\le 2(Z+\log2)
+ T_X+R_X &\le 2Z+\sum_{x\ne p} v_x(1-u'_x/c_x)\\
+     &\le 2Z+s+\log I(p^a)-\sum_{x\ne p}v_x u_x/c_x+
+                    \sum_{x\ne p}(u_x-u'_x)\\
+     &\le 3Z+\log2
 \end{aligned}
 $$
-by multiplicativity and $I(N)=2$. Conversely $Z\le T_X+R_X+\log2$ for **every** subset, since each omitted term is at most $u_x$ and each included term is at most $c_x-v_x+(u_x-u'_x)$. Thus the minimum in Theorem 1 and the weighted probability $Z$ control each other up to absolute factors and additive constants. In particular (1) gives $\Psi(s)\le 1+4Z+2\log2$, proving the first bound of (8).
+by multiplicativity and $I(N)=2$. Conversely $Z\le T_X+R_X+\log2$ for **every** subset, since each omitted term is at most $u_x$ and each included term is at most $c_x-v_x+(u_x-u'_x)$. Thus the minimum in Theorem 1 and the weighted probability $Z$ control each other up to absolute factors and additive constants. In particular (1) gives $\Psi(s)\le 1+3Z+\log2$, proving the first bound of (8).
 
 In three consecutive positions a prime can appear twice only in the first and last positions. In stationarity the expected number of visits to $p$ among those positions is $3\pi_p$, hence $3\pi_p\le1+\pi_p r_p$. This proves (8) since $1/2-1/(3-r_p)\ge (1-r_p)/6$. $\square$
 
