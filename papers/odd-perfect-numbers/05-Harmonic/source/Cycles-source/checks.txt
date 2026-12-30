@@ -1,0 +1,5 @@
+Nonzero composite derivatives / simple-root checks 450 405
+Degree exclusions / lifted residues 10752 140
+Surviving tuples in the first two inequalities [(2, 1)] [(2, 1, 1)]
+Laurent polynomial endpoint checks 7812
+Composition identity evaluations 1021
