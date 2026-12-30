@@ -1,0 +1,501 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={Branching and the size of prime components}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[1]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Sg}{S}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\tower}{\mathcal T}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dl}{\dd\!\log}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\lpf}{\operatorname{lpf}}
+\newcommand{\pbar}{\overline}
+\newcommand{\vT}{\nu_T}
+\newcommand{\ph}{\Phi}
+\phantomsection\pdfbookmark[1]{Statement}{start}
+\capline{01 \quad / \quad CONDITIONAL RESULTS}
+{\fontsize{24.88}{28}\selectfont\bfseries\sffamily\color{ink}Branching and the size of\\[1pt]prime components\par}
+\vspace{5pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted draft for review\par}
+\vspace{9pt}
+Suppose $\sigma(N)=2N$ with $N$ a positive odd integer. Put $a_p=v_p(N)$ and $S_a(p)=1+p+\cdots+p^a$. Draw $p\to q$ for each odd prime $q\mid S_{a_p}(p)$. The ordinary graph is obtained by deleting the unique prime $P$ of odd exponent and its incident arrows.
+
+A vertex in a set branches there if it has at least two distinct successors there. Multiplicities play no role in this definition. A nonsingleton strongly connected component with no internal branching is a directed cycle.
+
+\result{\strong{Theorem 1.} Assume (V) and fix an exponent bound $A$, including at $P$. In an unbounded sequence of odd perfect numbers with $N\to\infty$, the total number of branching vertices in the full graph tends to infinity, even if a single branching vertex can have arbitrarily many successors.
+
+\smallskip
+\strong{Theorem 2.} Under the same assumptions, if the sizes of the internally branching components in the ordinary graph stay bounded, their number tends to infinity. In fact the number of them with a vertex $p$ having at least $a_p-2$ distinct internal predecessors tends to infinity.}
+
+\sub{The distinction}
+The first result counts all branching primes, wherever they occur. Its proof bounds the sum of the logarithms of the primes in a strongly connected set in terms of the factors it sends outside itself. The second distinguishes branching \emph{within} an ordinary component from branching between components. Unlike [S], it places no bound on the size of directed cycles with no internal branching.
+
+\sub{Status}
+The proofs assume a rational-point truncated height inequality stated on page 2. We have not verified its cited preprint. The arguments build on the research drafts [C] and [S]. They give no proof of unrestricted finiteness, nonexistence of odd perfect numbers or the restricted Ore conjecture.
+\normalsize
+
+\sect{02 \quad / \quad DEFINITIONS}{The bound on output to other primes}
+\small
+Assume for each fixed smooth projective integral variety over $\QQ$, reduced simple normal crossings divisor $\Delta$, ample $A'$ and rational $\epsilon>0$, that outside a proper closed set
+\[
+           h_{K+\Delta}\le N^{(1)}(\Delta)+\epsilon h_{A'}+O(1). \tag{V}
+\]
+The count charges each finite prime at most once, including at a crossing. We use the relative formulation in [S, p.\ 2], including estimates for heights of individual effective divisors.
+
+\result{\strong{Proposition 3.} Let $\mathcal P$ be any strongly connected set of at least two primes in the full graph, with all exponents at most $A$ and at most $B_0$ internally branching vertices. Write
+\[
+ S_{a_i}(p_i)=R_i\prod_{p_j\in\mathcal P}p_j^{M_{ij}},\qquad
+ M_{ij}=v_{p_j}(S_{a_i}(p_i)).
+\]
+Under (V),
+\[
+            \sum_{p_i\in\mathcal P}\log p_i
+           \ \ll_{A,B_0}\ 1+\sum_{p_i\in\mathcal P}\log R_i.   \tag{1}
+\]
+This includes the case that $P\in\mathcal P$, when the corresponding external product includes 2.}
+
+\sub{Why Theorem 1 follows}
+The whole graph is strongly connected. Otherwise a proper source component would receive all its copies from itself. Its own prime-power product would divide its sum of divisors, impossible because its abundancy is strictly between one and two. The full graph has $\prod R_i=2$. Thus bounded branching bounds the product of all distinct prime divisors by (1), and bounded exponents bound $N$.
+
+\sub{Height convention}
+On a sequence with scale $H\to\infty$ take generic subsequences and limiting heights divided by $H$ as in [S, p.\ 2]. The rational functions of height $o(H)$ form a field $B$ of small coefficients. It is relatively algebraically closed by the polynomial root bound. All fixed nonzero functions specialize to nonzero rationals eventually. The field is formally real and regular over $\QQ$. A countable list of labels is handled by successive extraction and a diagonal subsequence.
+
+Each individual use of (V) takes place over a finitely generated small field. The chosen models and equations involve only finitely many elements of $B$. Normalized heights of fixed pullbacks are unchanged by passage to higher levels. We give more detail on the towers on page 6.
+\normalsize
+
+\sect{03 \quad / \quad TWO SUPPLIERS}{A common target costs logarithmic size}
+\small
+\result{\strong{Lemma 4.} For some $\kappa=\kappa(A)>0$ and every sufficiently large prime $q$, if distinct odd primes $u,v$ satisfy
+\[
+       S_a(u)=Cq^k,\qquad S_b(v)=Dq^l
+\]
+with even $2\le a,b\le A$, positive $k,l\le A$, and positive odd integers $C,D$, then $\max(C,D)\ge q^\kappa$.}
+
+\strong{Proof.} Suppose there is a sequence with $H=\log q\to\infty$ and $C,D$ of negligible log size. Keep the exponents fixed. On the line with infinity and the roots of $S_a$ marked, (V) yields
+\[
+          \log\rad S_a(u)\ge(a-1-\epsilon)\log u-O_{\epsilon,A}(1).
+\]
+Thus $k=1$ or $a=k=2$, and similarly on the other side. Two square rows with the same multiplicity are impossible. The roots of $S_2$ modulo $q^k$ are simple and paired by $t\mapsto-1-t$, so $u=v$ or $u+v+1\ge q^k$, contrary to distinctness and size.
+
+When $k=l=1$ consider $S_a(u)=cS_b(v)$ with $c=C/D$ in the small field. If $c$ is algebraic over $\QQ$, it is a fixed positive rational. For degrees at least four apply Bilu--Tichy as in [C, pp.\ 3--4]. An outer polynomial of degree greater than one forces equal degrees by indecomposability. The corresponding affine equivalence forces $c=1$, since multiplication by $c$ must preserve the nonzero finite set of critical values. Then monotonicity forces $u=v$.
+
+If $c$ is transcendental, the finite branch values of the polynomial covers are disjoint over algebraic constants. The fibre product is geometrically irreducible. Indeed their Galois closures have intersection branched at most at infinity, hence trivial by Riemann--Hurwitz. Projection to $v$ has degree $a$ and at least $(a-1)b$ simple finite ramification points. For $a,b\ge4$ this is impossible on a genus-zero curve. Yet the two integral coordinates force genus zero and at most two geometric poles by applying (V) to their normalized curve with just the poles marked, as in [C, p.\ 6].
+
+If $a=2$, $b\ge4$, the equation is $(2u+1)^2=4c S_b(v)-3$. The right side has at least $b-2$ simple roots by the Morse property of $S_b$. For $b=4$ all four are simple. Otherwise $c$ would be algebraic and therefore rational, so a critical value would be rational, making its critical point rational by [C, p.\ 3], whereas $4T^3+3T^2+2T+1$ has no rational root. Thus the double cover has positive genus.
+\normalsize
+
+\sect{04 \quad / \quad TOTAL SIZE}{Reducing the problem to the largest label}
+\small
+\strong{End of Lemma 4.} If $a=k=2$ and $l=1$, then
+\[
+                 (2u+1)^2= (4C/D^2)S_b(v)^2-3 .
+\]
+There are at least $2b-4$ simple roots for $b\ge4$ by the two distinct fibres. At $b=2$ a multiple root would require $C=4D^2/3$ by the critical value $3/4$, inconsistent with oddness. Again the double cover has positive genus. This proves the lemma. \hfill$\square$
+
+\sub{Summation}
+Put $x_i=\log p_i$, $r_i=\log R_i$, $L=\sum r_i$, $H=\max x_i$, $n=|\mathcal P|$. Put the branching vertices and $P$ if present in a set $J$ of size at most $B_0+1$. The other vertices have exactly one internal successor. At most one such input per target $q$ has $r_i<\kappa\log q$ for all sufficiently large $q$. Each smaller target has at most $A$ suppliers. Thus
+\[
+ \sum_{i\notin J}\log\rad S_{a_i}(p_i)
+      \le L+\sum_i x_i+L/\kappa+O_A(1).
+\]
+Apply the lower bound on page 3 and restore the omitted rows to obtain
+\[
+             \sum_i(a_i-2-\epsilon)x_i
+              \ll_{A,B_0} H+L+1+O_{\epsilon,A,B_0}(n).
+\]
+Here the coefficient of $H+L+1$ can be chosen independent of $0<\epsilon<1$.
+
+At most $A+1$ distinct targets of exponent two can have a predecessor of exponent two. Apart from 3, each such target is $1\bmod3$ and sends a copy to 3. Every other square vertex has a predecessor of exponent at least four or the exceptional predecessor $P$. Charge the log size to one such predecessor, using the fact that the product of its distinct targets divides its output. Thus
+\[
+          \sum_{a_i=2} x_i \le A\sum_{a_i\ge4}x_i+O_A(n+H).
+\]
+Choose $\epsilon$ small enough to absorb its contribution. As $n\to\infty$ one has $n=o(\sum x_i)$ by distinctness. This gives
+\[
+                         \sum x_i\ll_{A,B_0}1+H+L.          \tag{2}
+\]
+For bounded $n$ this is automatic. To prove (1) it remains to rule out $H\to\infty$ with $L=o(H)$.
+\normalsize
+
+\sect{05 \quad / \quad THE LIMITING GRAPH}{Where the mass can go}
+\small
+Suppose $L=o(H)$ and $H\to\infty$. Order vertices by decreasing prime and extract fixed memberships in $J$, exponents, multiplicities and limits $h_i=\lim x_i/H$ at every fixed rank. Keep only positive weights. They sum to a finite number by (2), with maximum one.
+
+\sub{Exact balance survives}
+At a positive-weight target all its required copies must come from inside, since
+\[
+       \sum_j (a_j-\sum_i M_{ij}) x_j\le L
+\]
+by multiplying the original equations. Each supplier of this target is itself of positive weight and bounded rank since $a_i x_i+O(1)\ge x_j$. Thus every positive column is full. Every limiting row satisfies $\sum_j M_{ij}h_j\le a_i h_i$. Summing over positive rows, the full columns and the finite sum force equality in every row. In particular no weight is lost to indices tending to infinity.
+
+There is no nonempty finite subset with every column full internally. In the original numbers this would make its product of prime powers divide the sum of its divisors. It is a proper divisor eventually, because the total number of primes tends to infinity by bounded exponents and [C, p.\ 2]. Thus the limiting support is infinite.
+
+\sub{Paths ending at the exceptional vertices}
+Every vertex outside $J$ has one positive successor, with edge multiplicity one or with multiplicity and source exponent both two by page 3. Consequently the weights are nondecreasing along those arrows. Each vertex has at most one such predecessor by Lemma 4. There cannot be a cycle wholly outside $J$, since no weight would flow out of it and hence none could enter, making its columns full internally.
+
+Any forward path outside $J$ must therefore reach $J$, by summability. There are finitely many disjoint paths outside $J$ since each ends at one of at most $B_0+1$ vertices, with at most one final predecessor per vertex. At least one path is infinite in the incoming direction.
+
+On such a path almost every edge has multiplicity one, in the sense of all but finitely many indices. Indeed if $S_2(u)=C q^2$ and the preceding row is $S_b(v)=Du$ with $b\ge4$, then
+\[
+                    CD^2 q^2=S_b(v)^2+D S_b(v)+D^2 .
+\]
+Over small coefficients the two distinct fibres on the right yield at least $2b-4$ simple roots. This contradicts genus zero. All remaining exceptions require consecutive exponent-two vertices, which are bounded in number by page 4.
+\normalsize
+
+\sect{06 \quad / \quad PRIME CHAINS}{The small factors may change with the input}
+\small
+Keep an infinite tail of each infinite path. In each tail write
+\[
+      S_{d_j}(Y_j)=C_j Y_{j-1},\qquad
+      h_j=\lim\log Y_j/H=h_0/(d_1\cdots d_j),\quad j\ge1.  \tag{3}
+\]
+Here the $C_j$ are odd positive integers of log size $o(H)$. Each $d_j$ belongs to $[2,A]$ and is even. We can start far enough along the path that there are no consecutive steps of degree two. All remaining positive vertices form a finite set $I$.
+
+Keep the last nonbranch vertex of every infinite path in $I$ by trimming an additional step if necessary. In particular $P$, if present with positive weight, stays in $I$ and has an ordinary predecessor in $I$ by full column supply. All $J$ vertices of positive weight are in $I$.
+
+\result{\strong{Lemma 5.} The top labels of any finite collection of the disjoint chains (3) are algebraically independent over the small field. The same holds after any fixed change of starting levels.}
+
+\sub{Small fields and moving constants}
+We take the small field in the countable union of the function fields generated by the fixed-index labels and coefficients. Every algebraic dependence has a finite witness. In working at successive finite levels the small fields may increase by transcendental elements since the $C_j$ may vary. Relative transcendence degrees cannot increase, since each further chain label is algebraic after adjoining the new small coefficients.
+
+Begin after the relative degrees stabilize and include every finite witness relevant to the chosen argument. The older generic fibre remains dominant under the new map after extension of constants. Indeed it is geometrically integral, and the independent coordinates still have full relative rank. In particular fixed genera, absolute degrees and separability are unchanged on extending those constants. No height estimate is needed uniformly over models.
+
+\sub{Pairwise independence}
+If two chains were dependent, each label $v$ of the second would be a polynomial over small coefficients in some deep $Y_t$ of the first. This is [C, Lemma 2] with scaled steps. On the normalized curves over the small fields, integrality forces genus zero by (V). The degrees over the deeper lines stabilize, after which the pullbacks are full. The simple preimage count is unchanged by scaling, so finite branching proliferates unless the degree is one. The resultant argument removes any denominator of positive degree.
+\normalsize
+
+\sect{07 \quad / \quad PAIRWISE INDEPENDENCE}{A change of level forces an identical label}
+\small
+Choose the least $t(v)$ in the representation on page 6. Going deeper on the second chain this index is nondecreasing by composition. It tends to infinity since the normalized heights on the second chain tend to zero, whereas nonconstant polynomials at fixed level have normalized height bounded below. At any strict increase we have
+\[
+      S_b(G(T))=Q(S_d(T)),\qquad T=Y_{t(v)},
+\]
+where $d$ is the last degree of the first chain and $G(T)=v$. All scalings are absorbed in $Q$. By minimality, $G$ is not a polynomial in $S_d$.
+
+\sub{Two facts about compositions}
+Consider $J=S_b(G)=Q(V)$ with nonconstant polynomial inputs over $B$, writing $n=\deg Q$. If $r=\gcd(b,n)>1$, the polynomial part $M$ of $J^{1/r}$ at infinity belongs to both polynomial rings in $G$ and in $V$, by the two compatible Laurent expansions over algebraic constants. The field generated by $J,M$ over the field of $J$ has degree dividing both $b$ and $n$, and at least $r$ since $\deg M=\deg J/r$. Thus the degree is $r$.
+
+The polynomial $S_b$ is indecomposable by the simple critical points and distinct critical values in [C, p.\ 3]. Indeed there is no proper intermediate field between the fields of $G$ and $S_b(G)$. By L\"uroth and the single pole such a field would give a polynomial decomposition. Consequently $b=r$ and $M$ is affine in $G$. This makes $G$ polynomial in $V$, also over the starting field by coefficient comparison.
+
+If $r=1$, the curve $S_b(U)=Q(W)$ is irreducible since the degree of the field generated by $G,V$ over the field of $J$ is divisible by $bn$ and at most $bn$. Its normalization is rational with one point over infinity by the polynomial parametrization. Projection to $W$ leaves $b-1$ finite ramification units. The simple preimages under $Q$ of the $b-1$ critical values already give at least $(b-1)n-2(n-1)$ units since $Q'$ has degree $n-1$. This excludes $b\ge4,n>1$.
+
+\sub{Finish the jump argument}
+In the jump equation we must have $r=1$, so $n$ is odd. No jump skips an index since a skipped step would give an even degree factor of $n$. For $b=2,d\ge4$ an odd-multiplicity root of $4Q-3$ has a simple preimage under $S_d$, impossible since $4Q(S_d)-3$ is square. For $b\ge4,d\ge4$, we have $n=1$. Indecomposability forces $b=d$ and $G$ affine. After specialization the positive affine map permutes the critical points, so is the identity. This would identify distinct primes. Thus every jump must use degree two, impossible.
+\normalsize
+
+\sect{08 \quad / \quad HIGHER INDEPENDENCE}{A critical value detects dependence}
+\small
+Take a minimal dependent family of $r+1$ top labels $y_1,\ldots,y_r,z$, $r\ge2$. Include a finite tuple witnessing this dependence and use a smooth projective model of relative dimension $r$ with these maps resolved. The $z$ map is smooth outside a finite set of values.
+
+\sub{A critical fibre of positive height}
+Choose arbitrarily late steps $t$ of the $z$ chain with degree $d_t=d\ge4$. Under a fixed embedding into $\overline{\QQ}_2$, the derivative $S_d'$ has a root $\beta$ of valuation $-v_2(d)$ by the Newton polygon, since the next coefficient $d-1$ is odd. Its degree over $\QQ$ is at least two. A rational critical point would be $-1/k$ for $k\ge2$ by the rational root test and strict Gauss--Lucas. The derivative numerator gives $k^{d+1}=(d+1)k+d$, impossible.
+
+Write $z=F_t(z_t)$. The image $F_t(\beta)$ avoids the fixed bad values for some such $t$. Indeed at rational specializations its 2-adic valuation is
+\[
+                     -v_2(d)\prod_{j=1}^t d_j ,
+\]
+since all scalings are odd units and negative valuations multiply by the degrees. Take a subsequence with these values distinct. The images are distinct over the union field by simultaneous specialization of any finite list. A fixed polynomial over the small field cannot vanish on infinitely many of them. By regularity over $\QQ$, avoidance holds for the entire orbit once it holds for one root. The corresponding nonzero resultant costs negligible height.
+
+Fix this $t$ and write $J$ for the minimal polynomial of $\beta$. On the line with axes and its roots marked, (V) gives
+\[
+        \log\rad |J(z_t)|\ge (\deg J-1)\log z_t-o(H),
+\]
+counting after clearing the fixed denominator. This has strictly positive normalized lower limit.
+
+\sub{Independent pairs have negligible shared support}
+For any two different chains, any two fixed nonzero polynomials in their respective labels over small coefficients have common prime support of log weight $o(H)$. Go arbitrarily deep on both lines, marking axes and the squarefree pullbacks of the polynomials, excluding any axes already marked. Each degree contribution cancels its own count. A shared prime loses one copy, leaving only the sum of the two deep input heights as slack. Apply (V) by pairwise independence and then increase the depths. This argument controls truncated contacts, which is all that is needed here.
+\normalsize
+
+\sect{09 \quad / \quad THE DETERMINANT}{Ramification on one line and small inputs on the others}
+\small
+Adjoin fixed deep coordinates $x_i$ on the other $r$ chains with $y_i=G_i(x_i)$, along with $z_t$. Take the component of the sequence and a smooth projective resolution mapping to the original model. Mark the reduced total inverse images of the $x_i$ axes, resolving to SNC.
+
+The nonzero log section $\omega=\bigwedge_i\dd\log x_i$ has effective zero divisor $E$. By (V),
+\[
+                       h_E\le\sum_i\log x_i+o(H).
+\]
+At the good contacts with $J(z_t)=0$, the original $z$ map is smooth with finite $y_i$. In local relative coordinates $\bigwedge_i\dd y_i=\dd z\wedge\eta$ for a regular form $\eta$. On the resolved cover with map $\pi$ this gives
+\[
+             \omega=\frac{F_t'(z_t)\,\dd z_t\wedge\pi^*\eta}
+                              {\prod_i x_i G_i'(x_i)} .
+\]
+The denominator is a unit at these contacts except for primes of total log weight $o(H)$ by the independent-pair estimate. All maps and forms are spread on the good models. Since $J\mid F_t'$, each retained contact contributes at least $\log p$ to $h_E$. Page 8 gives a fixed positive normalized lower bound. Increasing the depths of the $x_i$ after the height limit contradicts the upper bound. This proves Lemma 5. \hfill$\square$
+
+\sub{The finite set left over}
+Retain $I$ as on page 6, always keeping an ordinary predecessor of $P$ in $I$ if $P$ has positive weight. For $i\in I$ put
+\[
+        U_i=\frac{S_{a_i}(p_i)}{\prod_{j\in I}p_j^{M_{ij}}},
+        \qquad L_0=\operatorname{diag}(a_i)_{i\in I}-M_I .
+\]
+The matrix $L_0$ has nonnegative inverse. Indeed column substochasticity and absence of any finite subset full internally force eventual loss from every column. The logarithmic Jacobian tends to $L_0$, hence the $p_i$ are algebraic over the $U_i$ by differentiation. All these quantities are integral on the sequence.
+
+For every fixed choice of long prefixes on all chains, the total log weight of factors of the $U_i$ outside the prefixes, divided by $H$, is bounded in the limit by the sum of the remaining column weights $a_j h_j$. This tends to zero by page 5, including the assertion that no mass is lost to vanishing individual weights.
+\normalsize
+
+\sect{10 \quad / \quad SEVERAL CHAINS}{Why the remaining labels are algebraic}
+\small
+Over the small field take the top labels of the independent chains and a subset of the $U_i$ as a transcendence basis. Suppose the subset is nonempty. Use the derivation $\partial$ fixing all chain variables and all small coefficients and taking one selected $U_i$ to itself and the other selected $U_j$ to zero. It is unchanged as the depths increase by algebraic extension after adjoining the small coefficients.
+
+We apply [C, pp.\ 13--16], giving the modifications here. For each chain use a deep line $y$ marked at its axes and the roots of the polynomial product $F$ representing all earlier labels. Each factor is irreducible by prime values after clearing small coefficients. Indeed two positive-degree factors would have large specialized absolute values but negligible denominators, impossible at a prime. The factors have distinct degrees, with nonzero constant terms. Pull back to a smooth resolved model, also marking zeros and poles of all $U_i$ and poles of the $p_i$.
+
+Wedge the base forms $\dd y/(yF)$ from all lines with the logarithmic differentials of the basis outputs. The effective divisor $E$ of the resulting relative determinant is measured after subtracting the pullbacks of the base log bundles, of degrees $\deg F$. By (V), $h_E/H$ tends to zero in the successive limits. Each base contribution cancels, leaving the deepest primes and the tail estimate on page 9. Replacing a basis differential as in [C] gives $\lambda_i=\partial U_i/U_i\in B$ by the section-ratio bound. The adjugate estimate puts the poles of $\partial^n p_i$ for $n\ge1$ below
+\[
+                    P_i+(2n-1)E,\qquad P_i=p_i^*(\infty).
+\]
+Thus their rational evaluated denominators have negligible log size by integrality, at each fixed order of differentiation.
+
+\sub{At the real place}
+Write $V=\exp(L_0^{-1}\log U)$ componentwise. Every $V_i$ has logarithm comparable to $H$ since $V_i/p_i\to1$ by the equations. As in [C, p.\ 15] the inverse near infinity is $p_i=V_i f_i(1/V)$ with $f_i$ analytic at zero, and the logarithmic rates are $\beta=L_0^{-1}\lambda$. A squarefree polynomial in $\partial$ killing the finitely many rates $\beta_i-\sum n_j\beta_j$ through a sufficiently large fixed total degree makes the evaluated remainder exponentially small in $H$. The denominator bound forces zero, hence an identity. Interpolation expresses each $p_i$ as a finite sum of eigenfunctions with weights in $B$.
+\normalsize
+
+\sect{11 \quad / \quad THE ODD EXPONENT}{A prime that could have spoiled the width calculation}
+\small
+Order the rational span of the weights by an injective additive map into the reals. For each index let $w_i$ be the difference between greatest and least weights in $p_i$, and $w_i'$ the corresponding width after adjoining weight zero. The extreme terms of a product cannot cancel. For an ordinary prime the width of $S_{a_i}(p_i)$ is $a_i w_i'$ because the coefficient at an extreme of weight zero cannot vanish. It is the even geometric sum of an element in a formally real field.
+
+\sub{The Euler prime}
+If $P$ occurs in $I$, its odd geometric sum has the real root $-1$. To exclude that coefficient, specialize all finite expansions at one sufficiently late rational point. Translate each term of weight $\mu$ by multiplying it by $\exp(s\mu)$ using the chosen real images of the weights. The equations remain true as identities for real $s$, since equality holds weight by weight before specialization. The translated $U_i$ are single exponentials times positive constants.
+
+The translated $P(s)$ starts positive. It cannot vanish because an ordinary predecessor in $I$ has a strictly positive geometric sum for every real input. At a zero-weight extreme the corresponding limit of $P(s)$ as $s$ tends to one infinity cannot be $-1$. Thus the same width rule holds for the Euler prime.
+
+\result{As each $U_i$ has one weight, we have
+\[
+           a_i w_i'=\sum_{j\in I}M_{ij}w_j,\qquad L_0 w\le0 .
+\]
+The nonnegative inverse forces $w=0$, hence $w'=0$. This makes $\partial$ zero on all $p_i$ and therefore all $U_i$, contrary to the choice of a basis direction.}
+
+It follows that every label in $I$ is algebraic over the combined tower coordinates.
+
+\sub{A fixed label would have to supply infinitely many levels}
+In each retained path every sufficiently deep fixed vertex receives only one copy from the next path vertex and needs at least one more. All additional positive suppliers belong to $I$ by construction and Lemma 4. Hence some fixed $u$ in $I$ with exponent $a$ supplies infinitely many fixed indices in one path. The primality of the sequence guarantees the same divisor-sum function is nonzero even if $u=P$.
+\normalsize
+
+\sect{12 \quad / \quad REMOVING THE LAST CONTACT}{A collision in codimension two}
+\small
+Let $y_1,\ldots,y_r$ be fixed labels of the independent chains, the first on the path supplied by $u$. Take a polynomial equation for $S_a(u)$ over $B(y_1,\ldots,y_r)$ with nonzero constant term and clear denominators. Its constant coefficient is now a nonzero polynomial $J$. For each of the infinitely many fixed indices $j$ from page 11, $q=Y_j$ divides $J(y_1,\ldots,y_r)$ after specialization. All coefficient denominators have negligible log height, whereas each such $q$ has positive weight.
+
+Take $j$ deeper than $y_1$. Write $c_j$ for the value at zero of the composition expressing $y_1$ in $Y_j$. Then
+\[
+                           q\mid J(c_j,y_2,\ldots,y_r).
+\]
+The $c_j$ are pairwise distinct. All steps $S_d(T)/C$ are strictly increasing on the nonnegative reals and send zero to a positive number. Compare any two indices at a sufficiently late specialization. Thus for all but finitely many such $j$ the displayed polynomial in the remaining variables is nonzero. Fix one. If $r=1$ the nonzero small coefficient cannot contain $q$.
+
+\sub{Adding the intersection to a model}
+For $r\ge2$ take arbitrarily deep independent lines $x_i$. Mark all axes and, on the first line, the roots of the polynomial $F(x_1)$ for the fixed $q$. Its degree contribution is exactly $\log q+o(H)$ and cancels its own count. Let $G(x_2,\ldots,x_r)$ represent $J(c_j,y_2,\ldots,y_r)$. The contact at $q$ is inside the torus, with $F=G=0$.
+
+Principalize the closure of this intersection and resolve the boundary, marking just the reduced total inverse image of the previous marks. The log discrepancy is effective by pullback of log forms. Every divisor supporting the principalized ideal over the torus has strictly positive integer coefficient. Indeed its centre is contained in a smooth boundary component $F=0$ and a further independent equation. At the generic point of the centre use parameters $F,h$ vanishing there. The ordinary determinant order is at least $\nu(F)+\nu(h)-1$ by differentiating local equations. Adding the reduced boundary and subtracting the original pullback leaves at least $\nu(h)\ge1$.
+
+The good contact at $q$ therefore costs at least $\log q$ in the discrepancy height. The resolution adds no new counted prime. By (V) the remaining slack is at most $\sum_i\log x_i+o(H)$. Take the height limit and then increase all depths. This is impossible since the fixed $q$ has positive weight. This proves Proposition 3 and Theorem 1. \hfill$\square$
+\normalsize
+
+\sect{13 \quad / \quad THE ORDINARY GRAPH}{Two identities for a chain with one scaled step}
+\small
+We now prove Theorem 2. Assume the contrary, passing to a sequence along which the asserted count stays bounded. We use [S, pp.\ 8--18], proving the additional statements needed when simple cycles have unbounded length.
+
+\sub{Polynomial identities}
+The following facts hold for polynomials over the small field with nonconstant inputs $g,W$ and positive leading coefficients at sufficiently late specialization. Any finite list of identities and nonzero differences can be specialized at a common rational point. The degrees $b,d$ are even and at least two.
+
+\result{\strong{Lemma 6.}
+\begin{enumerate}
+\item If $S_b(g)=c S_d(W)$ with positive small scalar $c$, then $b=d$, $c=1$ and $g=W$.
+\item If $S_b(g)=F(W)$ with $F(0)=0$ and the specialized coefficients of $F$ 2-integral with unit leading coefficient, then $\deg F=1$.
+\end{enumerate}}
+
+\strong{Proof.} In part 1 the common divisor of $b,d$ is at least two. The polynomial-part argument on page 7 makes $g$ polynomial in $W$. Indecomposability then gives equal degrees and an affine change of input. A positive affine map permuting the roots of $S_b$ has finite order and is the identity. Thus $c=1$.
+
+In part 2, when $b$ and $\deg F$ have common divisor greater than one we again obtain $g$ polynomial in $W$. Evaluating the resulting identity at $W=0$ would give a real root of $S_b$. The coprime case for $b\ge4$ is excluded on page 7 if $\deg F>1$. For $b=2$ and odd $n=\deg F>1$, the specialized polynomial $4F-3$ has one Newton segment of slope $2/n$. It is irreducible over $\QQ_2$, thus has $n$ simple roots in characteristic zero. Substitution of $W$ cannot turn it into a square, since two distinct translates of a nonconstant polynomial cannot both be constant multiples of squares, by subtraction over algebraic constants. \hfill$\square$
+
+\sub{Ordering components}
+Use the ordinary components in reverse topological order. As in [S, p.\ 8] start with $D=P^\alpha$, $\alpha=v_P(N)$, and at each component multiply by $\prod p_i^{a_i}/S_{a_i}(p_i)$. This gives decreasing integers. The external row product divides the available $D$ immediately before the step. By (1), bounding $P$ would bound every prime uniformly since the number of internal branching vertices in each component is bounded. Thus $P\to\infty$.
+\normalsize
+
+\sect{14 \quad / \quad ENTERING A LARGE CYCLE}{The first component with more than one vertex}
+\small
+Until the first nonsingleton, each fixed initial step continues the single chain of [S, p.\ 8]. If the first nonsingleton recedes beyond all fixed positions, retain that arbitrarily deep pure chain. Otherwise fix its position. A bounded nonsingleton there is impossible by [C, Proposition 5] since it must send to the preceding fixed chain. Thus the first nonsingleton is now a growing simple cycle. Write $H=\log P$. All its labels have log size $O(H)$ by (1).
+
+\sub{Break at the exits}
+There are only boundedly many rows sending to the earlier chain since every such target has bounded exponent. Each exit row has positive weight, meaning a positive limit of the input logarithm divided by $H$. Between exits the rows have the form $S_a(p)=q^k$. For sufficiently large inputs $k=1$. Indeed the radical bound on page 3 with $\epsilon=1/6$ excludes $a\ge4,k\ge2$ and $a=2,k\ge3$. The case $a=k=2$ falls strictly between consecutive squares.
+
+After extraction each gap has fixed length or length tending to infinity. Along any gap
+\[
+           \log p\le\tfrac12\log q+e_p,\qquad
+           \sum e_p=O_A(1),
+\]
+with $e_p=0$ outside a fixed bounded set by distinctness. Thus the first input in a long gap has weight zero, whereas every fixed number of rows immediately preceding the next exit is eventually a pure chain of positive weights.
+
+\sub{The finite arcs}
+Group consecutive exits and the fixed gaps between them into arcs separated by long gaps. Choose one arc, with first input $y$ and a long pure chain $Y_0=y,Y_1,\ldots$ feeding it. Write $t$ for the successor of its last input. Then $\log t=o(H)$. All labels on the arc have positive weight by working backwards from the last exit.
+
+Let $U$ be the deepest prime of the preceding chain hit by this particular arc. Every target on that chain is polynomial in $U$ if hit by the arc. Solving the rows backwards from $t$ makes every arc label algebraic over $B(U)$. Conversely $U$ is algebraic over $B(y)$ since both have positive weight. By [C, Lemma 2] they are all polynomials in a common fixed $Y_s$ over small coefficients. Include the coefficients simultaneously, then minimize $s$.
+\normalsize
+
+\sect{15 \quad / \quad REAL BRANCHES}{One arc and just one exit}
+\small
+Suppose $s\ge1$. The field generated by the arc labels, $U$ and $Y_{s-1}$ is the entire rational function field in $Y_s$. Otherwise indecomposability of $S_{d_s}$ and the intermediate field argument on page 7 would make every generator rational in $Y_{s-1}$, hence polynomial by coprimality under substitution. This contradicts minimality.
+
+Specialize the finite data at a sufficiently late rational point, preserving a rational recovery formula for $Y_s$. The polynomials for all arc labels besides $y$ and the polynomial for $U$ have no real zero because each has an incoming factor in an even geometric sum. Their leading coefficients are positive. Also $y$ and $Y_{s-1}$ tend to positive infinity at both ends because of the pure steps. Given large positive $U$, the large positive arc labels are determined uniquely by solving backwards from the fixed positive $t$. Then $Y_{s-1}$ is uniquely determined as well. The two real branches over large $U$ contradict the recovery formula.
+
+\sub{Descent at the final step}
+Thus $s=0$. Now $U$ and the other arc labels again tend to positive infinity at both ends in the variable $y$. For each large $U$, solving backwards determines those labels and also $S_b(y)$, where $b=a_y$. Therefore $U$, the other arc labels and $S_b(y)$ generate a proper subfield of $B(y)$ by the same recovery argument. It must be $B(S_b(y))$ by indecomposability. Every one of these polynomials is therefore polynomial in $S_b(y)$.
+
+The first row sends to at least one target at or above $U$. Its degree in $y$ is at least $b$, so comparing degrees leaves exactly one positive-weight target with multiplicity one. That target must be $U$ itself and there can be no subsequent positive-weight vertex in the arc. Thus
+\[
+                           S_b(y)=t^k U.                    \tag{4}
+\]
+If $U$ already had a pure supplier on the preceding chain, this supplier too would be polynomial in some $Y_s$ by [C, Lemma 2]. Lemma 6(1) would give $t^k=1$, impossible. Thus $U$ is the last preceding target. This holds for every arc.
+
+If there were two arcs with the same target $U$, their first labels would be algebraic over one another by (4), hence polynomials in a common deep variable by the same lemma. Lemma 6(1) would identify them. Thus there is just one arc and one exit.
+
+\result{The starting chain may therefore be taken as $P,\ldots,U,y,Y_1,\ldots$, with at most one exceptional transition (4). It has an arbitrarily long pure tail. Outside the large cycle case there is no exceptional transition.}
+\normalsize
+
+\sect{16 \quad / \quad KEEPING THE RESERVES}{Extra suppliers along the starting chain}
+\small
+Write the starting chain as $X_0=P,X_1,\ldots$, with $v_i=\log X_i$, and start the target indices at 0 if $\alpha>1$ and 1 otherwise. Every fixed member has positive weight at scale $\log P$. The fixed members sufficiently far into the pure tail have exponents at least four by [S, p.\ 8]. The Euler row cannot supply any fixed ordinary member. Expressing $S_\alpha(P)$ as a polynomial in that member gives small coefficients and a nonzero positive constant term of negligible height.
+
+In the large cycle case, after the initial cycle each fixed member has been supplied just once, including those in the cycle. In the pure case read this after any sufficiently long fixed prefix. Denote by $B_j$ the first additional component supplying $X_j$. Such a component exists because all remaining copies must come from ordinary rows. It is beyond every fixed prefix. Fix the order comparisons by extraction. A record is an index $j$ for which $B_j$ is strictly earlier than $B_i$ for every preceding target index $i$, as on [S, p.\ 9].
+
+\sub{The size of the unused product}
+For every fixed $s$,
+\[
+         \sum_{i=0}^s (a_{X_i}-1)v_i
+                =\alpha\log P-v_s+o(\log P).                \tag{5}
+\]
+This is telescoping, since $a_{X_i}v_i=v_{i-1}+o(\log P)$ for $i>0$, even across (4). The total available product never exceeds $P^\alpha$. Before $B_j$ at a record, each earlier target and $X_j$ itself still has its full reserve of $a_{X_i}-1$ copies. Put $X=X_j$, $H=\log X$. The external products of $B_j$ have the form
+\[
+                 R_i=X^{m_i}C_i,\quad X\nmid C_i,\qquad
+                  \sum\log C_i\le H+o(H).                  \tag{6}
+\]
+If there were a last record, before its step \emph{every} fixed later target would retain its reserve as well, allowing ties at that step. The free log budget outside the prefix through $X_s$ would then be at most $v_s+o(\log P)$, tending after normalization to zero with depth.
+
+\sub{The three cases still needed}
+We exclude a last record, then apply the cycle estimates to arbitrarily late records, and finally check the interval between two singleton records. The estimates use fixed windows of labels on a growing cycle. Their weights are summable by (1) and (6), with constants independent of the length of the cycle.
+\normalsize
+
+\sect{17 \quad / \quad A LAST RECORD}{Outputs confined in height to the starting chain}
+\small
+Suppose $B_j$ is the last record. The normalized log mass outside the fixed starting chain vanishes as in (5). Every fixed earlier label is a polynomial in a sufficiently deep pure coordinate with small coefficients, irreducible by prime specialization and of distinct degree. All fixed depths here may be taken below the exceptional transition.
+
+\sub{A single row}
+First consider a row of positive weight whose whole output is accounted for by chain labels up to vanishing normalized log mass. A singleton would be such a row. On the two lines of a deep coordinate and its input mark axes, the roots of all earlier chain polynomials on the first and the geometric sum on the second. If independent, (V) bounds the height contribution of the second line by the input height plus the vanishing tail in the successive limits. This is impossible since the degree is at least two.
+
+By [C, Lemma 2] the input is polynomial in a fixed deep coordinate. No still deeper fixed target can occur in its output. Substituting its expression in that deeper variable, the constant term of the even geometric sum is nonzero, so the corresponding prime cannot divide it after clearing small denominators. Thus all remaining factors together have negligible log size.
+
+Let $W$ be the deepest fixed target hit. The output now equals $F(W)$ where $F$ is the product of powers of $W$ and preceding chain polynomials in $W$, times an odd integer of negligible height. These are polynomial identities in the deep variable since it is transcendental over the small field. The coefficients are 2-integral with unit leading coefficient since the only scaling is division by an odd integer. Lemma 6(2) gives degree one. But $W$ already has a supplier giving a scaled geometric sum in the next label. Lemma 6(1) identifies the two suppliers, impossible.
+
+\sub{A bounded nonsingleton}
+Apply [S, p.\ 10] and [C, pp.\ 13--17] with the tail bound (5). The sole change in the determinant argument is to mark the scaled chain polynomials on the deep line. Their heights still cancel. Thus all labels are polynomials in a fixed deep variable, and the argument above leaves finitely many targets with small multipliers. Let $W$ be the deepest hit. The real-curve argument of [C, p.\ 17] applies since the earlier polynomials in $W$ are positive at positive arguments. Explicitly use a L\"uroth parameter for the field generated by $W$ and these labels. They are polynomials in that parameter by their single common pole. Specialize at a late rational point preserving the recovery formula and degrees. All have predecessors and hence no real zeros. Both ends give large positive solutions over the same large $W$, violating uniqueness in [C, p.\ 12] and rational recovery of the parameter.
+\normalsize
+
+\sect{18 \quad / \quad INFINITE WINDOWS}{A growing cycle cannot be a last record}
+\small
+The remaining possibility is a simple cycle of growing size. Centre the index zero at a sender to $X$ and index in arrow order. Extract all data on every fixed window of integer indices. Write $h_i$ for the weight of a label $u_i$, $k_i$ for its multiplicity to $u_{i+1}$ and $a_i$ for its exponent. By (1) and (6),
+\[
+                  h_0>0,\qquad \sum_{i\in\ZZ} h_i<\infty .
+\]
+This follows by bounding each finite partial sum with a common constant.
+
+If a positive-weight row has a successor of weight zero, its successor power has negligible log size. This is the single-row case of page 17. Otherwise all forward weights are positive and $h_i\to0$ as $i\to+\infty$. All sufficiently late fixed rows therefore can hit only the pure tail among the fixed starting labels. Write $w_l=\lim\log X_l/H$ and $n_{il}$ for multiplicities to these labels. By the last-record bound their weights account for all external output. Thus
+\[
+             a_i h_i=k_i h_{i+1}+\sum_l n_{il}w_l .
+\]
+
+\sub{The cost of one forward step}
+If $u_i$ is transcendental over the tower with small coefficients, use both independent lines marked as on page 17. Count the successor just once. If $u_i$ is algebraic use the radical bound on page 3, removing excess copies of each fixed target. In the two cases respectively,
+\begin{align*}
+ h_i &\ge (k_i-1)h_{i+1}+\sum_l n_{il}w_l,\\
+ h_i &\ge (k_i-1)h_{i+1}+\sum_l (n_{il}-1)_+w_l .
+\end{align*}
+For the algebraic case any fixed hit gives $a_i\ge4$ and $h_i\ge w_l$ by [S, p.\ 12]. Indeed the root-of-unity argument applies on the pure tail beneath that target. Since the weights on the tail decrease by at least a factor of four,
+\[
+                         \sum_{l:n_{il}>0}w_l\le4h_i/3.
+\]
+Therefore $h_{i+1}\ge(a_i-1)h_i$ unless the second case has a hit, when $h_{i+1}\ge (a_i-1-4/3)h_i\ge5h_i/3$. All cases contradict summability on the positive forward half-line.
+
+\result{There is no last record. In particular arbitrarily late records can be chosen entirely inside the pure tail, irrespective of the position of the scaled transition.}
+\normalsize
+
+\sect{19 \quad / \quad LATE RECORDS}{A boundary term that vanishes}
+\small
+Consider a late record inside the pure tail, still with $X=X_j$, $H=\log X$. As in [S, p.\ 12], a row algebraic over the tower supplying $m_i>0$ copies to $X$ has exponent at least four and weight $h_i\ge1$. Also $h_i>m_i-1$ by derivative degree comparison, since the excess power divides the derivative of its polynomial representation. These facts use the pure chain below $X$.
+
+For a singleton of exponent $b$ and multiplicity $m$, (6) gives $bh\le m+1$. An algebraic label would violate this by the preceding bounds, both when $m=1$ and when $m\ge2$. The independent-line argument of [S, p.\ 10] now gives $b=2$, $m=1$, $h=1$, and no fixed deeper target can also be used. This handles the negligible logarithmic error in (6).
+
+\sub{Nonsingletons}
+For a bounded nonsingleton, [S, pp.\ 12--18] applies as written. Its only cofactor requirement is the limiting upper bound one. Discard the bounded number of record components with adjacent square rows, by the charge at 3. For a growing simple cycle, take the two-sided window of page 18. Define
+\[
+ r_i=\lim\log C_i/H,\quad
+ \iota_i=\mathbf 1_{\{m_i>0,\ u_i\ \text{algebraic over the tower}\}},\quad
+ e_i=h_i-(k_i-1)h_{i+1}-m_i+\iota_i .
+\]
+Here $e_i\ge0$ follows from the single-line radical or independent-pair count of [S, p.\ 12]. A zero-weight row has zero successor weight and no hit on $X$. At every index the row equation gives
+\[
+    r_i=(a_i-2)h_i+e_i-\iota_i+h_i-h_{i+1}.
+\]
+Sum on $[-n,n]$ and let $n\to\infty$. The boundary difference vanishes by summability and $\sum r_i\le1$. Each summand before the boundary difference is nonnegative. An algebraic sender costs at least one, and infinitely many further positive terms occur from high-exponent predecessors on the backward half-line. A transcendental sender of exponent at least four costs at least two.
+
+Thus the chosen sender has exponent two. As in [S, pp.\ 13, 15], its predecessor of exponent $b\ge4$ supplies a single copy and costs at least three quarters. The weighted proof for that predecessor and the next two predecessors is unchanged. It gives precisely [S, (4)] with the strict endpoint supplied by [S, Theorem B]. The second-derivative contradiction of [S, pp.\ 15--17] uses only those fixed labels. This excludes the growing simple cycle.
+\normalsize
+
+\sect{20 \quad / \quad COMPLETION}{Between two singleton records}
+\small
+Suppose two successive late records are singletons. Use $X$ for the deeper record target, $H=\log X$, $a=v_X(N)\ge4$, and $z$ for the deeper record supplier. Its component occurs first. After it, apart from all upper reserves, the available integer is $X^{a-2}z^2 C$ with $\log C=o(H)$ by (5) and page 19.
+
+As in [S, p.\ 11], until the upper record no upper reserve can be used. If an intervening component supplies $X$ or $z$, take the first. Its outside factors have only these two targets and an aggregate cofactor of negligible log size. The bounded case is excluded in [S, p.\ 11], using the singleton refinement on page 19 if it supplies only $X$.
+
+\sub{A growing intervening cycle}
+Centre at a supplier to $z$ if one exists, otherwise at a supplier to $X$. By (1) the limiting weights are summable. A successor of zero weight must occur after finitely many forward steps. Otherwise eventually there are no hits on either prime because their multiplicities are bounded. At all later fixed rows,
+\[
+      a_i h_i=k_i h_{i+1},\qquad (k_i-1)h_{i+1}\le h_i ,
+\]
+by the line radical bound. Hence $h_{i+1}\ge h_i$, contradicting summability.
+
+Solve the finite segment backwards from the zero-weight successor. All its labels are algebraic over $B(X,z)$ after including the negligible factors. If it supplies $z$, this violates [S, Theorem B]. Otherwise the last positive row before the drop supplies $X$ with only a negligible cofactor, impossible by page 19.
+
+\sub{The contradiction}
+Thus the upper record finds all $a-2$ unspent copies of $X$ still present. Its singleton cannot use even one, yet its cofactor needs the whole available normalized budget. This is the contradiction on [S, p.\ 11], unchanged by the negligible error in (5). Infinitely many records must be nonsingletons. Page 19 forces all but boundedly many of these to branch, with the predecessor lower bound from [S, p.\ 13]. This proves Theorem 2. \hfill$\square$
+
+\sub{What remains}
+Theorem 1 permits a growing number of branching primes. Theorem 2 permits many internally branching components or an internally branching component of growing size. Neither proof handles arbitrary exponent growth.
+
+\footnotesize
+\refitem{[C]}{https://github.com/jacobalansussman/mathslop/blob/d556819aae9f56eec1eca631641ea46b51078b34/papers/odd-perfect-numbers/05-Harmonic/Cycles.pdf}{J. Sussman, Directed cycles among the ordinary primes of an odd perfect number, draft.}
+\refitem{[S]}{https://github.com/jacobalansussman/mathslop/blob/79a01693ec328fb6b0156eb4def2c633dd049769/papers/odd-perfect-numbers/05-Harmonic/Surfaces.pdf}{J. Sussman, Prime divisibilities on arithmetic surfaces, draft.}
+\refitem{[V]}{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{OpenAI, Vojta's conjecture and strong Bombieri--Lang, Theorem A, used conditionally.}
+\end{document}

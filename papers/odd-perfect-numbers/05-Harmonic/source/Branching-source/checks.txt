@@ -1,0 +1,6 @@
+Critical points and distinct critical values checked through degree 28
+Newton polygon endpoints, rational-root bounds and ramification inequalities checked
+Radical exceptions, quadratic gap, forward and singleton inequalities checked
+Quadratic-cover substitutions and paired roots modulo prime powers checked
+Reserve telescope and distinct constant terms verified for 7776 scaled chains
+Finite-window identity verified symbolically
