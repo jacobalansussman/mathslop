@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [How low parity rank forces repeated prime factors](ParityCost.md) · Markdown · Unconditional bounds involving the rank of the parity matrix. [Checks](source/ParityCost-source/verify.mjs)
 - [Counting prime factors outside the prime values of the third cyclotomic polynomial](Reserve.md) · Markdown · Unconditional proof draft. Prime-factor count bounds with slopes 113/42 in general and 342/127 when 3 is absent. [Checks](source/Reserve-source/verify.mjs)
 - [Bounds on height from the parity of the divisor sums](Concentration.md) · Markdown · Conditional absolute height and largest prime bounds from parity rank, with a refinement by exponent distribution. [Checks](source/Concentration-source/verify.py)
 - [An upper bound from partial products of abundancy](Prefixes.md) · Markdown · Assuming ordinary rational abc, log N is O(2.985^K) for K distinct primes, with unrestricted exponents. [Checks](source/Prefixes-source/verify.py)
