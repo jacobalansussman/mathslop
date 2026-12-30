@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Forced overlap of divisor sums at distinct prime powers](Overlap.md) · Markdown · Unconditional lower bounds on overlap, including a count of two successive divisor-sum equations with varying exponents. [Checks](source/Overlap-source/verify.py)
 - [An unconditional bound for the size of an odd perfect number by its largest prime](Height.md) · Markdown · Unconditional size bound in terms of the largest prime, using multiplicative orders, logarithmic forms and entropy. [Checks](source/Height-source/verify.py)
 - [Short additive identities from the perfection equation](Products.md) · Markdown · An unconditional limitation on fixed-length unit equations derived from the product identity alone. The individual valuation equations lie outside the argument.
 - [A subexponential bound for simultaneous divisor sums of given exterior rank](Compression.md) · Markdown · Under (F), any growing collection of disjoint bounded sets has exterior rank growing faster than the logarithm of the set count. Includes the rational unit equation argument and a bound on vertex deletions.
