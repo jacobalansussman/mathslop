@@ -1,0 +1,265 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\usepackage{amsmath,amssymb,lmodern,microtype,geometry,xcolor,fancyhdr,booktabs,longtable,array,calc,hyperref,bookmark}
+\geometry{left=0.9in,right=0.9in,top=0.93in,bottom=0.94in}
+\definecolor{ink}{HTML}{172C44}
+\definecolor{lake}{HTML}{006B65}
+\definecolor{muted}{HTML}{435D6D}
+\hypersetup{pdfauthor={Jacob Sussman},pdftitle={Prime multiplicities and inverse search},colorlinks=true,urlcolor=lake,linkcolor=lake}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.65pt}
+\linespread{0.985}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}JACOB SUSSMAN\quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{lake}\current}
+\fancyfoot[L]{\small\sffamily\color{muted}AI-assisted proof draft for review\quad / \quad 30 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\newcommand{\current}{ODD PERFECT NUMBERS}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\parttitle}[3]{\clearpage\renewcommand{\current}{#2}\phantomsection\pdfbookmark[1]{#3}{#1}\textsf{\color{lake}\small\bfseries #1}\par{\LARGE\sffamily\bfseries\color{ink}#3\par}\vspace{4pt}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\providecommand{\mathscr}[1]{\mathcal{#1}}\begin{document}
+\parttitle{I}{DIAGONAL BOXES}{Prime multiplicities in the diagonal shtuka boxes}
+\subsection*{\color{ink}\sffamily 1. The score as a discrepancy}\label{I-the-score-as-a-discrepancy}
+
+Let \(Y>1\) be an odd square, \(T=\sigma(Y)\) and \(T/Y=A/D\) in lowest terms, with \(1<A/D<2\). Set \(H=\log Y\), \(b=\log(A/D)\), \(J=\log D\) and \(K=\log A\). The \href{https://github.com/jacobalansussman/mathslop/blob/f25d7ba510e1c28393ebfa89872e44666f4b6ae9/papers/odd-perfect-numbers/19-Feedback/Feedback.md}{stationary concentration test} asks about the score \(R(Y)=JK/(bH)\) when \(\gcd(A,Y)=1\). Our calculations also allow surplus copies at primes of \(Y\).
+
+Label a copy by \(\alpha=(q,j)\) with \(q\mid YT\) prime and \(1\le j\le\max(v_q(Y),v_q(T))\). Let \(u_Z\) have coordinate \(\sqrt{\log q}\) if \(j\le v_q(Z)\), zero otherwise. In particular the coordinates for \(Y,T\) start at the same end. Then \[
+ \begin{aligned}
+ \|u_Y\|^2&=H,\qquad \|u_T\|^2=H+b,\qquad
+ \langle u_Y,u_T\rangle=\log\gcd(Y,T),\\
+ L&=\|u_Y-u_T\|^2=J+K,\qquad
+ R(Y)=\frac{L^2-b^2}{4bH}.
+ \end{aligned}\tag{1}
+\] There are \(O(H)\) labels. The challenge is to retain multiplicity in a construction using algebras of bounded rank.
+
+We show that a family of quadratic characters with auxiliary integer labels realizes the entire Euclidean geometry above to arbitrary inverse-power accuracy via coefficients of \textbf{diagonal boxes}. Each algebra has rank two. The number of boxes grows. We also prove a sharp obstruction for a different approach using one Kummer representation. Neither result asserts \(R>1\) in general.
+
+\subsection*{\color{ink}\sffamily 2. Obtaining the Gram matrix from the definitions}\label{I-obtaining-the-gram-matrix-from-the-definitions}
+
+Use the definitions in \href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{constantterm/gln at 9924a35}, interpreted mathematically. We assume the stated heighted place system axioms where boxes are mentioned. We have not built the external Lean development or assumed its Langlands conclusion. The underlying estimates on finite sums need no such system.
+
+Attach to every label \(\alpha=(q,j)\) an integer \(c_\alpha>0\) coprime to \(YT\). At an odd prime \(r\nmid YT\prod c_\alpha\) use \[
+ x_\alpha(r)=\left(\frac{q c_\alpha}{r}\right).
+\] For every distinct pair \(\alpha,\beta\) use the quadratic character \(\eta\) of the product of their radicands. We choose the integers below so that every pair has nonsquare product. With \(G=\{1,-1\}\) take \[
+ O=\mathbb Z_2[G],\quad \rho(g)=\chi_2(g)[\eta(g)],\qquad
+ \operatorname{tr}(z)=2z_1,
+\] where \(\chi_2\) is cyclotomic, brackets denote group basis elements and \(z_1\) is the identity coefficient. Take the full absolute Galois group of \(\mathbb Q\) and the same excluded set \(S\) for all pairs, consisting of \(0,2,3\) and all primes dividing \(YT\prod c_\alpha\).
+
+These data meet \href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L28225-L28300}{GalRep and Shtuka.Small} along any sequence with \(H\to\infty\), any choice of one pair per index and \(\log c_\alpha=O(H)\) uniformly. In the \href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L27732-L27760}{index definition} take \(U=H\) and a nonprincipal ultrafilter.
+
+\begin{itemize}
+\tightlist
+\item
+  The characters are continuous and unramified outside \(S\), whose log sum is \(O(H^2)\). The trace pairing has matrix \(2I_2\), of nonzero determinant. Good Frobenius traces are \(2r\) or zero.
+\item
+  One lift per sign gives a spanning frame at depth zero. Conversely any frame of size two spanning modulo two must contain both signs. As \(\chi_2\) is odd, the union of its indicated congruence classes is the entire Galois group.
+\end{itemize}
+
+At depth \(n\ge1\) put \(X=\exp((\log n)^2)\). Take the primes \(r\notin S\) in \([X,e^{1/2}X]\), weighted proportionally to \((\log r)/r\), and suppose the window is nonempty. Write \(\mathbb E_r\) for this average. At \((n,n)\) and any positive scale the box for the pair has chart coefficients \[
+       (-2w_+,-2w_-),\qquad
+       w_\pm=\Pr_r\{x_\alpha(r)x_\beta(r)=\pm1\}.
+\] Here we use the coefficient formula in \href{https://github.com/jacobalansussman/mathslop/blob/e55a0a553cd84d69ce5c62dfdf3b16a6cbdda206/papers/odd-perfect-numbers/05-Harmonic/Quadratic.md}{Quadratic, Section 4}. Indeed the \href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L28068-L28087}{base box and split inclusion} at \(t=n\) give equality on the selected group axis with coefficient \(-1\) and on the other axis with coefficient zero. A unit and any choice of splitting preserve the relations at every cut of these coefficients, by \href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L27889-L27908}{chart congruence}. The \href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L28017-L28029}{chart integration axiom} then averages over places. Their \href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L27618-L27655}{measure} gives equal total mass per prime before weighting, and the factor two is the rank in the spread formula.
+
+Thus the displayed charts supply the matrix \[
+       M_{\alpha\beta}=\mathbb E_r x_\alpha(r)x_\beta(r)=w_+-w_-,
+                  \qquad M_{\alpha\alpha}=1 .
+\] This uses the labelled coefficients, beyond their squared norm alone. For any real vector \(z\) we obtain \[
+                     E(z)=\mathbb E_r\Big(\sum_\alpha z_\alpha x_\alpha(r)\Big)^2
+                          =z^\top M z .
+\]
+
+\subsection*{\color{ink}\sffamily 3. Uniform accuracy without a zero hypothesis}\label{I-uniform-accuracy-without-a-zero-hypothesis}
+
+\textbf{Theorem 1.} With \(n=\lceil H\rceil\), one can choose the \(c_\alpha\) so that for every fixed \(B>0\), uniformly for all sufficiently large \(H\), \[
+             \left|E(z)-\|z\|^2\right|\le H^{-B}\|z\|^2
+                        \qquad\text{for every }z.                   \tag{2}
+\] One choice works simultaneously for all fixed powers in this asymptotic sense. In particular all supports, groups of rows and coefficient vectors can be selected after choosing the labels.
+
+\textbf{Proof.} Initially omit only primes dividing \(6YT\). In this preliminary window let \(\lambda_r\) be the normalized weights. By the \href{https://kskedlaya.org/ant/chap-pnt.html}{prime number theorem} and partial summation the total unnormalized weight tends to \(1/2\), since omitting those primes costs \(O(H/X)\). Thus \(\max\lambda_r=O(\log X/X)\).
+
+Let \(P=\operatorname{rad}(6YT)\) and take \(c_\alpha=1+P u_\alpha\) with the \(u_\alpha\) independent uniform integers from 1 through \(\lceil X^4\rceil\). Their log sizes are \(O(H)\) since \(\log X=o(H)\). Temporarily use the quadratic symbol zero at divisors of the labels. For distinct preliminary primes \(r,s\), \[
+              |\mathbb E_{u_\alpha}x_\alpha(r)x_\alpha(s)|
+                        \le rs/\lceil X^4\rceil=O(X^{-2}).
+\] Complete blocks modulo \(rs\) have mean zero by the Chinese remainder theorem. For distinct labels the preliminary mean \(Z_{\alpha\beta}=\sum_r\lambda_r x_\alpha(r)x_\beta(r)\) consequently satisfies \[
+     \mathbb E_u Z_{\alpha\beta}^2
+           \le\sum_r\lambda_r^2+O(X^{-4})=O((\log X)/X).
+\] This uses independence of the two label choices for \(r\ne s\). A union bound and the second moment inequality give \(\max_{\alpha\ne\beta}|Z_{\alpha\beta}|\le X^{-1/4}\) with probability \(1-O(H^2\log X/\sqrt X)\). Fix any success. Removing all primes dividing any \(c_\alpha\) costs \(O(H^2/X)\) in weight by the bound on their combined log size. After renormalization all off-diagonal entries are \(O(X^{-1/4})\), and the diagonal is exactly one. In particular a square product for any two labels would give an impossible entry of one. The absolute off-diagonal row sums are \(O(H X^{-1/4})\), smaller than any inverse power of \(H\). This proves (2). \(\square\)
+
+\textbf{A finite test.} For any successful construction, let \(\varepsilon=\max_\alpha\sum_{\beta\ne\alpha}|M_{\alpha\beta}|\). Even for a finite window, if a collection of observed labels \(F\) satisfies \[
+        E\big((u_Y-u_T)|_F\big)>(1+\varepsilon)\sqrt{b^2+4bH},
+                                                                    \tag{3}
+\] then \(R(Y)>1\). Restriction sets all other coefficients to zero. Indeed the quadratic form is at most \(1+\varepsilon\) times the squared norm of this projection, which is bounded by \(L\). Equivalently, the full quadratic form in (1) gives \(L\) to relative error at most \(\varepsilon\). Since \(D\ge3\) and \(b<\log 2\), the relative error in \(R\) is at most \(2(2\varepsilon+\varepsilon^2)\) after substituting this estimate for \(L\) and retaining exact \(b,H\). This is a representation of the test. When both factorizations are known, a gcd is simpler.
+
+In particular the construction can use labels tracking prime targets that survive a height estimate. As one example, let \(S_p=\sigma(p^{a_p})\) for \(p^{a_p}\parallel Y\). Define \[
+ C=\sum_{q\mid T}\left(\#\{p:q\mid S_p\}-1\right)\log q,
+ \qquad W=\log\operatorname{rad}Y .
+\] Here \(C\) counts sharing between distinct sources, ignoring repetitions within any one source. Then \[
+ K\ge \log\operatorname{rad}T-W
+      =\sum_p\log\operatorname{rad}S_p-C-W .                         \tag{4}
+\] Indeed every prime of \(T\) absent from \(Y\) divides \(A\). These primes give a projection onto the first copies carrying surplus. Under ordinary integer \(abc\), apply the inequality with fixed \(\xi>0\) to \(1+(p-1)S_p=p^{a_p+1}\). This gives \[
+    \log\operatorname{rad}S_p
+      \ge (a_p+1)(1-\xi)\log p-2\log p-O_\xi(1).
+\] Since \(\omega(Y)=o(H)\) by the factorial lower bound, summing and letting \(\xi\) tend to zero gives \(K\ge H-2W-C-o(H)\). Hence bounded \(R\) forces \[
+              C\ge\sum_{p\mid Y}(a_p-2)\log p-o(H).                 \tag{5}
+\] This conditional restriction needs no chart axiom. It identifies a loss of information in the first-copy projection. In particular, if \(C=o(H)\), all but \(o(H)\) of the log size must be in components of exponent two. A power \(a_p\ge4\) contributes at least half its log size to the right of (5). For the precise integer \(abc\) input see \href{https://github.com/jacobalansussman/mathslop/blob/e55a0a553cd84d69ce5c62dfdf3b16a6cbdda206/papers/odd-perfect-numbers/05-Harmonic/Descent.md}{Descent, Section 1} for the weaker exponent-two instance and \href{https://github.com/jacobalansussman/mathslop/blob/e55a0a553cd84d69ce5c62dfdf3b16a6cbdda206/papers/odd-perfect-numbers/05-Harmonic/MovingPlaces.md}{MovingPlaces, Section 5} for the ordinary family. We require the latter for arbitrary \(\xi\).
+
+\subsection*{\color{ink}\sffamily 4. Why one fixed Kummer algebra has limited resolution}\label{I-why-one-fixed-kummer-algebra-has-limited-resolution}
+
+A different idea is to encode a multiplicity \(m\) by raising one translation to its \(m\)th power. This is the natural operation on a compatible tower of \(2\)-power roots, since taking the \(m\)th power multiplies its Kummer exponent by \(m\). There is a rank obstruction already in the smallness requirements.
+
+\textbf{Theorem 2.} Let \(O\) be a finite free nonzero \(\mathbb Z_2\)-algebra of rank \(d\) with a cyclic trace pairing nondegenerate in the sense of \href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L28226-L28229}{IsTrace}. Let \(\rho\) be a continuous representation of an open subgroup \(G\) of the absolute Galois group of \(\mathbb Q\), of index at most \(B\), into \(O^\times\). Suppose \(\rho(G)\) spans \(O\) over \(\mathbb Q_2\) after tensoring, as required by any finite-depth frame. Suppose a procyclic pro-2 translation with image \(u\) satisfies \[
+                  \rho(g)u\rho(g)^{-1}=u^{\chi_2(g)}\quad(g\in G).
+\] Here \(u\) topologically generates the procyclic image. Then \(u\) has finite order, and if its order is \(2^e>1\) then \[
+                          B d\ge 4^{e-1}.                           \tag{6}
+\] This relation holds for the translations in the image of the usual Kummer quotient adjoining the \(2\)-power roots of unity and compatible \(2\)-power roots of positive rational numbers. Indeed translations fix the roots of unity and multiply the chosen roots by roots of unity. Conjugation acts on these multipliers through \(\chi_2\). For a subgroup take only translations in that subgroup's quotient image.
+
+\textbf{Proof.} Some \(v=u^{2^a}\) lies in \(1+4O\) by finiteness modulo four and the pro-2 assumption. In the complete algebra take \(Z=\log v\) by the convergent power series. Then \(\log v^z=zZ\) for \(z\in\mathbb Z_2\) by continuity from the ordinary nonnegative integers. The power-series identity for integral powers takes place in the commutative subalgebra generated by \(v\). Also if \(v\ne1\) and \(v-1\) is divisible exactly by \(2^l\) with \(l\ge2\), all terms after the linear one are divisible by \(2^{l+1}\), giving \(Z\ne0\).
+
+Conjugation thus sends \(Z\) to \(\chi_2(g)Z\). By cyclicity the pairing with \(\rho(g)\) satisfies \[
+                 \operatorname{tr}(\rho(g)Z)
+                    =\chi_2(g)\operatorname{tr}(\rho(g)Z).
+\] Since \(\chi_2(G)\) is open in \(\mathbb Z_2^\times\), the elements with \(\chi_2(g)\ne1\) are dense in \(G\). The pairing vanishes there and hence everywhere, so the frame and nondegeneracy imply \(Z=0\). Thus \(v=1\).
+
+Now extend scalars to an algebraic closure of \(\mathbb Q_2\). Left multiplication by \(u\) has finite order \(2^e\) and is diagonalizable. At least one eigenvalue has order \(2^e\). The polynomial \(X^{2^{e-1}}+1\) is irreducible over \(\mathbb Q_2\) by Eisenstein after shifting by one, so all \(\varphi=2^{e-1}\) primitive eigenvalues occur. Their spectral idempotents \(P_\lambda\), polynomials in \(u\), are nonzero orthogonal elements of the extended algebra. The image of \(\chi_2(G)\) modulo \(2^e\) has index at most \(B\) in the units by \href{https://math.stanford.edu/~conrad/121Page/handouts/cyclotomic.pdf}{cyclotomic surjectivity}. In each of its orbits of primitive roots, for every ordered pair \(\lambda,\mu\) there is a \(g\) with \(\rho(g)P_\lambda\rho(g)^{-1}=P_\mu\). Thus \(P_\mu\rho(g)P_\lambda\ne0\). Distinct ordered pairs give independent elements, by multiplying on both sides by the idempotents. There are at least \(\varphi^2/B\) pairs, proving (6). \(\square\)
+
+\textbf{Sharpness for full \(G\).} Fix an odd prime \(q\) and \(m=2^e\). The extension \(\mathbb Q(\zeta_m,q^{1/m})\) has Galois group \((\mathbb Z/m)\rtimes(\mathbb Z/m)^\times\). Indeed the \href{https://math.stanford.edu/~conrad/154Page/handouts/undergraduate-number-theory.pdf\#page=111}{cyclotomic field is unramified at \(q\)}, so \(X^m-q\) is Eisenstein there. The full set of affine actions on roots is obtained by degree. On the lattice \(\mathbb Z_2[\zeta_m]\) let a translation act by multiplication by \(\zeta_m\) and a unit \(b\) by \(\zeta_m\mapsto\zeta_m^b\). The endomorphism algebra has rank \(\varphi^2\). Its matrix trace works. The idempotent argument above, which once the order is finite uses no frame hypothesis, gives the entire algebra over the fraction field. A finite-depth frame follows by selecting a basis from the images and clearing denominators. For fixed \(m,q\) the constant family meets the other smallness bounds, since only finitely many primes ramify and the matrices in the power basis are signed permutations.
+
+In particular a single translation distinguishing \(m'=0,\ldots,M\) via the powers \(u^{m'}\) requires \(Bd>M^2/4\) for \(M\ge1\). This limits a specific method for encoding local orders. It says nothing against an arbitrary non-Kummer representation, a varying-rank construction or precomputing one character for each binary digit.
+
+\subsection*{\color{ink}\sffamily 5. Scope and checks}\label{I-scope-and-checks}
+
+The multiplication test of Section 4 and the many separately labelled boxes of Sections 2--3 use different inputs. The latter preserve even multiplicities by inserting an additional label for each copy. They supply a common near-isometry \textbf{for any pair of odd integers of comparable log size}, so near-isometry alone cannot enforce a lower bound on their discrepancy. For example take \(Y=9t^2\) with \(t\) odd and coprime to 11. At \(T=11t^2\) the ratio \(A/D=11/9\) is fixed, so \(R\) computed from this ratio tends to zero. At \(T=Y+2\) the discrepancy is \(2H+o(1)\) and the ratio score tends to infinity. These comparisons concern general integers and do not impose \(T=\sigma(Y)\).
+
+The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/20-Square-Gap/geometry/check.py}{checker} evaluates labelled quadratic signs on finite prime windows, tests a finite discrepancy inequality, verifies the overlap identity and checks dimensions of affine actions. No use of the full Langlands theorem, the closed quotient hypothesis or an equality of boxes off the diagonal is claimed. These calculations do not establish the desired lower bound for arbitrary odd squares.
+
+\subsubsection*{Testing the outputs of the adaptive search}\label{I-testing-the-outputs-of-the-adaptive-search}
+
+With the accompanying \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/20-Square-Gap/learning/leaves.csv}{leaf table} present, the checker independently factors each \(Y\), recomputes its divisor sum and takes \textbf{every} copy label into the degree-two character comparisons at \(n=26\). All 38 leaves pass (3) by integer interval arithmetic. This checks the threshold on the supplied list independently of the score formula used to rank the leaves. It does not certify completeness of that list. The two additional comparisons at \(Y=3^{32}\) use synthetic \(T\) and the numerical checks at \(n=31\) are illustrative.
+
+For reproducibility the integer comparisons bound natural logs at scale \(Q=2^{64}\). After removing powers of two, for \(1\le x\le2\) the first 24 terms of \(2\operatorname{arctanh}((x-1)/(x+1))\) rounded down individually cost at most 24 scaled units. The scaled tail is at most \(2Q\,3^{-49}/(49(1-1/9))<1\). Integer square roots supply bounds on the coefficients. Log comparisons bracket the window endpoints, even if their initial estimates used floating point. We lower bound the weighted squared sum by interval evaluation before dividing by the upper total weight. For the correlation error, each signed unnormalized entry computed with lower weights has absolute error at most the total weight interval width. The checker uses the resulting upper row sums divided by the lower total weight in (3).
+\parttitle{II}{INVERSE SEARCH}{Inverse enumeration and learned branch selection}
+\subsection*{\color{ink}\sffamily 1. A finite result for arbitrary even exponents}\label{II-a-finite-result-for-arbitrary-even-exponents}
+
+Let \(Y>1\) be an odd square with \(1<\sigma(Y)/Y=A/D<2\) in lowest terms and \(\gcd(A,Y)=1\). Write \(b=\log(A/D)\), \(h=\log Y\), \(J=\log D\) and \[
+          R(Y)=\frac{J(J+b)}{bh}.
+\] The previous \href{https://github.com/jacobalansussman/mathslop/blob/f25d7ba510e1c28393ebfa89872e44666f4b6ae9/papers/odd-perfect-numbers/19-Feedback/search.py}{direct search} covered a million odd square roots. Searching by missing factors gives a much larger finite range.
+
+\textbf{Computer-assisted proposition.} Every such \(Y\le2^{132}\) satisfies \(R(Y)>1\). On the smaller range \(Y\le2^{50}\) the unique minimum occurs at \(Y=2379^2\) and is between \(2.607554867\) and \(2.607554868\).
+
+Indeed \(0<b<\log2\) gives \[
+                   R(Y)>\frac{(\log_2 D)(1+\log_2 D)}{\log_2 Y}.
+\] For \(D\ge2048\) the last quantity is at least \(132/\log_2 Y\), which already gives both claims since \(132/50=2.64\). Otherwise \(D\) is an odd integer from 3 through 2047, because \(D\mid Y\) and the abundancy is strictly between one and two.
+
+The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/20-Square-Gap/learning/inverse.py}{inverse enumeration} covers all 1,023 remaining denominators at height \(Y\le2^{132}\) and finds exactly \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/20-Square-Gap/learning/leaves.csv}{38 triples}. The one with \(Y=2379^2\) has \((A,D)=(97,61)\). Every other triple has \(R>3.6\). All 38 have square root at most 11,895. These are statements about the finite range only. In particular the list does not classify all odd squares with \(D<2048\) at arbitrary height.
+
+\subsection*{\color{ink}\sffamily 2. Why the search is exhaustive}\label{II-why-the-search-is-exhaustive}
+
+Set \(L=2^{132}\). Fix \(D\) and consider \[
+                       D\sigma(Y)=A Y.
+\] Suppose \(X\) is a product of full prime powers already chosen for \(Y\). Then \(D\sigma(X)\mid AY\). Any prime appearing in this partial product must belong either to \(Y\) or to \(A\), exclusively. Every prime dividing \(D\) must belong to \(Y\).
+
+\textbf{Why no hidden factors are missed.} If \(Z=Y/X>1\), it must share a prime with \(D\sigma(X)\). Otherwise \(Z\mid D\sigma(X)\sigma(Z)\) would imply \(Z\mid\sigma(Z)\), impossible since \(1<\sigma(Z)/Z<2\). Equivalently every prime in \(Y\) is reachable by following divisor sums from primes of \(D\). This argument uses complete prime powers so that \(X\) and \(Z\) are coprime.
+
+The state records \(X\), \(S=\sigma(X)\), and a partition of the prime copies of \(DS\).
+
+\begin{itemize}
+\tightlist
+\item
+  At a chosen internal prime \(p\), the remaining capacity is \(v_p(X)-v_p(DS)\). A negative capacity is impossible.
+\item
+  At primes assigned to the numerator, \(E\) is the product of their current copies in \(DS\). Necessarily \(E\mid A\), so \(E<2D\).
+\item
+  Every other prime \(q\) of \(DS\) is pending with its full multiplicity \(v=v_q(DS)\).
+\end{itemize}
+
+Initially \(X=S=E=1\) and the pending list is the factorization of \(D\). If \(q\mid D\) or \(E q^v\ge2D\), \(q\) is forced inside. Its minimum power is \(q^{v+(v\bmod 2)}\). Reject a state if the product of the minimum forced powers times \(X\) exceeds \(L\). At any internal prime power \(y=q^a\) we also have \[
+        y<\sigma(y)\mid A(Y/y),\qquad y^2<(2D-1)L
+\] where the divisibility uses \(\gcd(y,\sigma(y))=1\) and the strict bound uses \(A\le2D-1\).
+
+Choose any forced prime, or any pending prime if none is forced. In the latter case also try assigning it to \(A\). The internal branches run over every even \(a\ge v\) within the two size bounds, reserving the minima at the other forced primes. Multiply \(X\) by \(q^a\), multiply \(S\) by \(\sigma(q^a)\) and update all copies. Reject any overflow or \(S\ge2X\). This last ratio increases with \(a\) for the same base. Every branch decides a new prime and the increasing products \(X E\) are bounded, so the recursion is finite.
+
+When no prime is pending the preceding argument forces \(Y=X\). Accept exactly when all capacities vanish. Then \(DS=E X\), \(D<E<2D\) and \(\gcd(E,DX)=1\). The denominator is exact. The ordering policy can change the size of the tree without changing any of its answers.
+
+\subsection*{\color{ink}\sffamily 3. Two details of the certificate}\label{II-two-details-of-the-certificate}
+
+\textbf{Trial division has an exact stopping rule.} The denominators are small. For a row \(y=q^a\), the code factors \(\sigma(y)\) by trial division. If all primes through \(Q\ge4096\) have been removed, every prime of the residual \(c\) exceeds \(A\). Hence \(c\mid Y\), and \(\gcd(c,y)=1\). We can reject \(yc>L\). For nonsquare \(c\) a square multiple must pay at least one more prime above \(Q\), so \(ycQ>L\) also suffices for rejection.
+
+If \(Q^2<c<Q^3\), the residual has at most two prime factors with multiplicity. A square in that interval is the square of a prime. A nonsquare is squarefree, so \(yc^2\mid Y\). This gives another rejection if \(yc^2>L\). A residual at most \(Q^2\) is one or prime.
+
+These rules suffice at the final cutoff \(Q=5{,}000{,}000\). In fact \(y>2c/3\) by \(\sigma(y)/y<3/2\). Thus \(c\ge Q^3\) would give \(yc>2Q^6/3>L\), and for a nonsquare \(c>Q^2\) below \(Q^3\) one gets \(yc^2>2Q^6/3>L\). There is no unproved primality test. The program raises an error if a row remains unresolved.
+
+\textbf{Log comparisons.} For \(1\le x\le2\) put \(z=(x-1)/(x+1)\). The positive series for \(\log x\) gives \[
+  0\le\log x-2\sum_{j=0}^{15}\frac{z^{2j+1}}{2j+1}
+                 \le \frac{2z^{33}}{33(1-z^2)} .
+\] Strip off powers of two and use the same formula for \(\log2\). \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/20-Square-Gap/learning/check.py}{The checker} uses rational intervals for the 38 triples and independently obtains the same list by a direct calculation through odd square root 11,999. This direct calculation checks the small examples. The completeness argument up to square root \(2^{66}\) relies on the inverse recursion.
+
+\subsection*{\color{ink}\sffamily 4. Learning the recursive branch order}\label{II-learning-the-recursive-branch-order}
+
+Which pending prime should be resolved first? The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/20-Square-Gap/learning/train.py}{optimizer} learns this choice from how many recursive calls it takes to finish an entire denominator. The branching proof and candidate features were supplied. The optimizer can improve its ordering, but cannot change the mathematical exclusions.
+
+On a seeded split, 80 denominators supply the feedback and the other 943 are excluded from fitting. The starting rule takes the largest eligible prime. A linear policy maximizes an integer dot product of eight features, with ties going to the largest prime. The features are bit length, pending multiplicity, count of available internal exponent choices, and five quantities for the first available internal row. Availability here uses the size and row-factor tests before comparing this row with the rest of the state.
+
+For each factor \(p^m\) of that row put \(w_p=\lfloor\log_2p\rfloor+1\). At assigned internal primes the first two quantities count excess and matched copies relative to the exact remaining capacities, weighted by \(w_p\). The third counts \(\sum_p(m-1)w_p\), a discrete approximation to the log loss when the divisor sum is replaced by its radical. The last two count weighted copies at primes outside the internal and pending sets, and at pending primes. All five are zero if no row is available. The radical feature is inspired by height estimates. It does not assume an \(abc\) inequality.
+
+The first stage mutates each coefficient by one in either direction and keeps the vector minimizing training visits, then total absolute coefficient size, then lexicographic order. It repeats from the winner until stable or five updates. The second stage uses the resulting policies themselves as candidate subroutines. It learns whether to switch to one of the top three alternatives according to a state predicate. The four available predicates are presence of a forced prime, presence of a chosen prime, presence of free internal capacity and having more than two eligible choices. The switch is retained only if it improves total training visits.
+
+The first stage tried 32 vectors and reduced training visits from 5,692 to 5,644. The second tried 12 combinations and reached 5,632. Its learned rule maximizes bit length plus the overflow feature when a prime is forced. When none is forced, it subtracts the radical loss feature as well. The rule therefore adapts to the recursive state and distinguishes repeated copies from distinct factors.
+
+\subsection*{\color{ink}\sffamily 5. Did the learning help?}\label{II-did-the-learning-help}
+
+Each held-out denominator received the same cap of 64 recursive calls per policy. On a separate uncapped pass, the checker compares all returned triples for every policy against the reference traversal. The visit count includes terminal and immediately rejected states. Different policies incur different amounts of work within a visit.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Rule
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Finished out of 943 at cap
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Visits with cap
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Visits to finish all
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Smallest eligible prime & 227 & 49,631 & 248,394 \\
+Largest eligible prime & 541 & 37,939 & 69,213 \\
+Fewest available internal powers & 542 & 37,934 & 69,395 \\
+Learned linear rule & 541 & 37,902 & 68,842 \\
+Learned conditional rule & 542 & 37,919 & 68,817 \\
+\end{longtable}
+
+The conditional rule saved 396 uncapped visits relative to largest-first, about 0.57\%. It tied the best fixed rule on completed cases at the cap. Fitting alone took 224,959 plus 67,757 visits. Training cost greatly exceeded the saving on this run. This is an exploratory comparison on one related family of denominators, with the split reused during development. There is no evidence here of a net speedup or of self-improvement across unrelated theorem searches.
+
+Run the checker with Python 3.11 or later and assertions enabled. Only the standard library is needed. The reference sweep uses 74,905 recursive calls without learned exclusions. No conditional height input enters the finite proposition. These computations have not been formally verified.
+
+\subsection*{\color{ink}\sffamily 6. A sparsity consequence without a size cutoff}\label{II-a-sparsity-consequence-without-a-size-cutoff}
+
+The inverse construction also bounds the number of potential counterexamples without running any search. For fixed \(C>0\), let \(M_C(H)\) count the qualifying odd squares with \(\log Y\le H\) and \(R(Y)\le C\). Then \[
+ \boxed{\displaystyle M_C(H)\le
+ \exp\left(\left(\frac{\log 2}{2}+o(1)\right)\frac{H}{\log H}\right).}
+\] This consequence is unconditional. It leaves open infinitely many exceptions.
+
+\textbf{Proof.} Put \(B=\log2\). Since \(J^2\le C B H\) and \(A<2D\), encoding the pair \(A,D\) requires at most \(2\exp(2\sqrt{C B H})\) possibilities. Once both are known, every pending prime belongs to \(A\) if and only if it is external. Thus there is no external choice left. In the construction of Section 2, always take the largest pending prime. Its label is determined by earlier steps and \(D\).
+
+Take \(T=H/(\log H)^3\). For primes at most \(T\) record the exponent, using zero for absence. This costs at most \((1+H)^T\) possibilities since the base is at least 3. For larger internal primes, write down their half-exponents in the order in which the inverse construction meets them. The sum of these positive integers is at most \(m=\lfloor H/(2\log T)\rfloor\). There are \(2^m\) such lists, including the empty one, by summing the numbers of ordered compositions of the integers through \(m\). The decoder knows when to read the next entry because it knows the prime label and \(A\). It recovers every factor by Section 2. Hence \[
+ M_C(H)\le 2\exp(2\sqrt{C B H})(1+H)^T 2^m .
+\] Take logs and use \(\log T\sim\log H\). \(\square\)
+
+For any prescribed deterministic rule assigning one even exponent to each prime, there is at most one qualifying square per pair \(A,D\) obeying that rule. Indeed the decoder then needs no exponent list at all. In particular, over all squares with a common positive even exponent allowed to vary from square to square, the count is at most \(2(1+H)\exp(2\sqrt{C B H})\) for large \(H\). This is a counting argument. It does not bound the work of producing or checking the individual factorizations.
+
+\end{document}

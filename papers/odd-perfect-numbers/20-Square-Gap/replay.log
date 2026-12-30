@@ -1,0 +1,34 @@
+All exponents two. Odd D in [3,2047], leaves with R>2, passing sigma(A)<=2D 1023 30 25
+Mixed checks: qualifying, higher exponents, tested complement, passed complement 29433 5362 1355 1068
+learning
+Training, D count 80 initial visits 5692
+Update 1 visits 5644 weights (1, 0, 0, 1, 0, 0, 0, 0)
+Policies tried 32 visits 224959
+Conditional trials 12 visits 67757
+Specialization, selector 0 fallback (1, 0, 0, 1, 0, -1, 0, 0) training visits 5632
+Held-out D count 943 budget 64 visits per D
+smallest visits capped 49631 finished 227 all visits 248394
+largest visits capped 37939 finished 541 all visits 69213
+fewest visits capped 37934 finished 542 all visits 69395
+linear visits capped 37902 finished 541 all visits 68842
+final visits capped 37919 finished 542 all visits 68817
+Inverse enumeration visits 74905 denominators 1023 leaves 38
+Largest Y (141491025, 3007, 1525) unique minimum through 2^50 (5659641, 97, 61)
+All qualifying odd squares through 2^132 have R > 1.
+geometry
+Affine algebra ranks at 2, 4, 8, 16, 32 1 4 16 64 256
+Odd squares, exact multiplicity and overlap identities 2000
+Diagonal chart checks (Y, T, window count, labels, row error, exceeds threshold)
+9 13 7102 3 0.021 True
+441 741 7102 6 0.0518 True
+1521 2379 7102 5 0.0675 True
+5659641 8999757 7102 7 0.07868 True
+1853020188851841 2384185791015625 7101 54 0.65603 True
+1853020188851841 2264802453041139 7101 33 0.36078 False
+Inverse search leaves, exact Gram passes at n=26, largest observed row error 38 38 0.24345
+height
+Qualifying squares, retained rows, payment tests, subproducts 11787 70090 47148 56812
+Order tests, complete cosets, eligible smaller suppliers 2730 671 291
+Capacity envelopes 2710
+Independent exponent-two leaves agree with the general search 30
+PASS. Finite calculations only. No formal verification or unrestricted proof.
