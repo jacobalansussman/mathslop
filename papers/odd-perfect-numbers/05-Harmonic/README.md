@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Powers of a common integer in simultaneous divisor sums](Exit.md) · Markdown · A height bound for bounded sets in which every prime receives an internal factor. Allows variable powers of the Euler prime. For ordinary exponents 2 or 6, the largest ordinary strongly connected component grows without bound as the Euler prime grows.
 - [Ordinary cycles force more than one sixth-power base](Basin.md) · Markdown · For ordinary exponents 2 or 6 and Euler exponent 1 or 5, every ordinary cycle reaches at least two sixth-power bases. Integer series calculations cover 51 patterns. [Checks](source/Basin-source/verify.mjs)
 - [Ordinary primes that cannot reach a cycle](Reach.md) · Markdown · With ordinary exponents 2 or 6 and Euler exponent 1 or 5, all but at most two ordinary primes can reach an ordinary cycle. For Euler primes outside 1 modulo 7 the bound is one with arbitrary Euler exponent. Includes a theorem for smooth lengths.
 - [The primes supplying and receiving divisor sums near the least-prime bound](Orders.md) · Markdown · With Ω(N) at most a constant times Y², a largest prime below Y² (log Y)^(2−δ) forces at least exp(c (log log Y)²) distinct primes in ordinary lengths. Overlaps among the outgoing orders give a separate lower bound for the number of prime divisors.
