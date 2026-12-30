@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Small prime divisors and a forced factor of the sum at 7](Seven.md) · Markdown · A finite branching calculation forces a prime above six quintillion when 7 occurs under the stated length assumptions. In the family with ordinary lengths supported on 3 and 7 this gives finiteness for weight ratios up to 21.87, with any least prime. [Checks](source/Seven-source/verify.mjs)
 - [Finiteness at bounded weight ratio for lengths supported on 3 and 7](Powers.md) · Markdown · When the least prime exceeds 1000 and ordinary lengths have only prime factors 3 and 7, the logarithm of the largest prime is less than 7501 times the weight ratio. No exponent cap or unverified zero hypothesis. [Checks](source/Powers-source/verify.mjs)
 - [A sieve with delayed reciprocal sums for odd perfect numbers](Delayed.md) · Markdown · Under Dirichlet GRH with least prime above 1000 and ordinary lengths supported on 3 and 7, more than 120 million Euler targets are required with arbitrary exponents. Includes an estimate for exceptional lengths. [Checks](source/Delayed-source/verify.mjs)
 - [A finite zero calculation and the weight ratio in an odd perfect number](Finite.md) · Markdown · A finite verification of zeros suffices for the weight ratio bound of two and for finiteness at bounded ratio with square and sixth-power bases. Includes a growth estimate for other lengths. [Checks](source/Finite-source/verify.mjs)
