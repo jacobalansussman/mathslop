@@ -1,0 +1,1071 @@
+{
+  "held_count": 42,
+  "held_default": 42465,
+  "held_learned": 2132,
+  "records": [
+    {
+      "bound": "3",
+      "case": "baseline",
+      "combinations": 17,
+      "point": [
+        "1",
+        "3",
+        "1",
+        "1",
+        "1",
+        "0"
+      ],
+      "proof": {
+        "Euler": "1",
+        "Q": "1",
+        "f_to_D": "1",
+        "p_demand": "1"
+      }
+    },
+    {
+      "bound": "4",
+      "case": "congruence",
+      "combinations": 22,
+      "point": [
+        "1",
+        "4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "Euler": "1",
+        "congruence": "1",
+        "f_to_D": "1"
+      }
+    },
+    {
+      "bound": "5",
+      "case": "four=0,three=0",
+      "combinations": 35,
+      "point": [
+        "1",
+        "5",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "E_output": "1",
+        "congruence": "2",
+        "four": "1"
+      }
+    },
+    {
+      "bound": "5",
+      "case": "four=0,three=1/4",
+      "combinations": 37,
+      "point": [
+        "1",
+        "5",
+        "1",
+        "4/3",
+        "1/3",
+        "0"
+      ],
+      "proof": {
+        "E_output": "1",
+        "congruence": "2",
+        "four": "1"
+      }
+    },
+    {
+      "bound": "5",
+      "case": "four=0,three=1/2",
+      "combinations": 35,
+      "point": [
+        "1",
+        "5",
+        "1",
+        "2",
+        "1",
+        "0"
+      ],
+      "proof": {
+        "E_output": "1",
+        "congruence": "2",
+        "four": "1"
+      }
+    },
+    {
+      "bound": "5",
+      "case": "four=0,three=3/4",
+      "combinations": 37,
+      "point": [
+        "1",
+        "5",
+        "1",
+        "2",
+        "1",
+        "0"
+      ],
+      "proof": {
+        "E_output": "1",
+        "congruence": "2",
+        "four": "1"
+      }
+    },
+    {
+      "bound": "5",
+      "case": "four=0,three=1",
+      "combinations": 27,
+      "point": [
+        "1",
+        "5",
+        "1",
+        "2",
+        "1",
+        "0"
+      ],
+      "proof": {
+        "E_output": "1",
+        "congruence": "2",
+        "four": "1"
+      }
+    },
+    {
+      "bound": "19/4",
+      "case": "four=1/4,three=0",
+      "combinations": 70,
+      "point": [
+        "1",
+        "19/4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "E_output": "4",
+        "Euler": "7",
+        "four": "4",
+        "supplier": "7",
+        "three": "8"
+      }
+    },
+    {
+      "bound": "14/3",
+      "case": "four=1/4,three=1/4",
+      "combinations": 75,
+      "point": [
+        "1",
+        "14/3",
+        "1",
+        "4/3",
+        "1/3",
+        "0"
+      ],
+      "proof": {
+        "E_output": "3",
+        "congruence": "5",
+        "four": "3",
+        "three": "1"
+      }
+    },
+    {
+      "bound": "23/5",
+      "case": "four=1/4,three=1/2",
+      "combinations": 75,
+      "point": [
+        "1",
+        "23/5",
+        "1",
+        "8/5",
+        "3/5",
+        "0"
+      ],
+      "proof": {
+        "D_to_p": "1",
+        "E_output": "5",
+        "congruence": "9",
+        "four": "4"
+      }
+    },
+    {
+      "bound": "23/5",
+      "case": "four=1/4,three=3/4",
+      "combinations": 65,
+      "point": [
+        "1",
+        "23/5",
+        "1",
+        "8/5",
+        "3/5",
+        "0"
+      ],
+      "proof": {
+        "D_to_p": "1",
+        "E_output": "5",
+        "congruence": "9",
+        "four": "4"
+      }
+    },
+    {
+      "bound": "23/5",
+      "case": "four=1/4,three=1",
+      "combinations": 50,
+      "point": [
+        "1",
+        "23/5",
+        "1",
+        "8/5",
+        "3/5",
+        "0"
+      ],
+      "proof": {
+        "D_to_p": "1",
+        "E_output": "5",
+        "congruence": "9",
+        "four": "4"
+      }
+    },
+    {
+      "bound": "9/2",
+      "case": "four=1/2,three=0",
+      "combinations": 70,
+      "point": [
+        "1",
+        "9/2",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "E_output": "2",
+        "Euler": "3",
+        "four": "2",
+        "supplier": "3",
+        "three": "4"
+      }
+    },
+    {
+      "bound": "13/3",
+      "case": "four=1/2,three=1/4",
+      "combinations": 70,
+      "point": [
+        "1",
+        "13/3",
+        "1",
+        "4/3",
+        "1/3",
+        "0"
+      ],
+      "proof": {
+        "D_to_p": "1",
+        "E_output": "3",
+        "congruence": "5",
+        "four": "2"
+      }
+    },
+    {
+      "bound": "13/3",
+      "case": "four=1/2,three=1/2",
+      "combinations": 65,
+      "point": [
+        "1",
+        "13/3",
+        "1",
+        "4/3",
+        "1/3",
+        "0"
+      ],
+      "proof": {
+        "D_to_p": "1",
+        "E_output": "3",
+        "congruence": "5",
+        "four": "2"
+      }
+    },
+    {
+      "bound": "13/3",
+      "case": "four=1/2,three=3/4",
+      "combinations": 72,
+      "point": [
+        "1",
+        "13/3",
+        "1",
+        "4/3",
+        "1/3",
+        "0"
+      ],
+      "proof": {
+        "D_to_p": "1",
+        "E_output": "3",
+        "congruence": "5",
+        "four": "2"
+      }
+    },
+    {
+      "bound": "13/3",
+      "case": "four=1/2,three=1",
+      "combinations": 50,
+      "point": [
+        "1",
+        "13/3",
+        "1",
+        "4/3",
+        "1/3",
+        "0"
+      ],
+      "proof": {
+        "D_to_p": "1",
+        "E_output": "3",
+        "congruence": "5",
+        "four": "2"
+      }
+    },
+    {
+      "bound": "17/4",
+      "case": "four=3/4,three=0",
+      "combinations": 70,
+      "point": [
+        "1",
+        "17/4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "E_output": "4",
+        "Euler": "5",
+        "four": "4",
+        "supplier": "5",
+        "three": "8"
+      }
+    },
+    {
+      "bound": "29/7",
+      "case": "four=3/4,three=1/4",
+      "combinations": 65,
+      "point": [
+        "1",
+        "29/7",
+        "1",
+        "8/7",
+        "1/7",
+        "0"
+      ],
+      "proof": {
+        "D_to_p": "3",
+        "E_output": "7",
+        "congruence": "11",
+        "four": "4"
+      }
+    },
+    {
+      "bound": "29/7",
+      "case": "four=3/4,three=1/2",
+      "combinations": 78,
+      "point": [
+        "1",
+        "29/7",
+        "1",
+        "8/7",
+        "1/7",
+        "0"
+      ],
+      "proof": {
+        "D_to_p": "3",
+        "E_output": "7",
+        "congruence": "11",
+        "four": "4"
+      }
+    },
+    {
+      "bound": "29/7",
+      "case": "four=3/4,three=3/4",
+      "combinations": 79,
+      "point": [
+        "1",
+        "29/7",
+        "1",
+        "8/7",
+        "1/7",
+        "0"
+      ],
+      "proof": {
+        "D_to_p": "3",
+        "E_output": "7",
+        "congruence": "11",
+        "four": "4"
+      }
+    },
+    {
+      "bound": "29/7",
+      "case": "four=3/4,three=1",
+      "combinations": 50,
+      "point": [
+        "1",
+        "29/7",
+        "1",
+        "8/7",
+        "1/7",
+        "0"
+      ],
+      "proof": {
+        "D_to_p": "3",
+        "E_output": "7",
+        "congruence": "11",
+        "four": "4"
+      }
+    },
+    {
+      "bound": "4",
+      "case": "four=1,three=0",
+      "combinations": 55,
+      "point": [
+        "1",
+        "4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "Euler": "1",
+        "congruence": "1",
+        "f_to_D": "1"
+      }
+    },
+    {
+      "bound": "4",
+      "case": "four=1,three=1/4",
+      "combinations": 72,
+      "point": [
+        "1",
+        "4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "Euler": "1",
+        "congruence": "1",
+        "f_to_D": "1"
+      }
+    },
+    {
+      "bound": "4",
+      "case": "four=1,three=1/2",
+      "combinations": 66,
+      "point": [
+        "1",
+        "4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "Euler": "1",
+        "congruence": "1",
+        "f_to_D": "1"
+      }
+    },
+    {
+      "bound": "4",
+      "case": "four=1,three=3/4",
+      "combinations": 72,
+      "point": [
+        "1",
+        "4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "Euler": "1",
+        "congruence": "1",
+        "f_to_D": "1"
+      }
+    },
+    {
+      "bound": "4",
+      "case": "four=1,three=1",
+      "combinations": 45,
+      "point": [
+        "1",
+        "4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "Euler": "1",
+        "congruence": "1",
+        "f_to_D": "1"
+      }
+    },
+    {
+      "bound": "5",
+      "case": "short=0",
+      "combinations": 32,
+      "point": [
+        "1",
+        "5",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "E_output": "1",
+        "Euler": "1",
+        "congruence": "1",
+        "short": "1",
+        "supplier": "1"
+      }
+    },
+    {
+      "bound": "19/4",
+      "case": "short=1/4",
+      "combinations": 34,
+      "point": [
+        "1",
+        "19/4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "E_output": "4",
+        "Euler": "3",
+        "congruence": "4",
+        "short": "4",
+        "supplier": "3"
+      }
+    },
+    {
+      "bound": "9/2",
+      "case": "short=1/2",
+      "combinations": 34,
+      "point": [
+        "1",
+        "9/2",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "E_output": "2",
+        "Euler": "1",
+        "congruence": "2",
+        "short": "2",
+        "supplier": "1"
+      }
+    },
+    {
+      "bound": "17/4",
+      "case": "short=3/4",
+      "combinations": 34,
+      "point": [
+        "1",
+        "17/4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "E_output": "4",
+        "Euler": "1",
+        "congruence": "4",
+        "short": "4",
+        "supplier": "1"
+      }
+    },
+    {
+      "bound": "4",
+      "case": "short=1",
+      "combinations": 25,
+      "point": [
+        "1",
+        "4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "E_output": "1",
+        "congruence": "1",
+        "short": "1"
+      }
+    },
+    {
+      "bound": "4",
+      "case": "rad=0",
+      "combinations": 41,
+      "point": [
+        "1",
+        "4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "Euler": "1",
+        "congruence": "1",
+        "f_to_D": "1"
+      }
+    },
+    {
+      "bound": "4",
+      "case": "rad=1/12",
+      "combinations": 41,
+      "point": [
+        "1",
+        "4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "Euler": "1",
+        "congruence": "1",
+        "f_to_D": "1"
+      }
+    },
+    {
+      "bound": "4",
+      "case": "rad=1/6",
+      "combinations": 41,
+      "point": [
+        "1",
+        "4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "Euler": "1",
+        "congruence": "1",
+        "f_to_D": "1"
+      }
+    },
+    {
+      "bound": "4",
+      "case": "rad=1/4",
+      "combinations": 41,
+      "point": [
+        "1",
+        "4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "Euler": "1",
+        "congruence": "1",
+        "f_to_D": "1"
+      }
+    },
+    {
+      "bound": "4",
+      "case": "rad=1/3",
+      "combinations": 41,
+      "point": [
+        "1",
+        "4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "Euler": "1",
+        "congruence": "1",
+        "f_to_D": "1"
+      }
+    },
+    {
+      "bound": "4",
+      "case": "rad=5/12",
+      "combinations": 41,
+      "point": [
+        "1",
+        "4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "Euler": "1",
+        "congruence": "1",
+        "f_to_D": "1"
+      }
+    },
+    {
+      "bound": "4",
+      "case": "rad=1/2",
+      "combinations": 41,
+      "point": [
+        "1",
+        "4",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "proof": {
+        "Euler": "1",
+        "congruence": "1",
+        "f_to_D": "1"
+      }
+    },
+    {
+      "bound": "49/12",
+      "case": "rad=7/12",
+      "combinations": 41,
+      "point": [
+        "1",
+        "49/12",
+        "1",
+        "13/12",
+        "1/12",
+        "0"
+      ],
+      "proof": {
+        "D_to_p": "6",
+        "E_output": "6",
+        "Euler": "6",
+        "congruence": "18",
+        "rad_J": "6"
+      }
+    },
+    {
+      "bound": "25/6",
+      "case": "rad=2/3",
+      "combinations": 41,
+      "point": [
+        "1",
+        "25/6",
+        "1",
+        "7/6",
+        "1/6",
+        "0"
+      ],
+      "proof": {
+        "D_to_p": "3",
+        "E_output": "3",
+        "Euler": "3",
+        "congruence": "9",
+        "rad_J": "3"
+      }
+    },
+    {
+      "bound": "17/4",
+      "case": "rad=3/4",
+      "combinations": 41,
+      "point": [
+        "1",
+        "17/4",
+        "1",
+        "5/4",
+        "1/4",
+        "0"
+      ],
+      "proof": {
+        "D_to_p": "2",
+        "E_output": "2",
+        "Euler": "2",
+        "congruence": "6",
+        "rad_J": "2"
+      }
+    },
+    {
+      "bound": "13/3",
+      "case": "rad=5/6",
+      "combinations": 41,
+      "point": [
+        "1",
+        "13/3",
+        "1",
+        "4/3",
+        "1/3",
+        "0"
+      ],
+      "proof": {
+        "Euler": "3",
+        "congruence": "2",
+        "rad_J": "1",
+        "rad_b": "2"
+      }
+    },
+    {
+      "bound": "9/2",
+      "case": "rad=11/12",
+      "combinations": 41,
+      "point": [
+        "1",
+        "9/2",
+        "1",
+        "4/3",
+        "1/3",
+        "0"
+      ],
+      "proof": {
+        "Euler": "2",
+        "congruence": "4/3",
+        "rad_J": "2/3",
+        "rad_b": "4/3"
+      }
+    },
+    {
+      "bound": "14/3",
+      "case": "rad=1",
+      "combinations": 37,
+      "point": [
+        "1",
+        "14/3",
+        "1",
+        "4/3",
+        "1/3",
+        "0"
+      ],
+      "proof": {
+        "Euler": "3",
+        "congruence": "2",
+        "rad_J": "1",
+        "rad_b": "2"
+      }
+    }
+  ],
+  "training": [
+    [
+      130,
+      [
+        "logQ",
+        "z",
+        "logJ",
+        "X"
+      ]
+    ],
+    [
+      137,
+      [
+        "logQ",
+        "logJ",
+        "z",
+        "X"
+      ]
+    ],
+    [
+      148,
+      [
+        "logQ",
+        "z",
+        "X",
+        "logJ"
+      ]
+    ],
+    [
+      165,
+      [
+        "logQ",
+        "X",
+        "z",
+        "logJ"
+      ]
+    ],
+    [
+      195,
+      [
+        "logQ",
+        "logJ",
+        "X",
+        "z"
+      ]
+    ],
+    [
+      217,
+      [
+        "logQ",
+        "X",
+        "logJ",
+        "z"
+      ]
+    ],
+    [
+      244,
+      [
+        "logJ",
+        "logQ",
+        "z",
+        "X"
+      ]
+    ],
+    [
+      265,
+      [
+        "X",
+        "logQ",
+        "z",
+        "logJ"
+      ]
+    ],
+    [
+      271,
+      [
+        "z",
+        "logQ",
+        "logJ",
+        "X"
+      ]
+    ],
+    [
+      282,
+      [
+        "z",
+        "logQ",
+        "X",
+        "logJ"
+      ]
+    ],
+    [
+      315,
+      [
+        "logJ",
+        "logQ",
+        "X",
+        "z"
+      ]
+    ],
+    [
+      327,
+      [
+        "X",
+        "logQ",
+        "logJ",
+        "z"
+      ]
+    ],
+    [
+      416,
+      [
+        "logJ",
+        "X",
+        "logQ",
+        "z"
+      ]
+    ],
+    [
+      419,
+      [
+        "X",
+        "logJ",
+        "logQ",
+        "z"
+      ]
+    ],
+    [
+      511,
+      [
+        "logJ",
+        "X",
+        "z",
+        "logQ"
+      ]
+    ],
+    [
+      539,
+      [
+        "z",
+        "logJ",
+        "logQ",
+        "X"
+      ]
+    ],
+    [
+      539,
+      [
+        "logJ",
+        "z",
+        "logQ",
+        "X"
+      ]
+    ],
+    [
+      592,
+      [
+        "X",
+        "logJ",
+        "z",
+        "logQ"
+      ]
+    ],
+    [
+      777,
+      [
+        "X",
+        "z",
+        "logQ",
+        "logJ"
+      ]
+    ],
+    [
+      826,
+      [
+        "z",
+        "logJ",
+        "X",
+        "logQ"
+      ]
+    ],
+    [
+      826,
+      [
+        "logJ",
+        "z",
+        "X",
+        "logQ"
+      ]
+    ],
+    [
+      905,
+      [
+        "z",
+        "X",
+        "logQ",
+        "logJ"
+      ]
+    ],
+    [
+      947,
+      [
+        "X",
+        "z",
+        "logJ",
+        "logQ"
+      ]
+    ],
+    [
+      1233,
+      [
+        "z",
+        "X",
+        "logJ",
+        "logQ"
+      ]
+    ]
+  ]
+}

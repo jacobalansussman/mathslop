@@ -1,0 +1,491 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\usepackage{amsmath,amssymb,lmodern,microtype,geometry,xcolor,fancyhdr,booktabs,longtable,array,calc,hyperref,bookmark}
+\geometry{left=0.9in,right=0.9in,top=0.93in,bottom=0.94in}
+\definecolor{ink}{HTML}{172C44}
+\definecolor{lake}{HTML}{006B65}
+\definecolor{muted}{HTML}{435D6D}
+\hypersetup{pdfauthor={Jacob Sussman},pdftitle={Stationarity in the divisor-sum graph},colorlinks=true,urlcolor=lake,linkcolor=lake}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.65pt}
+\linespread{0.96}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}JACOB SUSSMAN\quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{lake}\current}
+\fancyfoot[L]{\small\sffamily\color{muted}AI-assisted proof draft for review\quad / \quad 30 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\newcommand{\current}{ODD PERFECT NUMBERS}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\parttitle}[3]{\clearpage\renewcommand{\current}{#2}\phantomsection\pdfbookmark[1]{#3}{#1}\textsf{\color{lake}\small\bfseries #1}\par{\LARGE\sffamily\bfseries\color{ink}#3\par}\vspace{4pt}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\parttitle{I}{INFINITE SYSTEMS}{How rarely the infinite prime system comes back}
+\subsection*{\color{ink}\sffamily 1. A return estimate}\label{I-a-return-estimate}
+
+In the \href{https://github.com/jacobalansussman/mathslop/blob/cfe5b5e86200ba51ec1d41895a6f2c9e7360adc8/papers/odd-perfect-numbers/16-Distribution/Returns.md}{directed construction, Sections 2--5} every prime can reach every other prime. The product of abundancies can be exactly two. Nevertheless a walk tracing uniformly chosen prime copies back to their suppliers can have arbitrarily small probability of ever returning to its starting prime.
+
+Use the Euler prime \(E\), exponents \(a_x\), and kernel \[
+        P_{xy}=v_x(\sigma(y^{a_y}))/a_x.
+\] Assume the construction there, including its choice of a cutoff above \textbf{all} previously introduced primes. The following argument is conditional only on the stated construction rules. It does not require quantitative bounds for finding the primes in progressions. At stage \(i\), write \(v_i\) for the target being assigned an exponent, \(t_i\) for the fresh supplier closing the path, and \(S_i\) for the previously assigned vertex being furnished one copy. Put \(k_i\) equal to the number of copies already received by \(v_i\) before stage \(i\).
+
+\textbf{Proposed theorem.} Let \(T=t_1\) and \(q=3k_1/T\). Then \(0<q<1/4\) and the first positive return time \(\tau_E^+\) satisfies \[
+ \sum_{n\ge1}q^{-n}\Pr_E(\tau_E^+=n)\le1,
+ \qquad
+ \Pr_E(\tau_E^+<\infty)\le q^3.                                \tag{1}
+\] For the start \(13\to7\) one has \(k_1=1\), so the second bound is \(27/T^3\). The construction permits arbitrarily large \(T\). For all fixed vertices \(x,y\), \(P^n_{xy}=O_{x,y}(q^n)\). Every finite region therefore has finite expected occupation from any start. In fact with probability one the walk eventually visits only fresh suppliers \(t_j\) with strictly increasing stage indices.
+
+The estimate applies to every output of this construction with its stated start, including the alternative start with initial cutoff at least seven. It does not classify \textbf{all} countably infinite systems with the same prime equations.
+
+\subsection*{\color{ink}\sffamily 2. How small are the backward probabilities?}\label{I-how-small-are-the-backward-probabilities}
+
+Order the vertices as \(E,v_1,t_1,v_2,t_2,\ldots\). At \(E\) the next state is \(t_1\). Every step from \(v_i\) goes to an earlier supplier with total probability \[
+             b_i=\frac{k_i}{a_{v_i}}=\frac{2k_i}{t_i-3},
+\] or goes to a \(t_j\) with \(j>i\). At \(t_i\) the only earlier supplier is \(v_i\), with probability \[
+ c_i=\frac{u_i}{a_{t_i}},\qquad
+ u_i=v_{t_i}(G_{(t_i-1)/2}(v_i)),\qquad G_n(v)=\frac{v^n-1}{v-1}.
+\] Every other step from \(t_i\) goes to a \(t_j\) with \(j>i\). Indeed every remaining deficit is supplied one copy at a time by a later \(t_j\). Since \(v_i<t_i\), we have \(1\le u_i<t_i/2\). The construction takes \(a_{t_i}=d_i e_i-1\) with \(d_i\ge3\) and \(e_i>t_i^{d_i}\), so \[
+                        c_i<1/(6t_i^2).                            \tag{2}
+\] We have \(T\ge27\) because \(4v_1\) divides \(T+1\) and \(v_1\ge7\). Also \(k_1\le\log T/\log7\) by the Euler output. Hence \(q\le 3\log T/(T\log7)<1/4\), and \(b_1\le3q/4\).
+
+Here is the estimate for later \(v_i\). Denote the integer cutoff at stage \(i\) by \(M\) (round down if necessary). Some output prime from \(G_{e_j}(t_j^{d_j})\) exceeds \(e_j\) for every \(j<i\). It is already on the list even if still waiting for an exponent. Therefore \[
+                M>e_{i-1}>t_{i-1}^3\ge 27^3\quad(i\ge2).          \tag{3}
+\] At its birth \(v_i\) was supplied by at most two rows at one stage \(j<i\), or by the initial Euler row. In the former case their log outputs total less than \[
+       \tfrac12 t_j\log v_j+d_je_j\log t_j <2M\log M
+\] since \(d_j\log t_j<\log e_j\). In either case \(k_i<2M\log M\).
+
+The congruence conditions for the supplier force \[
+                \log t_i\ge M/(10\log M),\qquad t_i>M^{10}.
+                                                                    \tag{4}
+\] To check this, let \(\theta(M)=\sum_{p\le M}\log p\) over primes. The central binomial coefficient \(\binom M{\lfloor M/2\rfloor}\) divides \(\operatorname{lcm}(1,\ldots,M)\) since each prime power contributes at most one in the factorial valuation formula. Thus \[
+       \theta(M)\ge M\log2-\log(M+1)-\sqrt M\log M\ge M/2
+       \qquad(M\ge10^4).
+\] The subtracted square-root term bounds all contributions from powers beyond the first. Every prime up to \(M\) divides \((t_i+1)G_{d_i}(t_i)\). If \(d_i\le4\log M\) the log of this product is at most \((d_i+2)\log t_i\) and proves the first bound. Otherwise the prescribed primes, all \(1\bmod d_i\), contribute at most \((M/d_i)\log M<M/4\). All other primes divide \(t_i+1\), again sufficient. For the second bound use \(M>100(\log M)^2\) at \(M\ge10^4\).
+
+Consequently \(b_i\le M^{-4}\) for \(i\ge2\). By (3) we have \(M>T^{3^{i-1}}\), so \(b_i\le T^{-2i}\). All of this is independent of the number of tuning primes added at any one stage.
+
+\subsection*{\color{ink}\sffamily 3. A contracting weight and its finite counterpart}\label{I-a-contracting-weight-and-its-finite-counterpart}
+
+Put \[
+            f(E)=1,\qquad f(v_i)=q^{2i-2},\qquad f(t_i)=q^{2i-1}.
+\] At \(E\) we have \((Pf)(E)=q\). At \(t_i\) the ratio \((Pf)(t_i)/f(t_i)\) is at most \(c_i/q+q^2\le q/54+q^2<q\). At \(v_i\) that ratio is at most \(b_i/q^{2i-2}+q^3\). For \(i=1\) this is at most \(3q/4+q^3<q\). For \(i\ge2\) use \(b_i\le T^{-2i}\) and \(q\ge3/T\) to get at most \(q^2+q^3<q\). Hence
+
+\[
+                           Pf\le qf.                               \tag{5}
+\]
+
+By induction \(P^n_{xy}\le q^n f(x)/f(y)\). Starting at \(E\), stop \(q^{-n}f(X_n)\) at the first return or at time \(m\), whichever comes first. Its expectation is at most one by repeated conditional expectation using (5). Discard paths without a return by \(m\) and let \(m\) grow. The first possible return requires at least three steps, since \(E\to t_1\) and \(t_1\) cannot step to \(E\). This proves (1).
+
+For the final path assertion, from any vertex, the event that the next step and all subsequent steps go strictly forward in the given order has probability uniformly bounded below by \[
+       (1-\sup_i b_i)\prod_{i\ge1}(1-c_i)>0 .
+\] After the first forward step one is at a fresh supplier and the future indices increase until a backward step. The bound follows by finite induction and passage to a limit, using (2) and distinctness of \(t_i\). Restart after each backward step. The probability of at least \(m\) backward steps is bounded by a geometric sequence, proving the assertion.
+
+\textbf{An arithmetic weight.} The simpler function \(g(x)=1/x\) on the actual primes satisfies \[
+                         Pg\le(E/T)g .                             \tag{5a}
+\] Equality holds at \(E\). To check the other vertices, every forward step from a vertex assigned at stage \(i\) lands beyond \(t_i^3\), contributing at most \(1/t_i^2\) to \(Pg/g\). The backward contribution at \(t_i\) is \(c_i t_i/v_i<1/(6t_i)\). At \(v_i\) for \(i\ge2\) it is at most \(M b_i\le M^{-3}<T^{-9}\). At \(v_1\) it equals \(b_1v_1/E\le(E+1)/(E(T-3))\) since \(k_1v_1\le v_1^{k_1}\le(E+1)/2\). These suffice because \(E\ge13\), \(T\ge27\). The ratio \(E/T\) is below one for the construction. For a finite odd perfect number the largest prime would instead have to give \(Pg/g>1\) there, because it can only be supplied by smaller primes.
+
+\textbf{A finite test.} For any finite stochastic matrix and any strictly positive function on its states, (5) with \(q<1\) is impossible at a state of minimum weight. In an odd perfect candidate it would suffice to build such a weight \textbf{on all vertices}. The two queues give one on the infinite model by guaranteeing fresh suppliers indefinitely. That availability cannot simply be assumed in a finite graph.
+
+For a finite inspection set \(A\) containing \(E\), let \(K=P_{A,A}\) keep the actual transition probabilities, allowing missing row mass. Then \(K f\le q f\) on \(A\), and the probability from \(E\) of returning before exiting \(A\) is at most \(q^3\). The same bound applies to \textbf{any} finite stochastic extension preserving the block \(K\). If such an extension is irreducible with stationary probability \(\pi\), then \[
+        \sum_{x\in A}\pi_x\left(1-\sum_{y\in A}K_{xy}\right)
+                           \ge (1-q^3)\pi_E.                       \tag{6}
+\] Indeed between visits to \(E\) an exit occurs with probability at least \(1-q^3\). Equivalently in a stationary trajectory, every visit followed by an exit before the next visit can be assigned a distinct exit. Over \(n\) steps at most one assigned exit is still pending at the end. Divide expectations by \(n\) and let \(n\) grow. This describes a mandatory boundary cost even if the uninspected part is chosen freely.
+
+\textbf{Location of the compensating flow.} Suppose more specifically that a finite odd perfect candidate contains every assigned prime power through stage \(i\) as an exact component. Let \(A_i\) denote these assigned prime bases. The block \(K_i=P_{A_i,A_i}\) is fixed. Write \(P'\) for the candidate walk and \(\pi\) for its stationary probability. Any transition from outside \(A_i\) to \(y\in A_i\) requires an odd factor outside \(A_i\) in \(\sigma(y^{a_y})\). Write \(B_i\) for the vertices \(y\) with this property, and define \(b(i)\) by \(q^{b(i)}=\max_{y\in B_i}f(y)\). Then \[
+ (1-q)\sum_{x\in A_i}\pi_x f(x)
+ \le\sum_{x\notin A_i,y\in B_i}\pi_xP'_{xy}f(y)
+ \le q^{b(i)}\pi(A_i^c).                                       \tag{6a}
+\] The first inequality follows by expanding stationarity and using \(K_i f\le qf\). The set \(B_i\) is nonempty by the fresh output of \(t_i\), and \(b(i)\to\infty\) because every fixed assigned vertex eventually has all its outputs assigned. Thus in any sequence of such hypothetical finite completions stationary mass must vanish on every fixed earlier prefix, irrespective of the new exponents. The result allows this escape. It does not prove existence or impossibility of the completions.
+
+\subsection*{\color{ink}\sffamily 4. What happens if missing copies are given self-loops?}\label{I-what-happens-if-missing-copies-are-given-self-loops}
+
+Take the assigned vertices through stage \(i\) and the restriction \(K_i\) of \(P\). Put all missing row mass on the diagonal, as in Section 6 of the directed construction, giving a finite irreducible stochastic matrix. Let \(\pi^{(i)}\) be its stationary probability. These artificial loops have a striking effect. With \(t=t_i\), we have
+
+\[
+ \pi^{(i)}_t\longrightarrow1,\qquad
+ 1-\pi^{(i)}_t\sim\pi^{(i)}_{v_i},\qquad
+ \frac{\pi^{(i)}_{v_i}}{\pi^{(i)}_t}
+     =\frac{a_{v_i}u_i}{a_{t_i}k_i}<\frac1{12t}.                 \tag{7}
+\]
+
+Write \(R_{xy}=v_x(\sigma(y^{a_y}))\) on the assigned set, \(m_x=\sum_yR_{xy}\) and \(r_x=\pi^{(i)}_x/a_x\). After the self-loops cancel, stationarity reads \[
+                          m_x r_x=\sum_y R_{yx}r_y .
+\] At the two newest vertices, the only assigned output of \(t\) goes to \(S_i\) with multiplicity one, and the only assigned output of \(v_i\) goes to \(t\) with multiplicity \(u_i\). Thus \(u_i r_t=r_{S_i}=k_i r_{v_i}\), giving the ratio and its bound by (2).
+
+Consider the old assigned vertices only. Their previous directed graph was strongly connected. For each such \(x\) follow a simple \textbf{delivery} path from \(S_i\) to \(x\). At a step \(y\to z\), \(r_z\le m_y r_y\le a_y r_y\). Therefore every old \(r_x\) is at most \(r_{S_i}\) times the product of the old exponents. Each old exponent is \(\le M^2\) by the construction, and there are \(2i-1\) old vertices. From (3), \(i=O(1+\log\log M)\). By (4), \[
+       \sum_{x\ {\rm old}}\pi^{(i)}_x
+             \le r_{S_i}\exp(O(i\log M))=r_{S_i} t^{o(1)}.
+\] On the other hand \(\pi^{(i)}_{v_i}=r_{S_i}a_{v_i}/k_i=r_{S_i}t^{1-o(1)}\) because \(k_i\le 2M\log M\). This proves (7). An actual prime never supplies itself. Such concentration is a consequence of this specific way of completing a partial graph.
+
+\subsection*{\color{ink}\sffamily 5. Conditioning on the copies already supplied}\label{I-conditioning-on-the-copies-already-supplied}
+
+A different completion rescales each row to sum to one, leaving the diagonal zero. Put \(s_x=\sum_y(K_i)_{xy}>0\) and \(Q_{xy}=(K_i)_{xy}/s_x\) with stationary probability \(\mu^{(i)}\). In this case \[
+                \sum_x\mu^{(i)}_x\log(1/s_x)\longrightarrow\infty. \tag{8}
+\] Thus the discrepancy is still visible in a stationary average. This conclusion concerns the mean logarithm, with no claim that most of the individual fractions tend to zero.
+
+First \(\mu^{(i)}_x\to0\) for every fixed \(x\). Otherwise a diagonal limit would be a nonzero measure of mass at most one. Each column has only finitely many possible entries, from the prime divisors of a single fixed output. Each corresponding row eventually has full mass. Stationarity would pass to the limit. Normalization then contradicts (5) by summing against the bounded positive \(f\).
+
+For arbitrary \(L>0\), define \(g\) by the formula for \(f\) with \(q\) replaced by \(w=e^{-2L}\). The estimates in Section 2 give \(b_i/w^{2i-2}\to0\) and \(c_i/w\to0\) by \(b_i\le T^{-4\cdot3^{i-1}}\) for \(i\ge2\). Thus \(Pg/g\le e^{-L}\) off a finite set. On that finite set this ratio has a fixed finite upper bound. Jensen's inequality and stationarity give \[
+  \sum_x\mu^{(i)}_x\log s_x
+     \le\sum_x\mu^{(i)}_x\log\frac{(K_i g)_x}{g_x}
+     \le\sum_x\mu^{(i)}_x\log\frac{(P g)_x}{g_x}.
+\] Indeed the average of \(\sum_yQ_{xy}(\log g_y-\log g_x)\) is zero. The last sum has upper limit at most \(-L\) by the pointwise escape just proved. Since \(L\) was arbitrary, (8) follows.
+
+\subsection*{\color{ink}\sffamily 6. Scope and controls}\label{I-scope-and-controls}
+
+The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/17-Stationarity/infinite/check.py}{checker} tests the arithmetic of the initial lift, the conditional-expectation bound, the boundary inequality and the newest-pair ratio on finite controls. Synthetic kernels are identified in the code. These checks do not establish the infinite prime construction, the analytic inputs for it, or the asymptotic assertions. No contradiction for a finite odd perfect number is claimed.
+\parttitle{II}{INTEGER WEIGHTS}{An escape rule for two stationary weights}
+An odd perfect number would assign a positive integer weight to every prime in its support. Pick the least prime of weight \(m\) and, if it exists, the least prime of weight \(2m\). \textbf{At least one of these primes must send an odd factor outside those two weight classes.} There is no restriction on the weights, primes or exponents elsewhere.
+
+In particular the largest primitive weight is at least three. The local conclusion can still eliminate a configuration when the largest weight is arbitrarily large. The proof uses the narrow interval between a prime power and its divisor sum twice, with a parity constraint each time. It includes the exceptional identity \(\sigma(3^4)=11^2\).
+
+\subsection*{\color{ink}\sffamily 1. Integer weights and a maximum principle}\label{II-integer-weights-and-a-maximum-principle}
+
+Suppose \(N=\prod_{p\in S} p^{a_p}\) is odd and \(\sigma(N)=2N\). Write
+
+\[
+G_p=1+p+\cdots+p^{a_p},\qquad M_{pq}=v_q(G_p)\quad(q\in S).
+\]
+
+Every odd prime dividing any \(G_p\) belongs to \(S\). Call such a prime a target of \(p\), counted with multiplicity. We have \(M_{pp}=0\) and \(\sum_p M_{pq}=a_q\). Exactly one prime \(E\) has an odd exponent, since \(G_p\) is even precisely for odd \(a_p\) and the total valuation at two is one. Thus \(G_E\) contains a single factor two. All other primes are called ordinary.
+
+The directed graph from sources to targets is strongly connected. Indeed a sink component \(C\) satisfies
+
+\[
+1<\prod_{p\in C}\frac{G_p}{p^{a_p}}
+= 2^{\mathbf{1}_{E\in C}}\prod_{q\in C}q^{-\sum_{p\notin C}M_{pq}}.
+\]
+
+It contains \(E\) and has no incoming edge, since each odd prime is at least three. Every component of a finite directed graph reaches a sink, so \(C=S\).
+
+Use the reverse walk \(P_{qp}=M_{pq}/a_q\). Its stationary law is \(\pi_p=a_p w_p/\sum_r a_r w_r\) where the unique primitive positive integer vector \(w\) satisfies
+
+\[
+\sum_q M_{pq} w_q=a_p w_p. \tag{1}
+\]
+
+For an exact construction let \(L=\operatorname{diag}(a)-M^{\mathsf T}\) and \(T_p\) be its principal cofactor at \(p\). Expand that minor by multilinearity in the rows. Each term chooses one reverse arc from each \(q\ne p\) with multiplicity, contributing the row \(e_q-e_r\) for a chosen arc \(q\to r\), with column \(p\) removed. A cycle gives dependent rows. Otherwise all vertices reach \(p\) and ordering by distance to \(p\) gives a triangular matrix with determinant one. Hence \(T_p\) counts trees directed toward \(p\) in the reverse graph and is positive. Since \(L\) has zero row sums and rank \(|S|-1\), each column of its adjugate is constant. The adjugate identity gives \(T^{\mathsf T} L=0\), proving (1) for \(w_p=T_p/\gcd_r T_r\) and uniqueness up to scale.
+
+Define the height \(x_p=p^{1/w_p}\). Heights are distinct by unique factorization. At any ordinary \(p\),
+
+\[
+\prod_q x_q^{M_{pq}w_q}=G_p>p^{a_p}=x_p^{a_p w_p}.
+\]
+
+By (1) some target has larger height. Thus \(E\) has the maximum height. We also use, for any odd prime \(r\) and integer \(b\ge1\),
+
+\[
+I(r^b)=\frac{\sigma(r^b)}{r^b}
+<\frac{r}{r-1}<1+\frac2r. \tag{2}
+\]
+
+In particular a product of \(b\) odd blocks all at least \(r+2\) exceeds \(\sigma(r^b)\).
+
+\subsection*{\color{ink}\sffamily 2. The local theorem}\label{II-the-local-theorem}
+
+\textbf{Theorem.} Let \(m\) be any occurring weight. Write \(p\) for the least prime of weight \(m\) and \(z\) for the least prime of weight \(2m\) if it exists. Some target \(q\) of \(p\) or of \(z\) satisfies at least one of the following.
+
+\begin{itemize}
+\tightlist
+\item
+  Its weight is outside \(\{2m,m,m/2,m/4,\ldots\}\).
+\item
+  Its weight is smaller than \(m\) and \(x_q<x_p\).
+\end{itemize}
+
+Consequently some target leaves \(\{m,2m\}\). If \(p\) has the globally least height, only the first alternative is possible.
+
+\textbf{Proof.} Suppose both alternatives fail for all the indicated targets. In each of the two rows separately, we may bundle the targets of weight less than \(m\) into blocks of weight exactly \(m\). Indeed their total weight is an integer multiple of \(m\) by (1). Start at the smallest dyadic weight present and pair equal weights, carrying upward. There must be an even number at each level below \(m\) since all higher weights are multiples of twice that weight. Each such block has odd product strictly greater than \(p\), by the height hypothesis and distinctness, hence at least \(p+2\). Count individual targets of weight \(m\) as blocks too. A block of weight \(m\) therefore equals \(p\) or is at least \(p+2\), and it can equal \(p\) only as the single target \(p\).
+
+\textbf{Locating the two representatives.} If \(z\) is absent, the row at \(p\) has \(a_p\) blocks of size at least \(p+2\) since \(M_{pp}=0\). This contradicts (2), even if the row also contains a factor two. If \(z<p^2\), the row at \(z\) has an even number of weight-\(m\) blocks. Pair them arbitrarily. Each pair has product at least \(p^2\ge z+2\). Each weight-\(2m\) target is also at least \(z+2\), since \(M_{zz}=0\). There are \(a_z\) resulting blocks, contradicting (2) again. Thus \(z>p^2\), so \(x_z>x_p\) and \(p\) is ordinary.
+
+In the row at \(p\) each weight-\(2m\) target exceeds \(p^2\). Even one weight-\(m\) block would give \(I(p^{a_p})\ge 1+2/p\), which violates (2). Thus \(a_p=2k\) and all targets are individual primes of weight \(2m\), say \(p^2+h_i\) for \(1\le i\le k\), with each \(h_i\) positive and even.
+
+\textbf{First parity constraint.} Put \(s=\sum_i h_i\). From
+
+\[
+\prod_{i=1}^k(1+h_i/p^2)=I(p^{2k})
+\]
+
+we obtain
+
+\[
+p-\tfrac12 < p^2\log(1+1/p) \le p^2\log I(p^{2k})
+\le s < \frac{p^2}{p-1}=p+1+\frac1{p-1}.
+\]
+
+Here \(u-u^2/2<\log(1+u)<u\) for \(u>0\) gives the lower estimates, and keeping the linear terms in the product gives the upper estimate. Evenness forces \(s=p+1\). If \(k\ge2\), keeping the quadratic terms also gives
+
+\[
+2(p-1)\le h_1(s-h_1)\le \sum_{i<j}h_i h_j
+< p^4\left(\frac p{p-1}-1-\frac{p+1}{p^2}\right)
+=\frac{p^2}{p-1}.
+\]
+
+This fails for \(p\ge5\). At \(p=3\) the only \(k\ge2\) option has \(k=2\) and \(h_1=h_2=2\), giving \(G_3=11^2\). Then \(9<z\le11\), so \(z=11\). This prime is ordinary since \(11+1\) would divide \(G_{11}\) for odd \(a_{11}\), supplying two factors of two. For even \(a_{11}\), \(G_{11}\equiv1\pmod3\). Thus no weight-\(m\) block at \(z\) equals \(3\). Pairing such blocks gives products at least \(25\), and every other target is at least \(13\), contradicting (2).
+
+It follows that \(a_p=2\) and \(G_p=y=p^2+p+1\) is a single prime of weight \(2m\). In particular \(p^2<z\le y\).
+
+\textbf{The row at \(z\).} If \(z=E\), maximal height excludes every other weight-\(2m\) prime, so \(z=y\). Each weight-\(m\) block has product at most \(\sqrt z<p+2\), hence equals \(p\). The total demand for \(p\) in all rows is \(a_p=2\). Thus \(2a_z\le2\), forcing \(a_z=1\) and \(G_z=z+1=2p^2\). This would require \(p^2-p-2=0\), impossible for odd \(p\ge3\).
+
+So \(z\) is ordinary. Among its even number of weight-\(m\) blocks at most two equal \(p\). If those copies can each be paired with a larger block, every pair has product at least \(p(p+2)\ge z+2\), and each weight-\(2m\) target is at least \(z+2\). This contradicts (2). The only way such a pairing can fail is if the entire list of weight-\(m\) blocks is \(p,p\).
+
+\textbf{Second parity constraint.} Put \(b=a_z\), \(h=z-p^2\) and write the remaining \(b-1\) targets as \(z+d_j\) with \(d_j\ge2\) even. For \(D=\sum_j d_j\) we have
+
+\[
+\prod_{j=1}^{b-1}(1+d_j/z)=\frac z{p^2} I(z^b).
+\]
+
+The log bound \(\log(1+u)>u/(1+u)\) for \(u>0\) and the linear terms give
+
+\[
+h<z\log(z/p^2)<D
+<z\left(\frac{z^2}{p^2(z-1)}-1\right)
+=h+1+\frac{h^2+h+1+1/(z-1)}{p^2}.
+\]
+
+If \(h\le p-1\) the upper bound is less than \(h+2\). There is no even integer in this open interval. Since \(h\) is even and \(h\le p+1\), we must have \(h=p+1\).
+
+Now \(z=1+pu\) for \(u=p+1\). Since \(b\) is even,
+
+\[
+0\equiv G_z\equiv (b+1)(1+pu\,b/2)\pmod{p^2}
+\]
+
+by binomial expansion and the two copies of \(p\). The second factor is a unit modulo \(p^2\), so \(b+1\ge p^2\). This forces \(D\ge2(b-1)\ge2(p^2-2)\), while the same upper bound at \(h=p+1\) gives \(D<p+5\). The bounds contradict each other for all \(p\ge3\). This proves the theorem.
+
+\subsection*{\color{ink}\sffamily 3. Which exponents can occur at a height minimum?}\label{II-which-exponents-can-occur-at-a-height-minimum}
+
+Here is a second local restriction, independent of the two-class hypothesis. Suppose \(p\) is ordinary and \textbf{every target has greater height than \(p\)}, as at the global minimum. Reduce each target ratio \(w_q/w_p=u_q/n_q\) to lowest terms. Let \(A\) be the least common multiple of the denominators \(n_q\).
+
+\textbf{Proposition.} If \(p^{1/A}\ge p/(p-1)\), then \(a_p+1\) is a prime power \(\ell^t\). For every \(1\le j\le t\), put \(L=\ell^{j-1}\) and \(C_j=1+p^L+\cdots+p^{(\ell-1)L}\). Every prime \(q\mid C_j\) satisfies
+
+\[
+                 p^L < n_q p^{u_q}.                                  \tag{3}
+\]
+
+In particular, if all target weights are multiples of \(w_p\), the hypothesis is automatic and every target in \(C_j\) has \(w_q/w_p>L\). If all targets have the same integer ratio \(k\), then \(a_p+1\) is prime and congruent to one modulo \(k\).
+
+\textbf{Proof.} For each \(B\mid G_p\) set \(e(B)=\sum_q v_q(B)w_q/w_p\). It lies in \(A^{-1}\mathbb Z\). Each target satisfies \(q>p^{u_q/n_q}\). Applying this to \(B\) and its complement and using (1) gives
+
+\[
+         1\le B/p^{e(B)}\le I(p^{a_p})<p/(p-1).
+\]
+
+Thus whenever \(p^d\le B<p^d p/(p-1)\) for an integer \(d\), we have \(e(B)=d\). Two different points of the exponent lattice are separated by at least \(1/A\), which would scale the value by at least \(p/(p-1)\).
+
+If two distinct primes \(r,s\) divide \(a_p+1\), the geometric sums of lengths \(r,s\) both divide \(G_p\) and are coprime. Indeed a common prime would divide \(p-1\) by the two orders, and then divide both lengths. Their respective \(e\) values are \(r-1\) and \(s-1\). Their product is a divisor whose ratio to \(p\) raised to its \(e\) value is at least \((1+1/p)^2>p/(p-1)\), a contradiction.
+
+Hence \(a_p+1=\ell^t\). For \(C_j\) as above, \(e(C_j)=(\ell-1)L\). If \(q\mid C_j\), odd parity and the height inequality give
+
+\[
+1+2/p^{u_q}\le q^{n_q}/p^{u_q}
+\le \left(C_j/p^{(\ell-1)L}\right)^{n_q}
+< (1-p^{-L})^{-n_q}.
+\]
+
+If \(p^L\ge n_q p^{u_q}\), Bernoulli's inequality gives \((1-p^{-L})^{n_q}\ge1-n_q p^{-L}\ge1-p^{-u_q}\), contradicting (2) applied to the odd base \(p^{u_q}\) via \((1-p^{-u_q})^{-1}<1+2/p^{u_q}\). This proves (3). For a common integer ratio \(k\) we have \(k\mid e(C_1)=\ell-1\). A second layer would require \(k>\ell\), which is impossible.
+
+In particular, at a global height minimum of weight one, either \(a_p+1\) is prime or the weights must grow to at least \(1+\ell^{t-1}\). No other exponent patterns are possible there.
+
+\subsection*{\color{ink}\sffamily 4. Consequences and scope}\label{II-consequences-and-scope}
+
+Taking \(m\) to be the smallest weight shows \(\max_p T_p\ge3\gcd_p T_p\). More locally, every pair of occurring classes \(m,2m\) requires an outgoing edge from one of its two least primes to a third class. A single occurring class is impossible by the same argument. These necessary conditions do not exclude three or more classes or even a pair with ratio other than two.
+
+The primitive weights and height ordering are developed in \href{https://github.com/jacobalansussman/mathslop/blob/cfe5b5e86200ba51ec1d41895a6f2c9e7360adc8/papers/odd-perfect-numbers/05-Harmonic/Weights.md}{Integer weights in the prime divisor graph}. The \href{https://github.com/jacobalansussman/mathslop/blob/cfe5b5e86200ba51ec1d41895a6f2c9e7360adc8/papers/odd-perfect-numbers/05-Harmonic/Four.md}{earlier small-weight analysis} covers a restricted exponent pattern. The argument here concerns which weights can occur in two particular rows and allows unbounded exponents. It is a conditional exclusion, with no claim of priority or a solution of the odd perfect number problem.
+
+Run \texttt{python3\ -B\ check.py} in this directory for independent finite checks of the cofactor convention, the parity estimates, the small exception, the endpoint congruence and the exponent restrictions. The proof above supplies the unbounded argument.
+\clearpage\setlength{\parskip}{3.0pt}\parttitle{III}{HITTING TIMES}{How a skipped prime limits the stationary density}
+\subsection*{\color{ink}\sffamily 1. Statement}\label{III-statement}
+
+Suppose \(N\) is odd perfect. Write \(K=\omega(N)\), \(H=\log N\), \(B=\log2\), \(a_i=v_i(N)\) and \(s_i=\sigma(i^{a_i})\) for prime \(i\mid N\). There is a unique Euler prime \(E\) of odd exponent since \(v_2(\sigma(N))=1\). Other vertices are ordinary, with even exponent at least two. Use
+
+\[
+ h_i=a_i\log i,\quad P_{ij}=v_i(s_j)/a_i,\quad M_{ij}=h_i P_{ij},
+ \quad r_i=\pi_i/h_i
+\]
+
+where \(\pi\) is the stationary probability. The walk follows a demanded prime to the component supplying a uniformly chosen copy. We describe \textbf{delivery} in the opposite direction, writing \(j\) supplies \(i\). The walk is irreducible. Otherwise the product \(D\) of a proper nonempty set of components closed under suppliers satisfies \(D\mid\sigma(D)\), whereas \(1<\sigma(D)/D<2\) by strict increase of abundancy under proper divisibility.
+
+\textbf{Proposed bound.} As \(K\to\infty\),
+
+\[
+ \max\left\{\frac{\max r}{\min r},\
+        1+\frac B H\max_{i,j}\mathbb E_i\tau_j\right\}
+ \le\exp\left[\left(\frac58\log2+o(1)\right)\frac K{\log K}\right]. \tag{1}
+\]
+
+Here \(\tau_j\) is the hitting time including time zero. The \href{https://github.com/jacobalansussman/mathslop/blob/264697ae33aada51457ccb469e826350d81f2971/papers/odd-perfect-numbers/15-Circulation/CUTS.md}{previous estimate} has \(11/15\) in place of \(5/8\). The improvement comes from two sources. Opposite high multiplicities with exponents two and four admit a direct congruence obstruction. Also, a single transition skipping an intermediate prime prevents two consecutive cut inequalities from both being tight.
+
+In particular \(\min r=r_E\) since \(r_j h_j=\sum_i M_{ij}r_i\) and the column sum strictly exceeds \(h_j\) for ordinary \(j\). Thus the mean first positive return to \(E\) is between \(H/h_E\) and \((H/h_E)\) times the right hand side of (1), by \(1/\pi_E\) and \(\sum h_i r_i=1\). The estimate permits very long excursions. It does not preclude stationary probability.
+
+\subsection*{\color{ink}\sffamily 2. A common estimate for neighboring gaps}\label{III-a-common-estimate-for-neighboring-gaps}
+
+For the density estimate order the vertices by decreasing \(r\). For a particular hitting target, use instead decreasing expected times \(t_i\) to it, with \(t_K=0\) in position notation. Ties may be resolved arbitrarily. Index positions by integers below, using prime names again in the local arithmetic arguments. Put
+
+\[
+ T_i=\{1,\ldots,i\},\quad C_i=M(T_i,T_i^c),\quad
+ \delta_j=\log(s_j/j^{a_j})-B{\bf1}_{j=E}
+\]
+
+with the prime label used in \(\delta_j\). Then the row and column sums of \(M\) are \(h_j\) and \(h_j+\delta_j\). The reverse cut mass is \(C_i+\delta(T_i)\), the total positive drift is at most \(B\), and \(C_i\ge\log3\) by irreducibility.
+
+Choose an integer \(X=\lfloor K/(\log K)^5\rfloor\) and put \(L=\log X\). Define \(u_i\) by either
+
+\[
+ \frac B L u_i=\log(r_i/r_{i+1}),\qquad
+ \frac B L u_i=\log(V_{i+1}/V_i),\quad V_i=H+B(t_1-t_i)
+\]
+
+in the two respective orderings. In the first ordering stationarity gives
+
+\[
+ C_i(r_i-r_{i+1})+S_i\le B r_{i+1},
+\]
+
+where \(S_i\) is the sum over outgoing walk edges of \(M_{ab}(r_a-r_i)\) and over incoming walk edges of \(M_{ab}(r_{i+1}-r_a)\). In the second ordering, summing \(h_a(t_a-(Pt)_a)=h_a\) over \(T_i\) gives
+
+\[
+ C_i(t_i-t_{i+1})+S_i
+ =H(T_i)+\sum_{a\in T_i}\delta_a(t_a-t_i)\le V_i.
+\]
+
+Here \(S_i\) sums \(M_{ab}(t_{i+1}-t_b)\) on outgoing walk edges and \(M_{ab}(t_b-t_i)\) on incoming ones. Both versions have nonnegative slack terms. In particular \(0\le u_i\le L/C_i\).
+
+For each cut let \(w_i=\min(6,\lfloor(C_i+B)/L\rfloor)\). If \(w_i<6\), at most \(w_i\) copies of primes above \(X\) cross in \textbf{each} direction, since such a copy weighs more than \(L\). At a cut with \(w_i>0\), define
+
+\[
+ d_i=\frac1{w_i}+\frac{100}L-u_i\ge0
+\]
+
+for all sufficiently large \(K\), since \(C_i\ge w_i L-B\).
+
+\textbf{Skip inequality.} If a walk edge of mass at least \(L\) crosses both cuts \(i,i+1\) of positive labels, then
+
+\[
+                 d_i+d_{i+1}\ge\frac1{w_iw_{i+1}}.                \tag{2}
+\]
+
+Indeed one of the two cuts, say \(j\), gets a slack term involving the other cut \(k\). In the density ordering a walk edge going right gives slack on the second cut and one going left gives slack on the first. In the time ordering exchange these roles. Normalize by \(B r_{j+1}\) or \(V_j\), respectively. The main term is at least \((w_j-B/L)u_j\) by \(e^z-1\ge z\). The extra term is at least \((L/B)(1-e^{-Bu_k/L})\) in each case, by comparing adjacent ratios. Both \(u\) values are at most 2 for large \(K\), so \(w_j u_j+u_k\le1+4/L\) by \(1-e^{-z}\ge z-z^2/2\). Substituting the deficits gives (2).
+
+\subsection*{\color{ink}\sffamily 3. Cleaning the order}\label{III-cleaning-the-order}
+
+Call primes above \(X\) large. We discard \(o(K/\log K)\) cuts and work in the surviving contiguous runs.
+
+\begin{itemize}
+\tightlist
+\item
+  Discard every cut crossed by no copy of a large demanded prime in either direction. Between any two such cuts there is a small prime, since otherwise the intervening vertices would receive every copy of their demands internally. Thus there are at most \(1+X\) such cuts. Every retained \(w_i\) is positive.
+\item
+  Discard cuts adjacent to small vertices and to \(E\).
+\item
+  Discard cuts adjacent to any large vertex linked to a small vertex by an edge that crosses some cut of label below six. For each small vertex, every such connection on its left passes the closest cut of label below six on its left, and likewise on its right. At such a cut the two masses together are at most \(12L\), and each link has mass at least \(\log3\). This costs \(O(XL)\) cuts.
+\end{itemize}
+
+Inside a window bounded at both ends by labels below six, the intervening vertices are large ordinary primes and have no links to small primes. Indeed any such link has to cross one of the two bounding cuts. In particular an intervening square component has prime base \(2\bmod3\) or it would supply 3. Every prime divisor of \(G_3(p)=p^2+p+1\) for such a base is \(1\bmod3\), by the order modulo that prime. Two such squares cannot supply each other. We use \(G_n(p)=1+p+\cdots+p^{n-1}\) more generally.
+
+\subsection*{\color{ink}\sffamily 4. Two adjacent components between narrow cuts}\label{III-two-adjacent-components-between-narrow-cuts}
+
+We first prove the following mixed multiplicity exclusion for large primes \(p,q\) with \(p\equiv2\bmod3\) and even \(b\ge4\):
+
+\[
+             q^{b-2}\mid G_3(p),\qquad p^2\mid G_{b+1}(q)
+                    \quad\text{cannot hold together}.              \tag{3}
+\]
+
+Put \(m=G_{b+1}(q)/p^2\). For \(b\ge6\), modulo \(q^{b-2}\) we have \(p^3\equiv1\) and \((1-q)G_{b+1}(q)\equiv1\). Thus \(p+(q-1)m\equiv0\). But \(p<2q^{b/2}\) and \(m<4q^2\) since \(G_3(p)<2p^2\). This positive sum is below \(q^{b-2}\) for large \(q\), uniformly in \(b\).
+
+For \(b=4\) put \(r=G_3(p)/q^2\). We have \(r\ne1\) since \(p^2+p+1\) lies strictly between squares, so \(r\ge7\) by the residue condition. Hence \(p>2q\). Since \(G_5(q)\) is not a square for \(q>3\) by \href{https://journals.msp.org/mscand/article/download/659/658}{Bugeaud and Mihăilescu, Theorem NL}, \(m\ge3\). Thus \(p<3q^2/4\) for large \(q\) and \(r<p\). Now
+
+\[
+              r^2\equiv q^{-4}(1+2p)\equiv q(1+2p)\pmod{p^2}
+\]
+
+because \(q^5\equiv1\bmod p^2\). Both sides are positive and below \(p^2\) since \(p\ge2q+1\). This forces equality, hence \(q\mid 1+2p\). That is impossible since \((2p+1)^2+3=4G_3(p)\) and \(q>3\).
+
+\textbf{No pattern \(1,z,1\) for any middle label.} The two intermediate vertices receive at most two external copies in total. Two squares cannot do this. For a square \(p^2\) and a higher power \(q^b\), let \(\beta\) count the copies of \(p\) supplied by \(q\). If \(\beta=2\) we have (3). Otherwise \(q\) must receive at least \(b-\beta\) copies from \(p\), and \(p\) receives an external copy, so \(\log p<2L\). We have \(G_3(p)\ge X^4\) immediately if \(b-\beta\ge4\). If \(b=4,\beta=1\) then \(q^3\mid G_3(p)\) and \(G_3(p)\ne q^3\) by the length-three case of Theorem NL (the exceptional base 18 is even). Its remaining factor has a prime divisor above \(X\), so again \(G_3(p)\ge X^4\). Both contradict \(p<X^2\) since \(X\) is an integer.
+
+For completeness, two higher exponents cannot do this either. If each receives a strict majority internally, put \(U=p^{a+1},V=q^{b+1}\). We have \(U\mid(V-1)^2\) and \(V\mid(U-1)^2\). Replace the larger, say \(V\), by \((U-1)^2/V<U\). The replacement is inverse to \(V\) modulo \(U\), so the divisibilities persist, and its square class is unchanged. Each move strictly decreases the maximum since the two numbers are coprime and cannot tie above one. Descent to one is impossible since both initial exponents in \(U,V\) are odd. Thus one component, say \(p^4\), needs both external copies and the other \(q^b\) is fully supplied by \(p\). Now \(p^2\mid G_{b+1}(q)\) and \(q^b\mid G_5(p)\), hence \(q<p\) by size. The odd integer \(m=G_5(p)/q^b\) is congruent to \(q(p+1)\) modulo \(p^2\). This residue is even, positive and below \(p^2\), so \(m\ge p^2+q(p+1)>G_5(p)/p^2\). Hence \(q^b<p^2\), forcing \(G_{b+1}(q)=p^2\) by size. The square case of Theorem NL excludes this. This last argument is the two-vertex calculation of the previous estimate.
+
+Also \(112\) and \(211\) are impossible. Both intervening vertices would be squares, needing four external copies from a budget of three.
+
+\subsection*{\color{ink}\sffamily 5. What a narrow cut costs its neighbors}\label{III-what-a-narrow-cut-costs-its-neighbors}
+
+Here a skip across two cuts means a single edge crosses both and has mass at least \(L\). The arguments work also in reverse order of the labels. We use reversal only to detect the existence of a skip, since (2) is symmetric.
+
+\textbf{The pattern \(212\).} The two intervening vertices are squares and cannot supply one another. They need all four external delivery slots. Some large copy crosses the middle cut by Section 3. It cannot be sent from one exterior to the other as that would use a slot, so it skips across a neighboring pair of cuts. The sum of the three deficits is at least \(1/2\) by (2).
+
+\textbf{The pattern \(w,3,1,1\) for \(2\le w\le5\).} Name the three intervening primes \(q,A,p\) in that order. The last is a square base receiving one copy from each side. It also sends one copy to each side, since the cuts allow at most one per side and a single prime output would exceed \(X^2\) in a cut of label one.
+
+There is a skip across either \(w,3\) or \(3,1\). Otherwise \(A\) has only the two neighbors \(q,p\), and \(p\) exchanges one copy with \(A\). The unit cut beyond \(p\) is saturated in both directions by \(p\), so \(A\) cannot connect past it either. In particular \(A\equiv1\bmod3\), so \(A\) has exponent four since its incoming capacity is four. Thus \(A^3\mid G_n(q)\) where \(n=a_q+1\le w+4\), and \(G_5(A)=p q^u\) with \(1\le u\le3\) by size and capacity (\(p<X^2\) while \(G_5(A)>X^4\)). Reducing modulo \(A\), \(q^u\) has order three since \(p\) does. Hence \(3\mid n\) and \(q\equiv2\bmod3\) or it would supply 3. As \(G_5(A)\equiv2\bmod3\), the exponent \(u\) is even, giving \(u=2\). Now \(q\) has order three modulo \(A\), because its order is odd and its square has order three. The quotient \(G_n(q)/G_3(q)\) is congruent to \(n/3\bmod A\), nonzero since \(n\) is bounded. We obtain \(A^3\mid G_3(q)\) and \(q^2\mid G_5(A)\), contradicting (3). The skip costs at least \(1/(3w)\) in the first three deficits by (2).
+
+\textbf{The pattern \(113311\).} The two adjacent labels three can share a skip, so a separate calculation is needed. Name the five intervening primes \(x,A,Q,C,y\) in order. We show that the \textbf{middle four} deficits sum to at least \(1/6\).
+
+If a skip crosses either middle \(1,3\) or \(3,1\), (2) already gives \(1/3\). Otherwise \(x\) and \(y\) are square bases exchanging one copy each way with \(A\) and \(C\) respectively, by the preceding slot argument. This uses both directions across each bounding cut of the middle triple \(A,Q,C\). Thus this triple has no other links outside. Both \(A,C\) are \(1\bmod3\) and have exponent four. Put \(f,g\) for the multiplicities delivered from \(A\) to \(C\) and from \(C\) to \(A\), and \(u,v\) for those from \(A,C\) to \(Q\). Then
+
+\[
+ G_5(A)=x Q^u C^f,\quad G_5(C)=y Q^v A^g,\quad
+ G_{a_Q+1}(Q)=A^{3-g}C^{3-f},\quad
+ u+v=a_Q,\quad u+f\le3,\quad v+g\le3.
+\]
+
+If \(f=g=0\), there is no skip across the two threes, contradicting the preceding pattern with \(w=3\). Thus \(a_Q\) is two or four. The right side of the last geometric sum is \(1\bmod3\), forcing \(Q\equiv2\bmod3\). The first two sums now force \(u,v\) even.
+
+If \(a_Q=4\), both \(u,v\) are two and \(f,g\le1\). If \(f=0\), the order of \(Q^2\) modulo \(A\) is three by the first sum. But \(A\mid G_5(Q)\) forces that order to divide five. Likewise \(g=0\) is impossible. Now \(f=g=1\) makes \(G_5(Q)\) a square, impossible by Theorem NL.
+
+If \(a_Q=2\), exchange sides if needed to get \(u=0,v=2\), hence \(g\le1\). If \(f=3\), then \(G_3(Q)=A^{3-g}\), excluded by Theorem NL. Otherwise \(x C^f=G_5(A)>X^4\) with \(f\le2\). Thus \(x\) or \(C\) exceeds \(X^{4/3}\). A copy of \(x\) crosses the middle left unit cut and a copy of \(C\) the middle right unit cut. On at least one of these \(C_i+B\ge (4/3)L\), so \(u_i\le L/((4/3)L-B)\), costing at least \(1/4\) in its deficit for large \(L\). This proves the claim.
+
+\subsection*{\color{ink}\sffamily 6. Adding the losses}\label{III-adding-the-losses}
+
+Write the adjusted score of a position as \(s_i=1/w_i-d_i=u_i-100/L\) for this section. We prove that on each run the sum of scores is at most \(5/8\) times its length plus \(O(1)\). By Section 4 runs of ones have length at most two, and any two of them have at least two intervening nonunits. Attach the immediate flanks to each run of ones, obtaining disjoint groups. For a singleton one use the whole three-position group. Split a double one into two sides, each containing one unit and the nonunit next to it. Each such flank has label at least three. Boundary effects from groups missing a flank or one additional exterior position cost \(O(1)\) per run, since at most a bounded number of groups touch the ends.
+
+\begin{itemize}
+\tightlist
+\item
+  A singleton group has budget \(15/8\). If both flanks are two its raw score is 2 and its deficits sum to at least \(1/2\). Even reserving up to \(1/12\) of each flank's deficit for a neighboring group leaves enough. Otherwise its raw score is at most \(1+1/2+1/3<15/8\) and both flank deficits are available. A flank of at least five also frees at least \(1/12\) of raw budget beyond these deficits, even with another flank of two.
+\item
+  A double side has budget \(5/4\). With a flank of four it fits exactly before deficits. With a flank of five or six it frees respectively \(1/20\) or \(1/12\) before deficits. With a flank of \textbf{three} it still needs \(1/12\). The only positions left outside groups are nonunits, each with spare raw budget \(5/8-1/w\).
+\end{itemize}
+
+For a side needing \(1/12\), look outward one position beyond its three, of label \(w\). There are only the following possibilities.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  It meets another double side with flank three. The middle four deficits of \(113311\) pay for both sides by Section 5.
+\item
+  It meets another double side with flank four or five. For four the three-position skip bound gives \(1/12\) across the two sides. For five it gives \(1/15\), which together with \(1/20\) spare suffices. For six the spare alone suffices.
+\item
+  It meets a singleton flank. If \(w=2,3,4\), the skip bound supplies at least \(1/12\) using the requesting side and at most \(1/12\) from the singleton flank. For \(w=5,6\) use spare raw budget from the singleton. If both singleton flanks are at least five, their combined spare is at least \(15/8-1-2/5>2/12\).
+\item
+  It meets an ungrouped nonunit. That cut's spare raw budget suffices for even two requests if \(w\ge3\), and for one if \(w=2\). For two requests at \(w=2\) the skip bound on just one requesting side and this cut already gives \(1/6\) in deficits.
+\end{enumerate}
+
+Each side looks only outward, so no resource in this accounting is used twice. In particular the joint calculation for two threes spends neither of the other two unit positions of \(113311\). The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/17-Stationarity/flow/check.py}{checker} verifies the numerical cases by rational arithmetic.
+
+Finally the discarded cuts contribute \(o(K/\log K)\) to the log bound, since each contributes at most \(\log(1+B/\log3)\). The number of runs is at most one more than the number discarded. On the retained cuts add back \(100/L\) per position, multiply the score by \(B/L\) and telescope. Since \(L\sim\log K\), this proves (1) for both orderings. All estimates are uniform in the hitting target.
+
+\clearpage\subsection*{\color{ink}\sffamily 7. An independent finite-state certificate}\label{III-an-independent-finite-state-certificate}
+
+The checker also proves the word bound without the grouping argument. For each prefix, lower-bound the cumulative deficit by starting at zero and, at each position, taking the maximum of the previous bound and the bound just before each interval ending here plus its required deficit. The rules are \(1/2\) over \(212\), \(1/6\) over the middle four positions of \(113311\), and \(1/(3w)\) over the first three positions of \(w311\) or last three of \(113w\) for \(2\le w\le5\). All these lower bounds follow by induction since true deficits are nonnegative.
+
+One symbol of lookahead suffices. On appending a digit, finalize the bound increment at the preceding position, retaining the suffix needed by any still active rule and its already finalized increments. A terminal unprocessed deficit can be ignored. The transition reward is the reciprocal of the appended digit minus this new increment. The cumulative reward bounds the adjusted score above. The program constructs a nonnegative credit function \(F\) by repeated maximization and then checks
+
+\[
+                \text{reward}+F(\text{next})\le 5/8+F(\text{current})
+\]
+
+on all 435 transitions of the 77 reachable states, in integer units of \(1/360\). The initial credit is \(3/4\). Thus the bound for each retained run is \((5/8)\) times its length plus \(3/4\). This computational proof uses the same local arithmetic lemmas as the direct proof.
+
+\subsection*{\color{ink}\sffamily 8. Scope}\label{III-scope}
+
+The proof uses finite exact valuation balance, elementary congruences and the classical cases of the geometric-sum equation cited in Section 4. It makes no assumption on a bound for exponents. The numerical coefficient is an upper bound and may admit further improvement. The finite checks exercise the accounting, mixed multiplicities and transition inequalities. They are not a certification of the asymptotic theorem or a nonexistence argument.
+
+\end{document}

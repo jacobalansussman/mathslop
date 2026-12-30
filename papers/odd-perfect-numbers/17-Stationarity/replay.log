@@ -1,0 +1,26 @@
+Learned coefficient laws [(1,), (1,), (1,), (0, -1)]
+Held, frozen rules, fitted laws, perturbed rejected 290 0 290 290
+Elimination proofs and attaining relaxed points 45
+Training best and baseline work (130, ['logQ', 'z', 'logJ', 'X']) (1233, ['z', 'X', 'logJ', 'logQ'])
+Held cases, default and selected work 42 42465 2132
+Local arithmetic {'large': 1, 'order': 48500, 'ordinary_hit': 1724, 'overlap': 47, 'paths': 1042, 'repeated': 165, 'small': 987, 'valuations': 124750} {'small': (3, 4, 5, 11, 4, 121), 'large': (3, 2, 1277, 13, 318, 13)}
+Weighted intersections 280000
+Rational stationary controls 150
+Inverse congruences and polynomial coprimality 2304 180
+spacing
+Polynomial lifts, numerical root lifts 204 612
+Exponent budgets 325
+integer
+Cofactors and trees agree on 2917 digraphs, including 2026 strongly connected.
+First row, 14463 exact offset products through odd base 41. Only multiple-block case is 3^4 -> 11^2.
+Second row, 501500 exact interval checks through odd base 2001.
+Endpoint congruence and divisibility agree on 20473 prime/exponent pairs.
+Minimum-height rows, 296/749 admissible denominator tests, 23 with mixed lengths, 7 higher layers checked.
+flow
+Mixed prime pairs with exponents, one-sided hits 109740 26
+Local triples, budget controls, exact cut pairs 29 30 768
+Certificate states, edges, initial credit 77 435 3/4
+infinite
+Initial prime congruences and valuations 142
+Synthetic killed prefixes with three completions 48
+PASS. These are finite checks, not formal verification of the proof drafts.

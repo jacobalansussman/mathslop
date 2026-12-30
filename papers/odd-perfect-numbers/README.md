@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [A quarter bound for the power of 3](17-Stationarity/Quarter.pdf) · An elementary divisor-count bound and a four-step return forced near equality. [Stationary constraints](17-Stationarity/Stationarity.pdf) · [Proofs and experiments](17-Stationarity/)
 - [A stretched exponential gap below the largest-prime cube bound](05-Harmonic/CubeGap.md) · A stretched exponential saving below the cube bound without restrictions on rank or exponents.
 - [How many large prime divisors does low rank force?](05-Harmonic/TailCount.md) · Low residual rank forces many large prime divisors, regardless of how large the exponents become.
 - [Exact prime balance with directed returns](16-Distribution/Balance.pdf) · A proposed infinite, strongly connected system satisfying each prime equation and the real product. Its finite truncations remain deficient. [Rank bounds](16-Distribution/Rank.pdf) · [Proofs, adaptive search and checks](16-Distribution/)

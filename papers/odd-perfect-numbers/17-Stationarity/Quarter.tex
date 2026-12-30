@@ -1,0 +1,412 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\usepackage{amsmath,amssymb,lmodern,microtype,geometry,xcolor,fancyhdr,booktabs,longtable,array,calc,hyperref,bookmark}
+\geometry{left=0.9in,right=0.9in,top=0.93in,bottom=0.94in}
+\definecolor{ink}{HTML}{172C44}
+\definecolor{lake}{HTML}{006B65}
+\definecolor{muted}{HTML}{435D6D}
+\hypersetup{pdfauthor={Jacob Sussman},pdftitle={A quarter bound and the four-step return},colorlinks=true,urlcolor=lake,linkcolor=lake}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.65pt}
+\linespread{0.985}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}JACOB SUSSMAN\quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{lake}\current}
+\fancyfoot[L]{\small\sffamily\color{muted}AI-assisted proof draft for review\quad / \quad 30 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\newcommand{\current}{ODD PERFECT NUMBERS}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\parttitle}[3]{\clearpage\renewcommand{\current}{#2}\phantomsection\pdfbookmark[1]{#3}{#1}\textsf{\color{lake}\small\bfseries #1}\par{\LARGE\sffamily\bfseries\color{ink}#3\par}\vspace{4pt}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\parttitle{I}{SIZE AND RETURNS}{A quarter bound for the power of 3 and a four-step return}
+\subsection*{\color{ink}\sffamily 1. The proposed bound}\label{I-the-proposed-bound}
+
+Let \(N\) be odd perfect, write \(H=\log N\), and let \(f\) be a fixed odd prime with \(f-1\) a power of two. Examples include \(3,5,17,257\) and \(65537\). Put \(a=v_f(N)\), \(A=f^a\), and \(W=\log A\). We obtain
+
+\[
+                   A^4\le 64 f^2\,\tau(N)^4 N,                      \tag{1}
+\]
+
+where \(\tau(N)\) counts the positive divisors of \(N\). In particular \(W/H\le1/4+o(1)\) along any hypothetical sequence with \(N\to\infty\). The finite inequality also allows \(f\) to vary. We give a stronger local bound in the proof.
+
+The walk considered here selects one of the copies of the current prime uniformly and moves to the prime power whose divisor sum supplied that copy. Let \(\pi\) denote its stationary probability. For fixed \(f\) \textbf{with \(a\to\infty\)},
+
+\[
+         \pi_f\le W/H+o(1),\qquad \liminf \mathbb E_f\tau_f^+\ge4,    \tag{2}
+\]
+
+where \(\tau_f^+\) is the first positive return time. If \(W/H\to1/4\), the probability of first returning in exactly four steps tends to one. A thin set of long excursions could still affect the mean. In that limiting case the \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/17-Stationarity/Intermediate.md}{middle step} spreads over components whose exponents escape every fixed bound, with no single component retaining a positive share.
+
+For \(f=3\), compare \href{https://github.com/jacobalansussman/mathslop/blob/cfe5b5e86200ba51ec1d41895a6f2c9e7360adc8/papers/odd-perfect-numbers/05-Harmonic/Scales.pdf}{Scales, Proposition 12 and Theorem 7}. The earlier finite estimate gives the exponent \(1/3\) asymptotically. Its separate strict \(1/5\) result assumes a height conjecture. The calculation here uses neither that hypothesis nor a radical conjecture. These are necessary conditions. We make no priority claim.
+
+\subsection*{\color{ink}\sffamily 2. Following the supplier twice}\label{I-following-the-supplier-twice}
+
+Write \(N=\prod_i i^{a_i}\) over its prime divisors and \(s_i=G_{a_i+1}(i)\), where \(G_n(x)=1+x+\dots+x^{n-1}\). Put \(m_{ij}=v_j(s_i)\). The equation \(\prod s_i=2N\) implies \(\sum_i m_{ij}=a_j\). There is exactly one prime \(E\) with odd exponent \(\alpha\), and \(\alpha\equiv E\equiv1\bmod4\) since the total valuation at two is one. Call every other prime ordinary. The abundancy \(I(D)=\sigma(D)/D\) is at most two for divisors \(D\) of \(N\), strictly less for proper divisors, by multiplicativity and strict increase on each prime power.
+
+Set \(k=v_f(E+1)\), \(F=f^k\), \(t=a-k\), \(T=f^t\). We have
+
+\[
+                         F\mid A,\qquad T\mid \tau(N).               \tag{3}
+\]
+
+Indeed \(E+1\mid s_E\). An ordinary source \(i\ne f\) can supply \(f\) only for \(i\equiv1\bmod f\), as its order divides both \(a_i+1\) and \(f-1\). Its contribution is then \(v_f(a_i+1)\) by lifting the exponent. The Euler source has length \(\alpha+1\) with exactly one factor of two. The possible orders are one and two, giving at most \(v_f(\alpha+1)+k\) by the same calculation, also valid as an upper bound for \(E=f\). The source \(f\) contributes nothing. This proves (3). Also \(\log\tau(N)=o(H)\) elementarily. For every \(\epsilon>0\), \(b+1\le 2^b\le p^{\epsilon b}\) for all sufficiently large primes, and for each remaining prime the ratios \((b+1)p^{-\epsilon b}\) are bounded.
+
+When \(k=0\) the claim follows at once. Otherwise \(E\ne f\), \(C=(E+1)/F\) is even and \(E\ge 2F-1\ge F\). If \(\alpha\ge5\), then \(N\ge A F^5\ge A^4/T^4\). In the remaining case \(\alpha=1\) there is exactly one supplier \(p\) of \(E\), with even exponent \(b=a_p\). Write
+
+\[
+                  G_{b+1}(p)=mE,\qquad E+1=CF.
+\]
+
+If \(p=f\), reduction modulo \(F\) gives \(m\equiv-(F-1)/(f-1)\pmod F\), hence \(m>F/2\). As \(mE<2A\), we have \(F<4T\). The odd integer \(mE=s_f\) divides \(N/A\), since it is coprime to \(f\). Thus \(N>A^2\) and \(A^2<16T^4\), sufficient for (1).
+
+\subsection*{\color{ink}\sffamily 3. Limiting the short return}\label{I-limiting-the-short-return}
+
+Assume \(p\ne f\), and put \(P=p^b\), \(D=N/(AEP)\), \(B=fT\), \(g=f^{v_f(m)}\). The powers of \(p\) supplied by \(f\) and \(E\) are
+
+\[
+                J=p^\ell=p^{v_p(s_f)},\qquad Q=p^{v_p(E+1)}.
+\]
+
+Then \(g\mid T\), \(Q\mid C\) and \(JQ\mid P\) by the exact demands at \(f,p\). The useful estimate is
+
+\[
+                  Jg\le4 B(C+B)m\le 8 B^2P/F.                      \tag{4}
+\]
+
+This limits the shortcut \(f\to p\to E\to f\) in the delivery direction. The first and last deliveries need to be considered together.
+
+To prove it, note that \(f^{a+1}\equiv1\bmod J\) and
+
+\[
+            Cm f^{a+1}= B(G_{b+1}(p)+m).
+\]
+
+Since \(\ell\le b\), multiplication by \(p-1\) gives \[
+              J\mid Z=(p-1)(C-B)m+B .
+\] Also \(g\mid Z\), and \(Z\) is odd, hence nonzero. For \(p\le3B\), we obtain \(Jg\le |Z|\le 4B(C+B)m\). For \(p>3B\) and \(\ell\ge1\), use the original congruence before multiplication,
+
+\[
+                J\mid Y=(C-B)m-BG_\ell(p).
+\]
+
+Here \(Y\ne0\), since \(v_f(Cm)=v_f(g)\le t\) while \(v_f(B)=t+1\). The last term has size \(B(J-1)/(p-1)<J/2\). Therefore \(J\le2(C+B)m\), enough since \(g\le T\). For \(\ell=0\) the same size bound is immediate. Finally \(C+B\le CB\) and \(P>(2/3)mE>mCF/2\), as \(E\ge5\). This proves (4).
+
+The supplies still required from \(D\) obey \[
+              \frac{P}{JQ}\frac{T}{g}\ \mid\ \sigma(D).
+\] As \(2D\ge\sigma(D)\), \(E/C\ge F/2\), and \(FT=A\), we get
+
+\[
+ N\ \ge\ \frac{A^2P^2}{4Jg}
+ \ \ge\ \frac{A^3P}{32 f^2 T^3}
+ \ \ge\ \frac{A^4}{64 f^2 T^4}.                                    \tag{5}
+\]
+
+For the last step use \(P>F/2\). This proves (1), including \(f\) absent. For \(f=3\) one can also see that \(b\ge4\) in this branch, since \(E\equiv2\bmod3\) and primes other than 3 dividing \(G_3(p)\) are \(1\bmod3\).
+
+\subsection*{\color{ink}\sffamily 4. Relating ordinary size and stationary probability}\label{I-relating-ordinary-size-and-stationary-probability}
+
+Write \(h_i=a_i\log i\), \(b_i=\log I(i^{a_i})\), and \(L=\log2\). Let \(P_{ij}=m_{ji}/a_i\) denote the transition probabilities, distinguished by subscripts from \(P=p^b\). They form an irreducible finite chain. Otherwise there is a nonempty proper supplier-closed set, whose product of components divides its own divisor sum and has abundancy strictly between one and two.
+
+Set \(M_{ij}=h_iP_{ij}\) and \(r_i=\pi_i/h_i\). The row sums of \(M\) are \(h_i\), the column sums \(h_i+b_i-L{\bf1}_{i=E}\). Since \(h_jr_j=\sum_i M_{ij}r_i\), the minimum density is attained only at \(E\) and \(r_E\le1/H\).
+
+For a source \(j\) and any group of its recipients \(U\), there is a useful uniform estimate
+
+\[
+ \left|\sum_{i\in U}\pi_i P_{ij}
+       -r_j\sum_{i\in U}m_{ji}\log i\right|\le Lr_j.                 \tag{6}
+\]
+
+In fact for \(S=\{i:r_i>u\}\) with \(u\ge r_E\), stationarity across the cut gives \[
+ \sum_{i\in S,\,j\notin S} M_{ij}(r_i-u)
+ +\sum_{i\notin S,\,j\in S} M_{ij}(u-r_i)
+ =u\sum_{i\in S} b_i\le uL.
+\] Use \(u=r_j\) for the positive deviations into \(j\) and let \(u\) increase to \(r_j\) from below for the negative ones. When \(j=E\) there are no negative ones. This proves (6). Thus the total absolute error summed over individual recipients is at most \(2Lr_j\).
+
+For any ordinary supplier \(j\) of \(f\), the stationary flow from \(f\) to \(j\) is at most \[
+                 \pi_j\,\frac{\log(a_j+1)+L}{a_j\log j}
+\] by (6) and Section 2. The coefficient tends uniformly to zero as \(h_j\to\infty\). Summing over \(h_j>R\) gives at most the supremum of these coefficients. For fixed \(R\), the finitely many possibilities with \(h_j\le R\) supply only \(O_R(1)\) copies in total, so their flow is \(O_R(1/a)\). First let \(a\to\infty\) and then \(R\to\infty\). The flow to \(E\) is at most \(r_E(W+L)\) by (6), even if \(f=E\) where that flow is zero. Hence (2) follows from (1) and the mean return identity \(\mathbb E_f\tau_f^+=1/\pi_f\). For the identity, the expected occupation counts from \(f\) up to but excluding its first return give a finite invariant measure with mass one at \(f\). Normalize by the expected length of this excursion.
+
+More generally, along any sequence with \(a\to\infty\) and \(\pi_f\) bounded away from zero, the first step from \(f\) goes to \(E\) with probability tending to one. Thus concentration of stationary probability forces concentration of the actual suppliers.
+
+\subsection*{\color{ink}\sffamily 5. A quantitative four-step test}\label{I-a-quantitative-four-step-test}
+
+Consider a sequence for fixed \(f\) with \(\liminf W/H>1/5\). Throughout this section \(N\to\infty\). By (3), \(k>0\) eventually. The branches \(\alpha\ge5\) and \(p=f\) from Section 2 are impossible eventually. Put \[
+ z=\log E,\quad X=\log P,\quad R=\log D,\quad
+ d_q=m_{qp}\log p,\quad e_q=m_{fq}\log q\quad(q\mid D).
+\] For the last two variables \(q\) ranges over prime divisors. By (3)--(5),
+
+\[
+ \begin{aligned}
+ z&\ge W-o(H),&X&\ge z-O(1),& H&\ge3W+X-o(H),\\
+ \log J&\le X-W+o(H),& \log Q&\le z-W+o(H),& R&=H-W-z-X .
+ \end{aligned}
+\]
+
+The first two steps \(f,E,p\) occur with probability \(k/a=1-o(1)\). The probability from \(p\) of two further steps through \(D\) to \(f\) is exactly \[
+               \frac1X\sum_{q\mid D}d_q\,\frac{e_q}{h_q}.
+\] We have \(\sum d_q=X-\log J-\log Q\) by the demand at \(p\). Also \(\sum e_q=W+b_f-\log J\) since \(s_f\) is odd, coprime to \(f\), and does not supply \(E\). Each \(0\le e_q\le h_q\) and \(d_q\le h_q+b_q\). Hence \[
+ \begin{aligned}
+ \sum_{q\mid D} d_q\,\frac{e_q}{h_q}
+ &\ge X-\log J-\log Q-\sum_{q\mid D}(h_q-e_q)-L\\
+ &\ge X+W-R-2\log J-\log Q-L\\
+ &\ge 5W-H-o(H).
+ \end{aligned}
+\]
+
+This gives the explicit asymptotic tests
+
+\[
+ \Pr_f(\tau_f^+=4)\ \ge\ \frac{5W-H}{H-3W}-o(1),
+ \qquad
+ \Pr_f(\tau_f^+\le 4)\ \ge\ \frac{4W+X-H}{X}-o(1).               \tag{7}
+\]
+
+For the first use \(X\le H-3W+o(H)\). For the second also count the disjoint route \(f,E,p,f\) with probability \((k/a)(\log J)/X\), saving one \(\log J\) in the calculation. In particular \(W/H\to1/4\) forces a four-step first return with probability tending to one.
+
+The first estimate has an inverse form. An upper bound \(u+o(1)\) for the probability of a four-step first return, \(0\le u\le1\), would give \[
+                       \limsup W/H\le (1+u)/(5+3u).
+\] This follows on any subsequence with limiting ratio above \(1/5\), and below that threshold the bound already holds. For example an upper bound of \(1/2\) would give \(3/13\).
+
+\subsection*{\color{ink}\sffamily 6. Which suppliers can approach the bound?}\label{I-which-suppliers-can-approach-the-bound}
+
+\textbf{The prime \(p\) must grow already above one fifth.} Suppose instead that \(p\) is fixed along a subsequence in Section 5. Then \(\log J=o(H)\) by lifting the exponent at the fixed order of \(f\) modulo \(p\). For \(q\mid D\), put \(c=a_q\). The \(p\)-part of \(G_{c+1}(q)\) divides the \(p\)-part of \((q^{p-1}-1)(c+1)\), by lifting at the order of \(q\) modulo \(p\) when this order divides \(c+1\), and trivially otherwise.
+
+Apply \href{https://arxiv.org/abs/1708.08290}{Bugeaud, Evertse and Győry, Theorem 2.1(i)} to the separable polynomial \(x^{p-1}-1\) and the fixed set \(\{p\}\). Given \(\epsilon>0\), the log of that polynomial's \(p\)-part is at most \((1+\epsilon)\log q+O_{p,\epsilon}(1)\). Summing costs \(\log\tau(N)=o(H)\) for the lengths and \(o(H)\) for the constants since \(2^{\omega(N)}\le\tau(N)\). Each \(c\ge2\). Letting \(\epsilon\) decrease gives \(\sum d_q\le R/2+o(H)\). Thus \[
+ X\le z-W+R/2+o(H),\qquad H\ge3W+3X-z-o(H)\ge5W-o(H),
+\] a contradiction. This fixed-prime estimate is the sole use here of the cited approximation theorem. It is not needed for (1), (2) or (7).
+
+\textbf{At one quarter the number of intermediate suppliers diverges.} Suppose \(W/H\to1/4\). Then \(z,X,R=W+o(H)\), and \(\log J,\log Q=o(H)\). Consequently \[
+ \sum_{q\mid D}(h_q-e_q)=o(H),\qquad
+ \sum_{q\mid D}(h_q+b_q-d_q)=o(H).                                 \tag{8}
+\] Thus most logarithmic mass in \(D\) is both supplied by \(f\) and delivering to \(p\). In fact no fixed number of components of \(D\) can account for all but \(o(H)\) of its mass.
+
+To see this, suppose a bounded collection does. Pass to a subsequence fixing its cardinality and the limits of each \(h_q/H\) and \((\log q)/H\). Move every component of zero limiting share to the residual divisor \(D_0\), still with \(\log D_0=o(H)\). Include \(A,E,P\) among the selected components, also fixing the corresponding limits. We have finitely many selected powers \(r^c\) each with \(c\log r\ge\eta H\) for some fixed \(\eta>0\). Replace their abundancies as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(\log r=o(H)\), use \(r/(r-1)\). The error is \(r^{-c}/(r-1)\).
+\item
+  If \((\log r)/H\) has positive limit, use one. The error is at most \(1/(r-1)\).
+\end{itemize}
+
+Multiply these rational approximations by the exact \(I(D_0)\). The result differs from two by at most \(O(\exp(-\delta H))\) for some fixed \(\delta>0\), by the finite number of factors. Its denominator is at most \(D_0\) times a product of finitely many \(r-1\) with \(\log r=o(H)\), hence \(\exp(o(H))\). Yet its numerator before cancellation is odd, since \(E\) was selected and every remaining exponent is even. It cannot equal two. This contradicts the rational gap of at least the reciprocal denominator.
+
+The primes in \(D\) both supplied by \(f\) and supplying \(p\) account for all but \(o(H)\) by (8), so their number must tend to infinity, and so must \(b\) since they use at least one copy each. This also shows why the return in (7) can be hard to rule out. Its length concentrates while the number of intermediate choices has to grow. No uniform gap below one for this return probability has been proved here.
+
+\subsection*{\color{ink}\sffamily 7. A second way to beat the quarter threshold}\label{I-a-second-way-to-beat-the-quarter-threshold}
+
+Specialize to \(f=3\). Write \(V=\log\operatorname{rad}(s_f)\), the sum of the logs of the distinct primes dividing \(s_f\). In Section 5, every prime dividing \(s_f\) except possibly \(p\) occurs in \(D\) with exponent at least two. Also \(b\ge4\). Therefore \[
+ R\ge2V-2\log J,\qquad R\ge2V-X/2.
+\] The first estimate uses the fact that the \(p\)-part is \(J\), possibly one. The second uses \(\log p=X/b\). Adding one third of the first and two thirds of the second, and applying \(\log J\le X-W+o(H)\), yields \[
+ H=W+z+X+R\ \ge\ (8/3)W+2V-o(H).
+\] The first estimate by itself gives \(H\ge4W-X+2V-o(H)\). Since \(X\le H-3W+o(H)\), we also obtain \(2H\ge7W+2V-o(H)\). As \(V\le W+O(1)\), both conclusions hold asymptotically below or at \(W/H=1/5\) too. Together with (1), they yield
+
+\[
+             H\ge \max\{4W,(7/2)W+V,(8/3)W+2V\}-o(H).               \tag{9}
+\]
+
+At \(W/H\to1/4\) this forces \(V\le W/2+o(H)\). The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/17-Stationarity/spacing/README.md}{spacing argument} gives a stricter restriction at this endpoint. Write \(R_2\) for the sum of \(h_q\) over squares in \(D\). That argument gives \(R_2\le(2/3)R+o(H)\). Since \(R=W+o(H)\) and \(\log p=o(H)\), we obtain \[
+             V\le\log p+R_2/2+(R-R_2)/4
+               \le (5/12)W+o(H).                                    \tag{10}
+\]
+
+The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/17-Stationarity/Intermediate.md}{intermediate component argument} strengthens (10) to \(V=o(H)\) at this endpoint. A uniform lower bound \(V\ge\epsilon W\) for any fixed \(\epsilon>0\) along these candidates would therefore separate \(W/H\) from \(1/4\). The hypothetical bound \(V\ge W-o(H)\) would give \(3/14\) by (9). Neither lower bound for the radical is assumed or established. Ruling out these large powers alone would leave the general existence problem open.
+
+\href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/17-Stationarity/Learning.md}{Exact finite checks and coefficient search} accompany this argument.
+\parttitle{II}{SPACING}{How far apart must the suppliers of one prime be?}
+\subsection*{\color{ink}\sffamily 1. Consequence at the quarter bound}\label{II-consequence-at-the-quarter-bound}
+
+Use the notation of \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/17-Stationarity/Fermat.md}{the Fermat-prime argument}. Fix an odd prime \(f\) with \(f-1\) a power of two. Suppose along hypothetical odd perfect numbers \(N\) that \(H=\log N\to\infty\) and \(W/H\to1/4\), where \(W=\log A\) and \(A=f^{v_f(N)}\). Eventually the Euler prime \(E\) has exponent one and its sole supplier \(p\) differs from \(f\). Write \(P=p^b\), \(D=N/(AEP)\), \(R=\log D\). For \(q\mid D\) prime let \(c=a_q=v_q(N)\), \(h_q=c\log q\), and \(s_q=G_{c+1}(q)\), where \(G_d(z)=1+z+\dots+z^{d-1}\). All these \(c\) are even.
+
+For \textbf{any fixed finite set} \(S\) of positive even exponents we obtain
+
+\[
+ \liminf\frac1R\sum_{q\mid D,\ a_q\notin S}h_q
+ \ \ge\ \prod_{c\in S,\ c+1\ {\rm prime}}\frac1{c+1}. \tag{1}
+\]
+
+For example, squares carry at most \(2/3+o(1)\) of the log mass of \(D\), and squares and fourth powers together at most \(14/15+o(1)\). Every fixed ceiling on the exponents misses a positive fraction of the mass. In the four-step first return \(f,E,p,q,f\), the same fractions apply to the intermediate choice of \(q\), conditionally on this route.
+
+The key is a separate arithmetic statement. If two different bases with the same fixed exponent send almost their entire logarithmic mass to the same growing prime, the ratio of their logarithms must diverge. The proof lifts a root in a polynomial ring and uses a degree bound. It does not require a uniform estimate for a varying prime in a Diophantine approximation theorem.
+
+\subsection*{\color{ink}\sffamily 2. Spacing lemma}\label{II-spacing-lemma}
+
+Fix \(c\ge2\), \(d=c+1\). Let \(p\to\infty\) through primes. Suppose \(x<y\) are positive integers and, for \(w=x,y\), put \(u_w=v_p(G_d(w))\). Assume \(u_w>0\) and
+
+\[
+                     u_w\log p=(c+o(1))\log w.                    \tag{2}
+\]
+
+Then \(d\) is prime and \(\log y/\log x\to\infty\).
+
+\textbf{Reduction to prime length.} Both bases grow because \(p\mid G_d(w)\). If \(d=ef\) with \(e,f>1\), then \(G_d(z)=G_e(z)G_f(z^e)\). Once \(p>d\), the factors cannot both vanish modulo \(p\) since \(w^e\equiv1\) makes the second factor congruent to \(f\). Each has degree less than \(c\), contradicting (2). Here \(e,f\) are only integer factors of \(d\).
+
+\textbf{Lifting a root.} We may now take \(d\) prime, and write \(G=G_d\). Modulo \(p>d\), both bases are nonidentity \(d\)th roots of unity, so \(y\equiv x^j\pmod p\) for \(1\le j\le c\). Suppose for a contradiction that along a subsequence \(\log y/\log x\to\lambda<\infty\), fixing \(j\) on this subsequence. Set \(n=\lfloor\lambda\rfloor\ge1\). There exists a rational polynomial \(U\) depending only on \(d,j,n\) with
+
+\[
+      U\equiv z^j\pmod G,\qquad G(U)\equiv0\pmod{G^n},
+      \qquad \deg U<cn.                                          \tag{3}
+\]
+
+For an explicit choice, take the remainder modulo \(G^n\) of
+
+\[
+ z^j\sum_{s=0}^{n-1}\binom{-j/d}{s}\big((z-1)G(z)\big)^s .
+\]
+
+Indeed \(z^d=1+(z-1)G(z)\), so by the truncated binomial identity \(U^d\equiv1\pmod{G^n}\). No nontrivial \(d\)th root of unity has \(j\)th power one. Thus \(U-1\) is coprime to \(G\), giving (3).
+
+For sufficiently large \(p\) all fixed denominators are units modulo \(p\). By (3), \(G(U(x))\) vanishes modulo \(p^{n u_x}\). Since \(G\) has simple roots modulo \(p\) and \(U(x)\equiv y\pmod p\), we have
+
+\[
+                y\equiv U(x)\pmod{p^{\min(u_y,n u_x)}}.            \tag{4}
+\]
+
+In detail, the polynomial difference quotient of \(G\) at \(y,U(x)\) reduces to the nonzero derivative at \(y\) modulo \(p\). The modulus in (4) is \(x^{cn+o(1)}\) by (2). Yet \(y=x^{\lambda+o(1)}\) with \(\lambda<n+1\le cn\), and \(U(x)=O(x^{cn-1})\). Clearing the fixed denominator in (4) thus forces the exact equality \(y=U(x)\) eventually.
+
+\textbf{Degree obstruction.} The equality implies \(\deg U=\lambda=n\), since the growth exponent of a nonconstant polynomial is its degree. Differentiating \(G(U)\equiv0\pmod{G^n}\) shows \(G^{n-1}\mid G'(U)U'\). Now \(G'(U)\) is coprime to \(G\) by (3) and simplicity of its roots over the complex numbers. Hence \(G^{n-1}\mid U'\). For \(n\ge2\) this is impossible since \(c(n-1)>n-1=\deg U'\). For \(n=1\) the remainder of \(z^j\) modulo \(G\) is \(z^j\) for \(j<c\), or \(-1-z-\dots-z^{c-1}\) for \(j=c\). The only linear possibilities are \(z\) and, when \(c=2\), \(-1-z\). Neither yields \(y>x\). This proves the lemma.
+
+\textbf{Example with squares.} For \(c=2\), \(G=z^2+z+1\). At depth \(n=2\) the two lifts are
+
+\[
+      V=z+(2z+1)G/3,\qquad -1-V,\qquad
+      G(V)=G^2(4G+9)/9 .
+\]
+
+The positive lift already has degree three. To produce a pair with limiting log ratio in \([2,3)\) the degree would have to be two. At greater depths the derivative argument applies unchanged.
+
+\subsection*{\color{ink}\sffamily 3. Concentration within an exponent}\label{II-concentration-within-an-exponent}
+
+At the assumed limit \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/17-Stationarity/Fermat.md}{Sections 5--6 of the parent argument} give
+
+\[
+ \log E,\log P,R=W+o(H),\qquad p,b\to\infty,\quad \log p=o(H),
+\]
+
+where the first relation holds for each of the three quantities. Write \(d_q=v_p(s_q)\log p\), \(e_q=v_q(\sigma(A))\log q\) and \(b_q=\log(s_q/q^{a_q})\). We have
+
+\[
+  \sum_{q\mid D}(h_q+b_q-d_q)=o(R),\qquad
+  \sum_{q\mid D}(h_q-e_q)=o(R),\qquad \sum_{q\mid D}b_q\le\log2.       \tag{5}
+\]
+
+Call a prime good if \(h_q+b_q-d_q\le\epsilon h_q\) where \(\epsilon\to0\) slowly enough that the total log mass of all other primes is \(o(R)\). For instance take the square root of the first sum divided by \(R\) plus \(1/R\) inside the root. This works by nonnegativity. Good primes supply \(p\). In each fixed class \(a_q=c\), good primes grow uniformly since \(s_q\ge p\). They satisfy (2) uniformly.
+
+For composite \(c+1\) the good class is eventually empty by the factorization argument, even with only one base. For prime \(c+1\), list all good bases of exponent \(c\) in order of decreasing logarithm. The largest ratio of a subsequent logarithm to the preceding one tends to zero, taking this ratio to be zero for lists of length at most one. Otherwise a pair on a subsequence contradicts the spacing lemma. The geometric series bound shows that \textbf{one component per fixed exponent suffices up to \(o(R)\) log mass}, since the largest term is at most \(R\). This applies to all exponents of \(S\) simultaneously.
+
+\subsection*{\color{ink}\sffamily 4. A gap from the exact abundancy}\label{II-a-gap-from-the-exact-abundancy}
+
+For each nonempty good class from \(S\), retain the largest base. Write the resulting list in decreasing order \(q_1>\dots>q_m\), with \(c_i=a_{q_i}\). For \(0\le j\le m\) put
+
+\[
+         D_j=D/\prod_{i=1}^j q_i^{c_i},\qquad R_j=\log D_j.
+\]
+
+For \(j\ge1\) approximate the exact abundancy \(2\) by
+
+\[
+          \frac f{f-1}\frac p{p-1}\frac{\sigma(D_j)}{D_j}.
+\]
+
+This replaces the abundancies of \(A,P\) by their geometric limits and those of \(E,q_1^{c_1},\ldots,q_j^{c_j}\) by one. Its numerator is odd before reduction since \(D_j\) is an odd square. Consequently the error is at least \(1/((f-1)(p-1)D_j)\). The error is at most
+
+\[
+          O_S(A^{-1}+P^{-1}+E^{-1}+q_j^{-1})=O_S(q_j^{-1}),
+\]
+
+using the finite number of replacements, bounded abundancies and \(\log q_j\le R/2\). Thus \(\log q_j\le R_j+o(R)\) uniformly in the list. It follows that
+
+\[
+       R_{j-1}=R_j+c_j\log q_j\le(c_j+1)R_j+o(R).
+\]
+
+Iterating from \(R_0=R\) and using the concentration conclusion proves (1). Omitting an empty good class can only increase the lower bound.
+
+Finally the unnormalized weights of the path \(p,q,f\) are \(d_q e_q/(h_q\log P)\). By (5), \(\sum |d_q-h_q|=o(R)\) and \(0\le e_q\le h_q\). Therefore \(\sum |d_q e_q/h_q-h_q|=o(R)\). This proves the probability statement by normalization.
+
+\subsection*{\color{ink}\sffamily 5. Scope and checks}\label{II-scope-and-checks}
+
+The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/17-Stationarity/spacing/check.py}{checker} tests the polynomial lifts, simple-root congruences and finite geometric estimates by exact arithmetic. The proof for arbitrary depth and exponent is analytic and algebraic. The result constrains sequences approaching one quarter. The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/17-Stationarity/Intermediate.md}{inverse argument} strengthens (1) by using the incoming copies from \(f\) as well. The product in (1) tends to zero as the ceiling grows, so it provides no fixed improvement of the quarter bound itself.
+\clearpage\linespread{0.96}\selectfont\setlength{\parskip}{2.75pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\parttitle{III}{THE MIDDLE STEP}{No single intermediate component can carry a fixed share}
+\subsection*{\color{ink}\sffamily 1. The equality case}\label{III-the-equality-case}
+
+Use the \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/17-Stationarity/Fermat.md}{quarter bound}, with \(f\) any fixed odd prime such that \(f-1\) is a power of two. Assume along hypothetical odd perfect numbers \[
+          H=\log N\longrightarrow\infty,\qquad
+          W/H=v_f(N)\log f/H\longrightarrow1/4 .
+\] Write \(A=f^a\), \(E\) for the Euler prime, \(p\) for its sole supplier, \(P=p^b\), and \(D=N/(AEP)\). Sections 5--6 of that argument give this decomposition eventually and show \[
+ \log E,\ \log P,\ \log D=W+o(H),\qquad p,b\to\infty .
+\]
+
+\textbf{Proposed theorem.} For prime divisors \(q\) of \(D\), write \(c_q=v_q(D)\) and \(h_q=c_q\log q\). Then \[
+  \max_{q\mid D}h_q=o(H),\qquad
+  \sum_{q\mid D,\ c_q\le K}h_q=o(H)\quad\text{for every fixed }K.     \tag{1}
+\] In particular \[
+  \log\operatorname{rad}(N/E)=o(H),\qquad
+  \log\operatorname{rad}(f^{a+1}-1)=o(H).                           \tag{2}
+\] The walk returns by \(f,E,p,q,f\) with probability tending to one. Every individual choice of \(q\) has probability tending uniformly to zero, and the chance of choosing \(c_q\le K\) tends to zero for every fixed \(K\).
+
+The first claim of (1) uses the arithmetic on both sides of the intermediate component. The second combines it with the \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/17-Stationarity/spacing/README.md}{spacing lemma}, strengthening the finite-exponent estimates there.
+
+\subsection*{\color{ink}\sffamily 2. An exact identity with small coefficients}\label{III-an-exact-identity-with-small-coefficients}
+
+Write \(s_f=G_{a+1}(f)\) with \(G_d(x)=1+x+\dots+x^{d-1}\). Use \(k=v_f(E+1)\), \(C=(E+1)/f^k\), \(B=f^{a+1-k}\), \(m=G_{b+1}(p)/E\) and put \[
+             U=(p-1)mC,\qquad Z=U+B(1-(p-1)m).
+\] The logarithms of \(C,B,m,p\) are \(o(H)\) since \(k\log f=W+o(H)\), \(\log P,\log E=W+o(H)\) and \(b\to\infty\). Thus \(\log U,\log|Z|=o(H)\), with \(Z\) odd. The equality \(p^{b+1}-1=(p-1)mE\) gives \[
+                   Bp^{b+1}=U(f^{a+1}-1)+Z .                         \tag{3}
+\]
+
+Suppose some intermediate component has \(h=h_q=c\log q\) with \(c=c_q\) and \(h/H\) tending to a positive limit on a subsequence. Write \(e=v_q(s_f)\), \(G=G_{c+1}\), \(j=v_p(G(q))\). From the two nonnegative loss sums in (8) of the quarter bound, \[
+       (c-e)\log q=o(H),\qquad j\log p=h+o(H).
+\] In particular \(j>0\) eventually. Pass to a further subsequence on which either \(c\) is fixed or \(c\to\infty\). Define \[
+    M=s_f/q^e,\quad B_0=Bq^{c-e},\quad U_0=(f-1)U,\quad Z_0=Zq^{c-e}.
+\] Then \(B_0,U_0,|Z_0|\) have logarithms \(o(H)\). Multiplying (3) by \(q^{c-e}\) gives \[
+                  B_0p^{b+1}=U_0 q^c M + Z_0.                       \tag{4}
+\]
+
+\subsection*{\color{ink}\sffamily 3. Inverting the intermediate component}\label{III-inverting-the-intermediate-component}
+
+Let \(\lambda=\lim W/h\ge1\) and \(n=\lfloor\lambda\rfloor\). This positive integer is fixed even when \(c\) grows. Define \[
+ R(z)=\sum_{i=0}^{\min(n,c-1)}(-1)^i\binom{n}{i}z^i,\qquad
+ S(z)=\frac{1-G(z)^n R(z)}{z^c}.
+\] These are integral polynomials since \(G(z)(1-z)=1-z^{c+1}\) and \(R(z)\equiv(1-z)^n\bmod z^c\). In particular \(z^c S(z)=1-G(z)^n R(z)\). Reducing (4) gives \[
+       U_0 M\equiv -Z_0 S(q)\pmod {p^{\min(nj,b+1)}}                 \tag{5}
+\] because \(q\ne p\). The log modulus is \(nh+o(H)\), including at integral \(\lambda\). But \(\log M=(\lambda-1)h+o(H)\) and \(\lambda-1<n\).
+
+\begin{itemize}
+\tightlist
+\item
+  For fixed \(c\), \(\deg S\le cn-1\), saving at least \(\log q=h/c\) in the exponent compared to \(nh\).
+\item
+  For \(c\to\infty\), eventually \(R(z)=(1-z)^n\). Hence \(S(q)=[1-(1-q^{c+1})^n]/q^c\) and \(|S(q)|\le 2\exp((n-1)h+n\log q)\), with \(\log q=o(H)\).
+\end{itemize}
+
+Both sides of (5) are exponentially smaller than the modulus in absolute value, so they agree over the integers. Substitution in (4) and cancellation of \(q^{c-e}\) force \[
+                       Bp^{b+1}= Z G(q)^n R(q).                      \tag{6}
+\]
+
+\subsection*{\color{ink}\sffamily 4. Two ways the identity fails}\label{III-two-ways-the-identity-fails}
+
+If \(c>n\) then \(R(q)=(1-q)^n\) is even and the left side of (6) is odd. This also eliminates the entire growing-exponent case.
+
+Otherwise \(c\) is fixed. The prime \(p\) tends to infinity and \(G(q)\) has \(p\)-part of log size \(h+o(H)\). Thus \(c+1\) is prime. Indeed if \(c+1=uv\) with \(u,v>1\), the factors \(G_u(q)\) and \(G_v(q^u)\) have degrees less than \(c\) in \(q\) and cannot both be divisible by \(p>c+1\). Neither alone could supply \(j\) copies.
+
+Now \(G\) is irreducible over the rationals by Eisenstein after shifting the variable by one. The polynomial \(R\) is nonconstant, with linear coefficient \(-n\), and has degree less than \(c\). Thus \(G\) and \(R\) are coprime. A fixed nonzero integer is an integral polynomial combination of the two by clearing denominators in Bézout's identity. Since \(p\mid G(q)\) and \(p\to\infty\), eventually \(p\nmid R(q)\). Equation (6) forces \(|R(q)|\mid B\). But \(\log |R(q)|=(\deg R)\log q+O(1)\) is a positive fraction of \(H\), while \(\log B=o(H)\). This contradiction proves the maximum bound in (1).
+
+\clearpage\subsection*{\color{ink}\sffamily 5. From components to the whole middle step}\label{III-from-components-to-the-whole-middle-step}
+
+For each fixed even \(c\), Section 3 of the spacing argument shows that the entire class in \(D\) has log mass at most its largest component plus \(o(H)\). Thus (1) follows by summing over finitely many classes. The first conclusion of (2) follows by bounding the log radical of the remaining classes by \((\log D)/K\), then letting \(K\) increase. Here the other bases are \(f\) and \(p\), with \(\log p=o(H)\). The second follows since \(f^{a+1}-1=(f-1)s_f\) and the odd \(s_f\) divides \(N/E\).
+
+Finally the mass of a four-step route via \(q\) is at most \(j\log p/\log P\le(h_q+\log I(q^c))/\log P\), where \(I\) denotes abundancy. The sum of all extra log abundancies is at most \(\log2\). Equation (1) therefore gives both probability assertions.
+
+In particular, \textbf{any positive uniform lower bound} for \(\log\operatorname{rad}(f^{a+1}-1)/((a+1)\log f)\) on the relevant growing exponents would force a strict gap below \(1/4\). The same would follow from a fixed positive lower bound on the share of the middle step carried by bounded exponents. Neither is proved here. Even such a gap would constrain one family of components and leave the general existence question open.
+
+\end{document}
