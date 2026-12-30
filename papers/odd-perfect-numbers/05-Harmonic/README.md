@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Divisor chains with arbitrarily small starting primes](Rays.md) · Under (F), any backwards ray with arbitrarily small starting weight determines its strongly connected component up to algebraic extension. Includes a disk obstruction to returns. [Checks](source/Rays-source/verify.py)
 - [A denominator bound after deleting primes from the divisor graph](Forks.md) · Markdown · Under (F), deleting any fixed number of primes and ignoring the largest remaining target in each row leaves a positive fraction of log size in distinct target contributions for large odd perfect and restricted odd harmonic numbers. Includes a direct frame proof at a returning prime. [Checks](source/Forks-source/verify.py)
 - [Rank-one exits with a bounded number of extra internal edges](Circuits.md) · Markdown · Under (F), arbitrary size and exponents with bounded extra internal edges force one exit in rank one. The ordinary graph of an odd perfect number must have unbounded edge excess along any unbounded sequence. For exponents up to eight the local m ≤ 27d + 53B and whole-graph m ≤ 27b + 26 are unconditional. [Checks](source/Circuits-source/verify.py)
 - [How low parity rank forces repeated prime factors](ParityCost.md) · Markdown · Unconditional bounds involving the rank of the parity matrix. [Checks](source/ParityCost-source/verify.mjs)
