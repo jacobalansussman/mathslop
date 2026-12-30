@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Rank-one exits with a bounded number of extra internal edges](Circuits.md) · Markdown · Under (F), arbitrary size and exponents with bounded extra internal edges force one exit in rank one. The ordinary graph of an odd perfect number must have unbounded edge excess along any unbounded sequence. For exponents up to eight the local m ≤ 27d + 53B and whole-graph m ≤ 27b + 26 are unconditional. [Checks](source/Circuits-source/verify.py)
 - [How low parity rank forces repeated prime factors](ParityCost.md) · Markdown · Unconditional bounds involving the rank of the parity matrix. [Checks](source/ParityCost-source/verify.mjs)
 - [Counting prime factors outside the prime values of the third cyclotomic polynomial](Reserve.md) · Markdown · Unconditional proof draft. Prime-factor count bounds with slopes 113/42 in general and 342/127 when 3 is absent. [Checks](source/Reserve-source/verify.mjs)
 - [Bounds on height from the parity of the divisor sums](Concentration.md) · Markdown · Conditional absolute height and largest prime bounds from parity rank, with a refinement by exponent distribution. [Checks](source/Concentration-source/verify.py)
