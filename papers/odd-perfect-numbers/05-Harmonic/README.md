@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Relations between branches of the prime divisor graph](Cones.md) · Markdown · 29 December 2026. Conditional on truncated Vojta. For bounded exponents and specified sets of lengths, a positive fraction of the logarithmic weight must have a polynomial relation between different incoming branches. The result allows relations within each branch.
 - [Simultaneous approximation of the odd perfect number equations](Near.md) · Markdown · 29 December 2026. Proof draft. For every fixed modulus and girth requirement, the assigned factor counts, congruences and approximate real equations admit imperfect examples with distinct prime labels. The assigned edges need not be divisibilities.
 - [The largest prime factor of an odd perfect number](Crown.pdf) · PDF · 29 December 2026. Proof draft. Theorem 1 gives an unconditional bound for the largest prime with no restriction on the smallest. Theorem 2 gives a stronger exponent using integer abc. [Source](source/Crown-source/)
 - [Exponents and the extremes of the prime support of an odd perfect number](Horizon.pdf) · PDF · 29 December 2026. Unconditional proof draft. For large least prime Y the logarithm of N is at least a constant times Y² log Y. Includes a version after setting aside any fixed number of initial primes. [Source](source/Horizon-source/)
