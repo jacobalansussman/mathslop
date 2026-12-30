@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Two polynomial tests at a squarefree conductor](Conductor.md) Under (F) and the polynomial path inputs, two integer polynomial tests apply at every nonsplit squarefree conductor for the largest target. [Exact checker](source/Conductor-source/verify.mjs) excludes all such conductors through 1155 in combination with the preceding notes.
 - [Squarefree orders for the other suppliers of a large prime](Offsets.md) Conditional on (F) and the polynomial path inputs. For an incoming row with growing exponent at a largest prime of fixed-power size, every other supplier must have squarefree order, with no restriction on the number of distinct primes in the order. Includes [exact checks](source/Offsets-source/verify.mjs).
 - [Two odd primes in the order of a large target](TwoOrders.md) Conditional on (F) and the preceding chain and polynomial arguments. Excludes two distinct odd primes in the auxiliary order when the cyclotomic polynomial stays irreducible. Includes a modulo 4 test for radical extensions and [exact checks](source/TwoOrders-source/verify.mjs).
 - [When a growing exponent shares a large prime](OrderTransfer.md) Under (F) and the chain and integral-element inputs, a growing row supplying a largest prime of size at least a fixed power of the integer, with exponent above one at that target, must have two distinct bounded odd primes dividing the row length. Includes the split cyclotomic case and [exact checks](source/OrderTransfer-source/verify.py).
