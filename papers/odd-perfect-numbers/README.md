@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [A denominator bound after deleting primes from the divisor graph](05-Harmonic/Forks.md) · Under (F), a weighted divisor graph bound survives any fixed number of vertex deletions and forces arbitrarily many disjoint triples along an unbounded family.
 - [Rank-one exits with a bounded number of extra internal edges](05-Harmonic/Circuits.md) · Under (F), one exit for large rank-one systems with bounded extra edges and a growing edge excess after deleting the Euler prime. Includes an unconditional small-exponent bound.
 - [How low parity rank forces repeated prime factors](05-Harmonic/ParityCost.md) · How low parity rank increases the necessary number of prime factors, with no height hypothesis.
 - [Counting prime factors outside the prime values of the third cyclotomic polynomial](05-Harmonic/Reserve.md) · Unconditional proof draft on total versus distinct prime factors using third and fifth cyclotomic values.
