@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Shifted primes in different supplier branches](05-Harmonic/Shifted.md) · Conditional gcd separation between supplier branches and an order estimate restricting which exponents can feed them.
 - [Prime factors after deleting divisor sums](15-Circulation/Prime-factors.pdf) · A proposed unbounded number of surviving recipients after any fixed number of deletions, implying $P^3=o(N)$ for the largest prime along any unbounded family. [Circulation, certificates and checks](15-Circulation/)
 - [Disjoint trees of suppliers near the largest prime](05-Harmonic/Predecessors.md) · Conditional disjointness of supplier trees and an asymptotic one-third bound on repeated contributions near the largest prime, allowing unbounded exponents.
 - [Distinct suppliers of a large maximal prime](05-Harmonic/Strict.md) · Under (F), distinct suppliers at a large maximal prime and restrictions on their exponents without concentration of the full factorization.

@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Shifted primes in different supplier branches](Shifted.md) · Under (F), polynomial values at different suppliers share negligible weight away from their parent primes. Restricts the source of repeated contributions and gives a bound for single divisor sums. [Checks](source/Shifted-source/verify.mjs)
 - [Disjoint trees of suppliers near the largest prime](Predecessors.md) · Under (F), backwards branches from primes with minimal output radical cannot merge at fixed depth on the scale of the largest prime. A three-way count bounds repeated contributions near that prime. [Checks](source/Predecessors-source/verify.mjs)
 - [Distinct suppliers of a large maximal prime](Strict.md) · Under (F), a fixed positive log share at the largest prime forces distinct suppliers. Includes weighted restrictions for prime power lengths and odd lengths divisible by three. [Checks](source/Strict-source/verify.mjs)
 - [A single monomial direction for a balanced component](Faces.md) · Under (F), sparse residue relations at large prime factors reduce to one monomial. A uniform bound on shared prime powers follows for signed sums of three coprime integers of small radical. [Checks](source/Faces-source/verify.mjs)
