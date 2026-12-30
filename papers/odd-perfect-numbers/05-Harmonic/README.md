@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Simultaneous orders and the radicals of exponent lengths](Radicals.md) · Markdown · Simultaneous divisors of each length force disjoint order conditions. Either many prime lengths occur or the bound for log N gains a factor of (log Y / log log Y)². Includes a lower bound for the radical of the divisor count under a size restriction.
 - [Prime factors of the exponent lengths in an odd perfect number](Blocks.md) · Markdown · For unrestricted exponents, primes whose exponent plus one has a prime divisor at most (log Y)^(1−δ) contribute a vanishing share of the reciprocal sum as the least prime Y grows. Allows any fixed number of initial primes to be set aside.
 - [Size of the Euler component and separation of its integer weights](Grid.md) · Markdown · For ordinary exponents 2 and 6 the Euler component exceeds 10^128800. It supplies at least 7532 primes with at least 2093 different weights. Uses finite zero estimates and a grid of 192000 intervals. [Checks](source/Grid-source/verify.mjs)
 - [Common paths and finiteness for a bounded number of graph weights](Paths.md) · Markdown · In the family with least prime above 1000 and ordinary lengths supported on 3 and 7, boundedly many intervals of fixed multiplicative width for the ordinary weights give finiteness. Section 6 gives an effective variant.
