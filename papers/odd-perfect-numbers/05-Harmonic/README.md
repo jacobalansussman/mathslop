@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Small polynomial relations among earlier prime divisors](Wedges.md) · Markdown · Under truncated Vojta, a positive fraction of prime divisors must satisfy small relations with earlier primes for bounded ordinary exponents and ω(N) at most a constant times log log N. Includes a logarithmic determinant estimate.
 - [A branching bound with unbounded exponents and a repunit obstruction](Mergers.md) · Markdown · Unconditionally forces positive weight outside bounded multiples of primes after one exception, with no exponent cap. With several fixed exceptions, relates the remaining case to unbounded repunit multiplicities and gives a lower bound on an exceptional prime.
 - [The weight outside the largest prime powers in divisor sums](Secondary.md) · Markdown · Unconditional finiteness for bounded ordinary exponents and bounded cofactors of prime powers outside fixed exceptions, including restricted harmonic numbers. Under moving binary forms, the part left after removing the largest prime power must carry positive logarithmic weight.
 - [A denominator bound for chains with variable cofactors](Variable.md) · Markdown · For a fixed number of disjoint lists, bounds log N by a constant times one plus the log denominator and total log cofactor, without an exponent or cofactor cap.

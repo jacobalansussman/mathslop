@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Small polynomial relations among earlier prime divisors](05-Harmonic/Wedges.md) uses a conditional determinant estimate to force small relations with earlier prime divisors in the bounded ordinary exponent, sparse case.
 - [A branching bound with unbounded exponents and a repunit obstruction](05-Harmonic/Mergers.md) gives an unconditional branching estimate with unbounded exponents, a repunit obstruction and a size bound for exceptional primes.
 - [The weight outside the largest prime powers in divisor sums](05-Harmonic/Secondary.md) gives a weighted branching bound for the restricted Ore problem, with unconditional and separately labeled conditional versions.
 - [A denominator bound for chains with variable cofactors](05-Harmonic/Variable.md) proves a denominator estimate for a bounded number of chains with arbitrary exponents and variable cofactors.
