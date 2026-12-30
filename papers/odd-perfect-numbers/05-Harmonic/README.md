@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Integer weights for square and sixth-power components](Four.md) · Markdown · In the case of square and sixth-power bases, some integer weight is at least five. When the ratio of largest to smallest is below two, the Euler prime receives no copies from sixth powers.
 - [Integer weights in the prime divisor graph](Weights.md) · Markdown · The two extremal rows give restrictions for arbitrary exponents. A lifting argument controls the excess contribution to one prime, with stronger counts for squares and sixth powers.
 - [Square and sixth-power components of an odd perfect number](Lengths37.md) · Markdown · 29 December 2026. When the ordinary exponents are 2 and 6, a finite search excludes all least primes through 1,000 with arbitrary Euler exponent. Also gives a lower bound on the maximum row error for the approximation graph. [Verifier](source/Lengths37-source/verify.mjs)
 - [Relations between branches of the prime divisor graph](Cones.md) · Markdown · 29 December 2026. Conditional on truncated Vojta. For bounded exponents and specified sets of lengths, a positive fraction of the logarithmic weight must have a polynomial relation between different incoming branches. The result allows relations within each branch.
