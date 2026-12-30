@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [A lower bound for the quadratic rank using only one abc inequality](05-Harmonic/Repulsion.md) · A conditional lower bound on the number of independent quadratic characters using one fixed abc inequality.
 - [Independent quadratic characters forced by the divisor-sum equations](05-Harmonic/Kernels.md) · Shared prime and quadratic character counts with separate height hypotheses.
 - [Two Galois actions on a divisor sum and the cost of matching them](05-Harmonic/Transport.md) locates the rank obstruction between the two actions on a divisor sum, including under randomization and tensor products.
 - [Counting divisibilities by additive energy](05-Harmonic/Energy.md) uses additive energy to improve the size bound for odd harmonic numbers. The separate fixed power improvement for size is conditional.
