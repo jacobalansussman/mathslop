@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [The weight outside the largest prime powers in divisor sums](05-Harmonic/Secondary.md) gives a weighted branching bound for the restricted Ore problem, with unconditional and separately labeled conditional versions.
 - [A denominator bound for chains with variable cofactors](05-Harmonic/Variable.md) proves a denominator estimate for a bounded number of chains with arbitrary exponents and variable cofactors.
 - [An upper bound below the base three under integer abc](05-Harmonic/Triple.md) gives log N ≪ 2.9999^ω(N) for odd perfect and odd harmonic numbers under integer abc.
 - [Branching when an odd perfect number has few prime divisors](05-Harmonic/Bands.md) forces a positive fraction of the ordinary primes to branch for bounded ordinary exponents and ω(N) at most a constant times log log N.
