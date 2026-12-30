@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Separating divisor chains from large prime powers](05-Harmonic/Branches.md) uses logarithmic forms and affine subadditivity to separate composite divisor chains and refine the conditional distribution bound for large exponents.
 - [Divisors of a large prime power minus one](05-Harmonic/Subproducts.md) gives a conditional independence criterion for arbitrary divisors of a large prime power minus one and a bound on repetitions across several generations.
 - [How many independent exterior factors do large prime powers require?](05-Harmonic/Exterior.md) bounds the required algebraic independence of the exterior factors under the logarithmic frame hypothesis. Includes a restriction on sharing of factors in the equality case.
 - [Integral elements over rational numbers with small radical](05-Harmonic/Local.md) uses the frame inequality conditionally to classify integral elements algebraic over rational sequences with small log radical, without bounding the number of primes in their supports.
