@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [The primes supplying and receiving divisor sums near the least-prime bound](05-Harmonic/Orders.md) bounds the number of distinct primes needed in the lengths and in the support when the size and largest prime are restricted.
 - [Simultaneous orders and the radicals of exponent lengths](05-Harmonic/Radicals.md) proves a size alternative for arbitrary exponents by sieving several multiplicative orders together.
 - [Prime factors of the exponent lengths in an odd perfect number](05-Harmonic/Blocks.md) bounds the reciprocal sum from exponents with small prime divisors of their lengths, with no exponent restrictions.
 - [Size of the Euler component and separation of its integer weights](05-Harmonic/Grid.md) gives size and weight bounds without a zero conjecture for ordinary exponents 2 and 6. Every candidate exceeds 10^257600. [Verifier](05-Harmonic/source/Grid-source/verify.mjs)
