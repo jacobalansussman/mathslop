@@ -1,0 +1,697 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\usepackage{amsmath,amssymb,lmodern,microtype,geometry,xcolor,fancyhdr,booktabs,longtable,array,calc,hyperref,bookmark}
+\geometry{left=0.9in,right=0.9in,top=0.93in,bottom=0.94in}
+\definecolor{ink}{HTML}{172C44}
+\definecolor{lake}{HTML}{006B65}
+\definecolor{muted}{HTML}{435D6D}
+\hypersetup{pdfauthor={Jacob Sussman},pdftitle={The cost of reducing the rank of divisor sums},colorlinks=true,urlcolor=lake,linkcolor=lake}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.65pt}
+\linespread{0.96}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}JACOB SUSSMAN\quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{lake}\current}
+\fancyfoot[L]{\small\sffamily\color{muted}AI-assisted proof draft for review\quad / \quad 30 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\newcommand{\current}{ODD PERFECT NUMBERS}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\parttitle}[3]{\clearpage\renewcommand{\current}{#2}\phantomsection\pdfbookmark[1]{#3}{#1}\textsf{\color{lake}\small\bfseries #1}\par{\LARGE\sffamily\bfseries\color{ink}#3\par}\vspace{4pt}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\parttitle{I}{SIGNED ERRORS}{The cost of reducing the rank of divisor sums}
+\subsection*{\color{ink}\sffamily 1. A test that allows errors}\label{I-a-test-that-allows-errors}
+
+Assume \(N\) is odd with \(\sigma(N)=2N\), and write \(a_p=v_p(N)\). Exactly one prime \(E\) has odd exponent, by the 2-adic valuation of the product of the divisor sums. At every other prime \(p\), choose \textbf{any} divisor \(n_p>1\) of \(a_p+1\). Put
+
+\[
+ G_n(p)=\frac{p^n-1}{p-1},\qquad
+ M_{pq}=v_q(G_{n_p}(p)),\qquad
+ D_p(C)=\sum_{q\mid N}|M_{pq}-C_{pq}|\log q .
+\]
+
+The columns are the prime divisors of \(N\). Each selected output divides \(\sigma(p^{a_p})\) and is odd, so the product of the selected outputs divides \(N\). We allow a comparison matrix \(C\) of \textbf{signed integers} and take rank over the rationals. If a row of \(C\) represents a fraction \(\gamma_p=\prod q^{C_{pq}}\), then \(G_{n_p}(p)/\gamma_p=u_p/w_p\) in lowest terms costs \(D_p(C)=\log(u_pw_p)\). This permits both adding and removing factors. All logarithms are natural.
+
+\textbf{Theorem A.} Fix \(r\), \(A>0\) and \(0<\epsilon<1\). For every sufficiently large odd perfect \(N\), uniformly in the choices of lengths and all \(C\) of rank at most \(r\),
+
+\[
+ \sum_{\substack{p\ne E\\ D_p(C)>\min(A,n_p-2-\epsilon)\log p}}\frac1p
+        \ge c(r,A,\epsilon)>0 .                                      \tag{1}
+\]
+
+For example set \(A=1-\epsilon\). Even after arbitrary signed edits costing at most \((1-\epsilon)\log p\) in each row, the rank must tend to infinity along any unbounded family. The same holds after any bounded number of row and column deletions. Restore the erased entries exactly at an additional rank cost of at most one per row or column. At \(n_p=3\) the output costs just over \(2\log p\), so this budget approaches half of the smallest possible scale.
+
+\textbf{Theorem B.} Set aside the first \(s\) prime powers of \(N\) in increasing order of base, with \(s\) fixed, and let their product be \(B\). For \(s=0\) take \(B=1\). Put
+
+\[
+ Y=\min\{p:p\mid N/B\},\quad H=\log Y,\quad
+ \Delta=2B/\sigma(B),\qquad X=Y^\Delta .
+\]
+
+For sufficiently large \(Y\) and constants \(c_0,c_1>0\) depending only on \(s\), every signed integer matrix \(C\) of rank at most \(c_0H/\log H\) satisfies
+
+\[
+ \boxed{\displaystyle
+ \sum_{\substack{p\ge X/e\\p\ne E}}D_p(C)\ \ge\ c_1 XH .}             \tag{2}
+\]
+
+Sums over rows use only primes dividing \(N\). In particular at \(s=0\) the cost is \(\gg Y^2\log Y\). The \href{https://github.com/jacobalansussman/mathslop/blob/3a2ae83fe5d165414055a608acf708ad36a51416/papers/odd-perfect-numbers/05-Harmonic/Horizon.pdf}{earlier size argument} already gives a bound of that order for \(\log N\). The point of (2) is that an error of that order \textbf{remains} after the best fit by the indicated number of independent multiplicative patterns. We do not compare the error to a fixed fraction of \(\log N\), which might be much larger.
+
+Two companion estimates, \href{https://github.com/jacobalansussman/mathslop/blob/081986b2363af9c064d4d840c99102d0dc128688/papers/odd-perfect-numbers/05-Harmonic/WeightedRank.md}{WeightedRank} and \href{https://github.com/jacobalansussman/mathslop/blob/081986b2363af9c064d4d840c99102d0dc128688/papers/odd-perfect-numbers/05-Harmonic/Definable.md}{Definable}, allow a whole target of unrestricted size to be erased in each row. The budgets here charge for every changed copy and allow changes at several targets. Neither rule contains the other in general.
+
+\subsection*{\color{ink}\sffamily 2. A uniform bound for the tallest rows}\label{I-a-uniform-bound-for-the-tallest-rows}
+
+Work with distinct odd primes \(p\le 2U\), any odd \(n_p\ge3\) and positive rational numbers \[
+              \gamma_p=G_{n_p}(p)\,w_p/u_p,\qquad
+              \log(u_pw_p)\le b,\qquad b\ge1
+\] with \(u_p,w_p\) positive integers. Let \(R\ge1\) bound the rational rank of the valuation vectors of the \(\gamma_p\). Put \(L=\log(2U)\) for \(U\ge3\). For a sufficiently large absolute \(K\), at most \(R\) rows satisfy
+
+\[
+     h_p=\log G_{n_p}(p)>T=\big[K(R+1)(L+b)\big]^{K(R+1)}.           \tag{3}
+\]
+
+This is a signed, dimension-uniform version of the \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/16-Distribution/tail/README.md}{reciprocal tail argument}. Suppose the tall rows are dependent and choose a minimal dependence, with at most \(d=R+1\) rows. Let \(F\) be their largest height. Entries of the corrected vectors have absolute value at most \((F+b)/\log2\). Clearing a nonsingular minor gives coefficients \(c_p\ne0\) of size at most \(d!(4F)^d\) with \(\sum c_p\log\gamma_p=0\).
+
+Order these rows by height. Split just after the last jump from a height \(M\) to one greater than \(M^{8d}\). Call the rows after the split high, with minimum height \(m\), and all preceding rows low. If there is no jump, all are high. Then \(\log F\le(8d)^d\log m\), and each low height is below \(m^{1/(8d)}\). Replace only the high logarithms by the main terms
+
+\[
+ \Lambda=\sum_{\rm low} c_p\log\gamma_p+
+ \sum_{\rm high} c_p\big(n_p\log p+\log w_p-\log((p-1)u_p)\big).
+\]
+
+Since \(\exp(-\Lambda)=\prod_{\rm high}(1-p^{-n_p})^{c_p}\), this form cannot vanish. Otherwise moving the negative powers to the other side gives equal fractions whose reduced denominators are coprime. Both would be integers, and at least one is strictly between zero and one.
+
+Each high correction \(|\log(1-p^{-n_p})|\) is at most \(2e^{-m}\) since \(p^{n_p}>G_{n_p}(p)\). Hence \[
+              m\le -\log|\Lambda|+O(d\log(dF)).
+\] Apply \href{https://www.numdam.org/item/JTNB_2020__32_1_259_0.pdf\#page=5}{Matveev's estimate as stated by Yamada, Lemma 2.1} to at most \(3d\) integer logarithms, splitting each low rational into its numerator and denominator, skipping arguments equal to one. The high log heights are at most \(L+b\). The two per low row are at most \(m^{1/(8d)}+b\). Order the largest height parameter last and use \(n_p\le1+F/\log3\). The log coefficient bound is \(O(d\log(dF))\). Including the dimension constant gives
+
+\[
+ m\le \exp(O(d\log(2d)))\,(L+b)^{3d}m^{1/4}\log(2m).
+\]
+
+Indeed the low heights contribute at most \(m^{2d/(8d)}\) beyond the common height factor, and the jump factor \((8d)^d\) has been absorbed. Using \(\log(2m)\ll m^{1/4}\) contradicts \(m>T\) for large enough absolute \(K\). This proves (3).
+
+\subsection*{\color{ink}\sffamily 3. A reciprocal tail for signed edits}\label{I-a-reciprocal-tail-for-signed-edits}
+
+Call a row inexpensive if it fails the strict test in (1). Its corrected fraction \(\gamma_p\) is greater than \(p^{1+\epsilon}\). In a dyadic interval \([U,2U)\) apply (3) with \(R=\max(1,r)\) and \(b=1+A\log(2U)\). Apart from at most \(R\) rows, heights are polynomial in \(J=\log U\) with fixed exponents. Project the corrected vectors to at most \(r\) prime coordinates giving an injective projection on their span, using a basis minor. The coordinates are integers of modulus at most \((T+b)/\log2\). Thus there are only polynomially many choices in \(J\) for \(\gamma_p\) and \(n_p\).
+
+For each pair let \(D\) be the reduced numerator of \(\gamma_p\) and \(n=n_p\). It is important that \(D\) need not divide the output. In lowest terms \(\gcd(u_p,w_p)=1\), so
+
+\[
+  D=\frac{G_n(p)w_p}{\gcd(G_n(p),u_p)},\qquad
+  \frac{D}{w_p}\mid G_n(p),\qquad D/w_p>p^{1+\epsilon}.              \tag{4}
+\]
+
+Choose a fixed integer \(k\ge2\) with \(\log D,n\le J^k\) for large \(U\). If any prime \(q\ge U^{1/4}\) of \(D\) divides the output, count at most \(n(1+U/q)\) integers by \(p^n\equiv1\bmod q\). There are \(O(J^k)\) possible \(q\).
+
+Otherwise let \(D_0\) be the part of \(D\) on primes below \(U^{1/4}\). For any fixed divisor \(d'\) of \(D_0\) between \(U^{1/8}\) and \(U^{1/2}\) the number of bases with \(d'\mid G_n(p)\) is at most \[
+              U^{1-\rho+o(1)},\qquad \rho=1/[8(2k+1)].            \tag{5}
+\]
+
+Indeed the root count for \(x^n\equiv1\bmod d'\) is at most \(n\prod_{q\mid d'}\gcd(n,q-1)\) by cyclicity modulo odd prime powers. Primes with \((q-1)/\gcd(n,q-1)<\sqrt J\) number at most \(\sqrt J\,\tau(n)\ll_k J^{3/4}\) by the elementary divisor bound \(\tau(n)\ll_k n^{1/(4k)}\). They are at most \(1+J^{k+1/2}\), so their product is \(U^{o(1)}\). For all other primes \(\gcd(n,q-1)\le\min(J^k,q/\sqrt J)\le q^{1-1/(2k+1)}\). Multiply by \(1+U/d'\) to get (5).
+
+To handle the varying lost factors put \(\eta=\rho/3\) and fix an integer \(m_0>2A/\eta+1\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(D_0\le U^{m_0}\), it has \(U^{o(1)}\) divisors by the divisor bound. By (4) multiply prime factors of \(D/w_p\) until crossing \(U^{1/4}\). This gives a divisor eligible for (5).
+\item
+  If \(D_0>U^{m_0}\), partition its prime factors with multiplicity, greedily stopping each block upon reaching \(U^{1/4}\). Each completed block has product below \(U^{1/2}\), so at least \(m_0\) blocks are complete. Distribute the lost copies belonging to \(w_p\) among the blocks and any unused factors. Some completed block loses a product at most \(U^\eta\), since \(w_p\le(2U)^A\). Its surviving part qualifies for (5). There are \(O(J^k)\) blocks and at most \(U^\eta\) possible lost products per block.
+\end{itemize}
+
+Summing these bounds over the choices proves, for some fixed \(\delta>0\), \[
+             \sum_{\substack{p\ge Z\\p\ {\rm inexpensive}}}1/p
+                      \ll_{r,A,\epsilon} Z^{-\delta}.               \tag{6}
+\] This follows by summing the per-interval count divided by \(U\) on successively doubled intervals.
+
+\subsection*{\color{ink}\sffamily 4. Why a fixed collection of primes cannot supply the limit}\label{I-why-a-fixed-collection-of-primes-cannot-supply-the-limit}
+
+Suppose (1) fails along \(N\to\infty\) with the indicated reciprocal mass tending to zero. Pass to a diagonal subsequence on which each fixed prime is absent eventually or persists, its Euler status is fixed if present, and both its true exponent and its selected length when applicable are separately fixed or tend to infinity. Each persistent ordinary prime must eventually be inexpensive. Fix its correction pair on a further diagonal subsequence since \(u_pw_p\le p^A\).
+
+At most \(R\) persistent ordinary primes have growing selected length, by applying (3) simultaneously to any fixed finite list with \(U\) above all its primes. For all persistent primes of fixed selected length the fixed corrected vectors have joint rank at most \(r\), by considering arbitrary finite subsets. They therefore have a common finite support \(S\) given by a basis. If \(S\) is empty there are no such rows. Otherwise by (4) the part of \(G_n(p)\) on \(S\) satisfies \[
+               [G_n(p)]_S\ge G_n(p)/u_p>p^{n-1-\min(A,n-2-\epsilon)} .
+\]
+
+First \(n\) is bounded in terms of \(S,A\). For each \(q\in S\), if \(q\) divides the output, let \(f\) be the order of \(p\) modulo \(q\). Then \(f\mid n\), \(f\le q-1\) and the odd-prime lifting formula gives \(v_q(p^n-1)=v_q(p^f-1)+v_q(n/f)\). Hence \(\log [G_n(p)]_S\le(\sum_{q\in S}q)\log p+|S|\log n\). Comparing with \((n-1-A)\log p\) proves the bound.
+
+For each remaining \(n\), the polynomial \(G_n\) has degree \(n-1\ge2\) and simple roots. By \href{https://arxiv.org/pdf/1708.08290\#page=3}{Bugeaud, Evertse and Győry, Theorem 2.1(i)}, using exponent \((1+\epsilon/2)/(n-1)\), its \(S\)-part is \(O_{S,n,\epsilon}(p^{1+\epsilon/2})\). This contradicts the lower bound \(>p^{1+\epsilon}\) for all sufficiently large \(p\). Thus there are only finitely many persistent primes.
+
+By (6), the assumed vanishing missed mass and \(\log(\sigma(p^a)/p^a)\le3/(2p)\), all other contributions to the logarithm of abundancy vanish in the limit. First cut at a fixed large \(Z\) and then let \(Z\) grow. A moving Euler prime contributes zero in the limit as well. The remaining fixed powers and growing powers at fixed primes would give the rational identity \[
+                 2=\prod_{\rm fixed}\frac{\sigma(p^a)}{p^a}
+                        \prod_{\rm growing}\frac{p}{p-1}.
+\] The first product has 2-adic valuation at most one. Each growing power would contribute a strictly negative valuation, so none occurs. The fixed powers alone would then form a perfect proper divisor of \(N\) for large \(N\), impossible because abundancy strictly increases under proper divisibility. This proves (1).
+
+\subsection*{\color{ink}\sffamily 5. How much reciprocal mass needs a large output?}\label{I-how-much-reciprocal-mass-needs-a-large-output}
+
+We give the ingredients of the earlier size argument, pages 3--6, to make the dependence of (2) clear. For fixed \(s\), \(\Delta\le2\) and \(\Delta\ge1+\epsilon_s\) with some \(\epsilon_s>0\). Otherwise consider a sequence with the abundancy of \(B\) tending to two. Pass to a subsequence in each of the \(s\) positions with prime fixed or tending to infinity and, if fixed, exponent fixed or growing. The finite rational identity of Section 4 gives the same contradiction. Thus \(X/e\ge Y\) for large \(Y\). Put \(\mathcal P=\{p\mid N:p\ne E,\ p\ge X/e\}\). Then
+
+\[
+                     \sum_{p\in\mathcal P}1/p\ge 1/(3H).             \tag{7}
+\]
+
+Indeed the mass for \(p\ge Y\) is at least \((1-1/Y)\log\Delta\) from the abundancy of \(N/B\). By partial summation from the prime number theorem with classical remainder, all primes between \(Y\) and \(X/e\) contribute \(\log\Delta-1/(\Delta H)+O(H^{-2})\). The Euler prime costs at most \(1/Y\).
+
+Let \(\lambda_p\) be the least prime factor of \(a_p+1\) for ordinary \(p\). For \(U\ge X/e\) we need the bound
+
+\[
+        \sum_{\substack{p\in\mathcal P\cap[U,2U)\\\lambda_p\le M}}
+                 1/p\ll_s M/H^2.                                   \tag{8}
+\]
+
+Here is a derivation. For each odd prime \(\ell\) there is \(T_\ell\ge\ell^8\) such that \[
+ (\ell-1)\theta(t;\ell,1)=t+O(t/\log^2 t)\quad(t\ge T_\ell),\qquad
+ \sum_{\ell\le M}\log T_\ell\ll M.
+\] Here \(\theta\) sums \(\log q\) over primes \(q\le t\) congruent to 1 modulo \(\ell\). At stage \(j\ge1\), mark \(\ell\le2^{j/3}\) if the supremum on \([0,2^j]\) of \(|\theta(t;\ell,1)-t/(\ell-1)|\) exceeds \(2^j/((\ell-1)j^2)\). By \href{https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/}{Bombieri--Vinogradov, Theorem 17 and Exercise 20} with exponent 6 the number marked up to \(M\) is \(O(M/j^4)\). The cost of removing prime powers over all eligible moduli is \(O(2^{5j/6}j^2)\) and the ordinary prime number theorem error is absorbed even after summing with weight \(1/(\ell-1)\). Set \(\log_2 T_\ell=1+\lceil8\log_2\ell\rceil+\sum_{j:\ell\ {\rm marked}}j\). The two claims follow from the next dyadic endpoint and \(\sum j^{-3}<\infty\).
+
+For label \(\ell=\lambda_p\), sieve integers in \([U,2U)\) by primes \(q\le z=Y^\beta\), where \(\beta>0\) is a small absolute constant. Exclude zero and, when \(q>T_\ell\), \(q\equiv1\bmod\ell\) and \(q\nmid B\), exclude the \(\ell-1\) residues of order \(\ell\). They would give \(q\mid G_\ell(p)\mid N\), impossible for these \(q<Y\). Let \(\nu(q)\) count exclusions. By partial summation of the estimate for \(\theta\) with weights \(1/t\) and \(1/(t\log t)\),
+
+\[
+ \sum_{q\le z}\nu(q)\frac{\log q}q\ll\log z,\qquad
+ \prod_{q\le z}(1-\nu(q)/q)^{-1}\gg_s
+                   \log z\max(1,\log z/\log T_\ell).
+\]
+
+The zero classes supply at least the harmonic sum to \(z\). If \(z>T_\ell\), the extra log contribution is at least \(\log(\log z/\log T_\ell)-O(1)-s\), since at most \(s\) primes are omitted. Expand the product over squarefree integers with local weight \(\nu(q)/(q-\nu(q))\). After normalization its mean \(\log d\) is the first displayed sum. Taking \(\beta\) small places at least half the weight below \(Y^{1/4}\) by Markov's inequality. The \href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{arithmetic large sieve, Theorem 45} with level \(Y^{1/4}\) gives \(O_s(U\log T_\ell/H^2)\) survivors. Summing over the labels proves (8).
+
+Use \(U_j=2^j X/e\) for \(j\ge0\). Delete from each such interval the rows with \(\lambda_p\le \alpha H2^{-j}\), for a small constant \(\alpha>0\). By (7)--(8) we retain mass at least \(1/(4H)\) on choosing \(\alpha\) sufficiently small in terms of \(s\). In these intervals \(n_p\ge\lambda_p\) and \(n_p-1\ge2\lambda_p/3\). Thus for \(\kappa=\alpha/12\),
+
+\[
+ b_j=\kappa H^2 2^{-j},\qquad h_p=\log G_{n_p}(p)\ge8b_j.           \tag{9}
+\]
+
+This decreasing threshold is important. Applying the same fixed length cutoff on every interval would charge the sieve error infinitely many times.
+
+\subsection*{\color{ink}\sffamily 6. Proof of Theorem B}\label{I-proof-of-theorem-b}
+
+Fix one \(C\) as in (2) and \(R=\max(1,\operatorname{rank} C)\). Among the retained rows from (9), call a row close if \(D_p(C)\le b_j\). We show that their reciprocal mass is \(o(1/H)\), uniformly in \(C\).
+
+In each interval set \(U=U_j\), \(L=\log(2U)\) and apply (3) with \(b=1+H^2\), taking \(\alpha<1\). The tall exceptions over all intervals cost at most \(2eR/X\) in reciprocal mass. Consider the other rows.
+
+\textbf{Intervals with \(L\le H^3\).} Put \(\xi=1/[8(s+1)]\). Choose \(c_0\) sufficiently small in terms of \(K,s\). Since \(\log T=O(K(R+1)\log H)\) we have \(1+T/\log3\le Y^\xi\) for all large \(Y\), hence \(n_p\le Y^\xi\).
+
+If at least half the log output goes to the \(s\) primes below \(Y\), some such \(q\) contributes a power at least \(p^{1/s}\), because \(h_p\ge2\log p\). This case is empty for \(s=0\). Take the least power of \(q\) at least \(U^{1/s}\). For each length \(n\le Y^\xi\) the congruence \(p^n\equiv1\) modulo that power allows at most \(n\) classes by cyclicity. Summing over lengths, the reciprocal cost in this interval is \[
+                      O_s\big(Y^{2\xi}(U^{-1}+U^{-1/s})\big).
+\]
+
+For the remaining rows restrict to columns \(q\ge Y\) and multiply each by \(\log q\). Let \(V\) be the real row span of the resulting comparison matrix. Define \[
+ l_q=\sup_{0\ne v\in V}|v_q|/\|v\|_1,\qquad \sum_q l_q\le R,
+\] taking all scores zero for the zero space. To see the inequality, choose a basis maximizing the absolute determinant in fixed coordinates among tuples of vectors in the closed unit ball of \(V\). Any unit vector has coefficients of modulus at most one in this basis by replacing one column. Thus \(l_q\) is bounded by the sum of the absolute \(q\)-coordinates of this basis. Summing proves the inequality.
+
+Let \(S_p\) be the large-prime support of the true row, of weighted norm \(m_p\ge h_p/2\). Its comparison row has norm at most \(m_p+b_j\) and norm on \(S_p\) at least \(m_p-b_j\). For close rows (9) therefore gives
+
+\[
+                 \sum_{q\in S_p}l_q\ge
+                    \frac{m_p-b_j}{m_p+b_j}\ge 3/5 .
+\]
+
+For a given \(q\ge Y\), the number of possible bases hitting \(q\) is at most \(\sum_{n\le Y^\xi} n(1+U/q)\), again by the root count. Sum with weights \(l_q\) and divide by \(U\). The mass of close rows here is \(O(RY^{2\xi-1})\) per interval. All these bounds remain \(o(1/H)\) after summing over \(O(H^3)\) intervals.
+
+\textbf{Intervals with \(L>H^3\).} For each close row of height at most \(T\), its projected signed coordinates as in Section 3 have at most \(O(T)\) choices apiece. There are at most \(e^{2b}\) choices for the correction pair and \(O(T)\) for the length. These data determine \(G_n(p)\) and then \(p\) by strict monotonicity. The log count is at most
+
+\[
+          2b+O\big((R+1)^2\log(K(R+1)(L+b))\big)=o(L),
+\]
+
+uniformly because \(L>H^3\), \(R=O(H/\log H)\) and \(\log L/L\) decreases. Thus the count is at most \(U^{1/2}\) for large \(Y\). These intervals also cost \(o(1/H)\) in total.
+
+This leaves reciprocal mass at least \(1/(5H)\) with \(D_p(C)>b_j\). Since \(p\ge 2^j X/e\), we have \(b_j\ge\kappa H^2 X/(ep)\). Summation proves (2).
+
+\subsection*{\color{ink}\sffamily 7. What survives a deletion}\label{I-what-survives-a-deletion}
+
+Delete any \(h\le c_0H/(2\log H)\) complete prime powers and write \(Z\) for the remaining product. Take \(C\) equal to \(M\) on all deleted rows and columns and zero elsewhere. It has rank at most \(2h\). The product of the remaining selected factors after stripping deleted primes divides both \(Z\) and \(\sigma(Z)\) by exact balance. Thus
+
+\[
+                  \log\gcd(Z,\sigma(Z))\gg_s XH .                 \tag{10}
+\]
+
+For largest prime \(P\) this gives \(\log(N/P^3)\gg_s XH\). Indeed for \(v_P(N)\ge2\) delete \(P\) and use \(N\ge P^4\gcd(Z,\sigma(Z))/2\). For exponent one delete \(P\) and its unique supplier and use \(N/P^3>\gcd(Z,\sigma(Z))/6\). Both cut inequalities are derived in \href{https://github.com/jacobalansussman/mathslop/blob/264697ae33aada51457ccb469e826350d81f2971/papers/odd-perfect-numbers/15-Circulation/WIDTH.md}{the deletion paper, Sections 4--5}.
+
+These results allow additional rank and large errors. They leave open the possibility of many independent rows satisfying exact simultaneous balance. The integer restriction on comparison rows is essential to this proof. The analytic estimates and limiting arguments have not been formally verified.
+\parttitle{II}{RECIPROCAL SUMS}{Concentration in a multiplicative group}
+This argument uses exact geometric sums. It gives an upper bound on the mass of sources whose outputs consist of a small cofactor and a part in a low-rank multiplicative group. It also explains why a count of recipients by itself is too weak. Even a single direction can involve arbitrarily many different prime factors.
+
+\subsection*{\color{ink}\sffamily 1. A uniform upper bound}\label{II-a-uniform-upper-bound}
+
+Let \(G_n(x)=1+x+\cdots+x^{n-1}\). For a subgroup \(\Gamma\) of the positive rationals, its rank means the dimension over \(\mathbb Q\) of the span of the prime valuation vectors of its elements. Fix \(r\ge1\), \(A\ge0\) and \(0<\epsilon\le1\). A prime \(p\) qualifies if it is odd and there exists \textbf{any} odd \(n\ge3\) for which \[
+ G_n(p)=w\gamma,\qquad 1\le w\le p^A,\qquad
+ \gamma\in\Gamma,\quad \gamma\ge p^\epsilon,                       \tag{1}
+\] where both factors are integers. No coprimality is imposed. The group may change with the problem instance.
+
+\textbf{Proposition.} For every \(\Gamma\) of rank at most \(r\) and all \(X\ge3\) there is a uniform estimate \[
+ \#\{p\in[X,2X):p\text{ qualifies}\}\ll_{r,A,\epsilon}X^{1-\delta},
+ \qquad \sum_{\substack{p\ge X\\p\text{ qualifies}}}\frac1p
+                \ll_{r,A,\epsilon} X^{-\delta}                    \tag{2}
+\] for some \(\delta=\delta(r,A,\epsilon)>0\). For groups supported on at most \(r\) primes the count improves to \[
+                 O_{r,A}\big(X^{1-\epsilon}(\log X)^{O_r(1)}\big).
+                                                                    \tag{3}
+\] For \(w=1\) the count is polylogarithmic even for general rank \(r\).
+
+For example, if \(T\) is any list of at most \(r\) primes, take \(\gamma\) to be the full part of the sum on \(T\). Except for the reciprocal tail in (2), \textbf{simultaneously for all odd lengths}, either the part on \(T\) is below \(p^\epsilon\) or the part outside \(T\) exceeds \(p^A\). The estimate allows the lengths, the target primes and their multiplicities to be arbitrarily large.
+
+\subsection*{\color{ink}\sffamily 2. Separating very large sums}\label{II-separating-very-large-sums}
+
+Choose one witness \((n_p,w_p,\gamma_p)\) per qualifying prime in \([X,2X)\). Write \(H=\log(2X)\) and \(h_p=\log G_{n_p}(p)\). We first prove that apart from \(O_{r,A}(1)\) witnesses, \[
+                  h_p\le T=C_{r,A} H^{4r+4}.                    \tag{4}
+\]
+
+We use the following fixed-dimensional consequence of Matveev's lower bound, in \href{https://www.numdam.org/item/JTNB_2020__32_1_259_0.pdf\#page=5}{Yamada, Lemma 2.1}. If a nonzero linear form \(\Lambda\) in at most \(s\) logarithms of integers \(z_i\ge2\) has integer coefficients of modulus at most \(B\ge2\), then \[
+         -\log|\Lambda|\ll_s \log(2B)\prod_i\log(2z_i).
+\] Put the largest argument last in the weighted version. The argument below adapts the elimination idea of Yamada's Lemma 4.1. Here the group may have many support primes, we have variable cofactors, and we do not assume comparable lengths.
+
+Sort the rows with \(h_p>T\) in increasing order of height. Increase \(C_{r,A}\) as necessary, keeping \(T\ge H\) and \(T>2\). Each multiplicative dependence among at most \(r+1\) of the \(\gamma_p\) of heights at most \(L\) has a nontrivial integer relation available with coefficients of modulus at most \(r!(L/\log2)^r\). Indeed take a minimal dependent subset, project its independent rows onto a nonsingular coordinate minor, and use determinants. Each valuation entry is bounded by \(L/\log 2\). The coefficients can be signed.
+
+\textbf{All rows above the threshold are independent.} If they are dependent take a minimal dependence, of size at most \(r+1\), with the bounded coefficients \(c_p\) above. Use \(L\) for its maximum height. Split the ordered dependence at its \textbf{last} jump from a height \(M\) to one greater than \(M^{4r+5}\). Call the rows after this jump high and the others low. If there is no such jump call every row high. With \(m\) the minimum high height we have \[
+             \log L\le(4r+5)^r\log m .
+\] Keep the low logarithms unchanged in \(\sum c_p\log\gamma_p=0\) and replace the high logarithms only, obtaining \[
+          \Lambda=\sum_{\rm low}c_p\log\gamma_p+
+          \sum_{\rm high} c_p\big(n_p\log p-\log((p-1)w_p)\big).
+\] This form is nonzero. Indeed the original relation gives \[
+             \exp(-\Lambda)=\prod_{\rm high}(1-p^{-n_p})^{c_p}.
+\] If this product were one, moving the negative powers across the equality would give two equal rationals. Their reduced denominators divide products of powers of disjoint sets of primes, so both would be integers. At least one is strictly between zero and one. This proves nonvanishing even when bases divide other rows' cofactors. The modulus of \(\Lambda\) is bounded above by \(2(r+1)r!(L/\log2)^r e^{-m}\). Since \(n_p\le1+L/\log3\), all coefficients are polynomially bounded in \(L\) for fixed \(r\).
+
+If all rows are high, the lower bound for at most \(2r+2\) logarithms gives \[
+                m\ll_{r,A} H^{2r+2}\log(2L)
+                   \ll_{r,A} H^{2r+2}\log(2m).
+\] Using \(\log(2m)\ll\sqrt m\) implies \(m\ll_{r,A}H^{4r+4}\), contradicting the choice of \(T\). If there are low rows, all arguments have logarithms \(O_A(M)\) since \(H\le T<M\). The same estimate with \(M\) replacing \(H\) gives \(m\ll_{r,A}M^{4r+4}\). This contradicts \(m>M^{4r+5}\) for sufficiently large \(T\). At most \(r\) rows exceed the threshold. This proves (4).
+
+\subsection*{\color{ink}\sffamily 3. Counting the shorter sums}\label{II-counting-the-shorter-sums}
+
+Project the valuation subspace onto at most \(r\) prime coordinates on which projection is injective. Such a projection exists by a basis minor. Each projected valuation of an integral \(\gamma_p\) with \(h_p\le T\) lies between zero and \(T/\log2\). There are at most \((1+T/\log2)^r\) distinct choices of \(\gamma_p\) and at most \(1+T/\log 3\) possible lengths. In particular for \(w=1\) we get the asserted polylogarithmic count, since \(G_n(p)\) is strictly increasing in \(p\).
+
+For other \(w\) fix \(\gamma,n\). We count roots using \(p^n\equiv1\bmod\gamma\). Every prime dividing \(\gamma\) is odd. The multiplicative group modulo an odd prime power \(q^a\) is cyclic, so the number of roots there equals \(\gcd(n,q^{a-1}(q-1))\). If \(\gamma\) has at most \(r\) prime divisors, there are at most \(n^r\) residue classes and at most \(n^r(1+X/\gamma)\) bases in the interval. This proves (3).
+
+For arbitrary support put \(\alpha=\epsilon/4\). If \(\gamma\) contains a prime \(q\ge X^\alpha\), use at most \(n\) classes modulo \(q\), giving \(O(n X^{1-\alpha})\) bases. Otherwise multiply prime factors with multiplicity until obtaining a divisor \(D\) with \(X^\alpha\le D<X^{2\alpha}\). Write \(L_0=\log X\) and fix \(K=4r+6\), so \(n\le L_0^K\) for large \(X\). By the Chinese remainder theorem the root count modulo \(D\) is at most \[
+                      n\prod_{q\mid D}\gcd(n,q-1).                \tag{5}
+\] Indeed the extra factors \(q^{v_q(n)}\) have product at most \(n\).
+
+Call a prime in (5) exceptional when \((q-1)/\gcd(n,q-1)<\sqrt{L_0}\). There are at most \(\sqrt{L_0}\,\tau(n)\) such primes by writing \(q-1=ab\) with \(a\mid n\) and \(b<\sqrt{L_0}\). Here \(\tau(n)\) counts divisors and \(\tau(n)\ll_K n^{1/(4K)}\le L_0^{1/4}\) up to a constant. This elementary divisor estimate follows by bounding \(j+1\le q^{j/(4K)}\) for all large primes \(q\) and absorbing the finitely many other local constants. Each exceptional prime is at most \(1+L_0^{K+1/2}\), so their product is \(X^{o(1)}\). For the others \[
+ \gcd(n,q-1)\le\min(L_0^K,q/\sqrt{L_0})\le q^{1-1/(2K+1)}
+\] by geometric interpolation. Thus (5) is at most \(D^{1-1/(2K+1)}X^{o(1)}\). Multiplying by \(1+X/D\) and summing over the polylogarithmically many choices proves (2), for instance with \(\delta=\epsilon/[8(2K+1)]\). The reciprocal estimate follows by summing over doubled intervals.
+
+\subsection*{\color{ink}\sffamily 4. Consequences for odd perfect numbers}\label{II-consequences-for-odd-perfect-numbers}
+
+Write \(a_p=v_p(N)\), \(I(N)=\sigma(N)/N\) and \(E\) for the unique prime of odd exponent. At each ordinary prime choose any divisor \(n_p>1\) of \(a_p+1\), possibly the full length. Let \(M\) be the matrix of valuations of \(G_{n_p}(p)\) at the primes of \(N\). Each selected output divides \(\sigma(p^{a_p})\).
+
+\textbf{Unbounded rational rank.} Along any sequence of odd perfect numbers tending to infinity, the rational rank of \(M\) tends to infinity uniformly in the choices, even after deleting boundedly many rows and columns. More strongly, for every fixed \(r\), a positive reciprocal mass of ordinary sources must have outputs outside any rank-\(r\) subgroup, uniformly for sufficiently large \(N\).
+
+Suppose to the contrary that along some sequence the sum of \(1/p\) outside a moving rank-\(r\) group tends to zero. On a diagonal subsequence each fixed prime either disappears or persists. For each persistent prime fix its Euler status and let its actual exponent and, when ordinary, selected length separately be constant or tend to infinity. Each persistent ordinary output eventually belongs to the group, since the missed reciprocal mass tends to zero.
+
+There are only finitely many persistent ordinary bases with length tending to infinity. Indeed take any finite number of these bases, put \(X\) above them all and repeat the large-height argument with \(w=1\). The proof in Section 2 uses only the upper bound \(p\le2X\). For sufficiently late members of the sequence all these rows exceed the same threshold, so their number is at most \(r\).
+
+The outputs from persistent bases with fixed selected lengths together have rank at most \(r\), by considering arbitrary finite subsets. They all have support contained in the finite union of supports of a rational row basis. The primitive divisor theorem bounds \(n_p\) by the largest supporting prime, since \(n_p\) is odd and \(p\ge3\). Fixed length and fixed finite support then give finitely many bases, by \href{https://www.numdam.org/item/JTNB_2020__32_1_259_0.pdf}{Yamada, Lemma 2.3 and Remark 3.4}. In particular only finitely many bases persist.
+
+Apply (2) with \(w=1\). The contribution of nonpersistent captured primes to \(\log I(N)\) tends to zero, by cutting at an arbitrary fixed threshold and then sending the threshold to infinity. The missed contribution tends to zero as well, since \(\log I(p^{a_p})\le 3/(2p)\). A moving Euler prime contributes \(o(1)\). The remaining finite list would give a product equal to 2 of fixed factors \(I(p^a)\) and limits \(p/(p-1)\) for growing exponents. The \href{https://github.com/jacobalansussman/mathslop/blob/264697ae33aada51457ccb469e826350d81f2971/papers/odd-perfect-numbers/15-Circulation/WIDTH.md}{deletion argument, §3} excludes both possibilities. Each infinite-exponent factor reduces the 2-adic valuation below one, while fixed powers alone would form a perfect proper divisor.
+
+Deleting a row or column lowers rank by at most one. Allowing any fixed bound \(w\le B\) in the capture statement also preserves the conclusion, by adjoining the finitely many primes at most \(B\) to the group. This last step cannot be used for arbitrary growing cofactors.
+
+\textbf{Growing cofactors and moving targets.} Suppose instead that the least integer greater than one in the varying group tends to infinity (take this minimum as infinity if none exists). For any fixed \(A,\epsilon\) a positive reciprocal mass of ordinary sources must fail (1) for their selected lengths. Indeed the same diagonal argument works with (2). For each persistent ordinary prime every witnessing length must tend to infinity, since \(G_n(p)\ge\gamma\) and the least possible \(\gamma\) tends to infinity. Section 2 then allows at most \(r\) persistent ordinary primes. Thus once again the limiting abundancy identity is impossible.
+
+In particular a bounded list of recipient primes all tending to infinity must, on a positive reciprocal mass of sources, receive less than \(p^\epsilon\) of the selected output or leave more than \(p^A\) outside the list. For the full lengths there is a further case where moving targets are unnecessary. If every persistent prime on the diagonal subsequence has bounded exponent, even groups with small fixed elements cannot capture all but vanishing reciprocal mass under (1). Otherwise pass to a subsequence fixing the witnesses for each persistent prime, which is possible since each full length is fixed. All persistent \(\gamma\) have finite joint support by the basis argument. Each prime in this support must persist in \(N\) by exact valuation balance. Its bounded exponent limits how many persistent ordinary rows it can receive, leaving only finitely many such rows in total. This leads to the same contradiction.
+
+\textbf{A least-prime consequence.} Let the smallest prime \(Y\) of \(N\) tend to infinity. Delete any bounded number of exact components, write \(X\) for the remaining product and \(W=\gcd(X,\sigma(X))\). Then \[
+                         \log W\ge (2-o(1))Y^2.                 \tag{6}
+\] For each remaining ordinary prime use the full length. In (1) take \(\gamma\) to be the part of the output supported on the deleted primes. Fix \(0<\epsilon<1\). Since \(G_{a_p+1}(p)>p^2\), any row with \(w\le p^{2-\epsilon}\) qualifies with \(A=2\). Its contribution, summed over all such rows, is \(O(Y^{-\delta})\). Omitted components and the Euler prime contribute \(O(1/Y)\). The other bases \(S\) therefore satisfy \[
+ \sum_{p\in S}\frac1p\ge\log2-o(1/\log Y),\qquad
+ \log W\ge(2-\epsilon)\sum_{p\in S}\log p.
+\] The first inequality uses \(\log I(p^{a_p})=1/p+O(1/p^2)\), the second that the product of the surviving \(w\) divides \(W\) by exact valuation balance.
+
+For fixed \(0<c<1\), summation by parts in the \href{https://cs.uwaterloo.ca/journals/JIS/VOL18/Deleglise/deleglise3.pdf\#page=8}{prime number theorem with classical error, §3.2} gives \[
+ \sum_{Y\le p\le cY^2}\frac1p
+ =\log2+\frac{\log c}{2\log Y}+o(1/\log Y).
+\] This is smaller than the required mass for large \(Y\). Since \(p\log p\) increases, replacing primes in that interval by primes further out at equal or greater reciprocal mass can only raise the log cost. Thus \(\sum_{p\in S}\log p\ge(c-o(1))Y^2\) by the same prime number theorem. Letting \(c\) tend to one and \(\epsilon\) to zero proves (6).
+
+For the largest prime \(P\), (6) also implies \(\log(N/P^3)\ge(2-o(1))Y^2\). At Euler exponent one with \(P=E\), delete \(P\) and its unique supplier and use \(N/P^3>W/6\) from the linked deletion argument. Otherwise delete \(P\) alone and use \(N\ge P^4W/2\).
+
+\subsection*{\color{ink}\sffamily 5. Scope and checks}\label{II-scope-and-checks}
+
+The rank here is over the rationals. Nothing in this proof establishes the analogous result modulo two. The tail bound excludes concentration into low rank. It allows groups growing in rank and does not prohibit globally distributed circulation. The adjacent \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/16-Distribution/tail/check.py}{checker} tests the elementary reductions and rank controls. It does not verify the analytic inputs or the unbounded statements. No priority claim is made.
+\parttitle{III}{RANK AND SIZE}{A quantitative obstruction to bounded rank}
+\subsection*{\color{ink}\sffamily 1. A ceiling which conflicts with low rank}\label{III-a-ceiling-which-conflicts-with-low-rank}
+
+Write \(\sigma\) for the sum of positive divisors, \(I(m)=\sigma(m)/m\) for abundancy and \(v_p\) for the prime valuation. Let \(N\) be odd and perfect, so \(I(N)=2\). Write \(a_p=v_p(N)\) and \(G_n(p)=(p^n-1)/(p-1)\). One prime \(E\) has odd exponent since \(v_2(\sigma(N))=1\). At every other prime, called ordinary, \(n_p=a_p+1\) is odd and at least three. Put \[
+ r=\operatorname{rank}_{\mathbb Q}
+     \big(v_q(G_{n_p}(p))\big)_{p\mid N,\ p\ne E;\ q\mid N}.
+\] Every prime factor of an ordinary row belongs to \(N\). Thus \(r\) is the multiplicative rank of the ordinary divisor sums. No reduction modulo two is used in defining this rank.
+
+\textbf{Proposed theorem.} With \(\log^* x\) counting natural logarithms until the result is at most one, there is an absolute constant \(C\) such that \[
+ \boxed{\log^* N\le 7r+\log^*(r+2)+C.}                         \tag{1}
+\] Section 6 sharpens the coefficient from seven to \textbf{two}. In particular a uniform rank ceiling leaves only finitely many possibilities. If one erases any \(h\) vertices and calls the remaining ordinary submatrix rank \(s\), use \(r\le s+2h\) in (1). This remains valid when \(h\) varies. A nonzero order-\(r\) minor needs at least one nonzero permutation term. Drawing an arrow \(p\to q\) for a positive valuation, the full graph contains at least \(r\) arrows with different sources and different targets. Each chosen arrow meets at most two others, so at least \(r/3\) can be taken with disjoint endpoints.
+
+This is a very slow lower bound. A uniform rank ceiling on all odd perfect numbers remains unproved. We use classical published estimates, with no assumption on \(abc\). No priority or formal verification is claimed.
+
+\subsection*{\color{ink}\sffamily 2. Short bases at very high rows}\label{III-short-bases-at-very-high-rows}
+
+Use row heights \(H_p=\log G_{n_p}(p)\) and base sizes \(u_p=\log p\). The following argument works for an arbitrary finite family of different odd primes, one length \(n_p\ge3\) per prime, with the full valuation vectors of the outputs of rational rank at most \(r\). Let \[
+ \theta=1/[20(r+1)],\qquad T_0=\exp(\exp(c(r+1)^2))
+\] with a sufficiently large absolute \(c\). Fix any \(T\ge T_0\). Modulo the span of the rows with \(H_p<T^\theta\), the rows satisfying \[
+ T\le H_p<\exp(\sqrt T),\qquad u_p\le T^\theta                 \tag{2}
+\] are linearly independent.
+
+\textbf{Proof.} Otherwise take a minimal dependence using rows (2) and an independent basis chosen from the low rows. It involves at most \(r+1\) rows. Every valuation entry is at most \(\exp(\sqrt T)/\log 2\). Cofactors of a full-rank minor produce integer coefficients \(b_p\), not all zero, with \[
+ \log\max_p|b_p|\le \log(r!)+r(\sqrt T+1).
+\] This gives \(\sum b_p\log G_{n_p}(p)=0\) by prime factorization. Leave the low rows as they are and replace the high logarithms by \(n_p\log p-\log(p-1)\). The resulting linear form is \[
+ \Lambda=-\sum_{\rm high} b_p\log(1-p^{-n_p}).
+\] It is nonzero. Otherwise the products of the fractions \(1-p^{-n_p}\) with positive coefficients and with absolute negative coefficients would agree. The two reduced denominators are coprime since the base primes are different. The common value would be an integer, impossible since at least one side is strictly between zero and one.
+
+As \(p^{n_p}>G_{n_p}(p)\), the upper bound is \(|\Lambda|\le 2(r+1)\max|b_p|\exp(-T)\). We apply Matveev's estimate for integer logarithms as stated in \href{https://www.numdam.org/item/JTNB_2020__32_1_259_0.pdf\#page=5}{Yamada, Lemma 2.1}. This is a variation on the elimination used in his Lemma 4.1. There are at most \(2r+2\) logarithms of integers at least two. Their arguments have logarithm at most \(T^\theta\), including the low outputs. Use the same height parameter \(T^\theta\) for all arguments. Since \(n_p\le1+H_p/\log3\), the log coefficient bound for the form is \(O((r+1)\sqrt T)\). The displayed constant in that lemma, including its dimension factor, is bounded by \(\exp(O((r+1)\log(r+2)))\). Consequently \[
+ -\log|\Lambda|
+ \le\exp(O((r+1)\log(r+2)))T^{1/2+(2r+2)\theta}
+ \le T^{3/4},
+\] after enlarging \(c\). This contradicts the upper bound, which is at most \(\exp(-T/2)\). All choices of \(c\) below are uniform in \(r\).
+
+\subsection*{\color{ink}\sffamily 3. Rank accounting and the reciprocal tail}\label{III-rank-accounting-and-the-reciprocal-tail}
+
+From any starting value \(T\ge T_0\) form consecutive intervals \([T_j,T_{j+1})\) by taking \(T_0\) temporarily equal to that starting value and \(T_{j+1}=\exp(\sqrt{T_j})\). Write \(R_j\) for the rank of rows of height below \(T_j\). Then \(T_{j-1}<T_j^\theta\) for \(j\ge1\). By Section 2 the number of rows satisfying (2) over the entire sequence is at most \[
+     R_1+\sum_{j\ge1}(R_{j+1}-R_{j-1})\le 2r.                 \tag{3}
+\] The first interval uses only independence, without the quotient. The sum telescopes once all ranks have stabilized.
+
+In particular, for \(Z\ge T_0\) start at \(T=Z^{1/\theta}\). At most \(2r\) bases with \(u_p\le Z\) have \(H_p\ge T\). For smaller rows project to \(r\) independent columns (or fewer if appropriate). The projection distinguishes different row vectors. Each entry has at most \(3T\) choices. Given the output and the length, the base is unique by monotonicity, and \(n_p\le 1+T/\log3\). Hence \[
+ \#\{p:u_p\le Z\}\le 2r+(3Z^{1/\theta})^{r+1}\le Z^{50(r+1)^2}.
+\] This bound concerns ordinary rows. Including the one remaining prime of an odd perfect number, we have for \(Z\ge T_0\) \[
+ \#\{p\mid N:u_p\le Z\}\le Z^{51(r+1)^2},
+ \qquad \sum_{p\mid N,\ u_p\ge Z}1/p\le \exp(-Z/2).            \tag{4}
+\] For the second bound, sum over unit intervals starting at \(Z\). For \(t\ge T_0\), \((t+1)^{51(r+1)^2}\le\exp(t/4)\), leaving a geometric sum.
+
+\subsection*{\color{ink}\sffamily 4. A rank jump or a bound on the size of a row}\label{III-a-rank-jump-or-a-bound-on-the-size-of-a-row}
+
+Return to the original \(T_0\). Suppose all prime factors of \(G_n(p)\) are at most \(\exp(U)\), for \(U\ge T_0\). Then \[
+                   \log G_n(p)\le\exp(\exp(C_1 U))            \tag{5}
+\] for an absolute \(C_1\). Indeed \(n<\exp(U)\) by the primitive divisor theorem \href{https://www.numdam.org/item/JTNB_2020__32_1_259_0.pdf\#page=5}{Yamada, Lemma 2.3}, since \(p\) is odd and \(n\ge3\). Strip cubes from the output to write \(G_n(p)=b y^3\) with \(\log b\le2U\exp(U)\). The polynomial \(G_n\) has \(d=n-1\ge2\) distinct roots and coefficients one. \href{https://arxiv.org/pdf/1301.7168\#page=4}{Bérczes, Evertse and Győry, Theorem 2.1} over the rationals with just the infinite place, exponent three and joint coefficient height \(\log b\) gives \[
+ \log p\le (6d)^{378d^3}\exp(72d^3\log b).
+\] Now \(\log G_n(p)<n\log p\) gives (5).
+
+Call an interval a jump if \(R_{j+1}>R_j\). At most \(r\) intervals jump. If \(j\ge3\) and none of \(j-3,j-2,j-1,j\) jumps, every row of height below \(T_{j+1}\) is in the span of rows below \(T_{j-3}\). Its support is contained in theirs. Formula (5) bounds its height by \(\exp(\exp(C_1 T_{j-3}))<T_j\), since \(\log\log T_j=\tfrac12\exp(\sqrt{T_{j-3}}/2)\). Thus every occupied ordinary height interval either has index below three or is one of the four intervals starting with a jump.
+
+\subsection*{\color{ink}\sffamily 5. No long gap is possible}\label{III-no-long-gap-is-possible}
+
+Mark an interval when it contains a height \(H_p\) or a base size \(u_p\) of any component, including \(E\) with \(H_E=\log\sigma(E^{a_E})\). For an ordinary height in interval \(j\), its base either satisfies (2), or lies in interval \(j-1\) or \(j\) (or below \(T_0\) if \(j=0\)), since \(u_p<H_p\). Consequently each jump accounts for at most five occupied indices when the preceding interval is included. By (3) there are at most \(2r\) additional ordinary base marks. Adding the three initial indices and at most two marks for \(E\), at most \(7r+5\) intervals are marked. Choose an unmarked index \(j\le 7r+5\), and write \(T=T_j\), \(V=T_{j+1}\).
+
+For each component with \(H_p<T\) use its exact abundancy. For a base \(u_p<T\) with \(H_p\ge V\), use \(p/(p-1)\) instead. Omit the bases \(u_p\ge V\). This covers all possibilities because the interval is empty and \(u_p<H_p\) for all components. Denote the rational product by \(J\). By (4), the logarithm of its denominator is at most \[
+                T^{51(r+1)^2+1}< V/8 .
+\] Each included factor has denominator at most \(\exp(T)\), and each infinite-series substitution costs at most \(2\exp(-V)\) in the logarithm. By (4) the omitted logarithms total at most \(2\exp(-V/2)\). Since the true product is two, this gives \(|J-2|<\exp(-V/4)\). The denominator bound forces \(J=2\).
+
+The exact factors have total 2-adic valuation at most one. Each infinite-series substitution has strictly negative 2-adic valuation. Therefore none was made. The exact factors alone give abundancy two, forcing all components to have been included since every proper divisor has smaller abundancy. Hence \(\log N\le T^{51(r+1)^2+1}<T_{j+1}\). Iterating \(\log T_{i+1}<T_i\) and using \(\log^* T_0\le\log^*(r+2)+O(1)\) gives (1).
+
+\subsection*{\color{ink}\sffamily 6. A sharper estimate by grouping heights}\label{III-a-sharper-estimate-by-grouping-heights}
+
+The same ingredients give \[
+              \boxed{\log^* N\le 2r+\log^*(r+2)+O(1).}         \tag{6}
+\] Order the ordinary rows by height, selecting a row whenever it increases the rank. For each of the \(r\) selected rows let \(B\) be its height rounded up to \(T_0\) if smaller. Assign each row of height at least \(T_0\) to the last selected row at or before it in the ordering. All support primes of the assigned row come from selected rows up to that point, so have logarithm at most \(B\). Its height is therefore in \([B,\exp(\exp(C_1B))]\) by (5).
+
+Applying (3) to the sequence of intervals starting at \(B\), at most \(2r\) rows assigned to this selection have \(u_p\le B^\theta\). Thus all ordinary heights and base sizes at or above \(T_0\) are covered by \(r\) closed intervals \[
+              [B^\theta,\exp(\exp(C_1B))]
+\] and at most \(2r^2\) single points. Include two more points for \(E\).
+
+Set \(M=100(r+1)^2\), \(D=2M/\theta\) and start at \(T=T_0\). Look for a gap \([T,T^M)\). If it hits a closed interval, then \(B<T^{M/\theta}\). Replace \(T\) by \(\exp(\exp(T^D))\), beyond that interval. If it hits only single points, replace \(T\) by \(T^M\), passing at least one of them. Hence at most \(r\) double exponential steps and at most \(2r^2+2\) power steps are required. For the resulting gap the rational argument of Section 5 applies unchanged with \(V=T^M\), giving \(\log N<T^M\). Count this last power as one more power step.
+
+For precision put \(A=M^{2r^2+3}\). A block of power steps raises its input to an exponent at most \(A\). The initial block ends at \(x_0\le T_0^A\), and each double exponential step together with subsequent power steps gives \[
+ x_{i+1}\le\exp(\exp(x_i^D+\log A))\le\exp(\exp(x_i^{D+1})).
+\] Take \(W_0=T_0^{A(D+2)}\) and \(W_{i+1}=\exp(\exp(W_i))\). Induction gives \(W_i\ge x_i^{D+2}\) since \(x_i^{D+2}\ge x_i^{D+1}+\log(D+2)\). Now \(\log\log W_0=O((r+1)^2\log(r+2))\), so \(\log^* W_0\le\log^*(r+2)+O(1)\). This proves (6).
+
+\subsection*{\color{ink}\sffamily 7. Allowing signed integer approximations}\label{III-allowing-signed-integer-approximations}
+
+Let \(v_p\) denote the ordinary row of valuations in Section 1, and for this section let \(r\) be the rational rank of a family of \textbf{signed integer} rows \(z_p\) on the same columns. Suppose that for some \(b\ge 1\), \[
+ \max_{p\ne E}\ \sum_{q\mid N}|v_{p,q}-z_{p,q}|\log q\le b.
+\] Then, uniformly in the approximations and in \(b\), \[
+        \boxed{\log^* N\le 2r+\log^*(r+2+b)+O(1).}            \tag{7}
+\] Thus even if a bounded amount of prime factorization is changed separately in every row, the resulting rank must grow along any unbounded sequence. We use the full ordinary divisor sums throughout.
+
+\textbf{Proof.} Write \(\gamma_p=\prod_{q\mid N}q^{z_{p,q}}\) and \[
+ G_{n_p}(p)=\gamma_p\,m_p/d_p,\qquad
+ \gcd(m_p,d_p)=1,\qquad \log(m_pd_p)\le b
+\] with \(m_p,d_p\) positive integers. By unique factorization \(\log(m_pd_p)\) equals the weighted error of row \(p\). Keep \(H_p\) and \(u_p\) defined using the original components. Keep \(\theta\) as in Section 2 and enlarge the starting threshold to \[
+ T_*=\exp\!\big(\exp(c(r+1)^2)+20(r+1)b\big).
+\] In particular \(b\le T_*^\theta\) and \(e^{2b}\le T_*\). Every \(z_p\) has weighted absolute sum at most \(H_p+b\).
+
+\textbf{Independence.} For \(T\ge T_*\), the approximating rows in (2) are independent modulo the span of the approximating rows of original height below \(T^\theta\). In the contrary case the minor argument gives a relation \(\sum c_p\log\gamma_p=0\) involving at most \(r+1\) rows and at least one high row. Since the absolute entries are at most \((\exp(\sqrt T)+b)/\log 2\), we have \(\log\max |c_p|\le\log(r!)+r(\sqrt T+2)\). For each high row replace \(\log\gamma_p\) by \[
+             n_p\log p-\log((p-1)m_p)+\log d_p.
+\] For each low row use the two logarithms of the reduced numerator and denominator of \(\gamma_p\). Omit logarithms of one. The resulting form is exactly \(-\sum_{\rm high}c_p\log(1-p^{-n_p})\), nonzero by the same coprime-denominator argument. All argument logarithms are at most \(2T^\theta\). With at most \(3(r+1)\) of them the Matveev estimate of Section 2 gives \[
+ -\log|\Lambda|\le \exp(O((r+1)\log(r+2)))\,
+                      T^{1/2+3(r+1)\theta}\le T^{3/4},
+\] contradicting \(|\Lambda|\le\exp(-T/2)\) as before. Thus (3) holds for the ranks of the approximating rows ordered by original height.
+
+\textbf{Counting.} For \(Z\ge T_*\) start the intervals at \(T=Z^{1/\theta}\). As before there are at most \(2r\) high rows with \(u_p\le Z\). Below height \(T\), each projected coordinate of \(z_p\) has at most \(8T\) integer choices, including both signs. The projection onto \(r\) independent columns determines \(\gamma_p\). There are at most \(e^{2b}\) choices of the pair \((m_p,d_p)\) and at most \(3T\) possible lengths. These data determine the base by monotonicity. Including \(E\) gives \[
+ \#\{p\mid N:u_p\le Z\}\le 1+2r+e^{2b}(8T)^r\,3T
+                           \le Z^{51(r+1)^2}.
+\] Hence both bounds in (4) still hold above \(T_*\).
+
+\textbf{Covering the original heights.} Select rows greedily by increases in the rank of the \(z_p\), in order of original height. Every row of height at least \(T_*\) has \(z_p\ne0\), since \(z_p=0\) would imply \(H_p\le b\). It can therefore be assigned to a selected row as in Section 6, rounding \(B\) up to \(T_*\) if necessary. At a prime \(q>e^b\) no entry can have changed, because an integer change there would cost more than \(b\). If such a prime divides an assigned output, it occurs in some selected row up to that point by linear dependence, so \(\log q\le B\). All other prime factors satisfy \(\log q\le b<B\). Formula (5) now bounds the original height by \(\exp(\exp(C_1B))\).
+
+This recovers the cover by \(r\) intervals and at most \(2r^2+2\) points, including the case \(r=0\) when only the two exceptional points can occur. The gap argument uses the actual components of \(N\), so neither the abundancy comparison nor its 2-adic test changes. In the last estimate of Section 6 use \(W_0=T_*^{A(D+2)}\). Then \[
+ \log\log W_0=O\big((r+1)^2\log(r+2)+\log(b+2)\big).
+\] Consequently \(\log^* W_0\le\log^*(r+2+b)+O(1)\), proving (7).
+
+\subsection*{\color{ink}\sffamily 8. Scope and checks}\label{III-scope-and-checks}
+
+This deduction concerns the full integer valuations, without reducing them modulo a prime. The 2-adic valuation singles out the exceptional component and enforces the final rational test. The proof supplies no universal upper bound on rank. The adjacent \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/16-Distribution/ceiling/check.py}{checker} exercises the rational dependence argument, rank accounting, support containment, the interval sweep and the exact abundancy approximation on finite controls. It does not certify the analytic estimates or the infinite statement.
+\parttitle{IV}{DIRECTED PATHS}{Directed paths in a fixed range of primes}
+\subsection*{\color{ink}\sffamily Statement}\label{IV-statement}
+
+Suppose an odd integer \(N\) satisfies \(\sigma(N)=2N\), where \(\sigma\) is the sum of positive divisors. Put \(a_p=v_p(N)\). Exactly one exponent is odd because \(v_2(\sigma(N))=1\). Call the primes of even exponent ordinary. Fix integers \(L\ge3\) and \(h\ge0\). Delete the unique prime of odd exponent and at most \(h\) other primes. For each remaining prime select \textbf{any} odd prime \(\ell_p\le L\) dividing \(a_p+1\). The result assumes such choices exist. The exponents themselves can grow without bound.
+
+Put \(F_d(z)=1+z+\cdots+z^d\). Draw \(p\to q\) when \(q\) is a remaining prime dividing \(F_{\ell_p-1}(p)\). Every factor of that odd sum belongs to \(N\), since it divides \(\sigma(p^{a_p})\). A simple directed path of length \(k\) uses \(k+1\) distinct primes. Let \(P_k\) be the set of vertices at which at least one such path begins.
+
+\textbf{Theorem.} Fix \(L,h\) and a positive integer \(k\). For all sufficiently large such \(N\), uniformly in the deletions and choices,
+
+\[
+             \sum_{p\in P_k}\frac1p\ \ge\ c(L,h,k)>0.
+\]
+
+\textbf{Fixed-box consequence.} Fix also a positive integer \(m\). There exists a bound \(Z=Z(L,h,k,m)\) such that for all sufficiently large such \(N\) the graph contains \(m\) vertex-disjoint simple paths of length \(k\) \textbf{entirely on primes at most \(Z\)}. Every edge of those paths lies in \([1,Z]^2\). The bound is independent of \(N\), the deletions and the choices.
+
+This strengthens the single-arrow conclusion of \href{https://github.com/jacobalansussman/mathslop/blob/264697ae33aada51457ccb469e826350d81f2971/papers/odd-perfect-numbers/15-Circulation/WIDTH.md}{the deletion argument} for bounded choices of \(\ell_p\). We impose no bound on the number of outgoing arrows. The argument gives no practical threshold.
+
+\subsection*{\color{ink}\sffamily 1. Closed sets with bounded components and depth}\label{IV-closed-sets-with-bounded-components-and-depth}
+
+Fix a set \(T\) of at most \(s\) primes. Consider any finite set \(C\) of distinct odd primes outside \(T\) with a choice of \(d_p=\ell_p-1\) as above at each vertex, all prime divisors of \(F_{d_p}(p)\) belonging to \(C\cup T\). Here \(N\) need not exist. Form the directed graph inside \(C\). A block is a strongly connected component. Contract the blocks to obtain an acyclic graph.
+
+Let \(Z_{b,j}(T)\) be the union of all such \(C\) with at most \(b\) vertices per block and at most \(j\) blocks along any directed path. The total number of blocks in \(C\) is unrestricted.
+
+\textbf{Lemma.} For fixed \(T\), the set \(Z_{b,j}(T)\) is finite. Uniformly in \(T\), for every \(\delta>0\),
+
+\[
+   |Z_{b,j}(T)\cap[1,X]|\ll_{b,j,L,s,\delta} X^\delta
+                       \qquad(X\ge 2).
+   \tag{1}
+\]
+
+The two conclusions serve different purposes. The estimate controls the reciprocal tail when \(T\) moves. Finiteness rules out an infinite set of fixed primes surviving in the limit.
+
+First consider a strongly connected block of \(m\) primes \(p_i\), with outside factors in some set \(Q\) of primes. Write
+
+\[
+ F_{d_i}(p_i)= A_i\prod_j p_j^{M_{ij}},\qquad
+ D=\operatorname{diag}(d_i),\quad M_{ij}\ge0,\quad M_{ii}=0.
+ \tag{2}
+\]
+
+Each \(A_i\) is a positive integer supported on \(Q\). For \(m=1\), each \(A_1\) determines at most one base for each \(d_1\). When \(Q\) is fixed and finite there are finitely many such bases by \href{https://www.numdam.org/item/JTNB_2020__32_1_259_0.pdf\#page=7}{Yamada, Remark 3.4}, summing over possible lengths and largest used output prime.
+
+Now let \(m\ge2\). Each arrow gives \(p_j\le F_{d_i}(p_i)<p_i^L\). Thus the logarithms of all bases in the block are comparable with constants depending only on \(m,L\). The entries \(M_{ij}\) are bounded for the same reason. There are finitely many matrix choices.
+
+For any matrix choice admitting arbitrarily large minimum base,
+
+\[
+                  \rho(D^{-1}M)<1,\qquad H=(D-M)^{-1}>0
+                  \quad\text{entrywise}.                         \tag{3}
+\]
+
+Indeed with \(x_i=\log p_i\) and \(\epsilon_i=\log(F_{d_i}(p_i)/p_i^{d_i})>0\),
+
+\[
+             (D-M)x=\log A-\epsilon .
+\]
+
+Multiply by a positive left Perron vector of \(D^{-1}M\) after premultiplying by \(D^{-1}\). A spectral radius greater than one would send the left side to minus infinity as all \(p_i\) grow, with right side bounded below by \(-o(1)\). Equality forces all \(A_i=1\) eventually by integrality and then forces a strictly negative right side against zero. The positive inverse now follows from the geometric series and strong connectivity.
+
+For large minimum base the \(A_i\) determine at most one solution for given \(D,M\). Subtract the logged equations for two solutions. The coefficient matrix on the difference of log bases is \(\operatorname{diag}(c_i)-M\), where \(c_i\) is the slope of \(\log F_{d_i}(e^x)\) between the two log bases, or its derivative for equal bases. As the minimum increases, \(c_i\to d_i\), so the matrix is invertible by (3). The threshold is uniform over the finite matrix list. A bounded minimum bounds every base. Thus each tuple \(A\) determines a bounded number of solutions uniformly in \(Q\). If one base is at most \(X\), each \(A_i\) is at most \(X^{L^m}\) by strong connectivity.
+
+\subsection*{\color{ink}\sffamily 2. Why fixed outside primes allow only finitely many blocks}\label{IV-why-fixed-outside-primes-allow-only-finitely-many-blocks}
+
+Suppose infinitely many distinct blocks occur with fixed outside support. Take fixed \(D,M\) and minimum base tending to infinity, so (3) holds. Define
+
+\[
+ U_i=\prod_j A_j^{H_{ij}}.
+\]
+
+Then \(U_i^{d_i}=A_i\prod_j U_j^{M_{ij}}\) and \(\log U-x=H\epsilon\to0\). The \(U_i\) are positive algebraic integers since \(H\) has positive rational entries. Take the number field generated by positive roots of the outside primes of degree a common denominator of \(H\). Let \(S\) contain all places over those primes and all infinite places.
+
+At \(z=0\) the equations
+
+\[
+    \sum_{k=0}^{d_i} z_i^{d_i-k} f_i^k
+                  =\prod_j f_j^{M_{ij}}                       \tag{4}
+\]
+
+have solution \(f_i=1\) and Jacobian \(D-M\) in the unknowns \(f_i\) after moving the right sides to the left. Thus there are convergent power series with rational coefficients there by the implicit function theorem and coefficient recursion. At \(z_i=1/U_i\) their values are \(p_i/U_i\) by local uniqueness.
+
+Apply \href{https://www.numdam.org/item/10.1016/j.ansens.2004.09.003.pdf\#page=3}{Corvaja and Zannier, \emph{S-unit points on analytic hypersurfaces}, Theorem 1} to each series, with input \(w=(z_1,\dots,z_m,z_1^2)\), ignoring the last coordinate in the series. Here are the height checks.
+
+\begin{itemize}
+\tightlist
+\item
+  The coordinates are \(S\)-units tending to zero at the chosen real embedding.
+\item
+  All conjugates of each \(U_i\) have the same modulus. Hence \(h(U_i)=\log U_i\). These logarithms are comparable, so the sum of coordinate heights is \(O(-\log\max_j |w_j|)\).
+\item
+  Each value \(p_i/U_i\) is an \(S\)-integer, with zero contribution to height outside \(S\).
+\item
+  Its height is at most \(\log p_i+\log U_i=O(h(w))\), where \(h(w)\) is projective height. The extra coordinate gives \(h(w)\ge h(z_1^2/z_1)=\log U_1\).
+\end{itemize}
+
+Passing to an infinite subsequence, each series agrees near the origin with a polynomial \(P_i\) on a translate of a subtorus containing that subsequence. Different series may use different translates. Choose two points of the subsequence with every \(U_i\) strictly increasing and every \(A_i\) nondecreasing, possible by successively taking nondecreasing subsequences of integers. Put
+
+\[
+ U_i(t)=U_i(0)\left(\frac{U_i(1)}{U_i(0)}\right)^t,\quad
+ A_i(t)=\frac{U_i(t)^{d_i}}{\prod_jU_j(t)^{M_{ij}}},\quad
+ y_i(t)=U_i(t)P_i(w(t)),
+\]
+
+where \(w(t)\) uses the same inverse coordinates. The entire real parameter curve belongs to every chosen translate, because their defining monomial equations hold at both endpoints and the coordinates are positive. As \(t\to+\infty\) the curve approaches the origin in \(w\) and (4) gives
+
+\[
+                F_{d_i}(y_i(t))=A_i(t)\prod_j y_j(t)^{M_{ij}}.
+\]
+
+These identities extend to all real \(t\) by real analyticity, as does the reality of the \(y_i\). No \(y_j\) can vanish, since some \(M_{ij}>0\) and \(F_{d_i}\) has no real zero for even \(d_i\). Thus all \(y_i\) are positive, as they are for large positive \(t\). Applying \(H\) to the logged equations as before gives \(y_i(t)<U_i(t)\) everywhere. As \(t\to-\infty\), all \(y_i(t)\) tend to zero while each \(A_i(t)\) stays bounded, by the endpoint ordering. Every row has a positive entry, so each equation has left side tending to one and right side tending to zero. This proves fixed-support finiteness.
+
+\subsection*{\color{ink}\sffamily 3. How to handle arbitrarily many targets}\label{IV-how-to-handle-arbitrarily-many-targets}
+
+Induct on \(j\), starting with \(Z_{b,0}(T)=\varnothing\). For any \(p\in C\) consider its block. All vertices reachable from the block outside it form a closed set relative to \(T\), since no arrow can return to the block. Every path of blocks there can be extended backwards to include the block of \(p\), so this outside set has depth at most \(j-1\). Thus all exterior prime factors of (2) belong to
+
+\[
+                      Q=T\cup Z_{b,j-1}(T).
+\]
+
+For fixed \(T\) this is finite by induction, and Sections 1--2 prove fixed-support finiteness at depth \(j\).
+
+For moving \(T\), induction gives \(\sum_{q\in Q}q^{-\eta}\ll_{b,j,L,s,\eta}1\) for any \(\eta>0\), by summing the exponent \(\eta/2\) version of (1) on dyadic intervals and adding the at most \(s\) primes of \(T\). Hence
+
+\[
+ \#\{a\le Y : a\text{ a positive integer supported on }Q\}
+ \le Y^\eta\prod_{q\in Q}(1-q^{-\eta})^{-1}\ll Y^\eta.
+\]
+
+The last step follows by taking logs and using \(-\log(1-u)\le u/(1-2^{-\eta})\) for \(0\le u\le 2^{-\eta}\). When \(p\le X\), the tuple of at most \(b\) integers \(A_i\le X^{L^b}\) therefore has \(O(X^{\eta b L^b})\) possibilities. Section 1 bounds the number of solutions per tuple, with a bounded number of matrix choices. Taking \(\eta=\delta/(b L^b)\) proves (1). This step allows the number of distinct external targets to grow without bound.
+
+\subsection*{\color{ink}\sffamily 4. From a short path bound at one vertex to bounded blocks}\label{IV-from-a-short-path-bound-at-one-vertex-to-bounded-blocks}
+
+Take any \(p\notin P_k\) among the remaining vertices. Let \(C\) consist of all vertices reachable from \(p\), including \(p\) itself, and let \(T\) consist of the deleted primes. The set \(C\) is closed relative to \(T\). The block graph has depth at most \(k\), since any path of blocks extends back to the block of \(p\) and can be realized by a simple path from \(p\) using simple connecting paths inside successive blocks.
+
+A simple path starting anywhere in \(C\) has at most \(k^2\) vertices. Indeed choose a simple route from \(p\) to its start, containing at most \(k\) vertices. Mark the vertices of the path that are on this route, including its start. Each marked vertex followed by the run of unmarked vertices up to the next mark or the end forms a segment with at most \(k\) vertices, since the route prefix to that mark can be prepended without repetition. There are at most \(k\) segments.
+
+Put \(a=k^2\). Inside any one block the inequality \(q<u^L\) on arrows \(u\to q\) now gives \(\log u\le L^a\log q\) for every pair, by following a path back. The product of distinct internal targets at \(u\) is less than \(u^L\), so their number is at most \(D_0=L^{a+1}\). Every vertex in the block can be reached from a given one by a simple internal path, hence its size is at most \(b=\sum_{i=0}^{a-1}D_0^i\). Consequently \(p\in Z_{b,k}(T)\).
+
+\subsection*{\color{ink}\sffamily 5. Applying the lemma to perfect numbers}\label{IV-applying-the-lemma-to-perfect-numbers}
+
+By summing (1) with \(\delta=1/2\) over dyadic intervals,
+
+\[
+          \sum_{p\in Z_{b,k}(T),\ p>X} \frac1p
+                   \ll_{b,k,L,s} X^{-1/2}.
+\]
+
+Suppose the theorem fails along \(N\to\infty\), with the displayed mass in the theorem tending to zero. Take \(T\) to be the deleted primes, \(s=h+1\). Pass to a subsequence with each deleted position fixed or tending to infinity, and call the fixed set \(T_0\). For fixed \(X\), every remaining \(p\le X\) outside \(P_k\) eventually belongs to \(Z_{b,k}(T_0)\), since every reachable prime and every factor of its selected sum is at most \(X^{L^k}\). First taking the limit superior, then \(X\to\infty\), the tail bound shows that outside the \textbf{fixed finite set} \(T_0\cup Z_{b,k}(T_0)\) the reciprocal mass tends to zero.
+
+Since \(0<\log(\sigma(p^a)/p^a)<1/(p-1)\), only this fixed set contributes in the limit. Pass to a subsequence with each retained prime absent, fixed in exponent or divergent in exponent. Its limiting abundancy contribution is respectively one, \(\sigma(p^a)/p^a\) or \(p/(p-1)\). The product is two. The fixed powers have total 2-adic valuation of their abundancies at most one, and each divergent exponent would lower it. Thus only fixed powers occur, forming a fixed perfect divisor, impossible by strict increase of abundancy under proper divisibility.
+
+\subsection*{\color{ink}\sffamily 6. When the selected lengths are unrestricted}\label{IV-when-the-selected-lengths-are-unrestricted}
+
+Choose any prime \(\ell_p\mid a_p+1\) at each remaining prime and draw the same arrows. Let \(U_{k,L}\) consist of the vertices that can reach some \(q\) with \(\ell_q>L\) in fewer than \(k\) edges, including a route of zero edges. Then
+
+\[
+               \sum_{p\in P_k\cup U_{k,L}}\frac1p\ge c(L,h,k)>0
+\]
+
+for all sufficiently large \(N\), with no restriction on the choices. Indeed, for each vertex outside the union, \textbf{every} reachable vertex has selected length at most \(L\), as a shortest route is simple. Sections 4--5 then apply verbatim with the union replacing \(P_k\). This does not give a lower bound on the mass of the large-length vertices themselves.
+
+\subsection*{\color{ink}\sffamily 7. A uniform tail for bounded choices}\label{IV-a-uniform-tail-for-bounded-choices}
+
+The estimate in this section holds for every odd perfect number, regardless of the choices at other primes. Let \(B_L(N)\) consist of all ordinary \(p\mid N\) such that some odd prime \(\ell\le L\) divides \(a_p+1\). Then for \(Z\ge 3\),
+
+\[
+             \sum_{\substack{p\in B_L(N)\\p\ge Z}}\frac1p
+                    \ll_L\frac1{\log Z}.                         \tag{5}
+\]
+
+We give the fixed-modulus sieve argument to make uniformity in \(N\) and the cutoff explicit. For a related sieve with variable length labels see \href{https://github.com/jacobalansussman/mathslop/blob/264697ae33aada51457ccb469e826350d81f2971/papers/odd-perfect-numbers/05-Harmonic/Blocks.md}{Blocks}.
+
+Fix \(\ell\) and count its eligible primes \(p\in[X,2X)\), \(X\) large. Put \(Q=\lfloor\sqrt X\rfloor\). For every prime \(q\le Q\), exclude residue zero modulo \(q\) since \(p>q\). If \(q\equiv1\pmod\ell\) and \(q\nmid N\), exclude also the \(\ell-1\) elements of order \(\ell\) modulo \(q\). They are roots of \(F_{\ell-1}\), which at an eligible base divides \(N\). Thus the number of excluded classes is
+
+\[
+ \nu(q)=1+(\ell-1)\mathbf{1}_{q\equiv1\pmod\ell,\ q\nmid N}
+                  <q \qquad(q\le Q).
+\]
+
+For \(q>Q\) set \(\nu(q)=0\). By \href{https://www.math.tugraz.at/~elsholtz/WWW/papers/papers16actamathhungarica.pdf\#page=2}{Montgomery's large sieve, as stated by Croot and Elsholtz, Theorem 1}, the count is \(O(X/\mathcal D)\), where
+
+\[
+        \mathcal D=\sum_{d\le Q}\mu^2(d)
+                       \prod_{q\mid d}\frac{\nu(q)}{q-\nu(q)} .
+\]
+
+Here \(\mu\) denotes the Möbius function. To estimate the denominator take \(y=Q^{1/(4\ell)}\). The \href{https://www.math.tau.ac.il/~rudnick/courses/sieves2015/fixed\%20progressions.pdf\#page=2}{prime number theorem for fixed progressions with remainder, Rudnick, §2} and partial summation give
+
+\[
+ \sum_{q\le y}\frac1q=\log\log y+O(1),\quad
+ \sum_{\substack{q\le y\\q\equiv1\pmod\ell}}\frac1q
+       =\frac{\log\log y}{\ell-1}+O_\ell(1),\quad
+ \sum_{q\le y}\frac{\log q}{q}=\log y+O(1).
+\]
+
+All sums here are over primes. The possible loss from primes of \(N\) is bounded uniformly, since
+
+\[
+   \sum_{q\mid N}\frac1q\le\frac32\sum_{q\mid N}\log(1+1/q)
+                          \le\frac32\log 2.
+\]
+
+Indeed \(\log(1+1/q)\ge1/(q+1)\ge2/(3q)\) and the product of \(1+1/q\) is bounded by the abundancy. Consequently the unrestricted squarefree weight over primes up to \(y\) satisfies
+
+\[
+   W=\prod_{q\le y}\left(1+\frac{\nu(q)}{q-\nu(q)}\right),
+   \qquad \log W\ge\sum_{q\le y}\frac{\nu(q)}q
+                        \ge 2\log\log y-O_\ell(1).
+\]
+
+Normalize this product expansion by \(W\) to obtain a probability distribution on squarefree \(d\). Each \(q\le y\) divides \(d\) with probability \(\nu(q)/q\). Hence
+
+\[
+     \mathbb E[\log d]\le\ell\sum_{q\le y}\frac{\log q}q
+                       \le\tfrac14\log Q+O_\ell(1).
+\]
+
+At least half the weight lies on \(d\le Q\) for large \(X\) by Markov's inequality. Thus \(\mathcal D\ge W/2\gg_\ell(\log X)^2\). Summing the resulting \(O_\ell(X/(\log X)^2)\) count over the finitely many eligible labels and summing reciprocals on intervals \([2^j Z,2^{j+1} Z)\) proves (5). Enlarging the constant handles bounded \(Z\).
+
+\subsection*{\color{ink}\sffamily 8. Paths in a fixed box and infinite limiting support}\label{IV-paths-in-a-fixed-box-and-infinite-limiting-support}
+
+Return to the bounded-selection hypothesis. Use the theorem with deletion budget \(H=h+(m-1)(k+1)\), and choose \(X\) so large that the tail bound in (5) is below \(c(L,H,k)/2\). Even after deleting the vertices of up to \(m-1\) previously chosen disjoint paths, a simple path of length \(k\) starts at some \(p<X\). Every edge \(u\to q\) satisfies \(q<u^L\). Thus all vertices of this path are at most \(Z=\lceil X^{L^k}\rceil\). Repeating gives the fixed-box consequence.
+
+For any sequence of these selected graphs with \(N\to\infty\), take a diagonal subsequence along which each fixed prime is eventually absent, deleted or present with fixed selected label. For every prime dividing \(N\) eventually, also arrange that its exponent stabilizes or tends to infinity. The resulting graph on the persistently present, undeleted primes stabilizes inside each finite box. For every \(k,m\) it contains \(m\) disjoint paths of length \(k\), since the same finite box works throughout the subsequence. In particular the limiting support is infinite.
+
+Let \(S\) be the set of all persistent prime divisors, including persistent deletions, and let \(a_p^*\) denote their limiting exponents. Equation (5) bounds the reciprocal tail for the whole support of each \(N\) by \(O_L(1/\log Z)+(h+1)/Z\). The corresponding log abundancy tails are uniformly small by Section 5, so
+
+\[
+  2=\prod_{p\in S}
+        \left(\sum_{j=0}^{a_p^*}p^{-j}\right),
+\]
+
+where an infinite exponent gives \(p/(p-1)\). This is an absolutely convergent product in the real numbers. The finite-product valuation argument of Section 5 does not extend to it.
+
+The box may depend on \(k\) and the starting primes may change with \(k\). Even a locally finite graph consisting of disjoint finite paths of increasing lengths meets the path-packing conclusion without any infinite directed path. Establishing an infinite path in the arithmetic graph would require additional reasoning.
+
+\subsection*{\color{ink}\sffamily Relation to other drafts and checks}\label{IV-relation-to-other-drafts-and-checks}
+
+\href{https://github.com/jacobalansussman/mathslop/blob/264697ae33aada51457ccb469e826350d81f2971/papers/odd-perfect-numbers/05-Harmonic/Exit.md}{Exit} treats a varying common integer with controlled remainders and internal column constraints. Here several independent fixed exterior primes are allowed, the selected rows need only divide the actual divisor sums, and Section 1 separately treats moving support for counting. \href{https://github.com/jacobalansussman/mathslop/blob/264697ae33aada51457ccb469e826350d81f2971/papers/odd-perfect-numbers/05-Harmonic/Ends.md}{Ends} restricts the number of branching rows or large exponents. Neither number is bounded here.
+
+Run \texttt{python3\ check.py} with Python 3.9 or later. It checks the graph bounds for all 16,585 rooted cases on up to four labeled vertices. It checks the block normalization on 15 pairs and 22 triples of odd primes below 501 with selected lengths in \(\{3,5,7,11,13\}\), counting different length choices separately. The analytic argument needs mathematical review independently of those checks.
+
+\end{document}

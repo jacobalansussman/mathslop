@@ -1,0 +1,31 @@
+Training winner project-fraction
+Inputs, raw packing, smallest first, trained, checked inequalities 127 19 116 122 244
+Inputs, raw packing, smallest first, trained, checked inequalities 120 14 110 119 238
+Inputs, raw packing, smallest first, trained, checked inequalities 54 8 40 42 126
+Partial example, fully supplied rows and total components 20 1480
+Abundancy times 10^12 rounded down 1999906083870
+Signed and block tests, two-plane checks 9407 3120
+Directed prefix, missing copies, Euler probability with self-loops 3 6 1/9
+Directed prefix, missing copies, Euler probability with self-loops 5 21 1/29
+Directed prefix, missing copies, Euler probability with self-loops 6 25 1/35
+Quadratic reciprocity checks and prescribed lifts 74 221
+tree
+Tree vertices, edges, exact internal input counts 87 86 10
+Through radius two [7, 13, 29, 67, 103, 139, 401, 641, 821, 2801]
+Rows exporting factors, abundancy times 10^9 rounded down 55 1631268080
+Residue lifts checked 17986
+tail
+Root counts checked: 4242
+Cofactor splits checked: 2013
+Nonzero logarithmic forms checked exactly: 8446
+Reciprocal cost comparisons checked: 1955
+ceiling
+test_corrections 9984 passed
+test_support 384 passed
+test_intervals 19683 passed
+test_cover_sweep 17010 passed
+test_abundancy 729 passed
+bounded
+Loopless directed graphs checked: 4165, starting vertices: 16585
+Strongly connected prime blocks with selected degrees checked: {2: 15, 3: 22}
+PASS. The finite checks do not certify the analytic proofs.

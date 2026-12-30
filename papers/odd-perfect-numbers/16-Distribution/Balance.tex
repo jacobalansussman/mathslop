@@ -1,0 +1,297 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\usepackage{amsmath,amssymb,lmodern,microtype,geometry,xcolor,fancyhdr,booktabs,longtable,array,calc,hyperref,bookmark}
+\geometry{left=0.9in,right=0.9in,top=0.93in,bottom=0.94in}
+\definecolor{ink}{HTML}{172C44}
+\definecolor{lake}{HTML}{006B65}
+\definecolor{muted}{HTML}{435D6D}
+\hypersetup{pdfauthor={Jacob Sussman},pdftitle={Exact prime balance with directed returns},colorlinks=true,urlcolor=lake,linkcolor=lake}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.65pt}
+\linespread{0.985}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}JACOB SUSSMAN\quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{lake}\current}
+\fancyfoot[L]{\small\sffamily\color{muted}AI-assisted proof draft for review\quad / \quad 30 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\newcommand{\current}{ODD PERFECT NUMBERS}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\parttitle}[3]{\clearpage\renewcommand{\current}{#2}\phantomsection\pdfbookmark[1]{#3}{#1}\textsf{\color{lake}\small\bfseries #1}\par{\LARGE\sffamily\bfseries\color{ink}#3\par}\vspace{4pt}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\parttitle{I}{DIRECTED RETURNS}{Exact prime balance with directed returns}
+\subsection*{\color{ink}\sffamily 1. What if every edge has to come back?}\label{I-what-if-every-edge-has-to-come-back}
+
+In an odd perfect number, drawing arrows from each prime power to the primes in its divisor sum makes every prime reachable from every other prime. The cut proof is in \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/16-Distribution/tree/README.md}{the tree construction, Section 7}. That construction lacks this property. Here we impose it as well.
+
+Use distinct odd primes \(p\) in a finite or countable support \(\mathcal S\), with positive finite exponents \(a_p\). Set \(s_p=\sigma(p^{a_p})\) and \(I(p^{a_p})=s_p/p^{a_p}\). Put \(a_q=0\) outside the support. Require
+
+\[
+ \sum_{p\in\mathcal S}v_q(s_p)=a_q\quad(q\text{ odd prime}),\qquad
+ \sum_{p\in\mathcal S}v_2(s_p)=1,\qquad
+ \prod_{p\in\mathcal S} I(p^{a_p})=2.                             \tag{1}
+\]
+
+Draw \(p\to q\) when \(q\) is odd and \(v_q(s_p)>0\). The graph is strongly connected if every ordered pair is linked by a finite directed path. The factors \(s_p\) are always ordinary finite geometric sums. No divisor sum is taken of an infinite integer.
+
+\textbf{Theorem 1 (proposed).} There is an infinite support satisfying (1) with a \textbf{strongly connected} graph. The Euler prime is \(13\) with exponent one and every other exponent is even. Alternatively every prime can exceed an arbitrary prescribed bound, with the Euler prime allowed to vary. In that version the product can be prescribed to equal any \(C>1\) while keeping both valuation equations.
+
+\textbf{Theorem 2 (proposed).} For strongly connected systems satisfying (1), finiteness of the support is equivalent to existence of a stationary probability for the walk \[
+                   P_{ij}=v_i(s_j)/a_i.                            \tag{2}
+\] This walk goes from a demanded copy to its supplier, reversing the arrows above. Consequently even the strong connectivity in Theorem 1 leaves a distinction between local conservation and a finite perfect number.
+
+In the construction there are nested finite \textbf{deficient} integers whose graphs on their own primes are strongly connected. Their abundancies tend to two. Every fixed prime equation becomes exact and stays exact. Their ranks tend to infinity, even modulo two. None has all the required prime equations at once.
+
+\subsection*{\color{ink}\sffamily 2. The step that closes a cycle}\label{I-the-step-that-closes-a-cycle}
+
+Call a prime eligible if its predecessor has an odd prime divisor. Suppose \(v\) is an eligible prime waiting for its exponent, and \(S\) is a different eligible prime needing a copy. Fix an odd prime \(d\mid S-1\). Take any finite list \(\mathcal T\) consisting of \(S\) and possibly some fresh primes \(q\equiv1\bmod d\) different from \(v\). Write \(G_n(x)=(x^n-1)/(x-1)\).
+
+We will introduce a fresh prime \(t\) and make \[
+                 v\ \longrightarrow\ t\ \longrightarrow\ S .
+\] The first sum is \(G_n(v)\) with \(n=(t-1)/2\). The second will include \(G_d(t)\), with exactly one copy of each prime in \(\mathcal T\). Apart from those prescribed copies, the two sums avoid any fixed finite list of old primes, and the sum of reciprocals of \textbf{all distinct new factors} apart from the prescribed list can be made arbitrarily small. We include \(t\) in this small cost. The length \(n\) can be arbitrarily large.
+
+Choose \(M\) larger than all fixed data and impose the following reduced residue class modulo \(m\).
+
+\begin{itemize}
+\tightlist
+\item
+  Require \(t\equiv3\bmod4\).
+\item
+  For each \(q\in\mathcal T\) choose a residue of order \(d\) modulo \(q\). This is a simple root of \(G_d\) since \(q>d\). Of its \(q\) lifts modulo \(q^2\), choose one of the \(q-1\) for which \(q^2\nmid G_d(t)\).
+\item
+  Require \(t\equiv-1\bmod q\) at every other odd prime \(q\le M\), including \(v\).
+\end{itemize}
+
+Here \(m\) is the product of 4 and the indicated odd prime powers. The Chinese remainder theorem applies. For a prime \(t\) in this progression above \(M\), \(n\) is odd, has no prime factor at most \(M\), and \(t\) itself is eligible. At a prescribed prime the chosen residue is different from one. At the others \(G_d(-1)=1\). Quadratic reciprocity gives \[
+ \left(\frac vt\right)=(-1)^{(v-1)/2}\left(\frac tv\right)
+       =(-1)^{(v-1)/2}\left(\frac{-1}v\right)=1,
+\] so \(v^n\equiv1\bmod t\) and \(t\mid G_n(v)\).
+
+Each prime \(q\mid G_n(v)\) has order \(j>1\) for \(v\) modulo \(q\), with \(j\mid n\). Order one would imply \(q\mid v-1\) and \(q\mid n\), impossible. Thus \(q\equiv1\bmod j\) with \(j>M\), so \(q\) is fresh and eligible. The nonprescribed primes of \(G_d(t)\) are also above \(M\) and eligible by their order \(d\). This proves all the required divisibilities. We still need to control how much the extra primes increase the real product.
+
+\subsection*{\color{ink}\sffamily 3. An averaging argument for the cost}\label{I-an-averaging-argument-for-the-cost}
+
+Keep \(M\) and \(m\) fixed. Average over primes \(t\) in the chosen progression in \((x,2x]\), with \(x\) arbitrarily large. For \(1<j\le(\log x)^3\) coprime to \(m\), the probability of any specified reduced class modulo \(j\) is at most \(2/\varphi(j)\) for sufficiently large \(x\). This follows from the \href{https://mathworld.wolfram.com/Siegel-WalfiszTheorem.html}{Siegel--Walfisz theorem} at moduli \(m\) and \(mj\le(\log x)^4\). The threshold for \(x\) may depend on \(m\).
+
+For \(q>M\) prime with \(q\le(\log x)^3\) there are at most \(d\) possible classes for \(q\mid G_d(t)\). Hence the expected reciprocal cost of these primes is at most \(2d\sum_{q>M}1/(q(q-1))\). Larger factors contribute \(O_d(1/\log^2 x)\) deterministically by the size of \(G_d(t)\).
+
+The other output has a length that grows with \(t\). For each possible order \(j>1\), the corresponding primes divide \(v^j-1\), so number at most \(j\log v/\log 2\). They are distinct integers \(1\bmod j\). Summing reciprocals of the smallest possible such integers bounds their total by \(O_v(\log(2j)/j)\). In order to occur we must have \(j\mid n\), hence \(j>M\) and \(\gcd(j,m)=1\). For \(j\le(\log x)^3\) the event requires \(t\equiv1\bmod j\). Thus this part of the expected cost is bounded by
+
+\[
+          O_v\left(\sum_{j>M}\frac{\log(2j)}{j\varphi(j)}\right)=o_{M\to\infty}(1).
+\]
+
+For convergence one may use \(\varphi(j)\ge\sqrt{j/2}\), immediate on prime powers and then by multiplication. For \((\log x)^3<j\le x\) the trivial count \(1+x/j\) over integers gives probability \(O_m(\log x/j)\) since there are \(\asymp_m x/\log x\) primes in the averaging set. The remaining expectation is at most
+
+\[
+         O_{m,v}\left(\log x\sum_{j>(\log x)^3}\frac{\log(2j)}{j^2}\right)
+              =o_{x\to\infty}(1).
+\]
+
+Choose \(M\) first so the convergent tails are small, then \(x\) sufficiently large for that fixed modulus. Some \(t\) has small \textbf{combined} cost. This use of two limits requires no uniform theorem at exponentially large moduli relative to \(x\).
+
+Finally we need \(t\) itself to have some incoming demand left after receiving \(v_t(G_n(v))\) copies. Set \(a_t=de-1\) for an arbitrarily large prime \(e\), so \[
+                G_{de}(t)=G_d(t)\,G_e(t^d).
+\] Take \(e>t^d\) and larger than all primes so far including both output lists, and take \(de-1>v_t(G_n(v))\). All factors of \(G_e(t^d)\) exceed \(e\) by their order \(e\) for \(t^d\). Their reciprocal sum is at most \(d\log t/\log e\), arbitrarily small. In particular there is at least one fresh target. Extra factors shared by \(G_n(v)\) and \(G_d(t)\) cause no problem. We record their \textbf{total} multiplicities as soon as the step is complete.
+
+\subsection*{\color{ink}\sffamily 4. Two queues and a convergent product}\label{I-two-queues-and-a-convergent-product}
+
+At the end of a stage the vertices with assigned exponents form a finite strongly connected graph. Every output of an assigned vertex has been recorded, including possible edges to unset targets. Keep two queues, each served in order of arrival.
+
+\begin{itemize}
+\tightlist
+\item
+  The first queue consists of unset targets. Each has already received a positive number of copies from assigned vertices. No existing target receives further copies while unset.
+\item
+  The second consists of assigned vertices with a strictly positive deficit in incoming copies. A vertex remains at the front until all its missing copies have been supplied.
+\end{itemize}
+
+Initially assign \(13^1\) and record \(14=2\cdot7\). The queues are \([7]\) and \([13]\). The graph on the single assigned vertex is strongly connected. Set the target \(C=2\). In the alternative version use the start in \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/16-Distribution/tree/README.md}{the tree paper, Section 5}, placing every odd output of the initial Euler prime in the first queue and the Euler prime in the second. In both cases all vertices are eligible.
+
+Let \(U\) be the sum of \(\log I(p^{a_p})\) for assigned vertices and the upper charges \(\log(p/(p-1))\) for unset vertices. Initially \(U<\log C\), since the first example has upper product \(49/39\). At stage \(i\) take the fronts \(v,S\) and pick \(d\mid S-1\) as above. Choose the additional new prescribed primes \(q\equiv1\bmod d\) so their upper charges use strictly less than the gap \(\log C-U\), leaving less than \(2^{-i-1}\). This is possible since the charges tend to zero and their sum over the progression diverges by the fixed-modulus prime number theorem. Skip all used primes and all terms at least \(2^{-i-1}\), and stop before meeting or exceeding the gap.
+
+Use Sections 2--3 with this list. Choose \(t\) large enough that \(a_v=n-1\) exceeds the number of copies already received at \(v\) and the reduction in its upper charge, \(-\log(1-v^{-n})\), is less than \(2^{-i-1}\). Make the extra charges strictly smaller than the positive leftover gap before that reduction, using \(\log(p/(p-1))\le3/(2p)\). After assigning both \(v\) and \(t\) the new upper sum satisfies
+
+\[
+                         0<\log C-U_i<2^{-i}.
+\]
+
+The old assigned graph reaches \(v\) via its recorded input. The path \(v\to t\to S\) goes back into that graph. Thus adjoining both vertices preserves strong connectivity. The only old vertex gaining an input is \(S\), which gains exactly one. Remove \(v\) from the first queue and append every fresh target except \(t\), including the new prescribed targets. Append \(v,t\) with their positive deficits to the second queue and remove \(S\) if filled. Neither queue runs out. Each vertex has finitely many predecessors, each with finite work, so every vertex is eventually assigned and then filled. Filled vertices stay filled.
+
+The full support is infinite and strongly connected, being an increasing union of the assigned graphs. All assigned outputs were recorded in full, so no odd prime off the support ever receives a copy. The product converges to \(C\) since the charges lie between \(1/(2p)\) and \(3/(2p)\), bounding the total sum of reciprocals by \(2\log C\). At each vertex the provisional charge is eventually the exact log contribution. Summability allows passage to the limit. This proves Theorem 1.
+
+\subsection*{\color{ink}\sffamily 5. Nested finite examples and unbounded rank}\label{I-nested-finite-examples-and-unbounded-rank}
+
+For \(C=2\) take \(N_i\) to be just the product of the assigned prime powers after stage \(i\). These satisfy \(N_i\mid N_{i+1}\), \(\sigma(N_i)/N_i<2\), and \(\sigma(N_i)/N_i\to2\). The graph restricted to the primes of \(N_i\) is strongly connected. At every prime dividing \(N_i\) incoming copies never exceed demand. For each fixed prime \(q\), even off the support, eventually
+
+\[
+                       v_q(\sigma(N_i))=v_q(2N_i).
+\]
+
+The assertion for a fixed prime follows from eventual filling or permanent absence. It fails simultaneously at the moving boundary. Newly assigned vertices have deficits, and factors sent to unset targets are outside \(N_i\). Every fixed finite-radius neighborhood of the Euler prime eventually stabilizes with full incoming and outgoing equations, by finite degree and eventual filling and assignment.
+
+Take the first copy supplied to each successive distinct front \(S\) of the second queue. The corresponding \(t\) rows have one at that column and zero at all earlier such columns, since the earlier fronts have been filled. Arbitrarily large triangular minors with determinant one occur, including in the finite restrictions once those steps are complete. This proves unbounded rank over the rationals and over every prime field. It is a statement about these deficient examples.
+
+An explicit small \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/16-Distribution/cycles.py}{cycle check} uses assigned powers \(13^1,7^6,29^2,67^{16},443^2,4733^6\). For example \[
+ \sigma(13)=2\cdot7,\qquad
+ \sigma(7^6)=29\cdot4733,\qquad
+ \sigma(29^2)=13\cdot67 .
+\] The first three powers close a directed cycle. Two additional returns run through \(67,443\) and through \(4733\). Several demands are still short. This is a directly checked finite illustration, separate from the prime existence argument.
+
+\subsection*{\color{ink}\sffamily 6. A finite condition that survives the comparison}\label{I-a-finite-condition-that-survives-the-comparison}
+
+We prove Theorem 2 by a cut argument related to the \href{https://github.com/jacobalansussman/mathslop/blob/264697ae33aada51457ccb469e826350d81f2971/papers/odd-perfect-numbers/15-Circulation/arithmetic/README.md}{stationary density calculation}. The Euler prime \(E\) is the only one with even divisor sum. Put
+
+\[
+ h_i=a_i\log i,\quad b_i=\log I(i^{a_i}),\quad
+ M_{ij}=h_iP_{ij},\quad
+ \delta_i=b_i-\mathbf1_{i=E}\log2 .
+\]
+
+The row sums of \(M\) are \(h_i\) by the valuation equations. Its column sums are \(h_j+\delta_j\) by factorization. Suppose there is a stationary probability \(\pi\). By irreducibility it is strictly positive. Put \(r_i=\pi_i/h_i\). For \(0<u<r_E\), the set \(A=\{i:r_i>u\}\) is finite since \(h_i\ge\log3\) and \(\sum_i\pi_i=1\). It contains \(E\). If \(A\) is proper, both cut flows are positive. Stationarity and the strict inequality inside \(A\) imply
+
+\[
+ u M(A,A^c)
+ < \sum_{i\in A,j\notin A} r_i M_{ij}
+ = \sum_{i\notin A,j\in A} r_i M_{ij}
+ \le u M(A^c,A).
+\]
+
+But the difference \(M(A^c,A)-M(A,A^c)\) equals \(\sum_{i\in A}\delta_i<0\), since the full log product is \(\log2\) and every omitted \(b_i\) is positive. All sums across the finite set are finite. This contradiction forces \(A\) to be the whole support, proving finiteness. Conversely every finite stochastic matrix has a stationary probability, for instance by taking a subsequential limit of Cesàro averages of its iterates on any initial distribution.
+
+For a finite perfect candidate the same argument gives \(r_i\ge r_E\) at every vertex, hence \(\pi_E\le a_E\log E/\log N\). For the infinite example there is no stationary probability. More concretely, on the increasing finite assigned graphs take the walk (2) with the missing probabilities kept as self-loops. \textbf{Every fixed vertex loses all stationary mass in the limit.} Otherwise a diagonal subsequence would give a nonzero pointwise limit of total mass at most one. Each fixed column has only finitely many possible inputs, the recorded factors of that vertex's fixed divisor sum and possibly itself. Its stationarity equation therefore passes to the limit. Normalizing gives the impossible stationary probability.
+
+\subsection*{\color{ink}\sffamily 7. What remains open}\label{I-what-remains-open}
+
+A proof forbidding the finite case must use a property beyond the three equations and strong connectivity taken in isolation on a countable support. Theorem 2 identifies one exact difference, but stationarity itself is automatic for a finite candidate. The missing argument would have to make stationarity incompatible with the arithmetic, or impose another genuinely finite constraint. Neither theorem gives finiteness of odd perfect numbers or excludes an individual example. These are proof drafts, without a priority claim or formal verification.
+\parttitle{II}{THE TREE MODEL}{An infinite prime tree with exact divisor-sum balance}
+\subsection*{\color{ink}\sffamily 1. The obstruction to a local contradiction}\label{II-the-obstruction-to-a-local-contradiction}
+
+For an odd integer \(N=\prod p^{a_p}\), perfection requires \[
+   \sum_p v_q(\sigma(p^{a_p}))=a_q\quad(q\text{ odd prime}),\qquad
+   \sum_p v_2(\sigma(p^{a_p}))=1,\qquad
+   \prod_p I(p^{a_p})=2,\quad I(n)=\sigma(n)/n.                    \tag{1}
+\] Set \(a_q=0\) off the support. In a \textbf{finite} factorization the valuation equations already imply the product equation. We ask what happens when we retain these equations but allow infinitely many distinct prime bases. We only ever evaluate \(\sigma\) on finite integers.
+
+\textbf{Proposed theorem.} There is a countably infinite set of distinct odd primes with finite positive exponents satisfying all of (1). One prime has exponent one and is \(1\bmod 4\). All others have even exponents. Join \(p\) to \(q\) by one directed edge of weight \(v_q(\sigma(p^{a_p}))\) when this is positive and \(q\) is odd. Ignoring orientation, the graph is a connected, locally finite tree. All sums at a single prime are finite. The log product converges absolutely.
+
+We can start with \(13^1\) and the edge \(13\to7\). Alternatively the entire support can avoid \textbf{any prescribed finite initial interval}. More generally with this alternative start the real product can be prescribed to be any \(C>1\), with the same valuation equations.
+
+There is no odd perfect integer in this construction. Every finite truncation below is strictly deficient when \(C=2\). The graph exhibits a specific failure of a proposed route to a contradiction. Arithmetic of actual divisor sums, exact balance at each prime and even the real product together do not force bounded rank or a finite support in this enlarged problem. A proof about integers can exploit properties that fail here, including the compulsory return of a path in a finite directed graph.
+
+\subsection*{\color{ink}\sffamily 2. Supplying one copy at a time}\label{II-supplying-one-copy-at-a-time}
+
+Call an odd prime \(v\) eligible if \(v-1\) has an odd prime divisor. Write \(G_d(t)=1+t+\cdots+t^{d-1}\). We use two elementary operations, one of which uses a quantitative theorem on primes in progressions.
+
+\textbf{Incoming copy.} Fix an odd prime \(d\) and a nonempty finite list of distinct targets \(v\) with \(v\equiv1\bmod d\). Given any finite set of already used primes, including the targets, we can introduce a new eligible prime \(t\) with exponent \(d-1\) so that
+
+\begin{itemize}
+\tightlist
+\item
+  each target occurs exactly once in \(G_d(t)\),
+\item
+  every other factor is a new prime \(q\equiv1\bmod d\), with arbitrary multiplicity,
+\item
+  the sum of \(1/t\) and the reciprocals of the distinct new factors is as small as desired.
+\end{itemize}
+
+To prove this, for each target take a residue of exact order \(d\) modulo \(v\). It is a simple root of \(G_d\) modulo \(v\), since \(v>d\) and the root is different from one. Exactly one lift modulo \(v^2\) is a root. Choose any other lift. Take an auxiliary odd prime \(b\) different from \(d\) and all targets. Impose \(t\equiv1\bmod b\), so \(t\) will be eligible and \(G_d(t)\equiv d\not\equiv0\bmod b\).
+
+For large \(M\) above all these fixed primes and all previously used primes, impose \(t\equiv-1\) at every other prime up to \(M\). Here \(G_d(-1)=1\) since \(d\) is odd. The Chinese remainder theorem gives a reduced progression with modulus \[
+                 m=\prod_{q\le M,\ q\ {\rm prime}}q
+                        \prod_{\text{targets }v}v .
+\] Choose the least positive prime \(t\) in it. Then \(t>M\), since the modulus contains every prime up to \(M\). By \href{https://arxiv.org/abs/0906.2749}{Linnik's theorem} we have \(t\ll m^{L}\) for an absolute \(L\), hence \(\log t=O(M)\) by Chebyshev's estimate. All factors except the targets exceed \(M\), are different from \(t\), and have order \(d\) for \(t\) modulo that factor. Indeed the only possible exception would be \(d\), already excluded. Their reciprocal cost is bounded by \[
+        \frac{\log G_d(t)}{M\log M}\ll \frac{d}{\log M}.
+\] First fix the entire target list and \(d\), then let \(M\) grow. No uniform smallness in the size of that list is required.
+
+\textbf{Outgoing sum.} Suppose an eligible prime \(v\) has already received \(k\) copies and its exponent has not yet been set. Choose a prime \(\ell\) larger than every prime used so far and with \(\ell-1>k\). Set \(a_v=\ell-1\). Every factor \(q\) of \(G_\ell(v)\) has order \(\ell\) for \(v\) modulo \(q\), since the exceptional factor \(\ell\) would require \(v\equiv1\bmod\ell\). Thus \(q>\ell\) is new and eligible. The sum of reciprocals of the new primes is at most \[
+         \frac{\log G_\ell(v)}{\ell\log\ell}\le\frac{\log v}{\log\ell},
+\] again arbitrarily small. Each new prime records the actual multiplicity it received.
+
+\subsection*{\color{ink}\sffamily 3. Maintaining the product}\label{II-maintaining-the-product}
+
+Work in logarithms. An assigned exponent contributes \(\log I(p^a)\). An unset exponent is temporarily charged its upper bound \(\log(p/(p-1))\). Call the sum of these charges \(U\). Each charge is at most \(3/(2p)\), and at least \(\log(1+1/p)\ge1/(2p)\), so the preceding small-cost operations also work for charges. Fix a target \(C>1\) and keep \(U<\log C\) at every finite stage.
+
+For \(C=2\) start with \(13^1\), recording \(14=2\cdot7\). The prime 7 is unset with one copy already received. Both primes are eligible, and the starting upper product is \((14/13)(7/6)=49/39<2\). More generally this start works for any \(C>49/39\). Section 5 supplies other starts.
+
+Keep a first-in, first-out queue of unprocessed vertices, initially including the Euler prime and all its odd outputs. There are just two kinds.
+
+\begin{itemize}
+\tightlist
+\item
+  An unset target has received a positive finite number of copies. When processed, use the outgoing operation above. Choosing its actual exponent reduces its own charge. Make the additional charges fit strictly inside the available slack. Enqueue all new targets with their multiplicities.
+\item
+  A vertex already assigned at birth is the Euler prime or a supplier from the incoming operation. Its outgoing factors have all been recorded and it has received no copies yet.
+\end{itemize}
+
+In either case the deficit in incoming copies is now a strictly positive finite integer. Pick an odd prime \(d\mid v-1\) for the current vertex \(v\). For each missing copy introduce a fresh supplier by the incoming operation. Until the last copy use only \(v\) as target, choosing the charges strictly within the remaining slack. Enqueue the new supplier and every new output. The suppliers are assigned their exponents at birth. Their new targets are unset. Old vertices other than \(v\) never receive another copy during this procedure.
+
+\textbf{Tuning the last copy.} At the last copy in stage \(j\), put \(g=\log C-U>0\). In addition to \(v\) choose a finite set of fresh primes \(q\equiv1\bmod d\) with total unset charge strictly below \(g\) and within \(2^{-j}\) of it. This is possible since the reciprocals in the progression diverge by the prime number theorem for fixed progressions. Skip all used primes and all terms at least \(2^{-j}\), and stop just before the next term would meet or exceed the gap. The list can be empty apart from \(v\).
+
+Apply the incoming operation to this entire list, choosing \(M\) after the list is fixed. It puts one copy at each prescribed target and costs arbitrarily little more than the charge of the list. Enqueue all new vertices, including the prescribed new targets. The resulting upper sum \(U_j\) satisfies \[
+                        0<\log C-U_j<2^{-j}.                     \tag{2}
+\] The current vertex is now exactly supplied and is never processed again. New vertices of both types can be processed by the same rules.
+
+\subsection*{\color{ink}\sffamily 4. Passing to the infinite object}\label{II-passing-to-the-infinite-object}
+
+Every step is finite and introduces at least one new supplier. Each queued vertex has only finitely many predecessors in the queue, so it is processed after finitely many steps. Every output of an assigned power is recorded in full and later steps never send another copy to a completed vertex. Each incoming operation attaches a new star to exactly one old vertex. Each outgoing operation attaches new leaves at one old vertex. With edge multiplicities recorded as weights the graph stays a tree. Finite exponent and finite divisor sum imply finite degree at each vertex. There is only one factor of two, from the initial Euler prime.
+
+For every finite stage, the sum of \(1/p\) over all vertices born so far is at most \(2\log C\) by the lower charge bound. Hence the full reciprocal sum converges. The difference between \(U_j\) and the sum of the \textbf{eventual} log contributions on vertices born by stage \(j\) tends to zero. Indeed these differences are dominated by the summable \(3/(2p)\) and vanish eventually at each vertex. The unborn tail also tends to zero. Equation (2) proves that the infinite product is \(C\).
+
+In particular the valuation identities do not determine this real product in the infinite problem. Cancelling all terms in the difference of the two divergent log sums would be invalid. The finite total is that of their rowwise differences.
+
+The ordinary valuation rows have infinite rational rank. Every stage introduces a supplier pointing to its processed vertex, and all its other targets are new. Select one such row at each stage and use the processed vertices, in order, as columns. A later row never meets an earlier processed vertex. The resulting triangular minors have diagonal one, so even their ranks modulo two grow without bound.
+
+\subsection*{\color{ink}\sffamily 5. Starting beyond any bound}\label{II-starting-beyond-any-bound}
+
+This section is optional for the \(13\to7\) example. Choose \(M\) above the desired lower cutoff and at least 7. Set \(m=4\prod_{3\le q\le M}q\) over odd primes. Consider primes \(E\in[x,2x]\) congruent to 1 modulo \(m\), letting \(x\) grow \textbf{after} fixing \(M\). Then \(E\) is eligible, \(v_2(E+1)=1\), and all odd primes dividing \(E+1\) exceed \(M\).
+
+For \(M<q\le(\log x)^2\) prime, the fraction of these \(E\) with \(q\mid E+1\) is at most \(2/(q-1)\) for large \(x\), uniformly by the \href{https://mathworld.wolfram.com/Siegel-WalfiszTheorem.html}{Siegel--Walfisz theorem} at moduli \(m\) and \(mq\le(\log x)^3\). Thus the mean sum of reciprocals of these factors is \(O(1/M)\). Larger factors contribute only \(O(1/\log x)\) for each \(E\), by the trivial bound on their number.
+
+We must exclude primes \(q\) for which \(q-1\) is a power of two. In the first range their total probability is \(O(1/M)\) by summing \(2/(q-1)\) over \(q=1+2^i\). In the larger range up to \(2x+1\), the count of offending integers is at most \[
+        \sum_{\substack{(\log x)^2<1+2^i\le2x+1}}
+              \left(1+\frac{2x}{1+2^i}\right)
+            =O(x/\log^2 x+\log x).
+\] For fixed \(M\) this is negligible compared with the number of eligible progression primes, asymptotic to \(x/(\varphi(m)\log x)\). By Markov's inequality we may choose \(M\) sufficiently large and then \(x\) sufficiently large so that some \(E\) avoids all forbidden factors and has the sum of the reciprocals of its odd output primes as small as needed. Start with \(E^1\) and the prime factors of \((E+1)/2\) unset with their exact received multiplicities. The upper log sum is below \(\log C\). All subsequent operations can require every new vertex to exceed the initial cutoff.
+
+\subsection*{\color{ink}\sffamily 6. Finite integers that pass every fixed local test eventually}\label{II-finite-integers-that-pass-every-fixed-local-test-eventually}
+
+Take \(C=2\). At stage \(j\) keep all assigned powers. For each unset vertex supply a temporary even exponent of the form \(\ell-1\) for a prime \(\ell\) larger than \(j\), every current base and one plus the copies already received. Then every odd output of that temporary power is larger than every current vertex and larger than \(j\). Call the resulting integer \(N_j\). Temporary exponents do not set exponents in the queue. They can be chosen to increase when replaced, requiring any future final choice at that vertex to exceed the last temporary value. Thus \(N_j\mid N_{j+1}\) can be imposed.
+
+The following statements hold simultaneously.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(N_j\) is odd, with exactly one odd exponent, and \(\sigma(N_j)/N_j<2\). This ratio tends to two by the same summable charge bound, or by monotonicity and exhaustion of all final powers.
+\item
+  At every prime \textbf{of} \(N_j\) the incoming valuation is at most its exponent. Every processed prime has exact equality. Every assigned row has all its odd factors inside the current support. Temporary rows may send factors outside.
+\item
+  For every fixed prime \(q\), eventually \(v_q(\sigma(N_j))=v_q(2N_j)\). If \(q\) never enters the infinite support, this holds because temporary outputs eventually exceed \(q\) and assigned outputs are recorded. The prime 2 is exact from the start.
+\item
+  For every fixed radius, the undirected neighborhood of the Euler prime eventually agrees with the infinite weighted tree, with exact input and output at every vertex of the neighborhood. This follows by local finiteness and eventual processing. The triangular minors of Section 4 survive in these finite graphs.
+\end{enumerate}
+
+Thus any fixed finite list of prime equations, any fixed neighborhood and any positive tolerance in the real product can be met together. The construction does \textbf{not} satisfy all equations on one finite support. A prime outside the current support receiving a factor violates its equation, even when it lies beyond every fixed inspection range.
+
+\subsection*{\color{ink}\sffamily 7. The finite condition that fails}\label{II-the-finite-condition-that-fails}
+
+In an actual odd perfect integer every nonempty proper subset of its primes has an incoming and an outgoing edge. To see this let \(D\) be the product of the corresponding exact prime powers. With no outgoing edge, the odd part of \(\sigma(D)\) divides \(D\). If \(D\) omits the Euler prime this contradicts \(\sigma(D)>D\). Otherwise \(D\) is a proper deficient divisor, so \(D/2<\sigma(D)/2<D\). No proper divisor of \(D\) is that large. Applying the outgoing result to the complement gives the incoming result.
+
+The resulting finite graph is strongly connected. In particular every edge lies on a directed cycle. In the tree there is no directed cycle. Every \textbf{finite} nonempty set nevertheless has both kinds of crossing edges. For outgoing edges use the same proper-divisor argument, since the finite subproduct is strictly below two. For incoming edges, if every demand in a finite set were met internally, following suppliers would produce a directed cycle. The failure becomes visible on an infinite cut, for example on the two sides of one edge. The companion \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/16-Distribution/tree/../Returns.md}{construction with directed returns} imposes strong connectivity as well. It shows why this difference alone cannot finish the proof.
+
+\subsection*{\color{ink}\sffamily 8. Finite check and scope}\label{II-finite-check-and-scope}
+
+The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/16-Distribution/tree/witness.json}{witness} gives 87 prime powers from a small search using the same attachment rules with directly tested factors. Its root has \(13^1\), with \(13\to7\) and \(29\to13\) because \(1+29+29^2=13\cdot67\). The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/16-Distribution/tree/check.py}{checker} recomputes exact valuations at every internal prime, checks the tree, and verifies complete input and output at every vertex through radius two. The example demonstrates the local equations. It is deficient and does not demonstrate convergence. The proof of convergence uses the unbounded construction above.
+
+The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/16-Distribution/tree/generate.py}{optional generator} uses SymPy 1.14 to look for small choices. The checker uses the Python standard library and has no dependence on the search. No claim of priority or formal verification is made.
+
+\end{document}
