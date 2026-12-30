@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Two Galois actions on a divisor sum and the cost of matching them](Transport.md) · Markdown · Equivariant rank, invariant random choices and tensor products for the two actions. A separate bounded-cut result assumes (F). [Checks](source/Transport-source/verify.py)
 - [Counting divisibilities by additive energy](Energy.md) · Markdown · A fixed power saving in the count of distinct divisibilities and a stronger size bound for odd harmonic numbers. [Checks](source/Energy-source/verify.py)
 - [Forced overlap of divisor sums at distinct prime powers](Overlap.md) · Markdown · Unconditional lower bounds on overlap, including a count of two successive divisor-sum equations with varying exponents. [Checks](source/Overlap-source/verify.py)
 - [An unconditional bound for the size of an odd perfect number by its largest prime](Height.md) · Markdown · Unconditional size bound in terms of the largest prime, using multiplicative orders, logarithmic forms and entropy. [Checks](source/Height-source/verify.py)

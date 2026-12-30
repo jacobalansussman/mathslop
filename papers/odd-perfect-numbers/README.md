@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Two Galois actions on a divisor sum and the cost of matching them](05-Harmonic/Transport.md) locates the rank obstruction between the two actions on a divisor sum, including under randomization and tensor products.
 - [Counting divisibilities by additive energy](05-Harmonic/Energy.md) uses additive energy to improve the size bound for odd harmonic numbers. The separate fixed power improvement for size is conditional.
 - [Forced overlap of divisor sums at distinct prime powers](05-Harmonic/Overlap.md) gives unconditional lower bounds on overlap and the resulting loss of Galois-equivariant rank.
 - [An unconditional bound for the size of an odd perfect number by its largest prime](05-Harmonic/Height.md) bounds the size of odd harmonic numbers in terms of their largest prime, with unrestricted exponents.
