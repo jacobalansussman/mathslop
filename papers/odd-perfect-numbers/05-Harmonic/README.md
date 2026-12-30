@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Ordinary primes that cannot reach a cycle](Reach.md) · Markdown · With ordinary exponents 2 or 6 and Euler exponent 1 or 5, all but at most two ordinary primes can reach an ordinary cycle. For Euler primes outside 1 modulo 7 the bound is one with arbitrary Euler exponent. Includes a theorem for smooth lengths.
 - [The primes supplying and receiving divisor sums near the least-prime bound](Orders.md) · Markdown · With Ω(N) at most a constant times Y², a largest prime below Y² (log Y)^(2−δ) forces at least exp(c (log log Y)²) distinct primes in ordinary lengths. Overlaps among the outgoing orders give a separate lower bound for the number of prime divisors.
 - [Simultaneous orders and the radicals of exponent lengths](Radicals.md) · Markdown · Simultaneous divisors of each length force disjoint order conditions. Either many prime lengths occur or the bound for log N gains a factor of (log Y / log log Y)². Includes a lower bound for the radical of the divisor count under a size restriction.
 - [Prime factors of the exponent lengths in an odd perfect number](Blocks.md) · Markdown · For unrestricted exponents, primes whose exponent plus one has a prime divisor at most (log Y)^(1−δ) contribute a vanishing share of the reciprocal sum as the least prime Y grows. Allows any fixed number of initial primes to be set aside.
