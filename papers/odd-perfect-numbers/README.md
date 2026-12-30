@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Transcendence of products along chains of geometric sums](05-Harmonic/Chains.md) proves a transcendence statement for finite products of infinite chains, allowing unbounded exponents and bounded cofactors.
 - [How much of an odd number can lie in small groups of primes?](05-Harmonic/Cuts.md) forces a positive share of the logarithmic weight to pass between bounded groups, with arbitrary Euler exponent, for bounded ordinary exponents in both families.
 - [Powers of a common integer in simultaneous divisor sums](05-Harmonic/Exit.md) bounds simultaneous contributions to the Euler component from bounded groups of ordinary primes, with no cap on the Euler exponent.
 - [Ordinary cycles force more than one sixth-power base](05-Harmonic/Basin.md) uses integer polynomial certificates to force at least two sixth-power bases reachable from each ordinary cycle in the stated family. [Verifier](05-Harmonic/source/Basin-source/verify.mjs)
