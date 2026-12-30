@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [A branching bound with unbounded exponents and a repunit obstruction](05-Harmonic/Mergers.md) gives an unconditional branching estimate with unbounded exponents, a repunit obstruction and a size bound for exceptional primes.
 - [The weight outside the largest prime powers in divisor sums](05-Harmonic/Secondary.md) gives a weighted branching bound for the restricted Ore problem, with unconditional and separately labeled conditional versions.
 - [A denominator bound for chains with variable cofactors](05-Harmonic/Variable.md) proves a denominator estimate for a bounded number of chains with arbitrary exponents and variable cofactors.
 - [An upper bound below the base three under integer abc](05-Harmonic/Triple.md) gives log N ≪ 2.9999^ω(N) for odd perfect and odd harmonic numbers under integer abc.
