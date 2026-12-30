@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Short returns to an arbitrary prime](18-Short-Returns/Returns.pdf) · A uniform restriction on mixed return times, a collision bound and arithmetic constraints on dispersed suppliers. [Stationarity and escape](18-Short-Returns/Escape.pdf) · [Drafts and tests](18-Short-Returns/)
 - [A denominator bound for restricted Ore numbers and nearby integers](05-Harmonic/OreBudget.md) extends the fixed-prime restriction to the restricted Ore problem and measures the effect of missing factors in the divisor sums.
 - [How much of an odd perfect number can lie at fixed primes?](05-Harmonic/FixedPlaces.md) bounds the asymptotic share of log height on any fixed finite set of primes by about 34.89%, with a stronger bound for one prime.
 - [A gap below the quarter bound and an obstruction to four-step returns](05-Harmonic/QuarterGap.md) · Combines the four-step stationarity argument with the simultaneous logarithm bound in Star.

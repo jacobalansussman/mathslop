@@ -1,0 +1,351 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\usepackage{amsmath,amssymb,lmodern,microtype,geometry,xcolor,fancyhdr,booktabs,longtable,array,calc,hyperref,bookmark}
+\geometry{left=0.9in,right=0.9in,top=0.93in,bottom=0.94in}
+\definecolor{ink}{HTML}{172C44}
+\definecolor{lake}{HTML}{006B65}
+\definecolor{muted}{HTML}{435D6D}
+\hypersetup{pdfauthor={Jacob Sussman},pdftitle={Short returns to an arbitrary prime},colorlinks=true,urlcolor=lake,linkcolor=lake}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.65pt}
+\linespread{0.985}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}JACOB SUSSMAN\quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{lake}\current}
+\fancyfoot[L]{\small\sffamily\color{muted}AI-assisted proof draft for review\quad / \quad 30 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\newcommand{\current}{ODD PERFECT NUMBERS}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\parttitle}[3]{\clearpage\renewcommand{\current}{#2}\phantomsection\pdfbookmark[1]{#3}{#1}\textsf{\color{lake}\small\bfseries #1}\par{\LARGE\sffamily\bfseries\color{ink}#3\par}\vspace{4pt}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\parttitle{I}{MIXED RETURN TIMES}{Short returns to an arbitrary prime}
+\subsection*{\color{ink}\sffamily 1. The proposed obstruction}\label{I-the-proposed-obstruction}
+
+Let \(N\) be odd perfect. Index its components by their prime bases. Put \[
+ a_i=v_i(N),\quad h_i=a_i\log i,\quad s_i=G_{a_i+1}(i)=\sigma(i^{a_i}),
+ \qquad G_d(z)=1+z+\cdots+z^{d-1}.
+\] There is one Euler prime \(E\) of odd exponent, since \(\sigma(N)=2N\) has one factor of two. From prime \(i\) choose one copy of \(i\) uniformly and move to the component that supplied it. Thus the transition matrix and its log weights are \[
+ P_{ij}=v_i(s_j)/a_i,\qquad M_{ij}=h_i P_{ij}.
+\] By exact factorization the row sums of \(M\) are \(h_i\), and the column sums are \(h_j+b_j-(\log 2){\bf1}_{j=E}\), where \(b_j=\log(s_j/j^{a_j})>0\) and \(\sum b_j=\log 2\). When describing delivery we reverse the arrows of the walk.
+
+Start at \textbf{any} prime \(p\) of \(N\), put \(s=h_p\) and let \(\tau\) be its first positive return. Fix integers \(D,L\ge2\), \(k\ge0\). Choose an arbitrary set \(\mathcal A\) of at most \(k\) odd primes, depending on \(N,p\). Call the first supplier \(x\) covered if at least one of the following holds.
+
+\begin{itemize}
+\tightlist
+\item
+  \(x=E\).
+\item
+  The multiplicative order of \(x\) modulo \(p\) differs from \(a_x+1\).
+\item
+  Some \(\ell\in\mathcal A\) divides \(a_x+1\).
+\end{itemize}
+
+Consider the event \(\mathcal C\) that \(\tau\le D\), that \(X_1\) is covered, and that \textbf{every transition after the first}, up to and including the return, has probability at least \(1/L\). There is no restriction on the probability of the first step or on the number of choices at that step.
+
+\textbf{Theorem.} There exists an explicit constant \(\delta(D,L,k)>0\) such that \[
+               1-\Pr_p(\mathcal C)+1/s\ \ge\ \delta(D,L,k).          \tag{1}
+\] In particular a short return with bounded intermediate exponents has a uniform gap from certainty as \(s\to\infty\). Take \(L=K\) for an exponent ceiling \(K\ge2\) and take all odd primes up to \(K+1\) in the list. Every nonzero transition from an intermediate vertex then has probability at least \(1/K\). This conclusion allows any mixture of lengths from 2 through \(D\).
+
+The stronger form (1) even allows unbounded intermediate exponents. For example if \(p-1\) has at most \(k\) distinct odd prime divisors, include them in the list. Every supplier is then covered since each ordinary length is odd and a full order divides \(p-1\). For large \(s\), a positive fraction of excursions must either last longer than \(D\) or use a transition below \(1/L\) after leaving \(p\).
+
+For arbitrary \(p\) with \(s\to\infty\), if the first two alternatives (delay or a small transition) have combined probability \(o(1)\), the uncovered first suppliers must have probability at least \(\delta(D,L,k)-o(1)\) for \textbf{every} choice of list. Each such supplier has full order \(a_x+1\mid p-1\) coprime to the chosen primes. Consequently \(\omega(p-1)\) must grow without bound. This need not put most of the mass outside a fixed list.
+
+The \href{https://github.com/jacobalansussman/mathslop/blob/ff9b62c3248bd1705c783809dc21adbfce3a950d/papers/odd-perfect-numbers/14-Global-Incompatibility/RETURNS.md}{earlier return argument} tests a prescribed time. Here bounded time, a list of prime divisors of lengths and the probabilities of later steps are traded against one another. The proof also applies to countable systems with each exponent finite, exact prime balance, one factor of two and total abundancy two.
+
+\subsection*{\color{ink}\sffamily 2. Outline and constants}\label{I-outline-and-constants}
+
+A nearly certain return of the indicated type would produce a set with little outside supply. Order its vertices by the number of steps still needed to reach \(p\). At the outermost level almost all output must go to \(p\). A spacing argument compresses the covered part of that level to at most \(k+1\) representatives, up to a controlled error in log size. Include the suppliers reached by the large transitions from these representatives. Repeat at the next level. A bounded set retaining most of the original demand would then have too small a denominator in its abundancy.
+
+The following constants are chosen for simplicity. They are extremely conservative. \[
+ \begin{aligned}
+ m &= 1+(k+1)\sum_{t=1}^{D-1}\sum_{j=0}^{t-1}L^j,\qquad A=10^7(k+1),\\
+ F &= 32D L^{D-2}+\log(3m),\\
+ \delta(D,L,k)&=F^{-2}\big(4^{-m} A^{-2}\big)^{2\cdot 8^{D-1}} .
+ \end{aligned}                                                     \tag{2}
+\]
+
+We first prove the single-level estimate, independently of any walk. The fixed-length ingredient makes the earlier \href{https://github.com/jacobalansussman/mathslop/blob/ff9b62c3248bd1705c783809dc21adbfce3a950d/papers/odd-perfect-numbers/17-Stationarity/spacing/README.md}{polynomial spacing argument} quantitative. We will also need orders whose sizes are unbounded.
+
+\subsection*{\color{ink}\sffamily 3. Quantitative spacing at one prime length}\label{I-quantitative-spacing-at-one-prime-length}
+
+Let \(d=c+1\) be an odd prime, \(x<y\) distinct odd primes different from \(p\). For \(w=x,y\) use \[
+ u_w=v_p(G_d(w))\log p,\qquad v_w=\log G_d(w)-u_w .
+\] Assume \(v_w\le(\log w)/4\). Write \(l=\log x\), \(Y=\log y\). Then \[
+                 l^2\le 100 Y (v_x+v_y+\log(2d)).                   \tag{3}
+\]
+
+Both valuations are positive. The case \(p=d\) is impossible, since the valuation would be at most one by lifting the exponent, and \((d-1-1/4)\log3>\log d\). Thus both bases have order \(d\) modulo \(p\), \(p>d\), and \(y\equiv x^j\bmod p\) with \(1\le j\le c\). Write \(\lambda=Y/l\) and \(n=\lfloor\lambda+1/(2c)\rfloor\ge1\). For \(G=G_d\), take the remainder \(U\) modulo \(G^n\) of \[
+                  z^j\sum_{i=0}^{n-1}\binom{-j/d}{i}(z^d-1)^i .
+\] Then \(U\equiv z^j\bmod G\), \(G^n\mid G(U)\) over the rationals and \(\deg U\le cn-1\). Indeed the binomial identity gives \(U^d\equiv1\bmod G^n\), and \(U-1\) is coprime to \(G\).
+
+\textbf{Coefficient cost.} Put \(B=d^{2n}\). Each binomial coefficient used has denominator dividing \(B\). For primes other than \(d\), the product of the \(i\) consecutive terms of an arithmetic progression of step \(d\) contains at least the valuation in \(i!\), by counting multiples of every prime power. At \(d\) the cost is at most \(i+v_d(i!)\le2i\). The polynomial before taking the remainder, multiplied by \(B\), has coefficient norm (sum of absolute values) at most \(B2^n\) since \(j/d<1\). It has degree at most \(dn-1\). In division by the monic \(G^n\), the quotient has at most \(n\) coefficients. Reversing the polynomials computes it using the first \(n\) coefficients of \[
+                 (1-z)^n(1-z^d)^{-n}.
+\] Their norm is at most \(2^{3n}\), by the binomial expansion and \(\sum_{r=0}^{n-1}\binom{n+r-1}{r}=\binom{2n-1}{n-1}\). It follows that \(BU\) is integral with norm at most \(C=2B\,2^{4n}d^n\), and \(\log(4C)\le10n\log(2d)\).
+
+\textbf{From a congruence to equality.} The bases \(y,U(x)\) agree modulo \(p\) and are roots of \(G\) modulo the common prime power whose log is \(\min(u_y,n u_x)\). The denominator is a unit at \(p\). Simplicity of the root, or the divided difference of \(G\), gives the same congruence between the two bases at this power. Now \[
+        \min(c\lambda,cn)\ge\max(\lambda,cn-1)+1/4 .
+\] Indeed \(\lambda\in[n-1/(2c),n+1-1/(2c))\) and \(\lambda\ge1\). If \(l/4>n(v_x+v_y)+\log(4C)\) then \(B(y-U(x))\) is strictly smaller in absolute value than the modulus, and is therefore zero.
+
+This equality is impossible under the same size condition. For \(n=1\) the remainder is \(z^j\) if \(j<c\) and \(-1-z-\dots-z^{c-1}\) otherwise. None can give \(y>x\) at the stated \(\lambda<2\). For \(n\ge2\), differentiation gives \(G^{n-1}\mid U'\) since \(G'(U)\) is coprime to \(G\). Therefore \(\deg U\ge c(n-1)+1\ge\lambda+1/4\). At \(x>4C\) the leading term of \(BU\) exceeds twice the total absolute contribution of the lower terms. Thus \(|U(x)|\ge x^{\deg U}/(2B)>y\), a contradiction. Consequently \(l\le4n(v_x+v_y+10\log(2d))\). Using \(n\le2Y/l\) proves (3).
+
+\subsection*{\color{ink}\sffamily 4. Compressing a group of suppliers}\label{I-compressing-a-group-of-suppliers}
+
+Take distinct ordinary bases \(x\ne p\) of lengths \(d_x=a_x+1\) and write \[
+ u_x=v_p(s_x)\log p,\quad v_x=\log s_x-u_x,\quad
+ V=\sum v_x,\qquad \sum u_x\le s .
+\] Suppose each base is covered. If \(z=(1+V)/s\le1\), we can select at most \(k\) bases so that \[
+               \sum_{\rm unselected} h_x\le10^6(k+1)s z^{1/8}.       \tag{4}
+\] An Euler vertex, if present, can simply be selected in addition. The same estimate holds with \(z\) replaced by any larger number at most one.
+
+First discard bases with \(u_x=0\) or order \(r<d_x\). If \(u_x>0\) then \(r\mid d_x\), and in the latter case \(r\le d_x/3\). Lifting the exponent bounds \(u_x\) by \(\log G_r(x)+\log(d_x/r)\). For \(d_x\ge9\) this is at most \((2d_x/3)\log x\le3h_x/4\), using \(\log d_x\le d_x(\log3)/3\). For \(d_x=3,5,7\) a proper order is one and \(u_x\le\log d_x\le3h_x/4\). Thus these discards cost at most \(4V\) in log size.
+
+Assign each remaining base to one chosen prime \(\ell\) dividing \(d_x\), using a single label even when several are available. Fix \(T=12z^{-1/8}\). We treat the two ranges separately.
+
+\textbf{Labels \(\ell\le T\).} For composite \(d_x\), the factor \(G_{d_x/\ell}(x)\) of \(s_x\) is prime to \(p\) by the full order. Thus \(v_x\ge(d_x/\ell-1)\log x\), which pays for \(h_x\) with multiplier at most \(2T\). Otherwise \(d_x=\ell\) is prime. Discard terms with \(v_x>(\log x)/4\) at cost at most \(4T\) times their loss. For each such prime length select the largest remaining base \(y\). Every other base of that length satisfies \[
+             \log x\le 10\sqrt{(s+V)(V+\log(2T))}
+\] by (3) and \(\log y\le s+V\). In each residue class modulo \(p\) the ordered logs increase by a factor at least \(7/4\). Indeed two bases in this class agree modulo the smaller of their associated powers of \(p\) by simple root lifting. The log of this modulus is at least \((\ell-1-1/4)\) times the smaller log. There are at most \(\ell-1\) classes. Summing geometric series bounds the total remaining height per label by \(30T^2\sqrt{(s+V)(V+\log(2T))}\).
+
+\textbf{Labels \(\ell>T\).} Discard \(v_x>h_x/10\) at cost at most \(10V\). Put \(l_x=d_x\log x\). Then \(u_x\ge(9/10)(1-1/d_x)l_x\ge(4/5)l_x\). For two remaining bases of the same label with \(l_x\le l_y\), the \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/18-Short-Returns/dispersion/README.md}{common-order inequality} gives \[
+                 l_x+l_y/\ell>2\min(u_x,u_y)\ge(8/5)l_x.
+\] Here their two orders share \(\ell\), and using the full gcd in place of \(\ell\) can only strengthen the restriction. Thus the ordered \(l_x\) increase by a factor greater than \(\ell/2\). Select the largest. The sum of the others is at most \(1/(\ell/2-1)\) times the largest. Since \(l_x\le(3/2)h_x\), the discarded tail over all large labels has height at most \(5(s+V)/T\).
+
+Together the costs are bounded by \[
+ (14+6T)V+30 k T^2\sqrt{(s+V)(V+\log(2T))}+5(s+V)/T.
+\] Use \(s+V\le2s\), \(V+\log(2T)\le T(1+V)\) and the chosen \(T\) to obtain (4).
+
+\subsection*{\color{ink}\sffamily 5. Extracting levels when the return time can vary}\label{I-extracting-levels-when-the-return-time-can-vary}
+
+Write \(\epsilon=1-\Pr_p(\mathcal C)\), \(t_0=\sqrt{\epsilon+1/s}\) and \(z_0=F t_0\). If \(z_0\ge1\) the theorem holds. Assume \(z_0<1\). Call an edge large when its transition probability is at least \(1/L\). For \(x\ne p\) let \(g_t(x)\) be the probability of reaching \(p\) within \(t\) steps using only large edges before and including the hit. Use \(g_0(x)=0\) there and boundary value \(g_t(p)=1\). For \(1\le t\le D-1\) put \[
+       B_t=\{x\ne p:g_t(x)\ge1-\eta_t\},\qquad
+       \eta_t=L^{D-1-t} t_0,\qquad \eta=\eta_1<1/2 .
+\] Assign a vertex in \(B_*=\bigcup_t B_t\) the smallest level \(t\) for which it belongs. A large edge from a level-\(t\) vertex goes to \(p\) or to a vertex of strictly lower level. Indeed a successor other than \(p\) must satisfy \(1-g_{t-1}\le L\eta_t\). At level one this excludes all such successors. The total probability of small edges from any vertex of \(B_*\) is at most \(\eta\). These facts follow by conditioning the failure probability on the first step.
+
+Write \(h(S)=\sum_{x\in S}h_x\). We claim \(h(B_*)\le4Ds\). To see this, let \(f_u(i)\) be the probability of first hitting \(p\) at time \(u\), including time zero and without restricting the edges. Then \(f_0={\bf1}_p\) and \(f_{u+1}={\bf1}_{i\ne p}(Pf_u)(i)\) in coordinate notation. The column sums give \[
+              \sum_i h_i f_u(i)\le s+\sum_{v<u}\sum_i b_i f_v(i)
+                                 \le s+\log2
+\] by disjointness of hitting times. Sum over \(1\le u<D\) and use that the total hitting probability is at least \(1-\eta\) on \(B_*\). This also proves finiteness of \(B_*\) in a countable system.
+
+Let \(U=\{p\}\cup B_*\). The total mass \(J_U=\sum_{i\in U,j\notin U} M_{ij}\) satisfies \[
+                  J_U\le s\epsilon/t_0+\eta h(B_*).                  \tag{5}
+\] Indeed a first step outside \(U\) has conditional failure probability at least \(t_0\), and all other exits use small edges. The total mass delivered by vertices of \(U\) to odd primes outside it is at most \(J_U+\log2\) by the column sums. There is also at most \(\log2\) delivered to 2. This is where near return of a walk becomes a restriction on the actual factorizations.
+
+\subsection*{\color{ink}\sffamily 6. Reducing the levels and closing the estimate}\label{I-reducing-the-levels-and-closing-the-estimate}
+
+Keep \(p\). Process levels \(D-1\) down through 1. At each level consider only vertices not already kept. Select the Euler vertex if present and choose at most \(k\) covered ordinary representatives by (4). Keep each new representative and everything reachable from it by large transitions until reaching \(p\), stopping there. This costs at most \(\sum_{j=0}^{t-1}L^j\) vertices per representative at level \(t\), by strict decrease and the row sums. The final set \(S\) has at most \(m\) vertices and is closed under large edges except at \(p\).
+
+Here are the loss estimates justifying the algorithm. Let \(R\) denote the combined height already left out at higher levels, initially zero. For the remaining vertices at the current level, the sum \(V\) of logs of all their output factors other than \(p\) satisfies \[
+              V\le J_U+2\log2+\eta h(B_*)+R .                       \tag{6}
+\] Indeed outside deliveries and the factor two have already been bounded. For deliveries to \(y\in B_*\), the corresponding transition from \(y\) is either small, with total charge at most \(\eta h(B_*)\), or large. In the latter case \(y\) lies at a higher level. It cannot already be kept, because then its large successor would also be kept. All such deliveries cost at most \(R\). Finally the \textbf{uncovered} ordinary rows at this level have total height at most \(V+s\epsilon\), since all their deliveries to \(p\) give failed first steps.
+
+For explicit accounting define \[
+ Z=\frac{R+J_U+2\log 2+\eta h(B_*)+s\epsilon+1+\log(3m)}s .
+\] Initially \(Z\le z_0\) by (5), \(h(B_*)\le4Ds\), \(1/s\le t_0\) and \(\epsilon\le t_0\). At any stage with \(Z\le1\), the total increment of \(R/s\) is at most \(Z+10^6(k+1)Z^{1/8}\) by (4) and (6). Thus the updated value is at most \(A Z^{1/8}\). After \(j\) levels this gives the upper bound \(A^2 z_0^{1/8^j}\) as long as all prior stages have value at most one.
+
+If \(A^2 z_0^{1/8^{D-1}}<4^{-m}\), the calculation remains valid throughout and gives final \(Z<4^{-m}\). Additional transitions leaving \(S\) into \(U\setminus S\) have total mass at most \(R+\log2\) by the column sums. It follows that \(J_S\le J_U+R+\log2\). Thus \(J_S+\log(3m)\le sZ\). The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/18-Short-Returns/cycles/README.md}{finite-set denominator argument} gives \[
+             s\le h(S)\le 4^m(J_S+\log(3m))\le4^m s Z ,
+\] a contradiction. The coarse denominator inequality also holds for the entire finite support. Indeed before each of the \(2|S|\) opening and closing events in that argument, the rational approximation differs from the true abundancy by parity when any component is open, and by strict monotonicity otherwise. The same comparison works with true abundancy two and reduced denominator one. Each event at most doubles the running denominator budget.
+
+We conclude \(A^2 z_0^{1/8^{D-1}}\ge4^{-m}\), giving (1) with (2).
+
+\subsection*{\color{ink}\sffamily 7. What this leaves open}\label{I-what-this-leaves-open}
+
+The conclusion concerns a \textbf{union} of return paths. A first step may have arbitrarily many choices. A later step of small probability can still be part of a very likely return event when summed over many paths. The proof permits such dispersion, arbitrarily long delays, or use of prime factors of orders outside every bounded list. It supplies no contradiction for bounded starting height. The explicit constants illustrate uniformity and are too small for a practical numerical cutoff.
+
+For instance, near a four-step return at 3 with exponent-one Euler prime, use the empty list since the specified first step is to \(E\). As \(h_3\to\infty\), a positive share must then have a small transition for every fixed threshold \(1/L\) if that return pattern has probability tending to one. The \href{https://github.com/jacobalansussman/mathslop/blob/ff9b62c3248bd1705c783809dc21adbfce3a950d/papers/odd-perfect-numbers/17-Stationarity/Intermediate.md}{specialized argument} gives more detail at that particular endpoint. The present obstruction works for arbitrary starting primes and mixed durations.
+
+\href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/18-Short-Returns/Learning.md}{Reproducible checks} accompany the proof. These are finite controls. No independent formal verification or resolution of the odd perfect number problem is claimed.
+\parttitle{II}{COLLISIONS}{A collision bound for two-step returns}
+\subsection*{\color{ink}\sffamily 1. Two routes to the same concentration test}\label{II-two-routes-to-the-same-concentration-test}
+
+Use the notation of the \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/18-Short-Returns/Return.md}{short return argument}. Fix any prime \(p^a\parallel N\) of a hypothetical odd perfect number. Write \(s=a\log p\), \(H=\log N\), \(\pi\) for stationary probability, and \[
+          w_x=P_{px},\qquad r=\sum_x w_xP_{xp},\qquad
+          \epsilon=1-r,\qquad \Delta=\epsilon+1/s.
+\] The first-step probabilities \(w_x\) sum to one. Their sum of squares is the probability that two independent runs choose the same supplier. The following bounds have absolute implied constants.
+
+\textbf{Proposed theorem.} \[
+ \boxed{\displaystyle
+ \sum_x w_x^2+
+ \left(\sum_x\frac{w_x}{a_x}\right)^2+
+ \frac{1}{1+\omega_{\rm odd}(p-1)}
+ \ \ll\ \Delta .}                                                    \tag{1}
+\] Here \(\omega_{\rm odd}\) counts distinct odd prime factors. More precisely, all but \(O(\sqrt\Delta)\) of the first-step probability is on ordinary suppliers of full order \(d_x=a_x+1=\operatorname{ord}_p(x)\). Assign each of those suppliers to \textbf{any one} prime divisor of its order. The sum of the squared probabilities of the resulting groups is \(O(\Delta)\), uniformly in the assignment.
+
+Furthermore, \[
+        \epsilon\le 1/\pi_p-2,\qquad
+        \epsilon\le (H-2s+2\log2)/s.                               \tag{2}
+\] Thus concentration near one half, in either sense, forces dispersion at the very next step. In particular as \(s\to\infty\) with \(\epsilon\to0\), every fixed exponent ceiling carries vanishing first-step probability. A list of \(k\) primes, even chosen adaptively, can cover at most \(O(\sqrt{(k+1)\Delta})\) of the probability in the sense of the short return argument.
+
+The main local input below is the elementary two-base calculation of \href{https://github.com/jacobalansussman/mathslop/blob/93cb6bc32fb3be8823e67b8a6201b277b81f593f/papers/odd-perfect-numbers/05-Harmonic/Star.md}{Star, Sections 1--2}. We detail it to identify the loss charged to each supplier. We use no simultaneous logarithm estimate here.
+
+\subsection*{\color{ink}\sffamily 2. Both losses are small on the returning rows}\label{II-both-losses-are-small-on-the-returning-rows}
+
+Write \(h=h_x=a_x\log x\) within a row and set \[
+ u_x=w_x s,\qquad v_x=h_x P_{xp},\qquad
+ l_x=\log s_x-u_x,\qquad D_x=h_x-v_x .
+\] Here \(v_x\) measures the delivery back from \(p\) and \(l_x\) is the log cofactor after removing every copy of \(p\). We have \[
+ \sum u_x=s,\quad 0\le v_x\le h_x,\quad
+ \sum v_x\le s+\log2,\quad
+ u_x\le h_x+b_x,\quad \sum u_x D_x/h_x=s\epsilon .
+\] Restrict sums to \(x\ne p\). With \(G=\{x:u_x>0,\ v_x\ge h_x/2\}\), the omitted supply is at most \(2s\epsilon\). For \(x\in G\) put \(u'_x=\min(h_x,u_x)\). Then \[
+ D_x\le u_x(1-v_x/h_x)+v_x(1-u'_x/h_x).
+\] For \(u_x\le h_x\) the difference of right and left sides is \((2v_x-h_x)(1-u_x/h_x)\), and otherwise the first term suffices. Summing, including all rows on the nonnegative right, gives \[
+       \sum_G D_x\le2s\epsilon+2\log2,\qquad
+       \sum_G l_x\le4s\epsilon+4\log2,                               \tag{3}
+\] since \(l_x=D_x+v_x-u_x+b_x\).
+
+For (2), in three consecutive stationary positions the excess of the number of visits to \(p\) above one is at most the indicator that both endpoints equal \(p\). Hence \(3\pi_p\le1+\pi_p r\). Also \(\sum v_x\ge s-\log2\) since only the factor two is omitted, so \(\sum D_x\le H-2s+\log2\). Bounding \(u_x/h_x\) by \(1+b_x/h_x\) proves the other assertion.
+
+\subsection*{\color{ink}\sffamily 3. Charging a collision to an arithmetic loss}\label{II-charging-a-collision-to-an-arithmetic-loss}
+
+We show that for each row with \(u_x>0\), \[
+                  u_x^2\ll s(D_x+l_x) \quad\text{when } l_x>0.     \tag{4}
+\] Write \(c=a_x\), \(s_x=m p^e\), \(p\nmid m\), \(A=a+1\), \(V=x^{c-v_x/\log x}\) and \(u=u_x=e\log p\). Thus \(\log m=l_x\) and \(\log V=D_x\). We have \[
+           x^c\mid V(p^A-1),\qquad m(1-x)p^e=1-x^{c+1}.
+\] Choose \(1\le t\le3\) and \(j\ge1\) with \(z=je-tA\), \(|z|\le e/4\), by the shortest circular gap among the fractional parts of \(iA/e\) for \(0\le i\le3\). Since \(e\le a\) this gives \(1\le j\le7s/u\). Reducing the last identities gives \[
+ x^c\mid V[C+J(1-x)^j],\quad C=p^{\max(-z,0)},\quad J=-m^j p^{\max(z,0)} .
+\] The bracket is odd. If \(c=1\), reduce it to \(C+J\) modulo \(x\) instead. This is still odd since \(m\) is even in this case. Its size gives \(\log x\le D_x+u/4+O(j\log(2m))\).
+
+For \(c\ge2\) set \(M=\lceil c/2\rceil\). If \(j\le M\) direct estimation gives \[
+            c\log x\le M\log x+D_x+u/4+O(j\log(2m)).               \tag{5}
+\] For \(j>M\), take the polynomial pairs below with \((i,k)=(M-1,M),(M,M-1)\) for even \(c\), or \((M-1,M-1),(M,M-2)\) for odd \(c\). In each case \(i+k=c-1\). Define \[
+ \begin{aligned}
+ U_{ik}(T)&=\sum_{b=0}^i\binom{i+k-b}{k}\binom{j-k+b-1}b T^b,\\
+ W_{ik}(T)&=\sum_{b=0}^k(-1)^b\binom{i+k-b}i\binom{j+i}b T^b.
+ \end{aligned}
+\] Then \(U_{ik}(T)(1-T)^j\equiv W_{ik}(T)\pmod{T^c}\). Extract the coefficient of \(Y^i\) in \((1-T+Y)^{j+i}(1+Y)^{k-j}\). Expanding first in \(T\) gives the second polynomial through degree \(c-1\). Substituting \(Y=(1-T)Z\) and dividing the coefficient of \(Z^i\) by \((1-T)^i\) gives the first expression. The determinant is divisible by \(T^c\) and has degree exactly \(c\), since the two products have degrees \(c-2,c\) and nonzero leading coefficients. Thus at least one of the integers \(V(CU_{ik}(x)+JW_{ik}(x))\) is nonzero, and both are divisible by \(x^c\). Their polynomial degrees are at most \(M\) with coefficient norm \(\exp(O(j))\) by the formulas. This proves (5) again.
+
+Since \(M/c\le2/3\), \(c\log x\ge u-\log2\) and \(j\le7s/u\), we get (4) using \(m\ge2\). The same conclusion follows from the separate \(c=1\) estimate.
+
+When \(m=1\), \(c\) is even and \(v_x^{\rm ar}(p^e-1)=1\), where \(v_x^{\rm ar}\) denotes valuation at \(x\). This follows from \(s_x-1=xG_c(x)\). Lifting at \(x\) gives \[
+     c\le v_x^{\rm ar}(V)+v_x^{\rm ar}(p^{eA}-1)
+       =v_x^{\rm ar}(V)+1+v_x^{\rm ar}(A).
+\] Consequently the \textbf{sum} of \(u_x\) over such rows in \(G\) is at most \(2\sum_G D_x+2\log A+\log2\). Each \(x\) charges a different prime part of \(A\). Squaring this sum and using \((\log A)^2\ll s\) gives a normalized square cost \(O(\Delta)\) by (3). Summing (4) on the remaining rows in \(G\) gives the same cost, and the omitted rows have mass at most \(2\epsilon\). This proves \(\sum w_x^2\ll\Delta\).
+
+\subsection*{\color{ink}\sffamily 4. Grouping repeated orders}\label{II-grouping-repeated-orders}
+
+Remove from \(G\) the Euler row, the rows with \(l_x>h_x/10\), and the rows of non-full order. The Euler row costs \(O(\sqrt\Delta)\) by the collision bound. The others cost \(O(\Delta)\) by (3), \(u_x\le h_x+b_x\), and the proper-order calculation of Section 4 of the short return proof. Call the remaining rows good. For the bounded exponents \(a_x=2,4,6,8\), the total weight of the good rows is \(O(\sqrt\Delta)\). Indeed at each length there are at most \(d_x\) residue classes modulo \(p\) and in each class the logs grow geometrically by a factor at least \(0.9a_x\ge1.8\), by simple root lifting. The total is therefore at most an absolute constant times the largest single weight. We can set these rows aside too.
+
+On the rest \(u_x\ge0.9 h_x\ge(9/11)d_x\log x\). Within any one assigned group the orders share an odd prime. The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/18-Short-Returns/dispersion/README.md}{common-order inequality} implies that the ordered values \(d_x\log x\) increase by a factor at least \(3(18/11-1)>1.9\). Since \(u_x\le d_x\log x\), the sum of the group's weights is at most an absolute constant times its largest. These groups are disjoint. Hence their squared masses sum to \(O(\Delta)\) by the collision bound. Adding back the set-aside good rows preserves the bound by their total mass.
+
+For the list claim assign every covered good supplier to a prime from the list. Cauchy--Schwarz gives \(O(\sqrt{k\Delta})\) for their combined probability. The full group count is at most \(\omega_{\rm odd}(p-1)\), proving the last term of (1) by applying Cauchy--Schwarz to all groups and including the omitted mass as one more group. Finally a supplier assigned to \(\ell\) has \(a_x\ge\ell-1\). Applying Cauchy--Schwarz with the square-summable weights \(1/(\ell-1)\) proves the middle term.
+
+\subsection*{\color{ink}\sffamily 5. What must happen near one half}\label{II-what-must-happen-near-one-half}
+
+If \(\pi_p\to1/2\) along any sequence, then \(s\to\infty\). Indeed \(r\to1\) by (2). If \(s\) were bounded on a subsequence, fix \(p,a\) there. Every supplier must have \(P_{xp}\to1\) uniformly because \(P_{px}\ge1/a\). Its height is bounded by \(2(s+\log2)\) eventually. Thus every one of these transitions must eventually be exactly one. The resulting closed star is the whole support by irreducibility. Its two sides have odd products \(p^a\) and \(D\), each supplying precisely the other, with one factor two on the Euler side. The product \(n\) on the side without the Euler prime would satisfy \(\sigma(\sigma(n))=2n\) and one of \(n,\sigma(n)\) would be a prime power. This is excluded by \href{https://math.dartmouth.edu/~carlp/PDF/paper10.pdf}{Dandapat, Hunsucker and Pomerance, Theorem 3}.
+
+Thus either \(\pi_p\to1/2\) or \(s/H\to1/2\) with \(H\to\infty\) forces \(\Delta\to0\). The probability of a given first step vanishes uniformly and a growing number of distinct odd prime factors of \(p-1\) is required. Also \[
+ \log\operatorname{rad}(\sigma(p^a))
+ \le 2\log2+\sum_G h_x/a_x+\sum_{x\notin G}v_x
+ \ll s\sqrt\Delta.
+\] Here \(\operatorname{rad}\) is the product of distinct primes. Indeed \(\sum_{x\notin G}v_x\le s+\log2-\sum_G u_x+\sum_G D_x+\sum_G b_x=O(s\Delta)\) and \(h_x\le u_x+l_x\). In the log-size case, \(\sum_{x\ne p}D_x=o(H)\) and \(\log p/s=1/a\le\sum w_x^2\). Hence \(\log\operatorname{rad}(N)=o(H)\) as well. Neither case is excluded by the inequalities.
+
+The analysis is uniform in the starting prime. It gives a separate restriction from a bound on the size of the largest individual prime. \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/18-Short-Returns/Learning.md}{Checks and scope} describe the finite controls.
+\parttitle{III}{DISPERSION}{How many small components can feed the same prime?}
+\subsection*{\color{ink}\sffamily 1. A restriction on dispersion}\label{III-a-restriction-on-dispersion}
+
+Consider any sequence of finite collections of distinct odd prime bases \(q\), each with an even exponent \(c_q\ge2\). Write \[
+ d_q=c_q+1,\quad h_q=c_q\log q,\quad R=\sum_q h_q,\quad h_* = \max_q h_q,
+ \qquad G_d(x)=1+x+\dots+x^{d-1}.
+\] Let \(p\) be an odd prime outside the collection, allowed to vary, and \(j_q=v_p(G_{d_q}(q))\). Assume \[
+ p\to\infty,\qquad R\to\infty,\qquad h_*=o(R),\qquad
+ \sum_q\big(\log G_{d_q}(q)-j_q\log p\big)=o(R).                    \tag{1}
+\] Thus no one component carries a fixed fraction of the log size, and the components collectively send almost all of it to one prime. No perfection assumption is required.
+
+\textbf{Proposed theorem.} Under (1), with \(\omega\) counting distinct prime factors, \[
+ \omega(p-1)\ge(1-o(1))R/h_*,\qquad
+ \log p\ge(1-o(1))(R/h_*)\log(R/h_*).                                \tag{2}
+\] For every fixed \(t>0\), \[
+ \frac1R\sum_{h_q\le t\sqrt R\log R}h_q\le 4t^2+o(1).
+                                                                         \tag{3}
+\] If one fixed prime \(f\) with a varying exponent \(a\) supplies almost the full demand as well, in the precise sense \[
+ a=O(R),\quad e_q=\min\{c_q,v_q(G_{a+1}(f))\},\qquad
+ \sum_q(h_q-e_q\log q)=o(R),                                            \tag{4}
+\] the upper bound in (3) improves to \(2t^2+o(1)\). In particular \(h_*\ge(1/2-o(1))\sqrt R\log R\) under (1), and \[
+                    h_*\ge(1/\sqrt2-o(1))\sqrt R\log R
+                                                                         \tag{5}
+\] under (1) and (4). The lower bounds follow by taking any fixed \(t\) below the asserted constant and arguing on a contrary subsequence.
+
+Even though every share vanishes, the distribution cannot be arbitrarily flat. The two-sided variant applies to the middle of a four-step return in the \href{https://github.com/jacobalansussman/mathslop/blob/ff9b62c3248bd1705c783809dc21adbfce3a950d/papers/odd-perfect-numbers/17-Stationarity/Fermat.md}{quarter-bound argument}. Section 5 gives a stronger family of tests.
+
+\subsection*{\color{ink}\sffamily 2. A finite separation inequality}\label{III-a-finite-separation-inequality}
+
+Take distinct primes \(x,y\) with \(d_x=\operatorname{ord}_p(x)\) and \(d_y=\operatorname{ord}_p(y)\). Suppose \(p^{j_w}\mid w^{d_w}-1\) with \(j_w\ge1\) for \(w=x,y\). Put \(L_w=d_w\log w\) and \(M=p^{\min(j_x,j_y)}\). If \(g=\gcd(d_x,d_y)>1\), then \[
+                    L_x+\frac{L_y}{g}>2\log M.                        \tag{6}
+\]
+
+Indeed put \(u=x^{d_x/g}\) and \(v=y^{d_y/g}\). Both are primitive \(g\)-th roots modulo \(p\). Thus \(v\equiv u^r\pmod p\) for some \(1\le r<g\), by cyclicity of the multiplicative group modulo a prime. Both sides are \(g\)-th roots modulo \(M\), and \(p\nmid g\) since \(g\mid p-1\). They agree modulo \(M\), as the divided difference of \(z^g-1\) is a unit at the common root modulo \(p\).
+
+If \(u^r\le M\), then \(v>M\) since otherwise the congruence forces equality, impossible by unique factorization. Also \(u^g>M\) as it is greater than one and congruent to one. If \(u^r>M\), the integer \(u^{g-r}v\) is likewise greater than one and congruent to one, so \(u^{g-r}v>M\). Both cases give \(u^g v>M^2\) and prove (6). For two near-complete deliveries with \(L_x\le L_y\) and \(\log M\ge(1-o(1))L_x\) this gives \(L_y>(1-o(1))g L_x\).
+
+\subsection*{\color{ink}\sffamily 3. Orders on almost all the mass}\label{III-orders-on-almost-all-the-mass}
+
+For any fixed even \(c\), the components with \(c_q=c\) carry \(o(R)\) mass. To see this, discard first those with \(\log G_{d_q}(q)-j_q\log p>\epsilon h_q\) for \(\epsilon\downarrow0\) sufficiently slowly. The discarded mass is \(o(R)\) by (1). Among the remaining bases at fixed \(c\), any larger and smaller pair must have the ratio of their logarithms tending to infinity, uniformly. Otherwise a subsequence of pairs would violate the \href{https://github.com/jacobalansussman/mathslop/blob/ff9b62c3248bd1705c783809dc21adbfce3a950d/papers/odd-perfect-numbers/17-Stationarity/spacing/README.md}{fixed-exponent spacing lemma, Section 2}. Its hypotheses hold since \(p\to\infty\) and \(j_q\log p=(c+o(1))\log q\) there. Ordering the log sizes decreasingly and summing a geometric series gives total at most \((1+o(1))h_*=o(R)\) in that class. The same holds for every finite collection of fixed exponents.
+
+By diagonal selection one can therefore retain a set \(\mathcal G\) of mass \(R-o(R)\) with \(c_q\to\infty\) uniformly and \(j_q\log p=(1+o(1))d_q\log q\). In detail, discard all exponents up to \(k\) once their total is at most \(R/k\) for all remaining indices, increasing \(k\) in successive stages. Each retained \(j_q\) is positive eventually.
+
+Write \(d=d_q\) and \(r=\operatorname{ord}_p(q)\). Then \(r\mid d\). If \(r<d\) then \(r\le d/3\), as \(d\) is odd. Lifting the exponent at \(q^r-1\) gives \[
+             j_q\log p\le r\log q+\log d,
+\] impossible uniformly for large indices. Hence \(d=\operatorname{ord}_p(q)\mid p-1\). Moreover, writing \(\ell\) for the smallest prime divisor of \(d\), the factor \(G_{d/\ell}(q)\) of \(G_d(q)\) is coprime to \(p\). The loss in (1) at \(q\) is at least \((d/\ell-1)\log q\). Thus \(\ell\to\infty\) uniformly on \(\mathcal G\).
+
+\textbf{Capacity of a single prime factor.} For every prime \(\ell\), every real cutoff \(Y>0\), and uniformly in both, \[
+           \sum_{q\in\mathcal G,\ h_q\le Y,\ \ell\mid d_q} h_q
+                         \le (1+o(1))Y.                              \tag{7}
+\] Indeed (6) gives a ratio of larger to smaller \(L_q\) of at least \((1-o(1))\ell\) for each pair in this sum. The smallest possible such \(\ell\) tends to infinity. The largest \(L_q\) is at most \((1+o(1))Y\), and \(h_q<L_q\). The geometric series proves (7).
+
+Summing (7) at \(Y=h_*\) over the prime divisors of \(p-1\) proves the first part of (2). For the second, a number with \(m\) distinct prime factors is at least \((m+1)!\). Apply the elementary estimate \(\log(m!)\ge m\log m-m+1\) for \(m\ge1\). More locally, deleting all rows whose lengths have any factor from an arbitrary set of \(o(R/h_*)\) primes loses only \(o(R)\) mass.
+
+\subsection*{\color{ink}\sffamily 4. An input bound at small primes}\label{III-an-input-bound-at-small-primes}
+
+Under (4), for every fixed \(\delta\in(0,1)\) the total mass of bases \(q\le R^{1-\delta}\) is \(o(R)\). This step does not require (1).
+
+In fact let \(Y\ge1\), write \(m=a+1\), and group odd primes \(q\le Y\) dividing \(G_m(f)\) by \(r=\operatorname{ord}_q(f)\mid m\). The base \(f\) cannot divide its own geometric sum. Lifting the exponent at \(f^r-1\) gives \[
+             e_q\log q\le r\log f+\log m .
+\] There are at most \(Y/r\) possibilities for each \(r\) since \(q\equiv1\bmod r\). Therefore \[
+          \sum_{q\le Y}e_q\log q\le Y\tau(m)(\log f+\log m).           \tag{8}
+\] Here \(\tau\) counts divisors. We have \(\tau(m)=R^{o(1)}\) for \(m=O(R)\), since for every \(\epsilon>0\) the inequality \(b+1\le s^{\epsilon b}\) holds for all \(b\ge0\) and all sufficiently large primes \(s\), and the ratios at each of the finitely many other primes are bounded. Take \(Y=R^{1-\delta}\), then apply (4).
+
+\subsection*{\color{ink}\sffamily 5. Simultaneous bounds on size and length}\label{III-simultaneous-bounds-on-size-and-length}
+
+Let \(\Omega(d)\) count prime factors with multiplicity. Fix \(k\ge1\) and \(t>0\), and form \[
+              Y=t R^{k/(k+1)}\log R,\qquad
+   F_k(t)=\frac1R\sum_{h_q\le Y,\ \Omega(d_q)\ge k}h_q.
+\] Under (1) we obtain \[
+ \limsup F_k(t)\le
+ \begin{cases}
+ (k+1)t^{1+1/k}, &\text{if (4) also holds},\\
+ (k+1)^{1+1/k}t^{1+1/k}, &\text{in general}.
+ \end{cases}                                                         \tag{9}
+\]
+
+To prove this, fix \(0<\beta<1/(k+1)\) in general, or \(0<\beta<1\) under (4). The contribution of \(q<R^\beta\) to \(F_k(t)\) is \(o(1)\). Indeed there are at most \(R^\beta\) of them each of mass at most \(Y\) in the general case. Under (4) use Section 4. The omitted part outside \(\mathcal G\) contributes \(o(1)\) as well.
+
+For the remaining bases, \[
+ d_q=1+h_q/\log q\le 1+ (t/\beta)R^{k/(k+1)}.
+\] Since \(\Omega(d_q)\ge k\), some prime divisor of \(d_q\) is at most \(X=(1+(t/\beta)R^{k/(k+1)})^{1/k}\). Using (7) and the prime number theorem, \[
+ F_k(t)\le o(1)+(1+o(1))\pi(X)Y/R
+        \le (k+1)\beta^{-1/k}t^{1+1/k}+o(1),
+\] where \(\pi(X)\) counts primes. Letting \(\beta\) increase to its allowed endpoint gives (9), including (3) for \(k=1\).
+
+For example if \(h_*=o(R^{2/3}\log R)\) then almost all mass must have \textbf{prime} length \(c_q+1\), by (9) with \(k=2\) and then \(t\downarrow0\). More generally, a fixed positive fraction of mass on lengths with at least \(k\) prime factors forces a component on the scale \(R^{k/(k+1)}\log R\) or larger. These are lower bounds on component size, compatible with \(h_*=o(R)\).
+
+\subsection*{\color{ink}\sffamily 6. Consequences for a return near one quarter}\label{III-consequences-for-a-return-near-one-quarter}
+
+In the notation of the \href{https://github.com/jacobalansussman/mathslop/blob/ff9b62c3248bd1705c783809dc21adbfce3a950d/papers/odd-perfect-numbers/17-Stationarity/Fermat.md}{four-step argument, Sections 5--6}, take a fixed odd prime \(f\) with \(f-1\) a power of two. If \(\log(f^a)/\log N\to1/4\) along hypothetical odd perfect numbers, write \(N=f^a E p^b D\), with \(E\) the Euler prime and \(p\) its sole supplier. Use the exact components \(q^{c_q}\) of \(D\) in (1), with \(R=\log D\sim(\log N)/4\).
+
+Equation (8) of the four-step argument supplies the two loss estimates (1) and (4), and \(p\to\infty\). The \href{https://github.com/jacobalansussman/mathslop/blob/ff9b62c3248bd1705c783809dc21adbfce3a950d/papers/odd-perfect-numbers/17-Stationarity/Intermediate.md}{intermediate component argument} supplies \(h_*=o(R)\). Thus (2), (5) and the stronger version of (9) apply. In this application the latter estimates can also be read as probability bounds for the intermediate choice on the route \(f,E,p,q,f\).
+
+Indeed the first two steps occur with probability \(1-o(1)\), and the last two have probability \[
+          \frac{j_q\log p}{b\log p}\ \frac{e_q\log q}{h_q}
+\] via a particular \(q\). Since \(\sum_{q\mid D}\log(G_{d_q}(q)/q^{c_q})\le\log 2\), the first loss estimate gives \(\sum_{q\mid D}|j_q\log p-h_q|=o(R)\). The second factor is at most one and \(b\log p\sim R\). By (4), over any subset of the intermediate choices the sum of route probabilities differs from the fraction of log mass by \(o(1)\), uniformly. In particular the probability of choosing a component with \(h_q\le\sqrt R\log R/2\) is at most \(1/2+o(1)\).
+
+These deductions use the indicated prior proof drafts. They do not exclude the possibility of many larger components with suitably separated orders. The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/18-Short-Returns/dispersion/check.py}{checker} exercises the finite separation lemma, prime-factor capacities and the input bound using integer arithmetic. No finite computation here verifies the asymptotic statements.
+
+\end{document}

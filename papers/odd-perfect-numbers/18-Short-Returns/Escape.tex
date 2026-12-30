@@ -1,0 +1,272 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\usepackage{amsmath,amssymb,lmodern,microtype,geometry,xcolor,fancyhdr,booktabs,longtable,array,calc,hyperref,bookmark}
+\geometry{left=0.9in,right=0.9in,top=0.93in,bottom=0.94in}
+\definecolor{ink}{HTML}{172C44}
+\definecolor{lake}{HTML}{006B65}
+\definecolor{muted}{HTML}{435D6D}
+\hypersetup{pdfauthor={Jacob Sussman},pdftitle={Escape and stationarity in the prime graph},colorlinks=true,urlcolor=lake,linkcolor=lake}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.65pt}
+\linespread{0.985}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}JACOB SUSSMAN\quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{lake}\current}
+\fancyfoot[L]{\small\sffamily\color{muted}AI-assisted proof draft for review\quad / \quad 30 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\newcommand{\current}{ODD PERFECT NUMBERS}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\parttitle}[3]{\clearpage\renewcommand{\current}{#2}\phantomsection\pdfbookmark[1]{#3}{#1}\textsf{\color{lake}\small\bfseries #1}\par{\LARGE\sffamily\bfseries\color{ink}#3\par}\vspace{4pt}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\parttitle{I}{FINITE SETS}{A finite group of primes cannot keep the walk indefinitely}
+\subsection*{\color{ink}\sffamily 1. Local bounds independent of the rest of the number}\label{I-local-bounds-independent-of-the-rest-of-the-number}
+
+Suppose \(N\) is odd perfect. For each prime \(i\) of exponent \(a_i\) write \[
+ h_i=a_i\log i,\quad s_i=\sigma(i^{a_i}),\quad
+ P_{ij}=v_i(s_j)/a_i,\quad M_{ij}=h_iP_{ij}.
+\] The walk goes from a demanded copy to its supplier. Fix a nonempty proper set \(S\) of \(k\) primes and put \[
+ H_S=\sum_{i\in S}h_i,\quad J_S=\sum_{i\in S,j\notin S}M_{ij},
+ \quad A=\log3,\quad B=\log2,\quad b_k=1+\log(3k)/A .
+\] Use \(C_k=4^k-k2^k-1\) and \(\rho=1+B/A\). Our proposed estimates are \[
+ \begin{aligned}
+ H_S &\le C_k(J_S+\log(3k)),\\
+ \min_{i\in S} h_i &\le (2^k-1)(J_S+\log(3k)),\\
+ \max_{i\in S}\mathbb E_i\tau_{S^c}
+   &\le L_k=\frac{4^k b_k}{1-\rho/4}.
+ \end{aligned}                                                     \tag{1}
+\] The third estimate remains true with \(b_k\) replaced by \(\log4/\log3\) by applying a published bound of Nielsen instead of the first line. Here \(\tau_{S^c}\) counts steps until first leaving \(S\). In particular the time bound depends only on \(k\), even for sets containing virtually the entire support. The same argument gives the estimates for each finite set in a countably infinite system of the \href{https://github.com/jacobalansussman/mathslop/blob/ff9b62c3248bd1705c783809dc21adbfce3a950d/papers/odd-perfect-numbers/16-Distribution/Returns.md}{earlier kind} with exact copy balance, one factor of two and total abundancy two.
+
+Here are two consequences covering arbitrary exponents, including those at the Euler prime.
+
+\begin{itemize}
+\tightlist
+\item
+  A prescribed simple cycle in \(S\) visiting its \(k\) vertices once before returning has probability \(u\) satisfying \[
+          1-u\ge \frac{1}{\rho+(2^k-1)b_k}.                         \tag{2}
+  \]
+\item
+  In the finite case the stationary probability of any proper \(k\)-set satisfies \[
+                 \pi(S)\le L_k/(L_k+1).                             \tag{3}
+  \]
+\end{itemize}
+
+These are restrictions on specified sets and paths. Many paths through different sets could still return to a starting prime at the same time. In particular (2) does not contradict a nearly certain four-step return with a dispersed intermediate step.
+
+\subsection*{\color{ink}\sffamily 2. Two scales per prime}\label{I-two-scales-per-prime}
+
+Write \(Y=\prod_{i\in S}i^{a_i}\), \(I(Y)=\sigma(Y)/Y=T/D\) in lowest terms. Exact copy counts give \(\log D=J_S\), since each deficit is precisely the portion supplied from outside \(S\). We have \(1<I(Y)<2\) by multiplicativity. Thus \(D\) is odd and at least three. Also \(J_S\le H_{S^c}+B\) in the finite case by the total size of the outside divisor sums. For instance, along any unbounded sequence of candidates, any fixed \(k\) exact components have combined log share at most \(1-1/(4^k-k2^k)+o(1)\), whenever they form a proper subset.
+
+Let \(x_i=\log i\) and \(y_i=(a_i+1)x_i\). Process all \(2k\) values in increasing order. They are distinct by unique factorization. A component is ignored before its \(x_i\) event, open between its two events, and complete after its \(y_i\) event. Approximate \(I(Y)\) by the product \(Q\) of the factors \[
+                    1,\qquad i/(i-1),\qquad s_i/i^{a_i}
+\] respectively. Before each event \(Q\ne I(Y)\). With an open component, the valuation at two of \(Q\) is strictly smaller than that of \(I(Y)\), since each open denominator contributes at least one factor of two, while omitted actual factors have nonnegative valuation at two. Without an open component a proper subproduct has strictly smaller abundancy.
+
+If the next event has value \(t\), let \[
+ U=J_S+\log(3k)+\sum_{\rm open}x_i+\sum_{\rm complete}h_i .
+\] \textbf{The next event always satisfies \(t\le U\).} Indeed put \(D_* = \prod_{\rm open}(i-1)\prod_{\rm complete} i^{a_i}\). The rational difference \(d=|Q-I(Y)|\) is at least \(1/(DD_*)\). For each open component the actual factor divided by its approximation equals \(1-e^{-y_i}\). For each ignored component the approximation divided by its actual factor is at least \(1-e^{-x_i}\). Dividing the smaller product by the larger and dropping multipliers above one therefore gives \[
+                 d\le k e^{-t}\max(Q,I(Y))\le k e^{-t}(2+d).
+\] Consequently \(e^t\le k(1+2DD_*)\le 3kDD_*\), as required.
+
+For the minimum bound put \(U_0=J_S+\log(3k)\). Before the first completion there are \(r\le k\) openings, in increasing order \(x_1,\dots,x_r\) with \(x_i\le2^{i-1}U_0\). The first completed component has height at most \(U_0+\sum_{i=2}^r x_i\), since its own opening cost is subtracted. This proves the second line of (1).
+
+\subsection*{\color{ink}\sffamily 3. Optimizing the event order}\label{I-optimizing-the-event-order}
+
+Initially \(U=U_0\). Opening a component at \(x\) adds \(x\le U\). Closing it at \(y\) adds \(y-2x\le U-2x\). Finally \(U=U_0+H_S\). For an upper bound allow the more generous closing operation \(U\mapsto2U-2x\), and drop order constraints except that each opening precedes its closing.
+
+All openings can now be moved ahead of all closings without decreasing the final bound. To see this, take a closing at stored price \(x\) immediately followed by an opening at price \(v\le2U-2x\). Reverse them, using the reduced opening price \(v'=\min(v,U)\). As \(v\le2U\), this gives \[
+                2(U+v')-2x\ge2U-2x+v .
+\] Each subsequent step can still be performed, with the new opening price no larger when it is finally subtracted. Nonnegative states are preserved by this comparison.
+
+Once all components are open, it is best to close them in increasing order of price, since earlier subtractions are doubled more often. Write the sorted prices as \(x_1\le\dots\le x_k\). Still \(x_i\le2^{i-1}U_0\), since all of the first \(i\) openings cost at most \(2^{i-1}U_0\) each. Thus \[
+ U_{\rm final}
+ \le 2^k U_0+\sum_{i=1}^k(2^k-2^{k-i+1})x_i
+ \le (4^k-k2^k)U_0.
+\] This proves the first line of (1). The argument is a relaxation of the arithmetic. It does not claim the maximizing schedule comes from a number.
+
+A related general bound is \href{https://mathdept.byu.edu/~pace/upper_bound_web.pdf}{P. P. Nielsen, \emph{An upper bound for odd perfect numbers}, Theorem 1}. Applied to the odd \(T/D\)-perfect number \(Y\), it gives \(Y<(D+1)^{4^k}\). Thus \(H_S\le4^k J_S\log4/\log3\). For fixed \(k\) and growing \(J_S\), the event calculation reduces the leading coefficient to \(C_k\). For small \(J_S\) the published bound may be preferable. Neither comparison claims priority.
+
+\subsection*{\color{ink}\sffamily 4. Following a single cycle}\label{I-following-a-single-cycle}
+
+Label its vertices \(1,\dots,k\) in walk order, ending back at 1, with \(h_1\) minimal. Put \(r_i=P_{i,i+1}\) cyclically and \(u=\prod r_i\). Assume \(u>0\). An edge satisfies \[
+ h_i r_i\le h_{i+1}+\beta_{i+1},\qquad
+ \beta_j=\log(s_j/j^{a_j}),\qquad \sum_j\beta_j=B .
+\] This follows from the total log size of the supplier's divisor sum. Iteration through the end of the cycle gives \(h_i\prod_{j=i}^k r_j\le h_1+B\). Hence \[
+ J_S\le\sum_{i=1}^k(1-r_i)h_i
+ \le (h_1+B)\sum_{i=1}^k\frac{1-r_i}{\prod_{j=i}^k r_j}
+ =(h_1+B)(1/u-1).
+\] Applying (1) and \(J_S\ge A\) proves (2).
+
+There is an additional direct arithmetic test. Now use the actual prime \(i\) as label and denote its successor on the walk cycle by \(j(i)\). Set \(D_i=i^{a_i-v_i(s_{j(i)})}\) and \(T_i=s_{j(i)}/i^{v_i(s_{j(i)})}\). Then \(\prod T_i/D_i=I(Y)\) and \(L=\sum\log D_i=\sum (1-r_i)h_i\). Take \(R=S\), optionally omitting the Euler prime \(E\) when its exponent is one. In the latter case set \(t_E=h_E\), and for every retained prime set \(t_i=y_i\). Then \[
+             L\ge\min_{i\in S}t_i-\sum_{i\in R}x_i-\log k.          \tag{4}
+\] Indeed dividing \(I(Y)\) by \(\prod_{i\in R}i/(i-1)\) gives a rational with denominator dividing \(\prod D_i\prod_{i\in R}i\). The quotient is the product of \(1-e^{-y_i}\) for retained vertices, and additionally \(1+1/E\) if \(E\) was omitted. It differs from one by at most \(k\exp(-\min t_i)\), and differs nontrivially by parity since \(R\) is nonempty on a cycle. This proves (4). In particular when \(k\) is fixed, all heights are asymptotic to \(h\to\infty\) and the retained bases have logarithms \(o(h)\), the cycle must lose at least \(h-o(h)\) in total log deliveries. The preceding telescoping estimate gives \(u\le1/2+o(1)\) then.
+
+\subsection*{\color{ink}\sffamily 5. Exit and exploration times}\label{I-exit-and-exploration-times}
+
+The argument below adapts the \href{https://github.com/jacobalansussman/mathslop/blob/ff9b62c3248bd1705c783809dc21adbfce3a950d/papers/odd-perfect-numbers/15-Circulation/CUTS.md}{earlier nested cut calculation}. The change is to bound the actual mass of \textbf{each prefix} using its own deficit, instead of charging the whole number at every step.
+
+Every nonempty subset of \(S\) has a positive exit since its deficit is at least \(A\). Every state in the finite set \(S\) thus admits a path to the outside in at most \(k\) steps. The minimum among the probabilities of one such path per state is positive, so the expected exit times \(t_i\) are finite. Extend them by zero outside. Sort \(t_1\ge\dots\ge t_k\ge t_{k+1}=0\), using position indices. Let \(F_j\) be the first \(j\) vertices in this order. The column sums of \(M\) are \(h_v+\delta_v\) with \(\delta_v=\beta_v-B{\bf1}_{v=E}\), whereas the row sums are \(h_v\). Sum \(h_i(t_i-(Pt)_i)=h_i\) over \(F=F_j\) to obtain \[
+ H_F=\sum_{i\notin F,v\in F}M_{iv}t_v
+       -\sum_{i\in F,v\notin F}M_{iv}t_v-\sum_{v\in F}\delta_v t_v .
+\] The first two terms have total crossing weights \(J_F+\sum_{v\in F}\delta_v\) and \(J_F\) respectively. Hence \[
+ J_F(t_j-t_{j+1})\le H_F+\sum_{v\in F}\delta_v(t_v-t_j)
+                    \le H_F+B(t_1-t_j).
+\] The first line of (1) gives \(H_F/J_F\le 4^j b_k\). Therefore \[
+               t_1-t_{j+1}\le \rho(t_1-t_j)+4^j b_k.
+\] Iterating the geometric sum proves the third line of (1), with the stated alternative from Nielsen.
+
+For the finite stationary distribution \(\pi\), sum \(\pi_i(t_i-(Pt)_i)\) over all states. The result vanishes, so \[
+ \pi(S)=\sum_{i\notin S,j\in S}\pi_iP_{ij}t_j
+       \le L_k\sum_{i\notin S,j\in S}\pi_iP_{ij}
+       \le L_k(1-\pi(S)).
+\] This yields (3) and also bounds the expected stationary residence time per entry by \(L_k\).
+
+Finally suppose the support contains at least \(k+1\) vertices. From \textbf{any} start let \(T\) count steps until at least \(k+1\) different vertices have been visited, including the initial one. At the first visit to a new vertex the expected time until the next discovery is at most \(L_j\) when \(j\) vertices have been seen, by the Markov property applied to the visited set. Thus \[
+        \mathbb E T\le\sum_{j=1}^k L_j\le(4/3)L_k.
+\] Each block of \(\lceil(8/3)L_k\rceil\) steps has conditional probability at least one half of seeing \(k+1\) vertices even if the count restarts at its first state. Thus the probability of still seeing at most \(k\) vertices after \(m\) blocks is at most \(2^{-m}\). The estimate is compatible with the infinite construction and with a finite support of size greater than \(k\). It cannot be applied at the full size of a finite support.
+
+\href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/18-Short-Returns/cycles/check.py}{Exact checks} exercise the rational gaps on odd integers, event schedules and the walk identities on finite controls. The asymptotic and unbounded claims rest on the proofs above.
+\parttitle{II}{STATIONARITY}{Stationary concentration and access to the Euler prime}
+\subsection*{\color{ink}\sffamily 1. Two ways to measure concentration}\label{II-two-ways-to-measure-concentration}
+
+Assume \(N\) is odd perfect. Let \(S\) be its prime divisors, \(a_i=v_i(N)\), \(E\) its unique prime of odd exponent and \(s_i=\sigma(i^{a_i})\). Write \[
+ h_i=a_i\log i,\quad H=\log N,\quad \nu_i=h_i/H,\quad
+ b_i=\log(s_i/i^{a_i}),\quad B=\log 2 .
+\] The \textbf{supplier walk} traces a uniformly chosen copy of \(i\) back to the component \(j^{a_j}\) whose divisor sum supplied it. Define \[
+ P_{ij}=v_i(s_j)/a_i,\qquad M_{ij}=h_i P_{ij},\qquad
+ r_i=\pi_i/h_i ,
+\] where \(\pi\) is stationary probability for \(P\). The row and column sums of \(M\) are \(h_i\) and \(h_i+\delta_i\), respectively, with \(\delta_i=b_i-B{\bf1}_{i=E}\). This follows from \(\sigma(N)=2N\), which also gives \(\sum b_i=B\) and exactly one even divisor sum. The walk is irreducible since the product of any nonempty proper supplier-closed set of components would divide its own divisor sum despite having abundancy strictly between one and two. The stationarity equation \(\sum_i M_{ij}r_i=h_jr_j\) forces \(r_E=\min r\) since \(\delta_j>0\) elsewhere. Hence \(r_E\le 1/H\).
+
+The two probability measures \(\pi,\nu\) need not be identified. We prove conditions for a large discrepancy using escape probabilities and electrical resistance. We also give a limit theorem for reversing the walk. All three tests apply without restrictions on the primes or exponents. They do not by themselves exclude odd perfect numbers.
+
+\subsection*{\color{ink}\sffamily 2. Escape costs exactly the excess weight}\label{II-escape-costs-exactly-the-excess-weight}
+
+For a nonempty set \(A\) avoiding \(E\) let \(\tau_A\) be the first visit to \(A\) including time zero, and \(\tau_A^+\) the first strictly positive visit. Put \[
+ q_j=\Pr_j(\tau_A<\tau_E),\qquad
+ p_i=\Pr_i(\tau_E<\tau_A^+)\quad(i\in A),\qquad
+ d_i=\pi_i-r_Eh_i\ge0.
+\] Then \[
+ \boxed{\displaystyle
+ \sum_{i\in A}d_i p_i
+    =r_E\sum_j b_j q_j
+    \le B/H .}                                                     \tag{1}
+\] In fact \(d(I-P)=r_E\delta\) in row-vector notation. The vector \((I-P)q\) vanishes off \(A\cup\{E\}\) by conditioning on the first step, and equals \(p_i\) on \(A\). At \(E\) the coefficient \(d_E\) vanishes and \(q_E=0\). Multiplication proves (1). Equivalently \(d_i/r_E\) counts expected visits to \(i\) before hitting \(E\), summed over starting states \(j\) with weights \(b_j\). These expectations are finite by finite irreducibility and satisfy the same linear equations with value zero at \(E\).
+
+For \(\pi(A)>\nu(A)\) there is some \(i\in A\) with \(p_i\le B/[H(\pi(A)-\nu(A))]\). More precisely, for any \(t>0\), \[
+     \sum_{i\in A:\ p_i\ge t}(\pi_i-\nu_i)_+\le B/(tH).
+\] For a single prime with \(\pi_i-\nu_i\ge\epsilon>0\), the number of visits to \(i\) starting there before hitting \(E\) is geometric with mean at least \(\epsilon H/B\). Every simple walk path \(i=i_0,\ldots,i_k=E\) then satisfies \[
+             \prod_{j<k}\frac{a_{i_j}}{v_{i_j}(s_{i_{j+1}})}
+                         \ge \epsilon H/B ,
+\] since following that path is an escape event. This is a test on actual divisor-sum multiplicities.
+
+\subsection*{\color{ink}\sffamily 3. A resistance test for any two groups}\label{II-a-resistance-test-for-any-two-groups}
+
+Use the undirected network on \(S\) with conductance \(M_{ij}+M_{ji}\) between distinct vertices \(i,j\). For disjoint nonempty sets \(A,C\) define the effective resistance \(R(A,C)\) by \[
+ \frac1{R(A,C)}
+   =\min_{x|_A=1,\ x|_C=0}\sum_{ij} M_{ij}(x_i-x_j)^2 .
+\] Each ordered entry of \(M\) is included once. In particular the conductance across a cut \(U\) excluding \(E\) is \[
+ 2\log\frac{D}{\gcd(D,\sigma(D))}+\sum_{i\in U}b_i,
+ \qquad D=\prod_{i\in U}i^{a_i},
+\] since \(M(U,U^c)\) is exactly the logarithm of the factors of \(D\) still required from outside.
+
+Write \(\eta=B/\log 3\), \(\ell=-\log(1-\eta)\) and \(\kappa=(\ell-\eta)/\ell^2\). If \(\min_A r>\max_C r\), then \[
+   \boxed{\displaystyle
+   \log\frac{\min_A r}{\max_C r}\le \frac B\kappa R(A,C).}        \tag{2}
+\] In particular \(B/\kappa<1.9\). The ordinary and stationary weights of any nonempty set \(A\) satisfy \[
+   \frac{\pi(A)}{\nu(A)}
+      \le\exp\left(\frac B\kappa\max_{i\in A}R(\{i\},\{E\})\right),   \tag{3}
+\] where coincident endpoints have resistance zero. If the resistance diameter tends to zero, the two initial distributions give uniformly comparable probabilities with ratio \(1+o(1)\) on every event in the path space of the same walk, by conditioning on its initial state. Conversely, if \(\pi(A)/\nu(A)=D>2\), the set \(A'=\{i\in A:\pi_i/\nu_i\ge D/2\}\) carries at least \(\pi(A)/2\) and \(R(A',\{E\})\ge (\kappa/B)\log(D/2)\).
+
+\textbf{Proof.} For \(u\ge r_E\) put \(U=\{i:r_i>u\}\). The \href{https://github.com/jacobalansussman/mathslop/blob/ff9b62c3248bd1705c783809dc21adbfce3a950d/papers/odd-perfect-numbers/17-Stationarity/Fermat.md}{stationary cut identity} follows by equating the two stationary flows across \(U\) and subtracting the flows with constant density \(u\): \[
+ \sum_{i\in U,j\notin U} M_{ij}(r_i-u)
+ +\sum_{i\notin U,j\in U} M_{ij}(u-r_i)
+      =u\sum_{i\in U}b_i\le Bu.                                  \tag{4}
+\] For \(M_{ij}>0\), set \(u=r_j\) if \(r_i>r_j\) or take \(u\uparrow r_j\) otherwise. Then \[
+        |r_i/r_j-1|\le B/M_{ij},\qquad
+        |\log(r_i/r_j)|\le -\log(1-B/M_{ij})\le\ell.              \tag{5}
+\] Here \(M_{ij}\ge\log i\ge\log3\). Equal densities require no limiting argument.
+
+Put \(a=\max_C r\), \(b=\min_A r\), \(L=\log(b/a)>0\), and clip each \(r_i\) to \(v_i\in[a,b]\). Divide (4) by \(u^2\) and integrate over that interval. Replacing \(r_i\) in the summands by \(v_i\) can only reduce them. Each resulting edge contributes exactly \[
+ M_{ij}\big(v_i/v_j-1-\log(v_i/v_j)\big)
+ \ge\kappa M_{ij}(\log v_i-\log v_j)^2.
+\] Indeed \((e^t-1-t)/t^2=\int_0^1 (1-s)e^{st}\,ds\) is increasing, with its continuous value at zero. Its minimum on \([-\ell,\ell]\) occurs at \(-\ell\). The integrated right side is at most \(BL\). Testing the resistance with \(x_i=\log(v_i/a)/L\) proves (2). Equation (3) follows using \(Hr_E\le1\).
+
+For an arithmetic application, if there are edge-disjoint paths between \(A,C\), give each path length equal to the sum of reciprocal conductances on its edges. The sum of the reciprocals of those lengths is at most \(1/R(A,C)\) by Cauchy--Schwarz along each path. Thus many short independent routes preclude a high stationary density contrast.
+
+\subsection*{\color{ink}\sffamily 4. Arithmetic growth around a stationary atom}\label{II-arithmetic-growth-around-a-stationary-atom}
+
+Let \(V_k(i)\) be the undirected ball of radius \(k\) in number of edges. Define \[
+  F_k=\sum_{t=1}^k -\log\left(1-\frac B{\log(2\lceil t/2\rceil+1)}\right)
+          =(B+o(1))\frac{k}{\log k}.
+\] Then \[
+ \sum_{j\in V_k(i)} h_j\le\frac{h_i}{\pi_i}e^{F_k},
+ \qquad E\in V_k(i)\ \Longrightarrow\ \frac{\pi_i}{\nu_i}\le e^{F_k}. \tag{6}
+\] Indeed take a simple path and label each edge with the demanded prime of one of its positive directed entries. Any prime appears at most twice, so the \(t\)th smallest label is at least \(2\lceil t/2\rceil+1\). Sum (5) along the path. Every vertex in the ball has density at least \(r_i e^{-F_k}\). Summing proves the first estimate and using \(r_E\le1/H\) proves the second. The asymptotic follows by comparing the summands to \(B/\log t\) and summing, for example by differences of \(t/\log t\).
+
+Thus if \(D=\pi_i/\nu_i\to\infty\), even allowing paths that run against the walk direction, the distance to \(E\) is at least \((1/B-o(1))\log D\log\log D\). This follows by inserting \((1/B-\epsilon)\log D\log\log D\) in (6) for any fixed small \(\epsilon>0\).
+
+\subsection*{\color{ink}\sffamily 5. Either the reversed walk simplifies or a different infinite system is needed}\label{II-either-the-reversed-walk-simplifies-or-a-different-infinite-system-is-needed}
+
+The time reversal of a stationary supplier walk and the walk choosing each odd output in proportion to its log size have respective kernels \[
+       P^*_{ji}=M_{ij}r_i/(h_jr_j),\qquad
+       Q_{ji}=M_{ij}/(h_j+\delta_j).
+\] For every vertex \(j\), \[
+             \|P^*_{j\cdot}-Q_{j\cdot}\|_{\rm TV}\le B/h_j.       \tag{7}
+\] To see this, the sum of the positive entries of \(M_{ij}(r_i-r_j)\) over \(i\) is at most \(Br_j\) by (4) at \(u=r_j\). The absolute sum of the negative entries is at most \(Br_j\) by the left limit, or zero at \(E\). Normalizing \(M_{ij}r_j\) to match the sum of \(M_{ij}r_i\) adjusts entries in a common direction, so one of the two bounds still applies. Now the positive and negative totals agree. Division by \(h_jr_j\) proves (7), with total variation defined as half the absolute sum of probability differences.
+
+For \(m\) steps started from \(\pi\) in both chains, the total variation of their path laws is at most \(mB\sum_j\pi_j/h_j\). Indeed telescope one kernel at a time with the stationary kernel \(P^*\) before the replacement, and sum the one-step errors. Thus the comparison is asymptotically exact for each fixed horizon if stationary mass leaves every bounded-height region.
+
+\textbf{What if it fails to leave?} Along any sequence of hypothetical candidates with \(H\to\infty\), if for a fixed \(T\) the stationary mass on \(h_i\le T\) does not tend to zero, then there must exist an infinite strongly connected system of actual odd prime powers with \textbf{all} of the following properties.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every exponent is positive, finite and even. Every prime receives exactly its exponent in copies, and no outside prime is produced.
+\item
+  The product of the abundancies converges to a number in \((1,2]\). There is no Euler prime.
+\item
+  The supplier walk has a stationary probability. The ball bound in (6) holds, and the effective resistance from a fixed vertex to the outside of increasing finite sets tends to infinity.
+\end{enumerate}
+
+\textbf{Proof.} Use zero exponents and densities for absent primes. By diagonal extraction make each exponent stabilize or tend to infinity, and every \(r_i\) converge. Retain the primes with positive limiting \(r_i\). There is at least one, since bounded height leaves only finitely many possibilities and the indicated stationary mass stays positive on a subsequence. Every retained exponent stabilizes since \(h_i r_i\le1\). The Euler vertex cannot be retained whenever it occurs infinitely often, since \(r_E\le1/H\).
+
+For any retained vertex all its neighbors have density bounded below uniformly by (5). Hence their heights are bounded and they belong to a fixed finite list. Once exponents in this list stabilize or exceed that bound, the incident edges stabilize, and all neighbors are retained. This gives both the exact valuation equations and the stationary equations on the retained graph by passage through finite sums. The limiting weights \(h_i r_i\) sum to at most one, as seen on every finite subset. Likewise \(\sum b_i\le B\).
+
+In this positive finite invariant measure each weakly connected component is strongly connected. The set reachable from a vertex has no outgoing flow, so it has no incoming flow either by stationarity. Take one component and normalize its invariant measure. This component cannot be finite, because its product of prime powers would equal its divisor sum while each individual abundancy is larger than one.
+
+For the last claim, write \(r\) for the normalized density. Each positive upper level set is finite since \(h_i\ge\log3\). Thus (4) applies on this graph at every \(u>0\), since the imbalance of each column is now \(b_i\). The proof of (6) still holds. For fixed \(i\) take \(U_L=\{j:r_j>r_i e^{-L}\}\). The clipped test used in (2) is supported on this finite set and equals one at \(i\). It gives resistance at least \(\kappa L/B\) to its complement. Resistance to the outside of larger finite sets only increases, since a potential extended by zero is still admissible. This proves the claim.
+
+The previously constructed \href{https://github.com/jacobalansussman/mathslop/blob/cfe5b5e86200ba51ec1d41895a6f2c9e7360adc8/papers/odd-perfect-numbers/16-Distribution/Returns.md}{infinite directed system} has an Euler prime and lacks a stationary probability. It cannot supply this obstruction. Excluding the new all-even system is an open step here.
+
+\subsection*{\color{ink}\sffamily 6. A limitation even with small-set escape}\label{II-a-limitation-even-with-small-set-escape}
+
+Even if (7) tends uniformly to zero and every ordinary weight \(h_i/H\) vanishes, a stationary atom can persist in a network satisfying strong escape bounds on every fixed number of vertices.
+
+For \(n\ge2\), put \(k=n^3\), take vertices \(0,\ldots,k\) with \(E=0\) and only consecutive links. For \(0\le i<k\) set \[
+  M_{i,i+1}=s_i+u_i,\quad M_{i+1,i}=s_i,\quad
+  u_i=1-i/(2k),\quad s_i=n+\frac{k}{(k-i)(k-i+1)}.
+\] Here \(s_i\) are just edge parameters. Take \(h_i\) as row sums. Column excesses are \(-1\) at zero, \(1/(2k)\) at internal vertices and \(u_{k-1}\) at the last vertex. Scaling the whole matrix by a positive constant preserves both probability measures. Thus the drift can be scaled to match \(B-b_E\) for any \(0<b_E<B\).
+
+For every proper nonempty \(m\)-set \(V\) put \(J=M(V,V^c)\) in the unscaled matrix. Then \[
+                   \sum_{i\in V} h_i\le (2m^2-1)J+m-1 .             \tag{8}
+\] Indeed the mass is \(J\) plus the two directions on every internal link. On an interval of \(a\) vertices starting at \(i>0\), use the left outgoing link of weight \(s_{i-1}\) and put \(t=k-i+1\ge a\). The sum of the \(a-1\) internal \(s\) values divided by \(s_{i-1}\) is at most \[
+  \sum_{j=1}^{a-1}\frac{t(t+1)}{(t-j)(t-j+1)}
+       =\frac{(t+1)(a-1)}{t-a+1}\le a^2-1.
+\] An interval starting at zero has a right outgoing link dominating each internal \(s\) value. Add the bounds over the interval components and use \(u_i\le 1\). This proves (8). In particular, for \(m\) fixed, a positive fraction of the group's weight must cross its boundary uniformly in \(n\).
+
+Detailed balance gives \(r_{i+1}/r_i=1+u_i/s_i\). Set \(r_k=1\) before normalizing. On links with \(k-i\ge n\), \(s_i\le2n\) so the ratio is at least \(1+1/(4n)\). Hence \(\sum_i r_i=O(n)\) by a geometric series. For each fixed \(t\ge0\) we have \(r_{k-t}\to1\). The constant part \(n\) and drift in all links contribute only \(O(n^2)\) to \(\sum h_i r_i\). The remaining contribution, divided by \(k\), tends to \[
+            2\sum_{t\ge1}\frac1{t(t+1)}=2
+\] by summable domination. Consequently \(\pi_k\to1/4\) and \(\pi_{k-1}\to1/3\), whereas \(\max_i h_i/H=O(1/n)\). More generally, replacing the denominator \(t(t+1)\) by \([t(t+1)]^\beta\) for fixed \(1/2<\beta<1\) gives a positive limiting endpoint mass and a bound \(O_\beta(m^{2\beta})J\) in (8). Indeed the sum of link ratios is bounded by \([a(a+1)]^\beta\sum_{t\ge1}[t(t+1)]^{-\beta}\), and the geometric-series argument starts at \(k-i\ge n^{1/\beta}\), so the constant part contributes \(O(n^{1+1/\beta})=o(k)\).
+
+This abstract example lacks the prime-power equations. It shows why accurate local reversal and even nearly linear bounds in group cardinality for the ratio of mass to outgoing flow do not suffice to transfer dispersion from \(\nu\) to \(\pi\).
+
+The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/18-Short-Returns/flow/check.py}{checks} use exact rational arithmetic on finite controls. They do not verify the existence of a perfect number, the existence of a trapped all-even system, or any of the infinite-limit assertions.
+
+\end{document}

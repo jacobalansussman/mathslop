@@ -1,0 +1,18 @@
+Rule coefficients, held constraints (3, 2, 1) 31
+Path controls, multiple first-return times, largest probability 308 144 1/4
+Planted mixed networks, kept sets, rare branches 140 2456 140
+Initial progression examples and least tested supplier 47 9239
+Prime rows, hits, proper odd lengths, tight prime lengths, congruences 193116 7443 1106 5 89316
+Polynomial lifts, degree intervals, Pade determinants, charges 450 17544 616 11688
+dispersion
+Shared-order pairs, positive lower bounds, direct, inverse, higher valuations 1872 66 43 23 73
+Exact input checks and geometric budgets 2400 576
+cycles
+Odd subproducts and rounding events 19092 143772
+Event orders with endpoint choices 2 12 120 1680 30240
+Synthetic time cuts and cycle controls 3695 10055
+Actual reciprocal pairs with admissible local multiplicities 56
+flow
+Rational networks, excursion identities, resistance controls 30 714 714
+Two endpoint masses, stationary and row weights, per mille rounded down [(428, 174), (431, 101), (460, 64), (475, 52)]
+PASS. Exact finite controls only. No proof of nonexistence or formal verification.
