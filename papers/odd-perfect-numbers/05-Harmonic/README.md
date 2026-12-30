@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [An unconditional bound for the size of an odd perfect number by its largest prime](Height.md) · Markdown · Unconditional size bound in terms of the largest prime, using multiplicative orders, logarithmic forms and entropy. [Checks](source/Height-source/verify.py)
 - [Short additive identities from the perfection equation](Products.md) · Markdown · An unconditional limitation on fixed-length unit equations derived from the product identity alone. The individual valuation equations lie outside the argument.
 - [A subexponential bound for simultaneous divisor sums of given exterior rank](Compression.md) · Markdown · Under (F), any growing collection of disjoint bounded sets has exterior rank growing faster than the logarithm of the set count. Includes the rational unit equation argument and a bound on vertex deletions.
 - [A lower bound for the rank between bounded groups of prime powers](Packing.md) · Markdown · Under (F), the exterior valuation rank grows at least logarithmically in the number of disjoint bounded groups, with arbitrary exponents. Includes an unconditional count within one range of sizes.

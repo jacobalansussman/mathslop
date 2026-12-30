@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [An unconditional bound for the size of an odd perfect number by its largest prime](05-Harmonic/Height.md) bounds the size of odd harmonic numbers in terms of their largest prime, with unrestricted exponents.
 - [Short additive identities from the perfection equation](05-Harmonic/Products.md) bounds the number of short normalized additive identities that follow from the perfection product alone.
 - [A subexponential bound for simultaneous divisor sums of given exterior rank](05-Harmonic/Compression.md) strengthens the exterior rank bound under (F) to every fixed multiple of the logarithm of the number of disjoint bounded sets.
 - [A lower bound for the rank between bounded groups of prime powers](05-Harmonic/Packing.md) bounds the rank between bounded groups of ordinary primes from below under (F), allowing unbounded exponents.
