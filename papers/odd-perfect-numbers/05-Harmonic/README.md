@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Common paths and finiteness for a bounded number of graph weights](Paths.md) · Markdown · A common directed path across different candidates proves finiteness at any fixed number of distinct weights for ordinary lengths supported on 3 and 7 above least prime 1000. This includes all square and sixth-power cases with bounded weight count.
 - [Small prime divisors and a forced factor of the sum at 7](Seven.md) · Markdown · A finite branching calculation forces a prime above six quintillion when 7 occurs under the stated length assumptions. In the family with ordinary lengths supported on 3 and 7 this gives finiteness for weight ratios up to 21.87, with any least prime. [Checks](source/Seven-source/verify.mjs)
 - [Finiteness at bounded weight ratio for lengths supported on 3 and 7](Powers.md) · Markdown · When the least prime exceeds 1000 and ordinary lengths have only prime factors 3 and 7, the logarithm of the largest prime is less than 7501 times the weight ratio. No exponent cap or unverified zero hypothesis. [Checks](source/Powers-source/verify.mjs)
 - [A sieve with delayed reciprocal sums for odd perfect numbers](Delayed.md) · Markdown · Under Dirichlet GRH with least prime above 1000 and ordinary lengths supported on 3 and 7, more than 120 million Euler targets are required with arbitrary exponents. Includes an estimate for exceptional lengths. [Checks](source/Delayed-source/verify.mjs)

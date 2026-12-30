@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Common paths and finiteness for a bounded number of graph weights](05-Harmonic/Paths.md) proves finiteness at bounded number of distinct weights for ordinary lengths supported on 3 and 7 when the least prime exceeds 1000, including the square and sixth-power family.
 - [Small prime divisors and a forced factor of the sum at 7](05-Harmonic/Seven.md) removes the least-prime assumption for finiteness at weight ratios up to 21.87 when ordinary lengths have only prime factors 3 and 7. [Verifier](05-Harmonic/source/Seven-source/verify.mjs)
 - [Finiteness at bounded weight ratio for lengths supported on 3 and 7](05-Harmonic/Powers.md) gives finiteness at bounded weight ratio for lengths supported on 3 and 7 above least prime 1000, unconditionally and with unbounded exponents. [Verifier](05-Harmonic/source/Powers-source/verify.mjs)
 - [A sieve with delayed reciprocal sums for odd perfect numbers](05-Harmonic/Delayed.md) uses delayed reciprocal sums under Dirichlet GRH to remove the exponent cap for lengths supported on 3 and 7 when the least prime exceeds 1000. [Verifier](05-Harmonic/source/Delayed-source/verify.mjs)
