@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Logarithmic derivatives and the prime divisor graph with unrestricted exponents](Jets.md) · Markdown · Assuming the rational logarithmic frame inequality, arbitrary exponents are allowed. Bounded component size and bounded depth after deletions force positive deleted weight for odd perfect and restricted harmonic numbers. Includes a bound on exterior radicals and a differential rank argument.
 - [Divisor sums in the shtuka model and a bound on equivariant rank](Fibre.md) · Markdown · A construction using Positive.Motive, the exact maximum rank of an equivariant map, and a conditional lower bound for the loss from retaining just the largest contribution to each prime. [Orbit checks](source/Fibre-source/verify.mjs)
 - [Small polynomial relations among earlier prime divisors](Wedges.md) · Markdown · Under truncated Vojta, a positive fraction of prime divisors must satisfy small relations with earlier primes for bounded ordinary exponents and ω(N) at most a constant times log log N. Includes a logarithmic determinant estimate.
 - [A branching bound with unbounded exponents and a repunit obstruction](Mergers.md) · Markdown · Unconditionally forces positive weight outside bounded multiples of primes after one exception, with no exponent cap. With several fixed exceptions, relates the remaining case to unbounded repunit multiplicities and gives a lower bound on an exceptional prime.
