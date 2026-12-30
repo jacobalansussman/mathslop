@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [When a growing exponent shares a large prime](OrderTransfer.md) Under (F) and the chain and integral-element inputs, a growing row supplying a largest prime of size at least a fixed power of the integer, with exponent above one at that target, must have two distinct bounded odd primes dividing the row length. Includes the split cyclotomic case and [exact checks](source/OrderTransfer-source/verify.py).
 - [Small gaps between primes in a divisor sum](Gaps.md) bounds the weight and number of large exponents with no conjectural height hypothesis. For odd perfect numbers with only boundedly many exponents outside 2 and 4, the largest prime must be at least $(\log N)^{225/148-o(1)}$. [Checks](source/Gaps-source/verify.py).
 - [How much weight must a sparse set of primes send outside?](VisitBounds.md) sharpens the two-step descent and bounds the average reduced numerator on stationary cuts. The bounds for odd-square scores and the probability of entering a sparse set use specified integer $abc$ inputs. [Checks](source/VisitBounds-source/verify.py)
 - [Two consecutive divisor sums force a drop in prime size](Descent.md) uses an arithmetic progression and a multiplicative subgroup at consecutive steps. Proves two unconditional inequalities measuring lost distinct factors, then derives lower bounds for the log radical and prime count under a specified exponent-two case of integer $abc$. [Checks](source/Descent-source/verify.py)
