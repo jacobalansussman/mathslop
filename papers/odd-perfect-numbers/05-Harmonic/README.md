@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [A rank bound after removing one prime factor per row](OddArrows.md) · For arbitrary exponents, $\omega(N)\le(\log(2P))^{O(1+r)}$ by a nonvanishing argument and two determinant expansions. [Checks](source/OddArrows-source/verify.py)
 - [A rank bound from counting all exponents at once](Definable.md) · Low residual rank forces large primes or exponents at many vertices, using uniform point counts. [Checks](source/Definable-source/verify.py)
 - [A size bound from the rank left after removing one target per row](WeightedRank.md) · Unconditional size estimate in terms of the valuation rank after deleting any one target per row. [Checks](source/WeightedRank-source/verify.py)
 - [Triangular minors after removing one target per divisor sum](Residual.md) · Under (F), removing one freely chosen prime from every ordinary divisor sum still leaves arbitrarily large triangular minors along an unbounded family. Includes a local bound with exponential dependence on triangular size and [checks](source/Residual-source/verify.mjs).

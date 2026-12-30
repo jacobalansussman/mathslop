@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [A rank bound after removing one prime factor per row](05-Harmonic/OddArrows.md) · Bounded residual rank forces the largest prime to be at least exponential in a fixed power of the number of distinct primes.
 - [A rank bound from counting all exponents at once](05-Harmonic/Definable.md) · Unconditional rank and size restrictions for arbitrary exponents using point counts in definable families.
 - [A size bound from the rank left after removing one target per row](05-Harmonic/WeightedRank.md) · An unconditional estimate for the size of an odd perfect number using the rank left after one deletion per row.
 - [Triangular minors after removing one target per divisor sum](05-Harmonic/Residual.md) · Under (F), one free removal per ordinary divisor sum still leaves unbounded rank.
