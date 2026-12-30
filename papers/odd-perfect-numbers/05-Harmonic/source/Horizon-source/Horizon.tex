@@ -1,0 +1,474 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={Exponents and the extremes of the prime support of an odd perfect number}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[1]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ph}{\Phi}
+\newcommand{\wo}{\omega}
+\newcommand{\mf}{\mathcal F}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\sm}{\mathcal S}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\un}{\mathcal U}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lam}{\lambda}
+\newcommand{\om}{\Omega}
+\newcommand{\Ord}{\mathcal O}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\JL}{\mathcal J}
+\newcommand{\e}{\mathrm e}
+\phantomsection\pdfbookmark[1]{Overview}{start}
+\capline{01 \quad / \quad ANALYTIC NUMBER THEORY}
+{\fontsize{24.88}{28}\selectfont\bfseries\sffamily\color{ink}Exponents and the extremes of the\\[1pt]prime support of an odd perfect number\par}
+\vspace{5pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted proof draft for review\par}
+\vspace{8pt}
+Suppose $\sigma(N)=2N$ with $N$ odd. Denote its smallest and largest prime factors by $Y$ and $P$. For $p\mid N$ prime put $a_p=v_p(N)$. Call $p$ ordinary if $a_p$ is even, and write $\lambda_p$ for the least prime factor of $a_p+1$ at an ordinary prime. Put $\Omega(N)=\sum_{p\mid N} a_p$.
+
+\result{\strong{Main conclusions.} For sufficiently large $Y$, with absolute implied constants,
+\[
+              \Omega(N)\gg Y^2,\qquad
+              \log N\gg Y^2\log Y.
+\]
+If $P\le C Y^2$ for a fixed $C$, then for some $c_C>0$,
+\[
+        \Omega(N)\gg_C Y^2
+                    \exp\left(c_C\frac{\log\log Y}{\log\log\log Y}\right).
+\]
+Conversely, if $\Omega(N)\le C Y^2$, then $P\gg_C Y^2\log\log Y$. In this case primes above $c'_C Y^2\log\log Y$ must together supply $\gg_C Y^2\log Y$ of the logarithm of $N$, for a suitable $c'_C>0$.}
+
+The estimates are unconditional and allow arbitrary exponents. They come from two uses of a sieve. First, primes with $\lambda_p$ small cannot provide enough of the sum of reciprocals. Second, among primes with larger $\lambda_p$, we bound how often \emph{all} the factors of $1+p+\cdots+p^{\lambda_p-1}$ can stay below a proposed cutoff. This counts prime factors with all their multiplicities.
+
+\sub{When the least prime stays small}
+The same estimates hold after setting aside any fixed number of the smallest primes, using a scale determined by the abundancy still required. The precise statement follows on page 2. The results leave open the existence and finiteness of odd perfect numbers. None of the asymptotic estimates here specifies a numerical cutoff.
+
+\sect{02 \quad / \quad THEOREMS}{An arbitrary fixed number of initial primes}
+\small
+Fix $s\ge0$ and suppose $\omega(N)>s$. Let $B$ be the product of the full prime powers belonging to the $s$ smallest primes of $N$. Use $B=1$ when $s=0$. From here on let $Y$ be the least prime of $N/B$ and $P$ the largest prime of $N$. Define
+\[
+   \delta=\frac{2B}{\sigma(B)},\quad X=Y^\delta,\quad
+   H=\log Y,\quad h=\log H,\quad b=\log h .
+\]
+The letter $p$ in $\Ord$ runs over ordinary prime divisors of $N$ satisfying $p\ge X/e$. Put
+\[
+             A=\frac1X\sum_{p\in\Ord}\lambda_p,\qquad R=P/X .
+\]
+All assertions are uniform for sufficiently large $Y$ with $s$ fixed. Implied constants may depend on $s$, and other dependencies are indicated. No bound is imposed on $B$ or its exponents.
+
+\result{\strong{Theorem 1.} For every fixed $\nu>0$,
+\[
+     \sum_{p\in\Ord}\lambda_p^\nu\gg_\nu XH^{\nu-1}.
+\]
+In particular $A\gg1$, $\Omega(N)\gg X$ and $\log N\gg XH$.}
+
+\result{\strong{Theorem 2.} The largest prime and the exponent indices satisfy
+\[
+       \big(R+(1+\log(2+R))b\big)\log(2+A)\gg h.                \tag{1}
+\]
+If $A\le C$ for fixed $C$, some $c=c(s,C)>0$ satisfies
+\[
+      \sum_{\substack{q\mid N,\ q\ {\rm prime}\\ q>c X h}}a_q\log q
+                                                          \gg_C X H.     \tag{2}
+\]}
+
+Since $a_p\ge\lambda_p-1\ge 2\lambda_p/3$ for ordinary primes, $A\le3\Omega(N)/(2X)$. With $R\le C$, (1) gives $\log(2+A)\gg_C h/b$. With $A\le C$, (2) already gives $P>cXh$. This proves the implications on page 1 on taking $s=0$.
+
+For example if $3^a\parallel N$ and $s=1$, then $Y$ is the next prime and $\delta=4/(3(1-3^{-(a+1)}))>4/3$. Even when $a$ varies, the first theorem requires $\log N\gg Y^{4/3}\log Y$ for large $Y$.
+\normalsize
+
+\sect{03 \quad / \quad ARITHMETIC INPUT}{The reciprocal sum above the critical scale}
+\small
+By multiplicativity,
+\[
+   \delta=\frac{\sigma(N/B)}{N/B}>1,\qquad \delta\le2.
+\]
+Moreover $\delta\ge1+\epsilon_s$ with some $\epsilon_s>0$. To see this, suppose $\sigma(B)/B$ tends to 2. Pass to a subsequence so that in every one of the $s$ positions the prime is constant or tends to infinity. At constant primes the exponent can be made constant or tending to infinity as well. Primes tending to infinity contribute 1 in the limit. Each fixed prime with growing exponent contributes $p/(p-1)$, of negative 2-adic valuation.
+
+Among all constant prime powers the sum of the 2-adic valuations of the factors $\sigma(p^{a_p})/p^{a_p}$ is at most one, since $\sigma(N)=2N$ and $N$ is odd. Thus if any constant prime has growing exponent, the rational limiting product has 2-adic valuation at most zero and cannot equal 2. Otherwise the limiting product is exactly the abundancy of a fixed proper divisor of every sufficiently late $N$. This too cannot be 2, since adding the remaining prime powers strictly increases abundancy. This proves the uniform separation.
+
+\sub{The contribution needed above $X/e$}
+Using $-\log(1-1/p)\le1/(p-1)$ for primes $p\ge Y$, we get
+\[
+          (1-1/Y)\log\delta
+           \le\sum_{\substack{p\mid N\\p\ge Y}}\frac1p .
+\]
+On the other hand, by partial summation from the prime number theorem with its classical remainder, the sum over \emph{all} primes in the initial interval is
+\[
+  \sum_{Y\le p<X/e}\frac1p
+     =\log\left(\frac{\delta H-1}{H}\right)+O(H^{-2})
+     =\log\delta-\frac1{\delta H}+O(H^{-2}).
+\]
+The first sum here is well defined with $X/e>Y$ for large $Y$ by the separation just proved. The special prime, the only one with odd exponent, costs at most $1/Y$ if still present in the remaining sum. Hence
+\[
+                         \sum_{p\in\Ord}\frac1p\ge\frac1{3H}.    \tag{3}
+\]
+
+\sub{The restriction on the primes in this sum}
+For $p\in\Ord$ set $n=\lambda_p$. Then $n$ is an odd prime and
+\[
+                  \Phi_n(p)=1+p+\cdots+p^{n-1}
+                             \mid \sigma(p^{a_p})\mid2N.
+\]
+This odd factor divides $N$. The product of the selected factors over any subset of $\Ord$ also divides $N$, even when several share a prime.
+\normalsize
+
+\sect{04 \quad / \quad DISTRIBUTION OF PRIMES}{Starting points for the progressions}
+\small
+Write $\theta(x;n,1)$ for the sum of $\log r$ over primes $r\le x$ that are $1\bmod n$. We will need uniform constants across the moduli. A separate starting point for each modulus allows us to use the average theorem of Bombieri and Vinogradov.
+
+\result{\strong{Lemma 3.} There are positive integers $J_n$ for odd primes $n$, with $T_n=2^{J_n}\ge n^8$, such that
+\[
+ (n-1)\theta(x;n,1)=x+O(x/\log^2 x)\quad(x\ge T_n),\qquad
+                   \sum_{n\le M}J_n\ll M .                    \tag{4}
+\]
+Here and below sums indexed by $n$ run over odd primes.}
+
+\strong{Proof.} For $j\ge1$, call the pair $(j,n)$ bad when $n\le2^{j/3}$ and
+\[
+ \sup_{0\le x\le2^j}\left|\theta(x;n,1)-x/(n-1)\right|
+                               >2^j/((n-1)j^2).
+\]
+By Bombieri--Vinogradov [V, p.\ 3] with exponent 6 and level $2^{j/3}$, the sum of these suprema over all eligible moduli is $O(2^j/j^6)$. The replacement of the von Mangoldt sum by $\theta$ costs a total $O(2^{5j/6}j^2)$, absorbed in the same bound. Thus at most $O(M/j^4)$ of the primes $n\le M$ give a bad pair. In particular for fixed $n$ there are only finitely many bad indices. Set
+\[
+     J_n=1+\lceil 8\log_2 n\rceil+\sum_{j:\ (j,n)\ {\rm bad}} j .
+\]
+For $x\ge T_n$ the index $\lceil\log_2 x\rceil$ is eligible and good. This proves the first assertion, and the second follows from $\sum_{j\ge1} j^{-3}<\infty$ and Chebyshev's estimate for $\sum_{n\le M}\log n$. \hfill$\square$
+
+\sub{Two consequences by partial summation}
+For $w\ge T_n$, with $r$ prime, we have uniformly
+\[
+ \begin{split}
+ (n-1)\sum_{\substack{T_n<r\le w\\r\equiv1\bmod n}}\frac1r
+        &=\log\frac{\log w}{\log T_n}+O(1),\\
+ (n-1)\sum_{\substack{T_n<r\le w\\r\equiv1\bmod n}}\frac{\log r}{r}
+        &\ll\log w .
+ \end{split}                                                     \tag{5}
+\]
+Use the weights $1/(x\log x)$ and $1/x$ against (4). In the first estimate the integrated error is bounded by a constant times $\int_{T_n}^\infty \dd x/(x\log^3 x)$ in addition to bounded endpoint errors.
+\normalsize
+
+\sect{05 \quad / \quad SIEVE ESTIMATE}{Counting eligible primes in one progression}
+\small
+For $U\ge X/e$ let $\Ord_n(U)$ be the subset of $\Ord$ in $[U,eU)$ with $\lambda_p=n$. Let $q=1$ or a prime $Y\le q\le U$. Put $t=\min(H,1+\log(U/q))$.
+
+\result{\strong{Lemma 4.} For every residue $v$ modulo $q$,
+\[
+   \#\{p\in\Ord_n(U):p\equiv v\bmod q\}
+                \ll\frac Uq\min\left(\frac1t,\frac{J_n}{t^2}\right). \tag{6}
+\]}
+
+\strong{Proof.} Bounded $t$ is immediate. For larger $t$ put $z=e^{t/4}<Y$. On the progression $p=v+qk$, exclude $p\equiv0\bmod r$ for primes $r<z$. For $r>T_n$ with $r\equiv1\bmod n$ and $r\nmid B$, also exclude the $n-1$ elements of order $n$ modulo $r$. Indeed $r\mid\Phi_n(p)$ would imply $r\mid N$, which is impossible for such $r$. The step is invertible at every sieving prime.
+
+Write $\rho(r)$ for the number of excluded residues, either 1 or $n$, and let $g$ be multiplicative on squarefree integers with $g(r)=\rho(r)/(r-\rho(r))$. The large sieve [Y, Lemma 1] bounds the count in (6) by a constant times
+\[
+     (U/q+1+z^2)\left(\sum_{\substack{d\le z\\r\mid d\Rightarrow r<z}}g(d)\right)^{-1}.
+\]
+The sum uses only squarefree $d$, including 1, with $r$ denoting a prime. The numerator is $O(U/q)$.
+
+\sub{Truncation of the product}
+Take $w=z^\eta$ for a sufficiently small fixed $\eta>0$. The product of $1+g(r)$ over $r\le w$ is at least a constant times
+\[
+                          \log w\ \max(1,\log w/\log T_n).
+\]
+Indeed the zero classes alone give $\prod_{r\le w}(1-1/r)^{-1}\ge\sum_{j\le w}1/j$. When $w>T_n$ each enlarged exclusion adds $\log((r-1)/(r-n))\ge(n-1)/r$ to the logarithm. Use (5). At most $s$ primes are omitted from that increment because they divide $B$, each costing at most 1 in the lower bound.
+
+Normalize the product expansion to total weight one. The mean of $\log d$ is $\sum_{r\le w}\rho(r)\log r/r\ll\log w$ by (5) and Chebyshev's bound. Choose $\eta$ small enough that this is at most $(\log z)/2$. At least half the weight then has $d\le z$. The denominator is $\gg t\max(1,t/J_n)$, proving (6). \hfill$\square$
+\normalsize
+
+\sect{06 \quad / \quad PROOF OF THEOREM 1}{Moments of the least exponent factors}
+For $j\ge0$ an integer set
+\[
+                U_j=Xe^{j-1},\qquad \Ord_j'=\Ord\cap[U_j,eU_j).
+\]
+By (6) with $q=1$ and (4), the sum over any one interval satisfies
+\[
+             \sum_{\substack{p\in\Ord_j'\\\lambda_p\le M}}\frac1p
+                        \ll\frac{M}{H^2}                         \tag{7}
+\]
+for all $M>0$, with an empty sum for $M<3$. Here $t=H$ since $X/e>Y$. The estimate is uniform in $j$.
+
+\sub{A varying threshold}
+For fixed $\nu>0$ take $M_j=\epsilon H e^{-j/\nu}$. Summing (7), the reciprocal contribution from $\lambda_p\le M_j$ on the respective intervals is at most
+\[
+                O\left(\frac{\epsilon}{H(1-e^{-1/\nu})}\right).
+\]
+Fix $\epsilon>0$ small enough in terms of $s,\nu$ that the result is at most $1/(6H)$. By (3) the remaining primes still contribute at least $1/(6H)$, and on each of their intervals
+\[
+                 p\lambda_p^\nu\ge Xe^{j-1}M_j^\nu
+                                    =e^{-1}\epsilon^\nu XH^\nu .
+\]
+Multiply by $1/p$ and sum. This gives
+$\sum_{p\in\Ord}\lambda_p^\nu\gg_\nu XH^{\nu-1}$.
+For $\nu=1$ this implies the lower bound on $\Omega(N)$, and $\log p\ge H$ on the entire sum gives the lower bound on $\log N$. \hfill$\square$
+
+\sub{Why a second estimate is needed}
+The argument allows large $\lambda_p$ even if every prime in the resulting cyclotomic value is small. For a single $p$ this could happen by repeated prime factors. To relate $\lambda_p$ to the largest prime of $N$ we instead count all prime powers in the selected cyclotomic values of one interval. The count includes the $s$ initial primes, whose exponents in $B$ have no upper bound.
+\normalsize
+
+\sect{07 \quad / \quad PRIME POWERS}{How many times can a prime occur?}
+\small
+For this page take $X/e\le U\le Y^{5/2}$ and $H^{1/2}\le n\le H^2$. For any prime $q$ set
+\[
+          k_v=\#\{p\in\Ord_n(U):q^v\mid\Phi_n(p)\}\qquad(v\ge1).
+\]
+When $q=n$, reduction modulo $n$ shows that divisibility requires $p\equiv1\bmod n$, and then the binomial expansion gives $v_n(\Phi_n(p))=1$. In all other cases $k_1>0$ implies $n\mid q-1$ by multiplicative order. The polynomial $Z^n-1$ has exactly $n$ roots modulo every $q^v$ in this case, by unique lifting of its simple roots.
+
+\result{\strong{Lemma 5.} Uniformly for primes $q\ne n$,
+\[
+ \begin{split}
+ (\log q)\sum_{q^v>eU} k_v &\ll n\log(eU),\\
+ (\log q)\sum_{v\ge1} k_v &\ll n\left(\log(eU)+\frac{U\log q}{q}\right).
+ \end{split}                                                     \tag{8}
+\]
+The same estimates hold if $\Ord_n(U)$ is replaced by any set of primes below $eU$.}
+
+\strong{Proof.} Put $D_0=\log(eU)$ and $l=\lfloor v\log q/D_0\rfloor$ for $q^v>eU$. Every product of $l$ primes counted by $k_v$, allowing repetitions and disregarding order, is strictly below $q^v$. These products are distinct integers by prime factorization and are still $n$th roots of unity modulo $q^v$. Thus
+\[
+                        \binom{k_v+l-1}{l}\le n.
+\]
+Also $k_v=0$ if $l\ge n$ since $\Phi_n(p)<p^n$. For $l=1$ we have $k_v\le n$. For $2\le l\le2\sqrt n$ we have $k_v\ll\sqrt n$ by counting just the products of two factors padded to length $l$ with one fixed prime, if any. For $l>2\sqrt n$ there can be at most two primes since $\binom{l+2}2>n$.
+
+If $\log q\le D_0$, each $l$ occurs at most $2D_0/\log q$ times. Summing these three bounds gives the first assertion. Otherwise let $k=\lfloor\log q/D_0\rfloor\ge1$. Then $l\ge kv$. The case $l=1$ occurs at most once and requires $k=1$, the middle range costs $O(n/k)$ and the last costs at most $2n/k$. Use $\log q<(k+1)D_0$. For $q^v\le eU$ count the roots directly to get $k_v\le n(eU/q^v+1)$. The geometric sum gives the second assertion. \hfill$\square$
+
+The product argument is related to [X, Lemma 2.9]. Restriction to prime inputs makes the product count exact.
+\normalsize
+
+\sect{08 \quad / \quad SUMMING THE OUTPUTS}{A bound for each order}
+\small
+Continue with $X/e\le U\le Y^{5/2}$, $H^{1/2}\le n\le H^2$, and choose a cutoff $X\le Q\le Y^{5/2}$. For an integer $m\ge1$ let $L_{[Y,Q]}(m)=\sum_{Y\le q\le Q}v_q(m)\log q$ over prime $q$. We claim
+\[
+       \sum_{p\in\Ord_n(U)} L_{[Y,Q]}(\Phi_n(p))
+            \ll Q+U(1+\log(1+J_n)).                             \tag{9}
+\]
+
+\sub{The larger powers}
+In this interval $q>n$, so all relevant primes are $1\bmod n$. By Brun--Titchmarsh, the number of these primes in any interval $[Z,eZ]$ with $Y/e\le Z\le Q$ is $O(Z/(nH))$. Indeed $\log(Z/n)\gg H$ and $\varphi(n)=n-1$. Thus the first line of (8) gives a total $O(Q)$ for powers $q^v>eU$, by geometric summation.
+
+For $v\ge2$ and $q^v\le eU$, use the direct count in the last line of the proof of Lemma 5. The sum for each $q$ is $O(nU\log q/q^2)$, hence the aggregate is $O(U/Y)$ by the same progression estimate. First powers with $U<q\le eU$ cost at most $O(Q)$ since each $k_1$ is $O(n)$ there.
+
+\sub{First powers with $q\le U$}
+Group these primes according to $i\le\log(U/q)<i+1$ for nonnegative integers $i$. Here $t=\min(H,1+\log(U/q))\asymp i+1$, since $U\le Y^{5/2}$. At each such $q$ apply (6) to at most $n$ residue classes. Multiplying by $\log q$ and summing over this group by Brun--Titchmarsh gives
+\[
+              \ll U\min\left(\frac1{i+1},\frac{J_n}{(i+1)^2}\right).
+\]
+Summing up to $J_n$ with the first term and beyond with the second gives (9). Both terms in (6) matter here. Counting prime inputs alone throughout the last sum would incur a loss of order $\log H$.
+
+\sub{The primes below $Y$}
+There are at most $s$ possible such primes, those dividing $B$. We handle them over a range of orders at once on the next page. This avoids charging the largest possible expense from one initial prime to every order in the range.
+\normalsize
+
+\sect{09 \quad / \quad SUMMING THE OUTPUTS}{A bound over an interval of orders}
+\small
+Let $H^{1/2}\le M\le H^2$. Consider orders $M\le n<2M$ with $n\le H^2$. By (4) the average of $J_n$ over the full interval of odd primes is $O(\log M)$, using the prime number theorem. Concavity of the logarithm therefore gives
+\[
+         \sum_{M\le n<2M}\big(1+\log(1+J_n)\big)
+                              \ll M b/h.                         \tag{10}
+\]
+Recall $h=\log H$, $b=\log h$. In particular the right sides of (9) over this interval sum to $O((Q+Ub)M/h)$.
+
+\sub{Accounting for the initial prime powers}
+Fix a prime $q\mid B$. The case $q=n$ costs at most $eU\log(2M)$ over the whole interval, by page 7. For the rest only $n\mid q-1$ contribute. There are at most $\log q/\log M$ such primes and $q\ge M$ if any occur. By (8), the total cost for these $n$ is
+\[
+       \ll M\frac{\log q}{\log M}
+                    \left(H+\frac{U\log q}q\right)
+       \ll H^4+ U\log M.
+\]
+Use $\log q\le H$ and the decrease of $(\log q)^2/q$ beyond $M$ for large $Y$. Since $U\ge X/e$ and $M\ge H^{1/2}$ this is $O(UM/h)$. The same holds after including $q=n$ and summing over the fixed $s$ primes.
+
+\sub{Primes with most of the output below a cutoff}
+Call $p\in\Ord$ \emph{confined at $Q$} if
+\[
+        \sum_{\substack{q\le Q\\q\ {\rm prime}}}
+               v_q(\Phi_{\lambda_p}(p))\log q
+                     \ \ge\ \tfrac12\log\Phi_{\lambda_p}(p).
+\]
+For the orders under consideration, $\log\Phi_n(p)\ge(n-1)\log p\gg MH$. Dividing the aggregate bound by this lower bound, and then by $U$, proves the estimate
+\result{\strong{Lemma 6.} For $X/e\le U\le Y^{5/2}$, $X\le Q\le Y^{5/2}$ and $H^{1/2}\le M\le H^2$,
+\[
+ \sum_{\substack{p\in\Ord\cap[U,eU),\ p\ {\rm confined\ at}\ Q\\
+                   M\le\lambda_p<2M,\ \lambda_p\le H^2}}\frac1p
+                  \ll \frac{b+Q/U}{Hh}.                           \tag{11}
+\]}
+\normalsize
+
+\sect{10 \quad / \quad PROOF OF THEOREM 2}{Choosing the intervals that carry the sum}
+\small
+Put $T=2+A$. We first work in the range $T\le H^{1/4}$. As on page 6 take $U_j=Xe^{j-1}$ and the intervals $[U_j,eU_j)$. Choose constants $\epsilon>0$ small, $K$ large and $C_0$ large in this order, depending only on $s$. Keep just the primes with
+\[
+    0\le j\le J=\lceil\log T+C_0\rceil,\qquad
+                  \epsilon H e^{-j}\le\lambda_p\le K T H e^{-j}.    \tag{12}
+\]
+These primes have reciprocal sum at least $1/(6H)$. Indeed the three types of discarded terms admit the following bounds.
+
+\iterm{Small indices.} Those with $\lambda_p<\epsilon H e^{-j}$ cost $O(\epsilon/H)$ over all intervals by (7).
+
+\iterm{Large indices.} If $\lambda_p>K T H e^{-j}$ then $p\lambda_p>K T H X/e$. These primes contribute at most
+\[
+                \frac{e}{K T H X}\sum_{p\in\Ord}\lambda_p
+                               =\frac{eA}{K T H}\le\frac e{K H}.
+\]
+
+\iterm{Late intervals.} For $j>J$, the terms below the upper cutoff in (12) cost $O(K T e^{-J}/H)=O(K e^{-C_0}/H)$ by (7). Together these charges can be made smaller than $1/(6H)$ in (3).
+
+\sub{Applying the output estimate}
+For large $Y$ all retained intervals have $U_j\le Y^{5/2}$, since $X\le Y^2$ and $T\le H^{1/4}$. The lower and upper endpoints for $\lambda_p$ in (12) are between $H^{1/2}$ and $H^2$. Each interval uses $O(1+\log T)$ ranges $[M,2M)$ of Lemma 6, starting at its lower endpoint and doubling $M$ as needed.
+
+Let $I$ be the number of retained intervals with at least one such prime. We have $I\ll1+\log T$ and also $I\ll 1+\log(2+R)$, since $U_j\le P$ for any occupied interval. For $X\le Q\le Y^{5/2}$ add (11) over the ranges in each occupied interval. Since $\sum_{j\ge0}1/U_j\ll1/X$, the reciprocal sum confined at $Q$ within (12) is at most
+\[
+                     O\left(\frac{(I b+Q/X)\log T}{Hh}\right).   \tag{13}
+\]
+\normalsize
+
+\sect{11 \quad / \quad PROOF OF THEOREM 2}{The largest prime and the weight at larger primes}
+\small
+\sub{Proof of the tradeoff}
+If $T>H^{1/4}$ then $\log T>h/4$ and (1) is immediate. It is also immediate when $R>h$. In the remaining range choose $Q=\max(X,P)\le Y^{5/2}$. Every retained prime is confined at $Q$ because $\Phi_{\lambda_p}(p)\mid N$. Thus (13), the lower bound $1/(6H)$, and $I\ll1+\log(2+R)$ give
+\[
+                 h\ll\big((1+\log(2+R))b+R\big)\log T .
+\]
+We absorbed the possible extra 1 from $Q/X$ using $b\ge1$. This proves (1).
+
+\sub{The amount that must lie above a cutoff}
+More generally, there exist constants $\eta_1,\eta_2>0$ depending only on $s$ such that if $T\le H^{1/4}$ and
+\[
+      (1+\log T)^2b\le\eta_1 h,\qquad
+      X\le Q\le \eta_2 Xh/\log T,                                \tag{14}
+\]
+then (13) is at most $1/(12H)$. This uses $I\ll1+\log T$. The upper bound on $Q$ ensures it is below $Y^{5/2}$ for large $Y$.
+
+Consequently the primes in (12) which are not confined, forming a set $\mathcal U$, have reciprocal sum at least $1/(12H)$. For $p\in\mathcal U$ and $n=\lambda_p$ put
+\[
+            Z_p=\sum_{q>Q}v_q(\Phi_n(p))\log q
+                            >\tfrac12\log\Phi_n(p)\gg nH ,
+\]
+where $q$ ranges over primes. By (12), $p n\ge e^{-1}\epsilon XH$. Hence
+\[
+ \sum_{\substack{q\mid N\\q>Q}}a_q\log q
+                \ge\sum_{p\in\mathcal U} Z_p
+                \gg XH^2 \sum_{p\in\mathcal U}1/p
+                \gg XH .                                        \tag{15}
+\]
+The first inequality follows from the product divisibility on page 3. When $A\le C$ the first inequality of (14) holds for all sufficiently large $Y$, and we may take $Q=c X h$ with $c>0$ sufficiently small in terms of $s,C$. This proves (2). \hfill$\square$
+
+\sub{Counting distinct primes}
+Equation (15) concerns the logarithm of a product with multiplicities. The next step divides the contribution of each input by its own index $n$. This makes the estimate of a single prime's contribution independent of that index.
+\normalsize
+
+\sect{12 \quad / \quad A DISTINCT-PRIME BOUND}{Counting the primes beyond the cutoff}
+\small
+Use $\operatorname{li}(x)=\int_2^x\dd u/\log u$. As before, $T=2+A$.
+
+\result{\strong{Theorem 7.} For some constants $\gamma,c>0$ depending only on $s$, if $T\log T\le\gamma h$, then
+\[
+                  \omega(N/B)\ge\operatorname{li}(X)
+                                  +c\,\frac{Xh}{T H^2}.          \tag{16}
+\]
+In particular, for sufficiently large $Y$, at least one of the following holds:
+\[
+   \Omega(N)\gg X\sqrt h,\qquad
+   \omega(N/B)\ge\operatorname{li}(X)+c'\,\frac{X\sqrt h}{H^2}
+\]
+with $c'>0$ depending only on $s$.}
+
+\strong{Proof.} Take $Q=\eta_2 Xh/\log T$ as on page 11. For sufficiently small $\gamma$, $T\log T\le\gamma h$ ensures $Q\ge 2X$ and $Q>e^{C_0+1} X T$. Also $T=O(h)$, so $(1+\log T)^2b=o(h)$, and (14) holds for large $Y$. The inputs in $\mathcal U$ are all below $Q$ by (12).
+
+Since $p\ge X/e$, the number of these inputs is $\gg X/H$ by their reciprocal sum. Thus
+\[
+                     \sum_{p\in\mathcal U} Z_p/\lambda_p\gg X.    \tag{17}
+\]
+Fix an arbitrary prime $q>Q$. For each $n\le K T H$ apply the first line of (8) with the prime inputs in $\mathcal U$ of index $n$ and with $eU$ there replaced by $Q$. The argument needs only the upper bound on the input primes and $q\ne n$. Every $q^v$ now exceeds $Q$, so this prime contributes at most $O(n\log Q)/n=O(H)$ to (17) for that index. The number of possible prime indices is $O(T H/h)$ by Chebyshev's bound. Even an arbitrarily large $q$ therefore contributes only $O(T H^2/h)$ to (17).
+
+It follows that the number $M$ of distinct prime divisors of $N$ above $Q$ satisfies
+\[
+                            M\gg\frac{Xh}{T H^2}.                \tag{18}
+\]
+The division by $\lambda_p$ in (17) avoids a second factor of $T$ in the denominator. The remaining comparison with the primes between $Y$ and $X$ follows on page 13.
+\normalsize
+
+\sect{13 \quad / \quad THEOREM 7}{The cost of replacing smaller primes}
+\small
+Let $K_0=\pi(X)-\pi(Y-1)$ count all primes between $Y$ and $X$ inclusive, and let $K_1=\omega(N/B)$. Using all the primes in $[Y,X]$ gives
+\[
+                \sum_{Y\le p\le X}\frac1p
+                     =\log\delta+O(H^{-4})
+\]
+by the prime number theorem with its classical remainder. Compared with this set, every omitted prime costs at least $1/X$. Each additional prime between $X$ and $Q$ contributes at most $1/X$, and the $M$ primes beyond $Q$ contribute at most $1/Q$ each. The lower bound on page 3 therefore gives
+\[
+ (1-1/Y)\log\delta\le\sum_{p\mid N/B}\frac1p
+ \le\log\delta+O(H^{-4})+\frac{K_1-K_0}X
+                               -M\left(\frac1X-\frac1Q\right).
+\]
+By $Q\ge2X$ and (18),
+\[
+             K_1\ge K_0+\tfrac12M-O(XH^{-4}+X/Y).
+\]
+Here $K_0=\operatorname{li}(X)+O(XH^{-4}+Y)$, where $Y=o(XH^{-4})$ by the uniform separation on page 3. Since $T=O(h)$, all these errors are $o(M)$. This proves (16). Finally, for $T>\sqrt h$ use $\Omega(N)\ge(2/3)X(T-2)$, and otherwise apply (16), as $\sqrt h\log h=o(h)$. \hfill$\square$
+
+\sub{A special case with a full asymptotic comparison}
+When $s=0$ and $\Omega(N)=O(Y^2)$, Theorems 2 and 7 together require
+\[
+ \begin{split}
+       P&\gg Y^2\log\log Y,\\
+       \omega(N)&\ge\operatorname{li}(Y^2)+
+             c''\,\frac{Y^2\log\log Y}{(\log Y)^2}.
+ \end{split}
+\]
+Here $c''>0$ can depend on the constant in the assumed bound for $\Omega(N)$. The excess in the second line is positive even after comparison with the complete logarithmic integral.
+
+\sub{Limits of the argument}
+The estimates permit both large exponents and primes much larger than $X$. They do not force $Y$ to grow along a hypothetical unbounded sequence of odd perfect numbers. Setting aside $s$ primes requires $s$ fixed, and gives no uniform constant for arbitrarily long initial lists of primes.
+\normalsize
+
+\sect{14 \quad / \quad CONTEXT}{Sources and comparison}
+\small
+\sub{Previous bounds in terms of the least prime}
+\refitem{[N]}{https://doi.org/10.4064/aa-6-4-365-374}{Karl K. Norton, \emph{Remarks on the number of factors of an odd perfect number}.} Acta Arithmetica 6 (1961), 365--374. Theorem 4, credited there to Paul T. Bateman, gives lower bounds with main terms $\operatorname{li}(Y^2)$ for the distinct count, $Y^2$ for the largest prime and $2Y^2$ for the logarithm.
+\refitem{[Z]}{https://math.colgate.edu/~integers/v76/v76.pdf}{Joshua Zelinsky, \emph{On the total number of prime factors of an odd perfect number}.} Integers 21 (2021), A76. Theorem 8 gives an explicit lower bound for $\log N$ with leading term $(7/3)Y^2$.
+
+For $s=0$ the lower bound in Theorem 1 gains a factor of order $\log Y$ relative to these height scales for asymptotically large $Y$. It supplies no numerical improvement at a specified value of $Y$. The positive excess over the logarithmic integral in Theorem 7 has a separate hypothesis on the sum of exponent indices.
+
+\sub{Sieve and cyclotomic inputs}
+\refitem{[V]}{https://personal.science.psu.edu/rcv4/Bombieri.pdf}{R. C. Vaughan, \emph{The Bombieri--Vinogradov theorem}.} Section 1, page 3, for the maximal form of the theorem used in (4).
+\refitem{[Y]}{https://math.colgate.edu/~integers/u91/u91.pdf}{Tomohiro Yamada, \emph{On the divisibility of odd perfect numbers, quasiperfect numbers and amicable numbers by a high power of a prime}.} Integers 20 (2020), A91. Lemma 1 for the large sieve with excluded classes.
+\refitem{[F]}{https://mathdept.byu.edu/~pace/OPNSieves_web.pdf}{S. Adam Fletcher, Pace P. Nielsen and Pascal Ochem, \emph{Sieve methods for odd perfect numbers}.} For the use of multiplicative orders with mixed exponents.
+\refitem{[A]}{https://hexagonmath.org/pdf/2612.00265v3}{\emph{A polynomial bound for the least prime factor of odd perfect numbers with restricted exponents}.} Project coordinated by Floris Alderliefste, Hexagon 2612.00265v3 (2026). Sections 2--4 on progression sieves. Here the allowed indices can vary with the prime and are averaged in Lemma 3.
+\refitem{[X]}{https://arxiv.org/abs/2611.00075}{Wei Xie, \emph{Primary components and large prime factors of cyclotomic values}.} Preprint, arXiv:2611.00075 (2026). See Lemma 2.1 for Brun--Titchmarsh and Lemma 2.9 for product counting modulo prime powers. Page 7 gives a direct proof of the version used here.
+
+These arguments require no zero hypothesis or height conjecture. This is a draft for review, without a formal verification or priority claim.
+\normalsize
+\end{document}
