@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Quadratic rank beyond the logarithmic threshold](Projection.md) · Markdown · The quadratic degree exceeds k times every fixed power of log k under rational higher abc. A second proof of the gcd bound removes the frame input. [Checks](source/Projection-source/verify.py)
 - [Triangular minors of the divisor-sum matrix](Triangular.md) · Markdown · Triangular minors in every odd characteristic and a sharper lower bound on quadratic rank under higher abc. The last two sections also use (F). [Checks](source/Triangular-source/verify.py)
 - [A lower bound for the quadratic rank using only one abc inequality](Repulsion.md) · Markdown · Recovers the leading rank coefficient under a single abc inequality, using elliptic heights, quadratic units and a projection bound. [Checks](source/Repulsion-source/verify.py)
 - [Independent quadratic characters forced by the divisor-sum equations](Kernels.md) · Markdown · Shared primes, parity rank and the degree of the multiquadratic extension. Includes separate unconditional, abc and frame bounds. [Checks](source/Kernels-source/verify.py)
