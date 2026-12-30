@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Incoming divisor sums at a growing set of primes](05-Harmonic/Targets.md) bounds incoming divisor sums at growing sets of targets under (F), even when their own outputs are diffuse.
 - [Integral rings for iterated factorizations and a three-generation bound](05-Harmonic/Splitting.md) gives a conditional three-generation bound, including $1/17$ under the stated coverage and exponent hypotheses.
 - [How large must a second supplier of a prime be?](05-Harmonic/Suppliers.md) bounds a second supplier under (F) and classifies an exception through a fixed rational polynomial.
 - [A fixed algebra for the quadratic characters of divisor sums](05-Harmonic/Quadratic.md) constructs a fixed group algebra for the quadratic characters of selected divisor sums, evaluates the diagonal shtuka box and proves a conditional bound on primes occurring once.
