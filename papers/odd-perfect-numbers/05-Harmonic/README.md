@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Repeated cyclotomic factors and the cost of a divisor tree](Forests.md) · Markdown · An unconditional local irreducibility lemma and, under (F), separation of certain fixed-depth paths from a common root. The global estimate counts arbitrarily many starting powers. Includes finite checks.
 - [Incoming divisor sums at a growing set of primes](Targets.md) · Markdown · Under (F), bounds the combined incoming weight at a growing set of primes. The coefficient for each target depends on the least odd prime factor of its predecessor. The outputs of the targets can have arbitrarily many prime divisors.
 - [Integral rings for iterated factorizations and a three-generation bound](Splitting.md) · Markdown · Under (F), describes the ring of elements of negligible log denominator through successive proper splits. Bounds the product of a fixed finite collection of large prime powers by $N^{1/17+o(1)}$ under the exponent, Euler prime and two coverage conditions in Sections 2 and 7.
 - [How large must a second supplier of a prime be?](Suppliers.md) · Markdown · Assuming (F), if an independent prime supplies a large factor then a second short supplier forces a rational polynomial. Prime-power orders rule out the short case for one or two copies. [Checks](source/Suppliers-source/verify.py)
