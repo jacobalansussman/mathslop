@@ -1,0 +1,26 @@
+Table columns are rate, witness, state count and transitions
+1 1 1 4
+5/6 112 3 11
+7/9 113 6 20
+3/4 114 8 27
+11/15 11313 10 34
+Adaptive states, transitions, probes 8 27 18
+Words checked, words accepted 87381 66538
+Local arithmetic {'actual_sum': 426027470778, 'cube_reductions': 1108, 'even_perfect': [6, 28, 496, 8128, 33550336, 8589869056, 137438691328], 'formal_cut_checks': 32, 'formal_sum': 397171152378, 'nonzero_forms': 31019, 'selected_lengths': 988, 'spoof': 198585576189}
+Rational hitting times checked 336
+arithmetic
+Certified conditional bounds H_* < 165, count <= 23, R < 327
+Ladder cuts 4083
+Synthetic directed flows, truncations and mass strips 42 99 238
+cycles
+auxiliary polynomials by k and cutoffs {1: 8, 2: 8192, 3: 512, 5: 131072, 6: 16384, 8: 8192, 9: 16384, 11: 16384, 14: 16384, 15: 16384, 18: 16384, 20: 16384, 21: 65536, 23: 16384}
+small prime checks 36136 square hits (x,k,s) [(5, 1, 4)]
+excluded Euler singleton for 2k+1 below 53
+escape
+Local pairs by (k, m=1), cofactor tests {(0, False): 4126, (0, True): 5, (1, False): 43, (2, False): 3} 16708
+Independent rational stationary and hitting-time solves 70
+Repunit values up to ten million and duplicates 471 []
+pairs
+Two-prime inequality checks 137250
+Branches {'both high, at least five total': 117120, 'both square': 1830, 'full divisor sums needed': 2, 'larger exponent one, mutual supply': 6, 'larger exponent one, no supply from smaller': 9067, 'larger exponent one, only smaller sends': 60, 'larger exponent one, smaller fully supplied square': 15, 'smaller exponent one': 9150}
+All replay checks passed

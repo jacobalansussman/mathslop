@@ -1,0 +1,282 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,lmodern,microtype,geometry,xcolor,fancyhdr,booktabs,longtable,array,calc,hyperref,bookmark}
+\geometry{left=0.9in,right=0.9in,top=0.93in,bottom=0.94in}
+\definecolor{ink}{HTML}{172C44}
+\definecolor{lake}{HTML}{006B65}
+\definecolor{muted}{HTML}{435D6D}
+\hypersetup{pdfauthor={Jacob Sussman},pdftitle={Circulation in the divisor-sum graph},colorlinks=true,urlcolor=lake,linkcolor=lake}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}JACOB SUSSMAN\quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{lake}\current}
+\fancyfoot[L]{\small\sffamily\color{muted}AI-assisted proof draft for review\quad / \quad 30 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\newcommand{\current}{ODD PERFECT NUMBERS}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\parttitle}[3]{\clearpage\renewcommand{\current}{#2}\phantomsection\pdfbookmark[1]{#3}{#1}\textsf{\color{lake}\small\bfseries #1}\par{\LARGE\sffamily\bfseries\color{ink}#3\par}\vspace{4pt}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\parttitle{I}{EXIT TIMES}{Bounding the time inside a proper group}
+Here the arrow follows the \textbf{walk}, from a demanded prime to its supplier. When discussing delivery of a factor we explicitly use the other direction. Put \(K=\omega(N)\), \(H=\log N\), \(B=\log2\) and use the prime weights, kernel and stationary density of \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/15-Circulation/arithmetic/README.md}{the density note}, \[
+ h_i=a_i\log i,\quad P_{ij}=v_i(\sigma(j^{a_j}))/a_i,\quad
+ M_{ij}=h_iP_{ij},\quad r_i=\pi_i/h_i .
+\]
+
+\textbf{Proposed bound.} Along any unbounded family of odd perfect numbers, \[
+ \max\left\{\frac{\max r}{\min r},\quad
+ 1+\frac B H\max_{i,j}\mathbb E_i\tau_j\right\}
+ \le \exp\left[\left(\frac{11}{15}\log2+o(1)\right)
+                         \frac{K}{\log K}\right].                \tag{1}
+\] Here \(\tau_j\) counts the time to hit \(j\) including time zero. The same time bound holds for first exit from any proper set, by choosing one outside target. The time estimate retains the factor \(H\). This is a subexponential bound in \(K\) on the \textbf{normalized} time. It gives no absolute bound on time independent of \(N\). \href{https://github.com/jacobalansussman/mathslop/blob/8e5db00e53df101d8b14025a35bc8cea644c421a/papers/odd-perfect-numbers/11-Results/2036.md}{The earlier report, Module 153} gives a different estimate using a product of exponents.
+
+\subsection*{\color{ink}\sffamily 1. One inequality for both quantities}\label{I-one-inequality-for-both-quantities}
+
+For any ordering of the vertices let \(T_i\) consist of the first \(i\), and put \(C_i=M(T_i,T_i^c)\), the log of their missing prime copies. Every nontrivial cut has \(C_i\ge\log3\) by irreducibility. The other direction has mass \(C_i+\delta(T_i)\) where \(\delta_j=\log I(j^{a_j})-B{\bf1}_{j=E}\). Thus \(|\delta(T_i)|\le B\).
+
+Order by decreasing \(r\). Stationary flow across the cut gives \(r_i C_i\le r_{i+1}(C_i+B)\), indexing by position. Now fix a target, and instead sort by decreasing hitting times \(t_i\), with \(t_K=0\). Summing \(h_u(t_u-(Pt)_u)=h_u\) over \(u\in T_i\) gives \[
+ H(T_i)=-\sum_{v\in T_i}\delta_v t_v+
+ \sum_{u\notin T_i,v\in T_i}M_{uv}t_v-
+ \sum_{u\in T_i,v\notin T_i}M_{uv}t_v.
+\] Consequently \(C_i(t_i-t_{i+1})\le H+B(t_1-t_i)\), since the positive drift totals at most \(B\). Adding the next time difference shows that \(H+B(t_1-t_i)\) grows by a factor at most \(1+B/C_i\). For either ordering the left side of (1) for that ordering is bounded by \[
+                   \prod_{i=1}^{K-1}(1+B/C_i).                 \tag{2}
+\] Ties can be resolved arbitrarily. In particular the two orderings need not agree.
+
+\subsection*{\color{ink}\sffamily 2. Keeping track of copies}\label{I-keeping-track-of-copies}
+
+Let \(x=K/(\log K)^5\) and take \(K\) sufficiently large. By the \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/15-Circulation/WIDTH.md}{companion deletion theorem} we have \(K\to\infty\). Call primes above \(x\) large. For each cut count the number of \textbf{copies of large demanded primes} crossing in each direction, regardless of the supplying prime. Set \(w_i\) equal to the larger count capped at four. Set it to four also whenever \(C_i\ge4\log x\). Thus \(C_i\ge w_i\log x-B\). A symbol below four bounds each of the two counts from above.
+
+We can discard \(o(K/\log K)\) positions and split the word into contiguous runs with the following properties.
+
+\begin{itemize}
+\tightlist
+\item
+  Every symbol in a run is in \(\{1,2,3,4\}\). Indeed between any two zero cuts there must be a small vertex. Otherwise the nonempty intermediate set of large primes would receive every factor of its demand internally, contradicting irreducibility. Thus there are at most \(1+x\) zero cuts.
+\item
+  Every vertex between consecutive cuts of the run is ordinary and large. Delete the two adjacent cuts at each small vertex and at \(E\).
+\item
+  We may also discard cuts adjacent to every large vertex joined to a small one by an edge that crosses \textbf{some} cut of mass \(C_i<4\log x\). For each small vertex, all such links on its left cross the closest such cut to its left. The same holds on its right. Both directions together at either cut have mass at most \(8\log x+B\), and each link has mass at least \(\log3\). Thus these deletions cost \(O(x\log x)\) positions.
+\end{itemize}
+
+This last rule is about the endpoints of edges. A single edge can cross many cuts. We never charge it once per cut. In the windows below, every edge from an interior vertex to a small vertex crosses a cut of symbol below four separating the two. In particular each interior vertex of exponent two cannot supply 3. It is therefore \(2\bmod3\) since \(x>3\). Two such primes cannot supply one another, as every prime divisor other than 3 of \(p^2+p+1\) is \(1\bmod3\).
+
+\subsection*{\color{ink}\sffamily 3. Forbidden words}\label{I-forbidden-words}
+
+In any three consecutive symbols \(a,b,c\) below four, the two intermediate vertices receive at most \(a+b\) and \(b+c\) copies respectively. If both sums are below four, both exponents must be two. Neither supplies the other, so together they require \(a+c\ge4\). This excludes \[
+                  111,\quad112,\quad121,\quad211 .
+\]
+
+We also exclude \(11z11\) for \(z=3\) or \(4\), even when the central cut is arbitrarily wide. Call the four intermediate vertices \(r,u,v,s\) in order. Every small vertex is outside this four-vertex window, across one of the outer unit cuts. The endpoints \(r,s\) must each be ordinary squares receiving one copy on either side. They cannot supply each other. The single copy of \(r\) supplied on the right must come from \(u\) or \(v\). A supplier beyond \(s\) would use the slot already occupied by the copy of \(s\) supplied from its right. Similarly \(s\) gets a copy from the middle. These consume both outgoing delivery slots of the middle pair, one through each flanking unit cut. All odd outputs from the pair go to the pair itself or to \(r,s\). The pair in turn receives at most two external copies.
+
+If both middle vertices are squares, four external copies are necessary. If just one is a square, it cannot supply either endpoint, so its sum must be a power of the other middle prime. The exponent of this power is at least two since that prime needs at least four copies. This is impossible by the length-three case of \href{https://journals.msp.org/mscand/article/download/659/658}{Bugeaud and Mihăilescu, Theorem NL}, whose sole length-three example has base 18.
+
+It remains to check two exponents at least four. Two odd prime powers cannot each supply a strict majority of the other's exponent. Indeed with bases \(p,q\) and even exponents \(a,b\), the numbers \(U=p^{a+1},V=q^{b+1}\) would satisfy \(U\mid(V-1)^2\) and \(V\mid(U-1)^2\). Replace the larger, say \(V\), by \((U-1)^2/V<U\). The divisibilities persist since the replacement is inverse to \(V\) modulo \(U\). The changed integer has the same square class as before. Descent ends at one, forcing an initial square, impossible. This is the \href{https://github.com/jacobalansussman/mathslop/blob/8e5db00e53df101d8b14025a35bc8cea644c421a/papers/odd-perfect-numbers/10-Cycles/Reciprocal-reflections-2026-12-21.md}{reflection argument}.
+
+Thus one exponent must be four with two missing copies, and the other is fully supplied. Write the components as \(p^4,q^b\) respectively. Then \(p^2\mid G_{b+1}(q)\) and \(q^b\mid G_5(p)\). In particular \(q<p\), since \(G_5(p)<(p+1)^4\). The odd integer \(m=G_5(p)/q^b\) satisfies \[
+        m\equiv q(p+1)\pmod{p^2}
+\] because \(q^{b+1}\equiv1\bmod p^2\). The residue displayed is positive, even and below \(p^2\). Thus \(m\ge p^2+q(p+1)>G_5(p)/p^2\). It follows that \(q^b<p^2\) and \(G_{b+1}(q)<2p^2\). This forces \(G_{b+1}(q)=p^2\), excluded by the square case of the same classical theorem since \(q>3\). This proves both exclusions.
+
+\subsection*{\color{ink}\sffamily 4. From arithmetic rules to a bound for unlimited length}\label{I-from-arithmetic-rules-to-a-bound-for-unlimited-length}
+
+The program \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/15-Circulation/learn.py}{learn.py} generates the forbidden windows from these local constraints and infers how much recent history to retain. It uses one state per proper prefix of a forbidden word, including the empty prefix. When appending a symbol, reject a completed forbidden word. Otherwise retain the longest suffix which is a state. This suffices because any future completion spanning the present boundary must begin with such a suffix.
+
+For each rule set the program tries periodic words of lengths up to seven, with reward \(1/w\) per letter. This only gives a lower bound on the largest possible average. To prove the matching upper bound it searches for nonnegative rational values \(F(s)\) satisfying on \textbf{every} allowed transition \[
+              1/w + F(s')\le 11/15+F(s).
+\] The \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/15-Circulation/data/learning.json}{certificate} has initial credit \(8/15\). Summing along a run gives a total reward at most \(11/15\) times its length plus \(8/15\). The repeating word \(11313\) attains the rate in this abstract language. This does not claim an arithmetic realization. The code checks every transition, and a separate replay checks the certificate without using the optimization routine.
+
+At most one additional run starts per discarded symbol. Those symbols cost at most \(\log(1+B/\log3)\) each in the log of (2). The other terms cost at most \(B/[w_i(\log x-B)]\) each. Since \(\log x\sim\log K\), equation (1) follows. If the local arithmetic rules are dropped, the analogous coefficient is 1. The improvement concerns an upper bound, without asserting sharpness for actual numbers.
+
+\subsection*{\color{ink}\sffamily 5. Learning only the restrictions needed for this bound}\label{I-learning-only-the-restrictions-needed-for-this-bound}
+
+A second experiment starts with no forbidden windows. Solve the present optimization, test windows on its best periodic word, and add the first failing window to memory. Rebuild the states and the potential. The only arithmetic queries here ask whether a length-three or length-five window passes the two supplied local tests. A pass only means the test failed to exclude it. \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/15-Circulation/data/adaptive.json}{Adaptive trace and certificate}
+
+Across six iterations the adaptive procedure never needed to store the restriction 211. It used 18 distinct probes during fitting. The subsequent audit enumerated the full window space of 1,088 candidates, checked the smaller machine's transitions and matched the same optimal rate. This counts local tests only. It excludes solving the repeated optimizations, so it is not a runtime comparison. The tests, reward, period budget and update rule were supplied. The learner chose which missing restrictions to acquire and constructed the state spaces and rational bounds. No recursive improvement of that update rule is demonstrated.
+\parttitle{II}{STATIONARY DENSITY}{Stationary density from nested cuts}
+The earlier \href{https://github.com/jacobalansussman/mathslop/blob/8e5db00e53df101d8b14025a35bc8cea644c421a/papers/odd-perfect-numbers/12-Cancellation/Cut-conductance-bridge-2026-12-21.md}{conductance argument} needed both a denominator hypothesis and control of a stationary density. Here a denominator estimate just on a nested family supplies the density control. Even a sufficiently strong square-root estimate suffices. We do \textbf{not} establish that hypothetical odd perfect numbers satisfy that estimate. The unconditional content is an alternative between small cut denominators and a bounded density ratio.
+
+\subsection*{\color{ink}\sffamily 1. The two flows}\label{II-the-two-flows}
+
+Let \(N\) be odd perfect, \(S\) its set of primes, \(a_i=v_i(N)\) and \(E\) the unique prime with odd exponent. Define \[
+ h_i=a_i\log i,\quad s_i=\sigma(i^{a_i}),\quad
+ P_{ij}=v_i(s_j)/a_i,\quad M_{ij}=h_i P_{ij},\quad
+ b_i=\log(s_i/i^{a_i}),\quad B=\log 2 .
+\] The row sums of \(M\) are \(h_i\). The column sums are \(h_i+\delta_i\) with \(\delta_i=b_i-B{\bf1}_{i=E}\) by factorization. Here \(b_i>0\) and \(\sum b_i=B\). Every positive entry in row \(i\) is at least \(\log i\). The matrix \(P\) is stochastic and irreducible. Indeed if a nonempty proper set were closed, its product of exact prime powers would divide its own divisor sum despite having abundancy strictly between one and two.
+
+Write \(\pi\) for the stationary probability and \(r_i=\pi_i/h_i\). This is the reciprocal of the earlier potential. For any nonempty \(U\subseteq S\setminus\{E\}\) put \[
+ A_U=\prod_{i\in U}i^{a_i},\quad H(U)=\log A_U,\quad
+ D(U)=\frac{A_U}{\gcd(A_U,\sigma(A_U))},\quad L(U)=\log D(U).
+\] Exact balance gives \[
+ M(U,U^c)=L(U),\qquad M(U^c,U)=L(U)+b(U),\quad
+ b(U)=\sum_{i\in U}b_i.
+\] Indeed the missing valuation of \(i\) in \(\sigma(A_U)\) is supplied exactly outside \(U\). In particular \(L(U)\ge\log 3\).
+
+Stationarity says \(\sum_i M_{ij}r_i=h_jr_j\). A minimum at any \(j\ne E\) is impossible since \(\delta_j>0\). For \(u\ge r_E\), take \(U=\{i:r_i>u\}\). Comparing weighted flow in both directions gives \[
+ \sum_{i\in U,j\notin U}M_{ij}(r_i-u)
+ +\sum_{i\notin U,j\in U}M_{ij}(u-r_i)=u b(U).                 \tag{1}
+\] If \(M_{ij}>0\) and \(r_i>r_j\), set \(u=r_j\). Then \[
+ \frac{r_i}{r_j}\le 1+\frac B{\log i}.                         \tag{2}
+\]
+
+\subsection*{\color{ink}\sffamily 2. One estimate at every truncation}\label{II-one-estimate-at-every-truncation}
+
+Fix \(\lambda>1\), put \(t=\lambda r_E\), and define \[
+ g_i=\min(r_i,t),\qquad x_i=\frac{g_i-r_E}{t-r_E},\qquad
+ \beta=B\frac{\lambda+1}{\lambda-1},\qquad H_*=\sum_{r_i\ge t}h_i.
+\] Thus \(0\le x_i\le1\), and \(x_E=0\). For the directed energy we claim \[
+ \mathcal D(x)=\sum_{ij}M_{ij}(x_i-x_j)^2\le\beta.             \tag{3}
+\] To see this let \(\psi(v)=\int_0^v\min(w,t)\,dw\). For \(v,w\ge0\) one has \[
+ 2[\psi(v)-\psi(w)-(v-w)\min(w,t)]\ge
+ (\min(v,t)-\min(w,t))^2.
+\] This follows by splitting at \(t\), with equality when both values are below \(t\). Sum with \(v=r_i,w=r_j\) and weights \(M_{ij}\). The row and column sums and stationarity give the left side exactly as \[
+ 2\sum_j\delta_j(r_jg_j-\psi(r_j))=\sum_j\delta_j g_j^2
+ \le B(t^2-r_E^2).
+\] Division proves (3). In particular the right side is independent of the largest stationary density.
+
+\subsection*{\color{ink}\sffamily 3. What a large region of high density forces}\label{II-what-a-large-region-of-high-density-forces}
+
+Assume \(H_*>0\). For \(0\le z<1\) put \(U_z=\{i:x_i^2>z\}\). These are nested upper level sets of \(r\), all excluding \(E\) and containing every vertex of density at least \(t\). Let \(m=\sum_i h_i x_i^2=\int_0^1 H(U_z)\,dz\). We have \[
+ \int_0^1 L(U_z)\,dz=\sum_{ij}M_{ij}(x_i^2-x_j^2)_+
+ \le\sqrt{\beta m}.                                           \tag{4}
+\] For the bound write \(d=\mathcal D(x)\) and \(v=\sum_i\delta_i x_i^2\ge0\). The signed sum is \(-v\). The absolute sum is at most \(\sqrt{d(4m+2v-d)}\) by Cauchy--Schwarz applied to \(|x_i-x_j|(x_i+x_j)\). The positive part therefore sums to at most \(\sqrt{dm}\), since \((2\sqrt{dm}+v)^2-d(4m+2v-d)=4v\sqrt{dm}+(v-d)^2\).
+
+\textbf{Unconditional alternative.} Some upper level set \(U\) of mass at least \(H_*\) satisfies \[
+ \frac{L(U)}{H(U)}\le \sqrt{\frac{\beta}{H_*}}.
+\] Indeed the ratio of the integrals is at most \(\sqrt{\beta/m}\).
+
+\textbf{Linear profile.} If every such level set obeys \(L(U)\ge\kappa H(U)-C\) with \(\kappa>0\), \(C\ge0\), then \(\kappa m-C\le\sqrt{\beta m}\), so \[
+ H_*\le \left(\frac{\sqrt\beta+\sqrt{\beta+4\kappa C}}{2\kappa}\right)^2. \tag{5}
+\]
+
+\subsection*{\color{ink}\sffamily 4. Weaker profiles also suffice}\label{II-weaker-profiles-also-suffice}
+
+Suppose \(L(U)\ge F(H(U))\) for all nonempty strict upper level sets excluding \(E\), with \(F\) positive and nondecreasing. If \(H_*>0\), then \[
+ 1\le 2\beta\sum_{\substack{j\ge0\\2^j H_*\le\log N}}
+          \frac{2^j H_*}{F(2^j H_*)^2}.                        \tag{6}
+\] Use the levels \(V_s=\{i:x_i>s\}\) for \(0\le s<1\). For \(a=2^jH_*\) the levels where \(a\le H(V_s)<2a\) form an interval by monotonicity. Ignore zero widths. For an interval with endpoints \(l,u\), put \(y_i=\min((x_i-l)_+,u-l)\). Integration gives \[
+ (u-l)F(a)\le\int_l^u L(V_s)\,ds
+ =\sum_{ij} M_{ij}(y_i-y_j)_+
+ \le \sqrt{2a\,\mathcal D(y)}.
+\] The final inequality uses that positive terms start at vertices with \(x_i>l\). Their total row mass is at most \(2a\), by the right limit at \(l\) on this finite graph. For each edge all the interval increments have the same sign and sum to \(x_i-x_j\), so the energies sum to at most \(\mathcal D(x)\). The widths sum to one. Apply Cauchy--Schwarz across intervals to obtain (6).
+
+Thus \(H_*\) is bounded whenever \(\int_1^\infty F(v)^{-2}dv<\infty\), since the sum of \(a/F(a)^2\) is at most twice that integral starting at \(H_*/2\). This applies to \(\sqrt v\,(\log(2+v))^{1/2+\epsilon}\) times any fixed positive constant. For \(F(v)=c v^\alpha\) with \(\alpha>1/2\), (6) gives \[
+ H_*^{2\alpha-1}\le\frac{2\beta}{c^2(1-2^{1-2\alpha})}.
+\] These hypotheses may be imposed only above a fixed mass cutoff. If \(H_*\) is smaller than the cutoff the desired boundedness already holds. The argument does not settle the critical profile \(c\sqrt v\).
+
+\subsection*{\color{ink}\sffamily 5. A concrete conditional consequence}\label{II-a-concrete-conditional-consequence}
+
+Any fixed bound on \(H_*\) gives a dimension-independent bound on \(R=\max r_i/r_E\). If there are at most \(k\) vertices with \(r_i\ge t\), take a simple directed path from a maximizer to \(E\) and stop when \(r_i<t\). Apply (2) to decreasing edges and discard increases. The starting primes of the edges are distinct. For \(p_j\) the \(j\)th odd prime, \[
+ R\le\lambda\prod_{j=1}^k(1+B/\log p_j).                       \tag{7}
+\] Also \(2\sum_{j=1}^k\log p_j\le H_*\) when \(k\) is the actual count, since every vertex counted is ordinary.
+
+For example, assume the earlier cubic cut conjecture on just the nonempty upper level sets of \(r\) excluding \(E\), \[
+ \sum_{i\in U}(a_i-1)\log i\le 16\log 10+3L(U).
+\] Then \(\kappa=1/6\), \(C=(16/3)\log 10\). At \(\lambda=3\), (5) gives \(H_*<165\). The first 24 odd primes have twice their log sum above 165. Thus at most 23 primes can have \(r_i\ge3r_E\), and (7) gives \(R<327\). See \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/15-Circulation/arithmetic/check.py}{the check} for rational bounds on all rounding.
+
+For any nonempty Euler-free set \(W\), the stationary conductance is now bounded by \[
+ \frac{\sum_{i\in W,j\notin W}\pi_iP_{ij}}{\pi(W)}
+ \ge \frac{L(W)}{327 H(W)} .
+\] If the cubic estimate holds on \textbf{all} such sets, then \(L(W)\ge\max(\log3,H(W)/6-C)\) and this lower bound is at least \(\log3/[1962(C+\log3)]\). This also bounds the usual conductance of the chain from below, by using the complement if a set of stationary mass at most one half contains \(E\). The two stationary cut flows agree.
+
+The bound concerns circulation across cuts. Even fast escape from every small set is compatible with an irreducible finite chain. Neither the stationary estimate nor a positive conductance bound contradicts perfection on its own.
+
+\subsection*{\color{ink}\sffamily 6. A sharp limitation of the abstract flow argument}\label{II-a-sharp-limitation-of-the-abstract-flow-argument}
+
+The logarithmic endpoint really can fail if only the two flows and their drift are retained. The following family satisfies \(L(U)\ge(2/5)\sqrt{H(U)\log(2+H(U))}\) for \textbf{every} nonempty set avoiding the special vertex. Its stationary density ratios tend to infinity. Here \(L\) is outgoing mass and \(H\) is row mass. The example makes no claim that these are logarithms of actual divisor products.
+
+Normalize \(B=1\). Take vertices \(0,\ldots,n\) with special vertex \(0\). Give vertex \(n\) drift parameter \(b_n=1/2\) and each earlier vertex \(b_i=1/(2n)\). For \(1\le i\le n\) put \[
+ d=n+1-i,\quad k_d=1+\lfloor\log_2 d\rfloor,\quad c_d=2d k_d,\qquad
+ M_{i,i-1}=c_d,\quad M_{i-1,i}=c_d+\sum_{j=i}^n b_j.
+\] All other entries vanish. Row totals define \(h\). Column totals minus row totals equal \(b_i-{\bf1}_{i=0}\), and every positive entry exceeds \(B\). For \(U\) avoiding \(0\), take \(i=\min U\) and the corresponding \(d\). Then \(L(U)\ge c_d\) and \(H(U)\le d(2c_d+1)\le5d^2k_d\). Since \(k_d\le d\) and \(d<2^{k_d}\), we have \(\log(2+H(U))\le\log(7d^3)\le5k_d\). These bounds give the stated profile.
+
+Weighted balance on each edge yields \[
+ \frac{r_n}{r_0}=\prod_{i=1}^n\left(1+\frac{\sum_{j=i}^n b_j}{c_{n+1-i}}\right)
+ \ge\prod_{d=1}^n\left(1+\frac1{4d k_d}\right).
+\] The logarithm of the right side is at least \(\sum_{d=1}^n 1/(8d k_d)\). Each complete block \(2^{k-1}\le d<2^k\) contributes at least \(1/(16k)\), proving divergence. Thus in the logarithmic family of profiles, Section 4 reaches the threshold allowed by the abstract model. Any endpoint result for divisor sums will require additional structure.
+\parttitle{III}{DETERMINISTIC RETURNS}{What a deterministic Euler return would cost}
+This note addresses an exact exception in \href{https://github.com/jacobalansussman/mathslop/blob/8e5db00e53df101d8b14025a35bc8cea644c421a/papers/odd-perfect-numbers/14-Global-Incompatibility/RETURNS.md}{Return times, §§4--6}. We give an unconditional reduction to perfect powers of geometric sums. The general Nagell--Ljunggren conjecture is \textbf{not} an assumption. The auxiliary-polynomial certificates can be checked with the Python standard library. No priority or formal verification is claimed.
+
+\subsection*{\color{ink}\sffamily 1. Proposed restriction}\label{III-proposed-restriction}
+
+Suppose an odd perfect number has a cyclic partition of its divisor graph of length \(d\ge2\) in which its Euler prime \(E\) forms a class by itself. Then
+
+\begin{itemize}
+\tightlist
+\item
+  \(d\ge3\) and \(E\) occurs to exponent one. The class supplying \(E\) is another singleton, of product \(x^{2k}\) with \(x\) prime.
+\item
+  \(2k+1\) is prime, \(2k+1\ge53\), and \(x<2^{3k}\).
+\item
+  \textbf{More than half} the \(2k\) copies of \(x\) must be supplied by ordinary components \(y^{n-1}\) satisfying \[
+   G_n(y)=\frac{y^n-1}{y-1}=x^c,\qquad
+   n\ge5\text{ prime},\quad c\ge3\text{ odd}.
+  \]
+\end{itemize}
+
+Each such component would give a solution outside the three classical examples of the Nagell--Ljunggren equation. No solution of that kind is produced here. In particular, if all ordinary exponents are at most 50, the Euler prime cannot have a deterministic first return of any period. This still allows other cyclic partitions and aperiodic graphs.
+
+\subsection*{\color{ink}\sffamily 2. Three consecutive classes}\label{III-three-consecutive-classes}
+
+Write a cyclic partition as a sequence of class products in the direction of applying \(\sigma\). Its products are pairwise coprime and each is a product of the exact components in that class. Each ordinary product maps to the next product, and the Euler product maps to twice the next. These follow directly by collecting all odd prime factors in the divisor sums from one class. They also follow from equation (7) of the linked note, with reversed indices.
+
+If the Euler class is \(E^\alpha\) alone, write \(\alpha+1=2m\) with \(m\) odd by Euler's form. The next class product is an odd square \(s^2\), so \[
+ s^2=\frac{E^m+1}{2}G_m(E).
+\] The two factors are coprime as \(G_m(E)\) is odd and divides \(E^m-1\). If \(m>1\), the square case of \href{https://journals.msp.org/mscand/article/download/659/658}{Bugeaud and Mihăilescu, Theorem NL} would force \(E=3,m=5\), impossible for an Euler prime. Thus \(\alpha=1\). This step also occurs in the project's \href{https://github.com/jacobalansussman/mathslop/blob/8e5db00e53df101d8b14025a35bc8cea644c421a/papers/odd-perfect-numbers/12-Cancellation/No-single-Euler-root-2026-12-21-ER5.md}{earlier single-root argument}.
+
+The class preceding \(E\) in this sequence has divisor sum equal to the prime \(E\), so its only component is \(x^{2k}\). Thus \[
+ E=G_{2k+1}(x),\qquad 2s^2=1+G_{2k+1}(x).                       \tag{1}
+\] The length \(2k+1\) is prime by geometric factorization. Period two would give \(s^2=x^{2k}\), impossible modulo \(x\) in (1). More generally neither class of a bipartition can be a singleton. The ordinary product \(u\) would satisfy \(\sigma(\sigma(u))=2u\), and \href{https://math.dartmouth.edu/~carlp/PDF/paper10.pdf}{Dandapat, Hunsucker and Pomerance, Theorem 3} excludes prime powers on either side of this identity for odd \(u\).
+
+\subsection*{\color{ink}\sffamily 3. An all-exponent bound for the prime base}\label{III-an-all-exponent-bound-for-the-prime-base}
+
+Let \(C(t)=\sum_{j\ge0}c_jt^j\) be the formal power series \[
+ C(t)=\sqrt{\frac{1-t/2}{1-t}},\qquad c_0=1 .
+\] Every \(c_j\) is positive. Indeed \(\log C(t)=\sum_{j\ge1}(1-2^{-j})t^j/(2j)\). For \(j\ge1\) the recurrence \[
+ 2c_j=\tfrac12-\sum_{i=1}^{j-1}c_i c_{j-i}
+\] shows by induction that \(2^{3j-1}c_j\) is integral. Put \(C_k(t)=\sum_{j=0}^k c_j t^j\). Its square agrees with \((1+G_{2k+1}(t))/2\) through degree \(k\) and has strictly smaller coefficients from degrees \(k+1\) through \(2k\) by positivity. Hence \[
+ 0<C_k(x)<s<x^k.
+\] For the last inequality use \(G_{2k+1}(x)<\tfrac32 x^{2k}\) and \(x\ge3\).
+
+Modulo \(x^{k+1}\) the rational coefficients have invertible denominators. Since \(x\) is an odd prime, \(s\equiv\pm C_k(x)\pmod{x^{k+1}}\). Indeed the difference of the squares vanishes and \(C_k(x)\equiv1\pmod x\), so at most one factor is divisible by \(x\). For one choice of sign the positive integer \(2^{3k-1}(s\pm C_k(x))\) is therefore a multiple of \(x^{k+1}\). This proves the bound \(x<2^{3k}\).
+
+\subsection*{\color{ink}\sffamily 4. The price in perfect powers}\label{III-the-price-in-perfect-powers}
+
+As \(d\ge3\), the class immediately before \(x^{2k}\) consists only of ordinary components. Write their divisor sums as \(G_n(y)=x^c\), with \(y\) distinct odd primes, \(n>1\) odd, and \(\sum c=2k\).
+
+For any prime \(r\mid n\), \(G_r(y)\) is a power of \(x\). If \(x\mid y-1\), reduction modulo \(x\) gives \(r=x\), and binomial expansion gives \(v_x(G_x(y))=1\), impossible since \(G_x(y)>x\). Thus \(y\) has order \(r\) modulo \(x\). In particular \(r\mid x-1\) and \(n\) is a power of this one prime \(r\). If \(n>r\), the factor \(G_{n/r}(y^r)>1\) must be divisible by \(x\), but is congruent to \(n/r\) modulo \(x\). This is impossible, proving \(n=r\).
+
+Each row with \(c=1\) satisfies \(y\mid x-1\). If there are \(m\) such rows, the product of these distinct odd primes divides \(x-1\). For \(k\ge9\) even the product of the first \(k\) odd primes exceeds \(2^{3k+1}\), starting with \(3\cdot5\cdots29>2^{28}\) and multiplying by a factor larger than eight at every subsequent step. Hence \(m<k\).
+
+An even \(c\) forces \(y=3,n=5,x=11,c=2\) by the square theorem. For \(x=11\) no \(c=1\) row is possible since it would require \(y=5\) and \(G_n(5)\ge31\). Thus even and unit exponents combined contribute at most \(\max(k-1,2)<k\) for \(k\ge9\). For every remaining row \(c\ge3\) is odd. The case \(n=3\) is excluded by Theorem NL, whose sole length-three perfect power example has even base 18. This proves the majority assertion once the small lengths are excluded.
+
+\textbf{Sharpening by a published bound.} Applying \href{https://journals.msp.org/mscand/article/download/659/658\#page=4}{Bugeaud and Mihăilescu, Lemma 3, p.~180} to these remaining rows gives \(n\ge29\) and \(y\ge10^6\). One can first pass from \(c\) to any prime divisor \(q\) of \(c\), with right side \((x^{c/q})^q\). Since \(n\mid x-1\), also \(x\ge59\). Hence the \(x=11\) case cannot occur.
+
+\textbf{Extra restriction at period three.} Here every unit supplier (\(c=1\)) has \(y^2\mid s^2\) since its class coincides with the class following \(E\) in the divisor-sum sequence. But \(x=G_n(y)\equiv1+y\pmod{y^2}\). Expanding (1) gives \[
+ 2(k+1)+k(2k+1)y\equiv0\pmod{y^2}.
+\] Thus \(y\mid k+1\) and \(2(k+1)/y\equiv-1\pmod y\). In particular the number of unit suppliers is at most the number of distinct odd primes occurring to exponent one in \(k+1\). All remaining suppliers in this class have the large-base restriction just given.
+
+\subsection*{\color{ink}\sffamily 5. Finite certificates covering unbounded prime bases}\label{III-finite-certificates-covering-unbounded-prime-bases}
+
+\href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/15-Circulation/cycles/check.py}{check.py} lists one integer polynomial \(f\) per tested \(k\), in ascending coefficient order. To verify a certificate put \(g=[fC]_{\le2k}\), the Taylor truncation. Check that \(g\) has integer coefficients and that \[
+ R(t)=2g(t)^2-(1+G_{2k+1}(t))f(t)^2
+\] is nonzero with zero coefficients below \(2k+1\). For a polynomial \(u\) let \(|u|_*(X)\) sum the absolute coefficient values weighted by the corresponding powers of \(X\). The checker finds an integer cutoff \(X\) where \[
+ X^k |f|_*(X)+|g|_*(X)<X^{2k+1}
+\] and the leading term of \(R\) dominates all its lower terms in absolute sum. Both inequalities persist for all real \(x\ge X\) by dividing by the highest comparison power. Here \(\deg f\le k\) and \(\deg g\le2k\).
+
+If (1) held at an odd prime \(x\ge X\), the same factorization modulo \(x^{2k+1}\) as in Section 3 would give \(s\equiv\pm[C]_{\le2k}(x)\) in that ring. Consequently one of \(g(x)\pm s f(x)\) would be divisible by \(x^{2k+1}\). The size test forces it to vanish. But then \(R(x)=0\), contradicting strict dominance. Taking the square root before multiplying by \(f\) avoids any coprimality requirement on \(f(x)\).
+
+The remaining odd primes below each cutoff are checked by exact integer square roots. The only hit is \(x=5,k=1,s=4\), which fails the oddness requirement. No primality test on the large value \(E\) is needed. Run with Python 3.12 using the command
+
+\begin{verbatim}
+python3 -B check.py
+\end{verbatim}
+
+The auxiliary polynomials were found by searching for small integral coefficients after imposing integrality of the Taylor truncation. Weighting the \(j\)th coefficient of \(f\) by \(4096^j\) and the \(j\)th coefficient of \(g\) by \(4096^{\max(0,j-k)}\) favored control of the highest terms. The proof uses only the displayed polynomial properties, checked independently with exact integers and rational arithmetic.
+
+\end{document}

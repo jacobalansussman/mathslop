@@ -1,0 +1,304 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,lmodern,microtype,geometry,xcolor,fancyhdr,booktabs,longtable,array,calc,hyperref,bookmark}
+\geometry{left=0.9in,right=0.9in,top=0.93in,bottom=0.94in}
+\definecolor{ink}{HTML}{172C44}
+\definecolor{lake}{HTML}{006B65}
+\definecolor{muted}{HTML}{435D6D}
+\hypersetup{pdfauthor={Jacob Sussman},pdftitle={Prime factors after deleting divisor sums},colorlinks=true,urlcolor=lake,linkcolor=lake}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}JACOB SUSSMAN\quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{lake}\current}
+\fancyfoot[L]{\small\sffamily\color{muted}AI-assisted proof draft for review\quad / \quad 30 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\newcommand{\current}{ODD PERFECT NUMBERS}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\parttitle}[3]{\clearpage\renewcommand{\current}{#2}\phantomsection\pdfbookmark[1]{#3}{#1}\textsf{\color{lake}\small\bfseries #1}\par{\LARGE\sffamily\bfseries\color{ink}#3\par}\vspace{4pt}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\parttitle{I}{DELETION}{Prime factors after deleting divisor sums}
+\subsection*{\color{ink}\sffamily 1. Statements}\label{I-statements}
+
+Write \(\sigma(n)\) for the sum of all positive divisors of \(n\), \(I(n)=\sigma(n)/n\) and \(\omega(n)\) for the number of distinct prime divisors. Limits below refer to \textbf{every} sequence of odd integers \(N\to\infty\) with \(\sigma(N)=2N\). No existence or infinitude is presumed. Put \(a_p=v_p(N)\). There is one prime \(E\) of odd exponent, since the total 2-adic valuation of the divisor sums is one.
+
+Draw an arrow from \(p\) to each odd prime dividing \(\sigma(p^{a_p})\). This direction follows factors from supplier to recipient. It reverses the walk used to trace a demanded copy to its source.
+
+\textbf{Theorem 1.} Fix any integer \(h\ge0\). Delete at most \(h\) primes and their incident arrows. The number of distinct remaining recipients tends to infinity uniformly in the deletion. Equivalently, for a product \(Y\) of the deleted exact prime powers and \(X=N/Y\), \[
+ W=\gcd(X,\sigma(X)),\qquad
+ \min_{\omega(Y)\le h,\;Y\mid N,\;\gcd(Y,N/Y)=1}\omega(W)\longrightarrow\infty .
+ \tag{1}
+\]
+
+The graph conclusion holds even if, at each ordinary source \(p\), we choose \textbf{any one} prime \(\ell_p\mid a_p+1\) and keep only factors of \(1+p+\dots+p^{\ell_p-1}\). In particular the number of vertex-disjoint ordinary arrows must tend to infinity. The proof uses published results on geometric sums and requires no conjectural height inequality.
+
+\textbf{Theorem 2.} For the largest prime \(P\) of \(N\), \[
+                        P^3=o(N).                                \tag{2}
+\] Thus for every fixed \(\epsilon>0\) only finitely many odd perfect numbers can have a prime cubing to at least \(\epsilon N\). The proof gives no practical cutoff. Part II gives a quantitative rate. For the two largest primes \(b<c\) the argument in Part III also gives \(b^5=o(N)\) and \((bc)^2=o(N)\).
+
+These statements do not exclude an isolated odd perfect number. The deductions are mathematical arguments separate from the accompanying learning experiments.
+
+\subsection*{\color{ink}\sffamily 2. Concentration of reciprocal mass}\label{I-concentration-of-reciprocal-mass}
+
+We use Tomohiro Yamada, \href{https://doi.org/10.5802/jtnb.1121}{On finiteness of odd superperfect numbers}, \emph{J. Théorie des Nombres de Bordeaux} 32 (2020), 259--274, \href{https://www.numdam.org/item/JTNB_2020__32_1_259_0.pdf}{Theorem 1.6, Remark 3.4 and §8}. The relevant theorem treats the prime factors of an arbitrary integer with a bounded number of primes in its divisor sum. Our auxiliary integer need not be perfect or superperfect.
+
+\textbf{Lemma.} Suppose each member of a varying finite set of odd primes \(p\) is assigned an odd prime \(\ell_p\), and the product of all \(G_{\ell_p}(p)=1+p+\dots+p^{\ell_p-1}\) has at most \(K\) distinct prime factors, where \(K\) is fixed. On a subsequence, apart from a bounded number of primes, the sum of \(1/p\) tends to zero.
+
+\textbf{Proof.} Use Yamada's theorem with \(\prod p^{\ell_p-1}\). On a subsequence the number \(k\le K\) of different output primes is fixed. Write them as \(q_1<\dots<q_k\) and arrange that each is constant or tends to infinity. Assign each source to the largest \(q_r\) dividing its selected sum. It belongs to Yamada's \(S_{r,\ell_p}\subseteq S_r\). When \(q_r\) tends to infinity, Theorem 1.6 leaves at most \(r\) bases below a threshold and bounds the \textbf{entire} reciprocal sum above that threshold by a quantity tending to zero. Keep those at most \(r\) exceptions.
+
+For fixed \(q_r\), all smaller outputs are fixed too. Each length \(\ell=\ell_p\) is bounded. Indeed a prime divisor of \(G_\ell(p)\) different from \(\ell\) gives multiplicative order \(\ell\) for \(p\) modulo that divisor. Such a divisor exists, since \(\ell\) can divide the sum only when \(p\equiv1\bmod\ell\), then with valuation exactly one by binomial expansion, and \(G_\ell(p)>\ell\). Thus \(\ell\le q_r-1\). For a fixed length greater than two and fixed finite output support, only finitely many bases occur by Remark 3.4 of the same paper. Keep all of them. The empty family is harmless. Summing over the finitely many indices proves the lemma.
+
+\subsection*{\color{ink}\sffamily 3. A contradiction using exact abundancy}\label{I-a-contradiction-using-exact-abundancy}
+
+Suppose the assertion fails along a sequence, even for the graph with one length selected at each ordinary prime. Discard the Euler prime and the deleted vertices. Every selected sum divides that source's full divisor sum. Its prime divisors lie among the bounded list of remaining recipients, the deleted primes and the Euler prime. Apply the lemma. After restoring the deleted primes and \(E\), there is a list of at most a fixed number of components such that the rest contribute \(o(1)\) to \(\log I(N)\), since \[
+                   0<\log I(p^a)<\frac{1}{p-1}\le\frac{3}{2p}.
+\]
+
+Pass to a further subsequence with a fixed number of retained positions, ordered by prime. Each base is fixed or tends to infinity. For each fixed base its exponent is fixed or tends to infinity. Bases tending to infinity contribute a limiting factor one. This gives a rational identity \[
+          2=\prod_{\text{fixed powers }p^a} I(p^a)
+                 \prod_{\text{fixed primes }p,\;a_p\to\infty}
+                          \frac{p}{p-1}.                          \tag{3}
+\] The first product has 2-adic valuation at most one, as it is a subproduct of actual components. Each factor of the second product has strictly negative 2-adic valuation. Hence the second product is empty. The fixed powers alone would therefore form a fixed perfect divisor of \(N\). For large \(N\) it is proper, contrary to strict increase of abundancy under proper divisibility. Only the rational identity \textbf{after} taking a real limit is used for the valuation comparison.
+
+For the full graph the remaining recipients are precisely the primes of \(W\). For the matching assertion, a bounded maximal collection of disjoint arrows gives a bounded vertex cover by taking both endpoints of every arrow. Delete those endpoints and \(E\) to contradict the result. In fact for fixed \(h\) and all sufficiently large \(N\), every set of \(h\) possible recipients misses some positive total reciprocal mass of ordinary sources, uniformly in the set and the selected lengths. Otherwise the sources with all selected outputs inside that set satisfy the lemma and the missed mass tends to zero, giving (3) again.
+
+\subsection*{\color{ink}\sffamily 4. The size of the internal product}\label{I-the-size-of-the-internal-product}
+
+Let \(A=\gcd(Y,\sigma(Y))\). Each odd copy from \(\sigma(Y)\) lands in \(Y\) or \(X\) and their prime supports are disjoint. At a prime of \(Y\) its valuation cannot exceed demand. At a prime of \(X\) it supplies exactly the part missing from \(\sigma(X)\). Consequently, with \(\eta=1\) if \(E\mid Y\) and \(0\) otherwise, \[
+ \sigma(Y)=2^\eta A X/W,\qquad
+ N=\frac{Y\,\sigma(Y)W}{2^\eta A}\ge\frac{Y^2 W}{2A}.            \tag{4}
+\] This is the cut identity of \href{https://github.com/jacobalansussman/mathslop/blob/8e5db00e53df101d8b14025a35bc8cea644c421a/papers/odd-perfect-numbers/12-Cancellation/Exact-cut-denominators-2026-12-23-FM33.md}{FM33} in product form. For a bounded collection of components with no internal arrows, \(A=1\) and hence \(Y=o(\sqrt N)\). In particular this holds uniformly for each exact prime power.
+
+\subsection*{\color{ink}\sffamily 5. Why the cube appears}\label{I-why-the-cube-appears}
+
+A prime \(q\) with exponent at least two satisfies \(q^4\le2N\) by (4) for a singleton. It remains to handle the Euler prime \(q\) at exponent one. It has a unique supplier \(p^a\). Write \[
+ \sigma(p^a)=qm,\quad k=v_p(q+1),\quad Y=qp^a,\quad X=N/Y .
+\] Here \(k\le a\), \(q\) occurs once in \(\sigma(p^a)\), and \(A=qp^k\). Formula (4) gives \[
+ \frac{N}{q^3}
+ =\frac{q+1}{2q}\frac{m^2W}{p^k I(p^a)}.                        \tag{5}
+\] When \(k>0\), \((p-1)qm=p^{a+1}-1\) gives \((p-1)m=1+t p^k\) with \(t\) a positive integer. Modulo \(p-1\) this forces \(t\ge p-2\). Hence \(m/p^k>1/2\) for every \(k\), including zero. Since \(I(p^a)<3/2\), \[
+                        \frac{N}{q^3}>\frac{mW}{6}.
+\] Apply (1) with just two deletions. Then \(W\to\infty\), which proves (2).
+
+A separate argument in Part IV gives \(q^3<2.00000021 N\) and treats the exceptional three-class configuration. For comparison, the classical bound \(P^3<3N\) of Acquaah and Konyagin and the two-prime bounds of Zelinsky are discussed in \href{https://arxiv.org/abs/1810.11734}{Zelinsky's paper}. We have not established priority for the deductions here. The matching conclusion concerns edges. The \href{https://github.com/jacobalansussman/mathslop/blob/8459d2d5aa0658dc61d2ba3e92684a60741666fa/papers/odd-perfect-numbers/05-Harmonic/Forks.md}{project's conditional result on disjoint triples} requires two different recipients at one source and is stronger in that respect.
+\parttitle{II}{QUANTITATIVE RATE}{A rate for the largest prime factor}
+Write \(L_j\) for the \(j\)-fold iterated natural logarithm of \(N\). The following refinement of Theorem 2 of Part I only concerns sufficiently large \(N\), so these logarithms are positive. With an absolute \(c>0\) the proposed estimate is \[
+ \boxed{\displaystyle
+  P^3\le N\exp\!\left[-c\left(\frac{L_3}{L_4}\right)^{1/4}\right].}
+ \tag{6}
+\] The rate is very slow. It improves the factor multiplying \(N\), without removing a fixed power of \(N\). The proof of the qualitative result in the main article is independent of this appendix.
+
+\subsection*{\color{ink}\sffamily 1. Keeping the residual factors in the equations}\label{II-keeping-the-residual-factors-in-the-equations}
+
+We may suppose that the largest prime \(q=P\) is Euler of exponent one, since otherwise \(q^4\le2N\). Use (4)--(5) of the main article with \(p^a\) the sole supplier, \(m=\sigma(p^a)/q\), \(k=v_p(q+1)\), \(X=N/(qp^a)\) and \(W=\gcd(X,\sigma(X))\). Put \[
+ R=6N/q^3,\qquad D=\log(2R),\qquad L=\log p .
+\] Then \(mW<R\), \(p^k<2m\), and \[
+ \sigma(X)=p^{a-k}W,\qquad
+ G_{n_x}(x)=w_x p^{e_x}\quad(x\mid X,\ x\text{ prime}),\qquad
+ \prod_x w_x=W .
+\] Here \(n_x=v_x(X)+1\) is odd and at least three, \(e_x=v_p(G_{n_x}(x))\), and \(p\nmid W\). We show \[
+                       L\ll D^4\log(2+D).                         \tag{7}
+\] It suffices to treat \(p>1000R^2\) since otherwise \(L\ll D\). All implied constants are absolute.
+
+\subsection*{\color{ink}\sffamily 2. Two small bases must carry the exceptional prime}\label{II-two-small-bases-must-carry-the-exceptional-prime}
+
+Take \(T=C(RL)^{10}\) with a sufficiently large absolute constant \(C\). Rows with \(e_x=0\) give an exact subproduct \(U\) of \(X\) with \(\sigma(U)\mid W\), hence \(1\le U\le W\). Among the rows with \(e_x>0\), at most \(\log W/\log 2\) have \(w_x>1\).
+
+For the pure rows \(w_x=1\) the lengths are primes dividing \(p-1\). Indeed every prime factor \(\ell\) of \(n_x\) forces order \(\ell\) for \(x\) modulo \(p\) by the order argument of Section 2 of the main text. Thus \(n_x\) is a power of \(\ell\). If it exceeds \(\ell\), the factor \(G_{n_x/\ell}(x^\ell)\) is greater than one yet congruent to \(n_x/\ell\not\equiv0\bmod p\), impossible. For a fixed length use \href{https://www.numdam.org/item/JTNB_2020__32_1_259_0.pdf\#page=6}{Yamada, Lemma 3.3} with \(r=1\) on the product of the pure components. The reciprocal sum for \(x>T\) at that length is \(O(\log T/T)\), with constant independent of the length and of \(p\). There are at most \(L/\log2\) lengths. Therefore \[
+ \sum_{x>T,\ e_x>0} \log I(x^{n_x-1})
+ \ll \frac{\log W+L\log T}{T}<\frac1{1000R^2}
+\] after increasing \(C\). The inequality follows uniformly since \(R\ge1\) and \(L\ge1\).
+
+Suppose there is at most one remaining base \(x\le T\) with \(e_x>0\). Approximate \(I(N)\) by \(J=I(U)x/(x-1)\) if present, and \(J=I(U)\) otherwise. In the former case \(x^{n_x}=(x-1)w_xp^{e_x}+1>p\), so replacing the component by its infinite series changes its logarithm by at most \(2/p\). Together with the contributions of \(p,q\) this gives \[
+ |\log(J/2)|\le 6/p+1/(1000R^2),\qquad |J-2|<1/(10R^2).
+\] But \(U\) is an odd square and \(I(U)<2\), so \(2-I(U)\ge1/U\). If \(x>5R\), the extra term \(I(U)/(x-1)\) is at most \(1/(2R)\). If \(x\le5R\), the odd numerator \(\sigma(U)x\) is different from the even integer \(2U(x-1)\) and the gap is at least \(1/(5R^2)\). With no base the gap is at least \(1/R\). This contradiction gives two distinct bases as claimed.
+
+\subsection*{\color{ink}\sffamily 3. Eliminating the common logarithm}\label{II-eliminating-the-common-logarithm}
+
+We use the following fixed-dimensional consequence of Matveev's logarithmic-form bound as stated in \href{https://www.numdam.org/item/JTNB_2020__32_1_259_0.pdf\#page=4}{Yamada, Lemma 2.1}. For \(s\le4\) positive integer arguments \(u_i\ge2\) and integer coefficients of modulus at most \(B\ge2\), a nonzero form \(\Lambda=\sum c_i\log u_i\) satisfies \[
+             -\log|\Lambda|\ll\log(2B)\prod_i\log(2u_i).
+\] In the weighted version one can put the largest logarithm last.
+
+Write the two equations as \(x^n-1=u p^e\) and \(y^j-1=v p^f\) with \(u=(x-1)w_x\), \(v=(y-1)w_y\). Then \(2\le u,v\le TR\), and \(V=\log(2TR)\ll D+\log(2L)\). First apply the three-term estimate to \[
+ n\log x-\log u-e\log p=-\log(1-x^{-n}).
+\] This is positive and at most \(2x^{-n}\). Since \(e\le n\log x/L\), cancellation of \(\log x\) gives \(n\ll VL\log(2nV)\). Hence \(\log(2n),\log(2e)\ll\log(2VL)\), using \(\log z\ll\sqrt z\) for \(z\ge1\). The same holds for \(j,f\).
+
+Multiplying the first form by \(f\) and subtracting \(e\) times the second cancels \(\log p\). The resulting four-term form \[
+      \Lambda=fn\log x-f\log u-ej\log y+e\log v
+\] has modulus at most \(2(e+f)/p\). It cannot vanish, since then \((1-x^{-n})^f=(1-y^{-j})^e\) and the reduced denominators would be powers of different primes. Applying the bound again gives \[
+        L\ll V^4\log(2VL)\ll (D+\log(2L))^4\log(2DL).
+\] If \(\log(2L)>D\), this bounds \(L\) absolutely. Otherwise \(L\ll D^4\log(2DL)\), implying (7), first bounding \(L\) by a fixed power of \(D\) and substituting back.
+
+\subsection*{\color{ink}\sffamily 4. Bounding all remaining sizes}\label{II-bounding-all-remaining-sizes}
+
+Put \(Z=2pR\). Each \(n_x\) is at most \(Z\) by the primitive divisor theorem in \href{https://www.numdam.org/item/JTNB_2020__32_1_259_0.pdf\#page=4}{Yamada, Lemma 2.3}. In fact \(G_{n_x}(x)\) has a prime factor congruent to one modulo \(n_x\), and every factor is either \(p\) or divides \(W\). The hypotheses are \(x\ge3\) and odd \(n_x\ge3\).
+
+Write \(e_x=3s+r\) with \(0\le r<3\). Then \(G_{n_x}(x)=b(p^s)^3\) where \(b=w_xp^r\le Z^2\). The polynomial \(G_{n_x}\) has distinct roots, degree \(d=n_x-1\ge2\) and coefficients one. Apply \href{https://arxiv.org/pdf/1301.7168\#page=4}{Bérczes, Evertse and Győry, Theorem 2.1, equation (2.4)} over the rationals with just the infinite place and exponent three. The field discriminant and the finite-prime product are both one, and the joint coefficient height is \(\log b\). In particular \[
+ \log x\le (6d)^{378d^3}\exp(72d^3\log b)
+           \le\exp(Z^{O(1)}).
+\] For fixed \(n_x,e_x,w_x\) there is at most one positive base by strict increase of \(G_{n_x}\). Since \(e_x\le n_x\log x/L\) and \(w_x\le R\), there are at most \(\exp(Z^{O(1)})\) rows. Both \(\log X\) and \(a=k+\sum e_x\) obey this bound. The same follows for \(\log N\) using \(q\le G_{a+1}(p)\). Hence \[
+ L_3\ll\log Z\ll D^4\log(2+D).
+\] This implies \(D\gg(L_3/L_4)^{1/4}\) by considering separately \(D\ge L_3\) and \(D<L_3\). Absorbing the constant in \(D=\log(12N/q^3)\) proves (6).
+\parttitle{III}{PRIME PAIRS}{The two largest primes}
+Let \(b<c\) be \textbf{any two} prime divisors of an odd perfect number \(N\). Write \(a=v_b(N)\), \(d=v_c(N)\), \(Y=b^a c^d\), \(X=N/Y\) and \(W=\gcd(X,\sigma(X))\). We propose \[
+ \boxed{W\max\{b^5,(bc)^2\}<2N.}                                  \tag{1}
+\] By Part I, \(\omega(W)\) tends to infinity along every sequence of odd perfect numbers tending to infinity, even when the deleted primes depend on \(N\). Thus for the second largest and largest prime divisors \(b<c\), \[
+ b=o(N^{1/5}),\qquad bc=o(N^{1/2}).                              \tag{2}
+\] The same conclusions are uniform over all pairs. These statements do not assume an unbounded sequence exists. Equivalently, for every \(\varepsilon>0\) only finitely many odd perfect numbers could violate either \(b<\varepsilon N^{1/5}\) or \(bc<\varepsilon N^{1/2}\).
+
+For comparison, \href{https://arxiv.org/abs/1810.11734}{Zelinsky, \emph{Upper bounds on the second largest prime factor of an odd perfect number}} gives \(b<(2N)^{1/5}\) and \(bc<6^{1/4}N^{1/2}\) for the two largest primes. The factor \(W\) in (1) measures the part of the remaining prime powers supplied from within \(X\). The asymptotic conclusion uses its growth. We make no claim of priority or formal verification.
+
+\subsection*{\color{ink}\sffamily 1. Exact accounting}\label{III-exact-accounting}
+
+Put \(A=\gcd(Y,\sigma(Y))\) and let \(\epsilon=1\) if the prime of odd exponent belongs to \(Y\), and \(0\) otherwise. There is exactly one such prime since \(\sigma(N)=2N\) has 2-adic valuation one. For each prime \(r\) of \(X\), we have \[
+ v_r(\sigma(Y))=v_r(X)-v_r(\sigma(X)).
+\] For \(r\mid Y\) the analogous relation shows that \(v_r(\sigma(Y))\le v_r(Y)\). Thus the factors of \(\sigma(Y)\) on \(Y\) give \(A\), those on \(X\) give \(X/W\), and the remaining factor is \(2^\epsilon\). Consequently \[
+ N=\frac{Y W\,\sigma(Y)}{2^\epsilon A}.
+\] It suffices to show \(Y\sigma(Y)/A>\max\{b^5,(bc)^2\}\). Usually the strict lower bound \(Y^2/A\) suffices. We keep the full divisor sum in one case.
+
+\subsection*{\color{ink}\sffamily 2. An elementary two-prime inequality}\label{III-an-elementary-two-prime-inequality}
+
+In fact take any odd primes \(b<c\) and positive exponents \(a,d\) with at least one even. This includes every pair needed above. Set \[
+ k=\min\{a,v_b(\sigma(c^d))\},\qquad
+ \ell=\min\{d,v_c(\sigma(b^a))\}.
+\] Since no prime divides its own prime-power divisor sum, \(A=b^k c^\ell\). Write \[
+ R=Y^2/A=b^{2a-k}c^{2d-\ell}.
+\] Then \(Y\sigma(Y)/A>R\ge Y\).
+
+\textbf{Both exponents at least two.} We have \(Y\ge(bc)^2\). If \(a+d\ge5\) then \(Y>b^5\). Otherwise \(a=d=2\), so \(\sigma(b^2)=b^2+b+1<c^2\) and \(\ell\le1\). Hence \(R\ge b^2 c^3>b^5\).
+
+\textbf{The smaller prime has exponent one.} Now \(a=1\), \(d\ge2\) and \(b+1<c\). Thus \(\ell=0\) and \(R\ge b c^4\), which exceeds both targets.
+
+\textbf{The larger prime has exponent one.} Now \(d=1\) and \(a\) is even. We have \(\ell\le1\) and \(b^k\mid c+1\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(\ell=0\), then \(R=b^{2a-k}c^2\ge (bc)^2\). For \(a\ge4\) we have \(R\ge b^4 c^2>b^5\). For \(a=2\) and \(k\le1\) we have \(R\ge b^3 c^2>b^5\). For \(a=k=2\), the even number \(c+1\) is divisible by \(b^2\), so \(c\ge 2b^2-1>b^2\) and \(R=b^2c^2>b^5\).
+\item
+  If \(\ell=1\), put \(m=\sigma(b^a)/c\). For \(k\ge1\), the equation \((b-1)mc=b^{a+1}-1\) implies \((b-1)m\equiv1\bmod b^k\). Since \((b-1)m>1\), we have \(m>b^{k-1}\). For \(k=0\) this last inequality holds as well.
+\end{itemize}
+
+In the second case, if \(a=2\) then \(k=0\). Indeed \(k\ge1\) would give \(m\equiv-1\bmod b\), and \(m\) odd then forces \(m\ge2b-1\). But \(c\ge b+2\) gives \(m\le(b^2+b+1)/(b+2)<b\). Consequently \(R=b^4 c>b^5\) for \(a=2\). For \(a\ge4\) we have \(R\ge b^a c>b^5\).
+
+For the product bound in this second case, \(b^{a-k}m\ge b^2\) follows from \(k=0\) when \(a=2\), and from \(m>b^{k-1}\) when \(a\ge4\). Retaining both divisor sums gives \[
+ \frac{Y\sigma(Y)}A=b^{a-k}m\,c(c+1)>(bc)^2.
+\] This completes the proof of (1).
+
+\subsection*{\color{ink}\sffamily 3. Any fixed position from the top}\label{III-any-fixed-position-from-the-top}
+
+There is a simpler, generally weaker bound for a product \(Y\) of any fixed number \(j\ge1\) of exact prime powers. Let \(r\) be its smallest prime. Along a sequence tending to infinity, \(Y\) is eventually proper by the bounded-deletion result, since \(X=1\) would give \(W=1\). The exact accounting in Section 1 applies verbatim. Proper deficiency gives \(1<\sigma(Y)/Y<2\), so \(A<Y\) and the integer \(Y/A\) is at least \(r\). At most one exponent is odd, hence \(Y\ge r^{2j-1}\). Therefore \[
+ 2N> W \frac{Y^2}{A}\ge W r^{2j}.
+\] Taking the \(j\) largest prime powers \textbf{by prime base}, the \(j\)-th largest prime is \(o(N^{1/(2j)})\) for every fixed \(j\). This includes \(o(N^{1/6})\) for the third largest prime. For \(j=2\), Section 2 gives the stronger exponent \(1/5\).
+
+\subsection*{\color{ink}\sffamily 4. Finite controls}\label{III-finite-controls}
+
+Run the accompanying \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/15-Circulation/pairs/check.py}{checker} with Python 3.12. It tests the two-prime inequality on every pair of odd primes below 300 for exponents 1 through 10 with at least one even. It records the branches visited, including both kinds of cross-divisibility. The example \(b=3,c=13,a=2,d=1\) shows why replacing \(\sigma(Y)\) by \(Y\) too early loses the product estimate. The script uses local prime pairs only. It does not test hypothetical odd perfect numbers or verify the asymptotic input.
+\parttitle{IV}{EULER EXCURSIONS}{The Euler prime at exponent one}
+The \href{https://github.com/jacobalansussman/mathslop/blob/8e5db00e53df101d8b14025a35bc8cea644c421a/papers/odd-perfect-numbers/11-Results/2050.md}{earlier Euler excursion notes, Module 154} report a bound of \(39/116\) for the stationary mass of an Euler prime of exponent one. We propose the upper bound \(1/3\), with a precise arithmetic alternative for equality. This is a deduction about a hypothetical odd perfect number. It does not prove nonexistence. The argument below includes its own derivation of the drift identity.
+
+\subsection*{\color{ink}\sffamily 1. Statement}\label{IV-statement}
+
+Suppose \(N\) is odd perfect, with Euler prime \(q\) of exponent one. Let \(a_i=v_i(N)\) and \(s_i=\sigma(i^{a_i})\) for each prime \(i\) of \(N\). Choose a copy of a demanded prime \(i\) uniformly and follow it to its supplier \(j\), so \(P_{ij}=v_i(s_j)/a_i\). Write \(\pi\) for its stationary distribution. The prime \(q\) has a unique supplier \(p\), and we write \(a=a_p\). Put \(X=N/(qp^a)\).
+
+\textbf{Proposed dichotomy.} Exactly one of the following occurs.
+
+\begin{itemize}
+\tightlist
+\item
+  \(N>q^3\) and \(\displaystyle\pi_q\le\frac{1}{3+\log 3/\log q}\).
+\item
+  The chain cycles from \(q\) to \(p\) to the primes of \(X\) and then straight back to \(q\). In that case \(\pi_q=1/3\), \(N<q^3/2\), and \[
+   \sigma(p^a)=q,\qquad (q+1)/2=X,\qquad \sigma(X)=p^a.            \tag{1}
+  \]
+\end{itemize}
+
+Section 4 gives a further restriction on (1) via the odd prime divisors of \(X\). Section 5 derives the proposed bound \(q^3<2.00000021 N\) for the Euler prime in all cases. Neither alternative has been eliminated in general.
+
+\subsection*{\color{ink}\sffamily 2. Two simultaneous divisibilities}\label{IV-two-simultaneous-divisibilities}
+
+Set \[
+ k=v_p(q+1),\quad C=\frac{q+1}{2p^k},\quad m=\frac{\sigma(p^a)}q.
+\] Here \(k\le a\), and \(m\) is odd, coprime to \(p\), and coprime to \(q\) since \(q\) has exponent one. Multiplicativity gives \[
+ (q+1)qm\,\sigma(X)=2qp^a X,\qquad
+ p^{a-k}X=Cm\,\sigma(X).
+\] Since \(Cm\) is coprime to \(p\), there is an odd positive integer \(W\) such that \[
+ X=CmW,\qquad \sigma(X)=p^{a-k}W.                              \tag{2}
+\] This retains the product \(Cm\) even if those factors share primes.
+
+Put \(b_i=\log(s_i/i^{a_i})\). We have \[
+ \frac{N}{q^3}=\frac{q+1}{2q}\frac{m^2 W}{p^k}\exp(-b_p).      \tag{3}
+\] For \(k>0\) the factor \(m\) is large. Indeed \[
+ (p-1)m=1+t p^k
+\] for a positive odd \(t\), since \(q\equiv-1\bmod p^k\) and \((p-1)qm=p^{a+1}-1\). Reduction modulo \(p-1\) gives \(t\ge p-2\). For \(p=3\) we even have \(t\ge3\). Otherwise \(2m=3^k+1\) would divide \(3^{a+1}-1\), impossible since \(3\) has order \(2k\) modulo \(3^k+1\) and \(a+1\) is odd. Indeed its order divides \(2k\) and cannot be at most \(k\) by size.
+
+For \(k=1\) we have \(m\equiv-1\bmod p\) and \(m\) odd, so \(m\ge2p-1\). For \(k\ge2\), use \(m>t p^k/(p-1)\). As \(\exp(-b_p)>(p-1)/p\), these give \[
+ \frac{m^2}{p^k}\exp(-b_p)>
+ \begin{cases}
+ (2p-1)^2(p-1)/p^2,& k=1,\\
+ t^2 p^{k-1}/(p-1),& k\ge2.
+ \end{cases}
+\] Both right sides exceed 3 for all odd primes \(p\) under the stated bounds on \(t\). If \(k=0\) and \(m>1\), then \(m\ge3\) and the same strict lower bound follows. Finally, for \(m=1\) we must have \(k=0\), and if \(W>1\) then \(W\ge3\), giving \(W\exp(-b_p)>2\). Hence (3) yields \(N>q^3\) unless \(m=W=1\). When \(m=W=1\) equations (1) follow, and \(p^a<q-1\) gives \(N<q^3/2\).
+
+\subsection*{\color{ink}\sffamily 3. The length of the excursion}\label{IV-the-length-of-the-excursion}
+
+The chain is irreducible. Otherwise a nonempty proper closed set of primes has exact component product \(U\) satisfying \(U\mid\sigma(U)\) by closure under suppliers. This conflicts with \(1<\sigma(U)/U<2\), the upper inequality following by strict growth of abundancy under proper divisibility. Thus the hitting times below have finite mean. A bounded length path to \(q\) exists with positive probability from every state, giving a geometric tail over repeated blocks.
+
+Let \(t_i\) denote expected time to hit \(q\) starting at \(i\), counting time zero. In particular \(t_q=0\), and \(t_i=1+(Pt)_i\) off \(q\). The mean positive return time \(L\) starting at \(q\) is \(1+(Pt)_q\), so \((I-P)t={\bf1}-L{\bf1}_q\). Multiplying by \(\pi\) gives \(L=1/\pi_q\).
+
+Let \(h_i=a_i\log i\). Factoring all divisor sums gives \[
+ (h^\top P)_i=h_i+b_i-(\log2){\bf1}_{i=q},\qquad \sum_i b_i=\log2 .
+\] Multiply the hitting-time equation by \(h^\top\) to get \[
+ L\log q=\log N+\sum_{i\ne q} b_i t_i.                        \tag{4}
+\] Use \(t_i\ge1\) off \(q\) and \(t_p\ge2-P_{pq}=2-k/a\). Combining (3) and (4) gives \[
+ q^{L-3}\ge\frac{m^2 W}{p^k}\exp\!\left(-\frac{k}{a}b_p\right).
+\] The right side is at least 3 outside \(m=W=1\), by Section 2 when \(m>1\), and directly when \(m=1\), \(W>1\). In (1), every prime of \(X\) is supplied in full by \(q\), and all copies of \(p\) are supplied by primes of \(X\). The first return to \(q\) then occurs at step three with certainty.
+
+\subsection*{\color{ink}\sffamily 4. A radical obstruction in the possible equality case}\label{IV-a-radical-obstruction-in-the-possible-equality-case}
+
+In (1) each exact component \(x^d\) of \(X\) satisfies \(\sigma(x^d)=p^{e_x}\) with \(e_x\ge1\). Reducing modulo \(p\) gives \(x^{d+1}\equiv1\bmod p\). Since \(q=\sigma(p^a)\equiv1\bmod p\) we also have \(X\equiv1\bmod p\). Consequently \[
+ X\,\operatorname{rad}(X)\equiv1\bmod p,\qquad
+ \operatorname{rad}(X)\equiv1\bmod p.
+\] If every \(x\) divided \(p-1\), their product would divide \(p-1\), impossible as \(X>1\). For some \(x\) we therefore have \(x\nmid p-1\) but \(x\mid p^{e_x}-1\), so \(e_x>1\).
+
+In fact \textbf{all} \(e_x\) are odd. An even one would make the geometric sum a square. The \href{https://math.colgate.edu/~integers/m34/m34.pdf\#page=4}{square case of Ljunggren's theorem, Lemma 4} with odd length \(d+1>1\) gives \(x=3\), \(d=4\), \(p=11\). Then \(q=1+11+\dots+11^a\equiv1\bmod3\) since \(a\) is even, contradicting \(3\mid(q+1)/2\). In particular \(X\) has an even number of distinct prime factors by \(\sum_x e_x=a\). The exceptional configuration requires at least one odd-base repunit equal to a prime power of odd exponent greater than one, with \(x\nmid p-1\). No conjectural classification of those values is assumed.
+
+\subsection*{\color{ink}\sffamily 5. Bounding the Euler prime in the exceptional case}\label{IV-bounding-the-euler-prime-in-the-exceptional-case}
+
+In (1) we claim \(p>10^7\). Consequently, \textbf{in both cases}, \[
+ q^3< \frac{20\,000\,000}{9\,999\,999}\,N.
+\] Indeed (1) gives \(q^3/N=2(q/p^a)q/(q+1)<2p/(p-1)\). For an Euler exponent greater than one the cubed prime itself is already less than \(N\). This corollary concerns the Euler prime only.
+
+Suppose \(p\le10^7\). For each \(x^d\) as above, \(d+1\) is a prime \(\ell\) dividing \(p-1\). To check this, \(p\) cannot divide \(d+1\), since otherwise the sum of length \(p\) divides \(p^{e_x}\). Reducing that sum modulo \(p\) forces \(x\equiv1\bmod p\), and binomial expansion then gives valuation exactly one, impossible as the sum exceeds \(p\). If \(d+1=uv\) with \(u,v>1\), split the sum as the product of a length-\(u\) sum at \(x\) and a length-\(v\) sum at \(x^u\). Both are divisible by \(p\), so \(x^u\equiv1\bmod p\) and \(p\mid v\), again impossible. The order of \(x\) modulo \(p\) is now \(\ell\), since \(x\equiv1\bmod p\) would force \(p\mid\ell\).
+
+For \(e_x>1\), apply \href{https://journals.msp.org/mscand/article/download/659/658\#page=4}{Bugeaud and Mihăilescu, Lemma 3, p.~180} to the geometric sum. All listed exceptions are absent by odd base, odd length and Section 4. We obtain \(x\ge M=10^6\) and \(\ell\ge29\). Such a factor exists by Section 4, so \(p\ge59\).
+
+For fixed \(\ell\), order these bases by increasing size. Since \(e_x\) is odd, successive bases \(x<y\) have \(e_y\ge e_x+2\). Hence \[
+ y^{\ell-1}>(1-1/M)p^{e_y}>p^{3/2}x^{\ell-1}.
+\] The contribution of this length to the logarithm of \(\sigma(X)/X\) is at most \[
+ \sum_x \frac1{x-1}\le\frac{1}{M-1}\frac1{1-p^{-3/(2(\ell-1))}}
+ \le\frac{1}{M-1}\left(1+\frac{2(\ell-1)}{3\log p}\right).
+\] Here we bounded each logarithm by \(\log(x/(x-1))\) and used \(\exp(u)\ge1+u\). There are at most 24 distinct lengths, since they are prime divisors of \(p-1<2^{24}\). The sum of their \(\ell-1\) is at most their product of \(\ell\)'s, hence at most \((p-1)/2\) since they are all odd. The total contribution for \(e_x>1\) is at most \[
+ \frac{24+(p-1)/(3\log p)}{999999}
+ \le\frac{24+10^7/48}{999999}<\frac14,
+\] using that \(p/\log p\) is increasing here and \(\log(10^7)>16\).
+
+For \(e_x=1\) the elementary loop in \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/15-Circulation/escape/check.py}{check.py} finds no duplicates among the 471 values \(\sigma(x^d)\le10^7\) with \(x\) odd prime and \(d\) positive even. It suffices to start each odd prime \(x\le3162\) at \(s=1+x+x^2\) and iterate \(s\gets x^2s+1+x\) while \(s\le10^7\). Thus at most one such base can contribute to \(X\) for our fixed \(p\), giving a factor less than \(3/2\).
+
+But (1) requires \[
+ \frac{\sigma(X)}X=\frac{2p^a}{q+1}>
+ 2\frac{p-1}{p}\frac{q}{q+1}>\frac{116}{60}
+\] since \(q>p\ge59\). This exceeds \((3/2)\exp(1/4)\), as \(\log(116/90)\ge 2(116-90)/(116+90)>1/4\). This contradiction proves the claim. This section relies on the published explicit lower bounds for solutions of the geometric-sum equation and a finite check. Sections 1--3 use neither.
+
+\subsection*{\color{ink}\sffamily 6. Checks and scope}\label{IV-checks-and-scope}
+
+Run the accompanying \href{https://github.com/jacobalansussman/mathslop/blob/main/papers/odd-perfect-numbers/15-Circulation/escape/check.py}{checker} with Python 3.12. It tests arithmetic identities and inequalities on local divisor-sum examples, and an independent hitting-time calculation on small chains. The local examples need not extend to odd perfect numbers. These checks are finite and the proof is a draft for review. The restriction to Euler exponent one is essential to the unique-supplier argument in this form.
+
+\end{document}

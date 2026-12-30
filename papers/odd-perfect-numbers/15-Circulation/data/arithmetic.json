@@ -1,0 +1,18 @@
+{
+  "actual_sum": 426027470778,
+  "cube_reductions": 1108,
+  "even_perfect": [
+    6,
+    28,
+    496,
+    8128,
+    33550336,
+    8589869056,
+    137438691328
+  ],
+  "formal_cut_checks": 32,
+  "formal_sum": 397171152378,
+  "nonzero_forms": 31019,
+  "selected_lengths": 988,
+  "spoof": 198585576189
+}
