@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Odd perfect numbers with a bounded number of branching primes](05-Harmonic/Ends.md) proves finiteness when boundedly many ordinary primes branch or exceed a fixed exponent. Integer abc removes the exponent restriction.
 - [Transcendence of products along chains of geometric sums](05-Harmonic/Chains.md) proves a transcendence statement for finite products of infinite chains, allowing unbounded exponents and bounded cofactors.
 - [How much of an odd number can lie in small groups of primes?](05-Harmonic/Cuts.md) forces a positive share of the logarithmic weight to pass between bounded groups, with arbitrary Euler exponent, for bounded ordinary exponents in both families.
 - [Powers of a common integer in simultaneous divisor sums](05-Harmonic/Exit.md) bounds simultaneous contributions to the Euler component from bounded groups of ordinary primes, with no cap on the Euler exponent.

@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Odd perfect numbers with a bounded number of branching primes](Ends.md) · Markdown · Finiteness with boundedly many ordinary primes that branch or exceed a fixed exponent. No bound on the Euler exponent or exponents at exceptions. With integer abc only the branching count needs to be bounded.
 - [Transcendence of products along chains of geometric sums](Chains.md) · Markdown · A finite nonempty product of infinite abundancy chains is transcendental, including variable exponents and bounded integer cofactors. The proof uses a return of an algebraic component and a norm estimate.
 - [How much of an odd number can lie in small groups of primes?](Cuts.md) · Markdown · For bounded ordinary exponents, any partition into groups of bounded size must cut a positive share of the logarithmic weight in large odd perfect numbers or restricted odd harmonic numbers. Includes a version for directed reachability and a denominator bound.
 - [Powers of a common integer in simultaneous divisor sums](Exit.md) · Markdown · A height bound for bounded sets in which every prime receives an internal factor. Allows variable powers of the Euler prime. For ordinary exponents 2 or 6, the largest ordinary strongly connected component grows without bound as the Euler prime grows.
