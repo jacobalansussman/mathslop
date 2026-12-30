@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [A subexponential bound for simultaneous divisor sums of given exterior rank](05-Harmonic/Compression.md) strengthens the exterior rank bound under (F) to every fixed multiple of the logarithm of the number of disjoint bounded sets.
 - [A lower bound for the rank between bounded groups of prime powers](05-Harmonic/Packing.md) bounds the rank between bounded groups of ordinary primes from below under (F), allowing unbounded exponents.
 - [When a rank-one exit can have only one source](05-Harmonic/RankOne.md) classifies the large rows in bounded rank-one blocks under (F), including arbitrary exponents. Includes finite checks.
 - [Counting both directions of the divisor-sum equations](05-Harmonic/Balance.md) combines the incoming and outgoing estimates under (F). Includes a necessary condition on the predecessors of large prime bases and restricted examples with coefficients 19 and 21.

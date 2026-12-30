@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [A subexponential bound for simultaneous divisor sums of given exterior rank](Compression.md) · Markdown · Under (F), any growing collection of disjoint bounded sets has exterior rank growing faster than the logarithm of the set count. Includes the rational unit equation argument and a bound on vertex deletions.
 - [A lower bound for the rank between bounded groups of prime powers](Packing.md) · Markdown · Under (F), the exterior valuation rank grows at least logarithmically in the number of disjoint bounded groups, with arbitrary exponents. Includes an unconditional count within one range of sizes.
 - [When a rank-one exit can have only one source](RankOne.md) · Markdown · Under (F), every sufficiently large bounded-size rank-one block with internal predecessors has exactly one exterior source. Its large rows form a chain even with unbounded exponents. Includes an unconditional polynomial lemma and local examples.
 - [Counting both directions of the divisor-sum equations](Balance.md) · Markdown · Under (F) and a small Euler base, a prime power carrying a positive share of the log size must have a bounded odd prime divisor of its base minus one. Combines incoming orders with outgoing trees and accounts for overlap.
