@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [How many primes must the Euler component supply?](05-Harmonic/Supply.md) gives new lower bounds on the primes supplied by the Euler component for square and sixth-power bases under Dirichlet GRH. [Verifier](05-Harmonic/source/Supply-source/verify.mjs)
 - [A spacing bound for prime divisibilities in an odd perfect number](05-Harmonic/Spacing.md) bounds how the exponents and numbers of distinct targets can grow in terms of the integer weights in the graph.
 - [A weight ratio obstruction and the primes supplied entirely by the Euler row](05-Harmonic/Span.md) gives conditional finiteness for square and sixth-power components with bounded ratio of graph weights, assuming Dirichlet GRH. [Verifier](05-Harmonic/source/Span-source/verify.mjs)
 - [Integer weights for square and sixth-power components](05-Harmonic/Four.md) excludes every pattern with all integer weights at most four for the square and sixth-power exponent set.
