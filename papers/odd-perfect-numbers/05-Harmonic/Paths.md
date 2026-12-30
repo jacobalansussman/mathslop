@@ -19,6 +19,8 @@ Write $T(N)=|\{w_p:p\mid N\}|$. A bound on this number allows the values themsel
 
 There is no restriction on the Euler exponent. In particular, if every ordinary exponent is 2 or 6, then $T(N)$ tends to infinity along any sequence with $P\to\infty$. In this last assertion $Y>1000$ follows from [the finite exclusion of small primes](Lengths37.md).
 
+A stronger statement is proved in Section 5. For any fixed number of intervals of the form $[b,Lb]$ with fixed $L$, only finitely many candidates can have their ordinary weights covered by those intervals. The witnesses to failure of such a cover can be found among primes bounded in terms of the number of intervals and $L$. Section 6 gives an explicit size bound under a restriction on the prime factors of the Euler length.
+
 The earlier [bounded-ratio estimate](Powers.md) gives $\log P<7501\max w_p/\min w_p$ under the first two conditions. It also gives a small prime supplied by the Euler row. We use that prime to bound $E$. To pass from bounded $E$ to finiteness we compare **different numbers with the same Euler prime**. An intersection of their ordinary supports forces a common directed path, even when the exponents at its vertices differ. This is the part that deals with a possibly unbounded Euler exponent.
 
 ## 1. The common path lemma
@@ -118,7 +120,56 @@ For ordinary exponents 2 and 6 one may use the constant 6 in place of $A_t$ and 
 
 **Proof of Theorem 1.** The [reciprocal estimate in Theorem 2 of the bounded-ratio argument](Powers.md) gives a prime $p<e^{7500}$ which is 2 modulo 3 and different from 1 modulo 7. It is ineligible in the terminology of Lemma 2, so $E$ supplies it. Lemma 7 bounds $E$ in terms of $t$. There are only finitely many choices for $E$, and Proposition 6 applies to each. $\square$
 
-## 5. What the argument uses
+## 5. Separation already at bounded prime labels
+
+Set $h_p=w_p\log E/w_E$, so $h_p\ge\log p$ and $h_E=\log E$. We continue under the first two hypotheses of Theorem 1, without assuming any bound on the weights or their number.
+
+**Theorem 8.** For each real $H\ge7501$ there is a finite $B(H)>H$ such that, apart from finitely many $N$ in this family, some ordinary prime satisfies
+
+$$
+                      H<h_p\le B(H).
+$$
+
+If $\log E>14He^H$ then one can always take $B(H)=14He^H$ for this case, with no exceptions.
+
+**Proof.** By the small prime supplied from $E$ there is an ordinary $p$ with $h_p<7501$. Suppose first that $\log E>14He^H$. The nonempty set $C=\{p:h_p\le H\}$ excludes $E$. We show that if the interval $(H,14He^H]$ contains no $h_q$ then $C$ is forward closed.
+
+For any $p\in C$, if $n_p>2e^H$, take a chain of divisors of $n_p$ starting at 1 with successive ratios 3 or 7. The first divisor $d>2e^H$ satisfies $d\le14e^H$. A primitive divisor $q$ of $p^d-1$ occurs in $S_{d-1}(p)$ and satisfies $q\ge d+1$. Since $q\le S_{d-1}(p)<p^d/2$, equation (1) gives
+
+$$
+       H<\log q\le h_q
+          < h_p\frac{\log(2q)}{\log p}<d h_p\le14He^H ,
+$$
+
+a contradiction. Thus every $p\in C$ satisfies $a_p<2e^H$. Its row equation gives $h_q\le a_p h_p<2He^H$ at every target, so all its targets belong to $C$ if the specified interval is empty. This contradicts strong connectivity. The target found in the interval is ordinary because $E$ lies above it.
+
+It remains to handle the finitely many possible Euler primes with $\log E\le14He^H$. There is a finite $Z(H)$ such that, apart from finitely many candidates, an ordinary label occurs in $(e^H,Z(H)]$. Otherwise for each increasing integer cutoff we could take a distinct counterexample and pass to a subsequence with constant $E$. Lemma 5 would give infinitely many persistent labels although all persistent ordinary labels would be at most $e^H$.
+
+At each of the finitely many pairs $(E,p)$ now under consideration we have $h_p\le C(E,p)\log E$ by Lemma 4. Taking the maximum of these bounds and $14He^H$ proves Theorem 8. $\square$
+
+**Corollary 9.** For every integer $k\ge1$ and real $L\ge1$ there is a finite $Z(k,L)$ with the following property. Except for finitely many members of the family, there are $k+1$ ordinary primes at most $Z(k,L)$ whose weights, in increasing order, satisfy
+
+$$
+                    w_{p_{i+1}}>Lw_{p_i}\qquad(1\le i\le k).
+$$
+
+In particular there are only finitely many members whose ordinary weights can be covered by $k$ intervals $[b_j,Lb_j]$, even if all the positive endpoints depend on the member. The Euler weight is unrestricted.
+
+**Proof.** Start with the small target from $E$ and $H_1=7501$. Set $H_{i+1}=B(LH_i)$ for $1\le i\le k$. Outside the union of the finitely many exceptional sets take $h_{p_{i+1}}\in(LH_i,H_{i+1}]$. The common normalization preserves ratios. Since $\log p\le h_p$ we may take $Z(k,L)=e^{H_{k+1}}$. No one of the intervals can contain two of these weights. $\square$
+
+## 6. An effective variant
+
+Suppose additionally that every prime factor of the Euler length $n_E$ is at most $D$, with $D\ge7$. Write $f_D(H)=2DHe^H$. For every $H\ge7501$ with $\max_p h_p>H$, there is a weight in normalized units in $(H,f_D(H)]$. Indeed the forward-closure proof in Theorem 8 works also at $E$. Use successive ratios at most $D$. The first divisor $d>2e^H$ is large enough to avoid the primitive divisor exceptions and its primitive prime is odd. The same bound $q\le S_{d-1}(E)<E^d/2$ holds, and (1) holds on Euler arrows.
+
+In particular for $T=T(N)$ we get the explicit bound
+
+$$
+                \log P\le f_D^{\circ(T-1)}(7501).
+$$
+
+The superscript indicates iteration. Begin with one level below 7501. Each time the current upper bound is below the largest level, the interval just proved supplies another strictly larger level. This argument takes at most $T-1$ iterations.
+
+## 7. What the argument uses
 
 The bound on $E$ allows growth of the Euler exponent. The subsequent comparison across different numbers avoids putting any bound on that exponent as an input. The fixed-path argument uses a reference member containing the chosen prime and does not give an explicit upper bound for the largest prime in Theorem 1.
 
