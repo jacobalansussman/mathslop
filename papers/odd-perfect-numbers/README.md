@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Triangular minors after removing one target per divisor sum](05-Harmonic/Residual.md) · Under (F), one free removal per ordinary divisor sum still leaves unbounded rank.
 - [Eleven integer triples controlling a large prime factor](05-Harmonic/Eleven.md) · A finite version of the largest-prime estimate with an explicit conditional specialization of the released integer abc statement.
 - [A quadratic equation for the largest prime factor of an odd perfect number](05-Harmonic/QuadraticCut.md) · Improves the unconditional rate for the largest prime and obtains the exponent $4/13+o(1)$ assuming integer abc.
 - [Shifted primes in different supplier branches](05-Harmonic/Shifted.md) · Conditional gcd separation between supplier branches and an order estimate restricting which exponents can feed them.

@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Triangular minors after removing one target per divisor sum](Residual.md) · Under (F), removing one freely chosen prime from every ordinary divisor sum still leaves arbitrarily large triangular minors along an unbounded family. Includes a local bound with exponential dependence on triangular size and [checks](source/Residual-source/verify.mjs).
 - [Eleven integer triples controlling a large prime factor](Eleven.md) · A finite inequality for the largest prime using at most eleven explicit integer triples. Includes a conditional specialization of the anonymous release and [checks](source/Eleven-source/verify.mjs).
 - [A quadratic equation for the largest prime factor of an odd perfect number](QuadraticCut.md) · An unconditional decay factor for the cube of the largest prime and, assuming integer abc, an upper bound of $N^{4/13+o(1)}$ for the prime. [Checks](source/QuadraticCut-source/verify.py)
 - [Shifted primes in different supplier branches](Shifted.md) · Under (F), polynomial values at different suppliers share negligible weight away from their parent primes. Restricts the source of repeated contributions and gives a bound for single divisor sums. [Checks](source/Shifted-source/verify.mjs)
