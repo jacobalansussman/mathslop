@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [An upper bound from partial products of abundancy](05-Harmonic/Prefixes.md) · With ordinary rational abc, log N is O(2.985^K) for K distinct primes, at every rank.
 - [Quadratic rank beyond the logarithmic threshold](05-Harmonic/Projection.md) · Stronger degree bound under rational higher abc. Also removes the frame assumption from the largest-factor result.
 - [Triangular minors of the divisor-sum matrix](05-Harmonic/Triangular.md) · Conditional rank bounds and a restriction on the largest prime factors of quadratic rows.
 - [A lower bound for the quadratic rank using only one abc inequality](05-Harmonic/Repulsion.md) · A conditional lower bound on the number of independent quadratic characters using one fixed abc inequality.

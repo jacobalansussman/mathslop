@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [An upper bound from partial products of abundancy](Prefixes.md) · Markdown · Assuming ordinary rational abc, log N is O(2.985^K) for K distinct primes, with unrestricted exponents. [Checks](source/Prefixes-source/verify.py)
 - [Quadratic rank beyond the logarithmic threshold](Projection.md) · Markdown · The quadratic degree exceeds k times every fixed power of log k under rational higher abc. A second proof of the gcd bound removes the frame input. [Checks](source/Projection-source/verify.py)
 - [Triangular minors of the divisor-sum matrix](Triangular.md) · Markdown · Triangular minors in every odd characteristic and a sharper lower bound on quadratic rank under higher abc. The last two sections also use (F). [Checks](source/Triangular-source/verify.py)
 - [A lower bound for the quadratic rank using only one abc inequality](Repulsion.md) · Markdown · Recovers the leading rank coefficient under a single abc inequality, using elliptic heights, quadratic units and a projection bound. [Checks](source/Repulsion-source/verify.py)
