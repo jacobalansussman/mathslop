@@ -1,0 +1,482 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.92in,left=0.95in,right=0.95in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Jacob Sussman},pdftitle={Returning divisors of square and fourth powers}]{hyperref}
+\definecolor{ink}{HTML}{182943}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{grayblue}{HTML}{4F6179}
+\definecolor{ice}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} JACOB SUSSMAN\quad{\color{teal}/}\quad NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{grayblue}29 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}NUMBER THEORY\quad $\cdot$\quad PROOF DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.025}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opn}{\mathrm{OPN}}
+\newcommand{\capline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}\capline{#1}\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\iterm}[1]{\par\noindent{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[3]{\par\hangindent=2.65em\noindent\makebox[2.65em][l]{\textsf{\textbf{#1}}}\href{#2}{#3}\par}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ph}{\Phi}
+\newcommand{\tht}{\theta}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\ord}{\operatorname{ord}}
+\phantomsection\pdfbookmark[1]{Main results}{start}
+\capline{01 \quad / \quad UNCONDITIONAL RESULTS}
+{\fontsize{24.88}{28}\selectfont\bfseries\sffamily\color{ink}Returning divisors of square\\[1pt]and fourth powers\par}
+\vspace{5pt}
+{\sffamily\large Jacob Sussman\qquad\color{grayblue}AI-assisted draft for review\par}
+\vspace{8pt}
+An odd perfect number $N$ must pay for every copy of each odd prime with factors of divisor sums at other primes. Among these payments, consider the two directions
+\[
+ q\mid \sigma(p^2)=p^2+p+1=\ph_3(p),\qquad
+ p\mid \sigma(q^4)=q^4+q^3+q^2+q+1=\ph_5(q).
+\]
+Can both occur repeatedly among primes of roughly the same logarithmic size? We give three restrictions. Each is a statement about integers that can be used without assuming perfection.
+
+\result{\strong{Theorem 1.} Fix $0<\delta<1/17$. For every sufficiently large prime $q$, at most two copies of prime factors $p$ of $\ph_5(q)$ satisfy both
+\[
+          q^{1-\delta}\le p\le q^{1+\delta}
+          \quad\text{and}\quad q\mid\ph_3(p).
+\]
+Copies are counted with multiplicity. In particular one can take $\delta=1/18$.}
+
+The proof uses the first two coefficients of $\ph_5(q)$ modulo $q^2$. Three returning factors determine the residue of the fourth factor, which can be composite. The next coefficient forces a quadratic relation for a primitive fifth root. Page 2 gives the argument.
+
+\sub{Two other restrictions}
+Theorem 2 on page 3 treats two distinct suppliers $q,r$ of the same $p$. Even if they are reached only through chains of square divisor sums, short enough chains force $\ph_3(p)=qr$. Thus both must already be direct targets, and every extra factor is excluded.
+
+Theorems 3 and 4 concern cycles of square divisor sums. They use the Eisenstein integers and the four-copy limit on additional factors. A finite saturated component with a short route between any two of its vertices cannot have even one internal return in the regime of Theorem 3. Theorem 4 covers graphs with few short cycles and permits some missing copies. It gives a lower bound on the aggregate size of additional factors.
+
+\strong{Scope.} The arguments leave long or expensive routes and transfers across different components open. They give no general bound on the exponents of $N$ and do not establish nonexistence, finiteness or the restricted Ore conjecture.
+
+\sect{02 \quad / \quad THEOREM 1}{Three returns force a quadratic relation}
+\small
+Suppose three copies $p_1,p_2,p_3$ qualify and put $p=p_1$. Let
+\[
+ C=\ph_3(p)/q,\qquad R=\ph_5(q)/(p_1p_2p_3).
+\]
+The residue $p$ is a primitive cube root modulo $q$. The other root is $-p-1$. Hence for $i=1,2,3$ we can write $p_i=t_i(p)+k_i q$ with $t_i(T)$ either $T$ or $-T-1$, taking $t_1=T$. The residue of $R$ is the inverse of the product of these three roots, so $R=t_4(p)+k_4q$ with $t_4$ one of $1,T,-T-1$. These rules work for repeated primes. Since $R\le 2q^{1+3\delta}$ for large $q$,
+\[
+       |k_i|\ll q^{3\delta},\qquad C\ll q^{1+2\delta}.
+\]
+Let $F=\prod_i t_i$ and $G=\sum_i k_i\prod_{j\ne i}t_j$. At a complex primitive cube root $\omega$ the first three factors multiply to the inverse of the fourth by the same exponent rule. Thus
+\[
+       F(T)=1+\ph_3(T)D(T),\qquad D\in\ZZ[T].
+\]
+Importantly $D(\omega)\ne0$. If $a,b$ count the two nonconstant types of factors, then $F'(\omega)=a\omega^2-b\omega\ne0$, since $a+b\ge3$. Only finitely many $D$ can occur.
+
+\sub{The next coefficient}
+Expanding the product of the four integers modulo $q^2$ gives
+\[
+          1+q\equiv F(p)+qG(p)\pmod{q^2},
+          \qquad D(p)C\equiv1-G(p)\pmod q .
+\]
+In the ring $\ZZ[T]/(\ph_3)$ multiply by the conjugate of $D$, then reduce to degree one. The norm $D_0=D(\omega)D(\omega^2)$ is a bounded positive integer. Evaluating at $p$ modulo $q$ and lifting to integers gives
+\[
+   D_0 C=u p+v+wq,\qquad |u|+|v|\ll q^{3\delta},
+        \quad |w|\ll q^{4\delta}.
+\]
+The bound on $w$ follows by division by $q$ using the preceding bounds on $p,C$.
+
+Multiply by $q$ and reduce modulo $p$. The nonzero polynomial $wT^2+vT-D_0$ and $\ph_5(T)$ have the common root $q$ modulo $p$. Their integer resultant is nonzero by irreducibility of $\ph_5$ over $\QQ$. It is divisible by $p$ and has absolute value $O(q^{16\delta})$, by taking the product at the four complex fifth roots other than 1. This contradicts $p\ge q^{1-\delta}$ for large $q$. \hfill$\square$
+\normalsize
+
+\sect{03 \quad / \quad SQUARE DIVISOR SUMS}{A graph and a measure of distance}
+Use a finite multigraph $G$ with distinct vertex primes $q_v\equiv1\bmod3$ and distinct odd edge primes $p_e\equiv2\bmod3$. An edge $e=vw$ represents
+\[
+                   \ph_3(p_e)=c_e q_v q_w,\qquad c_e\in\ZZ_{>0}.       \tag{1}
+\]
+Loops and parallel edges are allowed. We call $q_u$ a supplier of $e$ if $p_e\mid\ph_5(q_u)$. A return is such a divisibility with $u$ in the component of $e$.
+
+For each edge set
+\[
+       w_e=\log(2c_e)+|\log q_v-\log q_w|.
+\]
+The cost of a route from $e$ to $u$ is $w_e$ plus the sum of the weights on a path from either endpoint to $u$. The least such cost is $\rho(e,u)$, taken as infinite if there is no route. All constants in the next result are absolute.
+
+\result{\strong{Theorem 2.} Suppose distinct vertices $u,z$ supply $e$. Then
+\[
+ \ph_3(p_e)=q_u q_z \quad\text{or}\quad
+     \log p_e\ll \rho(e,u)+\rho(e,z).
+\]
+In the first case $c_e=1$ and the two suppliers are the endpoints of $e$.}
+
+Thus one can use components of unbounded size. What matters for a particular edge is the cost of the two paths. There is no assumption on how many times an additional factor of $c_e$ can occur here.
+
+\sub{Why a quadratic form appears}
+At the $v$ end of $e$ put $p=p_e$ and record
+\[
+       A=q_v,\quad B=2p+1,\quad C=c_e q_w,\qquad 4AC-B^2=3.           \tag{2}
+\]
+The triple is a frame for the positive definite form $A X^2+B XY+C Y^2$. At $v$ any other incident $p'$ is congruent to $p$ or $-p-1$ modulo $q_v$. Consequently the new frame is
+\[
+       (A,\ \epsilon B+2kA,\ C+\epsilon k B+k^2 A),
+              \qquad \epsilon\in\{1,-1\},\quad k\in\ZZ .             \tag{3}
+\]
+Travelling to the other end of the same edge uses
+\[
+                   (A,B,C)\longmapsto(C/c_e,B,c_e A).             \tag{4}
+\]
+Both maps are invertible, linear over $\QQ$ and preserve $4AC-B^2$.
+
+\sect{04 \quad / \quad TRANSPORT}{Small coefficients along an entire path}
+\small
+For a rational vector or matrix let its height be the log of the largest absolute entry after clearing a common positive denominator in lowest terms, including that denominator in the maximum. Constants in $O(\ )$ below do not depend on the path length.
+
+\iterm{Transport bound.} A route of cost $W$ gives a linear change of frame of height $O(W)$, with inverse of height $O(W)$. A vertex label reached by the route has the form
+\[
+                  q=aA+bB+cC,\qquad a,c\ge0,\quad b^2=ac,         \tag{5}
+\]
+with rational coefficients of height $O(W)$. In particular $(a,c)\ne(0,0)$.
+
+Indeed for consecutive edges $e,f$ meeting at $v$, the integer $k$ in (3) satisfies
+\[
+ |k|\le(p_e+p_f+1)/q_v,\qquad p_e/q_v<\sqrt{c_e q_w/q_v}.
+\]
+Thus $\log(2+|k|)\ll w_e+w_f$. Crossing costs $O(w_e)$ in height. In a product of three by three matrices, common denominators multiply and the log numerator bound adds with at most $\log 3$ extra per multiplication. Each edge occurrence is charged a bounded number of times. This also proves the inverse bound. Formula (3) changes the second basis vector to $\epsilon$ times itself plus $k$ times the first. Formula (4) interchanges the basis vectors and rescales them by $1/\sqrt{c_e}$ and $\sqrt{c_e}$. Equivalently, the new form is $1/c_e$ times the old form at $(c_eY,X)$. A positive rational multiple of a value on a rational vector has the property in (5).
+
+\sub{A test for a relation}
+If $p$ is a large prime, $p\mid\ph_5(q)$ and a rational polynomial of bounded degree and coefficient height $o(\log p)$ vanishes at $q$ modulo $p$, then it is divisible by $\ph_5$ over $\QQ$ for sufficiently large $p$. Indeed a nonzero resultant would be divisible by $p$ and have log size $o(\log p)$. A nonzero rational coefficient of that height has both numerator and denominator prime to $p$.
+
+\iterm{Lemma.} Along any sequence with an internal return to $e$ of cost $o(\log p_e)$, no nonzero homogeneous linear relation on the frame of $e$ of height $o(\log p_e)$ can hold for infinitely many terms.
+
+For suppose $rA+sB+tC=0$. Modulo $p=p_e$ one has $B=1$, $AC=1$, hence $rA^2+sA+t=0$. By (5), $q=aA+b+c/A$ for a supplier modulo $p$. Remove all powers of $T$ from $rT^2+sT+t$ and from $T^4\ph_5(aT+b+c/T)$. Their resultant must vanish by the same size argument, since $A$ is a unit. But a common nonzero complex root would express a primitive fifth root in an extension of degree at most two. Constant polynomials cannot give the required modular root either. \hfill$\square$
+\normalsize
+
+\sect{05 \quad / \quad THEOREM 2}{Two suppliers on the same quadratic form}
+\small
+If the asserted bound fails, take a sequence violating the equality with the sum of the two costs $o(\log p)$, $p=p_e\to\infty$. By (5) write the suppliers as
+\[
+ q=aA+bB+cC,\qquad r=uA+vB+wC,\qquad b^2=ac,\quad v^2=uw .
+\]
+All coefficients have height $o(\log p)$. Modulo $p$ both suppliers are primitive fifth roots. Swapping them if needed, $r=q^j$ with $j=1,2$ or $-1$. Also
+\[
+             q-b=aA+c/A,\qquad r-v=uA+w/A\pmod p .
+\]
+If $aw=cu$, the two nonzero pairs $(a,c),(u,w)$ are proportional. This gives a linear relation $r-v=\lambda(q-b)$ modulo $p$. Substitution of $T,T^j$ and multiplication by $T$ if needed gives a polynomial of degree at most two. The test on page 4 forces the zero polynomial. Hence $j=1$, $\lambda=1$, $b=v$, giving $q=r$ as integers, a contradiction.
+
+\sub{The remaining conic}
+Take $aw\ne cu$ and $D=aw+cu>0$. Solving the two equations for $A,1/A$ and multiplying gives
+\[
+ -v^2(q-b)^2+D(q-b)(r-v)-b^2(r-v)^2=(aw-cu)^2\pmod p .
+\]
+Write the left side minus the right side as
+\[
+ -v^2 q^2+Dqr-b^2r^2+E q+F r+G,\quad
+ \begin{cases}
+ E=2v^2b-Dv,\\
+ F=2b^2v-Db,\\
+ G=2b^2v^2+Dbv-D^2 .
+ \end{cases}
+\]
+For $j=1$ the line $r=q$ cannot be contained in this nonsingular conic, an invertible affine image of $XY=1$. For $j=2$ the coefficients of $T^4,T^3$ are $-b^2,D$, so the polynomial cannot be a multiple of $\ph_5$.
+
+For $j=-1$ multiply by $T^2$. The five coefficients $-v^2,E,D+G,F,-b^2$ must all agree. Thus $b^2=v^2$ and $0=E-F=(b-v)(2b^2+D)$, so $b=v$. If $b\ne0$, then $D=2b^2+b$ and $D\ge2b^2$ by the arithmetic-geometric mean, so $b>0$. Substituting in $D+G=-b^2$ gives $3b^2-2b-1=0$, hence $b=1$. But $aw,cu$ would be rational numbers of sum 3 and product 1, impossible.
+
+Therefore $b=v=0$ and $D-D^2=0$, so $D=1$. The two forms are positive multiples of opposite axes with the multipliers having product one. In the original integers $qr=AC=\ph_3(p)$ as claimed. Unique factorization finishes the proof. \hfill$\square$
+\normalsize
+
+\sect{06 \quad / \quad CLOSED WALKS}{A saturated component cannot be small}
+Call primes $d$ dividing the $c_e$ additional primes. In the next two theorems they are distinct from all vertex labels and satisfy
+\[
+                   \sum_e v_d(c_e)\le4\quad\text{for each }d.      \tag{6}
+\]
+All are $1\bmod3$, since $\ph_3(p_e)$ is prime to 3 and its prime divisors admit an element of order three. We count a loop twice in a vertex degree.
+
+\result{\strong{Theorem 3.} Suppose $G$ is connected and 4-regular. Let $D$ be its diameter for shortest paths weighted by $w_e$, and $W=\max_e w_e$. If even one vertex supplies an edge $e$ in $G$, then
+\[
+                           \log p_e\ll D+W .
+\]
+Neither the number of vertices nor the length of a shortest cycle is bounded in advance.}
+
+\sub{Reduction to the identity on frames}
+Were the estimate false we could take a sequence with $D+W=o(\log p_e)$. Start at one end of $e$ and choose a shortest path tree. Fix a reference incidence at each vertex. For each edge, use the tree path to one endpoint, cross the edge and return along the tree. Include the switches needed to start and end in the original frame. This costs $O(D+W)$, including the switch at the root. The resulting linear action fixes the actual triple (2). If the action differs from the identity, a nonzero row of its difference with the identity is a relation ruled out by the lemma on page 4. The height estimate is uniform, so it applies even to a varying offending edge.
+
+Consecutive switches at the same vertex compose to the direct switch, since the signs multiply and the integer $k$ is then uniquely determined. The reverse crossing is the inverse. Hence the tree comparisons imply identity on triples for every closed walk. Equivalently, transport from the root is independent of the chosen path.
+
+\sub{Realizing the form}
+Represent the frame by two planar vectors of squared lengths $A,C$ and dot product $B/2$, of absolute area $\sqrt3/2$. The changes on page 4 act on this ordered pair. A linear change inducing the identity on every symmetric matrix is $I$ or $-I$. Indeed it preserves the two coordinate squares and their mixed term. Thus each closed walk acts by a common sign on the two vectors. The next three pages exclude this for a finite 4-regular graph.
+
+\sect{07 \quad / \quad THEOREM 3}{Angles and integer potentials}
+\small
+Put $\omega=(-1+\sqrt{-3})/2$, $\alpha_e=p_e-\omega$ and
+\[
+                 \theta_e=\arctan\frac{\sqrt3}{2p_e+1}.
+\]
+Thus $\alpha_e$ has argument $-\theta_e$ and norm $\ph_3(p_e)$. At every prime $d$ of this norm fix a naming of the two conjugate factors over $d$ in $\ZZ[\omega]$. Let $s_{d,e}=+1$ or $-1$ according to which divides $\alpha_e$. Only one can divide, since $\alpha_e-\bar\alpha_e=-\sqrt{-3}$. The usual factorization used here follows by Euclidean division in the triangular lattice, and the two roots of $T^2+T+1$ modulo $d$ give the two residue maps of index $d$. Equivalently one may use the two prime ideals.
+
+At a shared prime, equal signs mean equal residues of $p_e$. Opposite signs mean the residues sum to $-1$. These statements hold modulo the full common prime power, since the roots are simple and lift uniquely.
+
+\sub{Orientations}
+The switch (3) changes orientation by $\epsilon=s_{q_v,e}s_{q_v,f}$. Each crossing reverses it. Since a scalar return preserves orientation, propagation from a root gives signs $\tau_v$ such that
+\[
+           \eta_{v,e}:=\tau_v s_{q_v,e}=-\tau_w s_{q_w,e}
+                      \quad(e=vw).
+\]
+In detail, the propagation rule is $\tau_w=-s_{q_v,e}s_{q_w,e}\tau_v$. Its product around a closed walk is exactly the product of the orientation changes. This also rules out loops.
+
+A switch keeps the first vector fixed. During a crossing the first vector turns by $\eta_{v,e}\theta_e$, up to one common sign fixed at the start, since $B>0$ and the area is fixed. For a closed walk the total turn is a multiple of $\pi$. Thus
+\[
+        \prod_{e=vw\ \mathrm{traversed}}
+           (\alpha_e/\bar\alpha_e)^{\eta_{v,e}}=1.                 \tag{7}
+\]
+Parallel edges would give two distinct positive angles smaller than $\pi/2$ whose sum or difference is a multiple of $\pi$. This is impossible. The graph is simple.
+
+\sub{A function for each additional prime}
+Take the valuation at the chosen factor over $d$ in (7). The signed integer increments sum to zero around every closed walk. Integration along paths gives $u_d:V(G)\to\ZZ$ with
+\[
+ u_d(w)-u_d(v)=\eta_{v,e}s_{d,e}\,v_d(c_e),\qquad
+                \sum_{e=vw}|u_d(w)-u_d(v)|\le4.                 \tag{8}
+\]
+Signs multiplying zero can be chosen arbitrarily. Every threshold of $u_d$ defines an edge cut of size at most four.
+\normalsize
+
+\sect{08 \quad / \quad THEOREM 3}{Absorbing the additional factors}
+For a set $S$ of vertices let $\partial S$ be the set of edges having just one end in $S$. Suppose that for every $T\subseteq V(G)$ with $|\partial T|\le4$,
+\[
+                       \min(|S\cap T|,|S\setminus T|)\le1.        \tag{9}
+\]
+This condition concerns cuts of the entire graph. We show that the induced graph on $S$ is a forest. We can suppose $|S|\ge3$ since the graph is simple.
+
+Choose an integer median $m_d$ of $u_d$ on $S$. At most one vertex of $S$ is strictly above it and at most one strictly below it. Indeed any violation would give a threshold cut forbidden by (9), taking a threshold between the median and the next distinct value on the offending side. Put
+\[
+                      Q_v=q_v\prod_d d^{|u_d(v)-m_d|}\quad(v\in S).
+\]
+For any internal edge $e=vw$ the median lies between the endpoint values, so the distances to it add to the absolute difference. Equation (8) therefore gives
+\[
+                        p_e^2+p_e+1=Q_v Q_w.                    \tag{10}
+\]
+
+\sub{The choices of roots agree}
+If $d$ divides $Q_v$ as an additional factor, the differences $u_d(w)-u_d(v)$ on internal edges incident to $v$ have the same strict sign. By (8), $s_{d,e}$ therefore equals $s_{q_v,e}$ times a sign independent of the edge. This remains valid when the same additional prime divides both enlarged endpoints.
+
+The root rule on page 7 and the Chinese remainder theorem now imply that for any two internal edges $e,f$ at $v$,
+\[
+                   p_e\equiv p_f\quad\text{or}\quad
+                   p_e+p_f+1\equiv0 \pmod {Q_v}.
+\]
+At most one such incident label can be smaller than $Q_v$. For two smaller labels the first congruence contradicts distinctness, and the second forces $p_e+p_f=Q_v-1$, impossible modulo 3 since $Q_v\equiv1$ and $p_e,p_f\equiv2$.
+
+\sub{An increasing orientation}
+By (10) and $p_e^2<\ph_3(p_e)<(p_e+1)^2$, one endpoint is strictly larger than $p_e$ and the other is smaller. Equality with $p_e$ is impossible by divisibility. Direct the edge toward the larger endpoint. Indegree is at most one and $Q_v$ strictly increases along every arrow. Any undirected cycle would have a largest endpoint with two incoming edges. This proves the forest assertion.
+
+\sect{09 \quad / \quad THEOREM 3}{Finding a dense set between small cuts}
+In a finite connected simple 4-regular graph each cut has even size, since for a vertex set $U$ its boundary size is $4|U|$ minus twice its number of internal edges.
+
+If a cut of size two exists, choose an inclusion-minimal nonempty side $U$ of such a cut. The complement of $U$ is connected, since each component needs at least two outgoing edges. If no such cut exists, set $U=V(G)$.
+
+Within $U$ choose $S$ inclusion-minimal with
+\[
+                       |S|\ge2,\qquad |\partial S|\le4 .
+\]
+The choice is possible by the definition of $U$. Two vertices have at least six boundary edges in a simple 4-regular graph, so $|S|\ge3$.
+
+\sub{Crossing cuts}
+Suppose some $T$ with $|\partial T|\le4$ splits $S$ into $A=S\cap T$ and $B=S\setminus T$ with $|A|,|B|\ge2$. By minimality and parity, $|\partial A|,|\partial B|\ge6$. Counting edges between the two pieces gives
+\[
+         2e(A,B)=|\partial A|+|\partial B|-|\partial S|\ge8 .
+\]
+All four edges of $\partial T$ must therefore go between $A$ and $B$. Equality holds throughout. In particular $|\partial S|=4$ and each of $A,B$ sends two edges outside $S$.
+
+The sets $T\setminus S$ and $V(G)\setminus(T\cup S)$ are nonempty, with no edges between them, and each has boundary two. If no cut of size two existed, this is already impossible. Otherwise, the connected set $V(G)\setminus U$ lies wholly on one of the two exterior sides. The other is a nonempty proper subset of $U$ with boundary two, contrary to the choice of $U$.
+
+\sub{Contradiction}
+This proves (9). Page 8 bounds the number of internal edges of $S$ by $|S|-1$. But the same number is
+\[
+                   2|S|-\tfrac12|\partial S|\ge 2|S|-2>|S|-1 .
+\]
+Thus identity on triples around all walks is impossible. The reduction on page 6 completes Theorem 3. \hfill$\square$
+
+The role of the returning divisor was to force identity on frames. The next argument replaces this step with a size estimate in the Eisenstein integers. It allows closed walks that reverse orientation.
+
+\sect{10 \quad / \quad AGGREGATE SIZE}{A bound without any return assumption}
+\small
+Continue with (1) and (6), and assume maximum degree four. Write $n=|V(G)|$, $m=|E(G)|$, and $H=\min_e\log p_e$ for a nonempty edge set. Let $b_R$ be the number of vertices on cycles of length at most $R$, including loops and parallel pairs.
+
+\result{\strong{Theorem 4.} There are absolute constants $R\in\ZZ_{>0}$ and $\kappa>0$ such that at least one of the following holds:
+\[
+  2n-m\ge\kappa n,\qquad b_R\ge\kappa n,\qquad
+      \sum_e\log(2c_e)\ge\kappa\,\frac{nH}{\log(2n)} .            \tag{11}
+\]
+In particular, the last bound holds eventually along any sequence with $m=2n-o(n)$ and $b_r=o(n)$ for every fixed $r$.}
+
+There is no restriction on the ratios of neighbouring primes, nor on the graph diameter. We give an existence proof for the constants.
+
+\sub{An integer kernel}
+If (11) fails for all choices of constants, take $R\to\infty$, $\kappa\to0$ and choose counterexamples. Then $n\to\infty$ since any bounded graph with $m\ge n$ has a bounded cycle. We have
+\[
+ \mu=\frac1n\sum_e\log(2c_e),\qquad
+ \xi=\mu\log(2n)/H\to0,\qquad \mu\gg1.
+\]
+We may delete loops and all edges in parallel pairs at a cost of $o(n)$ edges. Keep the original $H,\mu,\xi$. For each remaining edge $e=vw$, let the column of $B_*$ at $e$ have entries $s_{q_v,e},s_{q_w,e}$ at its ends and zero elsewhere. For an integer vector $z\in\ker B_*$ put
+\[
+ Z=\frac{\displaystyle\prod_{z_e>0}\alpha_e^{z_e}
+                         \prod_{z_e<0}\bar\alpha_e^{-z_e}}
+             {\displaystyle\prod_v q_v^{\frac12\sum_{e\ni v}|z_e|}} .
+\]
+The kernel condition says exactly that the two conjugate factors above each $q_v$ occur equally often. Thus each exponent in the denominator is integral, $Z\in\ZZ[\omega]$, and
+\[
+       |Z|^2=\prod_e c_e^{|z_e|},\qquad
+       \arg Z\equiv-\sum_e z_e\theta_e\pmod {2\pi}.
+\]
+If $\sum_e|z_e|\log(2c_e)=o(H)$ then $|\operatorname{Im} Z|\le
+ \exp(o(H))\sum_e |z_e|/p_e=o(1)$. A nonreal Eisenstein integer has imaginary part of absolute value at least $\sqrt3/2$. We conclude that $\sum_e z_e\theta_e=0$ for large indices, since the sum itself tends to zero.
+\normalsize
+
+\sect{11 \quad / \quad THEOREM 4}{Short generators after a small deletion}
+\small
+Delete the edges with $\log(2c_e)>\mu/\sqrt{\xi}$. There are at most $n\sqrt{\xi}$ of them. We next delete $o(n)$ more edges to obtain connected parts of diameter $O(\log(2n)/\xi^{1/4})$ in the unweighted graph.
+
+For this choose a vertex in the remaining graph and grow a ball one step at a time. For $\epsilon=\xi^{1/4}$ stop when the next layer has at most $\epsilon$ times as many vertices as the ball. If this fails for $j$ steps the ball has more than $(1+\epsilon)^j$ vertices, so the radius is $O(\log(2n)/\epsilon)$. The boundary has at most four times as many edges as the next layer has vertices. Remove the ball as a part and repeat on the remaining graph. Summing costs at most $4\epsilon n$ deleted edges. Distances to each centre are realized inside the ball.
+
+\sub{Spanning the kernel}
+In each part choose a breadth-first spanning tree. Change row and column signs of $B_*$ so that each tree column is an ordinary directed incidence column, with one $+1$ and one $-1$. Call a nontree column balanced if its two entries are opposite. Give all other columns two $+1$ entries by column signs. Restore the column signs when returning to vectors in the original coordinates.
+
+Each balanced nontree column produces a kernel vector by adding a signed tree path between its ends. If an unbalanced column exists, fix one. For each other unbalanced column take its difference with the fixed one and cancel the result by two signed tree paths matching the two pairs of ends. These integral vectors span the rational kernel. Indeed any relation has coefficients summing to zero on the unbalanced columns by summing the rows. Subtracting the indicated relations clears all nontree columns, and tree columns are independent by stripping leaves.
+
+Each constructed vector has $\ell^1$ norm $O(1+\log(2n)/\epsilon)$. Consequently its cost in the test on page 10 is at most
+\[
+  O\left(\frac{\mu\log(2n)}{\xi^{3/4}}\right)=O(H\xi^{1/4})=o(H).
+\]
+The estimate is uniform over the generators. The angles therefore annihilate the whole kernel in the remaining graph. For each additional prime $d$, taking the two valuations of the real $Z$ shows that the vector $w_{d,e}=s_{d,e}v_d(c_e)$ also annihilates every generator. Hence
+\[
+                    w_d=B_*^{\,t}u_d,\qquad \sum_e |w_{d,e}|\le4. \tag{12}
+\]
+Potentials $u_d$ can be chosen half-integral. Propagate a root value along the tree. A further edge either gives a consistency check or fixes twice the root value as an integer. In the free case set the root value to zero.
+\normalsize
+
+\sect{12 \quad / \quad THEOREM 4}{A partition using cuts of size at most four}
+We need a graph observation that can be used twice, first for the absolute values of the potentials and then for signed values.
+
+\result{\strong{Partition lemma.} Consider simple graphs on $n$ vertices with maximum degree four, $2n-o(n)$ edges and $b_r=o(n)$ for every fixed $r$. After omitting $o(n)$ vertices one can partition the rest into $o(n)$ sets, each of size at least three, with only $o(n)$ edges between sets. Each set satisfies (9) for cuts in the graph before the omissions.}
+
+Fix $k=5$. Starting with all vertices, split a current part using any cut of the full graph of size at most four whenever each resulting piece has at least $k$ vertices. Continue until this is impossible. If there are $t$ final parts, the number of edges between them is at most $4(t-1)$ by charging each edge at the split which separates its endpoints.
+
+\sub{Counting the small parts}
+Fix $r>k$. Parts of size below $r$ containing a cycle have altogether $o_r(n)$ vertices, since each contains a vertex on a cycle of length at most $r$. Here $o_r$ takes the limit with $r$ fixed. Let $N$ be the number of vertices in the acyclic parts of size below $r$. These contribute at most $N$ internal edges. Thus
+\[
+     t\le N/k+n/r+o_r(n),\qquad
+     2n-o(n)\le N+2(n-N)+4t .
+\]
+It follows that $(1-4/k)N\le 4n/r+o_r(n)$. First take the size limit and then send $r$ to infinity. The two inequalities give $t=o(n)$.
+
+\sub{Removing the vertices near defects}
+Omit all vertices within distance $k$ of an endpoint of a crossing edge, a vertex of degree below four or a vertex on a cycle of length at most $k$. The number omitted is $o(n)$ by the degree bound. Also discard remaining parts of size at most two, which together contain $o(n)$ vertices.
+
+For any cut of size at most four, its smaller side inside an original part has fewer than $k$ vertices. A component of this side containing any retained vertex is a tree of vertices of original degree four with no edge going outside the original part. This follows since all its vertices are within distance $k$ of the retained vertex. For a component of size $j$ all $4j-2(j-1)=2j+2$ exterior edges belong to the cut. Hence it must be a singleton and there is at most one. This proves (9) on every retained set. \hfill$\square$
+
+\sect{13 \quad / \quad THEOREM 4}{Handling reversed orientations}
+\small
+Apply the partition lemma to the remaining graph on page 11. For an additional prime $d$ put $f_d(v)=|u_d(v)|$. Equations (12) give
+\[
+   |f_d(v)-f_d(w)|\le |s_{q_v,e}u_d(v)+s_{q_w,e}u_d(w)|
+                  =|w_{d,e}|\qquad(e=vw).
+\]
+The difference of the absolute values is integral, since $u_d(v)$ and $u_d(w)$ are both integers or both strict half-integers. Thus each threshold of $f_d$ defines a cut of size at most four. On each retained set $S$, at most one vertex lies strictly above a chosen median and at most one strictly below it.
+
+\sub{Two possibilities on each set}
+\iterm{All medians zero.} Each $u_d$ is nonzero on at most one vertex of $S$. On an internal edge $vw$ we have $v_d(c_e)=f_d(v)+f_d(w)$, with integral exponents since the other value is zero whenever one is nonzero. By (12) the choice of root at an additional factor attached to $v$ agrees with the root at $q_v$ up to a sign independent of the edge. Thus multiplying $q_v$ by $\prod_d d^{f_d(v)}$ at nonisolated vertices gives exactly the argument of page 8. The internal graph is a forest.
+
+\iterm{A positive median.} Fix $d$ with such a median. At most one vertex has $u_d(v)=0$. Delete its incident edges, if any, and all internal edges on which the two nonzero contributions to (12) have the same sign. Each latter edge costs at least one from the budget four. This deletes at most eight edges on $S$. The remaining edges are orientable by $\tau_v=\sgn u_d(v)$, since
+\[
+                  \tau_v s_{q_v,e}=-\tau_w s_{q_w,e}.
+\]
+Vertices made isolated may be assigned arbitrary signs.
+
+\sub{One more partition}
+The first kind of set contains $o(n)$ vertices altogether. Its forests lose at least one edge per vertex from the upper bound of two edges per vertex, while all crossing edges and edges incident to omitted vertices number $o(n)$. Discard these forests and the crossing edges. The deletions in the second case cost only $o(n)$ edges since there are $o(n)$ sets. We retain $2n-o(n)$ edges and may keep unused vertices as isolates.
+
+On this new graph put $U_d(v)=\tau_v u_d(v)$. Along each remaining edge (12) is a difference equation with $\eta_{v,e}=\tau_v s_{q_v,e}$, giving (8) up to sign. Subtract a constant on each connected component to make the potentials integral. Their total variations remain at most four. Apply the partition lemma again, now using the thresholds of the $U_d$ themselves. Page 8 makes every retained part a forest. This gives at most $n+o(n)$ edges in total, a contradiction proving Theorem 4. \hfill$\square$
+\normalsize
+
+\sect{14 \quad / \quad VARYING PRIME SIZES}{An estimate without a common scale}
+\small
+There are two costs in a graph with few short cycles. Long paths make the estimate on page 11 weaker, but additional factors cannot be used many times. Put
+\[
+     t_v=\sqrt{\log q_v},\qquad \ell_e=\log(2c_e),\qquad
+     \mathcal B=\{v:v\text{ lies on a cycle of length at most }R\}
+\]
+with $R$ from Theorem 4.
+
+\result{\strong{Corollary 5.} In every graph of maximum degree four satisfying (1) and (6), with additional primes disjoint from vertex labels,
+\[
+  \sum_v t_v \ \ll\
+  \sum_{e=vw}\bigl(\ell_e+|t_v-t_w|\bigr)
+  +\sum_v (4-\deg v)t_v+\sum_{v\in\mathcal B}t_v .              \tag{13}
+\]
+The implied constant is absolute.}
+
+\iterm{A single interval.} First suppose all $t_v$ are in $[T,2T)$, $T\ge1/2$. An edgeless interval is covered by degree defects. The first two alternatives of (11) directly pay for $nT$ from degree defects or short cycles. Take $\kappa\le1/4$ by decreasing it if needed. Otherwise $m\ge7n/4$.
+
+Edges with $c_e=1$ form a forest by the increasing orientation on page 8 with $Q_v=q_v$. The argument excludes a loop, and parallel such edges are impossible by strict increase of $\ph_3$ in its positive input. Thus at least $3n/4$ edges have $c_e>1$. By (6) at least $3n/16$ distinct primes occur. The factorial lower bound for their product gives
+\[
+          \sum_e\ell_e\gg n\log(2n).
+\]
+Here and below the $\log2$ term covers bounded sizes. Also $H\ge T^2-\log 2$ by (1) and $p_e+1\le 2p_e$. For $T\ge2$ the last alternative in (11) now gives $\sum_e\ell_e\gg nT^2/\log(2n)$. Taking the geometric mean proves the interval estimate. For smaller $T$ the first bound suffices.
+
+\iterm{Summing intervals.} Partition the vertices according to $2^{j+s}\le t_v<2^{j+1+s}$ with $s$ uniform on $[0,1)$ and $j\in\ZZ$. Apply the interval estimate to the induced graphs. No new cycles occur. A crossing edge with $x=t_v\le y=t_w$ adds $x+y$ to the degree cost. The probability of crossing is $\min(1,\log_2(y/x))$. For $y\ge2x$ we have $x+y\le3(y-x)$, and otherwise $\log_2(y/x)\le(y-x)/(x\log 2)$. The expected extra cost is therefore $O(y-x)$. Taking expectations proves (13). \hfill$\square$
+\normalsize
+
+\sect{15 \quad / \quad OUTSIDE THE COMPONENT}{Two vertices cannot share a large factor}
+The same argument as Theorem 3 gives a restriction at targets that do not appear as edges of the graph. The exclusion is for a single common prime divisor, with no assumption on its multiplicity.
+
+\result{\strong{Corollary 6.} In the setting of Theorem 3, if $q,r$ are distinct vertex labels, every prime $\ell$ dividing both $\ph_5(q)$ and $\ph_5(r)$ satisfies
+\[
+                            \log\ell\ll D+W.
+\]}
+
+Suppose otherwise and take a sequence with $D+W=o(\log\ell)$. Fix a starting incidence and transport along a shortest path tree. The argument of pages 7--9 excludes identity on frames around all closed walks independently of the existence of a supplier. Hence at least one tree comparison of page 6 gives a nonzero homogeneous linear relation on the starting triple with coefficient height $O(D+W)$.
+
+Each of $q,r$ is a rational linear form on the triple with coefficients of the same height bound. Restricted to the plane of the relation these forms are independent. Otherwise linear elimination gives $q/r$ of height $O(D+W)$. But $q,r$ are distinct primes and each of $\ph_5(q),\ph_5(r)$ is at least $\ell$, a contradiction.
+
+\sub{A binary quadratic relation}
+Solve for the frame entries as linear forms in $q,r$ and substitute in (2). For rational $a,b,c$ of height $o(\log\ell)$ this gives the exact identity
+\[
+                        a q^2+bqr+c r^2=3.
+\]
+For sufficiently large $\ell$, $q,r$ are primitive fifth roots modulo $\ell$. After swapping if necessary take $r=q^j$ modulo $\ell$ with $j=1,2$ or $-1$.
+
+For $j=1,2$ the polynomial $aT^2+bT^{1+j}+cT^{2j}-3$ has degree at most four, a nonzero constant term and no linear term. It cannot be divisible by $\ph_5$. For $j=-1$, after multiplying by $T^2$ we obtain $aT^4+(b-3)T^2+c$. The only possible multiple of $\ph_5$ is the zero polynomial. This gives $qr=1$ in the integers, again impossible. The test on page 4 completes the proof. \hfill$\square$
+
+The proof also applies within any finite connected part where a nonidentity action on triples can be exhibited along a short closed walk. In that version the cost is the combined weight of the walk and routes from it to the two vertices.
+
+\sect{16 \quad / \quad APPLICATION}{What a perfect number would have to do}
+\small
+Suppose that $\sigma(N)=2N$ with $N$ odd. For every odd prime $t$,
+\[
+          \sum_{p^a\parallel N} v_t(\sigma(p^a))=v_t(N).           \tag{14}
+\]
+This is the only global perfect-number identity used to apply the results above. No distribution of the prime factors is presumed.
+
+\sub{Constructing the graph}
+Select fourth-power bases $q$ with $q^4\parallel N$ and $q\equiv1\bmod3$. For a prime $p$ with $p^2\parallel N$ and $p\equiv2\bmod3$, select two copies from $\ph_3(p)$ among those bases as the endpoints of its edge. Use the row at most once. For (6) retain only edges where the remaining factors lie outside the selected bases and their exponents in $N$ are at most four. The fourth-power column budget in (14) gives maximum degree four and the other column budgets give (6). A 4-regular component has used all four incoming copies at every vertex.
+
+\iterm{A local consequence.} If four prime factors of $\ph_5(q)$ with multiplicity lie in the interval of Theorem 1, at least two of them must fail to return directly to $q$ for large $q$. This applies even if $\ph_5(q)$ has further factors. If a displayed square receives both copies from distinct vertices along routes of cost $o(\log p)$, Theorem 2 forces its entire output back to precisely those two vertices. These square edges form a forest, as on page 14.
+
+\iterm{A consequence for a saturated component.} In a sequence of such components with $D+W=o(\min_e\log p_e)$ no displayed square can receive even one copy from the component for sufficiently large indices. Moreover, no external prime of comparable log size can receive copies from two distinct vertices in the component, by Corollary 6. This still permits repeated payments from a single outside row or payments from separate components.
+
+\sub{What remains}
+Even in the case of ordinary exponents two and four, (14) has not been shown to force the forbidden configuration. Components may exchange factors over long distances or supply primes in other components. The bound (13) is on a square-root scale and can be small compared with $\sum_v\log q_v$. An arbitrary odd perfect number could also have larger exponents. No conclusion here rules out all those possibilities.
+
+\iterm{Verification scope.} The accompanying Python checks exercise finite algebraic identities, transport, signed kernels and graph estimates. The arguments are mathematical proofs proposed for review. They have not undergone formal verification or peer review. No claim of priority is made.
+\normalsize
+\end{document}

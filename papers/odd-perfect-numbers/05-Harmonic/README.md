@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Returning divisors of square and fourth powers](Angles.pdf) · PDF · 29 December 2026. A congruence modulo the square of a prime limits simultaneous returns. A quadratic form and the Eisenstein integers control cycles of square divisor sums. The results are unconditional and partial. [Source and finite checks](source/Angles-source/)
 - [Concentration in divisor sums of odd integers](Transfers.pdf) · PDF · 29 December 2026. Assuming truncated Vojta, the combined log contribution of all Fermat primes vanishes as a fraction of log size along any sequence of odd perfect numbers tending to infinity. See also the joint prime-power bound and the separation of two divisibility paths. [Source and finite checks](source/Transfers-source/)
 - [A denominator bound with arbitrary exponents](Denominator.pdf) · PDF · 29 December 2026. Assuming truncated Vojta, a positive fraction of log size must remain on branching prime powers after any fixed number are omitted, in any unbounded sequence of odd perfect numbers or odd harmonic numbers with divisor count twice an odd number. [Source and finite checks](source/Denominator-source/)
 - [Branching and the size of prime components](Branching.pdf) · PDF · 29 December 2026. Under truncated Vojta, pages 2–12 bound the size of sets with few branching vertices using output to other primes. Pages 13–20 treat ordinary cycles of arbitrary length. [Source and finite checks](source/Branching-source/)
@@ -65,3 +66,4 @@ Each ZIP keeps the original working layout, including the data and logs used by 
 - [Branching-source.zip](Branching-source.zip) · [Browse source](source/Branching-source/)
 - [Denominator-source.zip](Denominator-source.zip) · [Browse source](source/Denominator-source/)
 - [Transfers-source.zip](Transfers-source.zip) · [Browse source](source/Transfers-source/)
+- [Angles-source.zip](Angles-source.zip) · [Browse source](source/Angles-source/)

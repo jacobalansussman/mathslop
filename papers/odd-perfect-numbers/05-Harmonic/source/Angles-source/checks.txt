@@ -1,0 +1,7 @@
+Cubic orientations, nonzero norms [3, 4, 4, 4]
+Second-order modular lifts 6400
+Frame switches with three crossings each 7092
+Two-supplier conic substitutions 1536
+Signed Eisenstein quotients 128
+Cut selection, labelled graphs by order 5 to 8 [1, 15, 465, 19355]
+Finite checks passed
