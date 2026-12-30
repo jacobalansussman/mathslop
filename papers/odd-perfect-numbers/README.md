@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [How much weight must a sparse set of primes send outside?](05-Harmonic/VisitBounds.md) connects two-step counting with the feedback test for odd squares. Separates an unconditional estimate for stationary cuts from conditional restrictions on sparse sets.
 - [Two consecutive divisor sums force a drop in prime size](05-Harmonic/Descent.md) proves two inequalities for the cost of keeping one copy per supplying pair. A conditional corollary addresses the log radical without a largest-prime restriction.
 - [When stationary visits concentrate, which odd squares must appear?](19-Feedback/Feedback.pdf) · An inequality for nested cuts, a conditional comparison of size and visits, and [constraints on dispersed suppliers](19-Feedback/Dispersion.pdf). [Drafts and tests](19-Feedback/)
 - [Prime powers at moving sets of targets](05-Harmonic/MovingPlaces.md) bounds how much of the log size can lie on a growing list of prime powers under explicit size conditions. Separates unconditional arguments from extensions using integer $abc$.
