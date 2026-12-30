@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [A quadratic equation for the largest prime factor of an odd perfect number](05-Harmonic/QuadraticCut.md) · Improves the unconditional rate for the largest prime and obtains the exponent $4/13+o(1)$ assuming integer abc.
 - [Shifted primes in different supplier branches](05-Harmonic/Shifted.md) · Conditional gcd separation between supplier branches and an order estimate restricting which exponents can feed them.
 - [Prime factors after deleting divisor sums](15-Circulation/Prime-factors.pdf) · A proposed unbounded number of surviving recipients after any fixed number of deletions, implying $P^3=o(N)$ for the largest prime along any unbounded family. [Circulation, certificates and checks](15-Circulation/)
 - [Disjoint trees of suppliers near the largest prime](05-Harmonic/Predecessors.md) · Conditional disjointness of supplier trees and an asymptotic one-third bound on repeated contributions near the largest prime, allowing unbounded exponents.

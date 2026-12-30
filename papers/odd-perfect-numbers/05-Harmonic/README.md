@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [A quadratic equation for the largest prime factor of an odd perfect number](QuadraticCut.md) · An unconditional decay factor for the cube of the largest prime and, assuming integer abc, an upper bound of $N^{4/13+o(1)}$ for the prime. [Checks](source/QuadraticCut-source/verify.py)
 - [Shifted primes in different supplier branches](Shifted.md) · Under (F), polynomial values at different suppliers share negligible weight away from their parent primes. Restricts the source of repeated contributions and gives a bound for single divisor sums. [Checks](source/Shifted-source/verify.mjs)
 - [Disjoint trees of suppliers near the largest prime](Predecessors.md) · Under (F), backwards branches from primes with minimal output radical cannot merge at fixed depth on the scale of the largest prime. A three-way count bounds repeated contributions near that prime. [Checks](source/Predecessors-source/verify.mjs)
 - [Distinct suppliers of a large maximal prime](Strict.md) · Under (F), a fixed positive log share at the largest prime forces distinct suppliers. Includes weighted restrictions for prime power lengths and odd lengths divisible by three. [Checks](source/Strict-source/verify.mjs)
