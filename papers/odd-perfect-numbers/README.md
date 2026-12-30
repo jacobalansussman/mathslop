@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Prime factors of the exponent lengths in an odd perfect number](05-Harmonic/Blocks.md) bounds the reciprocal sum from exponents with small prime divisors of their lengths, with no exponent restrictions.
 - [Size of the Euler component and separation of its integer weights](05-Harmonic/Grid.md) gives size and weight bounds without a zero conjecture for ordinary exponents 2 and 6. Every candidate exceeds 10^257600. [Verifier](05-Harmonic/source/Grid-source/verify.mjs)
 - [Common paths and finiteness for a bounded number of graph weights](05-Harmonic/Paths.md) gives finiteness even for ordinary weights covered by a fixed number of intervals of fixed multiplicative width when the least prime exceeds 1000 and ordinary lengths are supported on 3 and 7.
 - [Small prime divisors and a forced factor of the sum at 7](05-Harmonic/Seven.md) removes the least-prime assumption for finiteness at weight ratios up to 21.87 when ordinary lengths have only prime factors 3 and 7. [Verifier](05-Harmonic/source/Seven-source/verify.mjs)
