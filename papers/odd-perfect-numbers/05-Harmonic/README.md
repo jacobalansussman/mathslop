@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [A sieve with delayed reciprocal sums for odd perfect numbers](Delayed.md) · Markdown · Under Dirichlet GRH with least prime above 1000 and ordinary lengths supported on 3 and 7, more than 120 million Euler targets are required with arbitrary exponents. Includes an estimate for exceptional lengths. [Checks](source/Delayed-source/verify.mjs)
 - [A finite zero calculation and the weight ratio in an odd perfect number](Finite.md) · Markdown · A finite verification of zeros suffices for the weight ratio bound of two and for finiteness at bounded ratio with square and sixth-power bases. Includes a growth estimate for other lengths. [Checks](source/Finite-source/verify.mjs)
 - [How many primes must the Euler component supply?](Supply.md) · Markdown · Under Dirichlet GRH, in the square and sixth-power case, more than 2 billion primes above 12 billion receive every copy from the Euler component. They occupy more than 500 million distinct graph weights. [Checks](source/Supply-source/verify.mjs)
 - [A spacing bound for prime divisibilities in an odd perfect number](Spacing.md) · Markdown · Integrating the cut identity bounds the third moment of exponents when few weights occur. Under integer abc the logarithm of the number is at most the largest prime to the power 1 + o(1) when the number of weights grows subpolynomially.

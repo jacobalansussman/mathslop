@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [A sieve with delayed reciprocal sums for odd perfect numbers](05-Harmonic/Delayed.md) uses delayed reciprocal sums under Dirichlet GRH to remove the exponent cap for lengths supported on 3 and 7 when the least prime exceeds 1000. [Verifier](05-Harmonic/source/Delayed-source/verify.mjs)
 - [A finite zero calculation and the weight ratio in an odd perfect number](05-Harmonic/Finite.md) derives a weight ratio bound of two and finiteness for bounded ratios in the square and sixth-power case using published finite zero calculations. [Verifier](05-Harmonic/source/Finite-source/verify.mjs)
 - [How many primes must the Euler component supply?](05-Harmonic/Supply.md) gives new lower bounds on the primes supplied by the Euler component for square and sixth-power bases under Dirichlet GRH. [Verifier](05-Harmonic/source/Supply-source/verify.mjs)
 - [A spacing bound for prime divisibilities in an odd perfect number](05-Harmonic/Spacing.md) bounds how the exponents and numbers of distinct targets can grow in terms of the integer weights in the graph.
