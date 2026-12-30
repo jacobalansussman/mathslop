@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [When stationary visits concentrate, which odd squares must appear?](19-Feedback/Feedback.pdf) · An inequality for nested cuts, a conditional comparison of size and visits, and [constraints on dispersed suppliers](19-Feedback/Dispersion.pdf). [Drafts and tests](19-Feedback/)
 - [Prime powers at moving sets of targets](05-Harmonic/MovingPlaces.md) bounds how much of the log size can lie on a growing list of prime powers under explicit size conditions. Separates unconditional arguments from extensions using integer $abc$.
 - [How many large prime factors survive arbitrary deletions?](05-Harmonic/RadicalGrowth.md) gives a lower bound for the product of the distinct primes even after removing a growing number of them. Counts primes above moving thresholds.
 - [Short returns to an arbitrary prime](18-Short-Returns/Returns.pdf) · A uniform restriction on mixed return times, a collision bound and arithmetic constraints on dispersed suppliers. [Stationarity and escape](18-Short-Returns/Escape.pdf) · [Drafts and tests](18-Short-Returns/)
