@@ -50,7 +50,9 @@ function verify(limit=1155) {
     check(d>0);
     if (d%(p-1)) return false;
     const b=d/(p-1), h=[1];
-    for(let j=1;j<=n;j++) {
+    // Both g h and h(z^p) have degree at most p*b. Earlier rejection suffices.
+    const stop=Math.min(n,p*b);
+    for(let j=1;j<=stop;j++) {
       let x=j%p ? 0:h[j/p];
       let left=Math.max(1,j-b), u=0, v=0;
       for(let i=left;i<=j;i++) {

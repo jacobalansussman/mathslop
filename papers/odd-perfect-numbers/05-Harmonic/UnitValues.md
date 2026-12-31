@@ -156,3 +156,20 @@ The second factor tends to infinity since $\varphi(eP)\log(r^{w/P})=(1-1/P)\varp
 Otherwise every prime of $w$ divides $e$, and $v_L(w)\to\infty$ for some prime $L\mid e$ on the filter. For each prime $d\mid Q$, the order of $r^w$ modulo $d$ is $e/d^{v_d(e)}$, which cannot have any $L$-part since $d$ is fixed. Thus $d=L$. If $Q>1$, $L$ is odd since $Q$ is odd, and $m/L\mid L-1$ by the order calculation. This makes $L$ the largest prime of $m$. Write $e=L^i e'$ with $L\nmid e'$. The factor $\Phi_e(y)$ divides $(y^{e'L^i}-1)/(y^{e'L^{i-1}}-1)$. At $y=r^w$, the power $y^{e'L^{i-1}}$ is 1 modulo $L$, so this geometric sum has valuation one by binomial expansion for odd $L$. Therefore $Q=L$, giving case 2.
 
 **Scope.** [LargeFactor](LargeFactor.md) excludes certain conductors completely. The present argument applies to every nonsplit conductor, including those outside that recursion, but still permits the shifted label. Even if the inputs hold, there is no general contradiction here to several distinct primes lying in (4). The case of a largest prime with only bounded-exponent suppliers and the case with no prime of size $N^\epsilon$ both remain open.
+
+## 7. Why the short interval does not contradict the single-gap bound
+
+In Section 5 let $d$ be the order of $\sigma \xi^k$ at a primitive $m$-th root $\xi$, and put $L=\deg R$. Here $d\ge3$ since $0<k<m$ and $m$ is odd. In the polynomial construction $d$ is the order of $x$ modulo $q$. Thus $q\mid\Phi_d(x-q)$, the cyclotomic version of the single-pair estimate in [Gaps](Gaps.md). With $d$ fixed this requires $q-x\gg q^{1/\varphi(d)}$. One might hope to contradict this using (4). But the exponents always satisfy
+$$
+             \frac1{\varphi(d)}<\frac Lt<1,\qquad
+                          q-x\asymp q^{L/t}                              \tag{5}
+$$
+along the fixed polynomial family. The single-pair estimate has room to spare.
+
+Indeed $\Phi_m$ divides $\Phi_d(\sigma R)$ over $\mathbb Q$. In particular $L>0$ and $\varphi(d)L\ge t$. If equality held, all roots of $\sigma R(z)-\zeta$ for a primitive $d$-th root $\zeta$ would have modulus one. The polynomial would be proportional to its conjugate reversal with a nonreal multiplier, since its leading coefficient is real and constant coefficient nonreal. Every intermediate coefficient is real, hence must vanish. Thus $R(z)=a z^L+c$ for integers $a\ne0,c$. If $c=0$, evaluating at $\xi$ and $\xi^{-1}$ forces $m\mid k-L$, impossible. Otherwise $|a\xi^L+c|=1$ fixes the real part of $\xi^L$ as $\xi$ varies. The powers $\xi^L$ run over all primitive roots of their order $m/\gcd(m,L)$ by reduction of units. There are at most two such points, so their odd order greater than one must be three. Now $3\mid m$ and $L\ge m/3$, giving $\varphi(d)L\ge 2m/3>t$ since $m$ is squarefree with another prime factor. This proves strictness. The size assertion follows from $q\asymp |V|^t$ and $q-x=|R(V)|$.
+
+This addresses only the lower bound from one difference. It says nothing about whether many simultaneous difference equations and all their other divisibility constraints are compatible.
+
+**Check of the degree inequality.** The [finite check](source/UnitValues-source/gaps.mjs) uses the cyclotomic and remainder recurrences from [Conductor](Conductor.md). For squarefree $m$, $\varphi(d)$ is the product of $p-1$ over primes $p\mid m$ not dividing $k$ for either sign. The V8 run checked all 41,478 positions $t<k<m$ for the 278 odd squarefree composites through 1155. The minimum of $\varphi(d)L/t$ was $766/764$ at $m=1149$, $k=766$. This checks the degree inequality alone, including conductors excluded on other grounds. Run `node gaps.mjs` with no external dependencies.
+
+In fact the ratio can approach one in the polynomial problem even with three prime factors. Take $m=3w$ where $w$ is the product of two distinct primes greater than three both tending to infinity, and $k=2w$. Then $t=2\varphi(w)>w$ eventually, and $R=-1-z^w$ by evaluating at primitive roots. Thus $\varphi(d)L/t=w/\varphi(w)\to1$. This example makes no claim of satisfying the positivity, prime-value or divisibility hypotheses of Section 5.
