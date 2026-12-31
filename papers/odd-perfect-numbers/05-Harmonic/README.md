@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Two simultaneous suppliers exclude a unit cofactor](UnitCofactor.md) Under the frame and path hypotheses, counting the suppliers in the next generation excludes the entire Q = 1 nonsplit case for a large largest prime with a growing supplier. [Finite checks](source/UnitCofactor-source/verify.mjs).
 - [A unit obstruction and a short interval for the other suppliers](UnitValues.md) The unit-value argument rules out unshifted labels for every nonsplit conductor. Conditional short interval for every additional supplier and three possibilities for the bounded cofactor.
 - [Removing a large prime factor from the conductor tests](LargeFactor.md) If P exceeds 200 times the totient of n, a pass at nP descends to n. [Checker](source/LargeFactor-source/verify.mjs) for the enlarged starting tests. Application to large targets is conditional.
 - [Two polynomial tests at a squarefree conductor](Conductor.md) Under (F) and the polynomial path inputs, two integer polynomial tests apply at every nonsplit squarefree conductor for the largest target. [Exact checker](source/Conductor-source/verify.mjs) excludes all such conductors through 1155 in combination with the preceding notes.

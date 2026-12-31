@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Two simultaneous suppliers exclude a unit cofactor](05-Harmonic/UnitCofactor.md) Conditional exclusion of the unit cofactor in the nonsplit construction, using two suppliers together. The nonunit cases, split construction and other size distributions remain open.
 - [A unit obstruction and a short interval for the other suppliers](05-Harmonic/UnitValues.md) A unit-value obstruction for radical extensions. Under the path assumptions all additional suppliers in the nonsplit large-target case have to lie close to the largest prime.
 - [Removing a large prime factor from the conductor tests](05-Harmonic/LargeFactor.md) Unconditional polynomial descent at sufficiently separated prime factors. Excludes infinite families of auxiliary orders in the conditional nonsplit argument.
 - [Two polynomial tests at a squarefree conductor](05-Harmonic/Conductor.md) Conditional on (F) and the path inputs. Two polynomial tests for nonsplit conductors and finite exclusion through 1155. The split case and larger conductors remain open.
