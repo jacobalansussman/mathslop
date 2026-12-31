@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Excluding the signed shift at the square-root scale](05-Harmonic/SquareRootShift.md) The signed square-root scale is excluded. Conditionally all direct suppliers of the largest prime have bounded exponent when that prime is repeated and at least a fixed power of the integer.
 - [A single remaining scale for the signed cyclotomic shift](05-Harmonic/SignedScale.md) The remaining signed construction in the conditional large-prime setting must have squarefree order parameter and no extra odd powering.
 - [Excluding the nonsplit cyclotomic shift at bases at least seven](05-Harmonic/NoOrdinaryShift.md) Rules out the nonsplit cyclotomic signs for bases at least seven. The application to the large-prime model remains conditional and leaves the signed case.
 - [Transfers between primes supplying the same fixed prime](05-Harmonic/ReturnsAtOne.md) A two-variable Subspace Theorem bound controls transfers to comparable primes, with no limit on the number of rows. Includes a lower bound on the capped discrepancy when the only exit is a fixed prime.

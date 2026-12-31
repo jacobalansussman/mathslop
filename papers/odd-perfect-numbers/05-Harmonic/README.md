@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [Excluding the signed shift at the square-root scale](SquareRootShift.md) Excludes the remaining signed polynomial sign conditions with even exponent. Conditional consequence for all direct suppliers of a large repeated largest prime. [Checks](source/SquareRootShift-source/verify.mjs).
 - [A single remaining scale for the signed cyclotomic shift](SignedScale.md) The signed grid requires a different fourth moment estimate at each end. Only the square-root scale remains under the hypotheses of SplitOne and NoOrdinaryShift. [Checks](source/SignedScale-source/verify.mjs).
 - [Excluding the nonsplit cyclotomic shift at bases at least seven](NoOrdinaryShift.md) An explicit fourth moment estimate and comparison with a Poisson process exclude the nonsplit signs for bases at least seven. Under the earlier path assumptions only the signed case survives for a growing supplier at a largest prime of fixed positive log share and exponent above one. [Checks](source/NoOrdinaryShift-source/verify.mjs).
 - [Transfers between primes supplying the same fixed prime](ReturnsAtOne.md) A classical Subspace Theorem estimate for two divisors gives a bound for arbitrary group size. Repeated descent rules out a power saving in the capped discrepancy for a single exit. Section 5 uses an additional radical bound. [Checks](source/ReturnsAtOne-source/verify.mjs).
