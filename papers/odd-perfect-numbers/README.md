@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Removing a large prime factor from the conductor tests](05-Harmonic/LargeFactor.md) Unconditional polynomial descent at sufficiently separated prime factors. Excludes infinite families of auxiliary orders in the conditional nonsplit argument.
 - [Two polynomial tests at a squarefree conductor](05-Harmonic/Conductor.md) Conditional on (F) and the path inputs. Two polynomial tests for nonsplit conductors and finite exclusion through 1155. The split case and larger conductors remain open.
 - [Squarefree orders for the other suppliers of a large prime](05-Harmonic/Offsets.md) Under (F) and the polynomial path inputs, a largest prime receiving a growing row admits only squarefree orders for its other suppliers. Includes the split case.
 - [Two odd primes in the order of a large target](05-Harmonic/TwoOrders.md) Under the same conditional inputs as OrderTransfer, the order for a large largest target requires three distinct odd primes unless a specific split case occurs.
