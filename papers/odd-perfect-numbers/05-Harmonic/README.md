@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [A size bound for the cyclotomic cofactor](CofactorSize.md) A volume argument and a harmonic estimate force at least 21 distinct odd prime factors of the auxiliary order in one nonunit cofactor case, conditionally on the path construction. [Integer checker](source/CofactorSize-source/verify.mjs).
 - [Two simultaneous suppliers exclude a unit cofactor](UnitCofactor.md) Under the frame and path hypotheses, counting the suppliers in the next generation excludes the entire Q = 1 nonsplit case for a large largest prime with a growing supplier. [Finite checks](source/UnitCofactor-source/verify.mjs).
 - [A unit obstruction and a short interval for the other suppliers](UnitValues.md) The unit-value argument rules out unshifted labels for every nonsplit conductor. Conditional short interval for every additional supplier and three possibilities for the bounded cofactor.
 - [Removing a large prime factor from the conductor tests](LargeFactor.md) If P exceeds 200 times the totient of n, a pass at nP descends to n. [Checker](source/LargeFactor-source/verify.mjs) for the enlarged starting tests. Application to large targets is conditional.
