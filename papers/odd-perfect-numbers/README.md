@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [All ancestors of the largest prime after deleting one supplier](05-Harmonic/Ancestors.md) Conditional control of every path to the largest prime after deleting a supplier, under the SplitOne hypotheses. A polynomial form of the Escape argument yields two independent sets of exit columns.
 - [Excluding the unit cofactor in the split case](05-Harmonic/SplitOne.md) Under the frame and path inputs the split unit cofactor is impossible. The two constructions give finitely many polynomial forms with a varying prime, under explicit restrictions on the largest prime and a supplier.
 - [Finiteness of split auxiliary orders in the growing prime cofactor construction](05-Harmonic/SplitOrders.md) Under the frame and path inputs, every additional supplier lies in a short interval in both constructions. Signed polynomial finiteness for the nonunit split cofactor. No explicit cutoff.
 - [A split supplier with no shift forces the base five](05-Harmonic/SplitUnits.md) Conditional on the frame and path inputs. In the split case an unshifted supplier requires base five and auxiliary order above 4095.
