@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Excluding the nonsplit cyclotomic shift at bases at least seven](05-Harmonic/NoOrdinaryShift.md) Rules out the nonsplit cyclotomic signs for bases at least seven. The application to the large-prime model remains conditional and leaves the signed case.
 - [Transfers between primes supplying the same fixed prime](05-Harmonic/ReturnsAtOne.md) A two-variable Subspace Theorem bound controls transfers to comparable primes, with no limit on the number of rows. Includes a lower bound on the capped discrepancy when the only exit is a fixed prime.
 - [All ancestors of the largest prime after deleting one supplier](05-Harmonic/Ancestors.md) Conditional control of every path to the largest prime after deleting a supplier, under the SplitOne hypotheses. A polynomial form of the Escape argument yields two independent sets of exit columns.
 - [Excluding the unit cofactor in the split case](05-Harmonic/SplitOne.md) Under the frame and path inputs the split unit cofactor is impossible. The two constructions give finitely many polynomial forms with a varying prime, under explicit restrictions on the largest prime and a supplier.
