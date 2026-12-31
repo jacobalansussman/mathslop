@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [A split supplier with no shift forces the base five](05-Harmonic/SplitUnits.md) Conditional on the frame and path inputs. In the split case an unshifted supplier requires base five and auxiliary order above 4095.
 - [A uniform root bound for monomial remainders at squarefree cyclotomic polynomials](05-Harmonic/FiniteOrders.md) Uniform cyclotomic remainder bound. Finitely many auxiliary orders meet the cofactor sign conditions. The application is conditional and no explicit cutoff is obtained.
 - [Which primes can supply the other suppliers of the largest prime?](05-Harmonic/GapField.md) Conditional on the frame and path inputs. A trace argument excludes internal supply to the other suppliers of the largest prime in the remaining nonsplit case of BoundedBase.
 - [A bounded base or a bounded exponent for suppliers of the largest prime](05-Harmonic/BoundedBase.md) Conditional on the frame and path inputs. A supplier of a largest prime q ≥ N^ε with a_q > 1 has bounded base or bounded exponent. The remaining nonsplit cofactor is coprime to the auxiliary order’s odd part.

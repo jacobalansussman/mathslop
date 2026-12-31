@@ -6,6 +6,7 @@ Odd perfect numbers satisfy the harmonic condition with divisor count congruent 
 
 ## Papers
 
+- [A split supplier with no shift forces the base five](SplitUnits.md) Under the frame and path assumptions, an unshifted split supplier requires base five, a specific quadratic extension, and auxiliary order above 4095. [Checks](source/SplitUnits-source/verify.mjs).
 - [A uniform root bound for monomial remainders at squarefree cyclotomic polynomials](FiniteOrders.md) A fourth moment estimate for reduced residue counts gives an asymptotic root bound independent of the number of primes in the order. Only finitely many (m, k, S) can meet the real sign requirements. Includes conditional bounds for two generations of suppliers in BoundedBase. [Checks](source/FiniteOrders-source/verify.mjs).
 - [Which primes can supply the other suppliers of the largest prime?](GapField.md) In the remaining nonsplit case of BoundedBase, the largest prime and its other suppliers cannot supply any of those other suppliers. Conditional on the frame and path inputs. [Checks](source/GapField-source/verify.mjs).
 - [A bounded base or a bounded exponent for suppliers of the largest prime](BoundedBase.md) Under the frame and path hypotheses, every supplier of a largest prime q ≥ N^ε of exponent greater than one has bounded base or bounded exponent. Excludes the shared prime cofactor. [Checks](source/BoundedBase-source/verify.mjs).
