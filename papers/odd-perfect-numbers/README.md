@@ -12,6 +12,7 @@ These AI-assisted drafts explore how much freedom remains under those simultaneo
 
 ## Where to start
 
+- [Excluding the unit cofactor in the split case](05-Harmonic/SplitOne.md) Under the frame and path inputs the split unit cofactor is impossible. The two constructions give finitely many polynomial forms with a varying prime, under explicit restrictions on the largest prime and a supplier.
 - [Finiteness of split auxiliary orders in the growing prime cofactor construction](05-Harmonic/SplitOrders.md) Under the frame and path inputs, every additional supplier lies in a short interval in both constructions. Signed polynomial finiteness for the nonunit split cofactor. No explicit cutoff.
 - [A split supplier with no shift forces the base five](05-Harmonic/SplitUnits.md) Conditional on the frame and path inputs. In the split case an unshifted supplier requires base five and auxiliary order above 4095.
 - [A uniform root bound for monomial remainders at squarefree cyclotomic polynomials](05-Harmonic/FiniteOrders.md) Uniform cyclotomic remainder bound. Finitely many auxiliary orders meet the cofactor sign conditions. The application is conditional and no explicit cutoff is obtained.
