@@ -1,0 +1,6 @@
+Trial division passed for 14 primes.
+All 32 row choices and all 4096 directed graphs passed.
+Exact interval for sigma(Y)/Y, sigma(A)/D and sigma(EY)/(EY):
+2 - 10^-9 < ratio < 2 - 10^-10
+Approximate uniform lower and upper bounds for sigma(A)/D: 1.9999999995342947 1.9999999995413646
+Absolute deficit 2D-A > D / 10^10; D >= 3^500000000000056

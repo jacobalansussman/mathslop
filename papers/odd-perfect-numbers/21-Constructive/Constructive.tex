@@ -1,0 +1,233 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,xcolor,microtype,hyperref}
+\geometry{left=0.91in,right=0.91in,top=0.98in,bottom=0.92in}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{teal}{HTML}{006D67}
+\definecolor{mist}{HTML}{EAF4F2}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Searching for an odd perfect number by completing a square},pdfauthor={Jacob Sussman}}
+\pagestyle{plain}\raggedbottom
+\linespread{1.16}\setlength{\parindent}{0pt}\setlength{\parskip}{6.7pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\head}[1]{{\color{ink}\sffamily\bfseries\fontsize{19.5}{23}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{teal}\sffamily\bfseries\large #1\par}\nopagebreak}
+\newcommand{\tagline}[1]{{\color{teal}\sffamily\bfseries\small #1\par}}
+\newcommand{\take}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\byu}{\href{https://mathdept.byu.edu/~pace/Spoof_web.pdf}{BYU Computational Number Theory Group}}
+\newcommand{\cheb}{\href{https://www.jmilne.org/math/CourseNotes/CFT.pdf\#page=173}{Chebotarev's theorem}}
+\begin{document}
+\color{ink}
+\head{Searching for an odd perfect number\\by completing a square}
+\tagline{Jacob Sussman \quad / \quad 31 December 2026 \quad / \quad AI-assisted research draft}
+\take{\textbf{Outcome.} The search found no new positive one-label spoof and no odd perfect number. We give obstructions to two parametric strategies and construct an infinite family that passes arbitrarily strong finite local tests. The family has a provable defect.}
+\sub{1\quad What would count as success?}
+Let $h(n)=\sigma(n)/n$ where $\sigma$ sums the positive divisors. Take an odd square $Y>1$ and write $h(Y)=A/D$ in lowest terms. When $(A,Y)=1$,
+\[
+             h(AY)=\frac{\sigma(A)}D .
+\]
+Thus $\sigma(A)=2D$ would suffice. In a perfect number $q^aY$ with $q$ prime, $(q,Y)=1$ and $q\equiv a\equiv1\bmod4$, reduction gives $A=q^a$ and $D=\sigma(q^a)/2$. This is the Euler decomposition. It follows by counting the factors of 2 in the divisor sum. Exactly one exponent is odd. The associated base and exponent must both be $1\bmod4$ since the row has precisely one factor of 2.
+
+For an odd integer $t>1$ and an integer $a\ge1$, allow the formal row $H_a(t)=1+t^{-1}+\cdots+t^{-a}$. A \emph{one-label spoof} here means $h(Y)H_a(t)=2$ with a genuine square and one formal base. We include prime labels. At exponent one this is equivalent to
+\[
+ 0<\delta=2Y-\sigma(Y)\mid Y,\qquad
+ D=Y/\delta,\qquad A=t=2D-1.
+\]
+For example, $Y=3003^2$ gives $D=11011$ and $t=22021=19^2\cdot61$. The formal sum $22022$ misses the actual sum $23622$. The formal factorization is exact and the integer $tY$ is abundant.
+
+\sub{2\quad What happens if we keep the old primes?}
+\textbf{Proposition.} If $h(Y)H_a(t)=2$, the only possible perfect multiple $YZ$ with $(Z,Y)=1$ has $t$ prime and $Z=t^a$.
+
+\textbf{Proof.} The denominator of $H_a(t)$ is exactly $t^a$. Hence $t^a\mid Z$. Each prime $p\mid Z$ obeys $1+1/p\le h(Z)=H_a(t)<1+1/(t-1)$, so $p\ge t$. This forces $t$ prime. Strict increase of $h$ under proper divisibility gives $Z=t^a$. \hfill$\square$
+
+For Descartes' square even allowing the old powers to increase fails. Raising a prime exponent $b$ by one multiplies $h$ by $1+1/(p\sigma(p^b))$. The largest $p\sigma(p^b)$ here is $2379<22021$. Any such increase already gives abundancy above 2.
+\newpage
+\head{How much freedom does a parameter buy?}
+\sub{3\quad A restriction even for composite labels}
+For exponent one take an exact seed $(Y,t)$ and a square $B>1$ coprime to $Y$. Suppose $YB$ again gives an exact label $t'$. Every $p\mid B$ exceeds $t$ since $h(B)<1+1/t$. In lowest terms write $h(B)=C/E$. Then
+\[
+       d=(t+1)E-tC>0,\qquad t'=tC/d.
+\]
+As $E\mid B$, $(d,t)=1$. Thus $d\mid C$ and $d\mid(t+1)$, so the odd integer $d$ divides $(t+1)/2$. Consequently $t\mid t'$ and $t'>t$. \textbf{Every new label is composite.} If $B=p^b$ then $d=1+(p-1-t)(1+\cdots+p^{b-1})>(t+1)/2$, which is impossible.
+
+For the Descartes seed the separate extension proof bounds both new primes and exponents when $B=p^b q^c$. The resulting 1,224,992 exact tests yield no positive exponent-one label, even composite. This excludes just that branch of the seven-base problem. For general seeds the \byu{}, Corollary 4.3, gives finiteness with bounded base count. Thus an infinite positive odd family must use unboundedly many bases.
+
+\sub{4\quad Even polynomial values with growing support are sparse}
+We next allow the prime support to change freely. The key is the distribution of genuine divisor sums, including the extra prime factors of composite polynomial values.
+
+\take{\textbf{Theorem 1.} Fix a nonconstant $P\in\Z[x]$ eventually positive and a bound $k$. Among positive integer inputs $n\le x$, the proportion admitting
+\[
+ h(P(n))\prod_{j=1}^{s}H_{a_j}(t_j)=2,\qquad 0\le s\le k,\quad t_j\ge2,\quad a_j\ge1
+\]
+tends to zero as $x\to\infty$. All labels and exponents are integers and may depend arbitrarily on $n$. The same holds among prime inputs if $P$ has a nonconstant irreducible factor other than $x$ up to associates.}
+
+For odd squares $P(n)$ and odd labels the prime-input exception $P(x)=c x^b$ also has only finitely many successes, by the fixed-base theorem. The density conclusion allows sparse infinite subfamilies. In particular it imposes no uniform bound on the first success.
+
+\textbf{Why varying labels still give a small target.} Adjoin to $\{H_a(t)\}$ the values $1$ and $t/(t-1)$ for $t\ge2$. This is a compact countable set. Indeed $t\to\infty$ gives 1 uniformly, and for bounded $t$ we may pass to fixed $t$ and then to fixed $a$ or $a\to\infty$, with the latter giving $t/(t-1)$. Its at-most-$k$ products are compact and countable. The corresponding targets for $\log h(P(n))$ are also compact and countable. We prove the limiting law has no atoms. The upper bound for closed sets under weak convergence will then prove the assertion.
+\newpage
+\head{Why the limiting distribution has no atoms}
+\sub{Proof of Theorem 1}
+For each prime $p$ independently choose $U_p$ uniformly in the $p$-adic integers, restricting to units for prime inputs. Equivalently use compatible uniform residues at all powers of $p$. Set
+\[
+ X_p=\log h(p^{v_p(P(U_p))}),\qquad 0\le X_p\le 1/(p-1).
+\]
+The finitely many $p$-adic roots have measure zero. Outside finitely many primes the chance of a positive valuation is at most $\deg(P)/(p-1)$. Hence $\sum_p X_p$ converges almost surely by finite total expectation.
+
+\textbf{Convergence to this law.} For fixed finitely many primes truncate the valuations at a fixed height. The Chinese remainder theorem gives joint convergence, using the prime number theorem in fixed progressions for prime inputs. The error from truncation tends to zero uniformly for this finite list since $\log h(p^v)$ has a finite limit as $v$ grows.
+
+For $n\le x$ omit finitely many initial inputs so $1\le P(n)\ll_P x^{\deg P}$. Primes $p>\sqrt x$ dividing $P(n)$ are $O_P(1)$ in number, giving total contribution $O_P(x^{-1/2})$. For large enough $w$ and $w<p\le\sqrt x$, the fraction of inputs with $p\mid P(n)$ is $O_P(1/p)$ by counting roots. Among primes use the \href{https://math.dartmouth.edu/~carlp/aks040111.pdf\#page=36}{Brun--Titchmarsh inequality} in each nonzero class and $\pi(x)\asymp x/\log x$. The possible input $n=p$ contributes at most $1/\pi(x)$ per modulus, also $O(1/p)$. This gives a tail mean $O_P(\sum_{p>w}p^{-2})+o(1)$. Truncating first in primes and then in valuations proves weak convergence, for example by testing bounded Lipschitz functions.
+
+\textbf{No point masses.} Choose an irreducible factor of $P$ with nonzero constant term for prime inputs, and any nonconstant irreducible factor otherwise. By \cheb{} in its splitting field, primes where the factor splits completely have positive density. Apart from finitely many exceptions each provides at least one permissible root. Thus for $\theta_p=\Pr(X_p>0)$ we have $\sum_p\theta_p=\infty$ and $\theta_p\to0$.
+
+Discard initial primes so $\theta_p<1/2$. Generate $X_p$ by activating the site with probability $2\theta_p$ and, when active, tossing a fair coin to choose between 0 and an independent sample of the positive conditional value. Inactive sites give 0. In a growing finite block the number $m$ of active sites tends to infinity in probability by the variance bound for independent indicators.
+
+Condition on everything except the $m$ fair coins. All sampled positive weights are strictly positive. Subsets giving any fixed total form an antichain. A random ordering of the $m$ indices has at most one such initial subset, so there are at most $\binom m{\lfloor m/2\rfloor}$ of them. The conditional probability is at most $2^{-m}\binom m{\lfloor m/2\rfloor}=O((m+1)^{-1/2})$. Averaging and growing the block proves atomlessness. \hfill$\square$
+\newpage
+\head{A direct test on the reduced numerator}
+\sub{5\quad Which primes survive cancellation?}
+The previous result gives no specific failed equation. The following argument instead identifies exterior factors of the divisor sum. For $P$ and the input distribution in Theorem 1, let $A_n$ be the reduced numerator of $h(P(n))$. Choose a nonconstant irreducible factor $f$ of $P$, different from $x$ up to associates for prime inputs, and write $P=f^e g$ with $f\nmid g$.
+
+\take{\textbf{Proposition.} For every sufficiently large fixed prime $r\equiv1\bmod(e+1)$ and every fixed $m\ge1$, the proportion of inputs with $r^m\mid A_n$ tends to one. The assertion holds simultaneously for any fixed finite list of these tests.}
+
+\textbf{Proof.} Let $K$ be the splitting field of $f$ and avoid the finitely many $r$ ramified in $K$. Then $K\cap\Q(\zeta_r)=\Q$, since $r$ is totally ramified in the cyclotomic field and hence in every nontrivial subfield. Choose a residue of exact order $e+1$ modulo $r$. By \cheb{} applied to the compositum, there is a positive density of primes $q$ splitting completely in $K$ in this residue class. In particular their reciprocals have divergent sum.
+
+Except at finitely many primes we can choose one simple root of $f\bmod q$ avoiding the zeros of $g$ and, for prime inputs, avoiding zero. Exactly $q-1$ of its $q$ lifts modulo $q^2$ have $v_q(f(n))=1$. Each such input gives
+\[
+       q^e\parallel P(n),\qquad
+       r\mid (1+q+\cdots+q^e)\mid \sigma(P(n)).
+\]
+For a finite set of these primes the events are independent in the limiting distribution, with probabilities $(q-1)/q^2$ for integer inputs and $1/q$ for prime inputs. Their sum of probabilities diverges. Taking a large finite set first, the variance is at most the mean, so the probability of fewer than any fixed number of successes can be made arbitrarily small. This proves $v_r(\sigma(P(n)))\to\infty$ in probability.
+
+The valuations $v_r(P(n))$ stay bounded in probability. Indeed the limiting chance of divisibility by $r^j$ goes to zero as $j\to\infty$ by the measure-zero root observation on page 3. Subtracting these valuations proves the proposition. A finite union bound gives simultaneity. \hfill$\square$
+
+\sub{Consequences for the search}
+For density one of the inputs, $A_n$ has at least any prescribed fixed number of distinct prime divisors. It cannot be a single Euler prime power on a set of positive density. Nor can it equal a prescribed nonzero rational function $U(n)/V(n)$ there, since $v_r(U(n))$ is bounded in probability after clearing coefficients. These conclusions allow the exceptional inputs to include every actual solution.
+\newpage
+\head{A family with one unbalanced input prime}
+\sub{6\quad Local accuracy can be arbitrarily misleading}
+Let $L$ be any positive odd multiple of 3 coprime to $7\cdot13$, and put $a=L-1$. The simplest choice is $a=2$. Allowing $L=3^j$ also makes the missing exponent unbounded.
+
+\take{\textbf{Theorem 2.} Fix $0<\varepsilon<1/4$, a modulus $M\ge1$, a cutoff $z_0$ and a minimum number of prime factors $k$. There are infinitely many odd integers
+\[
+ N=13Br^a,\qquad \frac{\sigma(N)}{2N}=\frac{C}{r^a},\qquad
+ (C,N)=1,\qquad C\equiv r^a\bmod M
+\]
+where $B$ is a square with at least $k$ distinct prime factors, $r$ is prime and $(13B,r)=(13,B)=1$. All prime factors of $Cr$ exceed $z_0$, and
+\[
+          1-\varepsilon< C/r^a<\sigma(C)/r^a<1 .
+\]
+The constructed $B$ can have more than $a$ distinct prime factors.}
+
+Hence at every prime of $N$ except $r$ the valuation of $\sigma(N)$ is exactly right. At $r$ it is zero. The additional factors in $C$ are exterior. Any fixed finite list of congruence tests of the equality can be passed, including at primes that divide the candidate. The parameters may change when the list changes.
+
+\sub{Step 1\quad Choose the abundancy of the fixed square}
+Choose a finite set $\PP$ of primes $p\equiv1\bmod3$ containing 7 and excluding 13. All except 7 avoid $M$ and all avoid $L$. Include a distinguished prime $b\ne7$ congruent to $1\bmod 3M$. Require
+\[
+ 1-\varepsilon/2<\lambda=\frac{7}{13}\prod_{p\in\PP}\frac p{p-1}
+                         <1-\varepsilon/4 .
+\]
+The starting value for 7 alone is $49/78$. First insert arbitrarily many sufficiently large primes including $b$, staying below the interval. Then cross its lower endpoint with steps small enough to land inside. This uses the \href{https://kskedlaya.org/ant/chap-primes-in-ap.html}{divergence of reciprocal primes in reduced progressions}. Require $|\PP|\ge k$ and $|\PP|>a$.
+
+Let $M_0$ be the largest divisor of $M$ coprime to $7\cdot13$. For each $p\in\PP$ choose an arbitrarily large odd prime $\ell_p$. For $p\ne b$ require $\ell_p\equiv1\bmod M_0\varphi(M_0)$ and require $\ell_b\equiv13/7\bmod M_0$. These are unit classes. Conditions modulo 1 are empty. Define
+\[
+ B=\prod_{p\in\PP}p^{\ell_p-1},\qquad S=\sigma(B),\qquad T=13B/7.
+\]
+\newpage
+\head{Meeting the congruences simultaneously}
+\sub{Step 2\quad Prepare the numerator}
+We have $S\equiv T\bmod M_0$. Indeed for $p\ne b$ a row has $\ell_p-1$ terms beyond its first term, consisting modulo $M_0$ of a multiple of $M_0$ full periods of length $\varphi(M_0)$, and $p^{\ell_p-1}\equiv1$. The remaining row is $\ell_b\bmod M_0$ since $b\equiv1$.
+
+Each prime factor $q$ of a row $\sigma(p^{\ell_p-1})$ has order $\ell_p$ for the base $p$ modulo $q$ when $\ell_p>p$. The order-one exception would require $q=\ell_p$ dividing $p-1$. Thus $q>\ell_p$. We can make all these primes exceed $z_0$ and all bases and 13. In particular $(S,T)=1$. Each row has at most $\ell_p\log p/\log\ell_p$ distinct prime factors. Since $\log h(S)\le\sum_{q\mid S,\ q\ {\rm prime}}1/(q-1)$, we have $h(S)\to1$ as the lengths grow with $\PP$ fixed. Also $S/T\to\lambda$. Fix the lengths large enough that
+\[
+          1-\varepsilon<S/T<\sigma(S)/T<1-\varepsilon/8 .
+\]
+
+\sub{Step 3\quad Force the last row}
+Write $F(x)=1+x+\cdots+x^a$. For each prime $p\mid T$ put $e=v_p(T)$ and $j=\max(1,v_p(M))$. Impose
+\[
+                S F(r)-T r^a\equiv0\pmod{p^{e+j}}.
+\]
+All $p\mid T$ are $1\bmod3$ and coprime to $L$. A primitive cube root modulo $p$ is a simple root of $F$ since $3\mid L$, $p\nmid L$ and $(x-1)F(x)=x^L-1$. It is a simple root of the displayed polynomial modulo $p$ as well. Hensel lifting gives a unit class satisfying the congruence. As $j\ge1$, it forces $v_p(F(r))=e$ exactly.
+
+Choose $z>\max(S,T,M,z_0)$ arbitrarily large. For every prime $p\le z$ outside $T$, impose $r\equiv-1\bmod p^{\max(1,v_p(M))}$. This gives $F(r)\equiv1$ there because $L$ is odd. The Chinese remainder theorem gives a unit class modulo a modulus $W$ with $\log W=O_{B,M}(z)$ by the elementary Chebyshev estimate for the sum of log primes. By \href{https://arxiv.org/abs/0906.2749}{Linnik's theorem} take a prime $r$ in this class with $\log r=O_{B,M}(z)$. Necessarily $r>z$.
+
+Now $U=F(r)/T$ is an integer all of whose prime factors exceed $z$. Put $C=SU$. The imposed congruences at $p\mid T$ give $C\equiv r^a\bmod p^{v_p(M)}$ after division by $T$. Elsewhere use $S\equiv T\bmod M_0$ and $F(r)\equiv r^a\equiv1\bmod M_0$. Also $r\nmid F(r)$ and $r>S$, so $(C,13Br)=1$.
+\newpage
+\head{The exact defect and its significance}
+\sub{Step 4\quad Bound the remaining factors}
+Since $\log U=O_{B,M,L}(z)$, there are at most $O_{B,M,L}(z/\log z)$ distinct prime factors of $U$. Each contributes at most $1/(z-1)$ to $\log h(U)$, so $h(U)\to1$. Multiplicativity and $\sigma(13)=14$ give
+\[
+ \frac{\sigma(N)}{2N}=\frac{S F(r)}{T r^a}=\frac C{r^a}
+       =\frac ST\left(1+\frac1r+\cdots+\frac1{r^a}\right)>1-\varepsilon .
+\]
+Using $\sigma(SU)\le\sigma(S)\sigma(U)$, which follows on each prime power, gives
+\[
+       \frac{\sigma(C)}{r^a}\le
+       \frac{\sigma(S)}{T}\frac{F(r)}{r^a}h(U)<1
+\]
+for sufficiently large $z$. Since $C>1$, this proves all assertions of Theorem 2. \hfill$\square$
+
+\sub{Why an exact hit is impossible here}
+Even if we remove the congruences that keep $r$ out of $S$, the condition $T\mid F(r)$ forces any perfect candidate of this shape to satisfy $S U=r^a$. In fact $r\nmid U$ would give $U=1$. But $S$ is a product of more than $a$ integers greater than one, one for each distinct prime of $B$. They cannot all divide up $a$ copies of a single prime.
+
+For the genuine square $Y=Br^a$ the reduced fraction has
+\[
+ A=13C,\qquad D=7r^a,\qquad
+ \frac{\sigma(A)}D=\frac{2\sigma(C)}{r^a}<2,\qquad
+ 2D-A=r^a+13(r^a-C)>r^a.
+\]
+Here $(A,Y)=1$. For each fixed $B$ the relative error $1-\sigma(N)/(2N)$ tends to $1-S/T>0$ and the absolute defect tends to infinity with $r$. With $H=\log Y$, $J=\log D$, $K=\log A$ and $\beta=\log(A/D)$, the project's ratio $R(Y)=JK/(\beta H)$ tends to infinity since $J,K,H\sim a\log r$ and $\beta$ has a positive limit. These examples do not approach the proposed lower bound's difficult regime.
+
+\take{\textbf{A finite check.} With $B=7^6$, $a=2$, $M=40\,360\,320$ the checker finds $r=44\,909\,744\,240\,897$. The fraction $C/r^2$ passes the indicated congruence and all prime factors of $Cr$ exceed 23. It is only about $0.6282$. This small illustration checks the arithmetic of the construction. It uses a single base in $B$ and does not realize the asymptotic accuracy or support requirement.}
+\newpage
+\head{Counting the possible square cores}
+\sub{7\quad A quantitative consequence of the last-prime test}
+Write $\mathcal D(X)$ for the number of odd $1<Y\le X$ with $0<2Y-\sigma(Y)\mid Y$. Every such $Y$ is a square since $\sigma(Y)$ is odd. We obtain the upper bound
+\[
+ \mathcal D(X)\ \le\ \sqrt X\,
+     \exp\!\left(-(1-o(1))\sqrt{\log X\log\log X}\right).
+\]
+This counts cores even when the final label is composite. We make no claim of optimality or priority.
+
+\textbf{Last prime.} Write $Y=Wp^b$ with $p$ the largest prime, $b\ge2$ even, and $(p,W)=1$. Put $S=\sigma(W)$ and $d=2W-S>0$. Then $\delta=d p^b-S(1+\cdots+p^{b-1})>0$ gives $p>S/d$. If $p\nmid S$, then $p\nmid\delta$, so $\delta\mid W$ and
+\[
+ dp=S(1+p^{-1}+\cdots+p^{1-b})+\delta p^{1-b}
+             \le S(1+2/p)<S+2d.
+\]
+The penultimate inequality uses $W\le S$ and $\sum_{j=1}^{b-1}p^{-j}+p^{1-b}\le 2/p$. Thus $p$ is either a prime divisor of $S$ or the sole possible odd integer in $(S/d,S/d+2)$. This gives $O(\log X)$ choices for $p$ since $S<2X$ and $O(\log X)$ choices for $b$.
+
+\textbf{Counting prefixes.} Set $R=\sqrt X$ and $V=\sqrt{\log R\log\log R}$. Denote by $\Psi(x,y)$ the number of positive integers up to $x$ with no prime factor above $y$. For fixed $0<c\le d_0$ we use
+\[
+ \Psi(R e^{-cV},e^{d_0 V})\le
+ R\exp\!\left[-\left(c+\frac1{2d_0}+o(1)\right)V\right].
+\]
+This follows from the \href{https://math.utoledo.edu/~codenth/Spring_13/3200/NT-books/Smooth_Numbers-Computational_Number_Theory_and_Beyond-Granville.pdf\#page=3}{Canfield--Erd\H os--Pomerance estimate} $\Psi(x,y)=x u^{-(1+o(1))u}$, $u=\log x/\log y$, since $u\log u\sim V/(2d_0)$. It also holds for $c=0$.
+
+For $p\le e^{V/4}$ count $\sqrt Y$ directly by $\Psi(R,e^{V/4})$. For $p>e^{2V}$ use $\sqrt W\le R e^{-2V}$ and the last-prime bound. In between, partition $[1/4,2]$ into fixed intervals $[c,d_0]$ of width at most $\eta>0$ for $(\log p)/V$. Each $\sqrt W\le R e^{-cV}$ has all prime factors at most $e^{d_0V}$. Apply the displayed estimate and multiply by $O(\log^2 X)$. Since $c+1/(2d_0)\ge\sqrt2-\eta$, summing and then letting $\eta\downarrow0$ gives the claim because $\sqrt2\,V\sim\sqrt{\log X\log\log X}$. \hfill$\square$
+
+\take{\textbf{Consequence.} The sum of $1/\sqrt{Y}$ over all such cores converges. Indeed the contribution of $e^j<Y\le e^{j+1}$ is $O(\exp(-\tfrac12\sqrt{j\log j}))$ for large $j$. This still permits infinitely many solutions and says nothing about primality of an individual label.}
+\newpage
+\head{The search and the remaining gap}
+\sub{8\quad Results of the finite tests}
+\textbf{Inverse search.} The two search phases cover odd $1<Y\le 2^{126}$ with $\delta=2Y-\sigma(Y)>0$ dividing $Y$. The first fixes $D=Y/\delta<2^{26}$ and forces complete powers of primes in the residual denominator. It visited 62,488,113 states. The second enumerates increasing prime prefixes and uses the last-prime restriction on page 8 for $D\ge2^{26}$. It visited 4,353,382,500 prefixes. Both use exact integer comparisons. The only hit was $3003^2$. The accompanying code, bounds, overflow analysis, output and smaller controls are in \texttt{inverse/}. This search concerns the exponent-one equation.
+
+\textbf{Higher Euler powers.} Fix a prime $q\equiv1\bmod4$ and $a\equiv1\bmod4$. Start with $D=\sigma(q^a)/2$, which must divide the ordinary square $Y$. Round each required exponent up to an even integer to get the least square multiple $W$. Reject if $h(W)>q^a/D$. If raising a power in $W$ by two would overshoot, that row is forced. All factors of its divisor sum must divide $q^aY$ with their actual multiplicities. Add these requirements to the old ones once per forced row, checking capacities at $q$ and fixed primes. Repeat until the requirements stabilize or give a contradiction. Equality would give a perfect candidate to check.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Range & Tested & Excluded & Undecided\\ \hline
+$a=1$, $q<10^6$ & 39,175 & 1,481 & 37,694\\
+$a\ge5$, $q^a<2^{62}$ & 369 & 115 & 254\\ \hline
+\end{tabular}
+\end{center}
+A survivor is only a prime power that passed these tests. The method places no size limit on $Y$. No row reached the implementation's auxiliary size stop.
+
+\sub{9\quad What the curve viewpoint contributes}
+The arbitrary valuation rows in \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/paper.tex}{Arithmetic tensor curve XIII, \S8} motivate a realization question. The companion proof in \texttt{realization/} constructs all finite loopless directed graphs of internal deliveries by genuine divisor sums with free exponents. Exact checks cover all 4,096 labelled four-vertex patterns with unit multiplicities, plus five isolated vertices. The examples pass abundance tests within $10^{-9}$ of 2 while $2D-A>D/10^{10}$.
+
+\take{\textbf{Assessment.} The central unsolved constraint is exact supply with no exterior surplus. Flexibility of internal edges and convergence at each fixed prime both survive in families that fail this constraint. None of the proofs here relies on the curve preprints. The finite results are reproducible computations without formal verification.}
+\end{document}

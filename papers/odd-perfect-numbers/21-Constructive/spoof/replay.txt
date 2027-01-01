@@ -1,0 +1,6 @@
+Seed square, odd label and denominator: 9018009 22021 11011
+Allowed exponent pairs: [(2, 2), (2, 4), (4, 2), (4, 4), (4, 6), (4, 8), (6, 2), (6, 4), (6, 6), (6, 8), (6, 10), (6, 12), (8, 2), (8, 4), (10, 4), (12, 4), (14, 4), (16, 4)]
+Smaller primes: 4129
+Distinct (p,a,q) tested, retaining composite q as well: 544441
+Exact (p,a,q,b) tests: 1224992
+Positive integral labels: 0

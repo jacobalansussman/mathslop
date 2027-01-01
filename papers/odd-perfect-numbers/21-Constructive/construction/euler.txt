@@ -1,0 +1,4 @@
+Euler prime q < 10^6, exponent 1
+cases 39175 {'excess': 2, 'initial-over': 1156, 'over': 323, 'undecided': 37694}
+Euler prime power q^a < 2^62, a >= 5, q = a = 1 mod 4
+cases 369 {'excess': 2, 'initial-over': 104, 'over': 9, 'undecided': 254}

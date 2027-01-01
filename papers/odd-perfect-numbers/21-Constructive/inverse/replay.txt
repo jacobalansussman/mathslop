@@ -1,0 +1,6 @@
+Y=9018009
+D < 2^26, Y <= 2^126, visits 62488113, powers 143556340, hits 1
+D >= 2^26, Y <= 2^126, prefixes 4353382500, near 73022, last integers 17849199140, last powers 1408012970, hits 0
+Direct odd roots 3 through 1048575: [(9018009, 18035199, 11011)]
+Y=9018009 D=11011
+D >= 2^10, Y <= 2^44, prefixes 682, near 3, last integers 371, last powers 211, hits 1
